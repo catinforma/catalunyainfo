@@ -14,6 +14,7 @@ import { LocalHolidays } from "@/components/blocks/LocalHolidays";
 import { ShopsChristmas } from "@/components/blocks/ShopsChristmas";
 import { ParkingToday } from "@/components/blocks/ParkingToday";
 import { RailStrikeNext } from "@/components/blocks/RailStrikeNext";
+import { strikeTomorrowLine } from "@/lib/content/batch02/strikes";
 import { ShopsToday } from "@/components/blocks/ShopsToday";
 import { shopsSundaysBlocks } from "@/lib/content/batch02/shops-sundays";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
@@ -500,6 +501,10 @@ function BlockView({ block, context }: { block: Block; context: BlockContext }) 
     case "railStrikeNext":
       // Server-rendered for the same reason; the nightly cron keeps the date.
       return <RailStrikeNext locale={context.locale} />;
+
+    case "strikeTomorrow":
+      // 28 Nov 2026: one line for the day after the render day (batch02/strikes.ts strikeTomorrowLine); nightly cron.
+      return <p>{renderInline(strikeTomorrowLine(context.locale, todayInCatalonia()))}</p>;
 
     case "reservoirLevels":
       // Async server component: the ACA's daily reading, cached three hours.

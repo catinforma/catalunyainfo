@@ -28,6 +28,7 @@ import {
   type B2Source,
 } from "./shared";
 import { sourcesCheckedLine } from "./strike-citable";
+import { STRIKE_TOMORROW_ANCHOR, STRIKE_TOMORROW_ID } from "./strike-tomorrow-link";
 
 /**
  * "Vaga avui a Catalunya: què funciona" — one evergreen URL per language, one
@@ -1833,6 +1834,14 @@ type Copy = {
   dayStrike: (items: string) => string;
   faqDayQ: (day: string) => string;
   faqDayChecked: (checked: string) => string;
+  /**
+   * 28 Nov 2026 (audit action 3, docs/SEO_EXPERIMENTS.md): the body's first
+   * heading in the query's words ("vaga mañana en cataluña", "mañana hay
+   * huelga", "huelga mañana" at 8.2-8.7), answered by the day-dependent
+   * `strikeTomorrow` block from the render day (`strikeTomorrowLine`).
+   */
+  tomorrowHeading: string;
+  tomorrowId: string;
   faqStatic: { question: string; answer: string }[];
 };
 
@@ -1928,6 +1937,8 @@ const COPY: Record<Locale, Copy> = {
     dayStrike: (items) => `hi ha vaga: ${items}.`,
     faqDayQ: (day) => `Hi ha vaga el ${day} a Catalunya?`,
     faqDayChecked: (checked) => `Fonts oficials revisades el ${checked}.`,
+    tomorrowHeading: STRIKE_TOMORROW_ANCHOR.ca,
+    tomorrowId: STRIKE_TOMORROW_ID.ca,
     faqStatic: [
       { question: "Qui fixa els serveis mínims a Catalunya?", answer: "El Departament d'Empresa i Treball de la Generalitat, per ordre publicada al DOGC, en els serveis de competència de la Generalitat: Rodalies, metro, autobusos, FGC, escoles, sanitat pública i la mateixa Administració. Els serveis de l'Estat, com l'alta velocitat i la llarga distància, els fixa el Govern espanyol." },
       { question: "Quan es publiquen els serveis mínims?", answer: "Pocs dies abans de la vaga. A les vagues generals del 2024, l'ordre es va signar dos o tres dies abans i el DOGC la va publicar entre dos dies abans i el mateix dia de la vaga." },
@@ -2026,6 +2037,8 @@ const COPY: Record<Locale, Copy> = {
     dayStrike: (items) => `hay huelga: ${items}.`,
     faqDayQ: (day) => `¿Hay huelga el ${day} en Cataluña?`,
     faqDayChecked: (checked) => `Fuentes oficiales revisadas el ${checked}.`,
+    tomorrowHeading: STRIKE_TOMORROW_ANCHOR.es,
+    tomorrowId: STRIKE_TOMORROW_ID.es,
     faqStatic: [
       { question: "¿Quién fija los servicios mínimos en Cataluña?", answer: "El Departament d'Empresa i Treball de la Generalitat, por orden publicada en el DOGC, en los servicios de competencia de la Generalitat: Rodalies, metro, autobuses, FGC, escuelas, sanidad pública y la propia Administración. Los servicios del Estado, como la alta velocidad y la larga distancia, los fija el Gobierno de España." },
       { question: "¿Cuándo se publican los servicios mínimos?", answer: "Pocos días antes de la huelga. En las huelgas generales de 2024, la orden se firmó dos o tres días antes y el DOGC la publicó entre dos días antes y el mismo día de la huelga." },
@@ -2124,6 +2137,8 @@ const COPY: Record<Locale, Copy> = {
     dayStrike: (items) => `there is a strike: ${items}.`,
     faqDayQ: (day) => `Is there a strike on ${day} in Catalonia?`,
     faqDayChecked: (checked) => `Official sources checked on ${checked}.`,
+    tomorrowHeading: STRIKE_TOMORROW_ANCHOR.en,
+    tomorrowId: STRIKE_TOMORROW_ID.en,
     faqStatic: [
       { question: "Who sets minimum services in Catalonia?", answer: "The Generalitat's Department of Business and Labour, by an order published in the DOGC, for services within the Generalitat's powers: Rodalies, metro, buses, FGC, schools, public healthcare and the Catalan administration. State services such as high-speed and long-distance trains get theirs from the Spanish government." },
       { question: "When are minimum services published?", answer: "A few days before the strike. In the 2024 general strikes the order was signed two or three days before, and the DOGC published it between two days before and the day of the strike itself." },
@@ -2218,6 +2233,31 @@ export function strikeDayAnswers(locale: Locale, asOf: string = STRIKES_AS_OF, s
     const text = on.length === 0 ? `${t.dayNoStrike}.` : transport ? t.dayStrike(items) : `${t.dayNoTransport}. ${t.dayYes(items)}`;
     return { day, label, text, transport, strikes: on };
   });
+}
+
+/** The day the strike list is read for at render: the render day, never before the list's own as-of day. */
+export function liveStrikesAsOf(today: string, asOf: string = STRIKES_AS_OF): string {
+  return today > asOf ? today : asOf;
+}
+
+/**
+ * The one-line answer under "¿Hay huelga mañana en Cataluña?" (28 Nov 2026):
+ * the "tomorrow" line of `strikeDayAnswers` read from `today` (the render day
+ * in Catalonia), so it names the right day every night without a re-read; the
+ * sources' re-read date (STRIKES_VERIFIED) closes it, as in the FAQ. No fact
+ * that is not in STRIKES: a strike called after the last re-read is not known
+ * here either, which is what the date says.
+ */
+export function strikeTomorrowLine(locale: Locale, today: string, strikes: Strike[] = STRIKES, verified: string = STRIKES_VERIFIED): string {
+  const t = COPY[locale];
+  const answer = strikeDayAnswers(locale, today, strikes, 2)[1];
+  if (!answer) return "";
+  return `**${answer.label}:** ${answer.text} ${t.faqDayChecked(dayDate(verified, locale))}`;
+}
+
+/** The hub's search description read from the render day (finished strikes drop out the day after their last day). */
+export function liveStrikesDescription(locale: Locale, today: string, asOf: string = STRIKES_AS_OF, strikes: Strike[] = STRIKES): string {
+  return strikesDescription(locale, liveStrikesAsOf(today, asOf), strikes);
 }
 
 /** One row per service: the upcoming strikes that touch it, in date order, or "none". */
@@ -2345,6 +2385,12 @@ export function buildStrikesBody(locale: Locale, asOf: string = STRIKES_AS_OF, s
   // Catalan "vaga" queries land on the Spanish edition (hreflang follows the
   // Google interface language); this line takes the reader to theirs.
   blocks.push(languageLinks());
+
+  // 28 Nov 2026 (audit action 3): "¿Hay huelga mañana en Cataluña?" as the body's
+  // first H2 (after the summary's key facts, which must stay in the preamble),
+  // answered for the day after the RENDER day by the day-dependent block.
+  blocks.push(heading(2, t.tomorrowHeading, t.tomorrowId));
+  blocks.push({ type: "strikeTomorrow" } as Block);
 
   // 1 Nov 2026: the next step for "huelga hoy" readers is the daily page, which
   // answers for today's date from the same strike list. Under the answer, not in

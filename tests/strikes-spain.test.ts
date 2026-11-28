@@ -51,6 +51,7 @@ import { PATHS as TOOL_PATHS } from "../src/lib/content/home-tools.ts";
 import { IMAGE_BY_KEY } from "../src/lib/content/images.ts";
 import { LOCALES, type Locale } from "../src/lib/i18n/config.ts";
 import { NEWS_CYCLE_ENTRY_KEYS } from "../src/lib/seo/news-cycle.ts";
+import { STRIKE_TOMORROW_ANCHOR } from "../src/lib/content/batch02/strike-tomorrow-link.ts";
 
 /**
  * "Huelgas en España" (10 Nov 2026): the Spain-wide strikes calendar, one
@@ -433,7 +434,8 @@ test("the page is valid on the strike day, the week after and with nothing calle
       const blocks = buildStrikesSpainBody(locale, asOf);
       const parsed = bodySchema.safeParse(blocks);
       assert.ok(parsed.success, `${locale} ${asOf}: ${JSON.stringify(parsed.error?.issues?.slice(0, 2))}`);
-      const plain = text(blocks);
+      // 28 Nov 2026: the link to the Catalan hub's "¿Hay huelga mañana en Cataluña?" answer is that page's question, not a claim of this one.
+      const plain = text(blocks).replace(STRIKE_TOMORROW_ANCHOR[locale], "");
       assert.doesNotMatch(plain, relative, `${locale} ${asOf}`);
       assert.ok(!/\{checked\}|undefined/.test(JSON.stringify(blocks)), `${locale} ${asOf}`);
       // Every strike with a day in that week is in the day-by-day table; every external link is a source of that day's page.

@@ -81,6 +81,11 @@ const TEXT: Record<string, Words> = {
     es: "¿Hay huelga de Renfe o Rodalies ahora? Próxima huelga de trenes, fechas y servicios mínimos.",
     en: "Is there a Renfe or Rodalies strike now? The next train strike, dates and minimum services.",
   },
+  strikeTomorrow: {
+    ca: "Hi ha vaga demà a Catalunya? Vagues convocades per a demà, generals i de transport.",
+    es: "¿Hay huelga mañana en Cataluña? Huelgas convocadas para mañana, generales y de transporte.",
+    en: "Is there a strike tomorrow in Catalonia? Strikes called for tomorrow, general and transport.",
+  },
 };
 
 const SHOPS_SUNDAYS: Record<"catalonia" | "spainRest" | "spain", Words> = {

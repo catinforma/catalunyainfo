@@ -45,6 +45,7 @@ import { pvpcPath } from "@/lib/programmatic/pvpc/paths";
 import { graph } from "@/lib/seo/jsonld";
 
 import { ElectricityToday, FuelToday, HolidayToday, ReservoirsToday, RodaliesToday, SnowToday, StrikesToday, TodayDate, WarningsToday, WeekendToday } from "./TodayLive";
+import { STRIKE_TOMORROW_ANCHOR, strikeTomorrowHref } from "@/lib/content/batch02/strike-tomorrow-link";
 
 /**
  * "Avui a Catalunya" / "Hoy en Cataluña" / "Today in Catalonia".
@@ -148,6 +149,8 @@ function itemLinks(locale: Locale): Record<ItemKey, LinkItem[]> {
     ]),
     strikes: [
       { label: w.strikesHub!, href: l.strikes.hub },
+      // 28 Nov 2026 (audit action 3): the hub's "tomorrow" answer, in the searched words.
+      { label: STRIKE_TOMORROW_ANCHOR[locale], href: strikeTomorrowHref(locale) },
       { label: w.strikesGeneral!, href: l.strikes.general },
     ],
     rodalies: [

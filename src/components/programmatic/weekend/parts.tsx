@@ -9,6 +9,7 @@ import { hubPath as rodaliesHub, linePath } from "@/lib/programmatic/rodalies/pa
 import { attribution, correctionNote, dayRange, fullDate, guidance, sectionTitles } from "@/lib/programmatic/weekend/copy";
 import { SNAPSHOT, comarcaName, linesIn, meteocatUrl, weatherTowns } from "@/lib/programmatic/weekend/data";
 import { electionWeekendNote } from "@/lib/programmatic/weekend/election-note";
+import { maratoWeekendNote } from "@/lib/programmatic/weekend/marato-note";
 import type { SnapshotFair } from "@/lib/programmatic/weekend/types";
 import type { WeekendLocale, ZoneDef } from "@/lib/programmatic/weekend/zones";
 import type { ProvinceCode } from "@/lib/programmatic/weekend/types";
@@ -244,10 +245,21 @@ export function Sources({ locale }: { locale: WeekendLocale }) {
 /** Header notice when the weekend contains election day (lib/programmatic/weekend/election-note.ts); null otherwise. */
 export function ElectionNote({ window, locale }: { window: { from: string; to: string }; locale: WeekendLocale | "en" }) {
   const note = electionWeekendNote(window, locale);
-  if (!note) return null;
+  // 28 Nov 2026: the weekend of 12-13 Dec also names La Marató (lib/programmatic/weekend/marato-note.ts), same slot.
+  const marato = maratoWeekendNote(window, locale);
+  if (!note && !marato) return null;
   return (
-    <p className="ci-measure mt-3" data-weekend-election="">
-      {note.text} <Link href={note.href}>{note.linkLabel}</Link>
-    </p>
+    <>
+      {note ? (
+        <p className="ci-measure mt-3" data-weekend-election="">
+          {note.text} <Link href={note.href}>{note.linkLabel}</Link>
+        </p>
+      ) : null}
+      {marato ? (
+        <p className="ci-measure mt-3" data-weekend-marato="">
+          {marato.text} <Link href={marato.href}>{marato.linkLabel}</Link>
+        </p>
+      ) : null}
+    </>
   );
 }

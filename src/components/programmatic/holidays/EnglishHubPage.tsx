@@ -19,6 +19,7 @@ import { REPORT_COPY, reportPath } from "@/lib/programmatic/holidays/report-copy
 import type { SnapshotMunicipality } from "@/lib/programmatic/holidays/types";
 
 import { DateQuestions, GuideLinks, HolidayTable, HubFaq, Sources } from "./parts";
+import { purisimaLine } from "@/lib/content/batch02/purisima-link";
 
 /**
  * `/en/holidays/`: Catalonia's bank holidays for this year and next, and the
@@ -132,6 +133,8 @@ export function EnglishHubPage() {
             . {t.next}
           </p>
           <p>{renderInline(t.easter)}</p>
+          {/* 28 Nov 2026 (audit actions 4-5): the December bridge in the searched words; remove by 10 Dec (lib/content/batch02/purisima-link.ts). */}
+          <p>{renderInline(purisimaLine("en"))}</p>
         </div>
 
         <section className="mt-12" aria-labelledby="ci-hol-dates">

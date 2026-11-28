@@ -505,6 +505,16 @@ export const railStrikeNextBlock = z.object({
 });
 
 /**
+ * "¿Hay huelga mañana en Cataluña?" answered in one line for the day after the
+ * render day (28 Nov 2026), from the strikes in `batch02/strikes.ts`
+ * (`strikeTomorrowLine`). Configuration-free and day-dependent, like
+ * `railStrikeNext`; only the Catalan strikes hub carries it.
+ */
+export const strikeTomorrowBlock = z.object({
+  type: z.literal("strikeTomorrow"),
+});
+
+/**
  * Today's reservoir levels, read from the water agency's open data.
  * Configuration-free: the reading date comes from the data, so the block
  * cannot be left showing a day that has passed.
@@ -664,6 +674,7 @@ export const blockSchema = z.discriminatedUnion("type", [
   shopsSundaysBlock,
   parkingTodayBlock,
   railStrikeNextBlock,
+  strikeTomorrowBlock,
   reservoirLevelsBlock,
   schoolCalendarBlock,
   electionHistoryBlock,

@@ -20,6 +20,7 @@ import {
   STRIKES_SPAIN_VERIFIED,
 } from "./strikes-spain-data";
 import type { L, SpainCallStatus, SpainNotHappening, SpainOpenStrike, SpainStrike } from "./strikes-spain-model";
+import { STRIKE_TOMORROW_ANCHOR } from "./strike-tomorrow-link";
 
 /**
  * "Huelgas en España": the Spain-wide strikes calendar, one evergreen URL in
@@ -367,6 +368,8 @@ interface Wording {
   catalanIntro: string;
   catalanNone: string;
   catalanHub: string;
+  /** 28 Nov 2026: the words before the link to the Catalan hub's "tomorrow" section. */
+  catalanTomorrow: string;
   notHeading: string;
   notId: string;
   notIntro: string;
@@ -471,6 +474,7 @@ const T: Record<Locale, Wording> = {
     catalanIntro: "Convocatòries que només afecten Catalunya, segons el nostre seguiment de les vagues catalanes:",
     catalanNone: "Ara mateix no seguim cap vaga convocada només a Catalunya.",
     catalanHub: "Totes les vagues a Catalunya, amb què funciona a Rodalies, el metro, l'autobús, la sanitat i les escoles",
+    catalanTomorrow: "A Catalunya, al dia:",
     notHeading: "Ajornades, desconvocades o traslladades",
     notId: "no-hi-ha-vaga",
     notIntro: "Convocatòries que es busquen aquests dies i que no tenen cap vaga amb data, segons l'avís dels mateixos convocants.",
@@ -554,6 +558,7 @@ const T: Record<Locale, Wording> = {
     catalanIntro: "Convocatorias que solo afectan a Cataluña, según nuestro seguimiento de las huelgas catalanas:",
     catalanNone: "Ahora mismo no seguimos ninguna huelga convocada solo en Cataluña.",
     catalanHub: "Todas las huelgas en Cataluña, con lo que funciona en Rodalies, el metro, el autobús, la sanidad y los colegios",
+    catalanTomorrow: "En Cataluña, al día:",
     notHeading: "Aplazadas, desconvocadas o trasladadas",
     notId: "no-hay-huelga",
     notIntro: "Convocatorias que se buscan estos días y que no tienen ninguna huelga con fecha, según el aviso de sus propios convocantes.",
@@ -637,6 +642,7 @@ const T: Record<Locale, Wording> = {
     catalanIntro: "Calls that affect Catalonia only, according to our tracking of Catalan strikes:",
     catalanNone: "We are not tracking any strike called in Catalonia only at the moment.",
     catalanHub: "Every strike in Catalonia, with what runs on Rodalies, the metro, buses, health care and schools",
+    catalanTomorrow: "In Catalonia, updated daily:",
     notHeading: "Postponed, called off or moved",
     notId: "not-happening",
     notIntro: "Calls people are searching for these days that have no dated strike, according to the organisers' own notices.",
@@ -1035,6 +1041,10 @@ export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPA
     blocks.push(...paras(t.catalanNone));
   }
   blocks.push(...paras(`${t.catalanHub}: ${b2link("strikes", locale, B2_TITLES.strikes[locale])}.`));
+  // 28 Nov 2026 (audit action 3): the Catalan hub's "tomorrow" answer, linked in the searched words. The anchor is
+  // the other page's question, not a claim about a day (this page never says "tomorrow" itself), and the link is the
+  // hub's plain path, like every other link here.
+  blocks.push(...paras(`${t.catalanTomorrow} [${STRIKE_TOMORROW_ANCHOR[locale]}](${b2href("strikes", locale)})`));
 
   /* Searched for, not happening. */
   if (notHappening.length > 0) {

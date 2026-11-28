@@ -10,6 +10,7 @@ import { HOME_CALCULATORS_COPY, TOP_TOOLS, homeCalculatorLinks, type ToolKey } f
 import { MENU_LABELS, MENU_PATHS } from "@/lib/nav/menu";
 import { getMessages } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
+import { STRIKE_TOMORROW_SHORT, strikeTomorrowHref } from "@/lib/content/batch02/strike-tomorrow-link";
 
 /**
  * Live lines for the homepage top tiles. The "Útil ara mateix" card grid
@@ -76,6 +77,21 @@ export function HomeTopTools({ locale }: { locale: Locale }) {
           // 23 Nov 2026: the next-holiday line links that day's own page; the
           // title keeps the hub link and still covers the rest of the tile.
           const liveHref = live ? holidayLiveHref(locale, todayInCatalonia()) : null;
+          // 28 Nov 2026 (audit action 3): the strikes tile's second link goes to the hub's "¿Hay huelga mañana?" answer.
+          if (key === "strikes") {
+            return (
+              <li key={key}>
+                <div className="ci-home-top-tile is-split">
+                  <Link href={MENU_PATHS[key][locale]} className="ci-home-top-title ci-home-top-cover">
+                    {MENU_LABELS[key][locale]}
+                  </Link>
+                  <Link href={strikeTomorrowHref(locale)} className="ci-home-top-live">
+                    {STRIKE_TOMORROW_SHORT[locale]}
+                  </Link>
+                </div>
+              </li>
+            );
+          }
           if (live && liveHref) {
             return (
               <li key={key}>

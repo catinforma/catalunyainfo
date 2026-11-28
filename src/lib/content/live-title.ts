@@ -9,6 +9,7 @@ import { liveTodayDescription, liveTodayTitle } from "@/lib/content/holidays/tod
 import { liveSpainSchoolDescription, liveSpainSchoolTitle, spainSchoolRegionOf } from "@/lib/content/school-spain/live";
 import { liveShopsDescription, liveShopsTitle } from "@/lib/content/batch02/shops-snippet";
 import { livePostalDescription, livePostalTitle } from "@/lib/content/batch02/postal-snippet";
+import { liveStrikesDescription } from "@/lib/content/batch02/strikes";
 
 /**
  * A page title computed at render time, for pages whose answer is a live
@@ -57,6 +58,9 @@ export function liveEntryDescription(body: Body, locale: Locale, key?: string | 
   if (spain) return liveSpainSchoolDescription(spain, todayInCatalonia(), locale);
   // 27 Nov 2026: the shops guide's descriptions drop polling day from 30 Nov (batch02/shops-snippet.ts).
   if (body.some((block) => block.type === "shopsToday")) return liveShopsDescription(locale);
+  // 28 Nov 2026 (audit action 3): the strikes hub's description is read from the render day, so a strike drops
+  // out of it the day after its last day without waiting for a re-read (it said "SMU del 16 al 27" on the 28th).
+  if (body.some((block) => block.type === "strikeTomorrow")) return liveStrikesDescription(locale, todayInCatalonia());
   return livePostalDescription(body, locale, key);
 }
 

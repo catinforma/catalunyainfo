@@ -953,7 +953,8 @@ test("24 Nov 2026: the numbered school order, the students' strike of the 26th a
     // On the page: an H2 with a stable anchor, right after the lead blocks, and one list item per day.
     const blocks = buildStrikesBody(locale, "2026-11-24") as { type: string; id?: string; items?: string[] }[];
     const at = blocks.findIndex((b) => b.type === "heading" && b.id === "dia-a-dia");
-    assert.ok(at > 0 && at < 8, `${locale}: the day-by-day section sits near the top (${at})`);
+    // 28 Nov 2026: +2 blocks above it (the "tomorrow" H2 and its day-dependent line, audit action 3).
+    assert.ok(at > 0 && at < 10, `${locale}: the day-by-day section sits near the top (${at})`);
     assert.equal(blocks[at + 2]!.items?.length, 4, locale);
     // A day with a transport strike says so first (a made-up entry on the 25th).
     const rail: Strike = { ...STRIKES.find((s) => s.affects.includes("rodalies"))!, id: "test-rail", dates: ["2026-11-25"], openEnded: false } as Strike;

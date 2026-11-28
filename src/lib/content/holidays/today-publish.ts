@@ -21,6 +21,7 @@ import { weekdayDate } from "./today-answer";
 import { COPY as CALENDAR_COPY } from "./copy";
 import { LOCAL_SOURCE } from "./local";
 import { BARCELONA_LOCAL } from "./payload";
+import { PURISIMA_LINK_FROM, PURISIMA_LINK_UNTIL, purisimaLine } from "@/lib/content/batch02/purisima-link";
 
 /**
  * "Is today a public holiday in Catalonia?"
@@ -216,6 +217,14 @@ export function buildBody(locale: Locale): Block[] {
   // and says how the box works.
   blocks.push({ type: "holidayToday" });
   for (const text of copy.lead) blocks.push({ type: "paragraph", text });
+  // 28 Nov 2026 (audit actions 4-5): the December bridge in the searched words, shown until the 8th
+  // (a dateWindow: the nightly cron re-renders the page, so it closes by itself; batch02/purisima-link.ts).
+  blocks.push({
+    type: "dateWindow",
+    from: PURISIMA_LINK_FROM,
+    until: PURISIMA_LINK_UNTIL,
+    on: [{ type: "paragraph", text: purisimaLine(locale) }],
+  } as Block);
 
   const section = (heading: string, paragraphs: string[]) => {
     blocks.push({ type: "heading", level: 2, text: heading });

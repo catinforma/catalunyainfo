@@ -4,6 +4,7 @@ import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { PlacePhoto } from "@/components/PlacePhoto";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { renderInline } from "@/lib/content/inline";
+import { purisimaLine } from "@/lib/content/batch02/purisima-link";
 import { hubPhoto } from "@/lib/content/place-photos";
 import { getMessages } from "@/lib/i18n";
 import { HUB_VISIBLE, displayName, hubCopy, workCalendarLine } from "@/lib/programmatic/holidays/copy";
@@ -57,6 +58,8 @@ export function HubPage({ locale }: { locale: MuniLocale }) {
             {t.bridges.after}
           </p>
           <p>{renderInline(workCalendarLine(locale))}</p>
+          {/* 28 Nov 2026 (audit actions 4-5): the December bridge in the searched words; remove by 10 Dec (lib/content/batch02/purisima-link.ts). */}
+          <p>{renderInline(purisimaLine(locale))}</p>
           {/* The data report (lib/programmatic/holidays/report.ts), 18 Nov 2026. */}
           <p>
             <Link href={reportPath(locale)}>{REPORT_COPY[locale].hubLink}</Link>
