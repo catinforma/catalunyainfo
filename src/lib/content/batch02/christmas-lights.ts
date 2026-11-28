@@ -700,7 +700,7 @@ function faqItems(locale: Locale, facts: Announcements, towns: readonly LightsTo
         return {
           ca: `L'Ajuntament ${of(shown(t), "ca")} va encendre els llums de Nadal el ${s}.`,
           es: `El Ayuntamiento ${of(shown(t), "es")} encendió las luces de Navidad el ${s}.`,
-          en: `${shown(t)} council switched the Christmas lights on on ${s}.`,
+          en: `${shown(t)} council switched on its Christmas lights on ${s}.`,
         }[locale];
       }
       return {

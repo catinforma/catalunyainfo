@@ -67,14 +67,15 @@ test("the lights page and the Christmas hub give the date in title, snippet and 
   for (const article of [CHRISTMAS_LIGHTS, CHRISTMAS_BARCELONA]) assert.doesNotMatch(text(article.editions.ca.blocks as Block[]), /\ba (el )?passeig de Gràcia, entre el carrer de Rosselló/);
 });
 
-test("twenty-three of the 27 towns published their 2026 switch-on on their own sites (read 12, 20, 25 and 27 Nov 2026)", () => {
+test("twenty-four of the 27 towns published their 2026 switch-on on their own sites (read 12, 20, 25, 27 and 28 Nov 2026)", () => {
   const dated = Object.fromEntries(LIGHTS_TOWNS.filter((t) => t.y2026).map((t) => [t.key, `${t.y2026!.date} ${t.y2026!.time ?? "-"} ${t.y2026!.place ?? "-"}`]));
   assert.deepEqual(dated, {
     terrassa: "2026-11-28 18:00 Raval de Montserrat",
     badalona: "2026-11-20 18:00 -",
     // Rubí: the programme note of 18 Nov gave the time and the place (the 20 Oct note had only the day).
     rubi: "2026-11-27 18:00 plaça de Pere Aguilera",
-    igualada: "2026-11-27 - plaça de l'Ajuntament",
+    // 28 Nov 2026: Igualada's note of 18 Nov gives the start (20 h).
+    igualada: "2026-11-27 20:00 plaça de l'Ajuntament",
     // 20 Nov 2026 (each council's own page or document, the sentence grepped).
     girona: "2026-11-27 - plaça de Catalunya",
     olot: "2026-11-28 18:30 plaça Major",
@@ -97,12 +98,14 @@ test("twenty-three of the 27 towns published their 2026 switch-on on their own s
     tarragona: "2026-12-03 18:30 plaça de la Font",
     lleida: "2026-11-27 18:30 plaça de la Paeria",
     sitges: "2026-11-27 17:30 Cap de la Vila",
+    // 28 Nov 2026: Blanes published on the evening itself (two notes of 27 Nov); the council names no place for the switch-on.
+    blanes: "2026-11-27 18:00 -",
   });
   assert.equal(LIGHTS_TOWNS.length, 27);
   for (const t of LIGHTS_TOWNS) assert.deepEqual(switchOnProblems(t, 2026), [], t.key);
-  assert.equal(LIGHTS_TOWNS_AS_OF, "2026-11-27");
-  // The ones with no 2026 switch-on on their news pages or agendas on 27 Nov.
-  for (const key of ["blanes", "cornella", "vilanova", "santa-coloma"]) assert.equal(LIGHTS_TOWNS.find((t) => t.key === key)?.y2026, null, key);
+  assert.equal(LIGHTS_TOWNS_AS_OF, "2026-11-28");
+  // The ones with no 2026 switch-on on their news pages on 28 Nov.
+  for (const key of ["cornella", "vilanova", "santa-coloma"]) assert.equal(LIGHTS_TOWNS.find((t) => t.key === key)?.y2026, null, key);
   // Only Santa Coloma's site (403) could not be read: it keeps its last reading, printed under the table.
   assert.deepEqual(LIGHTS_TOWNS_NOT_REREAD.map((u) => `${u.key} ${u.read}`), ["santa-coloma 2026-11-04"]);
   for (const u of LIGHTS_TOWNS_NOT_REREAD) assert.equal(LIGHTS_TOWNS.find((t) => t.key === u.key)?.y2026, null, u.key);
@@ -128,16 +131,16 @@ test("Sant Boi and Cerdanyola (two of the 30 largest towns) are in the table wit
   for (const locale of LOCALES) assert.match(lightsEdition(locale, PRE).excerpt, new RegExp(`\\b${LIGHTS_TOWNS.length}\\b`), `${locale}: the excerpt counts the towns`);
 });
 
-test("the lead gives the count and the span of dates, not twenty-three names; the table keeps every town", () => {
+test("the lead gives the count and the span of dates, not twenty-four names; the table keeps every town", () => {
   const dated = announcedTowns();
   const first = dated[0]!;
   const last = dated[dated.length - 1]!;
   assert.equal(first.key, "badalona");
   assert.equal(last.key, "tortosa");
   const lead: Record<Locale, RegExp> = {
-    ca: /23 dels 27 municipis d'aquesta guia ja han publicat la data del 2026: de Badalona \(20 de novembre\) a Tortosa \(4 de desembre\)/,
-    es: /23 de los 27 municipios de esta guía ya han publicado la fecha de 2026: de Badalona \(20 de noviembre\) a Tortosa \(4 de diciembre\)/,
-    en: /23 of the 27 towns in this guide have already published their 2026 date: from Badalona \(20 November\) to Tortosa \(4 December\)/,
+    ca: /24 dels 27 municipis d'aquesta guia ja han publicat la data del 2026: de Badalona \(20 de novembre\) a Tortosa \(4 de desembre\)/,
+    es: /24 de los 27 municipios de esta guía ya han publicado la fecha de 2026: de Badalona \(20 de noviembre\) a Tortosa \(4 de diciembre\)/,
+    en: /24 of the 27 towns in this guide have already published their 2026 date: from Badalona \(20 November\) to Tortosa \(4 December\)/,
   };
   for (const locale of LOCALES) {
     const blocks = lightsEdition(locale, PRE).blocks as Block[];
@@ -149,7 +152,7 @@ test("the lead gives the count and the span of dates, not twenty-three names; th
 });
 
 test("FAQ: the towns people search have their own question; a day before the reading date is told in the past tense", () => {
-  const past: Record<Locale, RegExp> = { ca: /va encendre els llums de Nadal el/, es: /encendió las luces de Navidad el/, en: /switched the Christmas lights on on/ };
+  const past: Record<Locale, RegExp> = { ca: /va encendre els llums de Nadal el/, es: /encendió las luces de Navidad el/, en: /switched on its Christmas lights on/ };
   const future: Record<Locale, RegExp> = { ca: /l'ha anunciada per al/, es: /lo ha anunciado para el/, en: /has announced it for/ };
   const asked: Record<Locale, RegExp[]> = {
     ca: [/de l'Hospitalet 2026\?$/, /de Terrassa 2026\?$/, /del Prat 2026\?$/, /de Cornellà de Llobregat 2026\?$/, /de Santa Coloma 2026\?$/, /de Manresa 2026\?$/],
@@ -229,7 +232,7 @@ test("after the switch: Barcelona's lead, snippet, switch-on section and FAQ are
     es: /^¿Cuándo fue el encendido de luces de Navidad de Barcelona 2026\?/,
     en: /^When were Barcelona's Christmas lights switched on in 2026\?/,
   };
-  const wentOn: Record<Locale, RegExp> = { ca: /va encendre els llums de Nadal el/, es: /encendió las luces de Navidad el/, en: /switched the Christmas lights on on/ };
+  const wentOn: Record<Locale, RegExp> = { ca: /va encendre els llums de Nadal el/, es: /encendió las luces de Navidad el/, en: /switched on its Christmas lights on/ };
   for (const now of [POST, LATER]) {
     for (const locale of LOCALES) {
       const e = lightsEdition(locale, now);
@@ -249,10 +252,12 @@ test("after the switch: Barcelona's lead, snippet, switch-on section and FAQ are
   }
 });
 
-test("towns: a 26 Nov row (L'Hospitalet, Reus) is past on 27 Nov; a 27 Nov row only from 28 Nov", () => {
+// 28 Nov 2026: with LIGHTS_TOWNS_AS_OF on 28 Nov, a 27 Nov row is past whatever the clock; a 28 Nov row (Olot, Terrassa) only from 29 Nov.
+test("towns: a 26 Nov row (L'Hospitalet, Reus) is past on 27 Nov; a row of the reading day only from the next day", () => {
   assert.equal(isHeld({ date: "2026-11-26" }, POST), true);
-  assert.equal(isHeld({ date: "2026-11-27" }, POST), false);
-  assert.equal(isHeld({ date: "2026-11-27" }, LATER), true);
+  assert.equal(isHeld({ date: "2026-11-27" }, POST), true, "before the reading date");
+  assert.equal(isHeld({ date: LIGHTS_TOWNS_AS_OF }, LATER), false);
+  assert.equal(isHeld({ date: LIGHTS_TOWNS_AS_OF }, new Date("2026-11-29T00:00:00+01:00")), true);
 });
 
 /**
