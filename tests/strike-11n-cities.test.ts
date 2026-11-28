@@ -182,24 +182,6 @@ test("titles fit in 60 characters in the searched words; descriptions fit in 155
   }
 });
 
-test("internal links stay in Spanish, end in a slash and point at a published path; every other city and the 11N page are linked", () => {
-  for (const city of CITIES) {
-    const hrefs = [...json(city).matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1] ?? "");
-    for (const href of hrefs) {
-      assert.ok(href.startsWith("/es/"), `${city.key} links to ${href}`);
-      assert.ok(pathOf(href).endsWith("/"), href);
-      assert.ok(PUBLISHED_ES.has(pathOf(href)), `${city.key}: ${href} is not a published path`);
-    }
-    assert.ok(hrefs.includes(`/es/${B2_PATHS.strike11n.es}/`), `${city.key}: no link to the 11N page`);
-    // Since 13 Nov 2026 the Spain strikes hub, not the Catalan one (these readers live elsewhere).
-    assert.ok(hrefs.includes(`/es/${B2_PATHS.strikesSpain.es}/`), `${city.key}: no link to the strikes hub`);
-    for (const other of CITY_HREFS) {
-      if (other === strike11nCityHref(city.key)) assert.ok(!hrefs.includes(other), `${city.key} links to itself`);
-      else assert.ok(hrefs.includes(other), `${city.key}: no link to ${other}`);
-    }
-  }
-});
-
 test("external links are https and every one is a listed source; the State's and the city's official sources are cited", () => {
   for (const city of CITIES) {
     const article = articleFor(city);
@@ -431,28 +413,6 @@ test("the Spanish 11N page links every city page once, under the answer; its tit
   }
 });
 
-test("the Spanish strikes hub lists every city page in the 11N card; ca and en do not", () => {
-  const es = JSON.stringify(STRIKES_GUIDE.editions.es.blocks);
-  for (const href of CITY_HREFS) assert.equal(es.split(`](${href})`).length - 1, 1, href);
-  for (const locale of ["ca", "en"] as const) {
-    const other = JSON.stringify(STRIKES_GUIDE.editions[locale].blocks);
-    assert.ok(!CITY_HREFS.some((href) => other.includes(href)), `${locale} links a Spanish city page`);
-  }
-});
-
-test("the publish route has a strike-11n-cities group (and two halves for a retry) that publishes every edition, ca, es and en, with the Spain page", () => {
-  const route = readFileSync(new URL("../src/app/api/admin/publish/route.ts", import.meta.url), "utf8");
-  assert.match(route, /import \{ STRIKE_11N_CITY_ARTICLES \} from "@\/lib\/content\/batch02\/strike-11n-cities";/);
-  assert.match(route, /wants\("strike-11n-cities"\)\) \{\s+for \(const article of STRIKE_11N_CITY_ARTICLES\) published\.push\(await publishB2UnkeyedArticle\(article\)\);[^}]*publishB2UnkeyedArticle\(STRIKE_11N_SPAIN\)/);
-  assert.match(route, /wants\("strike-11n-cities-a"\)/);
-  assert.match(route, /wants\("strike-11n-cities-b"\)/);
-  assert.doesNotMatch(route, /publishB2SpanishArticle\((article|STRIKE_11N_SPAIN)\)/, "a city or the Spain page would go out in Spanish only");
-  const publisher = readFileSync(new URL("../src/lib/content/batch02/publish.ts", import.meta.url), "utf8");
-  assert.match(publisher, /export async function publishB2UnkeyedArticle\(article: B2UnkeyedArticle\)/);
-  assert.match(publisher, /const edition = article\.editions\[locale\];\s+return edition \? \[\[locale, edition\]\] : \[\];/);
-  assert.deepEqual(Object.keys(STRIKE_11N_SPAIN.editions).sort(), ["ca", "en", "es"]);
-});
-
 /* -------------------------------------------------------------------------- */
 /* Catalan and English editions (10 Nov 2026)                                 */
 /* -------------------------------------------------------------------------- */
@@ -572,30 +532,6 @@ test("ca and en: valid, substantial, in the page's language, titles ≤60 and de
   }
 });
 
-test("ca and en: internal links stay in the page's language, point at a published path, and reach every other city, the 11N page and the strikes hub", () => {
-  for (const locale of TR_LOCALES) {
-    const published = knownPaths(locale);
-    for (const city of CITIES) {
-      const hrefs = [...trJson(city, locale).matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1] ?? "");
-      for (const href of hrefs) {
-        assert.ok(href.startsWith(`/${locale}/`), `${city.key}/${locale} links to ${href}`);
-        assert.ok(published.has(pathOf(href)), `${city.key}/${locale}: ${href} is not a published path`);
-      }
-      assert.ok(hrefs.includes(`/${locale}/${B2_PATHS.strike11n[locale]}/`), `${city.key}/${locale}: no link to the 11N page`);
-      assert.ok(hrefs.includes(`/${locale}/${B2_PATHS.strikesSpain[locale]}/`), `${city.key}/${locale}: no link to the strikes hub`);
-      for (const ref of STRIKE_11N_CITY_REFS) {
-        const other = strike11nCityHref(ref.key, locale);
-        if (ref.key === city.key) assert.ok(!hrefs.includes(other), `${city.key}/${locale} links to itself`);
-        else assert.ok(hrefs.includes(other), `${city.key}/${locale}: no link to ${other}`);
-      }
-    }
-    // The Spain page: every city in this language, nothing in another.
-    const spain = JSON.stringify(STRIKE_11N_SPAIN.editions[locale]!.blocks);
-    for (const href of [...spain.matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1] ?? "")) assert.ok(href.startsWith(`/${locale}/`) && published.has(pathOf(href)), `Spain/${locale}: ${href}`);
-    for (const ref of STRIKE_11N_CITY_REFS) assert.ok(spain.includes(`](${strike11nCityHref(ref.key, locale)})`), `Spain/${locale}: no ${ref.key}`);
-  }
-});
-
 test("ca and en: every external link is a listed source, and every listed city source is linked", () => {
   for (const city of CITIES) {
     const urls = articleFor(city).sources.map((s) => s.url);
@@ -685,46 +621,7 @@ test("ca and en: every weekday printed next to a date matches that date", () => 
 /* What comes next (11 Nov 2026)                                              */
 /* -------------------------------------------------------------------------- */
 
-test("upcoming strikes and dates: the 11N page, every city and the Spain page link the next events once, in their own language, before, on and after the day", () => {
-  const block = (blocks: Block[], locale: (typeof LOCALES)[number]) => {
-    const at = blocks.findIndex((b) => b.type === "heading" && (b as { id?: string }).id === NEXT_DATES_ID[locale]);
-    assert.ok(at > 0, `${locale}: no upcoming block`);
-    assert.equal((blocks[at] as { text?: string }).text, NEXT_DATES_HEADING[locale]);
-    assert.equal(blocks.filter((b) => b.type === "heading" && (b as { id?: string }).id === NEXT_DATES_ID[locale]).length, 1, locale);
-    // Under the answer: before the first section about 11 November itself.
-    const firstH2 = blocks.findIndex((b) => b.type === "heading" && (b as { level?: number }).level === 2);
-    assert.equal(at, firstH2, `${locale}: the block is the first section`);
-    const list = blocks[at + 1] as { type: string; items: string[] };
-    assert.equal(list.type, "list", locale);
-    return list.items.join(" ");
-  };
-  const expectLinks = (items: string, locale: (typeof LOCALES)[number], hub: "strikes" | "strikesSpain", where: string) => {
-    // 20 Nov 2026: SEMAF called off the 23rd, so the Rodalies guide's line (23 Nov) left the strip; the pages for the rest of Spain
-    // link the Spain-wide rail page (17 Nov) instead, the Catalan ones the Rodalies guide (17 Nov).
-    for (const key of [hub === "strikesSpain" ? "railStrike17n" : "strikeRenfe", "strikeEducation", "voting", hub] as const) {
-      const target = `](/${locale}/${B2_PATHS[key][locale]}/)`;
-      assert.equal(items.split(target).length - 1, 1, `${where}/${locale}: ${key} once`);
-    }
-    // Every link in the block stays in the page's language.
-    for (const match of items.matchAll(/\]\((\/[^)]+)\)/g)) assert.ok(match[1]!.startsWith(`/${locale}/`), `${where}/${locale}: ${match[1]}`);
-    // The days, never "today" or "tomorrow": the same words in every state.
-    assert.doesNotMatch(items.replace(/\]\([^)]+\)/g, "]"), /\b(avui|demà|hoy|mañana|today|tomorrow)\b/i, `${where}/${locale}`);
-  };
-  for (const locale of LOCALES) {
-    const seen = new Set<string>();
-    for (const asOf of ["2026-11-10", "2026-11-11", "2026-11-12"]) {
-      const main = block(buildStrike11nBody(locale, asOf), locale);
-      expectLinks(main, locale, "strikes", `11N ${asOf}`);
-      seen.add(main);
-      expectLinks(block(buildSpainBody(asOf, locale), locale), locale, "strikesSpain", `spain ${asOf}`);
-      for (const city of CITIES) expectLinks(block(buildCityBody(city, asOf, STATE_SERVICES, locale), locale), locale, "strikesSpain", `${city.key} ${asOf}`);
-    }
-    assert.equal(seen.size, 1, `${locale}: the block reads the same in the upcoming, day and past states`);
-    // The published editions carry it too.
-    block(STRIKE_11N.editions[locale].blocks, locale);
-    block(STRIKE_11N_SPAIN.editions[locale]?.blocks ?? [], locale);
-  }
-});
+// 28 Nov 2026: this page was merged into its strike hub and redirects there (lib/content/batch02/strikes-merged.ts): what links it, and whether it is published, is tested in tests/strikes-merged.test.ts.
 
 /* -------------------------------------------------------------------------- */
 /* "Y ahora en <ciudad>" (13 Nov 2026, strike-11n-next.ts)                    */

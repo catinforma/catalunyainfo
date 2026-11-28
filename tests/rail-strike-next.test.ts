@@ -186,8 +186,8 @@ test("guide: while no rail strike is to come, the lead of the last strike stays,
     assert.equal(list.items.length, past.length, locale);
     past.forEach((strike, i) => assert.ok(list.items[i]!.includes(strike.days[locale].charAt(0).toUpperCase() + strike.days[locale].slice(1)), `${locale}: ${strike.id}`));
     assert.ok(past.length >= 4, "29 Oct, 30 Oct, 10 Nov, 17 Nov");
-    // The 17 Nov strike links its own page; the called-off ones are named with the Spain calendar linked.
-    assert.ok(JSON.stringify(blocks).includes(`](/${locale}/${B2_PATHS.railStrike17n[locale]}/)`), locale);
+    // 28 Nov 2026: the 17 Nov strike's page was merged into the Spain hub: never linked. The called-off ones are named with the Spain calendar linked.
+    assert.ok(!JSON.stringify(blocks).includes(`](/${locale}/${B2_PATHS.railStrike17n[locale]}/)`), locale);
     assert.ok(railCalledOff(locale).length >= 3);
     for (const title of railCalledOff(locale)) assert.ok(text(blocks).includes(title), `${locale}: ${title}`);
     // The FAQ opens with the date-stamped answer ("A 25 de novembre": the last re-read, STRIKES_VERIFIED), never "hoy".

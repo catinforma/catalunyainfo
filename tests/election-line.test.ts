@@ -41,9 +41,10 @@ test("date guard: remove the election line and its two call sites from 8 Dec 202
 });
 
 test("scope: strike pages and the December bridge guide, not the shops guide nor the 11N Spain pages", () => {
-  assert.equal(electionLineScope({ href: b2href("strike26n", "es") }), "strike");
-  assert.equal(electionLineScope({ href: "/es/guias/huelga-26-noviembre/" }), "strike");
-  assert.equal(electionLineScope({ href: "/ca/guies/vaga-26-novembre/" }), "strike");
+  // 28 Nov 2026: the 26N day page was merged into the Catalonia hub and redirects there: no line of its own.
+  assert.equal(electionLineScope({ href: "/es/guias/huelga-26-noviembre/" }), null);
+  assert.equal(electionLineScope({ href: "/ca/guies/vaga-26-novembre/" }), null);
+  assert.equal(electionLineScope({ href: b2href("strikesSpain", "es") }), "strike");
   assert.equal(electionLineScope({ href: "/es/guias/huelga-hoy-cataluna/" }), "strike");
   assert.equal(electionLineScope({ href: b2href("strikes", "en") }), "strike");
   assert.equal(electionLineScope({ href: "/es/guias/puente-diciembre-cataluna/" }), "holiday");
@@ -107,7 +108,7 @@ test("the shops anchor is the id of the shops guide's own Sunday 29 heading", ()
 test("from the close of the polls to 7 Dec: results by town and the election-night guide; nothing from 8 Dec", () => {
   for (const now of [COUNT, AFTER]) {
     for (const locale of LOCALES) {
-      const line = entryElectionLine({ href: b2href("strike26n", locale), locale }, now)!;
+      const line = entryElectionLine({ href: b2href("strikesSpain", locale), locale }, now)!;
       assert.doesNotMatch(line.text, /9[.:]00/);
       assert.deepEqual(
         line.links.map((l) => l.href),

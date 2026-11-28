@@ -5,11 +5,11 @@ import type { Locale } from "@/lib/i18n/config";
 import { dateYear, dayDate, range, span } from "./festive";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
 
-import { B2_PATHS, B2_TITLES, RELATED_HEADING, b2href, b2link, callout, faq, lead, list, paras, table, verifiedLine, type B2Article, type B2Key, type B2Source } from "./shared";
-import { CITY_HERO } from "./strike-11n-cities";
+import { B2_PATHS, B2_TITLES, PAST_STRIKES_ID, RELATED_HEADING, b2href, b2link, callout, faq, isMergedB2, lead, list, paras, table, verifiedLine, type B2Article, type B2Key, type B2Source } from "./shared";
+import { CITY_HERO, localizeCity } from "./strike-11n-cities";
+import { CITIES } from "./strike-11n-cities-data";
 import { sourcesCheckedLine } from "./strike-citable";
-import { STRIKE_11N_SPAIN } from "./strike-11n-spain";
-import { RENFE_STANDING_ANCHOR, STRIKES, STRIKE_DAY_PAGES, andList, isUpcoming as isCatalanUpcoming, spanStart, strikeDayNote, strikeDayPagesLine, strikeDays as catalanDays, strikesOnDay, type Strike } from "./strikes";
+import { RENFE_STANDING_ANCHOR, STRIKES, STRIKE_DAY_PAGES, andList, officialSource, isUpcoming as isCatalanUpcoming, spanStart, strikeDayNote, strikeDayPagesLine, strikeDays as catalanDays, strikesOnDay, type Strike } from "./strikes";
 import {
   SPAIN_FRAMEWORK_SOURCES,
   SPAIN_NOT_HAPPENING,
@@ -686,14 +686,6 @@ const T: Record<Locale, Wording> = {
   },
 };
 
-/**
- * The Spanish-only page about the general strike in the rest of Spain
- * (`strike-11n-spain.ts`): linked from the Spanish edition only, since it has
- * no Catalan or English edition.
- */
-const SPANISH_ONLY_GUIDES: Record<string, string> = {
-  "huelga-general-2026-11-11": `[La huelga general en el resto de España, ciudad por ciudad](/es/${STRIKE_11N_SPAIN.editions.es.path}/)`,
-};
 
 /** 17 Nov 2026: a one-day page (19 or 20 Nov) is linked from an entry's section only until its day has passed. */
 function dayPageOver(key: B2Key, asOf: string): boolean {
@@ -715,14 +707,13 @@ const NOT_THE_STRIKE: readonly B2Key[] = ["strikes", "postalVote"];
 
 export function recentGuideLinks(strike: SpainStrike, locale: Locale): string[] {
   return (strike.guides ?? [])
-    .filter((key) => !NOT_THE_STRIKE.includes(key) && !isLowDemandPath(b2href(key, locale)))
+    // 28 Nov 2026: nor a page merged into a hub (MERGED_INTO): its facts are in the past-strikes table.
+    .filter((key) => !NOT_THE_STRIKE.includes(key) && !isMergedB2(key) && !isLowDemandPath(b2href(key, locale)))
     .map((key: B2Key) => b2link(key, locale, B2_TITLES[key][locale]));
 }
 
 function guideLinks(strike: SpainStrike, locale: Locale, asOf: string): string[] {
-  const own = (strike.guides ?? []).filter((key) => !dayPageOver(key, asOf)).map((key: B2Key) => b2link(key, locale, B2_TITLES[key][locale]));
-  const extra = locale === "es" ? SPANISH_ONLY_GUIDES[strike.id] : undefined;
-  return extra ? [...own, extra] : own;
+  return (strike.guides ?? []).filter((key) => !dayPageOver(key, asOf) && !isMergedB2(key)).map((key: B2Key) => b2link(key, locale, B2_TITLES[key][locale]));
 }
 
 /** The detail id of the doctors' entry in SPAIN_NOT_HAPPENING, which also feeds a FAQ answer. */
@@ -831,6 +822,111 @@ function weekInWords(locale: Locale, asOf: string, strikes: SpainStrike[]): stri
   return parts.join("; ");
 }
 
+/* -------------------------------------------------------------------------- */
+/* Past strikes (28 Nov 2026)                                                 */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Every strike whose last day is before the week of `asOf` (the calendar keeps the others), newest first, with no limit: the
+ * section is permanent. Every cell is read from the entry (days, title, `calledBy`, `scope`, `minimumServices.short`, one of its
+ * own sources: the first published by a government or an official gazette when it has one). The 11N general strike city by
+ * city is read from strike-11n-cities-data.ts (`msSummary`, the order it cites). No fact is added here.
+ */
+const PAST: Record<Locale, {
+  heading: string;
+  intro: string;
+  caption: string;
+  headers: readonly string[];
+  citiesHeading: string;
+  citiesIntro: string;
+  citiesCaption: string;
+  citiesHeaders: readonly string[];
+  noOrder: string;
+}> = {
+  ca: {
+    heading: "Vagues anteriors a Espanya",
+    intro: "Les vagues d'àmbit estatal que ja han passat: qui les convocava, a qui afectaven i els serveis mínims que s'hi van fixar.",
+    caption: "Vagues anteriors a Espanya: dies, convocatòria, àmbit, serveis mínims i font",
+    headers: ["Dies", "Vaga", "Convocatòria", "Àmbit", "Serveis mínims", "Font"],
+    citiesHeading: "Vaga general de l'11 de novembre de 2026, ciutat per ciutat",
+    citiesIntro: "Els serveis mínims que va fixar cada comunitat autònoma, amb l'ordre o l'avís on es van publicar.",
+    citiesCaption: "Vaga general de l'11 de novembre de 2026: serveis mínims a cada ciutat",
+    citiesHeaders: ["Ciutat", "Serveis mínims", "Font"],
+    noOrder: "Cap ordre publicada quan es va consultar",
+  },
+  es: {
+    heading: "Huelgas anteriores en España",
+    intro: "Las huelgas de ámbito estatal que ya han pasado: quién las convocaba, a quién afectaban y los servicios mínimos que se fijaron.",
+    caption: "Huelgas anteriores en España: días, convocatoria, ámbito, servicios mínimos y fuente",
+    headers: ["Días", "Huelga", "Convoca", "Ámbito", "Servicios mínimos", "Fuente"],
+    citiesHeading: "Huelga general del 11 de noviembre de 2026, ciudad por ciudad",
+    citiesIntro: "Los servicios mínimos que fijó cada comunidad autónoma, con la orden o el aviso donde se publicaron.",
+    citiesCaption: "Huelga general del 11 de noviembre de 2026: servicios mínimos en cada ciudad",
+    citiesHeaders: ["Ciudad", "Servicios mínimos", "Fuente"],
+    noOrder: "Ninguna orden publicada cuando se consultó",
+  },
+  en: {
+    heading: "Past strikes in Spain",
+    intro: "Spain-wide strikes that are over: who called them, who they covered and the minimum services that were set.",
+    caption: "Past strikes in Spain: days, who called them, scope, minimum services and source",
+    headers: ["Days", "Strike", "Called by", "Who it covered", "Minimum services", "Source"],
+    citiesHeading: "General strike on 11 November 2026, city by city",
+    citiesIntro: "The minimum services each regional government set, with the order or notice they were published in.",
+    citiesCaption: "General strike on 11 November 2026: minimum services in each city",
+    citiesHeaders: ["City", "Minimum services", "Source"],
+    noOrder: "No order published when checked",
+  },
+};
+
+/** Strikes whose last day is before the week of `asOf`, latest first: the past-strikes table (recentSpainStrikes, unlimited). */
+export function pastSpainStrikes(asOf: string = STRIKES_SPAIN_AS_OF, strikes: SpainStrike[] = SPAIN_STRIKES): SpainStrike[] {
+  const { from } = weekOf(asOf);
+  return strikes.filter((strike) => lastDay(strike) < from).sort((a, b) => lastDay(b).localeCompare(lastDay(a)));
+}
+
+/** "[label](url)" -> "label": the source has its own column. */
+const unlink = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+/** The first sentence only (the cell stays compact; the rest is on the organisers' and the Ministry's pages the row cites). */
+const firstSentence = (text: string) => text.split(/(?<=[.»])\s+(?=[A-ZÁÉÍÓÚÀÈÒÇ«])/)[0] ?? text;
+const sourceLink = (source: { url: string; name: string; publisher?: string | null } | undefined | null) => (source ? `[${source.publisher || source.name}](${source.url})` : "");
+
+export function pastSpainRows(locale: Locale, asOf: string = STRIKES_SPAIN_AS_OF, strikes: SpainStrike[] = SPAIN_STRIKES, verified?: string): string[][] {
+  const reviewed = spainCheckedOn(asOf, verified);
+  return pastSpainStrikes(asOf, strikes).map((strike) => {
+    const more = recentGuideLinks(strike, locale);
+    return [
+      cap(spainDays(strike.dates, locale)),
+      `${cap(strike.title[locale])}${more.length ? ` (${more.join(" · ")})` : ""}`,
+      firstSentence(unlink(fill(strike.calledBy, locale, reviewed))),
+      firstSentence(unlink(fill(strike.scope, locale, reviewed))),
+      cap(strike.minimumServices.short[locale]),
+      sourceLink(officialSource(strike.sources)),
+    ];
+  });
+}
+
+export function pastCityRows(locale: Locale): string[][] {
+  return CITIES.map((city) => {
+    const local = localizeCity(city, locale);
+    const source = city.services.find((service) => service.status === "published" && service.source)?.source ?? city.sources[0];
+    return [local.name, local.msSummary ? cap(unlink(local.msSummary)) : PAST[locale].noOrder, sourceLink(source)];
+  });
+}
+
+export function pastStrikesBlocks(locale: Locale, asOf: string = STRIKES_SPAIN_AS_OF, strikes: SpainStrike[] = SPAIN_STRIKES, verified?: string): Block[] {
+  const p = PAST[locale];
+  const rows = pastSpainRows(locale, asOf, strikes, verified);
+  if (rows.length === 0) return [];
+  return [
+    heading(2, p.heading, PAST_STRIKES_ID[locale]),
+    ...paras(p.intro),
+    table(p.caption, [...p.headers], rows),
+    heading(3, p.citiesHeading),
+    ...paras(p.citiesIntro),
+    table(p.citiesCaption, [...p.citiesHeaders], pastCityRows(locale)),
+  ];
+}
+
 export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPAIN_AS_OF, input: StrikesSpainInput = {}): Block[] {
   const strikes = input.strikes ?? SPAIN_STRIKES;
   const open = input.open ?? SPAIN_OPEN_STRIKES;
@@ -844,7 +940,6 @@ export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPA
   const listed = listedSpainStrikes(asOf, strikes);
   const thisWeek = listed.filter((strike) => strike.dates.some((iso) => week.days.includes(iso)));
   const later = listed.filter((strike) => (strike.dates[0] ?? "") > week.to);
-  const recent = recentSpainStrikes(asOf, strikes);
   const catalan = catalanOnlyStrikes(asOf, strikes, input.catalan ?? STRIKES);
   const text = (value: L) => fill(value, locale, reviewed);
 
@@ -931,7 +1026,7 @@ export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPA
       list(
         ...catalan.map((strike) => {
           const title = strike.guide ? B2_TITLES[strike.guide][locale] : "";
-          const guide = strike.guide ? ` ${b2link(strike.guide, locale, title)}${/[?!]$/.test(title) ? "" : "."}` : "";
+          const guide = strike.guide && !isMergedB2(strike.guide) ? ` ${b2link(strike.guide, locale, title)}${/[?!]$/.test(title) ? "" : "."}` : "";
           return `**${cap(catalanDays(strike, locale))}:** ${strike.title[locale]}.${guide}`;
         }),
       ),
@@ -948,19 +1043,9 @@ export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPA
     blocks.push(list(...notHappening.map((item) => `**${item.title[locale]}.** ${text(item.text)}`)));
   }
 
-  /* Recent strikes. */
-  if (recent.length > 0) {
-    blocks.push(heading(2, t.recentHeading, t.recentId));
-    blocks.push(...paras(t.recentIntro));
-    blocks.push(
-      list(
-        ...recent.map((strike) => {
-          const more = recentGuideLinks(strike, locale);
-          return `**${cap(spainDays(strike.dates, locale))}: ${strike.title[locale]}.** ${text(strike.scope)} ${text(strike.minimumServices.text)}${more.length ? ` ${t.recentMore} ${more.join(" · ")}.` : ""}`;
-        }),
-      ),
-    );
-  }
+  /* Past strikes. 28 Nov 2026: the "recent" list (the last eight) became a permanent table with every past strike, one compact
+     row each, and the 11N general strike city by city: the strike pages merged into this hub link it (PAST_STRIKES_ID). */
+  blocks.push(...pastStrikesBlocks(locale, asOf, strikes, input.verified));
 
   /* How minimum services are set: the BOE only. */
   blocks.push(heading(2, t.lawHeading, t.lawId));
@@ -1039,7 +1124,8 @@ export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPA
   return blocks;
 }
 
-const RELATED: B2Key[] = ["strike11n", "strikes", "strikeRenfe", "strikeEducation"];
+// 28 Nov 2026: the 11N and education pages were merged into the hubs (MERGED_INTO); b2Related-style lists drop them.
+const RELATED: B2Key[] = ["strikes", "strikeRenfe"];
 
 /* -------------------------------------------------------------------------- */
 /* Sources                                                                    */
@@ -1055,7 +1141,12 @@ export function strikesSpainSources(asOf: string = STRIKES_SPAIN_AS_OF, input: S
     seen.add(source.url);
     all.push({ name: source.name, url: source.url, publisher: source.publisher });
   };
-  for (const strike of [...listedSpainStrikes(asOf, strikes), ...recentSpainStrikes(asOf, strikes)]) strike.sources.forEach(add);
+  for (const strike of [...listedSpainStrikes(asOf, strikes), ...pastSpainStrikes(asOf, strikes)]) strike.sources.forEach(add);
+  // 28 Nov 2026: the past-strikes section's 11N city table cites each city's order (pastCityRows).
+  for (const city of CITIES) {
+    const source = city.services.find((service) => service.status === "published" && service.source)?.source ?? city.sources[0];
+    if (source) add(source);
+  }
   for (const strike of input.open ?? SPAIN_OPEN_STRIKES) strike.sources.forEach(add);
   for (const item of input.notHappening ?? SPAIN_NOT_HAPPENING) item.sources.forEach(add);
   SPAIN_FRAMEWORK_SOURCES.forEach(add);

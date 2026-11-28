@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { B2_PATHS, b2href, type B2Key } from "../src/lib/content/batch02/shared.ts";
+import { B2_PATHS, b2href, isMergedB2, type B2Key } from "../src/lib/content/batch02/shared.ts";
 import { STRIKE_11N_CITY_REFS, strike11nCityHref } from "../src/lib/content/batch02/strike-11n-city-paths.ts";
 import { isStrikePath, relatedFillAllowed } from "../src/lib/content/related-filter.ts";
 import { CATALONIA_STRIKE_KEYS, SPAIN_STRIKE_KEYS } from "../src/lib/engagement/next-step.ts";
@@ -20,7 +20,8 @@ test("every strike page of the registry, and every 11N city page, is told by its
   for (const locale of LOCALES) {
     for (const key of Object.keys(B2_PATHS) as B2Key[]) {
       const href = b2href(key, locale);
-      assert.equal(isStrikePath(href), STRIKE_KEYS.includes(key), `${key}/${locale}: ${href}`);
+      // 28 Nov 2026: a key merged into a strike hub links that hub (MERGED_INTO).
+      assert.equal(isStrikePath(href), STRIKE_KEYS.includes(key) || isMergedB2(key), `${key}/${locale}: ${href}`);
     }
     for (const ref of STRIKE_11N_CITY_REFS) assert.ok(isStrikePath(strike11nCityHref(ref.key, locale)), `11N ${ref.key}/${locale}`);
   }

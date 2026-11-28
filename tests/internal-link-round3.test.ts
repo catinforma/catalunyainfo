@@ -1,3 +1,4 @@
+import { isRedirectSource } from "../src/lib/seo/redirected.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -115,29 +116,30 @@ test("income tax guide: the savings-scale section links the Treasury bills calcu
   }
 });
 
-test("Spain strikes hub: each recent strike links its own guides, day pages included, same language and indexable", () => {
+test("Spain strikes hub: the past-strikes table links each strike's own live guide, same language and indexable; never a merged page (28 Nov 2026)", () => {
   const STRIKE_GUIDE = { ca: "/ca/guies/", es: "/es/guias/", en: "/en/guides/" } as const;
+  const HEADING = { ca: "Vagues anteriors a Espanya", es: "Huelgas anteriores en España", en: "Past strikes in Spain" } as const;
   for (const locale of LOCALES) {
-    const blocks = buildStrikesSpainBody(locale, "2026-11-27") as { type: string; text?: string; items?: string[] }[];
-    const at = blocks.findIndex((b) => b.type === "heading" && b.text === ({ ca: "Vagues recents", es: "Huelgas recientes", en: "Recent strikes" } as const)[locale]);
-    assert.ok(at >= 0, `${locale}: no recent heading`);
-    const listBlock = blocks.slice(at).find((b) => b.type === "list")!;
-    const json = JSON.stringify(listBlock);
-    // The 19 Nov day page (rail strike entry) is linked once its day has passed.
-    assert.equal(linksTo(json, b2href("strike19n", locale)), 1, `${locale}: 19N day page`);
-    assert.equal(linksTo(json, b2href("strikes", locale)), 0, `${locale}: standing page in recent`);
+    const blocks = buildStrikesSpainBody(locale, "2026-11-27") as { type: string; text?: string; rows?: string[][] }[];
+    const at = blocks.findIndex((b) => b.type === "heading" && b.text === HEADING[locale]);
+    assert.ok(at >= 0, `${locale}: no past-strikes heading`);
+    const tableBlock = blocks.slice(at).find((b) => b.type === "table")!;
+    const json = JSON.stringify(tableBlock);
+    // The 10 Nov Renfe strike links the standing Renfe guide; the 17N and day pages were merged into this hub.
+    assert.equal(linksTo(json, b2href("strikeRenfe", locale)), 1, `${locale}: Renfe guide`);
+    assert.equal(linksTo(json, b2href("strikes", locale)), 0, `${locale}: standing page in the table`);
     for (const m of json.matchAll(/\]\((\/[^)]+)\)/g)) {
       assert.ok(m[1]!.startsWith(STRIKE_GUIDE[locale]), `${locale}: ${m[1]}`);
       assert.ok(!isLowDemandPath(m[1]!), `${locale}: ${m[1]} noindex`);
+      assert.ok(!isRedirectSource(m[1]!), `${locale}: ${m[1]} redirects`);
     }
   }
-  // A strike with no guide gets no "More details".
+  // A strike with no guide, or only merged ones, gets no link.
   const bare = recentSpainStrikes("2026-11-27").find((s) => !(s.guides ?? []).length)!;
   assert.deepEqual(recentGuideLinks(bare, "es"), []);
-  // 30 Nov: the Correos entry is recent; its 23N day page is linked, the postal-vote guide is not.
+  // 30 Nov: the Correos entry is past; its 23N day page (merged) and the postal-vote guide are not linked.
   const correos = recentSpainStrikes("2026-11-30").find((s) => s.id === "huelga-correos-2026-11-23")!;
-  const links = recentGuideLinks(correos, "es").join(" ");
-  assert.ok(links.includes(b2href("strike23n", "es")) && !links.includes(b2href("postalVote", "es")), links);
+  assert.deepEqual(recentGuideLinks(correos, "es"), []);
 });
 
 test("train day trips table links R2 Sud, R11 and R3 once each (first row that names them); the airport guide links the R2 Nord in English too", () => {

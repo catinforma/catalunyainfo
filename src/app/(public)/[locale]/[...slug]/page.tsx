@@ -59,6 +59,7 @@ import { articleDates } from "@/lib/seo/article-dates";
 import { cropsForUrl } from "@/lib/seo/discover-images";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { isProduction } from "@/lib/site";
+import { isRedirectSource, redirectTarget } from "@/lib/seo/redirected";
 
 /**
  * The single public resolver.
@@ -115,7 +116,8 @@ export async function generateStaticParams() {
     { locale, slug: sectionPath("topics", locale).split("/").filter(Boolean).slice(1) },
   ]);
 
-  const contentParams = (await allIndexablePaths()).map((row) => ({
+  // 28 Nov 2026: never prerender a URL next.config.ts redirects (the strike event pages merged into their hubs).
+  const contentParams = (await allIndexablePaths()).filter((row) => !isRedirectSource(`/${row.locale}/${row.path}/`)).map((row) => ({
     locale: row.locale,
     slug: row.path.split("/").filter(Boolean),
   }));
@@ -286,6 +288,10 @@ export default async function CatchAllPage({
 }) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
+  // 28 Nov 2026: next.config.ts answers these first; should a request ever reach the route
+  // (a cached prerender, a database row still published), it redirects the same way.
+  const merged = redirectTarget(`/${locale}/${slug.join("/")}/`);
+  if (merged) permanentRedirect(merged);
   const t = getMessages(locale);
   const resolution = await resolve(locale, slug);
 

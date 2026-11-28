@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SITE, absoluteUrl, indexingAllowed, siteOrigin } from "@/lib/site";
 import { feedPath, feedTitle } from "@/lib/seo/feed-paths";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
+import { isRedirectSource } from "@/lib/seo/redirected";
 import {
   HTML_LANG,
   LOCALES,
@@ -88,11 +89,12 @@ export function indexableCluster(
   path: string,
   translations: Partial<Record<Locale, string>>,
 ): Partial<Record<Locale, string>> {
-  if (isLowDemandPath(path)) return {};
+  if (isLowDemandPath(path) || isRedirectSource(path)) return {};
   const out: Partial<Record<Locale, string>> = {};
   for (const locale of LOCALES) {
     const href = translations[locale];
-    if (href && !isLowDemandPath(href)) out[locale] = href;
+    // 28 Nov 2026: nor a URL that now redirects (lib/seo/redirected.ts).
+    if (href && !isLowDemandPath(href) && !isRedirectSource(href)) out[locale] = href;
   }
   return out;
 }
@@ -111,12 +113,12 @@ export function indexableSitemapLanguages(
   if (!languages) return languages;
   const kept: Record<string, string> = {};
   for (const [code, href] of Object.entries(languages)) {
-    if (code !== "x-default" && !isLowDemandPath(href)) kept[code] = href;
+    if (code !== "x-default" && !isLowDemandPath(href) && !isRedirectSource(href)) kept[code] = href;
   }
   if (Object.keys(kept).length === 0) return undefined;
   const xDefault = languages["x-default"];
   if (xDefault !== undefined) {
-    kept["x-default"] = !isLowDemandPath(xDefault)
+    kept["x-default"] = !isLowDemandPath(xDefault) && !isRedirectSource(xDefault)
       ? xDefault
       : (kept[HTML_LANG[X_DEFAULT_LOCALE]] ?? kept[HTML_LANG.ca] ?? url);
   }

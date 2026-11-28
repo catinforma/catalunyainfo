@@ -1,3 +1,4 @@
+import { isRedirectSource } from "../src/lib/seo/redirected.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -485,9 +486,9 @@ test("internal links stay in their language, end in a slash and point at a publi
         assert.ok(href.endsWith("/"), href);
         assert.ok(PUBLISHED.has(href), `${key}/${locale}: ${href} is not a published path`);
       }
-      // Back to the hub and on to the 11N page.
+      // Back to the hub; 28 Nov 2026: never a page merged into a hub (the 11N page among them), nor any URL that redirects.
       assert.ok(hrefs.includes(`/${locale}/${B2_PATHS.strikes[locale]}/`), `${key}/${locale}: no link to the hub`);
-      assert.ok(hrefs.includes(`/${locale}/${B2_PATHS.strike11n[locale]}/`), `${key}/${locale}: no link to the 11N page`);
+      for (const href of hrefs) assert.equal(isRedirectSource(href), false, `${key}/${locale}: ${href} redirects`);
     }
   }
 });
@@ -553,7 +554,12 @@ test("the read-next box only repeats links from the related rail, and the hub co
 /* -------------------------------------------------------------------------- */
 
 test("the hub's card for each strike links its guide once per language; the hub's titles are untouched", () => {
-  for (const { key, strikeId } of GUIDES) {
+  // 28 Nov 2026: the education guide was merged into the hub (it redirects there): its card links nothing.
+  for (const locale of LOCALES) {
+    const hub = JSON.stringify(STRIKES_GUIDE.editions[locale].blocks);
+    assert.ok(!hub.includes(`](/${locale}/${B2_PATHS.strikeEducation[locale]}/)`), `hub links the merged education guide (${locale})`);
+  }
+  for (const { key, strikeId } of GUIDES.filter((guide) => guide.key !== "strikeEducation")) {
     for (const locale of LOCALES) {
       const target = `](/${locale}/${B2_PATHS[key][locale]}/)`;
       const blocks = STRIKES_GUIDE.editions[locale].blocks;
@@ -572,33 +578,7 @@ test("the hub's card for each strike links its guide once per language; the hub'
   assert.equal(STRIKES_GUIDE.editions.en.seoTitle, "Barcelona strike today: trains, metro and what runs");
 });
 
-test("the 11N page links both guides in its body and follows the Renfe entry's status; its titles are untouched", () => {
-  const renfe = entry("vaga-renfe-2026-11-10");
-  const pending: Record<Locale, string> = {
-    ca: "sense hores ni serveis mínims publicats encara",
-    es: "sin horas ni servicios mínimos publicados todavía",
-    en: "with no hours or minimum services published yet",
-  };
-  for (const locale of LOCALES) {
-    const blocks = STRIKE_11N.editions[locale].blocks;
-    const body = JSON.stringify(blocks);
-    for (const key of ["strikeRenfe", "strikeEducation"] as const) {
-      const target = `](/${locale}/${B2_PATHS[key][locale]}/)`;
-      // Once in the text, once in the related rail, and (11 Nov 2026) once in the
-      // "upcoming strikes and dates" block, while the strike it covers is to come.
-      assert.equal(body.split(target).length - 1, 3, `11N/${key}/${locale}`);
-    }
-    assert.equal(text(blocks).includes(pending[locale]), renfe.minimumServices.status === "pending", locale);
-    // The education strike is mentioned with the entry's day while it is still to come.
-    assert.match(text(blocks), /dijous 26 de novembre de 2026|jueves 26 de noviembre de 2026|Thursday 26 November 2026/, locale);
-    assert.doesNotMatch(text(buildStrike11nBody(locale, "2026-11-27")), /dijous 26 de novembre de 2026|jueves 26 de noviembre de 2026|Thursday 26 November 2026/, locale);
-  }
-  assert.equal(STRIKE_11N.editions.ca.seoTitle, "Vaga general 11 novembre: serveis mínims i manifestació");
-  assert.equal(STRIKE_11N.editions.es.seoTitle, "Huelga 11 noviembre: servicios mínimos y manifestación");
-  assert.equal(STRIKE_11N.editions.en.seoTitle, "General strike 11 November 2026 in Spain: what runs");
-});
-
-test("the Renfe guide lists the general strike the day after its 10 Nov strike and links its page", () => {
+test("the Renfe guide lists the general strike the day after its 10 Nov strike and links the Spain hub, where it is a past strike (28 Nov 2026: the 11N page was merged there)", () => {
   const others = nearbyStrikes(entry("vaga-renfe-2026-11-10"), "2026-11-05").map((s) => s.id);
   assert.ok(others.includes("vaga-general-2026-11-11"));
   assert.ok(!others.includes("vaga-renfe-2026-11-10"));
@@ -609,7 +589,7 @@ test("the Renfe guide lists the general strike the day after its 10 Nov strike a
     const at = blocks.findIndex((b) => b.type === "heading" && (b as { id?: string }).id === "altres-vagues");
     assert.ok(at > 0, locale);
     const list = blocks[at + 2] as { items: string[] };
-    assert.ok(list.items.some((item) => item.includes(`](/${locale}/${B2_PATHS.strike11n[locale]}/)`)), locale);
+    assert.ok(list.items.some((item) => item.includes(`](/${locale}/${B2_PATHS.strikesSpain[locale]}/)`)), locale);
   }
 });
 
@@ -696,13 +676,13 @@ test("nothing no official source gave: no hours, percentages or other operators 
   }
 });
 
-test("the publish route republishes both guides with the hub, and has a group for each", () => {
+test("the publish route republishes the Renfe guide with the hub, and has a group for it; the education guide is never published again (28 Nov 2026: merged into the hub)", () => {
   const route = readFileSync(new URL("../src/app/api/admin/publish/route.ts", import.meta.url), "utf8");
-  assert.match(route, /import \{ STRIKE_EDUCATION_GUIDE, STRIKE_RENFE_GUIDE \} from "@\/lib\/content\/batch02\/strike-guides";/);
+  assert.match(route, /import \{ STRIKE_RENFE_GUIDE \} from "@\/lib\/content\/batch02\/strike-guides";/);
   const strikes = route.slice(route.indexOf('if (wants("strikes"))'), route.indexOf('if (wants("strike-renfe"))'));
-  for (const name of ["STRIKES_GUIDE", "STRIKE_RENFE_GUIDE", "STRIKE_EDUCATION_GUIDE"]) assert.match(strikes, new RegExp(`publishB2Article\\(${name}\\)`), name);
+  for (const name of ["STRIKES_GUIDE", "STRIKE_RENFE_GUIDE"]) assert.match(strikes, new RegExp(`publishB2Article\\(${name}\\)`), name);
   assert.match(route, /wants\("strike-renfe"\)\) published\.push\(await publishB2Article\(STRIKE_RENFE_GUIDE\)\)/);
-  assert.match(route, /wants\("strike-educacio"\)\) published\.push\(await publishB2Article\(STRIKE_EDUCATION_GUIDE\)\)/);
+  assert.doesNotMatch(route, /STRIKE_EDUCATION_GUIDE|wants\("strike-educacio"\)/);
 });
 
 function strip(value: string): string {

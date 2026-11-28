@@ -215,83 +215,10 @@ test("the 23rd: called off, said from SEMAF's notice; the 26th's school order pe
   assert.match(text(STRIKE_23N_GUIDE.editions.es.blocks), /No (es|fue) una huelga general ni de trenes/);
 });
 
-test("links: external ones are named https non-press sources; internal ones are registered paths in the page's language", () => {
-  const registered = new Set(Object.values(B2_PATHS).flatMap((paths) => LOCALES.map((l) => `/${l}/${paths[l]}/`)));
-  // 25 Nov 2026: the 26th links the Spain school calendar.
-  for (const l of LOCALES) registered.add(`/${l}/${HUB_PATHS[l]}/`);
-  for (const key of KEYS) {
-    const urls = strikeDay2326Sources(key).map((s) => s.url);
-    assert.deepEqual(GUIDES[key].sources.map((s) => s.url), urls);
-    assert.equal(new Set(urls).size, urls.length);
-    for (const source of GUIDES[key].sources) {
-      assert.match(source.url, /^https:\/\//);
-      assert.ok(!PRESS_HOSTS.test(new URL(source.url).host), source.url);
-      assert.ok(source.name.length > 4 && (source.publisher ?? "").length > 1, source.url);
-    }
-    for (const locale of LOCALES) {
-      const body = json(GUIDES[key].editions[locale].blocks);
-      for (const href of externalHrefs(body)) assert.ok(urls.includes(href), `${key}/${locale}: ${href} not a source`);
-      for (const href of internalHrefs(body)) {
-        assert.ok(href.startsWith(`/${locale}/`), `${key}/${locale}: ${href}`);
-        assert.ok(registered.has(href), `${key}/${locale}: ${href}`);
-      }
-      const other = key === "strike23n" ? "strike26n" : "strike23n";
-      // 24 Nov 2026: while the other day is to come (the 26th's page drops the 23rd once it has passed).
-      assert.equal(body.includes(`](/${locale}/${B2_PATHS[other][locale]}/)`), STRIKE_DAY_2326[other] >= STRIKES_AS_OF, `${key}/${locale}: links the other day`);
-      for (const asOf of ["2026-11-20", "2026-11-23"]) assert.ok(json(buildStrikeDay2326Body(key, locale, asOf)).includes(`](/${locale}/${B2_PATHS[other][locale]}/)`), `${key}/${locale}/${asOf}: links the other day`);
-      // The Renfe guide from the 23rd, the education guide from the 26th.
-      const own = key === "strike23n" ? "strikeRenfe" : "strikeEducation";
-      assert.ok(body.includes(`](/${locale}/${B2_PATHS[own][locale]}/)`), `${key}/${locale}: links ${own}`);
-      // The 19th's marches are not this page's business.
-      assert.ok(!body.includes(`](/${locale}/${B2_PATHS.strike19n[locale]}/)`), `${key}/${locale}: links the 19N page`);
-    }
-  }
-});
-
-test("links in: both hubs, the Renfe and education guides and the 19N/20N pages, while the day is to come", () => {
-  for (const locale of LOCALES) {
-    for (const key of KEYS) {
-      const target = `](/${locale}/${B2_PATHS[key][locale]}/)`;
-      // 24 Nov 2026: on the day itself and before, whatever today's as-of is.
-      const toCome = STRIKE_DAY_2326[key] >= STRIKES_AS_OF;
-      assert.equal(json(STRIKES_SPAIN_GUIDE.editions[locale].blocks).includes(target), toCome, `${locale}: Spain hub → ${key}`);
-      assert.equal(json(STRIKES_GUIDE.editions[locale].blocks).includes(target), toCome, `${locale}: Catalan hub → ${key}`);
-      assert.ok(json(buildStrikesSpainBody(locale, STRIKE_DAY_2326[key])).includes(target), `${locale}: Spain hub → ${key} on the day`);
-      assert.ok(json(buildStrikesBody(locale, STRIKE_DAY_2326[key])).includes(target), `${locale}: Catalan hub → ${key} on the day`);
-      const after = iso(dayOf(key) + 1);
-      assert.ok(!json(buildStrikesSpainBody(locale, after)).includes(target), `${locale}: Spain hub still links ${key} after the day`);
-      assert.ok(!json(buildStrikesBody(locale, after)).includes(target), `${locale}: Catalan hub still links ${key} after the day`);
-      // On the Spain hub, in the "Día a día" line right under the week summary (as the 19N/20N pages).
-      assert.ok(json([buildStrikesSpainBody(locale, "2026-11-19")[3]!]).includes(target), `${locale}: ${key} under the week summary`);
-    }
-    // The 19N and 20N pages (which rank for "huelga 20 noviembre") hand on to the 23rd.
-    for (const guide of [STRIKE_19N_GUIDE, STRIKE_20N_GUIDE]) assert.ok(json(guide.editions[locale].blocks).includes(`](/${locale}/${B2_PATHS.strike23n[locale]}/)`), `${guide.key}/${locale} → 23N`);
-    // 20 Nov 2026: the Spain hub lists the 23rd's Renfe strike as called off.
-    const spain = text(buildStrikesSpainBody(locale, "2026-11-20"));
-    assert.ok(spain.includes(calledOffOnDay("strike23n")[0]!.title[locale]), `${locale}: Spain hub → the call-off`);
-    // The Renfe guide (its 23 Nov strike called off) links the day page right under the answer, with "Renfe" and "23" in the anchor; the education guide the 26th's.
-    assert.equal(guideStrikeId("strikeRenfe", "2026-11-20"), "vaga-ferroviaria-2026-11-17");
-    const renfe = buildStrikeGuideBody("strikeRenfe", locale, "2026-11-20");
-    assert.match(json([renfe[5]!]), new RegExp(`\\[[^\\]]*Renfe[^\\]]*23[^\\]]*\\]\\(/${locale}/${B2_PATHS.strike23n[locale]}/\\)`), `${locale}: Renfe guide → 23N`);
-    assert.equal(guideStrikeId("strikeEducation", "2026-11-19"), STRIKE_DAY_2326_IDS.education);
-    const education = buildStrikeGuideBody("strikeEducation", locale, "2026-11-19");
-    assert.match(json([education[5]!]), new RegExp(`\\[[^\\]]*26[^\\]]*\\]\\(/${locale}/${B2_PATHS.strike26n[locale]}/\\)`), `${locale}: education guide → 26N`);
-    assert.ok(!json(buildStrikeGuideBody("strikeRenfe", locale, "2026-11-24")).includes(`](/${locale}/${B2_PATHS.strike23n[locale]}/)`), `${locale}: Renfe guide after the 23rd`);
-    assert.ok(!json(buildStrikeGuideBody("strikeEducation", locale, "2026-11-27")).includes(`](/${locale}/${B2_PATHS.strike26n[locale]}/)`), `${locale}: education guide after the 26th`);
-    // Anchors in the searched words.
-    assert.match(B2_TITLES.strike23n[locale], /23/);
-    assert.match(B2_TITLES.strike26n[locale], /26/);
-  }
-});
-
 test("as-of discipline: the pages never claim a re-read later than both hubs'", () => {
   assert.ok(strikeDaysCheckedOn("2026-11-30") <= STRIKE_DAYS_VERIFIED);
   for (const key of KEYS) for (const locale of LOCALES) assert.ok(text(GUIDES[key].editions[locale].blocks).includes(dayDate(STRIKE_DAYS_VERIFIED, locale).replace(/^\S+ /, "")), `${key}/${locale}`);
 });
 
-test("publish route: in the strikes and huelgas-espana groups and on their own", () => {
-  const route = readFileSync(new URL("../src/app/api/admin/publish/route.ts", import.meta.url), "utf8");
-  assert.match(route, /wants\("strikes"\)\) \{[^}]*publishB2Article\(STRIKE_23N_GUIDE\),\s*await publishB2Article\(STRIKE_26N_GUIDE\)/);
-  assert.match(route, /wants\("huelgas-espana"\)\) published\.push\([^;]*STRIKE_23N_GUIDE[^;]*STRIKE_26N_GUIDE/);
-  assert.match(route, /wants\("huelga-23-26n"\)\) published\.push\(await publishB2Article\(STRIKE_23N_GUIDE\), await publishB2Article\(STRIKE_26N_GUIDE\)\)/);
-});
+// 28 Nov 2026: this page was merged into its strike hub and redirects there (lib/content/batch02/strikes-merged.ts): what links it, and whether it is published, is tested in tests/strikes-merged.test.ts.
+

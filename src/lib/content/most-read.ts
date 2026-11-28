@@ -1,6 +1,7 @@
 import mostReadJson from "./most-read.json" with { type: "json" };
 
 import type { Locale } from "@/lib/i18n/config";
+import { isRedirectSource } from "@/lib/seo/redirected";
 
 /**
  * The most-read pages of each edition, from GA4 (property 554310792), written
@@ -44,7 +45,8 @@ function daysBetween(fromIso: string, toIso: string): number {
  */
 export function mostReadFor(locale: Locale, currentPath: string, today: string, limit = 4): MostReadItem[] {
   if (daysBetween(MOST_READ.asOf, today) > MOST_READ_MAX_AGE_DAYS) return [];
-  return (MOST_READ.items[locale] ?? []).filter((item) => item.path !== currentPath).slice(0, limit);
+  // 28 Nov 2026: never a URL that now redirects (the strike pages merged into their hubs), until the next run of the script drops it.
+  return (MOST_READ.items[locale] ?? []).filter((item) => item.path !== currentPath && !isRedirectSource(item.path)).slice(0, limit);
 }
 
 export function mostReadAge(today: string): number {

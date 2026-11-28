@@ -171,24 +171,7 @@ test("links: every external one is a named, https, non-press source; internal on
   }
 });
 
-test("links in: the Renfe guide while it covers 17 Nov, and the 11N pages for the rest of Spain (not the Catalan one)", () => {
-  for (const locale of LOCALES) {
-    const target = `](/${locale}/${B2_PATHS.railStrike17n[locale]}/)`;
-    assert.ok(json(buildStrikeGuideBody("strikeRenfe", locale, "2026-11-13")).includes(target), `${locale}: Renfe guide on 13 Nov`);
-    // 20 Nov 2026: SEMAF called off the 23rd, so the Renfe guide stays on the 17 Nov strike (with the call-off on top) and keeps the link.
-    assert.ok(json(buildStrikeGuideBody("strikeRenfe", locale, "2026-11-20")).includes(target), `${locale}: Renfe guide on 20 Nov (17 Nov entry, 23rd called off)`);
-    assert.ok(json(buildSpainBody(STRIKE_11N_CITIES_AS_OF, locale)).includes(target), `${locale}: 11N Spain page`);
-    const catalanPage = json(buildStrike11nBody(locale));
-    assert.ok(!catalanPage.includes(target), `${locale}: the Catalan 11N page keeps the Rodalies guide`);
-    assert.ok(catalanPage.includes(`](/${locale}/${B2_PATHS.strikeRenfe[locale]}/)`), locale);
-  }
-});
-
-test("publish route: in the strikes group and on its own", () => {
-  const route = readFileSync(new URL("../src/app/api/admin/publish/route.ts", import.meta.url), "utf8");
-  assert.match(route, /wants\("strikes"\)\) \{[^}]*publishB2Article\(RAIL_17N_GUIDE\)/);
-  assert.match(route, /wants\("huelga-trenes-17n"\)\) published\.push\(await publishB2Article\(RAIL_17N_GUIDE\)\)/);
-});
+// 28 Nov 2026: this page was merged into its strike hub and redirects there (lib/content/batch02/strikes-merged.ts): what links it, and whether it is published, is tested in tests/strikes-merged.test.ts.
 
 test("16 Nov: the lead answers first with the official figures; the 17th says 'hoy'; 18 Nov: the 19th called off, the 23rd's Ministry figures to be confirmed", () => {
   const lead = (locale: Locale, asOf: string) => text([buildRail17nBody(locale, asOf)[0]!]);

@@ -594,28 +594,5 @@ test("the page is deterministic: no clock in the module, same output on every ca
 /* The strikes hub and the publish route                                      */
 /* -------------------------------------------------------------------------- */
 
-test("the strikes hub links here once per language and agrees on whether the order is out", () => {
-  const general = STRIKES.find((s) => s.id === "vaga-general-2026-11-11");
-  assert.ok(general);
-  for (const locale of LOCALES) {
-    const target = `](/${locale}/${B2_PATHS.strike11n[locale]}/)`;
-    assert.equal(JSON.stringify(STRIKES_GUIDE.editions[locale].blocks).split(target).length - 1, 1, `hub/${locale}`);
-    assert.equal(general.facts[locale].join(" ").split(target).length - 1, 1, `hub entry/${locale}`);
-  }
-  assert.equal(
-    general.minimumServices.status === "pending",
-    !generalitatOrderPublished(),
-    "strikes.ts (11N entry) and strike-11n.ts disagree on whether the Generalitat's order is out: update both",
-  );
-  // The hub's own titles (changed in the 30 Oct 2026 top-3 push; logged in docs/SEO_EXPERIMENTS.md).
-  assert.equal(STRIKES_GUIDE.editions.ca.seoTitle, "Vaga avui i demà a Catalunya: què funciona i serveis mínims");
-  assert.equal(STRIKES_GUIDE.editions.es.seoTitle, "Huelga hoy y mañana en Cataluña: qué funciona y calendario");
-  assert.equal(STRIKES_GUIDE.editions.en.seoTitle, "Barcelona strike today: trains, metro and what runs");
-});
+// 28 Nov 2026: this page was merged into its strike hub and redirects there (lib/content/batch02/strikes-merged.ts): what links it, and whether it is published, is tested in tests/strikes-merged.test.ts.
 
-test("the publish route has a strike-11n group that also republishes the hub", () => {
-  const route = readFileSync(new URL("../src/app/api/admin/publish/route.ts", import.meta.url), "utf8");
-  assert.match(route, /import \{ STRIKE_11N \} from "@\/lib\/content\/batch02\/strike-11n";/);
-  // 6 Nov 2026: and the Spain-wide calendar, which reads the 11N minimum services from the same modules.
-  assert.match(route, /wants\("strike-11n"\)\) published\.push\(await publishB2Article\(STRIKE_11N\), await publishB2Article\(STRIKES_GUIDE\), await publishB2Article\(STRIKES_SPAIN_GUIDE\)\)/);
-});

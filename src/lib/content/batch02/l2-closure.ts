@@ -532,7 +532,7 @@ function closedBody(locale: Locale): Block[] {
       info: [
         "**A les estacions:** TMB té informadors a les estacions afectades, que reparteixen fulletons amb les alternatives, i cartells als punts on paren els busos substitutoris.",
         `**En línia:** el planificador Vull Anar i la TMB App inclouen el tall i proposen alternatives, i l'${link("avís de TMB", notice)} enllaça un mapa amb les alternatives. Per telèfon, el 900 701 149 d'informació de TMB.`,
-        `**Vaga general del ${strikeDay}:** cau dins del tall; què funciona aquell dia, a ${b2link("strike11n", "ca", "la vaga general de l'11 de novembre")}.`,
+        `**Vaga general del ${strikeDay}:** cau dins del tall; els serveis mínims d'aquell dia, a ${b2link("strikes", "ca", "les vagues anteriors a Catalunya")}.`,
         `**Bitllets:** què cobreix cada títol i quant costa, a ${b2link("transport", "ca", "les targetes de transport de Barcelona")}.`,
       ],
       faq: [
@@ -588,7 +588,7 @@ function closedBody(locale: Locale): Block[] {
       info: [
         "**En las estaciones:** TMB tiene informadores en las estaciones afectadas, que reparten folletos con las alternativas, y carteles en los puntos donde paran los buses sustitutorios.",
         `**En línea:** el planificador Vull Anar y la TMB App incluyen el corte y proponen alternativas, y el ${link("aviso de TMB", notice)} enlaza un mapa con las alternativas. Por teléfono, el 900 701 149 de información de TMB.`,
-        `**Huelga general del ${strikeDay}:** cae dentro del corte; qué funciona ese día, en ${b2link("strike11n", "es", "la huelga general del 11 de noviembre")}.`,
+        `**Huelga general del ${strikeDay}:** cae dentro del corte; los servicios mínimos de ese día, en ${b2link("strikes", "es", "las huelgas anteriores en Cataluña")}.`,
         `**Billetes:** qué cubre cada título y cuánto cuesta, en ${b2link("transport", "es", "las tarjetas de transporte de Barcelona")}.`,
       ],
       faq: [
@@ -644,7 +644,7 @@ function closedBody(locale: Locale): Block[] {
       info: [
         "**At the stations:** TMB has staff at the affected stations handing out leaflets with the alternatives, and signs where the replacement buses stop.",
         `**Online:** TMB's Vull Anar journey planner and the TMB App include the closure and suggest alternatives, and ${link("TMB's notice", notice)} links a map of them. By phone, TMB's information line is 900 701 149.`,
-        `**General strike on ${strikeDay}:** it falls inside the closure; what runs that day is in ${b2link("strike11n", "en", "the 11 November general strike guide")}.`,
+        `**General strike on ${strikeDay}:** it falls inside the closure; that day's minimum services are in ${b2link("strikes", "en", "past strikes in Catalonia")}.`,
         `**Tickets:** what each pass covers and costs is in ${b2link("transport", "en", "Barcelona transport passes")}.`,
       ],
       faq: [

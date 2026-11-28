@@ -185,7 +185,8 @@ export function todayLinks(locale: Locale) {
       local: GUIDES.localHolidays[locale],
       calendar: GUIDES.workCalendar[locale],
     },
-    strikes: { hub: b2href("strikes", locale), general: b2href("strike11n", locale) },
+    // 28 Nov 2026: the 11N page was merged into the Spain hub (shared.ts, MERGED_INTO): the second link is that calendar.
+    strikes: { hub: b2href("strikes", locale), general: b2href("strikesSpain", locale) },
     rodalies: { hub: rodaliesHubPath(locale), official: rodaliesOfficial.status(locale) },
     reservoirs: { hub: reservoirHubPath(locale), guide: tool("reservoirs", locale) },
     // Every edition has its fuel hub since 20 Nov 2026 (/en/fuel-prices-catalonia/).

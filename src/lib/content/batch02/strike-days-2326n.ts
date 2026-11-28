@@ -1,3 +1,6 @@
+// 28 Nov 2026: MERGED into the strike hubs (strikes-merged.ts). These URLs answer a permanent redirect (migration/redirects.csv),
+// are never published or linked again, and the publish groups that sent them out are gone. The module stays as the record
+// whose facts the hubs' past-strikes sections read (and its tests); the `?only=` instructions below are historical.
 import type { Block } from "@/lib/content/blocks";
 import { TRAINS } from "@/lib/content/features/trains";
 import { addDays } from "@/lib/content/holidays/calendar";

@@ -1,6 +1,6 @@
 import { dayDate } from "@/lib/content/batch02/festive";
 import { POSTAL_29N } from "@/lib/content/batch02/postal-vote";
-import { B2_PATHS, b2href, type B2Key } from "@/lib/content/batch02/shared";
+import { B2_PATHS, b2href, isMergedB2, type B2Key } from "@/lib/content/batch02/shared";
 import { STRIKES_AS_OF, STRIKE_DAY_PAGES, guideEntry, isUpcoming } from "@/lib/content/batch02/strikes";
 import { STRIKES_SPAIN_AS_OF } from "@/lib/content/batch02/strikes-spain-data";
 import { LOCALES, type Locale } from "@/lib/i18n/config";
@@ -77,15 +77,18 @@ export function rodaliesStep(locale: Locale): NextStepLink {
 /* Strikes                                                                    */
 /* -------------------------------------------------------------------------- */
 
-/** Catalonia's strike pages: the hub, the 11N page, the Renfe and education guides. */
-export const CATALONIA_STRIKE_KEYS: readonly B2Key[] = ["strikes", "strike11n", "strikeRenfe", "strikeEducation"];
-/** The Spain-wide strike pages (and, by entry key, the 11N Spain and city pages). */
-export const SPAIN_STRIKE_KEYS: readonly B2Key[] = ["strikesSpain", "railStrike17n", "strike19n", "strike20n", "strike23n", "strike26n"];
+/**
+ * Catalonia's strike pages: the hub and the Renfe guide. The Spain-wide strike pages: the calendar.
+ * 28 Nov 2026: the 11N, education, 17N and day pages (and the 11N Spain and city pages, told by entry key)
+ * were merged into these hubs (shared.ts, MERGED_INTO) and redirect to them: they have no box.
+ */
+export const CATALONIA_STRIKE_KEYS: readonly B2Key[] = ["strikes", "strikeRenfe"];
+export const SPAIN_STRIKE_KEYS: readonly B2Key[] = ["strikesSpain"];
 /** `entries.key` of the 11N Spain page and the 13 city pages ("…-spain", "…-sevilla"…). */
 export const STRIKE_11N_SPAIN_KEY_PREFIX = "guide-general-strike-11-november-2026-";
 
 /** Catalonia's dated guides that follow their strike entry in strikes.ts. */
-const CATALONIA_DATED_GUIDES: readonly B2Key[] = ["strikeRenfe", "strikeEducation"];
+const CATALONIA_DATED_GUIDES: readonly B2Key[] = ["strikeRenfe"];
 
 interface DatedStrikePage {
   key: B2Key;
@@ -102,7 +105,8 @@ interface DatedStrikePage {
  */
 export function nextStrikePages(scope: "catalonia" | "spain", asOf: string = STRIKES_AS_OF, spainAsOf: string = STRIKES_SPAIN_AS_OF): DatedStrikePage[] {
   // 19 Nov 2026: every one-day page (19, 20, 23 and 26 Nov), from the list both hubs link them from.
-  const days: DatedStrikePage[] = STRIKE_DAY_PAGES.filter((page) => spainAsOf <= page.day).map((page) => ({ key: page.key, date: page.day }));
+  // 28 Nov 2026: never a page merged into a hub (all four day pages and the education guide).
+  const days: DatedStrikePage[] = STRIKE_DAY_PAGES.filter((page) => spainAsOf <= page.day && !isMergedB2(page.key)).map((page) => ({ key: page.key, date: page.day }));
   if (scope === "spain") return days;
   const guides = CATALONIA_DATED_GUIDES.flatMap((key): DatedStrikePage[] => {
     const entry = guideEntry(key, asOf);
@@ -295,8 +299,9 @@ export const BARCELONA_KEYS: readonly B2Key[] = ["transport", "airport", "parkin
 /* Content pages (EntryArticle)                                               */
 /* -------------------------------------------------------------------------- */
 
+// 28 Nov 2026: a page merged into a hub (MERGED_INTO) has no page of its own: its b2href is the hub's, which must keep the hub's key.
 const KEY_BY_HREF: ReadonlyMap<string, B2Key> = new Map(
-  (Object.keys(B2_PATHS) as B2Key[]).flatMap((key) => LOCALES.map((locale) => [b2href(key, locale), key] as const)),
+  (Object.keys(B2_PATHS) as B2Key[]).filter((key) => !isMergedB2(key)).flatMap((key) => LOCALES.map((locale) => [b2href(key, locale), key] as const)),
 );
 
 /** The registry key of a content page from its path ("/es/guias/huelga-hoy-cataluna/" → "strikes"). */

@@ -31,7 +31,7 @@ import { POLLS_CLOSE_MINUTES as ELECTION_POLLS_CLOSE_MINUTES } from "../src/lib/
 import { DECEMBER_BRIDGE_SPAIN, SPAIN_DAYS } from "../src/lib/content/batch02/december-bridge-spain.ts";
 import { ELECTION_NIGHT } from "../src/lib/content/batch02/election-night.ts";
 import { POSTAL_29N, POSTAL_VOTE } from "../src/lib/content/batch02/postal-vote.ts";
-import { B2_PATHS, type B2Article, type B2Key } from "../src/lib/content/batch02/shared.ts";
+import { B2_PATHS, b2href, isMergedB2, type B2Article, type B2Key } from "../src/lib/content/batch02/shared.ts";
 import { STRIKE_11N } from "../src/lib/content/batch02/strike-11n.ts";
 import { STRIKE_23N_GUIDE } from "../src/lib/content/batch02/strike-days-2326n.ts";
 import { STRIKE_EDUCATION_GUIDE, STRIKE_RENFE_GUIDE } from "../src/lib/content/batch02/strike-guides.ts";
@@ -219,7 +219,8 @@ test("the 11N pages' upcoming block: the strip's next lines, as of the page's da
   const ca = nextDateLinks("ca", "2026-11-11");
   assert.deepEqual(ca, [
     "[Vaga de trens el dimarts 17 de novembre: Renfe, Adif i serveis mínims](/ca/guies/vaga-renfe-rodalies-novembre/)",
-    "[Vaga a l'educació a Catalunya el dijous 26 de novembre: hi ha escola?](/ca/guies/vaga-educacio-novembre/)",
+    // 28 Nov 2026: the education guide was merged into the Catalonia hub: its line links the hub (b2href).
+    "[Vaga a l'educació a Catalunya el dijous 26 de novembre: hi ha escola?](/ca/guies/vaga-avui-catalunya/)",
     "[Eleccions generals el diumenge 29 de novembre: on i com votar](/ca/guies/com-votar-eleccions-catalunya/)",
   ]);
   // The same in the "upcoming", "day" and "past" states of the 11N pages.
@@ -229,7 +230,7 @@ test("the 11N pages' upcoming block: the strip's next lines, as of the page's da
     const links = nextDateLinks(locale, "2026-11-12");
     assert.equal(links.length, 3, locale);
     for (const [i, key] of (["strikeRenfe", "strikeEducation", "voting"] as const).entries()) {
-      assert.ok(links[i]?.endsWith(`](/${locale}/${B2_PATHS[key][locale]}/)`), `${locale} ${key}: ${links[i]}`);
+      assert.ok(links[i]?.endsWith(`](${b2href(key, locale)})`), `${locale} ${key}: ${links[i]}`);
     }
   }
   // 20 Nov 2026: the 23 Nov strike was called off, so after the 17th the first item is the education strike; each item goes after its day.
@@ -258,6 +259,11 @@ const ARTICLES: Partial<Record<B2Key, { article: B2Article; constName: string }>
 test("every line links to its guide's real path in the reader's language", () => {
   const route = readFileSync(new URL("../src/app/api/admin/publish/route.ts", import.meta.url), "utf8");
   for (const alert of NEWS_ALERTS) {
+    // 28 Nov 2026: a line whose page was merged into a hub (all their windows are over) links the hub, never the old path.
+    if (isMergedB2(alert.target)) {
+      for (const locale of LOCALES) assert.equal(alertHref(alert, locale), b2href(alert.target, locale), alert.id);
+      continue;
+    }
     const registered = ARTICLES[alert.target];
     assert.ok(registered, `${alert.id}: its target ${alert.target} is a known article`);
     assert.equal(registered.article.key, alert.target);
@@ -273,21 +279,21 @@ test("every line links to its guide's real path in the reader's language", () =>
   }
 });
 
-test("the 11N line points at the 11N page in each language", () => {
+test("the 11N line points at the Spain strikes hub in each language (28 Nov 2026: the 11N page was merged into it)", () => {
   const line = (locale: (typeof LOCALES)[number]) => activeNewsAlerts(locale, undefined, at("2026-11-05T12:00:00+01:00"))[0];
-  assert.equal(line("ca")?.href, "/ca/guies/vaga-general-11-novembre/");
-  assert.equal(line("es")?.href, "/es/guias/huelga-general-11-noviembre/");
-  assert.equal(line("en")?.href, "/en/guides/general-strike-11-november-spain/");
+  assert.equal(line("ca")?.href, "/ca/guies/vagues-espanya/");
+  assert.equal(line("es")?.href, "/es/guias/huelgas-espana/");
+  assert.equal(line("en")?.href, "/en/guides/strikes-spain/");
 });
 
 test("a line is not shown on the page it links to (with or without the trailing slash)", () => {
   const t = "2026-11-05T12:00:00+01:00";
-  assert.deepEqual(ids(t, "es", "/es/guias/huelga-general-11-noviembre/"), ["strike-renfe"]);
+  assert.deepEqual(ids(t, "es", "/es/guias/huelgas-espana/"), ["strike-renfe"]);
   assert.deepEqual(ids(t, "ca", "/ca/guies/vaga-renfe-rodalies-novembre"), ["strike-11n"]);
   // Another language's page is not this page.
-  assert.deepEqual(ids(t, "ca", "/es/guias/huelga-general-11-noviembre/"), ["strike-11n", "strike-renfe"]);
+  assert.deepEqual(ids(t, "ca", "/es/guias/huelgas-espana/"), ["strike-11n", "strike-renfe"]);
   assert.deepEqual(ids("2026-11-20T12:00:00+01:00", "en", "/en/guides/how-to-vote-catalonia/"), ["strike-renfe-23n-off", "strike-education-26n", "postal-vote-deliver"]);
-  assert.deepEqual(ids("2026-11-13T12:00:00+01:00", "ca", "/ca/guies/vaga-educacio-novembre/"), ["strike-rail-17n", "postal-vote-request", "election-29n"]);
+  assert.deepEqual(ids("2026-11-13T12:00:00+01:00", "ca", "/ca/guies/vaga-avui-catalunya/"), ["strike-rail-17n", "postal-vote-request", "election-29n"]);
   // The postal lines are not on the postal-vote guide itself.
   assert.deepEqual(ids("2026-11-13T12:00:00+01:00", "es", "/es/guias/voto-por-correo/"), ["strike-rail-17n", "strike-education-26n", "election-29n"]);
 });

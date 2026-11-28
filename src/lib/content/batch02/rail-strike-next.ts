@@ -52,11 +52,12 @@ export interface RailStrike {
   page?: B2Key;
 }
 
-/** Our pages about one strike, by entry id (the Catalan and the Spain-wide entry of the same strike). */
-const PAGE_BY_ID: Record<string, B2Key> = {
-  "vaga-ferroviaria-2026-11-17": "railStrike17n",
-  "huelga-ferroviaria-2026-11-17": "railStrike17n",
-};
+/**
+ * Our pages about one strike, by entry id (the Catalan and the Spain-wide entry of the same strike).
+ * 28 Nov 2026: empty. The 17 Nov rail strike's page (railStrike17n) was merged into the Spain hub, whose
+ * past-strikes section has it; a merged page is never linked (shared.ts, MERGED_INTO).
+ */
+const PAGE_BY_ID: Record<string, B2Key> = {};
 
 const byLocale = (make: (locale: Locale) => string): L => ({ ca: make("ca"), es: make("es"), en: make("en") });
 const stop = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
