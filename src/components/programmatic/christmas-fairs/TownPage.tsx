@@ -36,7 +36,8 @@ import {
 import { BODY_HOLDS } from "@/lib/programmatic/christmas-fairs/organisers";
 import { shortRange } from "@/lib/programmatic/christmas-fairs/format";
 import { holidaySentences, regionalHolidaysIn, trainLines, weekendSentence } from "@/lib/programmatic/christmas-fairs/guide";
-import { factsContextFor, townFaqFor } from "@/lib/programmatic/christmas-fairs/page-facts";
+import { lightsLine } from "@/lib/programmatic/christmas-fairs/lights";
+import { bodyFairs, factsContextFor, townFaqFor } from "@/lib/programmatic/christmas-fairs/page-facts";
 import { fairsHubPath, townPath, type FairsLocale } from "@/lib/programmatic/christmas-fairs/paths";
 
 import { FactsTable, FairFaq } from "./facts-parts";
@@ -105,7 +106,8 @@ export function TownPage({ town, locale }: { town: Town; locale: FairsLocale }) 
     }));
   const guideKeys = town.ine === BARCELONA_INE ? (["barcelonaDecember", ...GUIDES] as const) : GUIDES;
   const guides = guideKeys.map((key) => ({ label: B2_TITLES[key][locale], href: b2href(key, locale) }));
-  const withDetails = town.fairs.filter((f) => f.details);
+  const withDetails = bodyFairs(town).filter((f) => f.details);
+  const lights = lightsLine(town, locale);
   const accessTitle = withDetails.length === 1 ? (withDetails[0]!.details!.accessTitle?.[locale] ?? null) : null;
   // The seasonal link at the foot (lib/engagement/continue-templates.ts), which never repeats a link of the next-step box,
   // the town hub, the lists or the page's sentences. The step and the hub stay dated by this town's last read; the
@@ -138,11 +140,14 @@ export function TownPage({ town, locale }: { town: Town; locale: FairsLocale }) 
         <div className="ci-prose">
           <FairStatus fairs={datedFairs(town.fairs, locale)} locale={locale} labels={statusLabels(locale, "town", town.name)} showTown={false} />
 
-          {/* Key facts (lib/programmatic/christmas-fairs/facts.ts, 25 Nov 2026): only the rows the data has. */}
-          <FactsTable fairs={town.fairs} ctx={factsContextFor(town)} locale={locale} />
+          {/* Key facts (lib/programmatic/christmas-fairs/facts.ts, 25 Nov 2026): only the rows the data has.
+              28 Nov 2026: the fair people search by name first (page-facts.ts FEATURED_FAIRS: Santa Llúcia in Barcelona). */}
+          <FactsTable fairs={bodyFairs(town)} ctx={factsContextFor(town)} locale={locale} />
+          {/* 28 Nov 2026: the town's Christmas lights switch-on, from the council's page the lights family read (lights.ts). */}
+          {lights ? <p className="mt-4">{renderInline(lights)}</p> : null}
 
           <h2 id="fira">{town.fairs.length > 1 ? t.fairsMany : t.fairs}</h2>
-          {town.fairs.map((f) => (
+          {bodyFairs(town).map((f) => (
             <FairCard key={f.id} fair={f} locale={locale} />
           ))}
 

@@ -229,8 +229,9 @@ test("hub: FAQ answers the count and the headline towns from the same data as th
     assert.ok(faq.length >= 3, locale);
     assert.match(faq[0]!.answer, new RegExp(String(FAIRS.length)));
     for (const item of faq) assert.doesNotMatch(item.question + item.answer, BAD, `${locale}: ${item.answer}`);
+    // 28 Nov 2026: Barcelona's page asks about Santa Llúcia first (FEATURED_FAIRS); the hub answers its town-wide dates question, the page's second.
     const barcelona = townFaqFor(towns().find((t) => t.slug === "barcelona")!, locale);
-    assert.ok(faq.some((i) => i.question === barcelona[0]!.question && i.answer.startsWith(barcelona[0]!.answer)));
+    assert.ok(faq.some((i) => i.question === barcelona[1]!.question && i.answer.startsWith(barcelona[1]!.answer)));
     const node = faqNode(faq) as { mainEntity: { name: string }[] };
     assert.equal(node.mainEntity.length, faq.length);
   }

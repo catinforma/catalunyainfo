@@ -105,6 +105,11 @@ export interface TownSwitchOn {
   alsoUrl?: string;
   /** The day that page was read, ISO. */
   read: string;
+  /**
+   * The council's other switch-ons that day or the next, per language, as one clause (Sabadell: four points over two days).
+   * Printed only on the town's Christmas fair page (christmas-fairs/lights.ts), after the row's own date, time and place.
+   */
+  more?: { ca: string; es: string; en: string };
 }
 
 export interface LightsTown {
@@ -138,7 +143,11 @@ export const LIGHTS_TOWNS: readonly LightsTown[] = [
     hosts: /(^|\.)girona\.cat$/,
     watch: "https://www.girona.cat/turisme/cat/agenda.php",
     // Council traffic notice (read again 25 Nov 2026): "El divendres 27 de novembre, de 16 a 19 h, amb motiu de l'encesa de les llums de Nadal, el vial Oest de la plaça de Catalunya romandrà tancat al trànsit." The council's Christmas page (web.girona.cat/nadal, read 25 Nov) shows "Encesa de llums de Nadal / Divendres 27 de novembre / Plaça de Catalunya". No time for the switch-on itself on either.
-    y2026: { date: "2026-11-27", place: "plaça de Catalunya", url: "https://web.girona.cat/incidencies/-/asset_publisher/BSkfy3ZBUKl3/content/afectacions-circulat%C3%B2ries-amb-motiu-de-l-encesa-llums-de-nadal-a-la-pla%C3%A7a-de-catalunya-divendres-27-de-novembre-", alsoUrl: "https://web.girona.cat/nadal", read: READ_27NOV },
+    // 28 Nov 2026, 10:50 CET: the traffic notice is gone (its URL now answers with the empty "Incidències" list), so the row cites the Christmas page,
+    // re-read: "Encesa de llums de Nadal Divendres 27 de novembre Plaça de Catalunya". The agenda's market entry (fitxa 44370, same day) still says
+    // "Després de l'acte de l'encesa de llums de la plaça Catalunya, una cercavila anima a arribar fins a la plaça Independència"; the Christmas
+    // programme PDF (web.girona.cat/documents/d/guest/programa-nadal-26-27) gives no time for it either.
+    y2026: { date: "2026-11-27", place: "plaça de Catalunya", url: "https://web.girona.cat/nadal", read: READ_27NOV }, // read on 27 Nov as the alsoUrl and again on 28 Nov, unchanged; the row keeps the table's date (LIGHTS_TOWNS_AS_OF moves only with a full re-read)
     // Council agenda: "DIVENDRES 28 DE NOVEMBRE · Encesa de llums de Nadal [...] Plaça de Catalunya 17.50 h Parlament 18 h Encesa de llums 18.05 h Actuació musical amb Els Beta de SX3". The page prints no year: Friday 28 November is 2025 (in 2026 it is a Saturday; SX3 rules out 2014).
     y2025: { date: "2025-11-28", time: "18:00", place: "plaça de Catalunya", url: "https://www.girona.cat/turisme/cat/index_agenda.php?idReg=4658", read: READ },
     guide: "girona",
@@ -199,7 +208,20 @@ export const LIGHTS_TOWNS: readonly LightsTown[] = [
     hosts: /(^|\.)sabadell\.cat$/,
     watch: "https://web.sabadell.cat/servei-de-premsa/notes-premsa",
     // Press note "Un Nadal de postal que arriba a més barris" of 12 Nov 2026 (read 25 Nov): "El divendres, 27 de novembre, els llums s'encendran a les 18 h al passeig de la Plaça Major, a les 19 h a l'Avinguda de Matadepera (altura plaça del Pi) i a les 20 h a la plaça de la Creu de Barberà. L'endemà, dissabte 28 de novembre, l'encesa tindrà lloc a les 18 h a l'Eix Macià". The row gives the first.
-    y2026: { date: "2026-11-27", time: "18:00", place: "passeig de la Plaça Major", url: "https://web.sabadell.cat/servei-de-premsa/notes-premsa/item/un-nadal-de-postal-que-arriba-a-mes-barris", read: READ_27NOV },
+    // 28 Nov 2026, 10:50 CET: the note is unchanged, and the council's Christmas page (web.sabadell.cat/nadal) lists the same: "ENCESA DE LLUMS 27 de novembre • 18 h - Pg. de
+    // la Plaça Major. A les 17 h per l'accés a l'espai PMR • 19 h - Pl. del Pi • 20 h - Pl. de la Creu de Barberà 28 de novembre • 18 h - Av. de Francesc Macià, 58-60".
+    y2026: {
+      date: "2026-11-27",
+      time: "18:00",
+      place: "passeig de la Plaça Major",
+      url: "https://web.sabadell.cat/servei-de-premsa/notes-premsa/item/un-nadal-de-postal-que-arriba-a-mes-barris",
+      read: READ_27NOV, // re-read 28 Nov, unchanged (above); the table's date moves only with a full re-read
+      more: {
+        ca: "el mateix dia, a les 19 h a l'avinguda de Matadepera (altura plaça del Pi) i a les 20 h a la plaça de la Creu de Barberà, i el dissabte 28 de novembre a les 18 h a l'Eix Macià (passeig lateral de l'avinguda de Francesc Macià)",
+        es: "el mismo día, a las 19 h en la avenida de Matadepera (altura plaza del Pi) y a las 20 h en la plaza de la Creu de Barberà, y el sábado 28 de noviembre a las 18 h en el Eix Macià (paseo lateral de la avenida de Francesc Macià)",
+        en: "the same day at 19:00 on Avinguda de Matadepera (by Plaça del Pi) and at 20:00 in Plaça de la Creu de Barberà, and on Saturday 28 November at 18:00 on the Eix Macià (the side promenade of Avinguda de Francesc Macià)",
+      },
+    },
     // Press note of 13 Nov 2025: "Divendres, 28 de novembre, hi haurà encesa a les 18 h al Passeig, a les 19 h a la plaça del Pi i a les 20 h a la plaça de la Creu de Barberà. Al dia següent, dissabte, 29, els llums s'encendran a les 18 h a l'Eix Macià." The row gives the first.
     y2025: { date: "2025-11-28", time: "18:00", place: "el Passeig", url: "https://web.sabadell.cat/servei-de-premsa/notes-premsa/item/el-nadal-portara-noves-cancons-i-personatges-del-somriu-nova-decoracio-i-un-espectacle-de-llum-musica-i-aigua-al-passeig", read: READ },
   },

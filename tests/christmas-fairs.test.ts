@@ -304,7 +304,7 @@ test("Barcelona: Santa Llúcia from the cultural agenda, the Sagrada Família an
   assert.equal(agendaActivityUrl(fair.id), "https://agenda.cultura.gencat.cat/ca/activitat.html/2026110300020");
   assert.equal(fair.checked?.url, "https://agenda.cultura.gencat.cat/ca/activitat.html/2026110300020");
   assert.equal(fair.datasetDates, null, "the agenda's own dates, confirmed");
-  assert.equal(fair.hours?.ca, "de 10 a 21 h");
+  assert.equal(fair.hours?.ca, "cada dia, de 10 a 21 h"); // 28 Nov 2026: the organiser's calendar gives the same hours on weekdays, holidays and eves
   assert.ok(!PENDING_MARKETS.some((p) => p.ine === "08019"), "nothing pending in Barcelona");
   assert.deepEqual(pendingFor("08019"), []);
   const sagrada = bcn.fairs.find((f) => f.id === "org:barcelona-sagrada-familia")!;
@@ -445,10 +445,11 @@ test("25 Nov 2026: fairs found in the largest towns, with the organiser's own da
     assert.equal(f.source, "organiser", id);
     return f;
   };
-  const sabadell = expectFair("org:sabadell-fira-de-santa-llucia", "2026-11-27..2026-12-22");
-  assert.equal(sabadell.place, null, "two pages of the council give two squares: no place printed");
+  // 28 Nov 2026 re-read: the fair's page now opens with the Doctor Robert square too; one paragraph still says Sant Roc, and the programme says so.
+  const sabadell = expectFair("org:sabadell-fira-de-santa-llucia", "2026-11-27..2026-12-22", "2026-11-28");
+  assert.equal(sabadell.place, "Plaça del Doctor Robert");
   assert.match(sabadell.hours!.ca, /de dilluns a divendres, de 10 a 14 h i de 17 a 20 h; caps de setmana i festius, de 10 a 14 h i de 17 a 21 h/);
-  for (const locale of ["ca", "es", "en"] as const) assert.match(sabadell.details!.programme.map((l) => l[locale]).join(" "), /Sant Roc.*Doctor Robert/s, locale);
+  for (const locale of ["ca", "es", "en"] as const) assert.match(sabadell.details!.programme.map((l) => l[locale]).join(" "), /Doctor Robert.*Sant Roc/s, locale);
   const mataro = expectFair("org:mataro-fira-de-nadal", "2026-11-27..2026-12-23");
   assert.match(mataro.place!, /Santa Anna/);
   // The calendar gives no 2026 hours and says it may change: the page says both.

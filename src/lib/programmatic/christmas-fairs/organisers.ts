@@ -81,6 +81,11 @@ import type { FairDetails, OrganiserFair, PendingMarket, UnconfirmedFair } from 
  *   - firadesantallucia.cat still shows the 2025 text ("Del 28 de novembre al
  *     23 de desembre", © 2025) and barcelona.cat/nadal still lists 2025; the
  *     agenda's 2026 dates and hours stay, credited to the agenda.
+ *
+ * Re-read on 28 Nov 2026, 10:45-11:00 CET (curl with a browser user agent, each quote grepped; worker 11A,
+ * docs/SEO_EXPERIMENTS.md "2026-11-28 — Santa Llúcia, Girona and Sabadell"): Barcelona's three fairs (the
+ * agenda, Guia BCN x2: unchanged; firadesantallucia.cat and barcelona.cat/nadal now give the 2026 dates
+ * themselves), Girona (agenda unchanged) and Sabadell (the fair's page now names the Doctor Robert square).
  */
 /**
  * Organiser sites that serve their pages on plain http only, linked as http
@@ -285,16 +290,25 @@ const SANTA_LLUCIA_SITE = "https://firadesantallucia.cat";
  * 120; Bicing on the Avinguda; car parks on the Avinguda de la Catedral and
  * Avinguda de Francesc Cambó, "Entrada des de la Via Laietana"). The dates
  * stay credited to the Agenda Cultural entry below, as before.
+ *
+ * Re-read on 28 Nov 2026, 10:45 CET (curl with a browser user agent, grepped): the organiser's home page now
+ * gives the 2026 dates itself, "Enguany, la Fira obrirà les portes el pròxim 27 de novembre" and "La Fira
+ * romandrà oberta fins al 23 de desembre" (© Associació Fira de Santa Llúcia 2026); the calendar page,
+ * "Calendari - 2026 Horari Laborables: de 10:00 a 21:00 Festius i vigílies: de 10:00 a 21:00", every day
+ * from 27 November to 23 December marked; the Ajuntament de Barcelona's Christmas site (barcelona.cat/nadal,
+ * "Nadal 2026 … Aquí en tens un primer tast"): "Fira de Santa Llúcia … On : voltants de la Catedral Quan :
+ * del 27 de novembre al 23 de desembre"; the Agenda Cultural entry unchanged ("Darrera actualització:
+ * 17/11/2026", "Inici: 27/11/2026 Fi: 23/12/2026 Horari: de 10 a 21 h") and marked "Activitat gratuïta".
  */
 const SANTA_LLUCIA_DETAILS: FairDetails = {
-  readOn: "2026-11-25",
+  readOn: "2026-11-28",
   times: { opens: "10:00", closes: "21:00" },
   organizer: { name: "Associació Fira de Santa Llúcia", url: `${SANTA_LLUCIA_SITE}/` },
   programme: [
     {
-      ca: "**Cada dia, de 10 a 21 h**, feiners, festius i vigílies, a l'avinguda de la Catedral: 211 parades, 181 de pessebres, figures, molsa, arbres i guarniments de Nadal i 30 d'artesania i regals.",
-      es: "**Todos los días, de 10 a 21 h**, laborables, festivos y vísperas, en la avenida de la Catedral: 211 paradas, 181 de belenes, figuras, musgo, árboles y adornos de Navidad y 30 de artesanía y regalos.",
-      en: "**Every day, 10:00 to 21:00**, weekdays, holidays and eves alike, on Avinguda de la Catedral: 211 stalls, 181 with nativity scenes, figures, moss, trees and decorations, and 30 with crafts and gifts.",
+      ca: "**Del divendres 27 de novembre al dimecres 23 de desembre, cada dia de 10 a 21 h**, feiners, festius i vigílies, a l'avinguda de la Catedral (dates confirmades pel web de la fira i pel de Nadal de l'Ajuntament de Barcelona): 211 parades, 181 de pessebres, figures, molsa, arbres i guarniments de Nadal i 30 d'artesania i regals.",
+      es: "**Del viernes 27 de noviembre al miércoles 23 de diciembre, todos los días de 10 a 21 h**, laborables, festivos y vísperas, en la avenida de la Catedral (fechas confirmadas por la web de la feria y por la de Navidad del Ayuntamiento de Barcelona): 211 paradas, 181 de belenes, figuras, musgo, árboles y adornos de Navidad y 30 de artesanía y regalos.",
+      en: "**Friday 27 November to Wednesday 23 December, every day 10:00 to 21:00**, weekdays, holidays and eves alike, on Avinguda de la Catedral (dates confirmed by the fair's website and Barcelona City Council's Christmas site): 211 stalls, 181 with nativity scenes, figures, moss, trees and decorations, and 30 with crafts and gifts.",
     },
     {
       ca: "**Tió gegant** per a infants de menys de 12 anys: els dies 5, 6, 7, 8, 12, 13 i 19 de desembre, d'11 a 13.30 h i de 16.30 a 19.30 h; els dies 4, 11, 14, 15, 16, 17 i 18, només de 16.30 a 19.30 h.",
@@ -323,6 +337,7 @@ const SANTA_LLUCIA_DETAILS: FairDetails = {
   ],
   links: [
     { label: { ca: "Fira de Santa Llúcia (web oficial)", es: "Fira de Santa Llúcia (web oficial)", en: "Fira de Santa Llúcia (official website)" }, url: `${SANTA_LLUCIA_SITE}/` },
+    { label: { ca: "Nadal 2026 a Barcelona (Ajuntament)", es: "Navidad 2026 en Barcelona (Ayuntamiento)", en: "Christmas 2026 in Barcelona (City Council, Catalan)" }, url: "https://www.barcelona.cat/nadal/ca/" },
     { label: { ca: "Horaris", es: "Horarios", en: "Opening hours" }, url: `${SANTA_LLUCIA_SITE}/calendari.php` },
     { label: { ca: "Activitats (programa provisional)", es: "Actividades (programa provisional)", en: "Activities (provisional programme)" }, url: `${SANTA_LLUCIA_SITE}/activitats.php` },
     { label: { ca: "Com arribar-hi", es: "Cómo llegar", en: "Getting there" }, url: `${SANTA_LLUCIA_SITE}/com_arribar.php` },
@@ -337,7 +352,7 @@ const SANTA_LLUCIA_DETAILS: FairDetails = {
  * No organiser site, programme or transport advice on that page.
  */
 const SAGRADA_FAMILIA_DETAILS: FairDetails = {
-  readOn: "2026-11-25",
+  readOn: "2026-11-28", // re-read 28 Nov 2026: "més de 70 parades", "Firetaventura Solidària" still on the Guia BCN entry
   times: { opens: "10:00", closes: "21:00" },
   programme: [
     {
@@ -611,9 +626,13 @@ const ESPINELVES_DETAILS: FairDetails = {
  * l'encesa de llums de la plaça Catalunya, una cercavila anima a arribar fins a
  * la plaça Independència i prendre una xocolata desfeta calenta." The entry
  * gives no time for the opening, and web.girona.cat/nadal had none either.
+ * Re-read on 28 Nov 2026 (10:50 CET): the agenda entry unchanged; web.girona.cat/nadal ("Encesa de llums de
+ * Nadal Divendres 27 de novembre Plaça de Catalunya") and the council's Christmas programme PDF
+ * (programa-nadal-26-27: "Mercat de Nadal Del 27 de novembre al 5 de gener, de 10.30 a 21 h … Plaça de la
+ * Independència") give no time for the switch-on or the opening.
  */
 const GIRONA_DETAILS: FairDetails = {
-  readOn: "2026-11-25",
+  readOn: "2026-11-28",
   organizer: { name: "Ajuntament de Girona", url: "https://www.girona.cat/agenda/cat/agenda_fitxa.php?id=44370&ta=age" },
   programme: [
     {
@@ -853,7 +872,7 @@ const MANRESA_DETAILS: FairDetails = {
  * Joguines + Golondrinas; their prices were not read.
  */
 const PORT_DETAILS: FairDetails = {
-  readOn: "2026-11-25",
+  readOn: "2026-11-28", // re-read 28 Nov 2026: "Disponibles de 11:00 a 23:00 del 27 de novembre al 6 de gener" (organiser), "tres passis diaris", "Entrada Gratuïta" (Guia BCN)
   organizer: { name: "Autoritat Portuària de Barcelona (Port de Barcelona)", url: "https://www.nadalalportvell.com" },
   times: { opens: "11:00", closes: "23:00" },
   programme: [
@@ -895,9 +914,16 @@ const PORT_DETAILS: FairDetails = {
  * 10 a 14 h i de 17 a 20 h. Caps de setmana i festius, de 10 a 14 h i de 17 a 21 h
  * Inauguració: 27 de novembre, a les 17h": the same dates and hours, another square.
  * The two pages disagree on the square, so the entry gives no place and says so.
+ *
+ * Re-read on 28 Nov 2026, 10:50 CET (curl with a browser user agent, grepped): the fair's page now opens "Una
+ * vintena de parades s'instal·laran aquests dies a la plaça del Dr. Robert per donar la benvinguda al Nadal"
+ * (it said Sant Roc on 25 Nov), while its third paragraph still says "romandrà a la plaça de Sant Roc fins el
+ * 22 de desembre"; the Nadal home page still says "a la Plaça del Doctor Robert". Two of the council's three
+ * mentions, the newer one on the fair's own page among them, now give Doctor Robert: the entry gives that
+ * square and the programme says the other mention is still on the page. Dates, hours and workshops unchanged.
  */
 const SABADELL_DETAILS: FairDetails = {
-  readOn: "2026-11-25",
+  readOn: "2026-11-28",
   organizer: { name: "Ajuntament de Sabadell", url: "https://web.sabadell.cat/nadal/fira-de-santa-llucia" },
   programme: [
     {
@@ -906,9 +932,9 @@ const SABADELL_DETAILS: FairDetails = {
       en: "**Opens on Friday 27 November at 17:00 and closes on 22 December:** Monday to Friday, 10:00 to 14:00 and 17:00 to 20:00; weekends and holidays, 10:00 to 14:00 and 17:00 to 21:00. About twenty stalls with what you need to decorate the home: trees, tions and nativity figures. The fair is 75 years old.",
     },
     {
-      ca: "**On és:** la pàgina de la fira diu la plaça de Sant Roc; la pàgina de Nadal de l'Ajuntament diu la plaça del Doctor Robert. Les dues donen les mateixes dates i hores, i no resolen la diferència: confirma el lloc a l'Ajuntament abans d'anar-hi.",
-      es: "**Dónde es:** la página de la feria dice la plaza de Sant Roc; la página de Navidad del Ayuntamiento dice la plaza del Doctor Robert. Las dos dan las mismas fechas y horas y no resuelven la diferencia: confirma el lugar con el Ayuntamiento antes de ir.",
-      en: "**Where it is:** the fair's page says Plaça de Sant Roc; the council's Christmas page says Plaça del Doctor Robert. Both give the same dates and hours and neither settles the difference: confirm the place with the council before you go.",
+      ca: "**On és:** a la plaça del Doctor Robert, segons la pàgina de Nadal de l'Ajuntament i la primera frase de la pàgina de la fira (llegides el 28 de novembre). Un altre paràgraf d'aquesta pàgina encara diu la plaça de Sant Roc, on la situava el 25 de novembre.",
+      es: "**Dónde es:** en la plaza del Doctor Robert, según la página de Navidad del Ayuntamiento y la primera frase de la página de la feria (leídas el 28 de noviembre). Otro párrafo de esa página aún dice la plaza de Sant Roc, donde la situaba el 25 de noviembre.",
+      en: "**Where it is:** Plaça del Doctor Robert, according to the council's Christmas page and the first sentence of the fair's page (both read on 28 November). Another paragraph of that page still says Plaça de Sant Roc, where it placed the fair on 25 November.",
     },
     {
       ca: "**Tallers gratuïts a la fira:** 28 de novembre, d'11 a 14 h, muntatge del pessebre de la fira; 6 de desembre, d'11 a 13 h, pinta-cares; 8 de desembre, d'11 a 13 h, taller de fer un segell; 13 de desembre, de 12 a 13 h, cantada de nadales (escola de música Praeludium); 20 de desembre, d'11 a 13 h, Caga Tió de la fira.",
@@ -971,7 +997,8 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     place: "Plaça de la Sagrada Família",
     url: "https://guia.barcelona.cat/detall/fira-de-nadal-a-la-sagrada-familia_99400017122.html",
     publisher: "Ajuntament de Barcelona (Guia BCN)",
-    readOn: "2026-11-25",
+    // Re-read 28 Nov 2026: unchanged.
+    readOn: "2026-11-28",
     quote: "Cada dia de 10:00 h a 21:00 h … On Plaça Sagrada Familia Quan Des de 21/11/2026 al 23/12/2026",
     hours: { ca: "cada dia, de 10 a 21 h", es: "todos los días, de 10 a 21 h", en: "daily, 10:00 to 21:00" },
   },
@@ -986,10 +1013,11 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     place: "Avinguda de la Catedral",
     url: "https://agenda.cultura.gencat.cat/ca/activitat.html/2026110300020",
     publisher: "Agenda Cultural de Catalunya (Generalitat de Catalunya)",
-    readOn: "2026-11-25",
+    // Re-read 28 Nov 2026: unchanged. "Cada dia": the organiser's calendar (SANTA_LLUCIA_DETAILS) gives 10:00-21:00 for weekdays, holidays and eves, every day marked.
+    readOn: "2026-11-28",
     quote: "Inici: 27/11/2026 Fi: 23/12/2026 … Horari: de 10 a 21 h",
     replaces: "agenda:2026110300020",
-    hours: { ca: "de 10 a 21 h", es: "de 10 a 21 h", en: "10:00 to 21:00" },
+    hours: { ca: "cada dia, de 10 a 21 h", es: "todos los días, de 10 a 21 h", en: "daily, 10:00 to 21:00" },
   },
   {
     id: "org:figueres-mercat-de-nadal",
@@ -1012,8 +1040,8 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     place: "Plaça de la Independència",
     url: "https://www.girona.cat/agenda/cat/agenda_fitxa.php?id=44370&ta=age",
     publisher: "Ajuntament de Girona (Agenda de Girona)",
-    // Re-read 24 Nov 2026: unchanged. Opening, price and what is sold: GIRONA_DETAILS (above).
-    readOn: "2026-11-25",
+    // Re-read 24 Nov 2026: unchanged. Opening, price and what is sold: GIRONA_DETAILS (above). Re-read 28 Nov 2026: unchanged.
+    readOn: "2026-11-28",
     details: GIRONA_DETAILS,
     quote:
       "El Mercat de Nadal s'inaugura el divendres, 27 de novembre. … Activitat de l'Agenda de Girona fins al – 05/01/27. … Horari: de 10.30 a 21 h. Horari tancament dies 24 i 31 de desembre i 5 de gener: 19 h. Dies que el mercat romandrà tancat: 25 i 26 de desembre i 1 de gener",
@@ -1034,7 +1062,8 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     place: "Moll de la Fusta",
     url: "https://guia.barcelona.cat/detall/fira-nadal-al-port_99400639592.html",
     publisher: "Ajuntament de Barcelona (Guia BCN)",
-    readOn: "2026-11-25",
+    // Re-read 28 Nov 2026: unchanged.
+    readOn: "2026-11-28",
     quote: "Cada dia d'11.00 h a 23.00 h … On Moll de la Fusta Quan Des de 27/11/2026 al 06/01/2027",
     hours: { ca: "cada dia, d'11 a 23 h", es: "todos los días, de 11 a 23 h", en: "daily, 11:00 to 23:00" },
   },
@@ -1368,13 +1397,14 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     name: "Fira de Santa Llúcia",
     start: "2026-11-27",
     end: "2026-12-22",
-    // Two pages of the council give two squares (Sant Roc, Doctor Robert): no place (SABADELL_DETAILS).
-    place: null,
+    // 25 Nov: two pages of the council gave two squares (Sant Roc, Doctor Robert), so no place. 28 Nov: the fair's page now opens with
+    // Doctor Robert too (one paragraph still says Sant Roc, quoted below and explained in SABADELL_DETAILS).
+    place: "Plaça del Doctor Robert",
     url: "https://web.sabadell.cat/nadal/fira-de-santa-llucia",
     publisher: "Ajuntament de Sabadell",
-    readOn: "2026-11-25",
+    readOn: "2026-11-28",
     quote:
-      "La tradicional fira obrirà portes el proper divendres, 27 de novembre, a les 5 de la tarda. … romandrà a la plaça de Sant Roc fins el 22 de desembre de 10 del matí a les 2 del migdia i de 5 de la tarda a 8 del vespre (fins a les 9 de la nit els caps de setmana i festius).",
+      "Una vintena de parades s’instal·laran aquests dies a la plaça del Dr. Robert per donar la benvinguda al Nadal. La tradicional fira obrirà portes el proper divendres, 27 de novembre, a les 5 de la tarda. … romandrà a la plaça de Sant Roc fins el 22 de desembre de 10 del matí a les 2 del migdia i de 5 de la tarda a 8 del vespre (fins a les 9 de la nit els caps de setmana i festius).",
     hours: {
       ca: "de dilluns a divendres, de 10 a 14 h i de 17 a 20 h; caps de setmana i festius, de 10 a 14 h i de 17 a 21 h",
       es: "de lunes a viernes, de 10 a 14 h y de 17 a 20 h; fines de semana y festivos, de 10 a 14 h y de 17 a 21 h",
