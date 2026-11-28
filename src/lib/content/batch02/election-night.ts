@@ -1,9 +1,9 @@
 import type { Locale } from "@/lib/i18n/config";
 import { hubPath, PAGES_PER_LOCALE } from "@/lib/programmatic/elections/paths";
 import { pollsPath } from "@/lib/programmatic/polls/paths";
-import { ELECTION_NIGHT_RESULTS_SOURCE, ELECTION_NIGHT_RESULTS_URL, INFOELECTORAL, OFFICIAL_ELECTION_SITE, RESULTS_SITE_CHECKED, checkedDay } from "@/lib/programmatic/elections/results-night";
+import { ELECTION_NIGHT_RESULTS_SOURCE, ELECTION_NIGHT_RESULTS_URL, INFOELECTORAL, OFFICIAL_ELECTION_SITE, RESULTS_APP, RESULTS_SITE_ADDRESS, RESULTS_SITE_CHECKED, announcementLink, checkedDay } from "@/lib/programmatic/elections/results-night";
 
-import { NIGHT_AFTER, phased } from "./election-after";
+import { NIGHT_AFTER, onceSiteOpens, phased } from "./election-after";
 import { INTERIOR_RESULTS_NOTE } from "./interior-results-note";
 import {
   b2link,
@@ -147,13 +147,12 @@ const BASE_SOURCES: B2Source[] = [
   { name: "Voting in person: polling hours, 9:00 to 20:00 (29neleccionesgenerales.es)", url: "https://29neleccionesgenerales.es/en/informacion-general/como-votar/voto-presencial", publisher: "Ministerio del Interior" },
   { name: "Elecciones a las Cortes Generales 2026, web oficial (portada consultada el " + checkedDay("es", RESULTS_SITE_CHECKED) + ": todavía sin página ni enlace de resultados)", url: "https://29neleccionesgenerales.es/", publisher: "Ministerio del Interior" },
   { name: "Real Decreto 806/2026, de convocatoria de elecciones (artículo 3 y anexo: diputados y senadores de cada provincia)", url: RD_806, publisher: "Boletín Oficial del Estado" },
-  { name: "Ministerio del Interior, nota de 26 de noviembre de 2026", url: INTERIOR_RESULTS_NOTE, publisher: "Ministerio del Interior" },
+  { name: "Una web y una app facilitarán el seguimiento en tiempo real de los resultados electorales del 29N (Ministerio del Interior, nota de 26 de noviembre de 2026)", url: INTERIOR_RESULTS_NOTE, publisher: "Ministerio del Interior" },
 ];
 
 /** Once the switch is set: the results site and the official note that names it. */
 const SOURCES: B2Source[] = [
   ...BASE_SOURCES,
-  ...(SITE ? [{ name: "Resultados provisionales de las elecciones generales del 29 de noviembre de 2026 (web oficial)", url: SITE, publisher: "Ministerio del Interior" }] : []),
   ...(SITE && ELECTION_NIGHT_RESULTS_SOURCE && ELECTION_NIGHT_RESULTS_SOURCE.toLowerCase() !== INTERIOR_RESULTS_NOTE.toLowerCase() ? [{ name: "Anuncio de la web de resultados del 29N", url: ELECTION_NIGHT_RESULTS_SOURCE, publisher: "Ministerio del Interior" }] : []),
 ];
 
@@ -232,10 +231,15 @@ type T = {
   faq: { question: string; answer: string }[];
 };
 
-const COPY: Record<Locale, T> = {
+/**
+ * The copy with the results site linked (`SITE` set) or, before it opens on Sat 28 Nov, named without a link
+ * (`SITE` null: the announced address, app and day; 27 Nov 2026, note of 26 Nov in results-night.ts).
+ */
+function makeCopy(SITE: string | null): Record<Locale, T> {
+  return {
   ca: {
     lead: "Els resultats de les eleccions generals del **diumenge 29 de novembre de 2026** es comencen a conèixer quan tanquen els col·legis, a les **20.00**, i a mesura que es compten les meses. Aquestes primeres xifres són l'**escrutini provisional** del Ministeri de l'Interior: serveixen per informar, però el resultat oficial arriba setmanes després, al BOE.",
-    note: `Aquesta pàgina no publica sondejos, projeccions ni previsions d'escons. ${SITE ? `Resultats de la nit: [web oficial del Ministeri de l'Interior](${SITE}).` : "Quan Interior anunciï el seu web de resultats del 29N, hi afegirem l'enllaç oficial."}`,
+    note: `Aquesta pàgina no publica sondejos, projeccions ni previsions d'escons. ${SITE ? `Resultats de la nit: [web oficial del Ministeri de l'Interior](${SITE}).` : `Resultats de la nit: al web **${RESULTS_SITE_ADDRESS}** i a l'app **${RESULTS_APP}** del Ministeri de l'Interior, disponibles a partir del dissabte 28 de novembre ${announcementLink("ca")}.`}`,
     clockTitle: "El calendari de la nit i dels dies següents",
     clockCaption: "Què passa després de votar, eleccions generals del 29 de novembre de 2026",
     clockHeaders: ["Quan", "Què passa"],
@@ -251,8 +255,8 @@ const COPY: Record<Locale, T> = {
     clockNote: "Fonts: LOREG, calendari de la Junta Electoral Central i Ministeri de l'Interior (nota del 26 de novembre de 2026: primers resultats des de les 21.00, després del tancament a les Canàries).",
     whereTitle: "On veure els resultats de les eleccions generals del 29N",
     where: [
-      `Els dona el **Ministeri de l'Interior**, que en cada elecció obre un web de resultats propi i una aplicació. Per al 23J del 2023 ho va anunciar tres dies abans. ${SITE ? `Per al 29N, el web oficial de resultats és [aquest](${SITE}).` : `Per al 29N ho va anunciar en una [nota del 26 de novembre](${INTERIOR_RESULTS_NOTE}): el web i l'aplicació funcionen des del dissabte 28.`}`,
-      "El 20 d'octubre, Interior va presentar **29neleccionesgenerales.es** com el web oficial d'aquestes eleccions, però no ha dit si hi publicarà els resultats. Fins que ho anunciï, la referència és aquest web i la pàgina del 29N a **Infoelectoral**, el portal electoral d'Interior. La Generalitat no publica un recompte propi de les eleccions generals: les seves dades obertes arriben més tard.",
+      `Els dona el **Ministeri de l'Interior**, que en cada elecció obre un web de resultats propi i una aplicació. Per al 23J del 2023 ho va anunciar tres dies abans. ${SITE ? `Per al 29N, són el [web oficial de resultats](${SITE}) i l'app mòbil **${RESULTS_APP}** (Android i iOS) ${announcementLink("ca")}.` : `Per al 29N, el 26 de novembre va anunciar el web **${RESULTS_SITE_ADDRESS}** i l'app mòbil **${RESULTS_APP}** (Android i iOS), disponibles a partir del dissabte 28 de novembre ${announcementLink("ca")}.`}`,
+      "El web oficial d'aquestes eleccions, que Interior va presentar el 20 d'octubre, és **29neleccionesgenerales.es**; el de resultats és una adreça d'aquest mateix domini, **resultados.29neleccionesgenerales.es**. Les altres referències oficials són aquest web i la pàgina del 29N a **Infoelectoral**, el portal electoral d'Interior. La Generalitat no publica un recompte propi de les eleccions generals: les seves dades obertes arriben més tard.",
     ],
     countTitle: "D'on surten les xifres",
     count: [
@@ -331,7 +335,7 @@ const COPY: Record<Locale, T> = {
     warn: "Ja hi ha webs que anuncien «resultats en directe del 29N», i n'hi ha algun que mostra xifres del 2023 amb títols del 2026. Abans de creure't una xifra, comprova que surti d'Interior i que digui quin percentatge de meses s'ha escrutat.",
     faq: [
       { question: "A quina hora se saben els resultats de les eleccions del 29N?", answer: "La votació acaba a les 20.00 i a les Canàries a les 21.00 (hora peninsular). Per al 29N, Interior anuncia que començarà a difondre els primers resultats des de les 21.00, després del tancament dels col·legis de les Canàries (nota del 26 de novembre de 2026); al 2023 també va començar a les 21.00." },
-      { question: "On es poden veure els resultats de les eleccions generals del 29N?", answer: `Al web i a l'aplicació de resultats del Ministeri de l'Interior, que en obre de nous a cada elecció (per al 23J del 2023 els va anunciar tres dies abans). ${SITE ? `Per al 29N, [aquest és el web oficial](${SITE}).` : "Quan anunciï els del 29N, posarem l'enllaç oficial a dalt de tot d'aquesta pàgina."} Desconfia de les xifres que no diuen quin percentatge de meses s'ha escrutat.` },
+      { question: "On es poden veure els resultats de les eleccions generals del 29N?", answer: `Al web i a l'aplicació de resultats del Ministeri de l'Interior, que en obre de nous a cada elecció (per al 23J del 2023 els va anunciar tres dies abans). ${SITE ? `Per al 29N, són el [web oficial de resultats](${SITE}) i l'app ${RESULTS_APP}.` : `Per al 29N són el web ${RESULTS_SITE_ADDRESS} i l'app ${RESULTS_APP}, disponibles a partir del dissabte 28 de novembre.`} Desconfia de les xifres que no diuen quin percentatge de meses s'ha escrutat.` },
       { question: "Quan són les eleccions generals del 2026?", answer: `El diumenge 29 de novembre de 2026, de 9 a 20 h: s'escullen el Congrés i el Senat, i els resultats comencen a arribar després de les 20 h. La campanya va del 13 al 27 de novembre i el dissabte 28 és la jornada de reflexió. Totes les dates i què et cal per votar: ${b2link("voting", "ca", "quan són les eleccions i com votar el 29N")}.` },
       { question: "Què és l'escrutini provisional? És el resultat oficial?", answer: "No. És l'escrutini provisional que publica Interior. El resultat oficial surt de l'escrutini general de les juntes electorals (del 4 al 7 de desembre) i es publica al BOE." },
       { question: "S'inclou el vot dels catalans que viuen a l'estranger?", answer: "No a la nit electoral. El vot CERA es compta a l'escrutini general, uns dies després." },
@@ -343,7 +347,7 @@ const COPY: Record<Locale, T> = {
   },
   es: {
     lead: "Los resultados de las elecciones generales del **domingo 29 de noviembre de 2026** se empiezan a conocer cuando cierran los colegios, a las **20:00**, y a medida que se cuentan las mesas. Esas primeras cifras son el **escrutinio provisional** del Ministerio del Interior: sirven para informar, pero el resultado oficial llega semanas después, en el BOE.",
-    note: `Esta página no publica sondeos, proyecciones ni previsiones de escaños. ${SITE ? `Resultados de la noche: [web oficial del Ministerio del Interior](${SITE}).` : "Cuando Interior anuncie su web de resultados del 29N, añadiremos el enlace oficial."}`,
+    note: `Esta página no publica sondeos, proyecciones ni previsiones de escaños. ${SITE ? `Resultados de la noche: [web oficial del Ministerio del Interior](${SITE}).` : `Resultados de la noche: en la web **${RESULTS_SITE_ADDRESS}** y en la app **${RESULTS_APP}** del Ministerio del Interior, disponibles a partir del sábado 28 de noviembre ${announcementLink("es")}.`}`,
     clockTitle: "El calendario de la noche y de los días siguientes",
     clockCaption: "Qué pasa después de votar, elecciones generales del 29 de noviembre de 2026",
     clockHeaders: ["Cuándo", "Qué pasa"],
@@ -359,8 +363,8 @@ const COPY: Record<Locale, T> = {
     clockNote: "Fuentes: LOREG, calendario de la Junta Electoral Central y Ministerio del Interior (nota del 26 de noviembre de 2026: primeros resultados desde las 21:00, tras el cierre en Canarias).",
     whereTitle: "Dónde ver los resultados de las elecciones generales del 29N",
     where: [
-      `Los da el **Ministerio del Interior**, que en cada elección abre una web de resultados propia y una aplicación. Para el 23J de 2023 lo anunció tres días antes. ${SITE ? `Para el 29N, la web oficial de resultados es [esta](${SITE}).` : `Para el 29N lo anunció en una [nota del 26 de noviembre](${INTERIOR_RESULTS_NOTE}): la web y la aplicación funcionan desde el sábado 28.`}`,
-      "El 20 de octubre, Interior presentó **29neleccionesgenerales.es** como la web oficial de estas elecciones, pero no ha dicho si publicará allí los resultados. Hasta que lo anuncie, la referencia es esa web y la página del 29N en **Infoelectoral**, el portal electoral de Interior. La Generalitat no publica un recuento propio de las elecciones generales: sus datos abiertos llegan más tarde.",
+      `Los da el **Ministerio del Interior**, que en cada elección abre una web de resultados propia y una aplicación. Para el 23J de 2023 lo anunció tres días antes. ${SITE ? `Para el 29N, son la [web oficial de resultados](${SITE}) y la app móvil **${RESULTS_APP}** (Android e iOS) ${announcementLink("es")}.` : `Para el 29N, el 26 de noviembre anunció la web **${RESULTS_SITE_ADDRESS}** y la app móvil **${RESULTS_APP}** (Android e iOS), disponibles a partir del sábado 28 de noviembre ${announcementLink("es")}.`}`,
+      "La web oficial de estas elecciones, que Interior presentó el 20 de octubre, es **29neleccionesgenerales.es**; la de resultados es una dirección de ese mismo dominio, **resultados.29neleccionesgenerales.es**. Las otras referencias oficiales son esa web y la página del 29N en **Infoelectoral**, el portal electoral de Interior. La Generalitat no publica un recuento propio de las elecciones generales: sus datos abiertos llegan más tarde.",
     ],
     countTitle: "De dónde salen las cifras",
     count: [
@@ -439,7 +443,7 @@ const COPY: Record<Locale, T> = {
     warn: "Ya hay webs que anuncian «resultados en directo del 29N», y alguna muestra cifras de 2023 con títulos de 2026. Antes de creerte una cifra, comprueba que salga de Interior y que diga qué porcentaje de mesas se ha escrutado.",
     faq: [
       { question: "¿A qué hora se saben los resultados de las elecciones del 29N?", answer: "La votación termina a las 20:00 y en Canarias a las 21:00 (hora peninsular). Para el 29N, Interior anuncia que empezará a difundir los primeros resultados desde las 21:00, tras el cierre de los colegios de Canarias (nota del 26 de noviembre de 2026); en 2023 también empezó a las 21:00." },
-      { question: "¿Dónde se pueden ver los resultados de las elecciones generales del 29N?", answer: `En la web y la aplicación de resultados del Ministerio del Interior, que abre de nuevo en cada elección (para el 23J de 2023 las anunció tres días antes). ${SITE ? `Para el 29N, [esta es la web oficial](${SITE}).` : "Cuando anuncie las del 29N, pondremos el enlace oficial arriba del todo de esta página."} Desconfía de las cifras que no dicen qué porcentaje de mesas se ha escrutado.` },
+      { question: "¿Dónde se pueden ver los resultados de las elecciones generales del 29N?", answer: `En la web y la aplicación de resultados del Ministerio del Interior, que abre de nuevo en cada elección (para el 23J de 2023 las anunció tres días antes). ${SITE ? `Para el 29N, son la [web oficial de resultados](${SITE}) y la app ${RESULTS_APP}.` : `Para el 29N son la web ${RESULTS_SITE_ADDRESS} y la app ${RESULTS_APP}, disponibles a partir del sábado 28 de noviembre.`} Desconfía de las cifras que no dicen qué porcentaje de mesas se ha escrutado.` },
       { question: "¿Cuándo son las elecciones generales de 2026?", answer: `El domingo 29 de noviembre de 2026, de 9 a 20 h: se eligen el Congreso y el Senado, y los resultados empiezan a llegar después de las 20 h. La campaña va del 13 al 27 de noviembre y el sábado 28 es la jornada de reflexión. Todas las fechas y qué necesitas para votar: ${b2link("voting", "es", "cuándo son las elecciones y cómo votar el 29N")}.` },
       { question: "¿Qué es el escrutinio provisional? ¿Es el resultado oficial?", answer: "No. Es el escrutinio provisional que publica Interior. El resultado oficial sale del escrutinio general de las juntas electorales (del 4 al 7 de diciembre) y se publica en el BOE." },
       { question: "¿Se incluye el voto de los españoles que viven en el extranjero?", answer: "No en la noche electoral. El voto CERA se cuenta en el escrutinio general, unos días después." },
@@ -450,8 +454,8 @@ const COPY: Record<Locale, T> = {
     ],
   },
   en: {
-    lead: `Results of Spain's 2026 general election, held on **Sunday 29 November**, start to come in after polls close at **20:00** (they open at 9:00; the Canary Islands close at 21:00 mainland time). In 2023 the Interior Ministry began publishing results at 21:00; ${SITE ? `for 29 November its results are on its [official results site](${SITE}).` : "for 29 November it says it will start publishing the first results from 21:00, after polls close in the Canary Islands (press note of 26 November 2026)."} Those first figures are the ministry's **provisional count**: they are for information, and the official result comes weeks later, in the official gazette (BOE).`,
-    note: `This page publishes no polls, projections or seat forecasts. ${SITE ? `Results on the night: [the Interior Ministry's official site](${SITE}).` : "When the Interior Ministry announces its 29 November results site, we will add the official link here."}`,
+    lead: `Results of Spain's 2026 general election, held on **Sunday 29 November**, start to come in after polls close at **20:00** (they open at 9:00; the Canary Islands close at 21:00 mainland time). In 2023 the Interior Ministry began publishing results at 21:00; ${SITE ? `for 29 November its results are on its [official results site](${SITE}) and in its app, ${RESULTS_APP}, with the first results from 21:00.` : `for 29 November it says its results site, ${RESULTS_SITE_ADDRESS}, and its app, ${RESULTS_APP}, open on Saturday 28 November and start showing the first results at 21:00.`} Those first figures are the ministry's **provisional count**: they are for information, and the official result comes weeks later, in the official gazette (BOE).`,
+    note: `This page publishes no polls, projections or seat forecasts. ${SITE ? `Results on the night: [the Interior Ministry's official site](${SITE}).` : `Results on the night: on the Interior Ministry's website **${RESULTS_SITE_ADDRESS}** and its app **${RESULTS_APP}**, available from Saturday 28 November ${announcementLink("en")}.`}`,
     clockTitle: "The timeline on the night and after",
     clockCaption: "What happens after the vote, general election of 29 November 2026",
     clockHeaders: ["When", "What happens"],
@@ -467,8 +471,8 @@ const COPY: Record<Locale, T> = {
     clockNote: "Sources: the electoral law (LOREG), the Central Electoral Board calendar and the Interior Ministry (press note of 26 November 2026: first results from 21:00, after the Canary Islands close).",
     whereTitle: "Where to see the 2026 Spain general election results",
     where: [
-      `They come from the **Spanish Ministry of the Interior**, which opens its own results website and app for each election. For the July 2023 election it announced them three days before. ${SITE ? `For 29 November, its official results site is [here](${SITE}).` : `For 29 November it announced them in a [press note of 26 November](${INTERIOR_RESULTS_NOTE}): the website and app are available from Saturday 28.`}`,
-      "On 20 October the ministry presented **29neleccionesgenerales.es** as the official website of this election, but it has not said whether results will be published there. Until it does, the reference is that site and the 29-N page on **Infoelectoral**, the ministry's election portal. The Catalan government does not publish its own count for general elections; its open data comes later.",
+      `They come from the **Spanish Ministry of the Interior**, which opens its own results website and app for each election. For the July 2023 election it announced them three days before. ${SITE ? `For 29 November, they are its [official results site](${SITE}) and the mobile app **${RESULTS_APP}** (Android and iOS) ${announcementLink("en")}.` : `For 29 November, on 26 November it announced the website **${RESULTS_SITE_ADDRESS}** and the mobile app **${RESULTS_APP}** (Android and iOS), available from Saturday 28 November ${announcementLink("en")}.`}`,
+      "The official website of this election, which the ministry presented on 20 October, is **29neleccionesgenerales.es**; the results site is an address on that same domain, **resultados.29neleccionesgenerales.es**. The other official references are that site and the 29-N page on **Infoelectoral**, the ministry's election portal. The Catalan government does not publish its own count for general elections; its open data comes later.",
     ],
     countTitle: "Where the figures come from",
     count: [
@@ -549,8 +553,8 @@ const COPY: Record<Locale, T> = {
     // times this page already sources: on 29 Nov 2026 the mainland is on CET (UTC+1); the UK, Ireland, Portugal and the
     // Canary Islands on UTC+0; New York on EST (UTC-5). Past-tense answers from 30 Nov in election-after.ts (index 9; 8 in ca/es).
     faq: [
-      { question: "When are the 2026 Spain general election results?", answer: `On the night of Sunday 29 November, after polls close at 20:00 (21:00 mainland time in the Canary Islands). In 2023 the Interior Ministry started publishing results at 21:00. ${SITE ? `For 29 November they are on its [official results site](${SITE}).` : "For 29 November it says it will start publishing the first results from 21:00, after polls close in the Canary Islands (press note of 26 November 2026)."}` },
-      { question: "Where can I see the 2026 Spain general election results?", answer: `On the Interior Ministry's results website and app, which it opens anew for each election (for the July 2023 election it announced them three days before). ${SITE ? `For 29 November, [this is the official site](${SITE}).` : "When it announces the 29 November ones, we will put the official link at the top of this page."} Be wary of figures that do not say what share of polling tables has been counted.` },
+      { question: "When are the 2026 Spain general election results?", answer: `On the night of Sunday 29 November, after polls close at 20:00 (21:00 mainland time in the Canary Islands). In 2023 the Interior Ministry started publishing results at 21:00. ${SITE ? `For 29 November they are on its [official results site](${SITE}) and in its app, ${RESULTS_APP}; the ministry says the first results start coming out at 21:00, once polling stations close in the Canary Islands.` : `For 29 November the ministry says its website ${RESULTS_SITE_ADDRESS} and its app ${RESULTS_APP} open on Saturday 28 November and start showing the first results at 21:00, once polling stations close in the Canary Islands.`}` },
+      { question: "Where can I see the 2026 Spain general election results?", answer: `On the Interior Ministry's results website and app, which it opens anew for each election (for the July 2023 election it announced them three days before). ${SITE ? `For 29 November, they are the [official results site](${SITE}) and the app ${RESULTS_APP}.` : `For 29 November they are the website ${RESULTS_SITE_ADDRESS} and the app ${RESULTS_APP}, available from Saturday 28 November.`} Be wary of figures that do not say what share of polling tables has been counted.` },
       { question: "When is the Spanish general election?", answer: `On Sunday 29 November 2026, from 9:00 to 20:00: Spain elects the Congress and the Senate, and results start to come in after 20:00. The campaign runs from 13 to 27 November and Saturday 28 November is the day of reflection. Every date and what you need to vote: ${b2link("voting", "en", "2026 Spain general election dates and how to vote")}.` },
       { question: "What time do the polls open in the Spanish election on 29 November?", answer: "Voting runs from 9:00 to 20:00. Polling stations open earlier for the officers to set up, and anyone still inside at 20:00 may still vote. Where your polling station is, and what ID to bring, is in [how to vote in Spain's general election](/en/guides/how-to-vote-catalonia/)." },
       { question: "What is the provisional count (escrutinio)? Is it the official result?", answer: "No. It is the ministry's provisional count. The official result comes from the electoral boards' general count (4 to 7 December) and is published in the BOE." },
@@ -561,7 +565,13 @@ const COPY: Record<Locale, T> = {
       { question: "What time are the Spanish election results in UK time?", answer: "One hour earlier than in Barcelona. Polls close at 20:00 Spanish mainland time, which is 19:00 in London, Dublin and Lisbon (14:00 in New York); the Canary Islands, on UK time, vote until 20:00 local time. In 2023 the Interior Ministry started publishing results at 21:00 mainland time: 20:00 in the UK, 15:00 in New York." },
     ],
   },
-};
+  };
+}
+
+/** Until Sat 28 Nov 00:00 Madrid: the site named, not linked. */
+const COPY = makeCopy(null);
+/** From then (the `dateWindow` of `onceSiteOpens`) and after the vote: linked. */
+const COPY_LIVE = makeCopy(SITE);
 
 /** Link label of the past-results guide in the "when official" section after the vote. */
 const HIST_LABEL: Record<Locale, string> = {
@@ -578,15 +588,17 @@ const HIST_LABEL: Record<Locale, string> = {
  */
 function body(locale: Locale) {
   const t = COPY[locale];
+  const live = COPY_LIVE[locale];
   const x = NIGHT_AFTER[locale];
-  const faqAfter = t.faq.map((item, index) => (x.faq[index] ? { ...item, answer: x.faq[index](SITE) } : item));
+  const faqAfter = live.faq.map((item, index) => (x.faq[index] ? { ...item, answer: x.faq[index](SITE) } : item));
   const noPolls = t.note.split(". ")[0] + ".";
   // The English lead says the ministry "will start publishing the first results from 21:00" (28 Nov 2026 factual
   // correction; until then it said "has not yet announced its results site or start time"): future tense, so
   // false from 30 Nov. Only that clause changes (a factual correction, as on 20 Nov); the other two leads say nothing
   // that the vote makes false, and no title, description or heading moves.
-  const staleClause = /for 29 November it says it will start publishing the first results from 21:00, after polls close in the Canary Islands \(press note of 26 November 2026\)\./;
-  const leadBlock = lead(t.lead);
+  const staleClause = /for 29 November it has not yet announced its results site or start time \(checked on [^)]+\)\./;
+  // 27 Nov 2026: the English lead names the results site; it is linked from Sat 28 Nov (factual update, logged).
+  const leadBlock = t.lead === live.lead ? lead(t.lead) : phased([onceSiteOpens([lead(t.lead)], [lead(live.lead)])], [lead(live.lead)]);
   const leadAfter =
     locale === "en" && !SITE && staleClause.test(t.lead)
       ? lead(t.lead.replace(staleClause, `for 29 November the official information is on its [election site](${OFFICIAL_ELECTION_SITE}) and on [Infoelectoral](${INFOELECTORAL}), its election-data portal.`))
@@ -596,7 +608,7 @@ function body(locale: Locale) {
     // 13 Nov 2026: "En català · En castellano · In English" under the answer (GSC: Spanish queries land on the English edition at position 3-6; docs/SEO_EXPERIMENTS.md, "13 Nov 2026 — 29N results night").
     languageLinks(),
     phased(
-      [callout("official", verifiedLine(locale, VERIFIED), t.note)],
+      [onceSiteOpens([callout("official", verifiedLine(locale, VERIFIED), t.note)], [callout("official", verifiedLine(locale, VERIFIED), live.note)])],
       [callout("info", x.statusTitle, x.status("after", SITE)), callout("official", verifiedLine(locale, VERIFIED), noPolls)],
       [callout("info", x.statusTitle, x.status("over", SITE)), callout("official", verifiedLine(locale, VERIFIED), noPolls)],
     ),
@@ -606,7 +618,7 @@ function body(locale: Locale) {
       [table(x.clockCaption, t.clockHeaders, x.clockRows, x.clockNote)],
     ),
     ...h2(t.whereTitle),
-    phased(paras(...t.where), paras(...x.where(SITE))),
+    phased([onceSiteOpens(paras(...t.where), paras(...live.where))], paras(...x.where(SITE))),
     ...h2(t.countTitle, ...t.count),
     ...h2(t.readTitle),
     list(...t.read),
@@ -631,7 +643,7 @@ function body(locale: Locale) {
     phased(paras(...t.polls), paras(x.polls0, ...t.polls.slice(1))),
     // The "beware of sites advertising 29N live results" warning is about the run-up; it is not repeated after the vote.
     phased([callout("warning", t.warnTitle, t.warn)], []),
-    phased([faq(t.faq)], [faq(faqAfter)]),
+    phased([onceSiteOpens([faq(t.faq)], [faq(live.faq)])], [faq(faqAfter)]),
     ...b2Related(["voting", "postalVote", "mesa", "congressResults", "parliamentResults"], locale),
   ];
 }

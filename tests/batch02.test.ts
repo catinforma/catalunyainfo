@@ -1,4 +1,4 @@
-import { preVote } from "./pre-vote.ts";
+import { preVote, SITE_OPEN_DAY } from "./pre-vote.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -697,9 +697,11 @@ test("election night EN: the snippet and lead answer 'what time' with the pollin
   const text = bodyToPlainText(preVote(en.blocks));
   assert.match(text.slice(0, 400), /20:00/);
   assert.match(text.slice(0, 400), /9:00/);
-  // 28 Nov 2026 factual correction: Interior's note of 26 Nov gives the start time (was "not yet announced its results site or start time").
-  assert.match(text, /it says it will start publishing the first results from 21:00, after polls close in the Canary Islands/);
-  assert.doesNotMatch(text, /not yet announced its results site or start time/);
+  // 27 Nov 2026: Interior's note of 26 Nov names the site and app (open from Sat 28 Nov, first results at 21:00); the lead says so.
+  assert.match(text.slice(0, 700), /for 29 November it says its results site, resultados\.29neleccionesgenerales\.es, and its app, Elecciones Generales 29N, open on Saturday 28 November and start showing the first results at 21:00\./);
+  assert.doesNotMatch(text, /not yet announced its results site/);
+  const leadLive = JSON.stringify(preVote(en.blocks, SITE_OPEN_DAY).find((b) => b.type === "paragraph" && "lead" in b && b.lead));
+  assert.ok(leadLive.includes("for 29 November its results are on its [official results site](https://resultados.29neleccionesgenerales.es/) and in its app, Elecciones Generales 29N, with the first results from 21:00."), leadLive);
   for (const locale of ["ca", "es", "en"] as const) {
     const body = bodyToPlainText(preVote(ELECTION_NIGHT.editions[locale].blocks));
     assert.match(body, /29 (de )?(novembre|noviembre|November), 9[.:]00/, `${locale}: polls-open row`);

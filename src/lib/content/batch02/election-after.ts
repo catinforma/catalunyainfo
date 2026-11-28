@@ -1,6 +1,6 @@
 import type { Block } from "@/lib/content/blocks";
 import type { Locale } from "@/lib/i18n/config";
-import { INFOELECTORAL, OFFICIAL_ELECTION_SITE } from "@/lib/programmatic/elections/results-night";
+import { GUIDES_AFTER_FROM, INFOELECTORAL, OFFICIAL_ELECTION_SITE, RESULTS_SITE_OPENS } from "@/lib/programmatic/elections/results-night";
 
 /**
  * What the 29N election guides say from Monday 30 November 2026 (24 Nov 2026,
@@ -47,6 +47,16 @@ export type AfterPhase = "after" | "over";
 /** An `electionPhased` block: `pre` until polling day, `after` from 30 Nov, `over` (else `after`) from 8 Dec. */
 export function phased(pre: Block[], after: Block[], over?: Block[]): Block {
   return { type: "electionPhased", pre, after, ...(over ? { over } : {}) } as Block;
+}
+
+/**
+ * Inside a `pre` variant (27 Nov 2026): `live`, which links the results site, from Sat 28 Nov 00:00 Madrid
+ * (RESULTS_SITE_OPENS, «disponibles a partir de este sábado»), and `notYet`, which names it without a link,
+ * before. A `dateWindow` that ends where the `after` variant takes over; the nightly 00:05 re-render of pages
+ * carrying it opens it.
+ */
+export function onceSiteOpens(notYet: Block[], live: Block[]): Block {
+  return { type: "dateWindow", from: RESULTS_SITE_OPENS, until: GUIDES_AFTER_FROM, on: live, off: notYet } as Block;
 }
 
 const LOREG = "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672";

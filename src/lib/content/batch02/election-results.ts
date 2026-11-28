@@ -1,9 +1,9 @@
 import type { Block } from "@/lib/content/blocks";
 import type { Locale } from "@/lib/i18n/config";
 import { hubPath } from "@/lib/programmatic/elections/paths";
-import { ELECTION_NIGHT_RESULTS_URL, resultsNightLine } from "@/lib/programmatic/elections/results-night";
+import { ELECTION_NIGHT_RESULTS_SOURCE, ELECTION_NIGHT_RESULTS_URL, resultsNightLine } from "@/lib/programmatic/elections/results-night";
 
-import { CONGRESS_NEXT_AFTER, phased, resultsAfterLine } from "./election-after";
+import { CONGRESS_NEXT_AFTER, onceSiteOpens, phased, resultsAfterLine } from "./election-after";
 import {
   b2link,
   b2Related,
@@ -141,7 +141,8 @@ function body(kind: "congress" | "parliament", t: T, locale: Locale): Block[] {
     ...(kind === "congress"
       ? [
           phased(
-            [{ type: "paragraph", text: NIGHT[locale] } as Block],
+            // 27 Nov 2026: the results site is named from now and linked only from Sat 28 Nov, when it opens.
+            [onceSiteOpens([{ type: "paragraph", text: NIGHT[locale] } as Block], [{ type: "paragraph", text: `${resultsNightLine(locale, ELECTION_NIGHT_RESULTS_URL, "eve")} ${NIGHT_TAIL[locale]}` } as Block])],
             [{ type: "paragraph", text: resultsAfterLine(locale, "after", ELECTION_NIGHT_RESULTS_URL, NIGHT_TAIL[locale]) } as Block],
             [{ type: "paragraph", text: resultsAfterLine(locale, "over", ELECTION_NIGHT_RESULTS_URL, NIGHT_TAIL[locale]) } as Block],
           ),
@@ -250,7 +251,8 @@ export const CONGRESS_RESULTS: B2Article = {
     { name: "Real Decreto 806/2026 (convocatoria y escaños por provincia)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20742", publisher: "Boletín Oficial del Estado" },
     { name: "Ley Orgánica 5/1985, del Régimen Electoral General (arts. 88 y 98: cierre de la votación e información provisional de resultados)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672", publisher: "Boletín Oficial del Estado" },
     { name: "Calendario electoral, elecciones generales 2026 (escrutinio general 4-7 de diciembre)", url: "https://www.juntaelectoralcentral.es/cs/jec/documentos/eg2026_calendario.pdf", publisher: "Junta Electoral Central" },
-    ...(ELECTION_NIGHT_RESULTS_URL ? [{ name: "Resultados provisionales de las elecciones generales del 29 de noviembre de 2026 (web oficial)", url: ELECTION_NIGHT_RESULTS_URL, publisher: "Ministerio del Interior" }] : []),
+    // 27 Nov 2026: the note that names the results site, not the site itself (closed until Sat 28 Nov; the body links it from then).
+    ...(ELECTION_NIGHT_RESULTS_URL && ELECTION_NIGHT_RESULTS_SOURCE ? [{ name: "Una web y una app facilitarán el seguimiento en tiempo real de los resultados electorales del 29N (nota de 26.11.2026)", url: ELECTION_NIGHT_RESULTS_SOURCE, publisher: "Ministerio del Interior" }] : []),
   ],
   heroKey: "congres-hemicicle-sostre",
   heroAlt: {

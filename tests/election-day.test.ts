@@ -341,7 +341,9 @@ test("after the night: past tense about the night, the count dated by the law, t
   for (const locale of LOCALES) {
     for (const now of [MON_30_0000, WED_2, MON_7_2359]) {
       const phase = electionPhase(now);
-      for (const block of [electionDayBlock(locale, phase, { resultsUrl: null, now }), townElectionDay(town, locale, phase, undefined, undefined, now)]) {
+      const off = electionDayBlock(locale, phase, { resultsUrl: null, now });
+      const live = townElectionDay(town, locale, phase, undefined, undefined, now);
+      for (const block of [off, live]) {
         assert.ok(block, `${locale} ${now.toISOString()}`);
         assert.equal(block.phase, "after");
         const all = text(block);
@@ -351,7 +353,14 @@ test("after the night: past tense about the night, the count dated by the law, t
         for (const article of ["103", "107", "108"]) assert.match(all, new RegExp(`\\b${article}\\b`), `${locale}: art. ${article}`);
         assert.match(all, /BOE/);
         assert.ok(all.includes(`](${LOREG_URL})`), `${locale}: links the LOREG on the BOE`);
-        assert.ok(all.includes(`](${OFFICIAL_ELECTION_SITE})`) && all.includes(`](${INFOELECTORAL})`), `${locale}: the official links while pending`);
+        if (block === off) {
+          assert.ok(all.includes(`](${OFFICIAL_ELECTION_SITE})`) && all.includes(`](${INFOELECTORAL})`), `${locale}: the official links while pending, without a results site`);
+        } else {
+          // 27 Nov 2026: the switch is set (Interior's note of 26 Nov), so the town block links that site, once, and its button is it.
+          assert.equal(ELECTION_NIGHT_RESULTS_URL, "https://resultados.29neleccionesgenerales.es/");
+          assert.equal(all.split(`](${ELECTION_NIGHT_RESULTS_URL})`).length - 1, 1, `${locale}: the official results site, linked once`);
+          assert.equal(block.cta?.href, ELECTION_NIGHT_RESULTS_URL, `${locale}: the button is the official results site`);
+        }
         assert.doesNotMatch(all.replace(/\]\([^)]*\)/g, "]"), /\d\s*%|\d{1,3}[.,]\d{3}\s+(vots|votos|votes)|enquest|sondeo|encuesta|\bpolls?\b/i, `${locale}: no figure, no poll`);
       }
     }

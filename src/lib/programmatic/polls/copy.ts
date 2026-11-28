@@ -13,6 +13,7 @@ import { b2href } from "@/lib/content/batch02/shared";
 import { PROVINCE_NAMES, PROVINCES, SEATS, type ProvinceKey } from "@/lib/content/candidates/boe";
 import type { Locale } from "@/lib/i18n/config";
 import { hubPath } from "@/lib/programmatic/elections/paths";
+import { announcedSiteSentence } from "@/lib/programmatic/elections/results-night";
 
 import type { PollOrg } from "./types";
 
@@ -195,7 +196,7 @@ export function pollsCopy(locale: Locale): PollsCopy {
       ],
       resultsTitle: "Els resultats oficials del 29N",
       results: [
-        `La nit del 29 de novembre, el Ministeri de l'Interior publica l'escrutini provisional a mesura que es compten les meses. Encara no n'ha anunciat la web de resultats; fins aleshores, la referència és la [web oficial de les eleccions](${ELECTION_SITE}) i la pàgina del 29N a [Infoelectoral](${INTERIOR_29N}). La Generalitat té una [pàgina informativa del 29N](${GENCAT_29N}).`,
+        `La nit del 29 de novembre, el Ministeri de l'Interior publica l'escrutini provisional a mesura que es compten les meses. ${announcedSiteSentence("ca")} Les altres referències oficials són la [web oficial de les eleccions](${ELECTION_SITE}) i la pàgina del 29N a [Infoelectoral](${INTERIOR_29N}). La Generalitat té una [pàgina informativa del 29N](${GENCAT_29N}).`,
         `Com funciona la nit i quan són oficials els resultats: [nit electoral del 29N](${b2href("electionNight", "ca")}). Qui es presenta a cada província: [candidats al Congrés i al Senat](${b2href("candidates", "ca")}). Com i on votar: [com votar a Catalunya](${b2href("voting", "ca")}). Resultats anteriors de cada municipi: [resultats electorals per municipi](${hubPath("ca")}).`,
       ],
       faqTitle: "Preguntes freqüents",
@@ -280,7 +281,7 @@ export function pollsCopy(locale: Locale): PollsCopy {
       ],
       resultsTitle: "Los resultados oficiales del 29N",
       results: [
-        `La noche del 29 de noviembre, el Ministerio del Interior publica el escrutinio provisional a medida que se cuentan las mesas. Todavía no ha anunciado su web de resultados; hasta entonces, la referencia es la [web oficial de las elecciones](${ELECTION_SITE}) y la página del 29N en [Infoelectoral](${INTERIOR_29N}). La Generalitat tiene una [página informativa del 29N](${GENCAT_29N}).`,
+        `La noche del 29 de noviembre, el Ministerio del Interior publica el escrutinio provisional a medida que se cuentan las mesas. ${announcedSiteSentence("es")} Las otras referencias oficiales son la [web oficial de las elecciones](${ELECTION_SITE}) y la página del 29N en [Infoelectoral](${INTERIOR_29N}). La Generalitat tiene una [página informativa del 29N](${GENCAT_29N}).`,
         `Cómo funciona la noche y cuándo son oficiales los resultados: [noche electoral del 29N](${b2href("electionNight", "es")}). Quién se presenta en cada provincia: [candidatos al Congreso y al Senado](${b2href("candidates", "es")}). Cómo y dónde votar: [cómo votar en Cataluña](${b2href("voting", "es")}). Resultados anteriores de cada municipio: [resultados electorales por municipio](${hubPath("es")}).`,
       ],
       faqTitle: "Preguntas frecuentes",
@@ -364,7 +365,7 @@ export function pollsCopy(locale: Locale): PollsCopy {
     ],
     resultsTitle: "Official results on 29 November",
     results: [
-      `On the night of 29 November, Spain's Ministry of the Interior publishes the provisional count as polling stations report. It has not yet announced its results website; until it does, the references are the [official election website](${ELECTION_SITE}) and the 29N page on [Infoelectoral](${INTERIOR_29N}). The Catalan government has a [29N information page](${GENCAT_29N}).`,
+      `On the night of 29 November, Spain's Ministry of the Interior publishes the provisional count as polling stations report. ${announcedSiteSentence("en")} The other official references are the [official election website](${ELECTION_SITE}) and the 29N page on [Infoelectoral](${INTERIOR_29N}). The Catalan government has a [29N information page](${GENCAT_29N}).`,
       `How the night works and when results become official: [election night on 29 November](${b2href("electionNight", "en")}). Who is standing in each province: [Congress and Senate candidates](${b2href("candidates", "en")}). How and where to vote: [how to vote in Catalonia](${b2href("voting", "en")}). Past results by town: [election results by town](${hubPath("en")}).`,
     ],
     faqTitle: "Frequently asked questions",

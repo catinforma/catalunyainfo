@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { HANDIN_URL } from "@/lib/content/batch02/postal-handin";
 
 import { INE_MESA_URL } from "./polling";
-import { ELECTION_NIGHT_RESULTS_URL, INFOELECTORAL, OFFICIAL_ELECTION_SITE, RESULTS_SITE_CHECKED, checkedDay, pendingSiteLine } from "./results-night";
+import { ELECTION_NIGHT_RESULTS_URL, INFOELECTORAL, OFFICIAL_ELECTION_SITE, RESULTS_APP, RESULTS_SITE_CHECKED, checkedDay, pendingSiteLine } from "./results-night";
 
 /**
  * The election-day layer of 29 November 2026 (18 Nov 2026, logged in
@@ -279,7 +279,7 @@ const COPY: Record<Locale, Copy> = {
         ? `**On votes ${town.where}:** ${town.places !== null && town.tables !== null ? `[${placesAndTables("ca", town.places, town.tables)}](${town.anchor}), de la llista oficial del BOP, més avall` : `[els locals electorals](${town.anchor}), més avall`}. La teva mesa te la diu la [consulta oficial de l'INE](${INE_MESA_URL}) amb la província, el municipi i la inicial del primer cognom, sense identificar-te, i la targeta censal.`
         : `**On votes:** la [consulta oficial de l'INE](${INE_MESA_URL}) et diu la mesa i el local amb la província, el municipi i la inicial del primer cognom, sense identificar-te; també ho diu la targeta censal, enviada per correu del 2 al 10 de novembre.`;
       const results = url
-        ? `**Resultats:** el Ministeri de l'Interior publica l'escrutini provisional quan acaba la votació, a les 20:00 (a les Canàries, a les 21:00 hora peninsular), al seu [web oficial de resultats](${url}).`
+        ? `**Resultats:** el Ministeri de l'Interior publica l'escrutini provisional quan acaba la votació, a les 20:00 (a les Canàries, a les 21:00 hora peninsular), al seu [web oficial de resultats](${url}) i a l'app mòbil **${RESULTS_APP}**; els primers resultats es comencen a difondre a les 21:00, quan tanquen els col·legis de les Canàries.`
         : `**Resultats:** el Ministeri de l'Interior publica l'escrutini provisional quan acaba la votació, a les 20:00 (a les Canàries, a les 21:00 hora peninsular); el 2023 les primeres dades van sortir a les 21:00. Encara no ha anunciat el web on el publicarà (comprovat el ${checked}). [Com és la nit electoral](${b2href("electionNight", "ca")}).`;
       if (phase === "eve" || phase === "polling") {
         return [
@@ -298,7 +298,7 @@ const COPY: Record<Locale, Copy> = {
       if (phase === "count") {
         return [
           url
-            ? `El Ministeri de l'Interior publica l'escrutini provisional a mesura que es compten les meses, al seu [web oficial de resultats](${url}); a les Canàries es vota fins a les 21:00 hora peninsular.`
+            ? `El Ministeri de l'Interior publica l'escrutini provisional a mesura que es compten les meses, al seu [web oficial de resultats](${url}) i a l'app mòbil **${RESULTS_APP}**; a les Canàries es vota fins a les 21:00 hora peninsular.`
             : `El Ministeri de l'Interior publica l'escrutini provisional a mesura que es compten les meses; a les Canàries es vota fins a les 21:00 hora peninsular.`,
           official,
           ...townLine,
@@ -333,7 +333,7 @@ const COPY: Record<Locale, Copy> = {
         ? `**Dónde votas ${town.where}:** ${town.places !== null && town.tables !== null ? `[${placesAndTables("es", town.places, town.tables)}](${town.anchor}), de la lista oficial del BOP, más abajo` : `[los locales electorales](${town.anchor}), más abajo`}. Tu mesa te la dice la [consulta oficial del INE](${INE_MESA_URL}) con la provincia, el municipio y la inicial del primer apellido, sin identificarte, y la tarjeta censal.`
         : `**Dónde votas:** la [consulta oficial del INE](${INE_MESA_URL}) te dice la mesa y el local con la provincia, el municipio y la inicial del primer apellido, sin identificarte; también lo dice la tarjeta censal, enviada por correo del 2 al 10 de noviembre.`;
       const results = url
-        ? `**Resultados:** el Ministerio del Interior publica el escrutinio provisional cuando termina la votación, a las 20:00 (en Canarias, a las 21:00 hora peninsular), en su [web oficial de resultados](${url}).`
+        ? `**Resultados:** el Ministerio del Interior publica el escrutinio provisional cuando termina la votación, a las 20:00 (en Canarias, a las 21:00 hora peninsular), en su [web oficial de resultados](${url}) y en la app móvil **${RESULTS_APP}**; los primeros resultados se empiezan a difundir a las 21:00, tras el cierre de los colegios de Canarias.`
         : `**Resultados:** el Ministerio del Interior publica el escrutinio provisional cuando termina la votación, a las 20:00 (en Canarias, a las 21:00 hora peninsular); en 2023 los primeros datos salieron a las 21:00. Aún no ha anunciado la web donde lo publicará (comprobado el ${checked}). [Cómo es la noche electoral](${b2href("electionNight", "es")}).`;
       if (phase === "eve" || phase === "polling") {
         return [
@@ -352,7 +352,7 @@ const COPY: Record<Locale, Copy> = {
       if (phase === "count") {
         return [
           url
-            ? `El Ministerio del Interior publica el escrutinio provisional a medida que se cuentan las mesas, en su [web oficial de resultados](${url}); en Canarias se vota hasta las 21:00 hora peninsular.`
+            ? `El Ministerio del Interior publica el escrutinio provisional a medida que se cuentan las mesas, en su [web oficial de resultados](${url}) y en la app móvil **${RESULTS_APP}**; en Canarias se vota hasta las 21:00 hora peninsular.`
             : `El Ministerio del Interior publica el escrutinio provisional a medida que se cuentan las mesas; en Canarias se vota hasta las 21:00 hora peninsular.`,
           official,
           ...townLine,
@@ -387,7 +387,7 @@ const COPY: Record<Locale, Copy> = {
         ? `**Where you vote ${town.where}:** ${town.places !== null && town.tables !== null ? `[${placesAndTables("en", town.places, town.tables)}](${town.anchor}) from the official BOP list, below` : `[the polling places](${town.anchor}), below`}. Your own table is on your census card and in the [INE's official lookup](${INE_MESA_URL}) (in Spanish), from your province, town and the first letter of your first surname, with no login.`
         : `**Where you vote:** the [INE's official lookup](${INE_MESA_URL}) (in Spanish) gives your table and polling place from your province, town and the first letter of your first surname, with no login; so does the census card posted from 2 to 10 November.`;
       const results = url
-        ? `**Results:** the Spanish Interior Ministry publishes the provisional count once voting ends at 20:00 (21:00 peninsular time in the Canary Islands), on its [official results site](${url}).`
+        ? `**Results:** the Spanish Interior Ministry publishes the provisional count once voting ends at 20:00 (21:00 peninsular time in the Canary Islands), on its [official results site](${url}) and in the mobile app **${RESULTS_APP}**; the first results start coming out at 21:00, once polling stations close in the Canary Islands.`
         : `**Results:** the Spanish Interior Ministry publishes the provisional count once voting ends at 20:00 (21:00 peninsular time in the Canary Islands); in 2023 the first figures came at 21:00. It has not yet announced the website it will use (checked on ${checked}). [How election night works](${b2href("electionNight", "en")}).`;
       if (phase === "eve" || phase === "polling") {
         return [
@@ -406,7 +406,7 @@ const COPY: Record<Locale, Copy> = {
       if (phase === "count") {
         return [
           url
-            ? `The Spanish Interior Ministry publishes the provisional count as tables are counted, on its [official results site](${url}); the Canary Islands vote until 21:00 peninsular time.`
+            ? `The Spanish Interior Ministry publishes the provisional count as tables are counted, on its [official results site](${url}) and in the mobile app **${RESULTS_APP}**; the Canary Islands vote until 21:00 peninsular time.`
             : `The Spanish Interior Ministry publishes the provisional count as tables are counted; the Canary Islands vote until 21:00 peninsular time.`,
           official,
           ...townLine,

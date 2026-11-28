@@ -76,7 +76,7 @@ import type { ElectionDayPhase } from "./election-day";
  * 21 horas, tras el cierre de los colegios electorales en Canarias, la página
  * web y la aplicación móvil empezarán a difundir los primeros resultados del
  * escrutinio»; its link's href is "https://resultados.29neleccionesgenerales.com/".
- * NOTE the .com: not the .es election site. The address itself answered 401
+ * NOTE the .com in that 27 Nov read (on 28 Nov the note reads .es: see "28 Nov" below). The address itself answered 401
  * (Basic auth, CloudFront) at 02:45 CET: it opens on Saturday 28 Nov per the
  * note, so step 2 above ("grep it for resultados") can only pass from then.
  * 29neleccionesgenerales.es home and /es/sitemap.xml: 200, no
@@ -84,7 +84,7 @@ import type { ElectionDayPhase } from "./election-day";
  * www.interior.gob.es and infoelectoral.interior.gob.es: 403 to curl
  * (Cloudflare "Just a moment...") and to WebFetch: not read.
  *
- * WHY THE SWITCH IS STILL OFF (ci-fonts, 27 Nov): the address answers 401
+ * WHY THE SWITCH WAS STILL OFF (ci-fonts, 27 Nov; superseded by the next paragraph): the address answers 401
  * until Saturday, so step 2 cannot pass today, and five tests pin the "off"
  * state (election-day "after the night", batch02 "election night EN",
  * election-municipal-pages "no guessed results site", election-29n-import
@@ -93,18 +93,97 @@ import type { ElectionDayPhase } from "./election-day";
  * with the switch off the pages print "not announced yet (checked on <date>)",
  * which was true at the 26 Nov 07:20 read and would be false for 27 Nov. To
  * do on Sat 28 Nov once the site answers 200 with "resultados": set
- *   ELECTION_NIGHT_RESULTS_URL = "https://resultados.29neleccionesgenerales.com/"
+ *   ELECTION_NIGHT_RESULTS_URL = "https://resultados.29neleccionesgenerales.es/"
  *   ELECTION_NIGHT_RESULTS_SOURCE = "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/interior/Paginas/2026/261126-app-seguimiento-resultados-electorales.aspx"
  *   RESULTS_SITE_CHECKED = that day; update the five tests; publish
  *   `election-night election-results voting`.
+ *
+ * SWITCHED ON, PREPARED 27 Nov 2026 (ci-edicio, batch 8W; pending owner OK,
+ * docs/SEO_EXPERIMENTS.md "27 Nov 2026 — 29N results site switched on"). The
+ * head re-read the note with curl on 27 Nov and so did this worker, ~04:35 CET
+ * (HTTP 200): «La página web https://resultados.29neleccionesgenerales.com , y
+ * la app móvil Elecciones Generales 29N, que se podrá descargar en los
+ * 'markets' de las plataformas Android e iOS, ofrecerán a los usuarios
+ * información en tiempo real sobre todo el proceso»; «estarán disponibles a
+ * partir de este sábado»; «los resultados provisionales al cierre de los
+ * colegios»; «Desde las 21 horas, tras el cierre de los colegios electorales en
+ * Canarias, la página web y la aplicación móvil empezarán a difundir los
+ * primeros resultados del escrutinio»; the note's own link is
+ * href="https://resultados.29neleccionesgenerales.com/" (hence the slash).
+ * The address answered 403 (CloudFront) at ~04:38 CET on 27 Nov: not open yet,
+ * as the note says; 29neleccionesgenerales.es home: 200, no "resultad".
+ * So the address is LINKED only from Sat 28 Nov 00:00 Madrid
+ * (RESULTS_SITE_OPENS, the start of the "eve" phase): before that the pages
+ * name it as plain text with "from Saturday 28 November" and link the note
+ * instead. The town pages, comarca pages and hubs get that from the phase they
+ * render in (revalidate 60); the static guides (election-night, the Congress
+ * results guide) carry a `dateWindow` that opens at the same instant, read on
+ * the nightly 00:05 re-render. Step 2 (curl the site, grep "resultados") is
+ * still due on Saturday once it opens.
+ *
+ * 28 Nov 2026 (ci-fonts, worker 11G; owner approved the link): the note now
+ * names the .es host, not .com. Re-read with curl at 12:10 UTC (HTTP 200): «La
+ * página web resultados.29neleccionesgenerales.es, y la app móvil Elecciones
+ * Generales 29N, que se podrá descargar en los 'markets' de las plataformas
+ * Android e iOS»; its link is href="https://resultados.29neleccionesgenerales.es/".
+ * The site itself answered 403 at 12:10 UTC (it did at 09:05 UTC too); the
+ * pages link it because the note names it, and cite the note, not the site.
  */
-export const ELECTION_NIGHT_RESULTS_URL: string | null = null;
+export const ELECTION_NIGHT_RESULTS_URL: string | null = "https://resultados.29neleccionesgenerales.es/";
 
 /** The official note or page that names the results site; required once the URL is set. */
-export const ELECTION_NIGHT_RESULTS_SOURCE: string | null = null;
+export const ELECTION_NIGHT_RESULTS_SOURCE: string | null =
+  "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/interior/Paginas/2026/261126-app-seguimiento-resultados-electorales.aspx";
 
-/** When the official sites were last read for it (with the switch off this is printed as "not announced yet, checked on"). */
-export const RESULTS_SITE_CHECKED = "2026-11-26";
+/** When the official sites were last read for it: 27 Nov 2026 (the .es election home, 200, no "resultad"; on 28 Nov 12:10 UTC that home answered 403, so the date is not moved; the note was re-read 28 Nov, above). */
+export const RESULTS_SITE_CHECKED = "2026-11-27";
+
+/**
+ * Sat 28 Nov 2026, 00:00 Madrid: «estarán disponibles a partir de este sábado» (note of 26 Nov). No page
+ * links the address before this instant; it is also the start of the "eve" phase (election-day.ts; a test
+ * holds both).
+ */
+export const RESULTS_SITE_OPENS = "2026-11-28T00:00:00+01:00";
+
+/** Mon 30 Nov 2026, 00:00 Madrid: the guides' `after` variant starts (election-phased.ts), which links the site itself. */
+export const GUIDES_AFTER_FROM = "2026-11-30T00:00:00+01:00";
+
+/** The app, as the note names it. */
+export const RESULTS_APP = "Elecciones Generales 29N";
+
+/** The address as text, without scheme or slash ("resultados.29neleccionesgenerales.es"), for the lines printed before it opens. */
+export function siteAddress(url: string | null = ELECTION_NIGHT_RESULTS_URL): string {
+  return (url ?? "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+}
+export const RESULTS_SITE_ADDRESS = siteAddress();
+
+/** The results-site URL a page may LINK in `phase`: none before Sat 28 Nov (the site is not open). */
+export function linkableResultsUrl(phase: ElectionDayPhase, url: string | null = ELECTION_NIGHT_RESULTS_URL): string | null {
+  return phase === "before" ? null : url;
+}
+
+/** "(Interior Ministry note, 26 November)" as a Markdown link to the announcement, or "" without one. */
+export function announcementLink(locale: Locale): string {
+  if (!ELECTION_NIGHT_RESULTS_SOURCE) return "";
+  const label = locale === "ca" ? "nota del Ministeri de l'Interior, 26 de novembre" : locale === "es" ? "nota del Ministerio del Interior, 26 de noviembre" : "Interior Ministry note, 26 November";
+  return `([${label}](${ELECTION_NIGHT_RESULTS_SOURCE}))`;
+}
+
+/**
+ * The announced site and app, before they open: plain address (no link), from Saturday, first results at 21:00
+ * after the Canary Islands close, the note as the only link. Only what the note says.
+ */
+export function announcedSiteSentence(locale: Locale, url: string | null = ELECTION_NIGHT_RESULTS_URL): string {
+  const note = announcementLink(locale);
+  const address = siteAddress(url);
+  if (locale === "ca") {
+    return `El publicarà al web **${address}** i a l'app mòbil **${RESULTS_APP}** (Android i iOS), que estaran disponibles a partir del dissabte 28 de novembre; els primers resultats es comencen a difondre a les 21:00, quan tanquen els col·legis de les Canàries ${note}.`;
+  }
+  if (locale === "es") {
+    return `Lo publicará en la web **${address}** y en la app móvil **${RESULTS_APP}** (Android e iOS), que estarán disponibles a partir del sábado 28 de noviembre; los primeros resultados se empiezan a difundir a las 21:00, tras el cierre de los colegios de Canarias ${note}.`;
+  }
+  return `It will publish it on the website **${address}** and in the mobile app **${RESULTS_APP}** (Android and iOS), available from Saturday 28 November; the first results start coming out at 21:00, once polling stations close in the Canary Islands ${note}.`;
+}
 
 /** Hosts an announcement may come from (the results site itself may be on another domain). */
 export const RESULTS_ANNOUNCEMENT_HOSTS = ["lamoncloa.gob.es", "interior.gob.es", "29neleccionesgenerales.es"] as const;
@@ -183,7 +262,9 @@ export function pendingSiteLine(locale: Locale, tail = "", checked: string = che
  * One paragraph per phase, Markdown. Up to and including the night it is true
  * on any day before the vote: when the night's figures come out, who publishes
  * them, that they are provisional, and when they become official; the link is
- * there only once the switch above is set. From Mon 30 Nov ("after") it is in
+ * there only once the switch above is set AND from the "eve" phase on (Sat
+ * 28 Nov, the day the site opens): in "before" the site and the app are named
+ * without a link (`announcedSiteSentence`). From Mon 30 Nov ("after") it is in
  * the past tense about the night and says the final result is pending; from
  * Tue 8 Dec ("over") the count is past too, with no promise, no figure and no
  * link that claims to show results. No claim depends on a data import: the
@@ -193,18 +274,29 @@ export function pendingSiteLine(locale: Locale, tail = "", checked: string = che
 export function resultsNightLine(locale: Locale, url: string | null = ELECTION_NIGHT_RESULTS_URL, phase: ElectionDayPhase = "before"): string {
   if (phase === "after") return afterLine(locale, url);
   if (phase === "over") return overLine(locale);
+  // 27 Nov 2026: announced, but the site opens on Sat 28 Nov; until then it is named, not linked.
+  const announcedOnly = url !== null && phase === "before";
   if (locale === "ca") {
+    if (announcedOnly) {
+      return `**Resultats del 29N:** la votació acaba a les 20:00 (a les Canàries, a les 21:00 hora peninsular) i el Ministeri de l'Interior publica l'escrutini provisional aquella mateixa nit, a mesura que es compten les meses. ${announcedSiteSentence("ca", url)} Són provisionals: els oficials surten de l'escrutini general de les juntes electorals provincials, del 4 al 7 de desembre, i es publiquen al BOE.`;
+    }
     return url
-      ? `**Resultats del 29N:** la votació acaba a les 20:00 (a les Canàries, a les 21:00 hora peninsular) i el Ministeri de l'Interior publica l'escrutini provisional aquella mateixa nit, a mesura que es compten les meses, al seu [web oficial de resultats](${url}). Són provisionals: els oficials surten de l'escrutini general de les juntes electorals provincials, del 4 al 7 de desembre, i es publiquen al BOE.`
+      ? `**Resultats del 29N:** la votació acaba a les 20:00 (a les Canàries, a les 21:00 hora peninsular) i el Ministeri de l'Interior publica l'escrutini provisional aquella mateixa nit, a mesura que es compten les meses, al seu [web oficial de resultats](${url}) i a l'app mòbil **${RESULTS_APP}**; els primers resultats es comencen a difondre a les 21:00, quan tanquen els col·legis de les Canàries. Són provisionals: els oficials surten de l'escrutini general de les juntes electorals provincials, del 4 al 7 de desembre, i es publiquen al BOE.`
       : `**Resultats del 29N:** la votació acaba a les 20:00 (a les Canàries, a les 21:00 hora peninsular) i el Ministeri de l'Interior publica l'escrutini provisional aquella mateixa nit, a mesura que es compten les meses. Encara no ha anunciat el web on el publicarà (comprovat el ${checkedDay("ca", RESULTS_SITE_CHECKED)}); hi enllaçarem el web oficial quan ho faci. Els resultats oficials surten de l'escrutini general de les juntes electorals provincials, del 4 al 7 de desembre, i es publiquen al BOE.`;
   }
   if (locale === "es") {
+    if (announcedOnly) {
+      return `**Resultados del 29N:** la votación termina a las 20:00 (en Canarias, a las 21:00 hora peninsular) y el Ministerio del Interior publica el escrutinio provisional esa misma noche, a medida que se cuentan las mesas. ${announcedSiteSentence("es", url)} Son provisionales: los oficiales salen del escrutinio general de las juntas electorales provinciales, del 4 al 7 de diciembre, y se publican en el BOE.`;
+    }
     return url
-      ? `**Resultados del 29N:** la votación termina a las 20:00 (en Canarias, a las 21:00 hora peninsular) y el Ministerio del Interior publica el escrutinio provisional esa misma noche, a medida que se cuentan las mesas, en su [web oficial de resultados](${url}). Son provisionales: los oficiales salen del escrutinio general de las juntas electorales provinciales, del 4 al 7 de diciembre, y se publican en el BOE.`
+      ? `**Resultados del 29N:** la votación termina a las 20:00 (en Canarias, a las 21:00 hora peninsular) y el Ministerio del Interior publica el escrutinio provisional esa misma noche, a medida que se cuentan las mesas, en su [web oficial de resultados](${url}) y en la app móvil **${RESULTS_APP}**; los primeros resultados se empiezan a difundir a las 21:00, tras el cierre de los colegios de Canarias. Son provisionales: los oficiales salen del escrutinio general de las juntas electorales provinciales, del 4 al 7 de diciembre, y se publican en el BOE.`
       : `**Resultados del 29N:** la votación termina a las 20:00 (en Canarias, a las 21:00 hora peninsular) y el Ministerio del Interior publica el escrutinio provisional esa misma noche, a medida que se cuentan las mesas. Aún no ha anunciado la web donde lo publicará (comprobado el ${checkedDay("es", RESULTS_SITE_CHECKED)}); enlazaremos la web oficial cuando lo haga. Los resultados oficiales salen del escrutinio general de las juntas electorales provinciales, del 4 al 7 de diciembre, y se publican en el BOE.`;
   }
+  if (announcedOnly) {
+    return `**Results of 29 November:** voting ends at 20:00 (21:00 peninsular time in the Canary Islands) and the Spanish Ministry of the Interior publishes the provisional count the same night, as tables are counted. ${announcedSiteSentence("en", url)} These figures are provisional: the official result comes from the provincial electoral boards' general count, 4 to 7 December, and is published in the BOE.`;
+  }
   return url
-    ? `**Results of 29 November:** voting ends at 20:00 (21:00 peninsular time in the Canary Islands) and the Spanish Ministry of the Interior publishes the provisional count the same night, as tables are counted, on its [official results site](${url}). These figures are provisional: the official result comes from the provincial electoral boards' general count, 4 to 7 December, and is published in the BOE.`
+    ? `**Results of 29 November:** voting ends at 20:00 (21:00 peninsular time in the Canary Islands) and the Spanish Ministry of the Interior publishes the provisional count the same night, as tables are counted, on its [official results site](${url}) and in the mobile app **${RESULTS_APP}**; the first results start coming out at 21:00, once polling stations close in the Canary Islands. These figures are provisional: the official result comes from the provincial electoral boards' general count, 4 to 7 December, and is published in the BOE.`
     : `**Results of 29 November:** voting ends at 20:00 (21:00 peninsular time in the Canary Islands) and the Spanish Ministry of the Interior publishes the provisional count the same night, as tables are counted. It has not yet announced the website it will use (checked on ${checkedDay("en", RESULTS_SITE_CHECKED)}); we will link the official site once it does. The official result comes from the provincial electoral boards' general count, 4 to 7 December, and is published in the BOE.`;
 }
 

@@ -1,5 +1,5 @@
 import { preVote } from "./pre-vote.ts";
-import { checkedDay } from "../src/lib/programmatic/elections/results-night.ts";
+import { ELECTION_NIGHT_RESULTS_SOURCE, RESULTS_SITE_ADDRESS } from "../src/lib/programmatic/elections/results-night.ts";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
@@ -1063,21 +1063,30 @@ test("neutral: no polls, forecasts or winners; no guessed results site; no templ
     for (const m of municipalitiesFor(locale)) {
       const text = pageText(m, locale);
       assert.doesNotMatch(ownText(m, locale), /enquest|sondeig|encuesta|sondeo|\bpolls?\b|previsi|pronòstic|pronóstico|forecast|projecci|proyecci|projection|guanyador|ganador|winner|victòria|victoria|victory/i, `${locale}/${m.slug}`);
-      assert.doesNotMatch(text, /aerobusbcn|resultados\.[a-z]|https?:\/\/resultados|generales\d+j?\.es/i, `${locale}/${m.slug}`);
+      // 27 Nov 2026: the one results site allowed is Interior's announced one, named as text before 28 Nov, never linked before then.
+      assert.ok(!text.includes(`](${ELECTION_NIGHT_RESULTS_URL})`), `${locale}/${m.slug}: no link to the results site before it opens`);
+      assert.doesNotMatch(text.split(RESULTS_SITE_ADDRESS).join(""), /aerobusbcn|resultados\.[a-z]|https?:\/\/resultados|generales\d+j?\.es/i, `${locale}/${m.slug}`);
       assert.doesNotMatch(text, /\$\{|undefined|NaN|\[object/, `${locale}/${m.slug}`);
       // Catalan elides before "u" and "onze": "l'11è", "de l'1,5 %", never "el 11,2 %".
       if (locale === "ca") assert.doesNotMatch(ownText(m, locale), /\b(el|del|El) 1{1,2}(,\d| %|è|r)/, `ca/${m.slug}: elision`);
     }
   }
-  assert.equal(ELECTION_NIGHT_RESULTS_URL, null, "no results-night link until Interior announces it");
+  assert.equal(ELECTION_NIGHT_RESULTS_URL, "https://resultados.29neleccionesgenerales.es/", "the site Interior's note of 26 Nov names");
   // The check date lives in results-night.ts and moves only when the official sites are re-read.
   assert.match(INTERIOR_CHECKED, /^2026-11-(1[89]|2\d|30)$/);
   if (SNAPSHOT.general2026) {
     // Once the official file is in, the slot shows it and nothing about provisional results.
     for (const locale of LOCALES) assert.doesNotMatch(JSON.stringify(buildElectionPage(bySlug("salou"), locale).slot), /provisional/i, locale);
   } else {
-    assert.match(buildElectionPage(bySlug("salou"), "ca").slot.md[1]!, new RegExp(`comprovat el ${checkedDay("ca", INTERIOR_CHECKED)}`));
-    assert.match(buildElectionPage(bySlug("salou"), "en").slot.md[1]!, new RegExp(`checked on ${checkedDay("en", INTERIOR_CHECKED)}`));
+    // Before 28 Nov the slot names the announced site and app, from Saturday, and links Interior's note.
+    const ca = buildElectionPage(bySlug("salou"), "ca").slot.md[1]!;
+    assert.ok(ca.includes(`al web **${RESULTS_SITE_ADDRESS}** i a l'app mòbil **Elecciones Generales 29N**`), ca);
+    assert.match(ca, /a partir del dissabte 28 de novembre/);
+    assert.ok(ca.includes(`](${ELECTION_NIGHT_RESULTS_SOURCE})`));
+    const en = buildElectionPage(bySlug("salou"), "en").slot.md[1]!;
+    assert.ok(en.includes(`on the website **${RESULTS_SITE_ADDRESS}** and in the mobile app **Elecciones Generales 29N**`), en);
+    assert.match(en, /available from Saturday 28 November/);
+    assert.doesNotMatch(en, /checked on|not yet announced/);
   }
 });
 

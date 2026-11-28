@@ -36,6 +36,7 @@ import {
   type ParsedElection,
 } from "../src/lib/programmatic/elections/interior.ts";
 import { ELECTION_NIGHT_RESULTS_URL, buildElectionPage } from "../src/lib/programmatic/elections/model.ts";
+import { ELECTION_NIGHT_RESULTS_SOURCE, RESULTS_SITE_ADDRESS } from "../src/lib/programmatic/elections/results-night.ts";
 import { electionsStaticParams, latestDataDate, municipalitiesFor, resolveElectionPage } from "../src/lib/programmatic/elections/pages.ts";
 import { generalView, residents, share } from "../src/lib/programmatic/elections/results.ts";
 import { SNAPSHOT } from "../src/lib/programmatic/elections/snapshot.ts";
@@ -551,14 +552,18 @@ test("render without g2026: the honest empty slot, unchanged", () => {
     const model = buildElectionPage(bySlug("sabadell"), locale, BASE);
     assert.equal(model.slot.results, null);
     assert.match(model.slot.md[0]!, /Ministeri de l'Interior publiqui|Ministerio del Interior publique|Ministry of the Interior publishes/);
-    assert.match(model.slot.md[1]!, /provisional/i, "says honestly that the night's provisional site is not announced");
+    assert.match(model.slot.md[1]!, /provisional/i, "says the night's figures are provisional");
+    // 27 Nov 2026: the announced site is named (from Saturday) but not linked before it opens; the note is.
+    assert.ok(model.slot.md[1]!.includes(`**${RESULTS_SITE_ADDRESS}**`), `${locale}: names the announced results site`);
+    assert.ok(!model.slot.md.join("\n").includes(`](${ELECTION_NIGHT_RESULTS_URL})`), `${locale}: no link to it before 28 Nov`);
+    assert.ok(model.slot.md[1]!.includes(`](${ELECTION_NIGHT_RESULTS_SOURCE})`), `${locale}: links Interior's note`);
     assert.equal(model.turnout.table.rows.length, 3);
     assert.equal(model.dataDate, BASE.readAt);
     assert.ok(!model.sources.items.some((s) => s.publisher === "Ministerio del Interior"));
     assert.match(model.standfirst, /un espai per als resultats|un espacio para los resultados|with space for the results/);
   }
   assert.equal(latestDataDate(BASE), BASE.readAt);
-  assert.equal(ELECTION_NIGHT_RESULTS_URL, null, "no results-night link until Interior announces it");
+  assert.equal(ELECTION_NIGHT_RESULTS_URL, "https://resultados.29neleccionesgenerales.es/", "the site Interior's note of 26 Nov names");
   // Today (30 Oct 2026) nothing is imported: the committed pages show the empty slot.
   assert.equal(SNAPSHOT.general2026 === undefined, SNAPSHOT.municipalities.every((m) => m.g2026 === undefined), "both or neither");
 });

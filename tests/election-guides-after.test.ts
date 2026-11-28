@@ -7,12 +7,13 @@ import { ELECTION_NIGHT } from "../src/lib/content/batch02/election-night.ts";
 import { NIGHT_AFTER, resultsAfterLine } from "../src/lib/content/batch02/election-after.ts";
 import { VOTING } from "../src/lib/content/batch02/voting.ts";
 import { PHASE_DEPENDENT_BLOCKS, DAY_DEPENDENT_PATTERN, PHASE_DEPENDENT_PATTERN, REVALIDATE_NIGHTLY_PATTERN } from "../src/lib/content/day-dependent.ts";
+import { resolveDateWindows } from "../src/lib/content/date-window.ts";
 import { electionVariant, guidePhaseStart, resolveElectionPhased } from "../src/lib/content/election-phased.ts";
 import { faqSchema } from "../src/lib/seo/jsonld.ts";
 import { contentLastModified } from "../src/lib/seo/body-dates.ts";
 import { LOCALES, type Locale } from "../src/lib/i18n/config.ts";
 import { electionPhase } from "../src/lib/programmatic/elections/election-day.ts";
-import { INFOELECTORAL, OFFICIAL_ELECTION_SITE } from "../src/lib/programmatic/elections/results-night.ts";
+import { ELECTION_NIGHT_RESULTS_SOURCE, ELECTION_NIGHT_RESULTS_URL, INFOELECTORAL, OFFICIAL_ELECTION_SITE, RESULTS_SITE_ADDRESS } from "../src/lib/programmatic/elections/results-night.ts";
 
 /**
  * The 29N guides after the vote (24 Nov 2026, docs/SEO_EXPERIMENTS.md, "26 Nov
@@ -87,8 +88,30 @@ test("until 23:59 on 29 Nov each guide reads exactly as it did before (the pre t
       assert.deepEqual(resolveElectionPhased(stored, new Date("2026-11-26T13:00:00Z")), expectedHandin, `${key}/${locale}: 26 Nov 14:00`);
     }
   }
-  // The election-night guide still says what it said: the pending results site and the announcement promise.
-  assert.match(text(resolveElectionPhased(edition("election-night", "en"), NIGHT_BEFORE)), STALE.en);
+  // 27 Nov 2026: the election-night guide names Interior's announced results site (note of 26 Nov) instead of "not
+  // announced yet", and links it only from Sat 28 Nov 00:00 Madrid, when the note says it opens (`onceSiteOpens`).
+  const page = (locale: Locale, at: Date) => resolveDateWindows(resolveElectionPhased(edition("election-night", locale), at), at);
+  const FRI_27_LAST = new Date("2026-11-27T22:59:59Z"); // 23:59:59 Madrid, Fri 27 Nov
+  const SAT_28_START = new Date("2026-11-27T23:00:00Z"); // 00:00 Madrid, Sat 28 Nov
+  const SITE_LINK = `](${ELECTION_NIGHT_RESULTS_URL})`;
+  for (const locale of LOCALES) {
+    for (const at of [new Date("2026-11-27T05:00:00Z"), FRI_27_LAST]) {
+      const before = page(locale, at);
+      assert.doesNotMatch(text(before), STALE[locale], `${locale} ${at.toISOString()}: no "not announced yet"`);
+      assert.ok(!json(before).includes(SITE_LINK), `${locale} ${at.toISOString()}: the site is not linked before it opens`);
+      assert.ok(text(before).includes(RESULTS_SITE_ADDRESS), `${locale}: the announced address, as text`);
+      assert.match(text(before), /Elecciones Generales 29N/, `${locale}: the app, as the note names it`);
+      assert.match(text(before), { ca: /a partir del dissabte 28 de novembre/, es: /a partir del sábado 28 de noviembre/, en: /(from|on) Saturday 28 November/ }[locale], `${locale}: from Saturday`);
+      assert.ok(json(before).includes(`](${ELECTION_NIGHT_RESULTS_SOURCE})`), `${locale}: links Interior's note`);
+      assert.ok(!before.some((b) => b.type === "dateWindow" || b.type === "electionPhased"), `${locale}: nothing left unresolved`);
+    }
+    for (const at of [SAT_28_START, NIGHT_BEFORE]) {
+      const live = page(locale, at);
+      assert.doesNotMatch(text(live), STALE[locale], `${locale} ${at.toISOString()}`);
+      assert.ok(json(live).includes(SITE_LINK), `${locale} ${at.toISOString()}: the site is linked once it opens`);
+      assert.doesNotMatch(text(live), /a partir del dissabte|a partir del sábado|(from|on) Saturday 28 November/, `${locale} ${at.toISOString()}: no "from Saturday" once open`);
+    }
+  }
 });
 
 test("from 00:00 on 30 Nov and from 00:00 on 8 Dec nothing promises a future that has passed", () => {
@@ -162,7 +185,8 @@ test("official links are named for what they are: the election site and the data
 test("the FAQ structured data follows the phase", () => {
   for (const locale of LOCALES) {
     for (const key of ["election-night", "voting"] as const) {
-      const pre = faqSchema(resolveElectionPhased(edition(key, locale), NIGHT_BEFORE)) as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+      // The page resolves the date windows too (27 Nov 2026: the FAQ that links the results site from 28 Nov sits in one).
+      const pre = faqSchema(resolveDateWindows(resolveElectionPhased(edition(key, locale), NIGHT_BEFORE), NIGHT_BEFORE)) as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
       const after = faqSchema(resolveElectionPhased(edition(key, locale), MON_30_START)) as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
       assert.ok(pre && after, `${key}/${locale}: FAQ present both sides`);
       const preAnswers = pre.mainEntity.map((q) => q.acceptedAnswer.text).join(" ");
