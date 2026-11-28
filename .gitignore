@@ -38,3 +38,6 @@ reports/
 # Local database dumps (personal data: contact messages, admin users)
 /backups/
 __pycache__/
+
+# SEO audit exports and reports (private data)
+informes/
