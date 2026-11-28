@@ -4,7 +4,20 @@ import { test } from "node:test";
 
 import { bodySchema, type Block } from "../src/lib/content/blocks.ts";
 import { SIBLING_PATHS } from "../src/lib/content/batch02/december-bridge.ts";
-import { PAY_DATES, PAY_DATES_AS_OF, SEPE_QUOTE, SEPE_READ_ON, buildPayBody, pensionDeadline, sepeDay, tgssBusinessDay } from "../src/lib/content/batch02/pay-dates.ts";
+import {
+  DECEMBER_SECTION_UNTIL,
+  PAY_DATES,
+  PAY_DATES_AS_OF,
+  SEPE_QUOTE,
+  SEPE_READ_ON,
+  SS_NOT_DECEMBER_QUOTE,
+  SS_NOV_2026_QUOTE,
+  SS_PAY_READ_ON,
+  buildPayBody,
+  pensionDeadline,
+  sepeDay,
+  tgssBusinessDay,
+} from "../src/lib/content/batch02/pay-dates.ts";
 import { B2_PATHS, B2_TITLES, b2href } from "../src/lib/content/batch02/shared.ts";
 import { ARTICLE_PATHS } from "../src/lib/content/features/shared.ts";
 import { WEEKDAY_NAMES, weekdayIndex } from "../src/lib/content/holidays/calendar.ts";
@@ -99,7 +112,8 @@ test("each edition is written in its own language: the weekday of every printed 
   };
   const span: [number, number][] = [[2026, 12], ...Array.from({ length: 12 }, (_, i) => [2027, i + 1] as [number, number])];
   for (const locale of LOCALES) {
-    assert.doesNotMatch(json(locale), foreign[locale], locale);
+    // Link targets are not prose: the Seguridad Social note of 27 Nov 2026 has "noviembre" in its URL.
+    assert.doesNotMatch(json(locale).replace(/\]\([^)\s]+\)/g, "]()"), foreign[locale], locale);
     const [sepe, pensions] = tables(locale);
     span.forEach(([y, m], i) => {
       for (const [table, iso] of [[sepe!, sepeDay(y, m)], [pensions!, pensionDeadline(y, m)]] as const) {
@@ -128,7 +142,7 @@ test("publish group pagos sends the three editions", () => {
 });
 
 test("25 Nov 2026 additions: the SEPE sentence verbatim with its read date, weekend-moved months from sepeDay, first payment from RD 696/2018 art. 24", () => {
-  assert.equal(SEPE_READ_ON, "2026-11-25");
+  assert.equal(SEPE_READ_ON, "2026-11-28"); // re-read 28 Nov 2026 (first read 25 Nov)
   assert.equal(SEPE_QUOTE, "El pago de prestaciones del SEPE se produce el día 10 de cada mes, y si coincide que es festivo, el primer día hábil siguiente.");
   const age = (Date.now() - Date.parse(`${SEPE_READ_ON}T00:00:00Z`)) / 86_400_000;
   assert.ok(age < 60, `SEPE sentence last read ${SEPE_READ_ON}: re-read the SEPE FAQ, then move SEPE_READ_ON`);
@@ -141,14 +155,14 @@ test("25 Nov 2026 additions: the SEPE sentence verbatim with its read date, week
     const callout = blocks[1]!;
     assert.equal(callout.type, "callout", `${locale}: the source sits right under the lead`);
     assert.equal(callout.tone, "official");
-    assert.match(callout.title!, /25/);
+    assert.match(callout.title!, /28/);
     assert.ok(callout.text!.includes(SEPE_QUOTE), `${locale}: quote`);
     const text = JSON.stringify(blocks);
     for (const [y, m] of moved) assert.ok(text.includes(`${Number(sepeDay(y, m).slice(8))}`), `${locale} ${y}-${m}`);
     assert.match(text, /24\.2/);
     const faqItems = blocks.find((b) => b.type === "faq")!.items!;
     assert.equal(new Set(faqItems.map((f) => f.question)).size, faqItems.length, `${locale}: duplicate question`);
-    assert.equal(faqItems.length, 7);
+    assert.equal(faqItems.length, 9); // 3 + 4 (25 Nov) + 2 (28 Nov, December pensions)
     assert.match(faqItems[3]!.answer, /11/);
   }
   assert.equal(sepeDay(2027, 1), "2027-01-11");
@@ -172,4 +186,48 @@ test("review fix 25 Nov 2026: 'each payment is for the previous month' is source
     assert.doesNotMatch(text, /pensi[oó]n(s|es)? [^.]{0,80}(mes anterior|previous month|mes d'abans)/i, `${locale}: no unsourced pension claim`);
   }
   assert.ok(PAY_DATES.sources.some((s) => /625\/1985/.test(s.name) && /boe\.es\/eli\/es\/rd\/1985\/04\/02\/625\/con/.test(s.url)));
+});
+
+test("28 Nov 2026: December 2026 answered under the source box; the pension extra rides on the July and December payments (paid in arrears)", () => {
+  type B = { type: string; text?: string; rows?: string[][] };
+  const heading: Record<Locale, string> = {
+    es: "¿Cuándo se cobra el paro en diciembre de 2026?",
+    ca: "Quan es cobra l'atur el desembre de 2026?",
+    en: "When is unemployment benefit paid in December 2026?",
+  };
+  const extraWord: Record<Locale, RegExp> = { es: /paga extra/, ca: /paga extra/, en: /extra payment/ };
+  for (const locale of LOCALES) {
+    const blocks = PAY_DATES.editions[locale].blocks as unknown as B[];
+    // Right under the SEPE callout: heading, the answer, the intro, the list of the other December payments.
+    assert.equal(blocks[2]!.type, "heading");
+    assert.equal(blocks[2]!.text, heading[locale]);
+    assert.match(blocks[3]!.text!, /10/);
+    assert.equal(blocks[5]!.type, "list");
+    const list = JSON.stringify(blocks[5]);
+    assert.ok(list.includes("revista.seg-social.es/-/nomina-pensiones-noviembre-2026"), `${locale}: the 27 Nov note`);
+    assert.ok(list.includes("revista.seg-social.es/-/20220610-cobro-pensiones"), `${locale}: the arrears rule`);
+    assert.ok(list.includes("BOE-A-2015-11430"), `${locale}: ET art. 31`);
+    // The pension table: the extra on the payments due in December 2026, July 2027 and December 2027 only.
+    const pensions = blocks.filter((b) => b.type === "table")[1]!;
+    const withExtra = pensions.rows!.map((r, i) => (extraWord[locale].test(r[2]!) ? i : -1)).filter((i) => i >= 0);
+    assert.deepEqual(withExtra, [0, 7, 12], `${locale}: rows with the extra`);
+  }
+  const es = JSON.stringify(PAY_DATES.editions.es.blocks);
+  assert.ok(es.includes(SS_NOV_2026_QUOTE));
+  assert.ok(es.includes(SS_NOT_DECEMBER_QUOTE));
+  assert.equal(pensionDeadline(2026, 12), "2026-12-01");
+  for (const s of ["revista.seg-social.es/-/nomina-pensiones-noviembre-2026", "revista.seg-social.es/-/20220610-cobro-pensiones", "BOE-A-2015-11430"]) {
+    assert.ok(PAY_DATES.sources.some((x) => x.url.includes(s)), s);
+  }
+});
+
+test("28 Nov 2026 date guards: the Seguridad Social reading is re-done within 60 days, and the December 2026 section goes on 1 January 2027", () => {
+  assert.equal(SS_PAY_READ_ON, "2026-11-28");
+  const age = (Date.now() - Date.parse(`${SS_PAY_READ_ON}T00:00:00Z`)) / 86_400_000;
+  assert.ok(age < 60, `Seguridad Social payment texts last read ${SS_PAY_READ_ON}: re-read the 27 Nov 2026 note, the "cobro pensiones" guide, the Clases Pasivas FAQ and ET art. 31, then move SS_PAY_READ_ON`);
+  const today = new Date().toISOString().slice(0, 10);
+  assert.ok(
+    today < DECEMBER_SECTION_UNTIL,
+    `On ${today} the pay-dates guide (src/lib/content/batch02/pay-dates.ts, decemberBlocks / DEC26) still answers "¿Cuándo se cobra el paro en diciembre de 2026?". Rewrite it for the current month or drop it, then publish \`pagos\`.`,
+  );
 });

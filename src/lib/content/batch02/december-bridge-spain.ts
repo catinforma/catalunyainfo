@@ -59,7 +59,14 @@ import { b2Related, b2href, b2link, callout, faq, h2, keyFacts, lead, list, para
 
 // 20 Nov 2026: BOE-A-2025-21667 re-read (txt.php, the 7 and 8 December rows and
 // the legend; doc.php lists no later reference), plus the regional texts below.
-export const SPAIN_BRIDGE_VERIFIED = "2026-11-20";
+// 28 Nov 2026 (worker 11C): both lists re-read with curl. BOE-A-2025-21667 row
+// "7 Lunes siguiente al Día de la Constitución Española." still carries "**" in
+// ten columns; its only "Referencias posteriores" is the AGE calendar
+// (BOE-A-2025-23702), no correction. BOE-A-2026-21254 ("Resolución de 8 de
+// octubre de 2026 ... relación de fiestas laborales para el año 2027"): only
+// later reference the AGE calendar for 2027 (BOE-A-2026-23826). The nine
+// regional texts of MONDAY_7_RULES re-read the same day (see there).
+export const SPAIN_BRIDGE_VERIFIED = "2026-11-28";
 /** The last day the page answers a live question (the weekend after Reyes). */
 export const SPAIN_BRIDGE_EXPIRES = "2027-01-09";
 
@@ -398,7 +405,18 @@ export interface Monday7Rule {
   silent?: boolean;
 }
 
-export const MONDAY_7_RULES_READ_ON = "2026-11-20";
+/**
+ * 28 Nov 2026 (worker 11C): the nine texts fetched again with curl and read with
+ * pdftotext; each still prints the line quoted below (BOJA "• 7 de diciembre
+ * (lunes), Día de la Constitución Española.", BOA "- 7 de diciembre, lunes, en
+ * sustitución del día 6, domingo", BOPA the 8 September swap only, BOC "se
+ * traslada al lunes 7 de diciembre", BOCYL "Se traslada al lunes.", DOE "los
+ * lunes, 2 de noviembre y 7 de diciembre de 2026", BOCM "traslado del Día de la
+ * Constitución Española", BORM "que pasa lunes 7", BOME "12.- 7 de diciembre
+ * (Lunes siguiente al Día de la Constitución)"). La Rioja: web.larioja.org still
+ * answers 403 (Cloudflare "Just a moment...") to the server.
+ */
+export const MONDAY_7_RULES_READ_ON = "2026-11-28";
 
 /**
  * 20 Nov 2026: "que comunidades pasan el 6 de diciembre al lunes" (52
@@ -468,9 +486,9 @@ function monday7RuleTable(locale: Locale): Block {
     en: ["Region", "2026 holiday calendar", "Bulletin"],
   }[locale];
   const note = {
-    es: `Leídos en cada boletín oficial el 20 de noviembre de 2026. La Rioja: su boletín no se ha podido consultar desde nuestro servidor, y la fila remite a la relación del BOE, que recoge los calendarios que cada comunidad envía al Ministerio de Trabajo.`,
-    ca: `Llegits a cada butlletí oficial el 20 de novembre de 2026. La Rioja: el seu butlletí no s'ha pogut consultar des del nostre servidor, i la fila remet a la llista del BOE, que recull els calendaris que cada comunitat envia al Ministeri de Treball.`,
-    en: `Read in each official bulletin on 20 November 2026. La Rioja: its bulletin could not be read from our server, so the row points to the BOE list, which gathers the calendars each region sends to the Ministry of Labour.`,
+    es: `Leídos en cada boletín oficial el 28 de noviembre de 2026. La Rioja: su boletín no se ha podido consultar desde nuestro servidor, y la fila remite a la relación del BOE, que recoge los calendarios que cada comunidad envía al Ministerio de Trabajo.`,
+    ca: `Llegits a cada butlletí oficial el 28 de novembre de 2026. La Rioja: el seu butlletí no s'ha pogut consultar des del nostre servidor, i la fila remet a la llista del BOE, que recull els calendaris que cada comunitat envia al Ministeri de Treball.`,
+    en: `Read in each official bulletin on 28 November 2026. La Rioja: its bulletin could not be read from our server, so the row points to the BOE list, which gathers the calendars each region sends to the Ministry of Labour.`,
   }[locale];
   return table(caption, headers, monday7RuleRows(locale), note);
 }
@@ -700,6 +718,69 @@ function searchedFaq(locale: Locale): { question: string; answer: string }[] {
 }
 
 /**
+ * 28 Nov 2026 (worker 11C, docs/SEO_EXPERIMENTS.md): the rising questions in
+ * their own words. GSC 31 Oct-27 Nov, this page: "en que comunidades es festivo
+ * el 7 de diciembre de 2026" 741 impressions / 57 clicks at 7.2 (+87 impressions
+ * on 25-27 Nov against the three days before), "en qué comunidades es festivo el
+ * 7 de diciembre" 190 at 7.2, "donde no es festivo el 7 de diciembre de 2026" 62
+ * at 4.9; on the Catalan bridge page "puente de la constitución" variants 154 at
+ * 8.1. The FAQ asked "¿Es festivo...?" and "¿Dónde...?" only in the H2. Every
+ * name and day comes from the BOE rows (MONDAY_7, MONDAY_7_WORKING, runIn).
+ */
+export function communitiesFaq(locale: Locale): { question: string; answer: string }[] {
+  const bridge = runIn("MD", SPAIN_DAYS.immaculada);
+  const n7 = countWords(MONDAY_7, locale);
+  const working = proseList(MONDAY_7_WORKING, locale);
+  const local = LOCAL_MONDAY_7.municipalities;
+  if (locale === "es") {
+    return [
+      {
+        question: "¿En qué comunidades es festivo el 7 de diciembre de 2026?",
+        answer: `En ${n7}: ${proseList(MONDAY_7, locale)}. Allí el Día de la Constitución (domingo 6) pasa al lunes 7 y el puente va ${runWords(bridge, locale)} sin pedir ningún día. Lo recoge la relación de fiestas laborales de 2026 publicada en el BOE el 28 de octubre de 2025.`,
+      },
+      {
+        question: "¿Dónde no es festivo el 7 de diciembre de 2026?",
+        answer: `En ${working}: allí el lunes 7 es laborable y el único festivo del puente es el martes 8, la Inmaculada. En Cataluña, el 7 solo es fiesta local en ${local} municipios.`,
+      },
+      {
+        question: "¿Cuándo es el puente de la Constitución de 2026?",
+        answer: `El Día de la Constitución, el 6 de diciembre, cae en domingo en 2026. En ${n7} pasa al lunes 7 y, con el martes 8, el puente va ${runWords(bridge, locale)}. En el resto de España el único festivo es el martes 8: hay que pedir el lunes 7 para tener los mismos días.`,
+      },
+    ];
+  }
+  if (locale === "ca") {
+    return [
+      {
+        question: "A quines comunitats és festiu el 7 de desembre de 2026?",
+        answer: `En ${n7}: ${proseList(MONDAY_7, locale)}. Allà el Dia de la Constitució (diumenge 6) passa al dilluns 7 i el pont va ${runWords(bridge, locale)} sense demanar cap dia. Ho recull la llista de festes laborals del 2026 publicada al BOE el 28 d'octubre de 2025.`,
+      },
+      {
+        question: "On no és festiu el 7 de desembre de 2026?",
+        answer: `A ${working}: allà el dilluns 7 és feiner i l'únic festiu del pont és el dimarts 8, la Immaculada. A Catalunya, el 7 només és festa local en ${local} municipis.`,
+      },
+      {
+        question: "Quan és el pont de la Constitució del 2026?",
+        answer: `El Dia de la Constitució, el 6 de desembre, cau en diumenge el 2026. En ${n7} passa al dilluns 7 i, amb el dimarts 8, el pont va ${runWords(bridge, locale)}. A la resta d'Espanya l'únic festiu és el dimarts 8: cal demanar el dilluns 7 per tenir els mateixos dies.`,
+      },
+    ];
+  }
+  return [
+    {
+      question: "In which regions of Spain is 7 December 2026 a public holiday?",
+      answer: `In ${n7}: ${proseList(MONDAY_7, locale)}. There Constitution Day (Sunday the 6th) moves to Monday the 7th and the long weekend runs ${runWords(bridge, locale)} without booking leave. It is in the 2026 list of public holidays published in the BOE on 28 October 2025.`,
+    },
+    {
+      question: "Where is 7 December 2026 not a public holiday?",
+      answer: `In ${working}: there Monday the 7th is a working day and the long weekend's only holiday is Tuesday the 8th, the Immaculate Conception. In Catalonia the 7th is only a local holiday, in ${local} towns.`,
+    },
+    {
+      question: "When is the 2026 Constitution Day long weekend in Spain?",
+      answer: `Constitution Day, 6 December, falls on a Sunday in 2026. In ${n7} it moves to Monday the 7th and, with Tuesday the 8th, the long weekend runs ${runWords(bridge, locale)}. Everywhere else the only holiday is Tuesday the 8th: take Monday the 7th off to get the same days.`,
+    },
+  ];
+}
+
+/**
  * 23 Nov 2026 (docs/SEO_EXPERIMENTS.md): the bridge's other names. GSC 27 Oct-
  * 23 Nov: "puente de la purisima 2026" 1,051 impressions at 6.3 with no click,
  * "puente purisima 2026" 638 at 6.2, "cuando es el puente de la purisima" 285,
@@ -866,7 +947,7 @@ function bodyEs(): Block[] {
     callout(
       "official",
       "De dónde salen estas fechas",
-      "De la relación de fiestas laborales que el Ministerio de Trabajo publica cada año en el BOE con los calendarios que le envían las comunidades: la de 2026 (BOE del 28 de octubre de 2025) para diciembre y la de 2027 (BOE del 13 de octubre de 2026) para enero. Las hemos vuelto a leer el 20 de noviembre de 2026: ninguna tiene correcciones, y no hemos encontrado ningún decreto autonómico posterior que cambie estos días. Ese mismo día leímos en su boletín el calendario de nueve de los diez lugares que dan fiesta el lunes 7 (el de La Rioja no se pudo consultar): están en la tabla, más abajo.",
+      "De la relación de fiestas laborales que el Ministerio de Trabajo publica cada año en el BOE con los calendarios que le envían las comunidades: la de 2026 (BOE del 28 de octubre de 2025) para diciembre y la de 2027 (BOE del 13 de octubre de 2026) para enero. Las hemos vuelto a leer el 28 de noviembre de 2026: ninguna tiene correcciones, y no hemos encontrado ningún decreto autonómico posterior que cambie estos días. Ese mismo día leímos en su boletín el calendario de nueve de los diez lugares que dan fiesta el lunes 7 (el de La Rioja no se pudo consultar): están en la tabla, más abajo.",
     ),
     ...purisimaH2("es"),
     ...h2(WHERE_MONDAY_7_TITLE.es),
@@ -931,6 +1012,7 @@ function bodyEs(): Block[] {
         question: "¿El 6 de diciembre de 2026 se traslada al lunes?",
         answer: `Solo en ${n7}. En el resto, el domingo 6 no se traslada: cada comunidad podía pasarlo al lunes o cambiarlo por una fiesta propia, y ${proseList(MONDAY_7_WORKING, L)} eligieron lo segundo.`,
       },
+      ...communitiesFaq(L),
       ...searchedFaq(L),
       purisimaFaq(L),
       { question: "¿Es festivo el 8 de diciembre de 2026?", answer: "Sí, en toda España. El martes 8, Inmaculada Concepción, es una fiesta nacional que ninguna comunidad puede cambiar." },
@@ -1015,6 +1097,7 @@ function bodyCa(): Block[] {
     ),
     faq([
       { question: "El 7 de desembre de 2026 és festiu?", answer: `Depèn de la comunitat: ho és a ${proseList(MONDAY_7, L)}. A Catalunya és feiner, llevat de ${local} municipis amb festa local.` },
+      ...communitiesFaq(L),
       ...searchedFaq(L),
       purisimaFaq(L),
       { question: "El 8 de desembre de 2026 és festiu a tot Espanya?", answer: "Sí. El dimarts 8, la Immaculada, és una festa nacional que cap comunitat no pot canviar." },
@@ -1055,7 +1138,7 @@ function bodyEn(): Block[] {
     callout(
       "official",
       "Where these dates come from",
-      "Spain's Ministry of Labour publishes each year's public holidays, region by region, in the BOE (the official state gazette): the 2026 list on 28 October 2025 and the 2027 list on 13 October 2026. We re-read both on 20 November 2026; neither has been corrected, and we found no later regional decree changing these days. The same day we read, in its own bulletin, the calendar of nine of the ten places that give Monday the 7th off (La Rioja's could not be reached): they are in the table below.",
+      "Spain's Ministry of Labour publishes each year's public holidays, region by region, in the BOE (the official state gazette): the 2026 list on 28 October 2025 and the 2027 list on 13 October 2026. We re-read both on 28 November 2026; neither has been corrected, and we found no later regional decree changing these days. The same day we read, in its own bulletin, the calendar of nine of the ten places that give Monday the 7th off (La Rioja's could not be reached): they are in the table below.",
     ),
     ...purisimaH2("en"),
     ...h2(WHERE_MONDAY_7_TITLE.en),
@@ -1095,6 +1178,7 @@ function bodyEn(): Block[] {
     ),
     faq([
       { question: "Is 7 December 2026 a holiday in Spain?", answer: `Only in some regions: ${proseList(MONDAY_7, L)}, which moved Sunday's Constitution Day to the Monday. In ${proseList(MONDAY_7_WORKING, L)} it is a working day.` },
+      ...communitiesFaq(L),
       ...searchedFaq(L),
       purisimaFaq(L),
       { question: "Is 8 December 2026 a holiday in Spain?", answer: "Yes, everywhere. Tuesday 8 December, the Immaculate Conception, is a national holiday no region can swap." },

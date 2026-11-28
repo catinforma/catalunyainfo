@@ -19,6 +19,7 @@ import {
   SPAIN_OPTIONS,
   cell,
   columnHeader,
+  communitiesFaq,
   holidayRows,
   isHolidayIn,
   isOffIn,
@@ -249,8 +250,8 @@ test("titles: the year, the day and the answer in under 60 characters; descripti
 
 test("sources are https and official, and the reader sees the check date", () => {
   assert.equal(DECEMBER_BRIDGE_SPAIN.verifiedAt, SPAIN_BRIDGE_VERIFIED);
-  // 20 Nov 2026: both BOE lists re-read, plus the regional calendars (MONDAY_7_RULES).
-  assert.equal(SPAIN_BRIDGE_VERIFIED, "2026-11-20");
+  // 20 Nov 2026: both BOE lists re-read, plus the regional calendars (MONDAY_7_RULES); again on 28 Nov 2026.
+  assert.equal(SPAIN_BRIDGE_VERIFIED, "2026-11-28");
   const urls = DECEMBER_BRIDGE_SPAIN.sources.map((s) => s.url);
   assert.ok(urls.includes("https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667"));
   assert.ok(urls.includes("https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"));
@@ -258,7 +259,7 @@ test("sources are https and official, and the reader sees the check date", () =>
     assert.match(url, OFFICIAL_HOSTS, url); // traffic operations (10 Nov 2026); regional bulletins (20 Nov 2026)
     assert.ok(!/[?&]utm_/.test(url), url);
   }
-  for (const locale of LOCALES) assert.match(body(locale), /20 (de novembre|de noviembre|November) (de )?2026/, locale);
+  for (const locale of LOCALES) assert.match(body(locale), /28 (de novembre|de noviembre|November) (de )?2026/, locale);
 });
 
 /** The state and regional official hosts the page may cite. */
@@ -266,7 +267,7 @@ const OFFICIAL_HOSTS =
   /^https:\/\/(www\.boe\.es|bon\.navarra\.es|bomemelilla\.es|portaldogc\.gencat\.cat|transit\.gencat\.cat|www\.dgt\.es|cdn\.juntadeandalucia\.es|www\.boa\.aragon\.es|www\.asturias\.es|boc\.cantabria\.es|bocyl\.jcyl\.es|doe\.juntaex\.es|www\.bocm\.es|www\.borm\.es)\//;
 
 test("which communities move 6 December to Monday 7: the BOE's ten, each with its own bulletin or the BOE list", () => {
-  assert.equal(MONDAY_7_RULES_READ_ON, "2026-11-20");
+  assert.equal(MONDAY_7_RULES_READ_ON, "2026-11-28");
   // Only places where the BOE marks Monday 7 carry a rule, and every one of them is in the table.
   for (const region of Object.keys(MONDAY_7_RULES) as Region[]) assert.ok(MONDAY_7.includes(region), `${region} has a rule but no Monday 7`);
   for (const locale of LOCALES) {
@@ -369,6 +370,10 @@ test("the FAQ answers the searched questions (FAQPage), in the page's words", ()
       "¿Son festivos el 7 y el 8 de diciembre de 2026?",
       "¿Qué comunidades pasan el 6 de diciembre al lunes?",
       "¿Qué días son festivos en el puente de diciembre de 2026?",
+      // 28 Nov 2026: "en que comunidades es festivo el 7 de diciembre de 2026", "donde no es festivo...", "puente de la constitución".
+      "¿En qué comunidades es festivo el 7 de diciembre de 2026?",
+      "¿Dónde no es festivo el 7 de diciembre de 2026?",
+      "¿Cuándo es el puente de la Constitución de 2026?",
     ],
     ca: [
       "El 7 de desembre de 2026 és festiu?",
@@ -376,6 +381,9 @@ test("the FAQ answers the searched questions (FAQPage), in the page's words", ()
       "El 7 i el 8 de desembre de 2026 són festius?",
       "Quines comunitats passen el 6 de desembre al dilluns?",
       "Quins dies són festius al pont de desembre del 2026?",
+      "A quines comunitats és festiu el 7 de desembre de 2026?",
+      "On no és festiu el 7 de desembre de 2026?",
+      "Quan és el pont de la Constitució del 2026?",
     ],
     en: [
       "Is 7 December 2026 a holiday in Spain?",
@@ -384,12 +392,23 @@ test("the FAQ answers the searched questions (FAQPage), in the page's words", ()
       "Are 7 and 8 December 2026 public holidays in Spain?",
       "Which regions move 6 December to the Monday?",
       "Which days are holidays over the December 2026 bridge?",
+      "In which regions of Spain is 7 December 2026 a public holiday?",
+      "Where is 7 December 2026 not a public holiday?",
+      "When is the 2026 Constitution Day long weekend in Spain?",
     ],
   };
   for (const locale of LOCALES) {
     const items = (DECEMBER_BRIDGE_SPAIN.editions[locale].blocks.find((b) => b.type === "faq") as { items: { question: string; answer: string }[] }).items;
     for (const q of questions[locale]) assert.ok(items.some((i) => i.question === q), `${locale}: ${q}`);
     for (const item of items) assert.ok(item.answer.length > 20, `${locale}: ${item.question}`);
+    assert.equal(new Set(items.map((i) => i.question)).size, items.length, `${locale}: duplicate FAQ question`);
+  }
+  // 28 Nov 2026: the communities answer names every place in the BOE's 7 December row, and the "not" answer every other one.
+  for (const locale of LOCALES) {
+    const [where, notWhere] = communitiesFaq(locale);
+    for (const r of MONDAY_7) assert.ok(where!.answer.includes(shortName(r, locale)) || where!.answer.includes(REGION_NAME[r][locale]), `${locale}: ${r} missing`);
+    for (const r of MONDAY_7_WORKING) assert.ok(notWhere!.answer.includes(shortName(r, locale)) || notWhere!.answer.includes(REGION_NAME[r][locale]), `${locale}: ${r} missing`);
+    for (const r of MONDAY_7_WORKING) assert.ok(!where!.answer.includes(REGION_NAME[r][locale]), `${locale}: ${r} named as a holiday`);
   }
 });
 

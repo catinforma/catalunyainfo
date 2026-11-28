@@ -117,6 +117,6 @@ test("Spain 2027 pages: 'this December' line per community, from the BOE rows, g
   }
 });
 
-test("the Spain page carries the 20 Nov 2026 check date", () => {
-  assert.equal(DECEMBER_BRIDGE_SPAIN.verifiedAt, "2026-11-20");
+test("the Spain page carries its last check date (20 Nov 2026, re-read 28 Nov 2026)", () => {
+  assert.equal(DECEMBER_BRIDGE_SPAIN.verifiedAt, "2026-11-28");
 });

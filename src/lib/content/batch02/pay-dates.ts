@@ -64,7 +64,40 @@ export const PAY_DATES_AS_OF = "2026-11-09";
  * not say pensions work the same way: no source read for pensions (RD 696/2018 and the LGSS have no such sentence for
  * ordinary pensions; LGSS «por meses vencidos» concerns only the delayed-retirement amount).
  */
-export const SEPE_READ_ON = "2026-11-25";
+export const SEPE_READ_ON = "2026-11-28";
+
+/**
+ * 28 Nov 2026 (worker 11C): "cuando se cobra el paro en diciembre 2026" (GSC 31 Oct-27 Nov: 110 impressions at 8.7,
+ * +44 on 25-27 Nov) and the pension extra pay. Read with curl on 28 Nov 2026:
+ *  - SEPE FAQ (same URL as above): the sentence in SEPE_QUOTE, unchanged.
+ *  - Revista de la Seguridad Social (Secretaría de Estado de la Seguridad Social y Pensiones), 27/11/2026, "La Seguridad
+ *    Social abona este mes la paga extraordinaria junto a la mensualidad a 9,6 millones de pensionistas": «La Seguridad
+ *    Social ha abonado casi 10,6 millones de pensiones a 9,6 millones de personas en la nómina de noviembre» and «Junto
+ *    con la nómina, este mes también se abona la paga extraordinaria» and «Los pensionistas reciben la paga extra en
+ *    noviembre, y no en diciembre como la mayor parte de los trabajadores».
+ *  - Same magazine, 15/06/2023, "¿Cuándo y cómo se cobran las pensiones de la Seguridad Social?": «Estas pensiones se
+ *    devengan (generan el derecho a su cobro) por mensualidades naturales vencidas» and «La Seguridad Social abona estas
+ *    pensiones entre el día 1 y el 4 de cada mes- la norma dice que será el primer día hábil del mes en que se realiza el
+ *    pago (a mes vencido) y siempre antes del cuarto día natural del mismo-» and «lo más habitual es que entre el 22 y el
+ *    26 de cada mes recibamos en nuestra cuenta corriente el importe de nuestra pensión, que en los meses de junio y
+ *    noviembre incluirá una paga extra».
+ *    So the payment made by the first business day of December is November's pension with its extra pay, and July's
+ *    carries June's: until 28 Nov the table put "paga extra" on the June and November rows (factual correction).
+ *  - Seguridad Social FAQ, Clases Pasivas (U.pasivasFaq): «La orden de pago de las pensiones y prestaciones de Clases
+ *    Pasivas se da a partir del día 25 de cada mes, salvo en el mes de diciembre que se adelantará el pago.» and
+ *    «¿Cuándo se abona la Paga Extraordinaria de Navidad? En el mes de diciembre, conjuntamente con la mensualidad de ese
+ *    mes.»
+ *  - Estatuto de los Trabajadores (BOE-A-2015-11430) art. 31: «El trabajador tiene derecho a dos gratificaciones
+ *    extraordinarias al año, una de ellas con ocasión de las fiestas de Navidad y la otra en el mes que se fije por
+ *    convenio colectivo o por acuerdo entre el empresario y los representantes legales de los trabajadores.»
+ *  - BOE-A-2025-21667 (2026 holidays): 10 December carries no national or regional holiday (boeRegionsOn2026).
+ * A test fails 60 days after SS_PAY_READ_ON; the December section has its own end (DECEMBER_SECTION_UNTIL).
+ */
+export const SS_PAY_READ_ON = "2026-11-28";
+/** The "¿Cuándo se cobra el paro en diciembre de 2026?" section answers December 2026 only: rewrite or drop it from this day. */
+export const DECEMBER_SECTION_UNTIL = "2027-01-01";
+export const SS_NOV_2026_QUOTE = "Junto con la nómina, este mes también se abona la paga extraordinaria";
+export const SS_NOT_DECEMBER_QUOTE = "Los pensionistas reciben la paga extra en noviembre, y no en diciembre como la mayor parte de los trabajadores";
 /** The SEPE sentence, verbatim (printed in the three editions: the official text is Spanish). */
 export const SEPE_QUOTE = "El pago de prestaciones del SEPE se produce el día 10 de cada mes, y si coincide que es festivo, el primer día hábil siguiente.";
 
@@ -87,6 +120,9 @@ const U = {
   pasivasFaq: "https://www.seg-social.es/wps/portal/wss/internet/FAQ/ae7d008e-a286-476f-8681-17ef191cac81/d88397b5-7cf0-4912-ba05-147fe51c3554/cpf56?temaPregunta=&view=FAQs_detalle_tema",
   imserso: "https://imserso.es/el-imserso/documentacion/estadisticas/pensiones-no-contributivas-jubilacion-incapacidad-pnc",
   bde: "https://clientebancario.bde.es/pcb/es/blog/sabes_cual_es_fecha_cobro_pension.html?blog=%2Fwebcb%2FBlog%2FCuentasDepositos",
+  ssNov2026: "https://revista.seg-social.es/-/nomina-pensiones-noviembre-2026",
+  ssHowPaid: "https://revista.seg-social.es/-/20220610-cobro-pensiones",
+  et: "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
 } as const;
 const link = (href: string, label: string) => `[${label}](${href})`;
 /** The unemployment benefit calculator (lib/programmatic/employment/), which links back here. */
@@ -178,7 +214,7 @@ interface PayCopy {
 const COPY: Record<Locale, PayCopy> = {
   es: {
     weekend: " (el 10 cae en fin de semana)",
-    extra: "Sí: paga extra",
+    extra: ", con la paga extra",
     lead: (dec) =>
       `**El paro (SEPE) se cobra el día 10 de cada mes**, o el siguiente día hábil si cae en festivo: en diciembre de 2026, el **${dec}**. **Las pensiones de la Seguridad Social y el Ingreso Mínimo Vital** se pagan, como tarde, el **primer día hábil del mes** (y nunca después del día 4); muchos bancos las adelantan unos días. Aquí tienes el calendario hasta diciembre de 2027.`,
     sepe: {
@@ -192,13 +228,13 @@ const COPY: Record<Locale, PayCopy> = {
       heading: "Pensiones e Ingreso Mínimo Vital: el primer día hábil",
       text: `El ${link(U.rd696, "Real Decreto 696/2018")} obliga a que las pensiones estén en la cuenta «el primer día hábil del mes en que se realice el pago y, como máximo, el cuarto día natural». Los días hábiles son los del calendario bancario europeo ${link(U.ecb, "TARGET")}, sin contar los festivos de la ciudad de Madrid. El ${link(U.imv, "Ingreso Mínimo Vital")} se paga cada mes con la misma regla. ¿Cuánto sube tu pensión en enero de 2027? ${link(PENSION_CALC.es, "Calcula la subida de las pensiones 2027")}. ¿Aún no te has jubilado? ${link(RETIREMENT.es, "Calcula a qué edad te puedes jubilar")}.`,
       caption: "Fecha límite legal de pago de las pensiones de la Seguridad Social y del IMV",
-      headers: ["Mes del pago", "Como tarde", "Paga extra"],
-      note: "Es el plazo de la norma, no la fecha de tu banco: muchas entidades adelantan el ingreso unos días.",
+      headers: ["Mes del pago", "Como tarde", "Pensión que se cobra"],
+      note: "Es el plazo de la norma, no la fecha de tu banco: muchas entidades adelantan el ingreso unos días. La Seguridad Social paga las pensiones a mes vencido, por eso la de noviembre, con su paga extra, tiene de plazo el primer día hábil de diciembre (y la de junio, el de julio). El Ingreso Mínimo Vital no tiene pagas extra.",
     },
     extras: {
       heading: "Pagas extra: junio y noviembre (Clases Pasivas, junio y diciembre)",
       texts: [
-        `Las pensiones contributivas de la Seguridad Social tienen «dos pagas extraordinarias que se devengan en los meses de junio y noviembre», que se cobran con la mensualidad de esos meses. Las pensiones por accidente de trabajo o enfermedad profesional las tienen **prorrateadas** en las 12 mensualidades. Las ${link(U.imserso, "pensiones no contributivas")} también tienen extra en junio y noviembre (${link(U.lgss, "Ley General de la Seguridad Social")}, art. 46.2). El Ingreso Mínimo Vital no tiene pagas extra.`,
+        `Las pensiones contributivas de la Seguridad Social tienen «dos pagas extraordinarias que se devengan en los meses de junio y noviembre», que se cobran con la mensualidad de esos meses. La de noviembre de 2026 ya la ha abonado la Seguridad Social con la nómina de noviembre: «${SS_NOV_2026_QUOTE}» y «${SS_NOT_DECEMBER_QUOTE}» (${link(U.ssNov2026, "Seguridad Social, 27 de noviembre de 2026")}). Las pensiones por accidente de trabajo o enfermedad profesional las tienen **prorrateadas** en las 12 mensualidades. Las ${link(U.imserso, "pensiones no contributivas")} también tienen extra en junio y noviembre (${link(U.lgss, "Ley General de la Seguridad Social")}, art. 46.2). El Ingreso Mínimo Vital no tiene pagas extra.`,
         `Las **pensiones de Clases Pasivas** (funcionarios del Estado) son distintas: el pago se ordena «a partir del día 25 de cada mes», salvo en diciembre, que se adelanta (${link(U.pasivasFaq, "Seguridad Social")}), y sus pagas extra son en **junio y diciembre** (${link(U.pasivas, "Real Decreto Legislativo 670/1987")}).`,
         `¿Cobras una nómina? Tu paga extra de Navidad no sigue este calendario: el día y el importe los fija tu convenio colectivo. ${link(EXTRA.es, "Calcula tu paga extra de Navidad")}: bruto, parte proporcional si entraste este año, retención de IRPF y neto.`,
       ],
@@ -221,7 +257,7 @@ const COPY: Record<Locale, PayCopy> = {
   },
   ca: {
     weekend: " (el 10 cau en cap de setmana)",
-    extra: "Sí: paga extra",
+    extra: ", amb la paga extra",
     lead: (dec) =>
       `**L'atur (SEPE) es cobra el dia 10 de cada mes**, o el primer dia hàbil següent si cau en festiu: el desembre de 2026, el **${dec}**. **Les pensions de la Seguretat Social i l'Ingrés Mínim Vital** s'han de pagar, com a molt tard, el **primer dia hàbil del mes** (i mai després del dia 4); molts bancs les avancen uns dies. Aquí tens el calendari fins al desembre de 2027.`,
     sepe: {
@@ -235,13 +271,13 @@ const COPY: Record<Locale, PayCopy> = {
       heading: "Pensions i Ingrés Mínim Vital: el primer dia hàbil",
       text: `El ${link(U.rd696, "Reial decret 696/2018")} obliga que les pensions siguin al compte el primer dia hàbil del mes en què es fa el pagament i, com a màxim, el quart dia natural. Els dies hàbils són els del calendari bancari europeu ${link(U.ecb, "TARGET")}, sense comptar els festius de la ciutat de Madrid. L'${link(U.imv, "Ingrés Mínim Vital")} es paga cada mes amb la mateixa regla. Quant puja la teva pensió el gener del 2027? ${link(PENSION_CALC.ca, "Calcula la pujada de les pensions 2027")}. Encara no t'has jubilat? ${link(RETIREMENT.ca, "Calcula a quina edat et pots jubilar")}.`,
       caption: "Data límit legal de pagament de les pensions de la Seguretat Social i de l'IMV",
-      headers: ["Mes del pagament", "Com a molt tard", "Paga extra"],
-      note: "És el termini de la norma, no la data del teu banc: moltes entitats avancen l'ingrés uns dies.",
+      headers: ["Mes del pagament", "Com a molt tard", "Pensió que es cobra"],
+      note: "És el termini de la norma, no la data del teu banc: moltes entitats avancen l'ingrés uns dies. La Seguretat Social paga les pensions a mes vençut, per això la de novembre, amb la seva paga extra, té de termini el primer dia hàbil de desembre (i la de juny, el de juliol). L'Ingrés Mínim Vital no té pagues extra.",
     },
     extras: {
       heading: "Pagues extra: juny i novembre (Classes Passives, juny i desembre)",
       texts: [
-        `Les pensions contributives de la Seguretat Social tenen dues pagues extraordinàries que es meriten els mesos de juny i novembre i es cobren amb la mensualitat d'aquests mesos. Les pensions per accident de treball o malaltia professional les tenen **prorratejades** en les 12 mensualitats. Les ${link(U.imserso, "pensions no contributives")} també tenen paga extra al juny i al novembre (${link(U.lgss, "Llei general de la Seguretat Social")}, art. 46.2). L'Ingrés Mínim Vital no té pagues extra.`,
+        `Les pensions contributives de la Seguretat Social tenen dues pagues extraordinàries que es meriten els mesos de juny i novembre i es cobren amb la mensualitat d'aquests mesos. La de novembre de 2026 la Seguretat Social ja l'ha abonada amb la nòmina de novembre: els pensionistes reben la paga extra al novembre, i no al desembre com la majoria dels treballadors (${link(U.ssNov2026, "Seguretat Social, 27 de novembre de 2026")}). Les pensions per accident de treball o malaltia professional les tenen **prorratejades** en les 12 mensualitats. Les ${link(U.imserso, "pensions no contributives")} també tenen paga extra al juny i al novembre (${link(U.lgss, "Llei general de la Seguretat Social")}, art. 46.2). L'Ingrés Mínim Vital no té pagues extra.`,
         `Les **pensions de Classes Passives** (funcionaris de l'Estat) van a part: el pagament s'ordena a partir del dia 25 de cada mes, tret del desembre, que s'avança (${link(U.pasivasFaq, "Seguretat Social")}), i les pagues extra són al **juny i al desembre** (${link(U.pasivas, "Reial decret legislatiu 670/1987")}).`,
         `Cobres una nòmina? La teva paga extra de Nadal no segueix aquest calendari: el dia i l'import els fixa el teu conveni col·lectiu. ${link(EXTRA.ca, "Calcula la teva paga extra de Nadal")}: brut, part proporcional si vas entrar aquest any, retenció d'IRPF i net.`,
       ],
@@ -264,7 +300,7 @@ const COPY: Record<Locale, PayCopy> = {
   },
   en: {
     weekend: " (the 10th falls on a weekend)",
-    extra: "Yes: extra payment",
+    extra: ", with the extra payment",
     lead: (dec) =>
       `**Unemployment benefit in Spain (the "paro", paid by SEPE) arrives on the 10th of each month**, or on the next business day if the 10th is a holiday: in December 2026, on **${dec}**. **Social Security pensions and the Minimum Living Income (IMV)** must be paid by the **first business day of the month** at the latest (and never after the 4th); many banks pay a few days early. Here is the calendar up to December 2027.`,
     sepe: {
@@ -278,13 +314,13 @@ const COPY: Record<Locale, PayCopy> = {
       heading: "Pensions and the Minimum Living Income: the first business day",
       text: `${link(U.rd696, "Royal Decree 696/2018")} requires pensions to be in the account on the first business day of the month in which they are paid and, at the latest, on the fourth calendar day. Business days are those of the European banking calendar, ${link(U.ecb, "TARGET")}, leaving out public holidays in the city of Madrid. The ${link(U.imv, "Minimum Living Income (Ingreso Mínimo Vital)")} is paid every month under the same rule. How much will your pension rise in January 2027? ${link(PENSION_CALC.en, "Work out the 2027 pension increase")}. Not retired yet? ${link(RETIREMENT.en, "Work out when you can retire")}.`,
       caption: "Legal deadline for paying Social Security pensions and the IMV",
-      headers: ["Payment month", "At the latest", "Extra payment"],
-      note: "This is the deadline in the regulation, not your bank's date: many banks credit the money a few days earlier.",
+      headers: ["Payment month", "At the latest", "Pension it pays"],
+      note: "This is the deadline in the regulation, not your bank's date: many banks credit the money a few days earlier. Social Security pays pensions in arrears (a mes vencido), so November's pension, with its extra payment, is due by the first business day of December (and June's by the first of July). The Minimum Living Income has no extra payments.",
     },
     extras: {
       heading: "Extra payments: June and November (Clases Pasivas: June and December)",
       texts: [
-        `Contributory Social Security pensions come with two extra payments (pagas extraordinarias) that accrue in June and November and are paid with the pension for those months. Pensions for a work accident or an occupational disease have them **spread** across the 12 monthly payments. ${link(U.imserso, "Non-contributory pensions")} also get an extra payment in June and November (${link(U.lgss, "General Social Security Act")}, art. 46.2). The Minimum Living Income has no extra payments.`,
+        `Contributory Social Security pensions come with two extra payments (pagas extraordinarias) that accrue in June and November and are paid with the pension for those months. Social Security has already paid the November 2026 one with the November payroll: pensioners get their extra payment in November, not in December like most employees (${link(U.ssNov2026, "Social Security, 27 November 2026")}). Pensions for a work accident or an occupational disease have them **spread** across the 12 monthly payments. ${link(U.imserso, "Non-contributory pensions")} also get an extra payment in June and November (${link(U.lgss, "General Social Security Act")}, art. 46.2). The Minimum Living Income has no extra payments.`,
         `**Clases Pasivas pensions** (for state civil servants) work differently: the payment order is issued from the 25th of each month, except in December, when it is brought forward (${link(U.pasivasFaq, "Social Security")}), and their extra payments come in **June and December** (${link(U.pasivas, "Royal Legislative Decree 670/1987")}).`,
         `On a payroll? Your Christmas extra payment does not follow this calendar: the day and the amount are set by your collective agreement. ${link(EXTRA.en, "Work out your Christmas extra pay")}: gross, the part earned if you started this year, IRPF withheld and net.`,
       ],
@@ -383,6 +419,99 @@ const NOV25: Record<Locale, NovCopy> = {
   },
 };
 
+/**
+ * 28 Nov 2026: "¿Cuándo se cobra el paro en diciembre de 2026?" as its own section on the first screen, with the other
+ * December payments people search with it (pension and its extra pay, Clases Pasivas, payroll). Sources and quotes:
+ * SS_PAY_READ_ON. Every day is computed (sepeDay, pensionDeadline); a test fails from DECEMBER_SECTION_UNTIL.
+ */
+interface DecCopy {
+  heading: string;
+  answer: (dec: string, jan: string, noHoliday: boolean) => string;
+  intro: string;
+  items: (pension: string, janPension: string) => string[];
+  faq: (dec: string, pension: string) => { question: string; answer: string }[];
+}
+
+const DEC26: Record<Locale, DecCopy> = {
+  es: {
+    heading: "¿Cuándo se cobra el paro en diciembre de 2026?",
+    answer: (dec, jan, noHoliday) =>
+      `**El ${dec} de 2026.** El SEPE paga el día 10${noHoliday ? ", y este 10 de diciembre no es festivo nacional ni autonómico en ninguna comunidad (relación de fiestas de 2026 del BOE), así que no se mueve" : ""}. Ese pago es la mensualidad de noviembre (RD 625/1985, art. 26.1); la de diciembre se cobra el ${jan} de 2027.`,
+    intro: "Los otros pagos de diciembre:",
+    items: (pension, janPension) => [
+      `**Pensiones de la Seguridad Social:** la de noviembre, con la paga extra, ya está abonada: «${SS_NOV_2026_QUOTE}» (${link(U.ssNov2026, "Seguridad Social, 27 de noviembre de 2026")}). La Seguridad Social paga las pensiones «a mes vencido» (${link(U.ssHowPaid, "Seguridad Social")}): el plazo de esa nómina acaba el **${pension}**. La pensión de diciembre llega, como tarde, el ${janPension} de 2027, sin paga extra.`,
+      `**Clases Pasivas** (funcionarios del Estado): su paga extra de Navidad se cobra en diciembre, «conjuntamente con la mensualidad de ese mes», y el pago de diciembre se adelanta (${link(U.pasivasFaq, "Seguridad Social")}); el día no se publica.`,
+      "**Ingreso Mínimo Vital:** no tiene paga extra.",
+      `**Nómina de empresa:** el ${link(U.et, "Estatuto de los Trabajadores")} (art. 31) da derecho a dos pagas extra al año, «una de ellas con ocasión de las fiestas de Navidad»; el día y la cuantía los fija el convenio, que también puede prorratearlas. ${link(EXTRA.es, "Calcula tu paga extra de Navidad")}.`,
+    ],
+    faq: (dec, pension) => [
+      {
+        question: "¿Cuándo se cobran las pensiones en diciembre de 2026?",
+        answer: `La pensión de noviembre, con la paga extra, tiene de plazo el ${pension}, y la Seguridad Social ya la ha abonado (nota del 27 de noviembre de 2026); muchos bancos la adelantan a finales de noviembre. La pensión de diciembre llega en enero, sin paga extra. El paro se cobra el ${dec}.`,
+      },
+      {
+        question: "¿La paga extra de las pensiones se cobra en diciembre?",
+        answer: "No, en la Seguridad Social se cobra con la pensión de noviembre: «Los pensionistas reciben la paga extra en noviembre, y no en diciembre como la mayor parte de los trabajadores» (Seguridad Social, 27 de noviembre de 2026). Las pensiones de Clases Pasivas sí la cobran en diciembre, con la mensualidad de ese mes.",
+      },
+    ],
+  },
+  ca: {
+    heading: "Quan es cobra l'atur el desembre de 2026?",
+    answer: (dec, jan, noHoliday) =>
+      `**El ${dec} de 2026.** El SEPE paga el dia 10${noHoliday ? ", i aquest 10 de desembre no és festiu nacional ni autonòmic a cap comunitat (llista de festes del 2026 del BOE), així que no es mou" : ""}. Aquest pagament és la mensualitat de novembre (RD 625/1985, art. 26.1); la de desembre es cobra el ${jan} de 2027.`,
+    intro: "Els altres pagaments del desembre:",
+    items: (pension, janPension) => [
+      `**Pensions de la Seguretat Social:** la de novembre, amb la paga extra, ja està abonada: la Seguretat Social diu que, juntament amb la nòmina, aquest mes també s'abona la paga extraordinària (${link(U.ssNov2026, "Seguretat Social, 27 de novembre de 2026")}). Paga les pensions a mes vençut (${link(U.ssHowPaid, "Seguretat Social")}): el termini d'aquesta nòmina acaba el **${pension}**. La pensió de desembre arriba, com a molt tard, el ${janPension} de 2027, sense paga extra.`,
+      `**Classes Passives** (funcionaris de l'Estat): la paga extra de Nadal es cobra al desembre, juntament amb la mensualitat d'aquest mes, i el pagament de desembre s'avança (${link(U.pasivasFaq, "Seguretat Social")}); el dia no es publica.`,
+      "**Ingrés Mínim Vital:** no té paga extra.",
+      `**Nòmina d'empresa:** l'${link(U.et, "Estatut dels Treballadors")} (art. 31) dona dret a dues pagues extra l'any, una amb ocasió de les festes de Nadal; el dia i l'import els fixa el conveni, que també les pot prorratejar. ${link(EXTRA.ca, "Calcula la teva paga extra de Nadal")}.`,
+    ],
+    faq: (dec, pension) => [
+      {
+        question: "Quan es cobren les pensions el desembre de 2026?",
+        answer: `La pensió de novembre, amb la paga extra, té de termini el ${pension}, i la Seguretat Social ja l'ha abonada (nota del 27 de novembre de 2026); molts bancs l'avancen a finals de novembre. La pensió de desembre arriba al gener, sense paga extra. L'atur es cobra el ${dec}.`,
+      },
+      {
+        question: "La paga extra de les pensions es cobra al desembre?",
+        answer: "No, a la Seguretat Social es cobra amb la pensió de novembre: els pensionistes reben la paga extra al novembre, i no al desembre com la majoria dels treballadors (Seguretat Social, 27 de novembre de 2026). Les pensions de Classes Passives sí que la cobren al desembre, amb la mensualitat d'aquest mes.",
+      },
+    ],
+  },
+  en: {
+    heading: "When is unemployment benefit paid in December 2026?",
+    answer: (dec, jan, noHoliday) =>
+      `**On ${dec} 2026.** SEPE pays on the 10th${noHoliday ? ", and this 10 December is not a national or regional holiday anywhere in Spain (the BOE's 2026 list), so the date does not move" : ""}. That payment is November's instalment (RD 625/1985, art. 26.1); December's is paid on ${jan} 2027.`,
+    intro: "The other December payments:",
+    items: (pension, janPension) => [
+      `**Social Security pensions:** November's, with the extra payment, has already been paid: Social Security says the extra payment is paid together with the November payroll (${link(U.ssNov2026, "Social Security, 27 November 2026")}). It pays pensions in arrears (${link(U.ssHowPaid, "Social Security")}), so that payroll is due by **${pension}**. December's pension arrives by ${janPension} 2027 at the latest, with no extra payment.`,
+      `**Clases Pasivas** (state civil servants): their Christmas extra payment comes in December, together with that month's pension, and the December payment is brought forward (${link(U.pasivasFaq, "Social Security")}); the day is not published.`,
+      "**Minimum Living Income (IMV):** no extra payment.",
+      `**Payroll:** the ${link(U.et, "Workers' Statute")} (art. 31) gives employees two extra payments a year, one of them at Christmas; the collective agreement sets the day and the amount, and may spread them across the year. ${link(EXTRA.en, "Work out your Christmas extra pay")}.`,
+    ],
+    faq: (dec, pension) => [
+      {
+        question: "When are pensions paid in Spain in December 2026?",
+        answer: `November's pension, with the extra payment, is due by ${pension}, and Social Security has already paid it (note of 27 November 2026); many banks credit it at the end of November. December's pension arrives in January, with no extra payment. Unemployment benefit is paid on ${dec}.`,
+      },
+      {
+        question: "Is the pension extra payment paid in December?",
+        answer: "Not for Social Security pensions: it comes with November's pension. Pensioners get the extra payment in November, not in December like most employees (Social Security, 27 November 2026). Clases Pasivas pensions do get it in December, with that month's payment.",
+      },
+    ],
+  },
+};
+
+function decemberBlocks(L: Locale): Block[] {
+  const c = DEC26[L];
+  const dec = words(sepeDay(2026, 12), L);
+  const noHoliday = boeRegionsOn2026(sepeDay(2026, 12)).length === 0;
+  return [
+    ...h2(c.heading, c.answer(dec, words(sepeDay(2027, 1), L), noHoliday)),
+    ...paras(c.intro),
+    list(...c.items(words(pensionDeadline(2026, 12), L), words(pensionDeadline(2027, 1), L))),
+  ];
+}
+
 /** The payment days up to December 2027 moved off a weekend, "lunes 11 de enero, lunes 12 de abril". */
 function movedMonths(L: Locale): { text: string; n: number } {
   const moved = SPAN.filter(([y, m]) => !sepeDay(y, m).endsWith("-10"));
@@ -396,10 +525,12 @@ export function buildPayBody(locale: Locale = "es"): Block[] {
     const d = sepeDay(y, m);
     return [monthYear(y, m, L), `**${words(d, L)}**${d.endsWith("-10") ? "" : t.weekend}`, coveredMonth(y, m, L)];
   });
+  // 28 Nov 2026: pensions are paid in arrears (Revista Seguridad Social, SS_PAY_READ_ON), so the payment due in
+  // July carries June's extra and the one due in December November's. Until then the extra sat on June and November.
   const pensionRows = SPAN.map(([y, m]) => {
     const d = pensionDeadline(y, m);
-    const extra = m === 6 || m === 11 ? t.extra : "";
-    return [monthYear(y, m, L), `**${words(d, L)}**`, extra];
+    const extra = m === 7 || m === 12 ? t.extra : "";
+    return [monthYear(y, m, L), `**${words(d, L)}**`, `${coveredMonth(y, m, L)}${extra}`];
   });
   const dec = words(sepeDay(2026, 12), L);
   const x = NOV25[L];
@@ -407,6 +538,7 @@ export function buildPayBody(locale: Locale = "es"): Block[] {
   return [
     lead(t.lead(dec)),
     callout("official", x.sourceTitle(longDay(SEPE_READ_ON, L)), x.sourceText),
+    ...decemberBlocks(L),
     ...h2(t.sepe.heading, t.sepe.text),
     table(t.sepe.caption, t.sepe.headers, sepeRows, t.sepe.note),
     ...h2(x.moved.heading, x.moved.text(mv.text, mv.n), x.moved.where),
@@ -418,7 +550,7 @@ export function buildPayBody(locale: Locale = "es"): Block[] {
     ...paras(t.bank.text),
     list(...t.bank.items),
     ...paras(t.bank.payroll),
-    faq([...t.faq(dec), ...x.faq(words(sepeDay(2027, 1), L))]),
+    faq([...t.faq(dec), ...x.faq(words(sepeDay(2027, 1), L)), ...DEC26[L].faq(dec, words(pensionDeadline(2026, 12), L))]),
   ];
 }
 
@@ -433,6 +565,9 @@ const SOURCES: B2Source[] = [
   { name: "Clases Pasivas: fecha de pago", url: U.pasivasFaq, publisher: "Seguridad Social" },
   { name: "Pensiones no contributivas", url: U.imserso, publisher: "IMSERSO" },
   { name: "¿Sabes cuál es la fecha de cobro de tu pensión?", url: U.bde, publisher: "Banco de España" },
+  { name: "La Seguridad Social abona este mes la paga extraordinaria junto a la mensualidad a 9,6 millones de pensionistas (27/11/2026)", url: U.ssNov2026, publisher: "Seguridad Social" },
+  { name: "¿Cuándo y cómo se cobran las pensiones de la Seguridad Social?", url: U.ssHowPaid, publisher: "Seguridad Social" },
+  { name: "Estatuto de los Trabajadores (RDL 2/2015), art. 31", url: U.et, publisher: "BOE" },
 ];
 
 const DEC = (L: Locale) => words(sepeDay(2026, 12), L);
