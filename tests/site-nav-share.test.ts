@@ -126,15 +126,15 @@ test("menu and share controls are 44px tap targets", () => {
 const PATH = "/es/guias/huelga-hoy-cataluna/";
 const TITLE = "Huelga hoy y mañana en Cataluña: qué funciona & calendario";
 
-test("canonical and shared URLs: www host, clean canonical, utm_source=share + utm_medium", () => {
+test("canonical and shared URLs: www host, clean canonical, utm_source=<channel> + utm_medium=share", () => {
   assert.equal(canonicalUrl(PATH), "https://www.catalunyainfo.com/es/guias/huelga-hoy-cataluna/");
   assert.equal(canonicalUrl("/es/guias/x?utm_source=a#top"), "https://www.catalunyainfo.com/es/guias/x/");
   for (const method of [...SHARE_CHANNELS, "copy", "native"] as const) {
     const url = new URL(sharedUrl(PATH, method));
     assert.equal(url.origin, "https://www.catalunyainfo.com");
     assert.equal(url.pathname, PATH);
-    assert.equal(url.searchParams.get("utm_source"), "share");
-    assert.equal(url.searchParams.get("utm_medium"), method);
+    assert.equal(url.searchParams.get("utm_source"), method);
+    assert.equal(url.searchParams.get("utm_medium"), "share");
     assert.equal([...url.searchParams.keys()].length, 2);
   }
 });

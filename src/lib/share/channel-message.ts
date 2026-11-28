@@ -21,9 +21,12 @@
  *
  * Pure: no clock, no network. Every function takes the date it writes for.
  *
- * Links carry `utm_source=whatsapp&utm_medium=channel&utm_campaign=daily` so
- * GA4 attributes the visits (Acquisition > Traffic acquisition, session
- * source / medium "whatsapp / channel"). The pages' canonical tags are built
+ * Links carry `utm_source=whatsapp&utm_medium=canal&utm_campaign=<the post's
+ * day, YYYY-MM-DD>` (owner's spec, 28 Nov 2026; until then
+ * `utm_medium=channel&utm_campaign=daily`), so GA4 attributes the visits
+ * (Acquisition > Traffic acquisition, session source / medium "whatsapp /
+ * canal") and each day's post is its own campaign; scripts/wa_utm.py tags a
+ * hand-written post the same way. The pages' canonical tags are built
  * from the path alone (lib/seo/metadata.ts) and robots.txt disallows query
  * strings, so the tagged URLs never compete with the clean ones; Cloudflare
  * caches only query-less URLs, so these are served from the origin's ISR copy.
@@ -47,8 +50,14 @@ import {
 } from "@/lib/programmatic/today/logic";
 import { SITE } from "@/lib/site";
 
-/** The three UTM parameters every link in the post carries. */
-export const CHANNEL_UTM = "utm_source=whatsapp&utm_medium=channel&utm_campaign=daily";
+/** The source and medium every link in the post carries; the campaign is the post's day (`channelUtm`). */
+export const CHANNEL_UTM = "utm_source=whatsapp&utm_medium=canal";
+
+/** The three UTM parameters of one day's post: `utm_campaign` is that day (YYYY-MM-DD). */
+export function channelUtm(day: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error(`channelUtm: not a YYYY-MM-DD day: ${day}`);
+  return `${CHANNEL_UTM}&utm_campaign=${day}`;
+}
 
 /** WhatsApp folds long posts; the owner asked for 4–7 short lines. */
 export const MIN_LINES = 4;
@@ -69,14 +78,16 @@ export const MAJOR_TOWN_POPULATION = 50_000;
 
 /**
  * A site path to the absolute URL the post carries: production host, trailing
- * slash, the UTM query, and the path's #anchor kept after the query.
- * `content` (utm_content) tells two links of one post apart in GA4.
+ * slash, the UTM query for the post of `day` (YYYY-MM-DD), and the path's
+ * #anchor kept after the query. `content` (utm_content) tells two links of
+ * one post apart in GA4.
  */
-export function channelUrl(path: string, content?: string): string {
+export function channelUrl(path: string, day: string, content?: string): string {
   const [beforeHash = "/", hash] = path.split("#");
   const [clean = "/"] = beforeHash.split("?");
   const withSlash = clean.endsWith("/") ? clean : `${clean}/`;
-  const query = content ? `${CHANNEL_UTM}&utm_content=${encodeURIComponent(content)}` : CHANNEL_UTM;
+  const utm = channelUtm(day);
+  const query = content ? `${utm}&utm_content=${encodeURIComponent(content)}` : utm;
   return `${SITE.productionOrigin}${withSlash.startsWith("/") ? "" : "/"}${withSlash}?${query}${hash ? `#${hash}` : ""}`;
 }
 
@@ -328,16 +339,16 @@ export function buildChannelMessage(input: ChannelInput): ChannelMessage {
   const tail: string[] = [];
   let link: string;
   if (main) {
-    link = channelUrl(main.path);
+    link = channelUrl(main.path, date);
     tail.push(`👉 ${main.label}: ${link}`);
   } else {
     const pick = seasonalPick(date, input.seasonal);
     if (pick) {
-      link = channelUrl(pick.path);
+      link = channelUrl(pick.path, date);
       tail.push(`💡 ${pick.title}. ${capitalize(pick.desc)}`);
       tail.push(`👉 ${link}`);
     } else {
-      link = channelUrl("/ca/avui/");
+      link = channelUrl("/ca/avui/", date);
       tail.push(`👉 El dia, punt per punt: ${link}`);
     }
   }
@@ -346,7 +357,7 @@ export function buildChannelMessage(input: ChannelInput): ChannelMessage {
   if (weekday(date) === 4) {
     const span = weekendFor(date, holidays);
     const range = formatRange(span.from, span.to, "ca");
-    tail.push(`🗓️ Cap de setmana${span.long ? " llarg" : ""} (${range}): fires i mercats per zones ${channelUrl(input.links.weekendHub, "weekend")}`);
+    tail.push(`🗓️ Cap de setmana${span.long ? " llarg" : ""} (${range}): fires i mercats per zones ${channelUrl(input.links.weekendHub, date, "weekend")}`);
   }
 
   const room = Math.max(0, MAX_LINES - 1 - tail.length);

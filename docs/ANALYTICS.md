@@ -607,8 +607,8 @@ places, each tagged differently:
 
 | Where the link is | utm | Shows in GA4 as |
 | --- | --- | --- |
-| The channel's daily post (`lib/share/channel-message.ts`, `channelUrl()`, pasted by the owner from `/canal/<token>/` or `/admin/canal/`) | `utm_source=whatsapp&utm_medium=channel&utm_campaign=daily` (+ `utm_content` for the weekend line) | source `whatsapp`, medium `channel` |
-| The share bar's WhatsApp button (`lib/share/links.ts`, `sharedUrl()`) | `utm_source=share&utm_medium=whatsapp` | source `share`, medium `whatsapp` (not source `whatsapp`) |
+| The channel's daily post (`lib/share/channel-message.ts`, `channelUrl()`, pasted by the owner from `/canal/<token>/` or `/admin/canal/`) | `utm_source=whatsapp&utm_medium=canal&utm_campaign=<post day YYYY-MM-DD>` (+ `utm_content` for the weekend line; until 28 Nov 2026 `utm_medium=channel&utm_campaign=daily`) | source `whatsapp`, medium `canal`, one campaign per day |
+| The share bar's WhatsApp button (`lib/share/links.ts`, `sharedUrl()`) | `utm_source=whatsapp&utm_medium=share` (other channels: `utm_source=<channel>&utm_medium=share`; until 28 Nov 2026 `utm_source=share&utm_medium=<channel>`) | source `whatsapp`, medium `share` |
 | A link typed or pasted by hand, or a post not built by the generator | none | Direct |
 
 Checked in the code on 25 Nov: every link of a generated post and every share

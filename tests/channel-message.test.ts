@@ -13,6 +13,7 @@ import { channelMessage } from "../src/lib/share/channel-data.ts";
 import {
   CHANNEL_UTM,
   MAX_LINES,
+  channelUtm,
   MIN_LINES,
   buildChannelMessage,
   channelUrl,
@@ -86,7 +87,7 @@ function assertShape(text: string, lines: string[]) {
   assert.doesNotMatch(text, /aerobusbcn/i);
   for (const url of text.match(/https?:\/\/\S+/g) ?? []) {
     assert.ok(url.startsWith(`${ORIGIN}/ca/`), url);
-    assert.ok(url.includes(`?${CHANNEL_UTM}`), `${url} carries the UTM`);
+    assert.match(url, /\?utm_source=whatsapp&utm_medium=canal&utm_campaign=\d{4}-\d{2}-\d{2}(&|#|$)/, `${url} carries the UTM`);
   }
 }
 
@@ -100,7 +101,7 @@ test("channel post: strike day names the strike, its minimum services, and links
   assert.ok(m.notable);
   assert.match(m.text, /⚠️ Avui hi ha vaga ferroviària\. Serveis mínims encara no publicats\./);
   assert.match(m.text, /Continua la vaga indefinida de metges\./);
-  assert.equal(m.link, `${ORIGIN}/ca/guies/vaga-avui-catalunya/?${CHANNEL_UTM}#vaga-ferroviaria-2026-11-17`);
+  assert.equal(m.link, `${ORIGIN}/ca/guies/vaga-avui-catalunya/?${channelUtm("2026-11-17")}#vaga-ferroviaria-2026-11-17`);
   // The strike is the news: no "not a holiday" filler pushing it down.
   assert.doesNotMatch(m.text, /no és festiu/);
   assert.match(m.text, /Propera vaga, dijous 19 de novembre: vaga ferroviària\./);
@@ -156,7 +157,7 @@ test("channel post: a Catalonia-wide holiday, linked to its date page", () => {
   assertShape(m.text, m.lines);
   assert.ok(m.notable);
   assert.match(m.text, /🎉 Avui és festiu a tot Catalunya: la Immaculada\./);
-  assert.equal(m.link, `${ORIGIN}/ca/festius/dia/8-desembre-2026/?${CHANNEL_UTM}`);
+  assert.equal(m.link, `${ORIGIN}/ca/festius/dia/8-desembre-2026/?${channelUtm("2026-12-08")}`);
   assert.match(m.text, /Proper festiu a tot Catalunya: Nadal, divendres 25 de desembre\./);
 });
 
@@ -175,7 +176,7 @@ test("channel post: a normal day says so and links a seasonal page, not invented
   assert.match(m.text, /^Avui no és festiu a Catalunya\.$/m);
   assert.match(m.text, /^💡 Títol \w+\. Descripció de \w+$/m);
   const seasonal = SEASONAL.filter((s) => inSeason("2026-11-13", s.from, s.to)).map((s) => `/ca/${TOOL_PATHS[s.key].ca}/`);
-  assert.ok(seasonal.some((path) => m.link === `${ORIGIN}${path}?${CHANNEL_UTM}`), m.link);
+  assert.ok(seasonal.some((path) => m.link === `${ORIGIN}${path}?${channelUtm("2026-11-13")}`), m.link);
   assert.doesNotMatch(m.text, /🗓️/, "a Friday has no weekend line");
   // With nothing on the strike list at all, one plain line says both.
   const calm = buildChannelMessage(input("2026-11-13", { strikes: [] }));
@@ -187,7 +188,7 @@ test("channel post: Thursdays add the weekend, on the weekend agenda's dates, wi
   assertShape(m.text, m.lines);
   const weekend = m.lines.at(-1)!;
   assert.match(weekend, /^🗓️ Cap de setmana \(divendres 27 – diumenge 29 de novembre\): fires i mercats per zones /);
-  assert.ok(weekend.endsWith(`${ORIGIN}/ca/cap-de-setmana/?${CHANNEL_UTM}&utm_content=weekend`), weekend);
+  assert.ok(weekend.endsWith(`${ORIGIN}/ca/cap-de-setmana/?${channelUtm("2026-11-26")}&utm_content=weekend`), weekend);
   // A holiday on the Friday makes it a long weekend.
   const long = buildChannelMessage(input("2026-12-24"));
   assert.match(long.text, /🗓️ Cap de setmana llarg \(divendres 25 – diumenge 27 de desembre\)/);
@@ -204,7 +205,7 @@ test("channel post: election day and its countdown come from the alert strip's w
   const election = { day: "2026-11-29", start: "2026-11-12T00:00:00+01:00", end: "2026-11-30T00:00:00+01:00", href: "/ca/guies/com-votar-eleccions-catalunya/" };
   const on = buildChannelMessage(input("2026-11-29", { election }));
   assert.match(on.text, /🗳️ Avui hi ha eleccions generals\./);
-  assert.equal(on.link, `${ORIGIN}/ca/guies/com-votar-eleccions-catalunya/?${CHANNEL_UTM}`);
+  assert.equal(on.link, `${ORIGIN}/ca/guies/com-votar-eleccions-catalunya/?${channelUtm("2026-11-29")}`);
   const before = buildChannelMessage(input("2026-11-27", { election }));
   assert.match(before.text, /Eleccions generals el diumenge 29 de novembre, d'aquí a 2 dies\./);
   const after = buildChannelMessage(input("2026-11-30", { election }));
@@ -228,7 +229,7 @@ test("channel post: built from the site's data, every day of the next two months
     const date = addDays("2026-11-13", i);
     const m = channelMessage(date);
     assertShape(m.text, m.lines);
-    assert.ok(m.link.startsWith(`${ORIGIN}/ca/`) && m.link.includes(CHANNEL_UTM), `${date}: ${m.link}`);
+    assert.ok(m.link.startsWith(`${ORIGIN}/ca/`) && m.link.includes(`?${channelUtm(date)}`), `${date}: ${m.link}`);
   }
   assert.match(channelMessage("2026-12-08").text, /Avui és festiu a tot Catalunya: la Immaculada/);
 });
@@ -238,10 +239,18 @@ test("channel post: built from the site's data, every day of the next two months
 /* -------------------------------------------------------------------------- */
 
 test("channel links: production host, trailing slash, UTM, anchor after the query; canonical stays clean", () => {
-  assert.equal(CHANNEL_UTM, "utm_source=whatsapp&utm_medium=channel&utm_campaign=daily");
-  assert.equal(channelUrl("/ca/avui"), `${ORIGIN}/ca/avui/?${CHANNEL_UTM}`);
-  assert.equal(channelUrl("/ca/guies/x/#a"), `${ORIGIN}/ca/guies/x/?${CHANNEL_UTM}#a`);
-  assert.equal(channelUrl("/ca/cap-de-setmana/", "weekend"), `${ORIGIN}/ca/cap-de-setmana/?${CHANNEL_UTM}&utm_content=weekend`);
+  // 28 Nov 2026, owner's spec: source whatsapp, medium canal, one campaign per post day.
+  assert.equal(CHANNEL_UTM, "utm_source=whatsapp&utm_medium=canal");
+  assert.equal(channelUtm("2026-12-01"), "utm_source=whatsapp&utm_medium=canal&utm_campaign=2026-12-01");
+  assert.throws(() => channelUtm("daily"));
+  assert.equal(channelUrl("/ca/avui", "2026-12-01"), `${ORIGIN}/ca/avui/?utm_source=whatsapp&utm_medium=canal&utm_campaign=2026-12-01`);
+  assert.equal(channelUrl("/ca/guies/x/#a", "2026-12-01"), `${ORIGIN}/ca/guies/x/?utm_source=whatsapp&utm_medium=canal&utm_campaign=2026-12-01#a`);
+  assert.equal(
+    channelUrl("/ca/cap-de-setmana/", "2026-12-03", "weekend"),
+    `${ORIGIN}/ca/cap-de-setmana/?utm_source=whatsapp&utm_medium=canal&utm_campaign=2026-12-03&utm_content=weekend`,
+  );
+  // The post's own day, never the clock: the same post rebuilt later carries the same campaign.
+  assert.ok(buildChannelMessage(input("2026-12-08")).text.includes("utm_campaign=2026-12-08"));
   // The canonical comes from the path alone, and tagged URLs are never crawled.
   const canonical = String(todayMetadata("ca").alternates?.canonical ?? "");
   assert.ok(canonical.endsWith("/ca/avui/") && !canonical.includes("?"), canonical);

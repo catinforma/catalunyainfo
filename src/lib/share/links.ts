@@ -10,14 +10,18 @@ import { SITE } from "@/lib/site";
  * through the native share sheet (navigator.share), which ShareControls offers
  * where the browser has it.
  *
- * The shared URL is the canonical one plus `utm_source=share&utm_medium=<channel>`,
+ * The shared URL is the canonical one plus `utm_source=<channel>&utm_medium=share`
+ * (28 Nov 2026, owner's spec: the WhatsApp button's visits read as source
+ * `whatsapp`, medium `share`, beside the channel's `whatsapp / canal`; the
+ * other channels, copy and the native sheet follow the same shape, so every
+ * share is medium `share`. Until then it was `utm_source=share&utm_medium=<channel>`),
  * so GA4 can attribute the visits it brings. The page's canonical tag is
  * untouched (lib/seo/metadata.ts builds it from the path alone).
  */
 
 export const SHARE_CHANNELS = ["whatsapp", "telegram", "x", "facebook", "email"] as const;
 export type ShareChannel = (typeof SHARE_CHANNELS)[number];
-/** Every value `utm_medium` can take, and the `method` of the GA4 `share` event. */
+/** Every value `utm_source` of a shared URL can take, and the `method` of the GA4 `share` event. */
 export type ShareMethod = ShareChannel | "copy" | "native";
 
 export interface ShareLink {
@@ -82,9 +86,12 @@ export function canonicalUrl(path: string): string {
   return `${SITE.productionOrigin}${withSlash.startsWith("/") ? "" : "/"}${withSlash}`;
 }
 
-/** The URL a reader shares through `method`: canonical plus the two UTM parameters. */
+/** The medium of every shared URL; the source is the channel. */
+export const SHARE_MEDIUM = "share";
+
+/** The URL a reader shares through `method`: canonical plus the two UTM parameters (source = channel, medium = share). */
 export function sharedUrl(path: string, method: ShareMethod): string {
-  return `${canonicalUrl(path)}?utm_source=share&utm_medium=${method}`;
+  return `${canonicalUrl(path)}?utm_source=${method}&utm_medium=${SHARE_MEDIUM}`;
 }
 
 const enc = encodeURIComponent;

@@ -13,7 +13,7 @@ few dozen short lines. Works on the VPS (Linux) and on the owner's Windows PC.
     $PY scripts/snapshot.py page <substr> [days] # one page (or family): per-day + top queries
     $PY scripts/snapshot.py audience [days]      # GA4: device, country, city, language, age, gender, channel
     $PY scripts/snapshot.py families [days]      # impressions by URL family (/es/festivos/dia/, ...)
-    $PY scripts/snapshot.py channel [days]       # GA4: WhatsApp channel visits (utm whatsapp / channel), per day + pages
+    $PY scripts/snapshot.py channel [days]       # GA4: WhatsApp channel visits (utm whatsapp / canal), per day + pages
     $PY scripts/snapshot.py landing [start end]  # GA4: pages/session by landing-page family + "next useful step" and town-hub clicks
     $PY scripts/snapshot.py towns [start end]    # per-town pages (holidays, fairs, elections): GSC, GA4 views/session, town-hub clicks
 
@@ -247,13 +247,13 @@ def cmd_audience(a):
 
 
 def cmd_channel(a):
-    """GA4: visits from the WhatsApp channel's daily post (utm_source=whatsapp, utm_medium=channel)."""
+    """GA4: visits from the WhatsApp channel's daily post (utm_source=whatsapp, utm_medium=canal; "channel" before 28 Nov 2026)."""
     days = int(a[0]) if a else 28
     svc = ga()
     rng = [{"startDate": "%ddaysAgo" % days, "endDate": "today"}]
     flt = {"andGroup": {"expressions": [
         {"filter": {"fieldName": "sessionSource", "stringFilter": {"value": "whatsapp"}}},
-        {"filter": {"fieldName": "sessionMedium", "stringFilter": {"value": "channel"}}}]}}
+        {"filter": {"fieldName": "sessionMedium", "inListFilter": {"values": ["canal", "channel"]}}}]}}
     mets = [{"name": "sessions"}, {"name": "activeUsers"}, {"name": "engagementRate"}]
     for dims, n in ((["date"], days), (["sessionManualAdContent"], 5), (["landingPage"], 15)):
         r = svc.properties().runReport(property=GA_PROPERTY, body={
@@ -262,7 +262,7 @@ def cmd_channel(a):
             "orderBys": [{"dimension": {"dimensionName": "date"}}] if dims == ["date"]
             else [{"metric": {"metricName": "sessions"}, "desc": True}]}).execute()
         rows = r.get("rows", [])
-        print("--- %s (whatsapp / channel, last %d days)" % (dims[0], days))
+        print("--- %s (whatsapp / canal|channel, last %d days)" % (dims[0], days))
         if not rows:
             print("  (no sessions yet)")
         for x in rows:

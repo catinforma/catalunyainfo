@@ -52,7 +52,7 @@ export type AnalyticsEvent =
   | { name: "useful_feedback"; params: { is_useful: boolean; content_type: string; locale: string } }
   | { name: "newsletter_signup"; params: { placement: string; locale: string } }
   // GA4's recommended `share` event. `item_id` is the shared page's path (no
-  // query string); `method` is the channel, the same value as `utm_medium`.
+  // query string); `method` is the channel, the same value as the shared URL's `utm_source` (medium `share`, 28 Nov 2026).
   | { name: "share"; params: { method: string; content_type: string; item_id: string; locale: string } }
   // First result change in a calculator, once per tab session per tool
   // (calculator-use.ts). Answers "is the tool used, or only read about?".

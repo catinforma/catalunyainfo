@@ -211,12 +211,13 @@ test("the block is server-rendered: no client code, fixed layout, the channel li
 
 /* ------------------------------------------------------------- utm ------ */
 
-test("links that bring readers back from WhatsApp carry utm: the channel's posts (source whatsapp) and the share buttons (source share)", () => {
+test("links that bring readers back from WhatsApp carry utm: the channel's posts (whatsapp / canal) and the share buttons (whatsapp / share)", () => {
   // The button on the site leaves for whatsapp.com: nothing to tag. Visits come from the channel's own posts...
-  assert.equal(CHANNEL_UTM, "utm_source=whatsapp&utm_medium=channel&utm_campaign=daily");
+  assert.equal(CHANNEL_UTM, "utm_source=whatsapp&utm_medium=canal");
   for (const path of ["/ca/guies/vaga-avui-catalunya/", "/ca/cap-de-setmana/#x"]) {
-    assert.match(channelUrl(path), /\?utm_source=whatsapp&utm_medium=channel&utm_campaign=daily/);
+    assert.match(channelUrl(path, "2026-11-30"), /\?utm_source=whatsapp&utm_medium=canal&utm_campaign=2026-11-30(#|$)/);
   }
-  // ...and from the share bar, whose WhatsApp share arrives as source "share", medium "whatsapp" (not source "whatsapp").
-  for (const channel of SHARE_CHANNELS) assert.match(sharedUrl("/ca/x/", channel), new RegExp(`\\?utm_source=share&utm_medium=${channel}$`));
+  // ...and from the share bar (28 Nov 2026): source is the channel, medium "share", so the WhatsApp button reads whatsapp / share.
+  assert.match(sharedUrl("/ca/x/", "whatsapp"), /\?utm_source=whatsapp&utm_medium=share$/);
+  for (const channel of SHARE_CHANNELS) assert.match(sharedUrl("/ca/x/", channel), new RegExp(`\\?utm_source=${channel}&utm_medium=share$`));
 });
