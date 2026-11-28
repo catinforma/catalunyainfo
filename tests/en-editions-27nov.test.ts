@@ -5,6 +5,7 @@ import { parseBody, type Body } from "../src/lib/content/blocks.ts";
 import { ELECTION_NIGHT } from "../src/lib/content/batch02/election-night.ts";
 import { HOURS } from "../src/lib/content/batch02/hours.ts";
 import { MESA } from "../src/lib/content/batch02/mesa.ts";
+import { resolveDateWindows } from "../src/lib/content/date-window.ts";
 import { resolveElectionPhased } from "../src/lib/content/election-phased.ts";
 import { buildBody } from "../src/lib/content/tourist-tax/publish.ts";
 import { EXEMPT_AGE_AT_OR_BELOW } from "../src/lib/content/tourist-tax/rates.ts";
@@ -76,8 +77,9 @@ test("election night: results in UK/Canaries time, future before the vote and pa
   const Q: Record<Locale, RegExp> = { ca: /Canàries, Portugal o el Regne Unit\?$/, es: /Canarias, Portugal o el Reino Unido\?$/, en: /^What time are the Spanish election results in UK time\?$/ };
   for (const locale of LOCALES) {
     const stored = parseBody(ELECTION_NIGHT.editions[locale].blocks) as Body;
-    const before = find(faqs(resolveElectionPhased(stored, BEFORE)), Q[locale], `${locale} before`);
-    const after = find(faqs(resolveElectionPhased(stored, AFTER)), Q[locale], `${locale} after`);
+    // 28 Nov 2026 (11G): before the vote the FAQ sits in a dateWindow (results site named, then linked from Sat 28 Nov), as the renderer resolves it.
+    const before = find(faqs(resolveDateWindows(resolveElectionPhased(stored, BEFORE), BEFORE)), Q[locale], `${locale} before`);
+    const after = find(faqs(resolveDateWindows(resolveElectionPhased(stored, AFTER), AFTER)), Q[locale], `${locale} after`);
     assert.match(before.answer, /19[:.]00/, `${locale}: 20:00 mainland is 19:00 in London`);
     assert.match(before.answer, /21[:.]00/, locale);
     assert.match(after.answer, /(closed|van tancar|cerraron)/, `${locale}: past tense after the vote`);
