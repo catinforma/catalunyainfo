@@ -98,8 +98,8 @@
    "files": 31
   },
   "gordo": {
-   "date": "2026-11-27T02:04:31.000Z",
-   "fingerprint": "v1:37f93f1c037b1517c4713ef7272ec857",
+   "date": "2026-11-28T14:46:50.000Z",
+   "fingerprint": "v1:372b51cdeb253f3db488d37b31465798",
    "files": 40
   },
   "grossa-check": {
@@ -108,8 +108,8 @@
    "files": 13
   },
   "holidays": {
-   "date": "2026-11-27T06:58:45.000Z",
-   "fingerprint": "v1:364781cb9b84b5c67c952b13a1637392",
+   "date": "2026-11-28T14:46:50.000Z",
+   "fingerprint": "v1:bcf31f4020a8c822fa82518b10b48491",
    "files": 54
   },
   "holidays-report": {
@@ -273,8 +273,8 @@
    "files": 40
   },
   "today": {
-   "date": "2026-11-28T13:44:40.183Z",
-   "fingerprint": "v1:34d37315ca6720e4b5338d3a08d168c2",
+   "date": "2026-11-28T14:46:50.000Z",
+   "fingerprint": "v1:629744731f18bade527492e841c6f6de",
    "files": 12
   },
   "traffic-fines": {
@@ -298,9 +298,9 @@
    "files": 12
   },
   "weekend": {
-   "date": "2026-11-27T04:02:50.000Z",
-   "fingerprint": "v1:2b07f42bf8d987c1ef8f23b0d6d9835e",
-   "files": 34
+   "date": "2026-11-28T14:46:50.000Z",
+   "fingerprint": "v1:22f81a9fc6c9daa8c9726e8ced75878f",
+   "files": 35
   },
   "widow-pension": {
    "date": "2026-11-27T00:47:59.034Z",
