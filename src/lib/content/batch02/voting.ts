@@ -6,6 +6,7 @@ import { pollsPath } from "@/lib/programmatic/polls/paths";
 
 import type { Block } from "@/lib/content/blocks";
 import { phased } from "./election-after";
+import { INTERIOR_RESULTS_NOTE } from "./interior-results-note";
 import { handinPastCallout } from "./postal-handin";
 import { VOTING_AFTER } from "./voting-after";
 import {
@@ -14,6 +15,7 @@ import {
   callout,
   faq,
   h2,
+  keyFacts,
   languageLinks,
   lead,
   list,
@@ -290,6 +292,9 @@ import { closedOn } from "./shops";
 
 const VERIFIED = "2026-11-03";
 
+/** Interior's note of 26 Nov 2026 on the results website and app (read 28 Nov 2026; see WEEKEND_FACTS). */
+export const RESULTS_NOTE = INTERIOR_RESULTS_NOTE;
+
 const SOURCES: B2Source[] = [
   { name: "Elecciones Generales 29 de noviembre de 2026: información para el elector (tarjeta censal, consulta de mesa y local, lista definitiva desde el 19 de noviembre)", url: "https://www.ine.es/dyngs/CEL/index.htm?cid=1700", publisher: "INE — Oficina del Censo Electoral" },
   { name: "Consulta de los datos de inscripción en el censo electoral (con Cl@ve)", url: "https://sede.ine.gob.es/ce-internet1/?lang=es_ES", publisher: "INE — Oficina del Censo Electoral" },
@@ -316,6 +321,7 @@ const SOURCES: B2Source[] = [
   { name: "Ciudadanos de la UE: elecciones municipales de 23 de mayo de 2027", url: "https://www.ine.es/dyngs/CEL/index.htm?cid=383", publisher: "INE — Oficina del Censo Electoral" },
   { name: "Voto por correo desde España, elecciones del 29 de noviembre (solicitud hasta el 19 de noviembre; entrega ampliada hasta el 26 por el Acuerdo JEC 418/2026; confirmación por correo electrónico; consultado el 20 de noviembre de 2026)", url: "https://29neleccionesgenerales.es/informacion-general/como-votar/voto-por-correo-desde-espana/", publisher: "Ministerio del Interior" },
   { name: "Acuerdos de la Junta Electoral Central por sesiones (última sesión publicada, 5 de noviembre de 2026; consultado el 11 de noviembre de 2026)", url: "https://www.juntaelectoralcentral.es/cs/jec/doctrina/acuerdos", publisher: "Junta Electoral Central" },
+  { name: "Una web y una app facilitarán el seguimiento en tiempo real de los resultados electorales del 29N (nota de 26 de noviembre de 2026: primeros resultados desde las 21 horas, tras el cierre en Canarias; avances de participación de las 14:00 y las 18:00; consultada el 28 de noviembre de 2026)", url: RESULTS_NOTE, publisher: "Ministerio del Interior" },
   { name: "Ordre EMT/232/2026, de 17 de novembre, per la qual s'estableixen les instruccions necessàries per a la participació de les persones treballadores en les eleccions al Congrés dels Diputats i al Senat del dia 29 de novembre de 2026 (DOGC núm. 9799, 20 de novembre de 2026; consultada el 21 de novembre de 2026)", url: "https://portaldogc.gencat.cat/utilsEADOP/PDF/9799/2181015.pdf", publisher: "DOGC" },
 ];
 
@@ -809,6 +815,83 @@ const POLLS_LABEL: Record<Locale, string> = {
 };
 
 /**
+ * 28 Nov 2026, election weekend (body only; title, description, H1 and lead untouched inside the 11 Nov window,
+ * logged in docs/SEO_EXPERIMENTS.md, "28 Nov 2026 — 29N weekend: the short answers on the how-to-vote guide").
+ * GSC 22-28 Nov, EN: "how to vote 2026 spain general election" 1,609 impressions at 6.9 (0.4 % CTR), "when are the
+ * spanish elections" 443 at 9.8, "spain election date" 338 at 9.7, "... polling stations" 320 at 6.2, "... how to
+ * register to vote" 284 at 5.0. The lead answers date, hours, who and register in prose; the questions a voter
+ * still has on Saturday and Sunday (ID, who exactly, register, where, results) now sit as one key-facts box
+ * right under it, plus a results-time FAQ. `pre` only: from Mon 30 Nov both go (the `after` page has its own
+ * past-tense callout); the eve and polling day read `pre`, and every line is true on 28 and 29 Nov.
+ *
+ * Re-read on 28 Nov 2026, 09:04-09:06 UTC (curl + grep):
+ *  - LOREG, BOE open-data API (BOE-A-1985-11672, blocks asegundo, aochentaycuatro, aochentaycinco,
+ *    aochentayocho, acientosetentayseis, adoscientosdiez): art. 2.1 "El derecho de sufragio corresponde a los
+ *    españoles mayores de edad"; 84.1 "se iniciará a las nueve horas la votación, que continuará sin
+ *    interrupción hasta las veinte horas"; 85.1 "documento nacional de identidad, pasaporte o permiso de conducir
+ *    en que aparezca la fotografía del titular"; 88.1 electors "que se hallan en el local o en el acceso al mismo"
+ *    at 20:00 still vote; 176.1 municipal vote for foreign residents under a treaty and for EU citizens; 210.1
+ *    European Parliament vote for EU citizens resident in Spain. No article gives foreigners a general-election vote.
+ *  - Interior's 29N "voto presencial" page: "No importa que estos documentos estén caducados, pero deben ser los
+ *    originales, no valen fotocopias"; MiDNI listed as valid (JEC Acuerdo 334/2026, MiDGT still suspended).
+ *  - Interior's guide note (lamoncloa.gob.es, guia-dudas-elecciones-generales-29n): "Pueden votar todos los
+ *    españoles mayores de edad inscritos en el censo electoral"; "el censo es el cerrado a 1 de agosto de 2026";
+ *    consultation "del 12 al 19 de octubre".
+ *  - Interior's abroad note (voto-extranjero-elecciones-generales-29n): "deberán estar inscritos en el Registro de
+ *    Matrícula Consular y en el Censo de Electores Residentes Ausentes (CERA)"; post "hasta el 24 de noviembre";
+ *    ballot boxes at the consulate "del 21 al 26 de noviembre".
+ *  - INE cid=1700: the finder needs "la provincia, el municipio y la inicial del primer apellido, a través de la
+ *    dirección: https://sede.ine.gob.es/ce-mesas/?lang=es_ES"; the finder itself answered 200 ("Provincia,
+ *    Municipio e Inicial del Primer Apellido) son obligatorios"; its certificate chain does not verify from this
+ *    server, read with curl -k).
+ *  - Interior's results note of 26 Nov 2026 (RESULTS_NOTE, above SOURCES; lamoncloa.gob.es, HTTP 200): "Desde las 21 horas, tras
+ *    el cierre de los colegios electorales en Canarias, la página web y la aplicación móvil empezarán a difundir
+ *    los primeros resultados del escrutinio"; "Avances de participación mostrará los datos disponibles a las 14:00
+ *    y a las 18:00 horas". The results site itself is NOT named or linked here: that is the switch in
+ *    programmatic/elections/results-night.ts (owner decision pending).
+ *  - General count 4-7 Dec: LOREG arts. 103.1 and 107.2, as already quoted in election-after.ts (read 24 Nov).
+ */
+
+export const WEEKEND_FACTS: Record<Locale, { title: string; items: { label: string; value: string }[]; faq: { question: string; answer: string } }> = {
+  ca: {
+    title: "Votar el diumenge 29 de novembre: les respostes ràpides",
+    items: [
+      { label: "Quan", value: `Diumenge 29 de novembre de 2026, **de 9:00 a 20:00** ([LOREG, art. 84.1](${URL.loreg}#aochentaycuatro)). Si a les 20:00 ets a dins o a la porta, encara pots votar (art. 88.1).` },
+      { label: "Quin document cal portar", value: `DNI, passaport o carnet de conduir **originals** amb la teva foto ([art. 85.1](${URL.loreg85})). Valen encara que estiguin caducats, segons el Ministeri de l'Interior; les fotocòpies, no. L'app MiDNI val; MiDGT, no.` },
+      { label: "Qui pot votar", value: "Els espanyols majors d'edat inscrits al cens electoral (art. 2). **Els estrangers residents, també els ciutadans de la UE, no poden votar a les generals**: la llei només els deixa votar a les municipals (ciutadans de la UE i de països amb tractat) i, als de la UE, també a les europees (arts. 176 i 210)." },
+      { label: "Inscriure's per votar", value: "No cal fer res ara. Si vius a Espanya, ets al cens automàticament a partir del padró; el cens del 29 de novembre es va tancar l'1 d'agost de 2026 i les reclamacions van ser del 12 al 19 d'octubre. Els espanyols que viuen a l'estranger voten inscrits al CERA, a través del registre de matrícula consular: l'enviament per correu (fins al 24 de novembre) i les urnes dels consolats (del 21 al 26 de novembre) ja s'han tancat." },
+      { label: "On votar", value: `A la [consulta de mesa i local electoral de l'INE](${URL.mesas}): província, municipi i inicial del primer cognom; sense DNI ni Cl@ve.` },
+      { label: "Resultats", value: `La votació acaba a les 20:00 (a les Canàries, a les 21:00 hora peninsular). El Ministeri de l'Interior anuncia que el seu web i la seva app de resultats començaran a difondre els primers resultats provisionals **des de les 21:00**, després del tancament a les Canàries, i durant el dia la participació de les 14:00 i les 18:00 ([nota de premsa del 26 de novembre](${RESULTS_NOTE})). L'escrutini general, el definitiu, és del 4 al 7 de desembre. Més a ${b2link("electionNight", "ca", "a quina hora surten els resultats")}.` },
+    ],
+    faq: { question: "A quina hora surten els resultats de les eleccions del 29 de novembre?", answer: "La votació acaba a les 20:00 (a les Canàries, a les 21:00 hora peninsular). El Ministeri de l'Interior anuncia que el seu web i la seva app de resultats començaran a difondre els primers resultats provisionals des de les 21:00, després del tancament a les Canàries (nota de premsa del 26 de novembre de 2026). El resultat oficial surt de l'escrutini general de les juntes electorals provincials, del 4 al 7 de desembre." },
+  },
+  es: {
+    title: "Votar el domingo 29 de noviembre: las respuestas rápidas",
+    items: [
+      { label: "Cuándo", value: `Domingo 29 de noviembre de 2026, **de 9:00 a 20:00** ([LOREG, art. 84.1](${URL.loreg}#aochentaycuatro)). Si a las 20:00 estás dentro o en la puerta, aún puedes votar (art. 88.1).` },
+      { label: "Qué documento llevar", value: `DNI, pasaporte o carné de conducir **originales** con tu foto ([art. 85.1](${URL.loreg85})). Valen aunque estén caducados, según el Ministerio del Interior; las fotocopias, no. La app MiDNI vale; MiDGT, no.` },
+      { label: "Quién puede votar", value: "Los españoles mayores de edad inscritos en el censo electoral (art. 2). **Los extranjeros residentes, también los ciudadanos de la UE, no pueden votar en unas generales**: la ley solo les deja votar en las municipales (ciudadanos de la UE y de países con tratado) y, a los de la UE, también en las europeas (arts. 176 y 210)." },
+      { label: "Inscribirse para votar", value: "No hay que hacer nada ahora. Si vives en España, estás en el censo automáticamente a partir del padrón; el censo del 29 de noviembre se cerró el 1 de agosto de 2026 y las reclamaciones fueron del 12 al 19 de octubre. Los españoles que viven en el extranjero votan inscritos en el CERA, a través del registro de matrícula consular: el envío por correo (hasta el 24 de noviembre) y las urnas de los consulados (del 21 al 26 de noviembre) ya han cerrado." },
+      { label: "Dónde votar", value: `En la [consulta de mesa y local electoral del INE](${URL.mesas}): provincia, municipio e inicial del primer apellido; sin DNI ni Cl@ve.` },
+      { label: "Resultados", value: `La votación termina a las 20:00 (en Canarias, a las 21:00 hora peninsular). El Ministerio del Interior anuncia que su web y su app de resultados empezarán a difundir los primeros resultados provisionales **desde las 21:00**, tras el cierre en Canarias, y durante el día la participación de las 14:00 y las 18:00 ([nota de prensa del 26 de noviembre](${RESULTS_NOTE})). El escrutinio general, el definitivo, es del 4 al 7 de diciembre. Más en ${b2link("electionNight", "es", "a qué hora salen los resultados")}.` },
+    ],
+    faq: { question: "¿A qué hora salen los resultados de las elecciones del 29 de noviembre?", answer: "La votación termina a las 20:00 (en Canarias, a las 21:00 hora peninsular). El Ministerio del Interior anuncia que su web y su app de resultados empezarán a difundir los primeros resultados provisionales desde las 21:00, tras el cierre en Canarias (nota de prensa del 26 de noviembre de 2026). El resultado oficial sale del escrutinio general de las juntas electorales provinciales, del 4 al 7 de diciembre." },
+  },
+  en: {
+    title: "Voting on Sunday 29 November: the short answers",
+    items: [
+      { label: "When", value: `Sunday 29 November 2026, **9:00 to 20:00** ([electoral law, art. 84.1](${URL.loreg}#aochentaycuatro)). If you are inside or at the door at 20:00, you can still vote (art. 88.1).` },
+      { label: "What ID to bring", value: `Your **original** DNI, passport or driving licence with your photo ([art. 85.1](${URL.loreg85})). Expired documents are valid, according to the Interior Ministry; photocopies are not. The MiDNI app is accepted; MiDGT is not.` },
+      { label: "Who can vote", value: "Spanish citizens aged 18 or over who are on the electoral roll (art. 2). **EU citizens and other foreign residents cannot vote in a general election**: the law lets foreign residents vote only in municipal elections (EU citizens and nationals of countries with a treaty) and EU citizens also in European Parliament elections (arts. 176 and 210)." },
+      { label: "Register to vote", value: "There is nothing to register for now. Spanish citizens living in Spain are put on the roll automatically from the municipal register; the roll for 29 November closed on 1 August 2026, and claims ran from 12 to 19 October. Spaniards living abroad vote on the overseas roll (CERA), through their consulate's register: posting the vote (by 24 November) and the consulate ballot boxes (21 to 26 November) are closed." },
+      { label: "Where to vote", value: `The INE's [polling-station finder](${URL.mesas}): province, town and the first letter of your first surname; no ID number or login.` },
+      { label: "Results", value: `Polls close at 20:00 (21:00 mainland time in the Canary Islands). The Interior Ministry says its results website and app will start showing the first provisional results **from 21:00**, after the Canary Islands close, and turnout as of 14:00 and 18:00 during the day ([press note of 26 November](${RESULTS_NOTE})). The final count, by the provincial boards, runs from 4 to 7 December. More in ${b2link("electionNight", "en", "when the results come out")}.` },
+    ],
+    faq: { question: "What time do the results of the 29 November election come out?", answer: "Polls close at 20:00 (21:00 mainland time in the Canary Islands). The Interior Ministry says its results website and app will start publishing the first provisional results from 21:00, after the Canary Islands close (press note of 26 November 2026). The official result comes from the provincial electoral boards' general count, 4 to 7 December." },
+  },
+};
+
+/**
  * 24 Nov 2026 (body only, docs/SEO_EXPERIMENTS.md, "24 Nov 2026 — 29N guides after the vote"): from Mon 30 Nov the
  * guide says the vote is held, looks to the municipal elections, replaces the what-to-do sections (where, hours and
  * ID, paid time off, postal deadlines, overseas vote) by one past-tense paragraph and drops the FAQ questions that
@@ -872,6 +955,8 @@ const withHandin = (block: Block, handin: Block[]): Block => ({ ...block, handin
 function body(locale: Locale) {
   const t = COPY[locale];
   const x = VOTING_AFTER[locale];
+  // The results-time question goes last so the `after` FAQ's positions (faqKeep, faqReplace) stay as they were; it is dropped from 30 Nov.
+  const weekendFaq = WEEKEND_FACTS[locale].faq;
   if (!t.lead.includes(x.leadFrom)) throw new Error(`voting lead (${locale}) no longer holds the clause voting-after.ts corrects`);
   const leadAfter = t.lead.replace(x.leadFrom, x.leadTo);
   const nextPre = [...h2(t.nextTitle, ...t.next), table(t.nextCaption, t.nextHeaders, t.nextRows, t.nextNote)];
@@ -902,6 +987,8 @@ function body(locale: Locale) {
     // The lead's one false clause from 30 Nov (voting-after.ts): "the next election is on 29 November".
     // From 26 Nov 14:00 the lead's postal deadlines read in the past (HANDIN_LEAD); from 30 Nov the after lead.
     withHandin(phased([lead(t.lead)], [lead(handinLead(locale, leadAfter))]), [lead(handinLead(locale, t.lead))]),
+    // 28 Nov 2026 (election weekend, body only): the short answers under the lead, until polling day (WEEKEND_FACTS).
+    phased([keyFacts(WEEKEND_FACTS[locale].title, WEEKEND_FACTS[locale].items)], []),
     // 13 Nov 2026: "En català · En castellano · In English" under the answer (GSC: Spanish queries land on the English edition at position 3-6; docs/SEO_EXPERIMENTS.md, "13 Nov 2026 — 29N results night").
     languageLinks(),
     phased([], [callout("info", x.calloutTitle, x.callout)]),
@@ -915,7 +1002,7 @@ function body(locale: Locale) {
       `${POLLS_LINK[locale]}[${POLLS_LABEL[locale]}](${pollsPath(locale)}).`,
     ),
     ...h2(t.muniTitle, ...t.muni),
-    withHandin(phased([faq(t.faq)], [faq(t.faq.flatMap((item, index) => (x.faqReplace[index] ? [{ ...item, answer: x.faqReplace[index] }] : x.faqKeep.includes(index) ? [item] : [])))]), [faq(handinFaq(locale, t.faq))]),
+    withHandin(phased([faq([...t.faq, weekendFaq])], [faq(t.faq.flatMap((item, index) => (x.faqReplace[index] ? [{ ...item, answer: x.faqReplace[index] }] : x.faqKeep.includes(index) ? [item] : [])))]), [faq([...handinFaq(locale, t.faq), weekendFaq])]),
     ...b2Related(["postalVote", "mesa", "electionNight", "congressResults", "parliamentResults", "municipalResults"], locale),
   ];
 }

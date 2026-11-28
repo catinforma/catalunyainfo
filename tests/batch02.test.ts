@@ -697,7 +697,9 @@ test("election night EN: the snippet and lead answer 'what time' with the pollin
   const text = bodyToPlainText(preVote(en.blocks));
   assert.match(text.slice(0, 400), /20:00/);
   assert.match(text.slice(0, 400), /9:00/);
-  assert.match(text, /not yet announced its results site/);
+  // 28 Nov 2026 factual correction: Interior's note of 26 Nov gives the start time (was "not yet announced its results site or start time").
+  assert.match(text, /it says it will start publishing the first results from 21:00, after polls close in the Canary Islands/);
+  assert.doesNotMatch(text, /not yet announced its results site or start time/);
   for (const locale of ["ca", "es", "en"] as const) {
     const body = bodyToPlainText(preVote(ELECTION_NIGHT.editions[locale].blocks));
     assert.match(body, /29 (de )?(novembre|noviembre|November), 9[.:]00/, `${locale}: polls-open row`);
