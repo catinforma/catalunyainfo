@@ -1,7 +1,8 @@
 /**
  * Words of the Christmas fair pages, in Catalan, Spanish and English. Pure:
  * titles, descriptions, headings and the guidance block. No clock: the only
- * dates are the fairs' own and the day the sources were read.
+ * dates are the fairs' own and the day the sources were read (the title and
+ * description take the render's Madrid day as an argument for LIVE_SNIPPETS).
  *
  * Facts quoted, read on 30 Oct 2026:
  *  - Calendari de fires (`vm32-przc`): its rows carry dates, place, organiser
@@ -70,8 +71,9 @@ interface TownLike {
  * town INE -> the fair the snippet keeps talking about, and the last day of
  * the hold. Barcelona: the 3 Nov 2026 entry measures the Santa Llúcia title
  * on 17 Nov and 1 Dec; the Sagrada Família and Nadal al Port fairs (added 13
- * Nov) go into the page body and H1 only. Remove the entry after 1 Dec
- * (tests/christmas-fairs.test.ts fails from 2 Dec 2026 as a reminder).
+ * Nov) go into the page body and H1 only. 28 Nov 2026: the entry lapses by
+ * itself at render from 2 Dec (`lapses`, below) and LIVE_SNIPPETS takes over
+ * to 23 Dec; remove both from 24 Dec (the date guards fail then).
  */
 /**
  * `headline: true` also holds the H1 and the lead on that fair. Canyelles (25 Nov 2026): its
@@ -79,15 +81,22 @@ interface TownLike {
  * Llúcia (28-29 Nov, a second entry so the weekend and agenda lists carry it) goes into the
  * page body, FAQ and JSON-LD only until the 28 days of the lead change have run (18 Dec).
  */
-export const SNIPPET_HOLDS: Readonly<Record<string, { fairId: string; until: string; headline?: boolean }>> = {
-  "08019": { fairId: "agenda:2026110300020", until: "2026-12-01" },
+/**
+ * `lapses: true` (Barcelona, 28 Nov 2026): the hold ends by itself on the first render after
+ * `until` when the caller passes the Madrid day (`townTitle`/`townDescription` from the route,
+ * i.e. the render clock). Without a day (tests, llms.txt) the hold applies as before. The page's
+ * re-render on that night comes from `snippetRefreshPaths` (christmas-fairs/snippet-refresh.ts).
+ */
+export const SNIPPET_HOLDS: Readonly<Record<string, { fairId: string; until: string; headline?: boolean; lapses?: boolean }>> = {
+  "08019": { fairId: "agenda:2026110300020", until: "2026-12-14", lapses: true }, // head 28 Nov: the lead changed 16 Nov, so the 28-day rule keeps the title/meta until 14 Dec (owner may bring it forward)
   "08043": { fairId: "vm32:24033377", until: "2026-12-18", headline: true },
 };
 
 /** The fairs the title and description speak of: all of the town's, or the held one. */
-function snippetTown<T extends TownLike & { ine?: string }>(town: T, scope: "snippet" | "headline" = "snippet"): T {
+function snippetTown<T extends TownLike & { ine?: string }>(town: T, scope: "snippet" | "headline" = "snippet", today?: string): T {
   const hold = town.ine ? SNIPPET_HOLDS[town.ine] : undefined;
   if (!hold || (scope === "headline" && !hold.headline)) return town;
+  if (hold.lapses && today && today > hold.until) return town;
   const fair = town.fairs.find((f) => f.id === hold.fairId);
   return fair ? { ...town, fairs: [fair] } : town;
 }
@@ -130,8 +139,63 @@ const TITLE_TAIL: Record<FairsLocale, { one: string; many: string }> = {
  */
 export const DATED_TITLE_TOWNS: readonly string[] = ["08043", "17063"];
 
-export function townTitle(subject: TownLike & { ine?: string }, locale: FairsLocale): string {
-  const town = snippetTown(subject);
+/**
+ * A town's search snippet for a span of days, chosen at render by the Madrid day (28 Nov 2026,
+ * worker 11F, docs/SEO_EXPERIMENTS.md). Barcelona: from 2 Dec (the day after the 3 Nov title
+ * test's last reading, SNIPPET_HOLDS) to 23 Dec (the fair's last day) the title and description
+ * speak of the Fira de Santa Llúcia, the fair its rising queries name ("fira santa llucia
+ * barcelona 2026", positions 8.9-10.3, 0 clicks). From 24 Dec the page falls back to the
+ * all-fairs snippet ("Fires de Nadal a Barcelona 2026: dates i llocs", tense-free; Nadal al Port
+ * runs to 6 Jan), so the title never promises an open Santa Llúcia.
+ *
+ * Facts, read on 28 Nov 2026 (curl, browser user agent):
+ *  - firadesantallucia.cat: «la Fira obrirà les portes el pròxim 27 de novembre», «La Fira
+ *    romandrà oberta fins al 23 de desembre», «Us esperem a l’avinguda de la Catedral»;
+ *    calendari.php «Laborables: de 10:00 a 21:00 Festius i vigílies: de 10:00 a 21:00».
+ *  - barcelona.cat/nadal/ca/: the council's Christmas site lists the Fira de Santa Llúcia.
+ * "Pla de la Seu" is on neither page, so the place is the organiser's "avinguda de la Catedral".
+ * tests/christmas-fairs-santa-llucia-snippet.test.ts checks the strings against the fair's data
+ * (dates, hours, place) and the three phases; it fails from 24 Dec until the entry is removed.
+ */
+export interface LiveSnippet {
+  fairId: string;
+  /** First and last Madrid day (inclusive) on which the snippet shows. */
+  from: string;
+  until: string;
+  title: Record<FairsLocale, string>;
+  description: Record<FairsLocale, string>;
+}
+
+export const LIVE_SNIPPETS: Readonly<Record<string, LiveSnippet>> = {
+  "08019": {
+    fairId: "agenda:2026110300020",
+    from: "2026-12-15",
+    until: "2026-12-23",
+    title: {
+      ca: "Fira de Santa Llúcia Barcelona 2026: 27 nov.–23 des., horari",
+      es: "Feria Santa Llúcia Barcelona 2026: 27 nov.–23 dic., horario",
+      en: "Santa Llúcia Christmas Fair Barcelona 2026: dates and hours",
+    },
+    description: {
+      ca: "Fira de Santa Llúcia 2026 a l'avinguda de la Catedral de Barcelona: del 27 de novembre al 23 de desembre, cada dia de 10 a 21 h. Com arribar-hi.",
+      es: "Feria de Santa Llúcia 2026 en la avenida de la Catedral de Barcelona: del 27 de noviembre al 23 de diciembre, todos los días de 10 a 21 h. Cómo llegar.",
+      en: "Santa Llúcia Christmas Fair 2026 on Avinguda de la Catedral, Barcelona: 27 November to 23 December, every day 10:00 to 21:00. How to get there.",
+    },
+  },
+};
+
+/** The town's live snippet on `today` (Madrid day), or null (no day given, outside its days, or its fair gone). */
+export function liveSnippet(subject: TownLike & { ine?: string }, today?: string): LiveSnippet | null {
+  const live = subject.ine ? LIVE_SNIPPETS[subject.ine] : undefined;
+  if (!live || !today || today < live.from || today > live.until) return null;
+  return subject.fairs.some((f) => f.id === live.fairId) ? live : null;
+}
+
+/** `today`: the Madrid day of the render (routes.tsx); omitted, the snippet is the clock-free one. */
+export function townTitle(subject: TownLike & { ine?: string }, locale: FairsLocale, today?: string): string {
+  const live = liveSnippet(subject, today);
+  if (live) return live.title[locale];
+  const town = snippetTown(subject, "snippet", today);
   const h = `${headline(town, locale)} ${SEASON_YEAR}`;
   const tail = town.fairs.length > 1 ? TITLE_TAIL[locale].many : TITLE_TAIL[locale].one;
   const generic =
@@ -150,8 +214,10 @@ export function townTitle(subject: TownLike & { ine?: string }, locale: FairsLoc
 
 const placeNote = (place: string | null) => (place ? ` (${place})` : "");
 
-export function townDescription(subject: TownLike & { ine?: string }, locale: FairsLocale): string {
-  const town = snippetTown(subject);
+export function townDescription(subject: TownLike & { ine?: string }, locale: FairsLocale, today?: string): string {
+  const live = liveSnippet(subject, today);
+  if (live) return live.description[locale];
+  const town = snippetTown(subject, "snippet", today);
   const h = headline(town, locale);
   if (town.fairs.length === 1) {
     const f = town.fairs[0]!;

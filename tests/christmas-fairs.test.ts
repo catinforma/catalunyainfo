@@ -9,6 +9,7 @@ import {
   DATED_TITLE_TOWNS,
   DESCRIPTION_LIMIT,
   LEAD_HOLDS,
+  LIVE_SNIPPETS,
   SNIPPET_HOLDS,
   TITLE_LIMIT,
   confirmationNote,
@@ -641,11 +642,16 @@ test("date guard: lead holds end on their date", () => {
   }
 });
 
-/** Date guard: Barcelona's snippet hold ends with the 3 Nov experiment's last reading (1 Dec 2026). */
+/**
+ * Date guard: Barcelona's snippet hold ends with the 3 Nov experiment's last reading (1 Dec 2026).
+ * 28 Nov 2026: that hold `lapses` (the rendered title leaves it by itself from 2 Dec, then shows the
+ * Santa Llúcia LIVE_SNIPPETS entry), so it may stay in the code until the live snippet ends (23 Dec).
+ */
 test("date guard: snippet holds end on their date", () => {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
   for (const [ine, hold] of Object.entries(SNIPPET_HOLDS)) {
-    assert.ok(today <= hold.until, `${ine}: the hold on ${hold.fairId} ended ${hold.until}; remove it (titles then name every fair) and log it in docs/SEO_EXPERIMENTS.md`);
+    const removeBy = hold.lapses ? (LIVE_SNIPPETS[ine]?.until ?? hold.until) : hold.until;
+    assert.ok(today <= removeBy, `${ine}: the hold on ${hold.fairId} ended ${hold.until}; remove it (titles then name every fair) and log it in docs/SEO_EXPERIMENTS.md`);
     assert.ok(FAIRS.some((f) => f.id === hold.fairId && f.ine === ine), `${ine}: ${hold.fairId} is one of its fairs`);
   }
 });
@@ -1013,6 +1019,14 @@ test("deterministic: no clock in the server code of the family", () => {
       const seasonal = /const onward = townFamilyOnward\(\{\s*self: townPath\(locale, town\.slug\),\s*locale,\s*today: todayInCatalonia\(\),/;
       assert.match(source, seasonal, "the seasonal link's clock");
       source = source.replace(seasonal, "");
+    }
+    if (file.endsWith("routes.tsx")) {
+      // The second exception (28 Nov 2026, worker 11F): the town title and description read the Madrid day for
+      // their dated snippets (copy.ts LIVE_SNIPPETS), and the nightly cron rebuilds those towns on their switch
+      // nights (christmas-fairs/snippet-refresh.ts, tests/christmas-fairs-santa-llucia-snippet.test.ts).
+      const snippet = /title: townTitle\(town, locale, todayInCatalonia\(\)\),\s*description: townDescription\(town, locale, todayInCatalonia\(\)\),/;
+      assert.match(source, snippet, "the dated snippet's clock");
+      source = source.replace(snippet, "");
     }
     assert.ok(!/new Date\(\)|Date\.now\(\)|todayInCatalonia\(\)/.test(source), file);
   }

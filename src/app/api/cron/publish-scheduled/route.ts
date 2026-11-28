@@ -9,6 +9,7 @@ import { REVALIDATE_NIGHTLY_PATTERN } from "@/lib/content/day-dependent";
 import { seasonalRefreshPaths } from "@/lib/engagement/seasonal-refresh";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { holidayRefreshPaths } from "@/lib/programmatic/holidays/routing";
+import { snippetRefreshPaths } from "@/lib/programmatic/christmas-fairs/snippet-refresh";
 import { weekendRefreshPaths } from "@/lib/programmatic/weekend/routing";
 import { weeklyMarketsRefreshPaths } from "@/lib/programmatic/weekly-markets/routing";
 import { purgeCdnPaths, type PurgeResult } from "@/lib/cdn/purge";
@@ -65,6 +66,10 @@ export async function GET(request: Request) {
   // nights only (9 Dec, 23 Dec, 1 Jan, 7 Jan): rebuilt on those, ~350 URLs.
   const seasonalPaths = seasonalRefreshPaths(todayInCatalonia());
   for (const path of seasonalPaths) revalidate(path);
+  // Christmas fair towns whose title and description change by date
+  // (Barcelona: Santa Llúcia snippet 2-23 Dec): rebuilt on their switch nights only.
+  const fairSnippetPaths = snippetRefreshPaths(todayInCatalonia());
+  for (const path of fairSnippetPaths) revalidate(path);
 
   const db = getDb();
   if (!db) {
@@ -128,6 +133,7 @@ export async function GET(request: Request) {
     holidayPagesRefreshed: holidayPaths.length,
     weeklyMarketPagesRefreshed: marketPaths.length,
     seasonalPagesRefreshed: seasonalPaths.length,
+    fairSnippetPagesRefreshed: fairSnippetPaths.length,
     flaggedForUpdate: stale.length,
     sessionsPruned,
     cdnPurge,
