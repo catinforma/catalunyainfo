@@ -174,7 +174,8 @@ test("internal links stay in their language, end in a slash and point at a publi
       }
       assert.doesNotMatch(raw, /\*\*\[[^\]]+\]\([^)]+\)\*\*/, locale);
     }
-    for (const key of ["hours", "transport", "strike11n"] as const) {
+    // 28 Nov 2026: the 11N page was merged into the Spain hub; the line links the Catalonia hub's past strikes.
+    for (const key of ["hours", "transport", "strikes"] as const) {
       assert.ok(json(locale).includes(`](/${locale}/${B2_PATHS[key][locale]}/)`), `${locale}: links ${key}`);
     }
     const r1 = locale === "en" ? rodaliesHubPath("en") : linePath(locale, "R1");

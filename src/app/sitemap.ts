@@ -7,6 +7,7 @@ import { allSystemPaths, sectionPath } from "@/lib/i18n/routes";
 import { absoluteUrl, indexingAllowed } from "@/lib/site";
 import { indexableSitemapLanguages, isHomeCluster } from "@/lib/seo/metadata";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
+import { isRedirectSource } from "@/lib/seo/redirected";
 import { electionsSitemap } from "@/lib/programmatic/elections/pages";
 import { holidaySitemapEntries } from "@/lib/programmatic/holidays/paths";
 import { fuelSitemapEntries } from "@/lib/programmatic/fuel/sitemap";
@@ -320,8 +321,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The pages kept out of the index (noindex) are left out here too (lib/seo/low-demand.ts),
   // as <loc> and as anyone's hreflang alternate: the HTML leaves them out the same way
   // (indexableCluster in lib/seo/metadata.ts).
+  // 28 Nov 2026: and no URL that next.config.ts redirects (migration/redirects.csv: the strike event
+  // pages merged into their hubs), whose database rows may still be published (lib/seo/redirected.ts).
   return all
     .filter((entry) => !isLowDemandPath(entry.url))
+    .filter((entry) => !isRedirectSource(entry.url))
     .map((entry) => {
       const languages = entry.alternates?.languages as Record<string, string> | undefined;
       if (!languages) return entry;

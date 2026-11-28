@@ -1,3 +1,4 @@
+import { isRedirectSource } from "../src/lib/seo/redirected.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -239,11 +240,12 @@ test("internal links stay in the reader's language, end in a slash and point at 
       assert.ok(PUBLISHED.has(href), `${href} is not a published path`);
       assert.notEqual(href, b2href("strikesSpain", locale), "links to itself");
     }
-    for (const key of ["strike11n", "strikes", "strikeRenfe", "strikeEducation"] as const) {
+    for (const key of ["strikes", "strikeRenfe"] as const) {
       assert.ok(hrefs.includes(b2href(key, locale)), `${locale}: no link to ${key}`);
     }
-    // The Spanish-only 11N page is linked from the Spanish edition and from no other.
-    assert.equal(hrefs.includes(SPANISH_ONLY), locale === "es" && listedSpainStrikes().some((s) => s.id === "huelga-general-2026-11-11"), locale);
+    // 28 Nov 2026: the 11N, education and day pages were merged into the hubs: never linked, nor any URL that redirects.
+    assert.equal(hrefs.includes(SPANISH_ONLY), false, locale);
+    for (const href of hrefs) assert.equal(isRedirectSource(href), false, `${locale}: ${href} redirects`);
   }
 });
 
@@ -476,7 +478,9 @@ test("'as of' lines carry the as-of date, and Catalan elides before 1 and 11 (\"
   assert.ok(onDay("ca", "2026-11-10").includes("El 10 de novembre de 2026"));
   assert.ok(onDay("ca", "2026-11-11").includes("L'11 de novembre de 2026"));
   assert.ok(!/\bEl 11 de novembre/i.test(onDay("ca", "2026-11-11")));
-  assert.ok(onDay("ca", "2026-12-01").includes("L'1 de desembre de 2026"));
+  // 28 Nov 2026: a strike that is over is a row of the past-strikes table, which prints no "as of" line: the 1 December case needs a strike that day.
+  const december = sample({ dates: ["2026-12-01"], minimumServices: PENDING_MS });
+  assert.ok(text(buildStrikesSpainBody("ca", "2026-12-01", { strikes: [december], verified: "2026-12-01" })).includes("L'1 de desembre de 2026"));
   // 18 Nov 2026: a later as-of day without a re-read never claims one: "checked" lines print the verification date.
   const unread = text(buildStrikesSpainBody("es", "2026-11-21", { strikes: [pending], verified: "2026-11-18" }));
   assert.ok(unread.includes("Fuentes revisadas por última vez: 18 de noviembre de 2026"), unread.slice(0, 300));
@@ -585,13 +589,13 @@ test("the Catalan strikes hub links the calendar in each language; the 11N page 
 test("the publish route: huelgas-espana (three languages), huelgas-espana-links, and the strikes groups republish the calendar", () => {
   const route = readFileSync(new URL("../src/app/api/admin/publish/route.ts", import.meta.url), "utf8");
   assert.match(route, /import \{ STRIKES_SPAIN_GUIDE \} from "@\/lib\/content\/batch02\/strikes-spain";/);
-  // 17 Nov 2026: the 19 and 20 Nov day pages go out with the calendar; 19 Nov 2026: and the 23 and 26 Nov ones.
-  assert.match(route, /wants\("huelgas-espana"\)\) published\.push\(await publishB2Article\(STRIKES_SPAIN_GUIDE\)(, await publishB2Article\(STRIKE_(19|20|23|26)N_GUIDE\))*\);/);
-  assert.match(route, /wants\("huelgas-espana-links"\)\) published\.push\(await publishB2Article\(STRIKES_GUIDE\), await publishB2Article\(STRIKE_11N\)\);/);
+  // 28 Nov 2026: the day pages and the 11N page were merged into the hubs: the calendar goes out alone, the links group with the Catalan hub only.
+  assert.match(route, /wants\("huelgas-espana"\)\) published\.push\(await publishB2Article\(STRIKES_SPAIN_GUIDE\)\);/);
+  assert.match(route, /wants\("huelgas-espana-links"\)\) published\.push\(await publishB2Article\(STRIKES_GUIDE\)\);/);
   assert.doesNotMatch(route, /publishB2SpanishArticle\(STRIKES_SPAIN_GUIDE\)/, "the calendar has three editions");
   const strikes = route.slice(route.indexOf('if (wants("strikes"))'), route.indexOf('if (wants("strike-renfe"))'));
   assert.match(strikes, /publishB2Article\(STRIKES_SPAIN_GUIDE\)/);
-  assert.match(route, /wants\("strike-11n"\)\) published\.push\([^;]*publishB2Article\(STRIKES_SPAIN_GUIDE\)\)/);
+  assert.doesNotMatch(route, /wants\("strike-11n"\)/, "28 Nov 2026: the 11N page was merged into the Spain hub");
 });
 
 test("24 Nov 2026: a strike kept on a condition is re-read by its day (read the callers' pages, then confirm, change or remove the entry and publish ?only=huelgas-espana)", () => {

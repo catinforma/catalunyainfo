@@ -16449,3 +16449,90 @@ Why. ES: "t casual 1 zona" 128 impressions at **3.9, 0 clicks** and "tarjeta t c
 **Review:** daily `watch` from 1 Dec; the day the order appears (runbook); 2026-12-15 (the 24 Nov date guard).
 
 **Outcome:** _pending_
+
+## 2026-11-28 — Strike event pages merged into the permanent strike hubs: 63 URLs, permanent redirect (308) to the hub of the same language; "Vagues anteriors" / "Huelgas anteriores" / "Past strikes" sections (ci-enginyeria, worker 13B; owner approved; ca/es/en; groups `strikes`, `huelgas-espana`, then `strikes-merged` once) (review 2026-12-26)
+
+**Why.** One permanent hub URL per recurring topic (audit `informes/2026-11-28-auditoria.md`, actions 1-2 and "Fusions"; `config/hubs.md`, "Possibles canibalitzacions"): the dated pages split "vaga 26 novembre", "huelga general 11 noviembre", "huelga renfe noviembre" and the city variants with the hubs, and all their demand is for events that are over. Merging moves their links and history to the URL that answers the next strike.
+
+**Inventory (repo + live 200 check, 28 Nov).** Every event strike URL in ca/es/en: 66, all 200. Merged (every day on or before 28 Nov 2026, none open or with a later date): 63. Catalonia hub (`/ca/guies/vaga-avui-catalunya/`, `/es/guias/huelga-hoy-cataluna/`, `/en/guides/strike-barcelona-catalonia-today/`) <- the 26 Nov education guide and the 26 Nov day page. Spain hub (`/ca/guies/vagues-espanya/`, `/es/guias/huelgas-espana/`, `/en/guides/strikes-spain/`) <- 11N general strike page, its Spain-wide page and its 13 city pages (×3 languages), the 17 Nov rail page, the 19, 20 and 23 Nov day pages. **Excluded:** `/ca/guies/vaga-renfe-rodalies-novembre/`, `/es/guias/huelga-renfe-rodalies-noviembre/`, `/en/guides/renfe-rodalies-strike-november/`: the standing "is there a Renfe strike now?" page, which follows the next rail strike (`guideEntry`) and is under its own experiment to 22 Dec (24 Nov entry). No other strike has a page of its own: the open doctors' strike (Metges de Catalunya), the airport strikes and the December strikes (Osakidetza, Madrid schools, residences, perfumery) live in the hubs only.
+
+**What changed.**
+- `migration/redirects.csv` + `src/lib/migration/legacy-redirects.ts` (`npm run build:redirects`): 63 rows, `next.config.ts` `redirects()` with `permanent: true`, which this Next.js version serves as 308 (the existing pattern; Google treats 308 as 301). Destination is the hub root: the CSV pattern (and `tests/migration.test.ts`) has no fragments.
+- Sitemap, hreflang and prerender: `src/lib/seo/redirected.ts` (`isRedirectSource`) drops every redirect source from `sitemap.ts` (<loc> and alternates), `indexableCluster` / `indexableSitemapLanguages` (HTML and sitemap hreflang) and the catch-all's `generateStaticParams`; the catch-all also redirects them should a request ever reach it. Publish group `strikes-merged` (run once, after the deploy) archives the 63 database rows (`lib/content/archive-paths.ts`, status `archived`), so feeds, listings, related cards and IndexNow-all drop them too, and revalidates, purges and IndexNow-pings them with the six hubs.
+- Never published or linked again: their publish groups are gone (`strike-educacio`, `huelga-trenes-17n`, `strike-11n`, `huelga-19-20n`, `huelga-23-26n`, `strike-11n-cities` and its halves; `strikes`, `huelgas-espana`, `huelgas-espana-links` keep only the hubs and the Renfe guide). `MERGED_INTO` in `shared.ts`: `b2href` of a merged key gives its hub, related lists drop it, the engagement boxes (next step, return step, useful now, election line, continue reading) no longer treat them as pages; explicit links rewritten in the hubs, the Renfe guide (17N and 11N lines), the L2 closure guide ("past strikes in Catalonia"), the today page ("Spain strikes calendar") and `most-read` (filtered until the next GA4 run).
+- Catalonia hub: its "Vagues anteriors" H2 gets the id `vagues-anteriors` (`huelgas-anteriores`, `past-strikes`) and a compact table above the existing per-strike details: days, the strike and who called it (`short`), services affected, minimum services (`msShort`), one official source of the entry's own. The "Sector per sector" fact of the 11N entry (it pointed at the 11N page) is gone; the 11N card now sends readers outside Catalonia to the Spain hub's section, in the three languages. Spain hub: the "recent strikes" list (last 8) became a permanent "Vagues anteriors a Espanya" / "Huelgas anteriores en España" / "Past strikes in Spain" table (every past strike: days, strike, called by and scope (first sentence), minimum services, source), plus an H3 with the 11N general strike city by city (13 rows: `msSummary` and the order it cites). Both sit below the today / this-week / calendar sections. No new fact or figure: every cell is read from `strikes.ts`, `strikes-spain-data.ts` and `strike-11n-cities-data.ts`. No title, description, H1 or lead touched; no FAQ added.
+
+**Baseline** (GSC 29 Oct-25 Nov 2026, `informes/dades/2026-11-28-gsc-pagines-actual.csv`; clicks / impressions / position; 0 / 0 / - = not in the export). Merged total: 36,544 clicks / 647,961 impressions.
+
+| URL | GSC | Redirects to |
+|---|---|---|
+| `/ca/guies/vaga-general-11-novembre/` | 2469 / 37827 / 5.99 | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre/` | 5531 / 107630 / 7.07 | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-spain/` | 906 / 17236 / 5.72 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-general-11-novembre-espanya/` | 5 / 164 / 8.33 | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-espana/` | 0 / 0 / - | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-spain-by-city/` | 14 / 360 / 7 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-educacio-novembre/` | 869 / 15272 / 4.83 | /ca/guies/vaga-avui-catalunya/ |
+| `/es/guias/huelga-educacion-noviembre/` | 665 / 13081 / 5.45 | /es/guias/huelga-hoy-cataluna/ |
+| `/en/guides/catalonia-teachers-strike-november/` | 11 / 257 / 4.33 | /en/guides/strike-barcelona-catalonia-today/ |
+| `/ca/guies/vaga-renfe-rodalies-novembre/` | 651 / 5689 / 5.79 | kept (not merged) |
+| `/es/guias/huelga-renfe-rodalies-noviembre/` | 1972 / 24918 / 7.09 | kept (not merged) |
+| `/en/guides/renfe-rodalies-strike-november/` | 79 / 1555 / 5.44 | kept (not merged) |
+| `/ca/guies/vaga-trens-17-novembre/` | 114 / 3269 / 7.09 | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-trenes-17-noviembre/` | 1841 / 36863 / 6.68 | /es/guias/huelgas-espana/ |
+| `/en/guides/spain-rail-strike-17-november/` | 22 / 172 / 6.26 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-19-novembre/` | 162 / 1225 / 4.64 | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-19-noviembre/` | 186 / 2868 / 6.23 | /es/guias/huelgas-espana/ |
+| `/en/guides/spain-strike-19-november/` | 14 / 127 / 4.31 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-20-novembre/` | 524 / 12943 / 5.28 | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-20-noviembre/` | 976 / 55935 / 7.21 | /es/guias/huelgas-espana/ |
+| `/en/guides/spain-strike-20-november/` | 110 / 1040 / 4.41 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-23-novembre/` | 37 / 1066 / 6.52 | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-23-noviembre/` | 29 / 865 / 6.28 | /es/guias/huelgas-espana/ |
+| `/en/guides/spain-strike-23-november/` | 11 / 306 / 5.2 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-26-novembre/` | 618 / 15636 / 5.65 | /ca/guies/vaga-avui-catalunya/ |
+| `/es/guias/huelga-26-noviembre/` | 5099 / 49921 / 4.61 | /es/guias/huelga-hoy-cataluna/ |
+| `/en/guides/spain-strike-26-november/` | 34 / 262 / 3.37 | /en/guides/strike-barcelona-catalonia-today/ |
+| `/ca/guies/vaga-general-11-novembre-madrid/` | 0 / 0 / - | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-madrid/` | 0 / 0 / - | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-madrid/` | 0 / 21 / 7.9 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-general-11-novembre-valencia/` | 0 / 7 / 9.57 | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-valencia/` | 0 / 0 / - | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-valencia/` | 0 / 7 / 8.29 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-general-11-novembre-sevilla/` | 0 / 3 / 17 | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-sevilla/` | 4614 / 72215 / 6.34 | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-seville/` | 0 / 79 / 6.42 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-general-11-novembre-saragossa/` | 0 / 8 / 13.25 | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-zaragoza/` | 2398 / 42243 / 6.6 | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-zaragoza/` | 1 / 26 / 3.85 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-general-11-novembre-malaga/` | 0 / 0 / - | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-malaga/` | 1601 / 21200 / 5.99 | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-malaga/` | 1 / 131 / 7.73 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-general-11-novembre-palma-mallorca/` | 0 / 10 / 6.5 | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-palma-mallorca/` | 404 / 10983 / 6.52 | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-palma-mallorca/` | 0 / 21 / 7.76 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-general-11-novembre-las-palmas-gran-canaria/` | 0 / 0 / - | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-las-palmas-gran-canaria/` | 723 / 15533 / 6.2 | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-las-palmas-gran-canaria/` | 1 / 26 / 5.69 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-general-11-novembre-bilbao/` | 0 / 1 / 7 | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-bilbao/` | 0 / 463 / 8.15 | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-bilbao/` | 0 / 0 / - | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-general-11-novembre-murcia/` | 0 / 5 / 12.8 | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-murcia/` | 932 / 29881 / 7.35 | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-murcia/` | 7 / 94 / 4.33 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-general-11-novembre-alacant/` | 0 / 5 / 6.8 | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-alicante/` | 1795 / 37065 / 6.7 | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-alicante/` | 0 / 81 / 5.22 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-general-11-novembre-valladolid/` | 0 / 0 / - | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-valladolid/` | 1221 / 12422 / 5.42 | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-valladolid/` | 0 / 0 / - | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-general-11-novembre-vigo/` | 0 / 0 / - | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-vigo/` | 1492 / 16585 / 5.88 | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-vigo/` | 0 / 2 / 8 | /en/guides/strikes-spain/ |
+| `/ca/guies/vaga-general-11-novembre-a-coruna/` | 0 / 0 / - | /ca/guies/vagues-espanya/ |
+| `/es/guias/huelga-general-11-noviembre-a-coruna/` | 1106 / 14500 / 6.0 | /es/guias/huelgas-espana/ |
+| `/en/guides/general-strike-11-november-a-coruna/` | 1 / 19 / 4 | /en/guides/strikes-spain/ |
+
+**Review 2026-12-26**: the six hubs' clicks and impressions (`snapshot.py page vaga-avui-catalunya 28`, `huelga-hoy-cataluna`, `strike-barcelona-catalonia-today`, `vagues-espanya`, `huelgas-espana`, `strikes-spain`) against their own baseline in this period; Search Console "Page with redirect" for the 63 URLs (none in the sitemap, all 308); queries "vaga 26 novembre", "huelga general 11 noviembre", "huelga renfe noviembre 2026", "huelga 20 noviembre", "mañana hay huelga" now landing on a hub. If a merged URL still gets impressions in January, nothing to do: the redirect stays for good.
+
+**Outcome:** _pending_

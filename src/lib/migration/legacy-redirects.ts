@@ -118,6 +118,321 @@ export const LEGACY_REDIRECTS: readonly LegacyRedirect[] = [
     "from": "/es/agenda/que-hacer-en-setembre-cataluna/",
     "to": "/es/agenda/que-hacer-este-fin-de-semana-cataluna/",
     "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-spain/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-espanya/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-espana/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-spain-by-city/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-educacio-novembre/",
+    "to": "/ca/guies/vaga-avui-catalunya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-educacion-noviembre/",
+    "to": "/es/guias/huelga-hoy-cataluna/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/catalonia-teachers-strike-november/",
+    "to": "/en/guides/strike-barcelona-catalonia-today/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-trens-17-novembre/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-trenes-17-noviembre/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/spain-rail-strike-17-november/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-19-novembre/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-19-noviembre/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/spain-strike-19-november/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-20-novembre/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-20-noviembre/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/spain-strike-20-november/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-23-novembre/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-23-noviembre/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/spain-strike-23-november/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-26-novembre/",
+    "to": "/ca/guies/vaga-avui-catalunya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-26-noviembre/",
+    "to": "/es/guias/huelga-hoy-cataluna/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/spain-strike-26-november/",
+    "to": "/en/guides/strike-barcelona-catalonia-today/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-madrid/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-madrid/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-madrid/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-valencia/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-valencia/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-valencia/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-sevilla/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-sevilla/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-seville/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-saragossa/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-zaragoza/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-zaragoza/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-malaga/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-malaga/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-malaga/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-palma-mallorca/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-palma-mallorca/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-palma-mallorca/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-las-palmas-gran-canaria/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-las-palmas-gran-canaria/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-las-palmas-gran-canaria/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-bilbao/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-bilbao/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-bilbao/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-murcia/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-murcia/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-murcia/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-alacant/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-alicante/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-alicante/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-valladolid/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-valladolid/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-valladolid/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-vigo/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-vigo/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-vigo/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/guies/vaga-general-11-novembre-a-coruna/",
+    "to": "/ca/guies/vagues-espanya/",
+    "status": 308
+  },
+  {
+    "from": "/es/guias/huelga-general-11-noviembre-a-coruna/",
+    "to": "/es/guias/huelgas-espana/",
+    "status": 308
+  },
+  {
+    "from": "/en/guides/general-strike-11-november-a-coruna/",
+    "to": "/en/guides/strikes-spain/",
+    "status": 308
   }
 ] as const;
 

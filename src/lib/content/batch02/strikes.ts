@@ -9,6 +9,8 @@ import { dateYear, dayDate } from "./festive";
 import {
   b2Related,
   b2link,
+  isMergedB2,
+  PAST_STRIKES_ID,
   callout,
   faq,
   h2,
@@ -25,7 +27,6 @@ import {
   type B2Key,
   type B2Source,
 } from "./shared";
-import { strike11nCityLinks } from "./strike-11n-city-paths";
 import { sourcesCheckedLine } from "./strike-citable";
 
 /**
@@ -1062,7 +1063,6 @@ export const STRIKES: Strike[] = [
         "**Qui hi està cridat:** totes les persones treballadores, del sector públic i del privat, en totes les activitats.",
         "**Reivindicacions:** habitatge assequible, salaris, preus i serveis públics, segons els sindicats convocants.",
         "**Manifestacions:** a les principals capitals de província, segons CCOO de Catalunya, que n'anunciarà l'hora i el lloc als seus canals.",
-        `**Sector per sector:** els serveis mínims de cada servei, les escoles, la sanitat i els drets de qui fa vaga, a ${b2link("strike11n", "ca", "la guia de la vaga general de l'11 de novembre")}.`,
       ],
       es: [
         "**Convocatoria:** CCOO y UGT, que la presentaron el 19 de octubre de 2026 con CGT, CNT, la Confederación Intersindical, CO.BAS, el Sindicato de Inquilinas y la Unión de Actores y Actrices. En Cataluña la convocan CCOO de Catalunya, la UGT de Catalunya y CGT Catalunya, y el sindicato docente USTEC·STEs la ha ratificado para la educación.",
@@ -1071,7 +1071,6 @@ export const STRIKES: Strike[] = [
         "**A quién llama:** a todas las personas trabajadoras, del sector público y del privado, en todas las actividades.",
         "**Reivindicaciones:** vivienda asequible, salarios, precios y servicios públicos, según los sindicatos convocantes.",
         "**Manifestaciones:** en las principales capitales de provincia, según CCOO de Catalunya, que anunciará la hora y el lugar en sus canales.",
-        `**Sector por sector:** los servicios mínimos de cada servicio, los colegios, la sanidad y los derechos de quien hace huelga, en ${b2link("strike11n", "es", "la guía de la huelga general del 11 de noviembre")}.`,
       ],
       en: [
         "**Called by:** CCOO and UGT, who presented it on 19 October 2026 with CGT, CNT, Confederación Intersindical, CO.BAS, the Sindicato de Inquilinas tenants' union and the actors' union Unión de Actores y Actrices. In Catalonia it is called by CCOO de Catalunya, UGT de Catalunya and CGT Catalunya, and the teachers' union USTEC·STEs has ratified it for education.",
@@ -1080,7 +1079,6 @@ export const STRIKES: Strike[] = [
         "**Who is called out:** all workers, public and private, in every activity.",
         "**Demands:** affordable housing, wages, prices and public services, according to the unions.",
         "**Demonstrations:** in the main provincial capitals, according to CCOO de Catalunya, which will announce times and places on its channels.",
-        `**Sector by sector:** minimum services for each service, schools, health and strikers' rights, in ${b2link("strike11n", "en", "our guide to the 11 November general strike")}.`,
       ],
     },
     minimumServices: {
@@ -2232,6 +2230,64 @@ export function whatRunsRows(locale: Locale, asOf: string = STRIKES_AS_OF, strik
   });
 }
 
+/**
+ * 28 Nov 2026: the past-strikes table (PAST_STRIKES_ID). Every cell is read from the entry: its days, `short` (what it was and who
+ * called it), `affects`, `msShort` and one of its own sources, the first published by a government, an official gazette or the
+ * operator when it has one. No fact is added here.
+ */
+const PAST_TABLE: Record<Locale, { caption: string; headers: readonly string[]; note: string }> = {
+  ca: {
+    caption: "Vagues anteriors a Catalunya: dies, convocatòria, serveis afectats, serveis mínims i font",
+    headers: ["Dies", "Vaga i qui la convocava", "Afectava", "Serveis mínims", "Font"],
+    note: "Les dades són les que publicaven les fonts oficials abans de cada vaga. El detall de cada vaga és a sota.",
+  },
+  es: {
+    caption: "Huelgas anteriores en Cataluña: días, convocatoria, servicios afectados, servicios mínimos y fuente",
+    headers: ["Días", "Huelga y quién la convocaba", "Afectaba", "Servicios mínimos", "Fuente"],
+    note: "Los datos son los que publicaban las fuentes oficiales antes de cada huelga. El detalle de cada huelga está debajo.",
+  },
+  en: {
+    caption: "Past strikes in Catalonia: days, who called them, services affected, minimum services and source",
+    headers: ["Days", "Strike and who called it", "Affected", "Minimum services", "Source"],
+    note: "The details are those the official sources published before each strike. Each strike's details are below.",
+  },
+};
+
+const MS_PREFIX = /^(?:Serveis mínims|Servicios mínimos|Minimum services)(?: publicats| publicados| published)?(?: del Ministeri de Transports| del Ministerio de Transportes| from the Ministry of Transport)?:\s*/;
+
+/** Government, official gazette, then the operator: the first of a strike's own sources that is official. */
+const OFFICIAL_PUBLISHER = [/^(?:DOGC|BOE|Boletín Oficial|Departament|Ministerio|Ministeri|Generalitat|Govern|Gobierno)/, /^(?:Rodalies de Catalunya|Renfe|OUIGO|TMB|FGC|Aena)/];
+
+export function officialSource<T extends { url: string; publisher?: string | null }>(sources: readonly T[]): T | undefined {
+  for (const rule of OFFICIAL_PUBLISHER) {
+    const found = sources.find((source) => rule.test(source.publisher ?? ""));
+    if (found) return found;
+  }
+  return sources[0];
+}
+
+export function pastStrikeRows(locale: Locale, asOf: string = STRIKES_AS_OF, strikes: Strike[] = STRIKES): string[][] {
+  const t = COPY[locale];
+  return pastStrikes(asOf, strikes).map((strike) => {
+    const source = officialSource(strike.sources);
+    const ms = strike.minimumServices.msShort[locale];
+    return [
+      cap(strikeDays(strike, locale)),
+      cap(strike.short[locale]),
+      strike.affects.map((key) => t.services[key]).join("; "),
+      cap(MS_PREFIX.test(ms) ? ms.replace(MS_PREFIX, "") : ms),
+      source ? link(source.url, source.publisher) : "",
+    ];
+  });
+}
+
+/** The 11 Nov general strike outside Catalonia: city by city in the Spain hub's past-strikes section (the city pages were merged there). */
+const ELEVEN_N_ELSEWHERE: Record<Locale, string> = {
+  ca: `**Fora de Catalunya:** els serveis mínims que es van fixar l'11 de novembre a cada ciutat són a ${b2link("strikesSpain", "ca", "les vagues anteriors a Espanya")}.`,
+  es: `**Fuera de Cataluña:** los servicios mínimos que se fijaron el 11 de noviembre en cada ciudad están en ${b2link("strikesSpain", "es", "las huelgas anteriores en España")}.`,
+  en: `**Outside Catalonia:** the minimum services set on 11 November in each city are in ${b2link("strikesSpain", "en", "past strikes in Spain")}.`,
+};
+
 export function buildStrikesBody(locale: Locale, asOf: string = STRIKES_AS_OF, strikes: Strike[] = STRIKES): Block[] {
   const t = COPY[locale];
   const upcoming = upcomingStrikes(asOf, strikes);
@@ -2319,18 +2375,14 @@ export function buildStrikesBody(locale: Locale, asOf: string = STRIKES_AS_OF, s
   // 11 Nov 2026: a guide shared by several entries (Renfe) is linked from the one it covers.
   const guideItem = (strike: Strike): string[] => {
     const guide = linkedGuide(strike, asOf, strikes);
-    return guide ? [`**${t.guideLabel}:** ${b2link(guide, locale, B2_TITLES[guide][locale])}.`] : [];
+    // 28 Nov 2026: a guide merged into this hub (MERGED_INTO) is not linked: its facts are on this page.
+    return guide && !isMergedB2(guide) ? [`**${t.guideLabel}:** ${b2link(guide, locale, B2_TITLES[guide][locale])}.`] : [];
   };
 
   for (const strike of upcoming) {
     const days = strikeDays(strike, locale);
     blocks.push(heading(2, `${cap(days)}: ${strike.title[locale]}`, strike.id));
     blocks.push(list(...strike.facts[locale], ...guideItem(strike)));
-    // 6 Nov 2026: the general strike's pages for the rest of Spain (Spanish
-    // only, strike-11n-cities.ts), linked from the Spanish edition's 11N card.
-    if (locale === "es" && strike.id === "vaga-general-2026-11-11") {
-      blocks.push(...paras(`**Fuera de Cataluña:** servicios mínimos y qué funciona el 11 de noviembre en ${strike11nCityLinks()}.`));
-    }
     blocks.push(...h3(t.msHeading(strikeRef(strike, locale)), strike.minimumServices.text[locale]));
     if (strike.advice[locale].length > 0) {
       blocks.push(heading(3, t.adviceHeading(strikeWhen(strike, locale))));
@@ -2339,15 +2391,18 @@ export function buildStrikesBody(locale: Locale, asOf: string = STRIKES_AS_OF, s
   }
 
   if (past.length > 0) {
-    blocks.push(...h2(t.pastHeading, t.pastIntro));
+    // 28 Nov 2026: a permanent section with an id (the strike pages merged into this hub link it), and one compact row per
+    // strike above the details: days, the strike and who called it, what it touched, its minimum services and its source.
+    blocks.push(heading(2, t.pastHeading, PAST_STRIKES_ID[locale]));
+    blocks.push(...paras(t.pastIntro));
+    blocks.push(table(PAST_TABLE[locale].caption, [...PAST_TABLE[locale].headers], pastStrikeRows(locale, asOf, strikes), PAST_TABLE[locale].note));
     for (const strike of past) {
       const days = strikeDays(strike, locale);
       blocks.push(heading(3, `${cap(days)}: ${strike.title[locale]}`, strike.id));
       blocks.push(list(...strike.facts[locale], `**${t.msLabel}:** ${strike.minimumServices.text[locale]}`, ...guideItem(strike)));
       // 12 Nov 2026: the city pages stay linked once the strike is past.
-      if (locale === "es" && strike.id === "vaga-general-2026-11-11") {
-        blocks.push(...paras(`**Fuera de Cataluña:** los servicios mínimos que se fijaron el 11 de noviembre en ${strike11nCityLinks()}.`));
-      }
+      // 28 Nov 2026: they were merged into the Spain hub, whose past-strikes section has them city by city.
+      if (strike.id === "vaga-general-2026-11-11") blocks.push(...paras(ELEVEN_N_ELSEWHERE[locale]));
     }
   }
 

@@ -512,6 +512,7 @@ test("every internal link resolves to a real page (family routes or the path its
   ]);
   for (const locale of LOCALES) {
     for (const meta of [STRIKES_META, STRIKE_11N_META, DECEMBER_BRIDGE_META]) known.add(`/${locale}/${meta[locale].path}/`);
+    known.add(`/${locale}/${B2_PATHS.strikesSpain[locale]}/`);
     for (const key of ["holidayToday", "localHolidays", "workCalendar"] as const) known.add(GUIDES[key][locale]);
     known.add(`/${locale}/${B2_PATHS.snowNow[locale]}/`);
     for (const key of ["weekend", "reservoirs"] as const) known.add(`/${locale}/${TOOL_PATHS[key][locale]}/`);

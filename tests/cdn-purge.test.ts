@@ -198,7 +198,8 @@ test("publish route: purges the revalidated URLs after revalidatePath and report
   const purge = route.indexOf("await purgeCdnPaths(revalidated");
   assert.ok(lastRevalidate > 0 && purge > lastRevalidate, "purge after revalidating");
   assert.ok(route.indexOf("after(async () =>", purge) > purge, "follow-up purge after the response");
-  assert.match(route, /NextResponse\.json\(\{ ok: true, seed, published, pages: pages\.pages\.length, indexNow, cdnPurge \}\)/);
+  // 28 Nov 2026: `strikes-merged` also reports the rows it archived.
+  assert.match(route, /NextResponse\.json\(\{ ok: true, seed, published, pages: pages\.pages\.length, indexNow, cdnPurge(, \.\.\.\(archived \? \{ archived \} : \{\}\))? \}\)/);
 });
 
 test("cron route: purges every path it revalidates, in both responses", () => {

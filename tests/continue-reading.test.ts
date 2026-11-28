@@ -162,9 +162,10 @@ test("election guides: where to vote before the polls close, the results after; 
     const after = continueReading({ entry: { href: self, key: CANDIDATES.entryKey, locale }, stored: related.items, exclude: [], today: "2026-11-30", now: AFTER_COUNT })!;
     assert.equal(pathOnly(after.topical[0]!.href), electionsHubPath(locale));
 
+    // 28 Nov 2026: the 26N day page was merged into the Catalonia hub: the hub's box, built from the same stored links.
     const strike = storedFor(STRIKE_26N_GUIDE, locale)!;
     const box = continueReading({
-      entry: { href: b2href("strike26n", locale), key: STRIKE_26N_GUIDE.entryKey, locale },
+      entry: { href: b2href("strikes", locale), key: null, locale },
       stored: strike.items,
       exclude: [],
       mostRead: MOST_READ.items[locale].map((item) => ({ href: item.path, label: item.title })),
@@ -173,9 +174,9 @@ test("election guides: where to vote before the polls close, the results after; 
     })!;
     for (const link of box.topical) assert.ok(!isPastEventPage(link.href, "2026-11-27"), `${locale}: past page ${link.href}`);
   }
-  assert.equal(isPastEventPage(b2href("strike26n", "es"), "2026-11-26"), false, "the strike day itself is not past");
-  assert.equal(isPastEventPage(b2href("strike26n", "es"), "2026-11-27"), true);
-  assert.equal(isPastEventPage(b2href("strike11n", "ca"), "2026-11-27"), true);
+  // 28 Nov 2026: a merged page's link is its hub's (b2href), which is never a past event page.
+  assert.equal(isPastEventPage(b2href("strike26n", "es"), "2026-11-27"), false);
+  assert.equal(isPastEventPage(b2href("strike11n", "ca"), "2026-11-27"), false);
   assert.equal(isPastEventPage(b2href("postalVote", "en"), "2026-11-27"), true);
   assert.equal(isPastEventPage(b2href("decemberBridge", "es"), "2026-11-27"), false);
 });

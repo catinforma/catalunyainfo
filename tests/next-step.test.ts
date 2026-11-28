@@ -1,3 +1,4 @@
+import { isRedirectSource } from "../src/lib/seo/redirected.ts";
 import { preVote } from "./pre-vote.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -6,7 +7,7 @@ import { test } from "node:test";
 import { classifyLinkClick } from "../src/lib/analytics/clicks.ts";
 import { headingId, type Block } from "../src/lib/content/blocks.ts";
 import { POSTAL_29N } from "../src/lib/content/batch02/postal-vote.ts";
-import { B2_PATHS, B2_TITLES, b2href, type B2Key } from "../src/lib/content/batch02/shared.ts";
+import { B2_PATHS, B2_TITLES, b2href, isMergedB2, type B2Key } from "../src/lib/content/batch02/shared.ts";
 import { STRIKE_DAY } from "../src/lib/content/batch02/strike-days-1920n.ts";
 import { STRIKE_11N_CITY_REFS, strike11nCityHref } from "../src/lib/content/batch02/strike-11n-city-paths.ts";
 import { STRIKES_AS_OF } from "../src/lib/content/batch02/strikes.ts";
@@ -105,22 +106,16 @@ test("every content page of the six families gets a box in ca, es and en, with r
   assert.equal(entryNextStep({ href: "/es/guias/no-existe/", key: null, locale: "es" }, TODAY), null);
 });
 
-test("strikes: Catalonia gets Rodalies live and the next strike days; the 11N city and Spain pages get the Spain days and calendar, never Rodalies", () => {
+test("strikes: Catalonia gets Rodalies live first; the Spain calendar never Rodalies (28 Nov 2026: the day pages and 11N city pages were merged into the hubs)", () => {
   for (const locale of LOCALES) {
     const cat = strikeNextStep("catalonia", locale, b2href("strikes", locale), "2026-11-18", "2026-11-18")!;
-    assert.deepEqual(
-      cat.links.map((l) => pathOnly(l.href)),
-      [rodaliesHubPath(locale), b2href("strike19n", locale), b2href("strike20n", locale)],
-    );
+    assert.equal(pathOnly(cat.links[0]!.href), rodaliesHubPath(locale));
     assert.equal(cat.links[0]!.label, rodaliesHubMeta(locale).title);
-    assert.equal(cat.links[1]!.label, B2_TITLES.strike19n[locale]);
-
+    const spain = strikeNextStep("spain", locale, b2href("strikesSpain", locale), "2026-11-18", "2026-11-18")!;
+    assert.ok(!spain.links.some((l) => l.href === rodaliesHubPath(locale)), `${locale}: Rodalies on a page for the rest of Spain`);
+    // A merged page (it redirects to its hub) has no box of its own, by path or by entry key.
     for (const ref of STRIKE_11N_CITY_REFS) {
-      const href = strike11nCityHref(ref.key, locale);
-      const step = entryNextStep({ href, key: `${STRIKE_11N_SPAIN_KEY_PREFIX}${ref.key}`, locale }, TODAY);
-      assertStep(step, locale, href, `11N ${ref.key}/${locale}`);
-      assert.ok(!step!.links.some((l) => l.href === rodaliesHubPath(locale)), `${ref.key}: Rodalies on a page for the rest of Spain`);
-      assert.equal(step!.links.at(-1)!.href, b2href("strikesSpain", locale));
+      assert.equal(b2KeyForHref(strike11nCityHref(ref.key, locale)), null);
     }
   }
 });
@@ -131,7 +126,7 @@ test("strikes: no dated link points to a day already past, and the hubs stand in
     const asOf = `2026-11-${String(day).padStart(2, "0")}`;
     for (const scope of ["catalonia", "spain"] as const) {
       for (const page of nextStrikePages(scope, asOf, asOf)) assert.ok(page.date >= asOf, `${scope} ${asOf}: ${page.key} on ${page.date}`);
-      const step = strikeNextStep(scope, "es", scope === "catalonia" ? b2href("strike11n", "es") : b2href("railStrike17n", "es"), asOf, asOf)!;
+      const step = strikeNextStep(scope, "es", scope === "catalonia" ? b2href("strikeRenfe", "es") : "/es/guias/x/", asOf, asOf)!;
       assertStep(step, "es", "/es/", `${scope} ${asOf}`);
       for (const link of step.links) {
         const key = b2KeyForHref(link.href);
@@ -142,24 +137,22 @@ test("strikes: no dated link points to a day already past, and the hubs stand in
   }
   // After the last dated page: Catalonia keeps Rodalies and the two hubs; Spain the calendar.
   assert.deepEqual(
-    strikeNextStep("catalonia", "ca", b2href("strike11n", "ca"), "2026-12-15", "2026-12-15")!.links.map((l) => l.href),
+    strikeNextStep("catalonia", "ca", b2href("strikeRenfe", "ca"), "2026-12-15", "2026-12-15")!.links.map((l) => l.href),
     [rodaliesHubPath("ca"), b2href("strikes", "ca"), b2href("strikesSpain", "ca")],
   );
-  assert.deepEqual(strikeNextStep("spain", "en", b2href("railStrike17n", "en"), "2026-12-15", "2026-12-15")!.links.map((l) => l.href), [b2href("strikesSpain", "en")]);
+  assert.deepEqual(strikeNextStep("spain", "en", "/en/guides/x/", "2026-12-15", "2026-12-15")!.links.map((l) => l.href), [b2href("strikesSpain", "en")]);
 });
 
-test("strikes: the day pages win over the guides on their day, and their titles carry the day (no note)", () => {
-  // 19 Nov 2026: the 23rd and the 26th have day pages of their own (strike-days-2326n.ts), which win over the Renfe and education
-  // guides on their day; their titles carry the day, so no note.
-  const pages = nextStrikePages("catalonia", "2026-11-21", "2026-11-21");
-  assert.ok(!pages.some((p) => p.key === "strikeRenfe" || p.key === "strikeEducation"), "a guide beside the day page of its own day");
-  const later = strikeNextStep("catalonia", "es", b2href("strikes", "es"), "2026-11-21", "2026-11-21")!;
-  const day23 = later.links.find((l) => l.href === b2href("strike23n", "es"))!;
-  assert.equal(day23.label, B2_TITLES.strike23n.es);
-  assert.equal(day23.note, undefined);
-  // The 19N/20N titles carry their day: no note.
-  const early = strikeNextStep("catalonia", "es", b2href("strikes", "es"), "2026-11-18", "2026-11-18")!;
-  assert.ok(early.links.every((l) => !l.note));
+test("strikes: 28 Nov 2026, no box links a page merged into a hub (the day pages, education, 11N), before or after their days", () => {
+  for (let day = 16; day <= 30; day += 1) {
+    const asOf = `2026-11-${String(day).padStart(2, "0")}`;
+    for (const scope of ["catalonia", "spain"] as const) {
+      for (const page of nextStrikePages(scope, asOf, asOf)) assert.ok(!isMergedB2(page.key), `${scope} ${asOf}: ${page.key}`);
+      for (const locale of LOCALES) {
+        for (const link of strikeNextStep(scope, locale, `/${locale}/x/`, asOf, asOf)!.links) assert.equal(isRedirectSource(link.href), false, link.href);
+      }
+    }
+  }
 });
 
 test("strikes: the box reads the same as-of switch as the strike pages (no clock)", () => {

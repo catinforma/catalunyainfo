@@ -625,7 +625,36 @@ export const B2_PATHS: Record<B2Key, Record<Locale, string>> = {
   },
 };
 
+/**
+ * 28 Nov 2026: the strike event pages merged into their permanent hub (one URL
+ * per recurring topic; docs/SEO_EXPERIMENTS.md). Each path answers with a
+ * permanent redirect to the hub of its language (migration/redirects.csv), and
+ * the hub carries the strike in its past-strikes section (`PAST_STRIKES_ID`).
+ * The keys stay in `B2_PATHS` (the redirect sources), but nothing links them:
+ * `b2href` sends a link to the hub instead (its root, where the redirect goes:
+ * internal links end in a slash, and the hub answers "today" first).
+ */
+export const MERGED_INTO: Partial<Record<B2Key, "strikes" | "strikesSpain">> = {
+  strikeEducation: "strikes",
+  strike26n: "strikes",
+  strike11n: "strikesSpain",
+  railStrike17n: "strikesSpain",
+  strike19n: "strikesSpain",
+  strike20n: "strikesSpain",
+  strike23n: "strikesSpain",
+};
+
+/** The id of the past-strikes section on both strike hubs ("Vagues anteriors"). */
+export const PAST_STRIKES_ID: Record<Locale, string> = { ca: "vagues-anteriors", es: "huelgas-anteriores", en: "past-strikes" };
+
+/** Whether this key's page has been merged into a hub (it is no longer published or linked). */
+export function isMergedB2(key: B2Key): boolean {
+  return MERGED_INTO[key] !== undefined;
+}
+
 export function b2href(key: B2Key, locale: Locale): string {
+  const hub = MERGED_INTO[key];
+  if (hub) return `/${locale}/${B2_PATHS[hub][locale]}/`;
   return `/${locale}/${B2_PATHS[key][locale]}/`;
 }
 
@@ -1146,7 +1175,8 @@ export function b2Related(keys: B2Key[], locale: Locale, extra: string[] = []): 
     {
       type: "list",
       ordered: false,
-      items: [...keys.map((key) => b2link(key, locale, B2_TITLES[key][locale])), ...extra],
+      // 28 Nov 2026: never a page merged into a hub (MERGED_INTO).
+      items: [...keys.filter((key) => !isMergedB2(key)).map((key) => b2link(key, locale, B2_TITLES[key][locale])), ...extra],
     },
   ] as Block[];
 }

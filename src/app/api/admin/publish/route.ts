@@ -14,7 +14,7 @@ import { publishFeatures } from "@/lib/content/features/publish";
 import { publishHolidayGuide } from "@/lib/content/holidays/publish";
 import { publishTouristTaxGuide } from "@/lib/content/tourist-tax/publish";
 import { publishMushroomZones } from "@/lib/content/mushroom-zones/publish";
-import { publishB2Article, publishB2UnkeyedArticle, publishBatch02 } from "@/lib/content/batch02/publish";
+import { publishB2Article, publishBatch02 } from "@/lib/content/batch02/publish";
 import { AIRPORT } from "@/lib/content/batch02/airport";
 import { MONUMENTS } from "@/lib/content/batch02/monuments";
 import { SKI } from "@/lib/content/batch02/ski";
@@ -54,14 +54,10 @@ import { DECEMBER_BRIDGE } from "@/lib/content/batch02/december-bridge";
 import { DECEMBER_BRIDGE_SPAIN } from "@/lib/content/batch02/december-bridge-spain";
 import { MARATO_GUIDE } from "@/lib/content/batch02/marato";
 import { STRIKES_GUIDE } from "@/lib/content/batch02/strikes";
-import { STRIKE_11N } from "@/lib/content/batch02/strike-11n";
-import { STRIKE_EDUCATION_GUIDE, STRIKE_RENFE_GUIDE } from "@/lib/content/batch02/strike-guides";
-import { STRIKE_11N_CITY_ARTICLES } from "@/lib/content/batch02/strike-11n-cities";
+import { STRIKE_RENFE_GUIDE } from "@/lib/content/batch02/strike-guides";
 import { STRIKES_SPAIN_GUIDE } from "@/lib/content/batch02/strikes-spain";
-import { RAIL_17N_GUIDE } from "@/lib/content/batch02/strike-rail-17n";
-import { STRIKE_19N_GUIDE, STRIKE_20N_GUIDE } from "@/lib/content/batch02/strike-days-1920n";
-import { STRIKE_23N_GUIDE, STRIKE_26N_GUIDE } from "@/lib/content/batch02/strike-days-2326n";
-import { STRIKE_11N_SPAIN } from "@/lib/content/batch02/strike-11n-spain";
+import { MERGED_STRIKE_PATHS, mergedHref, mergedHubHref } from "@/lib/content/batch02/strikes-merged";
+import { archiveTranslations } from "@/lib/content/archive-paths";
 import { PAY_DATES } from "@/lib/content/batch02/pay-dates";
 import { SHOPS_SPAIN_DECEMBER } from "@/lib/content/batch02/shops-spain-december";
 import { GROSSA } from "@/lib/content/batch02/grossa";
@@ -169,6 +165,9 @@ export async function POST(request: Request) {
 
     const seed = wants("taxonomy") || only === "all" ? await seedTaxonomy() : null;
     const published = [];
+    // 28 Nov 2026: `strikes-merged` (below): the rows it archived, and the paths it revalidates, purges and pings.
+    let archived: Awaited<ReturnType<typeof archiveTranslations>> | null = null;
+    const mergedPaths: string[] = [];
     if (wants("articles")) {
       published.push(await publishHolidayGuide());
       published.push(await publishHolidayTodayGuide());
@@ -268,33 +267,21 @@ export async function POST(request: Request) {
     // 6 Nov 2026: the Spain-wide calendar (huelgas-espana) reads the Catalan
     // strikes and the 11N minimum services from the same modules, so it goes
     // out with `strikes` and `strike-11n` too and never lags behind them.
+    // 28 Nov 2026: the strike event pages (education 26N, the day pages, 17N
+    // rail, 11N and its cities) were merged into the two hubs and redirect to
+    // them (lib/content/batch02/strikes-merged.ts): they are never published
+    // again, and their groups (`strike-educacio`, `huelga-trenes-17n`,
+    // `strike-11n`, `huelga-19-20n`, `huelga-23-26n`, `strike-11n-cities`,
+    // `-a`, `-b`) are gone.
     if (wants("strikes")) {
       published.push(
         await publishB2Article(STRIKES_GUIDE),
         await publishB2Article(STRIKE_RENFE_GUIDE),
-        await publishB2Article(STRIKE_EDUCATION_GUIDE),
         await publishB2Article(STRIKES_SPAIN_GUIDE),
-        // 13 Nov 2026: the 17 Nov rail strike across Spain, built from the same entries.
-        await publishB2Article(RAIL_17N_GUIDE),
-        // 17 Nov 2026: "¿Hay huelga el jueves 19 / el viernes 20?", built from the same entries.
-        await publishB2Article(STRIKE_19N_GUIDE),
-        await publishB2Article(STRIKE_20N_GUIDE),
-        // 19 Nov 2026: "¿Hay huelga el lunes 23 / el jueves 26?", built from the same entries.
-        await publishB2Article(STRIKE_23N_GUIDE),
-        await publishB2Article(STRIKE_26N_GUIDE),
       );
     }
     if (wants("strike-renfe")) published.push(await publishB2Article(STRIKE_RENFE_GUIDE));
-    // 13 Nov 2026: "Huelga de trenes del 17 de noviembre en España" on its own
-    // (also in `strikes`). The 11N Spain and city pages now link it from their
-    // "upcoming strikes" list: they go out once with `strike-11n-cities`.
-    if (wants("huelga-trenes-17n")) published.push(await publishB2Article(RAIL_17N_GUIDE));
-    if (wants("strike-educacio")) published.push(await publishB2Article(STRIKE_EDUCATION_GUIDE));
     if (wants("strikes-links")) published.push(await publishB2Article(HOURS), await publishB2Article(TRANSPORT));
-    // The 11 November 2026 general strike's own page, with the strikes hub,
-    // which links to it (one sentence) and carries the same minimum-services
-    // status: every 11N update goes out on both at once.
-    if (wants("strike-11n")) published.push(await publishB2Article(STRIKE_11N), await publishB2Article(STRIKES_GUIDE), await publishB2Article(STRIKES_SPAIN_GUIDE));
     // 10 Nov 2026: "Huelgas en España", the Spain-wide strikes calendar, in
     // three languages (/es/guias/huelgas-espana/, /ca/guies/vagues-espanya/,
     // /en/guides/strikes-spain/; facts in strikes-spain-data.ts). On its own
@@ -302,32 +289,16 @@ export async function POST(request: Request) {
     // Catalan strikes hub (one sentence linking to it, in each language) and
     // the 11N page (one sentence in its Spanish callout) go out once with
     // `huelgas-espana-links`.
-    // 17 Nov 2026: the 19 and 20 Nov day pages read the same entries and the hub links them: they go out with it.
-    // 19 Nov 2026: and the 23 and 26 Nov day pages.
-    if (wants("huelgas-espana")) published.push(await publishB2Article(STRIKES_SPAIN_GUIDE), await publishB2Article(STRIKE_19N_GUIDE), await publishB2Article(STRIKE_20N_GUIDE), await publishB2Article(STRIKE_23N_GUIDE), await publishB2Article(STRIKE_26N_GUIDE));
-    // 17 Nov 2026: the two day pages on their own.
-    if (wants("huelga-19-20n")) published.push(await publishB2Article(STRIKE_19N_GUIDE), await publishB2Article(STRIKE_20N_GUIDE));
-    // 19 Nov 2026: the 23 and 26 Nov day pages on their own (strike-days-2326n.ts).
-    if (wants("huelga-23-26n")) published.push(await publishB2Article(STRIKE_23N_GUIDE), await publishB2Article(STRIKE_26N_GUIDE));
-    if (wants("huelgas-espana-links")) published.push(await publishB2Article(STRIKES_GUIDE), await publishB2Article(STRIKE_11N));
-    // 6 Nov 2026: the 11N general strike city by city (Madrid, Valencia,
-    // Sevilla…), rendered from strike-11n-cities-data.ts; in Catalan and
-    // English too since 10 Nov 2026 (strike-11n-cities-i18n/), every edition
-    // in one entry. On its own so a regional order or a demonstration
-    // republishes only these pages; the 11N page and the strikes hub, which
-    // link to every Spanish one, go out with `strike-11n`. The halves `-a`
-    // and `-b` are for a retry after a timeout.
-    if (wants("strike-11n-cities")) {
-      for (const article of STRIKE_11N_CITY_ARTICLES) published.push(await publishB2UnkeyedArticle(article));
-      // 9 Nov 2026: the Spain-wide page, built from the same registry (ca, es and en since 10 Nov).
-      published.push(await publishB2UnkeyedArticle(STRIKE_11N_SPAIN));
-    }
-    if (wants("strike-11n-cities-a")) {
-      for (const article of STRIKE_11N_CITY_ARTICLES.slice(0, 7)) published.push(await publishB2UnkeyedArticle(article));
-    }
-    if (wants("strike-11n-cities-b")) {
-      for (const article of STRIKE_11N_CITY_ARTICLES.slice(7)) published.push(await publishB2UnkeyedArticle(article));
-      published.push(await publishB2UnkeyedArticle(STRIKE_11N_SPAIN));
+    if (wants("huelgas-espana")) published.push(await publishB2Article(STRIKES_SPAIN_GUIDE));
+    if (wants("huelgas-espana-links")) published.push(await publishB2Article(STRIKES_GUIDE));
+    // 28 Nov 2026: after the deploy that ships their redirects (migration/redirects.csv),
+    // archive the merged strike pages' rows so no sitemap, feed, listing or hreflang
+    // names them, purge them and their hubs from the CDN and tell IndexNow. Not in
+    // `all`: run once, by name. Idempotent.
+    if (only === "strikes-merged") {
+      archived = await archiveTranslations(MERGED_STRIKE_PATHS);
+      for (const item of MERGED_STRIKE_PATHS) mergedPaths.push(mergedHref(item));
+      mergedPaths.push(...new Set(MERGED_STRIKE_PATHS.map(mergedHubHref)));
     }
     // 9 Nov 2026: when the dole and pensions are paid (SEPE, Social Security); ca, es and en since 10 Nov.
     if (wants("pagos")) published.push(await publishB2Article(PAY_DATES));
@@ -577,7 +548,7 @@ export async function POST(request: Request) {
     if (grossaCheckWanted) gordoCodePaths.push(...grossaCheckPublishPaths().pages);
     if (ninoCheckWanted) gordoCodePaths.push(...ninoCheckPublishPaths().pages);
     if (wants("gordo-navidad-links")) published.push(await publishB2Article(LOTERIA_NADAL));
-    const codePaths = [...(wants("calendario-2027-espana") ? [...spainPaths(), ...spainDayPaths(), ...editionPaths()] : []), ...gordoCodePaths];
+    const codePaths = [...(wants("calendario-2027-espana") ? [...spainPaths(), ...spainDayPaths(), ...editionPaths()] : []), ...gordoCodePaths, ...mergedPaths];
     // "Posa el calendari laboral 2027 al teu web" (/ca/festius/2027/al-teu-web/,
     // /es/festivos/2027/en-tu-web/, /en/holidays/2027/for-your-website/) and the
     // three 2027 hubs that link it: code routes (dynamicParams = true), shipped
@@ -677,7 +648,7 @@ export async function POST(request: Request) {
     // Bing and ChatGPT search find the change in minutes, not days.
     const indexNow = await pingIndexNow([...surfaces.map((surface) => `/${surface.locale}/${surface.path}`), ...codePaths]);
 
-    return NextResponse.json({ ok: true, seed, published, pages: pages.pages.length, indexNow, cdnPurge });
+    return NextResponse.json({ ok: true, seed, published, pages: pages.pages.length, indexNow, cdnPurge, ...(archived ? { archived } : {}) });
   } catch (error) {
     return NextResponse.json({ ok: false, error: describeError(error) }, { status: 500 });
   }

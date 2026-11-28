@@ -515,7 +515,8 @@ export function nearbyStrikes(strike: Strike, asOf: string = STRIKES_AS_OF, stri
 function strikeLink(other: Strike, locale: Locale, asOf: string, strikes: Strike[]): string {
   const guide = linkedGuide(other, asOf, strikes);
   if (guide) return b2link(guide, locale, B2_TITLES[guide][locale]);
-  if (other.scope === "general" && other.dates.includes(STRIKE_11N_DATE)) return b2link("strike11n", locale, B2_TITLES.strike11n[locale]);
+  // 28 Nov 2026: the 11N page was merged into the Spain hub (MERGED_INTO), which has it among its past strikes.
+  if (other.scope === "general" && other.dates.includes(STRIKE_11N_DATE)) return b2link("strikesSpain", locale, B2_TITLES.strikesSpain[locale]);
   return b2link("strikes", locale, B2_TITLES.strikes[locale]);
 }
 
@@ -648,7 +649,7 @@ const RENFE: GuideSpec = {
           `Rodalies de Catalunya i els trens regionals són un servei del Grup Renfe: per a la vaga del 29 d'octubre, l'${link(U.ordreRenfe29, "Ordre EMT/210/2026")} en garantia «el servei essencial de transport de viatgers per ferrocarril a Catalunya (serveis de rodalies i regionals) que presta l'empresa Grupo Renfe», i ${link(U.rodalies29, "l'avís de Rodalies")} enllaçava l'horari de serveis mínims de cada línia.${c.strike.minimumServices.status === "pending" ? ` Quan es publiquin els d'aquesta vaga, mira'ls a ${link(U.rodaliesStatus, "rodalies.gencat.cat")}.` : ""}`,
           `**Els avisos en directe de cada línia:** ${lineLinks("ca")}.`,
         ),
-        ...(c.strike.id === SPAIN_RAIL_ENTRY ? paras(`**Fora de Catalunya** (Cercanías de Madrid, València, Sevilla, Bilbao i altres xarxes, AVE i Mitja Distància): ${b2link("railStrike17n", "ca", "la vaga de trens del 17 de novembre a Espanya")}.`) : []),
+        ...(c.strike.id === SPAIN_RAIL_ENTRY ? paras(`**Fora de Catalunya** (Cercanías de Madrid, València, Sevilla, Bilbao i altres xarxes, AVE i Mitja Distància): ${b2link("strikesSpain", "ca", "la vaga de trens del 17 de novembre, a les vagues anteriors a Espanya")}.`) : []),
         ...dayPageParas(c),
       ],
       todo: (c) => [
@@ -693,7 +694,7 @@ const RENFE: GuideSpec = {
           `Rodalies de Catalunya y los trenes regionales son un servicio del Grupo Renfe: para la huelga del 29 de octubre, la ${link(U.ordreRenfe29, "Ordre EMT/210/2026")} garantizaba «el servei essencial de transport de viatgers per ferrocarril a Catalunya (serveis de rodalies i regionals) que presta l'empresa Grupo Renfe», y ${link(U.rodalies29, "el aviso de Rodalies")} enlazaba el horario de servicios mínimos de cada línea.${c.strike.minimumServices.status === "pending" ? ` Cuando se publiquen los de esta huelga, míralos en ${link(U.rodaliesStatus, "rodalies.gencat.cat")}.` : ""}`,
           `**Los avisos en directo de cada línea:** ${lineLinks("es")}.`,
         ),
-        ...(c.strike.id === SPAIN_RAIL_ENTRY ? paras(`**Fuera de Cataluña** (Cercanías de Madrid, Valencia, Sevilla, Bilbao y otras redes, AVE y Media Distancia): ${b2link("railStrike17n", "es", "la huelga de trenes del 17 de noviembre en España")}.`) : []),
+        ...(c.strike.id === SPAIN_RAIL_ENTRY ? paras(`**Fuera de Cataluña** (Cercanías de Madrid, Valencia, Sevilla, Bilbao y otras redes, AVE y Media Distancia): ${b2link("strikesSpain", "es", "la huelga de trenes del 17 de noviembre, en las huelgas anteriores en España")}.`) : []),
         ...dayPageParas(c),
       ],
       todo: (c) => [
@@ -733,7 +734,7 @@ const RENFE: GuideSpec = {
           `Rodalies de Catalunya and the regional trains are a Renfe Group service: for the 29 October strike, ${link(U.ordreRenfe29, "Order EMT/210/2026")} guaranteed "el servei essencial de transport de viatgers per ferrocarril a Catalunya (serveis de rodalies i regionals) que presta l'empresa Grupo Renfe" (the essential rail passenger service in Catalonia, Rodalies and regional, that Grupo Renfe provides), and ${link(U.rodalies29, "Rodalies' notice")} linked a minimum-service timetable for every line.${c.strike.minimumServices.status === "pending" ? ` Once this strike's are out, check them on ${link(U.rodaliesStatus, "rodalies.gencat.cat")}.` : ""}`,
           `**Live notices for every line:** [Rodalies today](${rodaliesHub("en")}), read live from Rodalies de Catalunya.`,
         ),
-        ...(c.strike.id === SPAIN_RAIL_ENTRY ? paras(`**Outside Catalonia** (Cercanías in Madrid, Valencia, Seville, Bilbao and other networks, AVE and Media Distancia): ${b2link("railStrike17n", "en", "the 17 November rail strike across Spain")}.`) : []),
+        ...(c.strike.id === SPAIN_RAIL_ENTRY ? paras(`**Outside Catalonia** (Cercanías in Madrid, Valencia, Seville, Bilbao and other networks, AVE and Media Distancia): ${b2link("strikesSpain", "en", "the 17 November rail strike, in past strikes in Spain")}.`) : []),
         ...dayPageParas(c),
       ],
       todo: (c) => [

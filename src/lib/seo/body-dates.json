@@ -23,8 +23,8 @@
    "files": 3
   },
   "block:shopsChristmas": {
-   "date": "2026-11-27T00:35:17.000Z",
-   "fingerprint": "v1:90cbf74e663e989472e3657ca5e37ca6",
+   "date": "2026-11-28T13:44:40.183Z",
+   "fingerprint": "v1:cc7b64312c245d107169222a7163b5c6",
    "files": 22
   },
   "block:touristTax": {
@@ -53,13 +53,13 @@
    "files": 7
   },
   "christmas-fairs": {
-   "date": "2026-11-28T09:25:47.000Z",
-   "fingerprint": "v1:1479b013ea8416c38c9029c4cf335959",
+   "date": "2026-11-28T12:10:31.000Z",
+   "fingerprint": "v1:d78ef4107208505bfd6bf02c35263fc0",
    "files": 27
   },
   "elections": {
-   "date": "2026-11-27T03:41:34.593Z",
-   "fingerprint": "v1:fa19e026627dc96adc4365ce99c574ea",
+   "date": "2026-11-28T12:27:16.000Z",
+   "fingerprint": "v1:5af356ba2d91acf50e81d402dd980d32",
    "files": 35
   },
   "embed-2027": {
@@ -208,8 +208,8 @@
    "files": 9
   },
   "polls": {
-   "date": "2026-11-27T00:47:59.034Z",
-   "fingerprint": "v1:578b09e1d5e62d8d1a7c641bcf9b8300",
+   "date": "2026-11-28T12:27:16.000Z",
+   "fingerprint": "v1:f281828927f046d82a5c3209fbbb88aa",
    "files": 13
   },
   "purchase-costs": {
@@ -273,8 +273,8 @@
    "files": 40
   },
   "today": {
-   "date": "2026-11-27T00:28:06.000Z",
-   "fingerprint": "v1:cc8de20a8746899f869e4deedac6aed5",
+   "date": "2026-11-28T13:44:40.183Z",
+   "fingerprint": "v1:34d37315ca6720e4b5338d3a08d168c2",
    "files": 12
   },
   "traffic-fines": {

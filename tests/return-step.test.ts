@@ -63,16 +63,18 @@ test("every strike and election guide gets the block, in all three languages, wi
 
 test("the strike pages offer 'is today a holiday?' and the strikes hub; the hub itself offers the Spain calendar instead of itself", () => {
   for (const locale of LOCALES) {
-    const page = returnStepForEntry({ href: b2href("strike26n", locale), key: null, locale }, TODAY)!;
-    assert.deepEqual(page.links.map((l) => l.target), ["strikes_spain_hub", "spain_holidays"]);
-    const education = returnStepForEntry({ href: b2href("strikeEducation", locale), key: null, locale }, TODAY)!;
-    assert.deepEqual(education.links.map((l) => l.target), ["holiday_today", "strikes_hub"]);
-    assert.equal(education.links[0]!.href, b2href("holidayToday", locale));
+    // 28 Nov 2026: the day pages and the education guide were merged into the hubs (they redirect): the Renfe guide and the Spain calendar are the strike pages.
+    const page = returnStepForEntry({ href: b2href("strikesSpain", locale), key: null, locale }, TODAY)!;
+    assert.deepEqual(page.links.map((l) => l.target), ["spain_holidays", "strikes_hub"]);
+    const renfe = returnStepForEntry({ href: b2href("strikeRenfe", locale), key: null, locale }, TODAY)!;
+    assert.deepEqual(renfe.links.map((l) => l.target), ["holiday_today", "strikes_hub"]);
+    assert.equal(renfe.links[0]!.href, b2href("holidayToday", locale));
+    assert.equal(returnStepForEntry({ href: `/${locale}/${B2_PATHS.strike26n[locale]}/`, key: null, locale }, TODAY), null);
     const hub = returnStepForEntry({ href: b2href("strikes", locale), key: null, locale }, TODAY)!;
     assert.deepEqual(hub.links.map((l) => l.target), ["holiday_today", "strikes_spain_hub"]);
     // Once the December long weekend is past the Spain pages offer the Catalonia hub next to the Spain calendar.
-    const later = returnStepForEntry({ href: b2href("strike26n", locale), key: null, locale }, "2026-12-09")!;
-    assert.deepEqual(later.links.map((l) => l.target), ["strikes_spain_hub", "strikes_hub"]);
+    const later = returnStepForEntry({ href: b2href("strikesSpain", locale), key: null, locale }, "2026-12-09")!;
+    assert.deepEqual(later.links.map((l) => l.target), ["strikes_hub"]);
   }
 });
 
