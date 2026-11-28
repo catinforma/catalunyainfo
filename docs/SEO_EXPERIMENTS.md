@@ -16311,3 +16311,7 @@ Why. ES: "t casual 1 zona" 128 impressions at **3.9, 0 clicks** and "tarjeta t c
 **Review 2026-12-01** with the 29N review (`snapshot.py page spain-election-night 7`, `page noche-electoral 7`); no revert rule (correctness).
 
 **Outcome:** _pending_
+
+## 2026-11-28 — Election-night guide: "Interior has not announced its results site" corrected (factual, body)
+- URLs: /ca/guies/nit-electoral-resultats-escrutini/, /es/guias/noche-electoral-resultados-escrutinio/, /en/guides/spain-election-night-results/
+- The "where to see results" paragraph said Interior had not announced its 29N site (checked 26 Nov). Interior's note of 26 Nov announces the website and app «disponibles a partir de este sábado». Now: it announced them in that note (linked); the results site itself is still not named or linked (ELECTION_NIGHT_RESULTS_URL stays null, owner decision). Title/meta/H1/lead unchanged. Review with the 29N review on 1 Dec.

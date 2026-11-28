@@ -251,7 +251,7 @@ const COPY: Record<Locale, T> = {
     clockNote: "Fonts: LOREG, calendari de la Junta Electoral Central i Ministeri de l'Interior (nota del 26 de novembre de 2026: primers resultats des de les 21.00, després del tancament a les Canàries).",
     whereTitle: "On veure els resultats de les eleccions generals del 29N",
     where: [
-      `Els dona el **Ministeri de l'Interior**, que en cada elecció obre un web de resultats propi i una aplicació. Per al 23J del 2023 ho va anunciar tres dies abans. ${SITE ? `Per al 29N, el web oficial de resultats és [aquest](${SITE}).` : "Per al 29N encara no ho ha fet (consultat el " + checkedDay("ca", RESULTS_SITE_CHECKED) + ")."}`,
+      `Els dona el **Ministeri de l'Interior**, que en cada elecció obre un web de resultats propi i una aplicació. Per al 23J del 2023 ho va anunciar tres dies abans. ${SITE ? `Per al 29N, el web oficial de resultats és [aquest](${SITE}).` : `Per al 29N ho va anunciar en una [nota del 26 de novembre](${INTERIOR_RESULTS_NOTE}): el web i l'aplicació funcionen des del dissabte 28.`}`,
       "El 20 d'octubre, Interior va presentar **29neleccionesgenerales.es** com el web oficial d'aquestes eleccions, però no ha dit si hi publicarà els resultats. Fins que ho anunciï, la referència és aquest web i la pàgina del 29N a **Infoelectoral**, el portal electoral d'Interior. La Generalitat no publica un recompte propi de les eleccions generals: les seves dades obertes arriben més tard.",
     ],
     countTitle: "D'on surten les xifres",
@@ -359,7 +359,7 @@ const COPY: Record<Locale, T> = {
     clockNote: "Fuentes: LOREG, calendario de la Junta Electoral Central y Ministerio del Interior (nota del 26 de noviembre de 2026: primeros resultados desde las 21:00, tras el cierre en Canarias).",
     whereTitle: "Dónde ver los resultados de las elecciones generales del 29N",
     where: [
-      `Los da el **Ministerio del Interior**, que en cada elección abre una web de resultados propia y una aplicación. Para el 23J de 2023 lo anunció tres días antes. ${SITE ? `Para el 29N, la web oficial de resultados es [esta](${SITE}).` : "Para el 29N todavía no lo ha hecho (consultado el " + checkedDay("es", RESULTS_SITE_CHECKED) + ")."}`,
+      `Los da el **Ministerio del Interior**, que en cada elección abre una web de resultados propia y una aplicación. Para el 23J de 2023 lo anunció tres días antes. ${SITE ? `Para el 29N, la web oficial de resultados es [esta](${SITE}).` : `Para el 29N lo anunció en una [nota del 26 de noviembre](${INTERIOR_RESULTS_NOTE}): la web y la aplicación funcionan desde el sábado 28.`}`,
       "El 20 de octubre, Interior presentó **29neleccionesgenerales.es** como la web oficial de estas elecciones, pero no ha dicho si publicará allí los resultados. Hasta que lo anuncie, la referencia es esa web y la página del 29N en **Infoelectoral**, el portal electoral de Interior. La Generalitat no publica un recuento propio de las elecciones generales: sus datos abiertos llegan más tarde.",
     ],
     countTitle: "De dónde salen las cifras",
@@ -467,7 +467,7 @@ const COPY: Record<Locale, T> = {
     clockNote: "Sources: the electoral law (LOREG), the Central Electoral Board calendar and the Interior Ministry (press note of 26 November 2026: first results from 21:00, after the Canary Islands close).",
     whereTitle: "Where to see the 2026 Spain general election results",
     where: [
-      `They come from the **Spanish Ministry of the Interior**, which opens its own results website and app for each election. For the July 2023 election it announced them three days before. ${SITE ? `For 29 November, its official results site is [here](${SITE}).` : "For 29 November it has not done so yet (checked on " + checkedDay("en", RESULTS_SITE_CHECKED) + ")."}`,
+      `They come from the **Spanish Ministry of the Interior**, which opens its own results website and app for each election. For the July 2023 election it announced them three days before. ${SITE ? `For 29 November, its official results site is [here](${SITE}).` : `For 29 November it announced them in a [press note of 26 November](${INTERIOR_RESULTS_NOTE}): the website and app are available from Saturday 28.`}`,
       "On 20 October the ministry presented **29neleccionesgenerales.es** as the official website of this election, but it has not said whether results will be published there. Until it does, the reference is that site and the 29-N page on **Infoelectoral**, the ministry's election portal. The Catalan government does not publish its own count for general elections; its open data comes later.",
     ],
     countTitle: "Where the figures come from",
