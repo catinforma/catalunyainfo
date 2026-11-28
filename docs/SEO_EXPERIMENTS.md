@@ -16429,4 +16429,23 @@ Why. ES: "t casual 1 zona" 128 impressions at **3.9, 0 clicks** and "tarjeta t c
 
 **Review 2026-12-04**: `snapshot.py page spain-election-night-results 7`, `noche-electoral-resultados`, `nit-electoral-resultats`; clicks on 29-30 Nov. On the night: curl the site, grep "resultados".
 
+## 2026-11-28 — DOGC 2027 local order: publication made a one-hour job (watcher, HTML+PDF cross-read, exact 2026 reproduction, runbook) — tooling only, no page change, no deploy needed (worker 12B)
+
+**Why.** "calendario laboral <town> 2027" / "festivos <town> 2027" are the town pages' best queries (positions 1-3 for Castelldefels 2.0, Mataró 1.9, Reus 2.4, Viladecans 3.3) and peak in December-January; the 2027 order is expected 3-28 Dec (the 2026 one: Ordre EMT/208/2025, DOGC 9565, 17.12.2025). Being first with every town's official days needs the publication to take an hour, not a day.
+
+**What existed (24 Nov entry above).** `find`/`ingest`/`prepare2027` in `scripts/holidays-snapshot.ts`, `buildNextYear` in `ingest.ts` (two days per town, valid 2027 dates, Aran list, left-out councils, orphans), `councilDisagreements`, `tests/holiday-ingest.test.ts` (2026 text with the year label moved).
+
+**Built (no page text, title, meta, H1 or lead changed; `first-screen.ts` untouched; `local-2027.json` still empty).**
+- `watch`: the daily check, about six requests per run (newest DOGC summary + only the issues since the last run, state file `~/.cache/catalunyainfo/holidays-watch-2027.json`; the order's DOGC record once known, for new amendments/corrections; open-data metadata + 2027 row count; Treball's normativa page). Exit 0 once the order is known, 3 while not. Also flags the 2027 shop-opening resolution. Live run 28 Nov 12:28 UTC: DOGC read up to núm. 9804 (27.11.2026), `NOT PUBLISHED`; open data 0 rows for 2027 (rows updated 2026-03-02, metadata 2026-04-10); Treball lists no 2027 local order.
+- The order is now read from the DOGC API's own record (POST `portaldogc.gencat.cat/eadop-rest/api/dogc/documentDOGC`, `textDocument` HTML; no pdftotext needed) **and** from the PDF; `ingest`/`prepare2027` refuse if the two parse differently. For the 2026 order and its amendment they parse identically (43 comarques; 7 amendment sentences).
+- New checks: every key one snapshot municipality with its own Catalan INE code, none twice (`identityProblems`, blocks the write); council report (confirms / differs / nuclei differ / newly known) replacing the bare `COUNCIL DIFFERS` list; same-year rehearsal prints `REPRODUCES SNAPSHOT`; `--out <file>` rehearsal copy; `crosscheck` / `--opendata` against b4eh-r8up by INE code.
+- `parseSummary` now reads the long date of `summaryLastPublishedDOGC` ("Divendres, 27 de novembre de 2026").
+- Runbook: `docs/HOLIDAYS_2027_RUNBOOK.md` (watch, dry run, write, tests, deploy, publish groups, IndexNow prefixes, live check, after-day).
+
+**Acceptance (2026 reproduction).** Live, 28 Nov: `prepare2027 --order 1032232 --amend 1034587 --year 2026` -> "HTML and PDF of the order parse to the same entries", "REPRODUCES SNAPSHOT 2026: all 917 towns and their nuclei identical; the 30 left-out councils are the snapshot's", dry run clean (one known warning, Seguer). Open data 2026 vs the result: 909 compared by INE, 900 identical, 9 differ (7 = the councils Ordre EMT/3/2026 amended, which the open data never took in; l'Esquirol and la Baronia de Rialb listed by nuclei), 8 councils without rows. Offline in `tests/holiday-watch.test.ts` (14 tests; fixtures `dogc-document-1032232.json`, `dogc-document-1034587.json`, `opendata-b4eh-r8up-2026.tsv`, read 28 Nov).
+
+**Decision for the head on the day.** Writing `local-2027.json` changes, by design, the title, H1 and description of the 492 town pages with no council days (they gain "2026 i 2027" and the days) and the descriptions of the 425 council towns. Official factual update: allowed in a 28-day window, but log it and name it as a confounder in the council-towns (to 16 Dec) and TODAY_FIRST entries.
+
+**Review:** daily `watch` from 1 Dec; the day the order appears (runbook); 2026-12-15 (the 24 Nov date guard).
+
 **Outcome:** _pending_

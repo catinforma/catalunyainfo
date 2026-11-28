@@ -70,6 +70,29 @@ export function cleanText(raw: string): string[] {
     .filter((line) => line !== "" && !FURNITURE.some((re) => re.test(line)));
 }
 
+const ENTITIES: Record<string, string> = { nbsp: " ", amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', laquo: '"', raquo: '"', middot: "·", shy: "" };
+
+/**
+ * The DOGC's HTML view of a document as plain text, one paragraph per line,
+ * ready for `cleanText` and the parsers above. Input is the `textDocument`
+ * field of the DOGC API's `documentDOGC` response (POST
+ * `https://portaldogc.gencat.cat/eadop-rest/api/dogc/documentDOGC`, form
+ * `documentId`, `language=ca`), which is what dogc.gencat.cat renders: one
+ * `<p>` per entry ("<p>Figueres, 25 de maig i 29 de juny.</p>"), nuclei
+ * indented with `&nbsp;`. No page furniture, and no `pdftotext` needed.
+ */
+export function textFromDogcHtml(html: string): string {
+  return html
+    .replace(/<!--[^]*?-->/g, "")
+    .replace(/<\s*(script|style)\b[^]*?<\/\s*\1\s*>/gi, "")
+    .replace(/<\s*br\s*\/?\s*>/gi, "\n")
+    .replace(/<\/\s*(p|div|li|h[1-6]|tr|table|ul|ol)\s*>/gi, "\n")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number(dec)))
+    .replace(/&([a-z]+);/gi, (whole, name: string) => ENTITIES[name.toLowerCase()] ?? whole);
+}
+
 /* -------------------------------------------------------------------------- */
 /* Names                                                                      */
 /* -------------------------------------------------------------------------- */

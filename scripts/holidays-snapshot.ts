@@ -12,6 +12,19 @@
  *       Reads the open-data metadata only and says whether rows for next year
  *       have appeared. Exits 0 either way; prints what changed.
  *
+ *   npm run holidays:snapshot -- watch [--year 2027] [--state <file>] [--no-treball]
+ *       The daily check (runbook: docs/HOLIDAYS_2027_RUNBOOK.md). Reads only
+ *       the DOGC issues published since the last run (state file, default
+ *       ~/.cache/catalunyainfo/holidays-watch-2027.json), the order's DOGC
+ *       record once known (new amendments, corrections), the open-data
+ *       metadata and 2027 row count, Treball's normativa page: about six
+ *       requests. "NEW:" lines say what changed. Exit 0 once the order is
+ *       known, 3 while it is not, 1 if nothing could be read.
+ *
+ *   npm run holidays:snapshot -- crosscheck [--year 2027] [--rows file.tsv] [--file local-2027.json]
+ *       The DOGC days on file against the open data's rows of the year, by
+ *       INE code (one request). The DOGC wins; differences are read, not applied.
+ *
  *   npm run holidays:snapshot -- find [--year 2027] [--since YYYY-MM-DD] [--from-issue N]
  *       Is next year's local-holiday order in the DOGC? Reads the DOGC's own
  *       summaries (the API behind dogc.gencat.cat) from the newest issue back
@@ -40,13 +53,18 @@
  *
  * A PDF is converted with `pdftotext -enc UTF-8` (Git for Windows ships it in
  * /mingw64/bin; poppler-utils elsewhere). A bare number is taken as a DOGC
- * documentId and downloaded from portaldogc.gencat.cat first.
+ * documentId: read as the DOGC API's HTML text (POST documentDOGC) and, for
+ * `prepare2027`/`ingest`, also as the PDF; the two must parse the same
+ * (`--no-pdf` skips the PDF). `.html` and `.json` (a saved documentDOGC
+ * response) files are read too. Same-year runs (`--year 2026`) print whether
+ * the result reproduces the snapshot exactly; `--out <file>` writes a
+ * rehearsal copy; `--opendata <file.tsv>` adds the open-data cross-check.
  */
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 
 import {
   articleFirst,
@@ -54,19 +72,28 @@ import {
   parseAmendments,
   parseLocalOrder,
   parseShopResolution,
+  textFromDogcHtml,
   type OrderComarca,
 } from "../src/lib/programmatic/holidays/dogc.ts";
 import { applyAmendments, locate, nucleiAfter, sameComarca } from "../src/lib/programmatic/holidays/match.ts";
 import { slugify } from "../src/lib/programmatic/holidays/slug.ts";
 import {
+  DOGC_DOCUMENT_API,
   DOGC_PAGE,
   DOGC_PDF,
+  compareToSnapshot,
+  councilReport,
   dogcRef,
   findLocalOrders,
+  openDataDiff,
+  parseDocumentResponse,
+  parseOpenDataTsv,
   parseSummary,
   sourceRefOf,
   type LocalOrderHit,
+  type OpenDataRow,
 } from "../src/lib/programmatic/holidays/ingest.ts";
+import { emptyState, issuesToRead, updateWatch, type WatchState } from "../src/lib/programmatic/holidays/watch.ts";
 import type { DatePlace, HolidaySnapshot, NextYearLocal, NucleusDays, SnapshotMunicipality, SourceRef } from "../src/lib/programmatic/holidays/types.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -156,9 +183,29 @@ async function fetchText(url: string): Promise<string> {
   return response.text();
 }
 
-/** A DOGC text: a .txt file, a .pdf (via pdftotext) or a documentId (downloaded). */
-async function readDogc(source: string): Promise<string> {
+/** The DOGC document record (POST documentDOGC): title, HTML text, corrections, amendment count. */
+async function fetchDogcDocument(documentId: string): Promise<ReturnType<typeof parseDocumentResponse>> {
+  const response = await fetch(DOGC_DOCUMENT_API, {
+    method: "POST",
+    headers: { "user-agent": "CatalunyaInfo holidays snapshot (+https://www.catalunyainfo.com)", "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ documentId, language: "ca" }).toString(),
+    signal: AbortSignal.timeout(60_000),
+  });
+  if (!response.ok) throw new Error(`DOGC document ${documentId}: HTTP ${response.status}`);
+  return parseDocumentResponse(await response.json());
+}
+
+/**
+ * A DOGC text: a .txt file, a .pdf (via pdftotext), an .html file (the
+ * DOGC's HTML view or the API's `textDocument`), a .json file (a saved
+ * `documentDOGC` response) or a documentId: downloaded as the API's HTML text
+ * (`via` "api", the default: no pdftotext needed) or as the PDF (`via` "pdf").
+ */
+async function readDogc(source: string, via: "api" | "pdf" = "api"): Promise<string> {
   let path = source;
+  if (/^\d{6,8}$/.test(source) && via === "api") return (await fetchDogcDocument(source)).text;
+  if (/\.json$/i.test(source)) return parseDocumentResponse(JSON.parse(readFileSync(source, "utf8"))).text;
+  if (/\.html?$/i.test(source)) return textFromDogcHtml(readFileSync(source, "utf8"));
   if (/^\d{6,8}$/.test(source)) {
     const dir = mkdtempSync(join(tmpdir(), "dogc-"));
     path = join(dir, `${source}.pdf`);
@@ -212,7 +259,7 @@ async function build(): Promise<void> {
 
   // DOGC texts: the 2026 order, its amendments, the shop-opening resolution.
   const orderText = await readDogc(arg("order") ?? join(FIXTURES, "ordre-emt-208-2025.txt"));
-  const amendTexts = await Promise.all((args("amend").length ? args("amend") : [join(FIXTURES, "ordre-emt-3-2026.txt")]).map(readDogc));
+  const amendTexts = await Promise.all((args("amend").length ? args("amend") : [join(FIXTURES, "ordre-emt-3-2026.txt")]).map((s) => readDogc(s)));
   const shopsText = await readDogc(arg("shops") ?? join(FIXTURES, "resolucio-emt-4342-2025.txt"));
 
   const order = parseLocalOrder(orderText);
@@ -641,9 +688,29 @@ async function runBuild(options: BuildOptions): Promise<void> {
   const snapshot = JSON.parse(readFileSync(SNAPSHOT, "utf8")) as HolidaySnapshot;
   const { buildNextYear } = await import("../src/lib/programmatic/holidays/ingest.ts");
   const { regionalDays } = await import("../src/lib/programmatic/holidays/data.ts");
+  const orderText = await readDogc(options.orderSource);
+  const amendmentTexts = await Promise.all(options.amendSources.map((s) => readDogc(s)));
+  // A documentId is read twice, as the API's HTML text and as the PDF: two renderings of the same
+  // official text must parse to the same entries, or a person reads the order before anything is written.
+  const twoWayProblems: string[] = [];
+  if (/^\d{6,8}$/.test(options.orderSource) && !process.argv.includes("--no-pdf")) {
+    try {
+      const pdfText = await readDogc(options.orderSource, "pdf");
+      const same = JSON.stringify(parseLocalOrder(orderText)) === JSON.stringify(parseLocalOrder(pdfText));
+      console.log(same ? "HTML and PDF of the order parse to the same entries" : "");
+      if (!same) twoWayProblems.push("the order's HTML text and its PDF parse differently: compare them (run prepare2027 with --order <id> --no-pdf and --order <file.pdf>)");
+      for (const id of options.amendSources.filter((s) => /^\d{6,8}$/.test(s))) {
+        const a = parseAmendments(await readDogc(id), options.year);
+        const b = parseAmendments(await readDogc(id, "pdf"), options.year);
+        if (JSON.stringify(a) !== JSON.stringify(b)) twoWayProblems.push(`amendment ${id}: HTML text and PDF parse differently`);
+      }
+    } catch (error) {
+      console.log(`WARNING: PDF cross-read skipped (${error instanceof Error ? error.message : error}); the HTML text alone is used`);
+    }
+  }
   const result = buildNextYear({
-    orderText: await readDogc(options.orderSource),
-    amendmentTexts: await Promise.all(options.amendSources.map(readDogc)),
+    orderText,
+    amendmentTexts,
     snapshot,
     year: options.year,
     source: options.source,
@@ -666,25 +733,53 @@ async function runBuild(options: BuildOptions): Promise<void> {
   );
   // The pages showed these councils' own days before the order (council-2027.ts); the order now
   // wins. Where the two differ, check the town before the deploy: the page's days will change.
-  const { councilDisagreements } = await import("../src/lib/programmatic/holidays/council-2027.ts");
-  for (const d of councilDisagreements(result.next.municipalities)) {
-    console.log(`COUNCIL DIFFERS: ${d.slug}: council ${d.council.join(", ")}; order ${d.dogc.join(", ") || "(none)"}`);
+  const { COUNCIL_2027 } = await import("../src/lib/programmatic/holidays/council-2027.ts");
+  if (options.year === YEAR + 1) {
+    const council = councilReport(result.next.municipalities, COUNCIL_2027);
+    console.log(
+      `council-approved days on the pages today: ${Object.keys(COUNCIL_2027).length} towns; the order confirms ${council.same.length}, differs for ${council.differ.length}` +
+        `, nuclei differing ${council.nucleiDiffer.length}; towns shown as "pending" that now get the order's days: ${council.newlyKnown.length}`,
+    );
+    for (const d of council.differ) console.log(`COUNCIL DIFFERS: ${d.slug}: council ${d.council.join(", ")}; order ${d.dogc.join(", ") || "(none)"}`);
+    for (const d of council.nucleiDiffer) console.log(`COUNCIL DIFFERS (nucleus): ${d.slug} / ${d.nucleus}: council ${d.council.join(", ")}; order ${d.dogc.join(", ") || "(none)"}`);
   }
+  // Same-year rehearsal (the acceptance test): the result must be the snapshot's own data, exactly.
+  if (options.year === snapshot.year) {
+    const diffs = compareToSnapshot(result.next.municipalities, snapshot);
+    const excludedSame = [...result.stats.unlistedStill].sort().join("|") === snapshot.excluded.map((e) => e.name).sort().join("|");
+    console.log(
+      diffs.length === 0 && excludedSame
+        ? `REPRODUCES SNAPSHOT ${snapshot.year}: all ${snapshot.municipalities.length} towns and their nuclei identical; the ${snapshot.excluded.length} left-out councils are the snapshot's`
+        : `DOES NOT REPRODUCE SNAPSHOT ${snapshot.year}: ${diffs.length} difference(s)${excludedSame ? "" : "; left-out councils differ"}`,
+    );
+    for (const d of diffs.slice(0, 50)) console.log(`  ${d}`);
+  }
+  const rowsFile = arg("opendata");
+  if (rowsFile) printOpenDataDiff(parseOpenDataTsv(readFileSync(rowsFile, "utf8")), result.next.municipalities, snapshot, options.year);
   for (const warning of result.warnings) console.log(`WARNING: ${warning}`);
   // A wrong-year order makes every date a problem (thousands of lines): the first ones say what is wrong.
+  const errors = [...twoWayProblems, ...result.errors];
   const SHOWN_PROBLEMS = 100;
-  for (const error of result.errors.slice(0, SHOWN_PROBLEMS)) console.log(`PROBLEM: ${error}`);
-  if (result.errors.length > SHOWN_PROBLEMS) console.log(`PROBLEM: … and ${result.errors.length - SHOWN_PROBLEMS} more (the first one is usually the cause)`);
+  for (const error of errors.slice(0, SHOWN_PROBLEMS)) console.log(`PROBLEM: ${error}`);
+  if (errors.length > SHOWN_PROBLEMS) console.log(`PROBLEM: … and ${errors.length - SHOWN_PROBLEMS} more (the first one is usually the cause)`);
+
+  // --out <file>: the result anywhere, any year (rehearsals); never local-2027.json.
+  const out = arg("out");
+  if (out) {
+    if (resolve(out) === LOCAL_2027) throw new Error("--out cannot be local-2027.json: use --write");
+    writeFileSync(out, `${JSON.stringify(result.next, null, 1)}\n`);
+    console.log(`result written to ${out} (rehearsal copy; local-2027.json untouched)`);
+  }
 
   if (!options.write) {
-    console.log(result.errors.length ? `DRY RUN: ${result.errors.length} problem(s); --write would refuse.` : "DRY RUN: clean. Add --write to store local-2027.json.");
-    if (result.errors.length) process.exitCode = 1;
+    console.log(errors.length ? `DRY RUN: ${errors.length} problem(s); --write would refuse.` : "DRY RUN: clean. Add --write to store local-2027.json.");
+    if (errors.length) process.exitCode = 1;
     return;
   }
-  if (result.errors.length) throw new Error("not written: fix the problems above first");
+  if (errors.length) throw new Error("not written: fix the problems above first");
   if (options.year !== YEAR + 1) throw new Error(`the order is for ${options.year}, expected ${YEAR + 1}`);
   writeFileSync(LOCAL_2027, `${JSON.stringify(result.next, null, 1)}\n`);
-  console.log(`written ${LOCAL_2027} (year ${options.year}): review the diff, run the holiday tests, deploy, then follow the runbook (docs/SEO_EXPERIMENTS.md, entry "2026-11-24 - DOGC 2027 local order")`);
+  console.log(`written ${LOCAL_2027} (year ${options.year}): review the diff, run the holiday tests, deploy, then follow docs/HOLIDAYS_2027_RUNBOOK.md`);
 }
 
 /** `ingest`: find the order in the DOGC, download it, check it, and (with --write) store it. */
@@ -724,6 +819,127 @@ async function prepare(): Promise<void> {
 }
 
 /* -------------------------------------------------------------------------- */
+/* crosscheck: the DOGC result against the open data (b4eh-r8up)              */
+/* -------------------------------------------------------------------------- */
+
+function printOpenDataDiff(rows: OpenDataRow[], municipalities: NextYearLocal["municipalities"], snapshot: HolidaySnapshot, year: number): void {
+  const diff = openDataDiff(rows, municipalities, snapshot, year);
+  console.log(`open data ${year}: ${rows.length} rows; ${diff.compared} municipalities compared by INE code, ${diff.same} identical, ${diff.differ.length} differ, ${diff.missing.length} without rows`);
+  for (const line of diff.differ) console.log(`OPEN DATA DIFFERS: ${line}`);
+  if (diff.missing.length) console.log(`OPEN DATA MISSING: ${diff.missing.slice(0, 40).join("; ")}${diff.missing.length > 40 ? "; …" : ""}`);
+}
+
+/**
+ * `crosscheck [--year 2027] [--rows file.tsv]`: the DOGC days on file
+ * (local-2027.json; for the snapshot's own year, the snapshot) against the
+ * open data's rows of that year, by INE code. Live: one request. The DOGC
+ * wins; differences are lines to read.
+ */
+async function crosscheck(): Promise<void> {
+  const snapshot = JSON.parse(readFileSync(SNAPSHOT, "utf8")) as HolidaySnapshot;
+  const year = Number(arg("year") ?? YEAR + 1);
+  let municipalities: NextYearLocal["municipalities"];
+  if (year === snapshot.year) {
+    municipalities = Object.fromEntries(snapshot.municipalities.map((m) => [m.slug, { local: m.local, nuclei: m.nuclei }]));
+  } else {
+    const next = JSON.parse(readFileSync(arg("file") ?? LOCAL_2027, "utf8")) as NextYearLocal;
+    if (!next.order) throw new Error(`no ${year} order on file (local-2027.json is empty): run ingest first, or pass --file <rehearsal output>`);
+    municipalities = next.municipalities;
+  }
+  const rowsArg = arg("rows");
+  const rows: OpenDataRow[] = rowsArg
+    ? parseOpenDataTsv(readFileSync(rowsArg, "utf8"))
+    : (JSON.parse(await fetchText(`${SOCRATA}/resource/${DATASET}.json?any_calendari=${year}&$limit=20000`)) as OpenDataRow[]);
+  if (rows.length === 0) {
+    console.log(`open data: no rows for ${year} yet`);
+    process.exitCode = 3;
+    return;
+  }
+  printOpenDataDiff(rows, municipalities, snapshot, year);
+}
+
+/* -------------------------------------------------------------------------- */
+/* watch: the daily check                                                     */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * `watch [--year 2027] [--state <file>] [--no-treball]`: one line per fact,
+ * "NEW:" before what changed since the last run. Requests per run: the newest
+ * DOGC summary, the issues published since the last run (usually 0-2; first
+ * run: the 5 before), the order's record once it is known, two open-data
+ * calls, Treball's page. One second between DOGC calls. Exit 0 once the order
+ * is known, 3 while it is not, 1 if nothing could be read.
+ */
+async function watch(): Promise<void> {
+  const year = Number(arg("year") ?? YEAR + 1);
+  const statePath = arg("state") ?? join(homedir(), ".cache", "catalunyainfo", `holidays-watch-${year}.json`);
+  const previous: WatchState = existsSync(statePath) ? (JSON.parse(readFileSync(statePath, "utf8")) as WatchState) : emptyState(year);
+  if (previous.year !== year) throw new Error(`${statePath} is for ${previous.year}`);
+  const failures: string[] = [];
+  const attempt = async <T,>(what: string, run: () => Promise<T>): Promise<T | null> => {
+    try {
+      return await run();
+    } catch (error) {
+      failures.push(`${what}: ${error instanceof Error ? error.message : error}`);
+      return null;
+    }
+  };
+
+  const issues = [];
+  const newest = await attempt("DOGC last issue", async () => parseSummary(await dogcPost("summaryLastPublishedDOGC?language=ca")));
+  if (newest?.[0]) {
+    issues.push(...newest);
+    const plan = issuesToRead(newest[0].numDOGC, previous.lastIssue);
+    if (plan.truncated) console.log(`more than 15 issues since the last run: reading the newest 15 (run \`find --since <date>\` for the rest)`);
+    for (const num of plan.issues) {
+      await sleep(1000);
+      const got = await attempt(`DOGC issue ${num}`, async () => parseSummary(await dogcPost(`summaryDOGC?anexos=1&language=ca&numDOGC=${num}`)));
+      if (got) issues.push(...got);
+    }
+  }
+  // Order known (before or in this run): its record says whether it has been amended or corrected since.
+  const orderHit = previous.order ?? issues.flatMap((i) => findLocalOrders(i, year)).find((h) => h.kind === "order") ?? null;
+  let orderRecord = null;
+  if (orderHit) {
+    await sleep(1000);
+    const doc = await attempt("DOGC order record", () => fetchDogcDocument(orderHit.documentId));
+    if (doc) orderRecord = { affectations: doc.affectations, corrections: doc.corrections.length };
+  }
+  const openData = await attempt("open data", async () => {
+    const meta = JSON.parse(await fetchText(`${SOCRATA}/api/views/${DATASET}.json`)) as { rowsUpdatedAt?: number; viewLastModified?: number };
+    const count = JSON.parse(await fetchText(`${SOCRATA}/resource/${DATASET}.json?$select=count(*)&any_calendari=${year}`)) as Record<string, string>[];
+    const day = (s?: number) => (s ? new Date(s * 1000).toISOString().slice(0, 10) : null);
+    return { rowsUpdatedAt: day(meta.rowsUpdatedAt), viewLastModified: day(meta.viewLastModified), rows: Number(Object.values(count[0] ?? {})[0] ?? 0) };
+  });
+  const treball = process.argv.includes("--no-treball") ? null : await attempt("Treball normativa", () => normativaMentions(year));
+
+  if (issues.length === 0 && !openData && treball === null) {
+    for (const f of failures) console.log(`FAILED: ${f}`);
+    process.exitCode = 1;
+    return;
+  }
+  const { state, news, published } = updateWatch(previous, { issues, orderRecord, openData, treballListsOrder: treball, now: new Date().toISOString() });
+  mkdirSync(dirname(statePath), { recursive: true });
+  writeFileSync(statePath, `${JSON.stringify(state, null, 1)}\n`);
+
+  console.log(`watch ${year}, ${state.checkedAt} (UTC): DOGC read up to núm. ${state.lastIssue}${state.lastIssueDate ? ` (${state.lastIssueDate})` : ""}; state ${statePath}`);
+  for (const line of news) console.log(`NEW: ${line}`);
+  if (state.order) {
+    console.log(`ORDER: ${state.order.title}`);
+    console.log(`  ${dogcRef(state.order)} | ${DOGC_PAGE}${state.order.documentId} | amending documents on its record ${state.orderAffectations ?? "?"}, corrections ${state.orderCorrections ?? "?"}`);
+    for (const h of [...state.amendments, ...state.corrections]) console.log(`  ${h.kind}: ${h.title} | ${dogcRef(h)} | ${DOGC_PAGE}${h.documentId}`);
+    console.log("  next: npm run -s holidays:snapshot -- ingest (dry run), then docs/HOLIDAYS_2027_RUNBOOK.md");
+  } else {
+    console.log(`NOT PUBLISHED: no "calendari de festes locals a Catalunya per a l'any ${year}" in the DOGC issues read`);
+  }
+  if (state.shops) console.log(`shop-opening resolution ${year}: ${state.shops.title} | ${DOGC_PAGE}${state.shops.documentId}`);
+  if (state.openData) console.log(`open data b4eh-r8up: ${state.openData.rows} rows for ${year}; rows updated ${state.openData.rowsUpdatedAt}, metadata ${state.openData.viewLastModified}`);
+  if (state.treballListsOrder !== null) console.log(`Treball "Normativa relacionada": ${state.treballListsOrder ? `lists a ${year} local order` : `no ${year} local order listed`}`);
+  for (const f of failures) console.log(`FAILED: ${f}`);
+  process.exitCode = published ? 0 : 3;
+}
+
+/* -------------------------------------------------------------------------- */
 
 async function urls(): Promise<void> {
   const { holidayFamilyPaths } = await import("../src/lib/programmatic/holidays/paths.ts");
@@ -731,9 +947,9 @@ async function urls(): Promise<void> {
 }
 
 const command = process.argv[2];
-const run = { build, check, find, ingest, prepare2027: prepare, urls }[command ?? ""];
+const run = { build, check, crosscheck, find, ingest, prepare2027: prepare, urls, watch }[command ?? ""];
 if (!run) {
-  console.error("usage: holidays-snapshot.ts build | check | find | ingest [--write] | prepare2027 --order <…> [--amend <…>] [--write] | urls");
+  console.error("usage: holidays-snapshot.ts build | check | watch | find | ingest [--write] | prepare2027 --order <…> [--amend <…>] [--write] [--out <file>] | crosscheck | urls");
   process.exit(2);
 }
 run().catch((error: unknown) => {

@@ -1,0 +1,2796 @@
+# Generalitat de Catalunya open data, dataset b4eh-r8up (Calendari de festes locals a Catalunya), any_calendari=2026: all 2794 rows; columns codi_municipi_ine, pedania, ajuntament_o_nucli_municipal, data (tab-separated). rowsUpdatedAt 2026-03-02. Read 2026-11-28 from https://analisi.transparenciacatalunya.cat/resource/b4eh-r8up.json?any_calendari=2026
+codi_municipi_ine	pedania	ajuntament_o_nucli_municipal	data
+08001	000	Abrera	2026-05-25
+08001	000	Abrera	2026-06-29
+08002	000	Aguilar de Segarra	2026-05-04
+08002	000	Aguilar de Segarra	2026-12-07
+08003	000	Alella	2026-05-25
+08003	000	Alella	2026-08-01
+08004	000	Alpens	2026-02-17
+08004	000	Alpens	2026-09-28
+08005	000	Ametlla del Vallès, l'	2026-02-16
+08005	000	Ametlla del Vallès, l'	2026-08-25
+08006	000	Arenys de Mar	2026-07-09
+08006	000	Arenys de Mar	2026-08-17
+08007	000	Arenys de Munt	2026-04-13
+08007	000	Arenys de Munt	2026-11-11
+08008	000	Argençola	2026-04-07
+08008	000	Argençola	2026-12-07
+08010	000	Artés	2026-02-20
+08010	000	Artés	2026-09-07
+08011	000	Avià	2026-06-04
+08011	000	Avià	2026-08-31
+08012	000	Avinyó	2026-09-21
+08012	000	Avinyó	2026-09-22
+08013	000	Avinyonet del Penedès	2026-04-02
+08013	000	Avinyonet del Penedès	2026-08-24
+08013	001	Arboçar, l'	2026-04-02
+08013	001	Arboçar, l'	2026-07-27
+08013	002	Avinyó Nou	2026-04-02
+08013	002	Avinyó Nou	2026-08-24
+08013	003	Cantallops	2026-04-02
+08013	003	Cantallops	2026-10-19
+08013	004	Gunyoles, les	2026-04-02
+08013	004	Gunyoles, les	2026-08-10
+08013	005	Sant Sebastià dels Gorgs	2026-04-02
+08013	005	Sant Sebastià dels Gorgs	2026-08-03
+08015	000	Badalona	2026-05-11
+08015	000	Badalona	2026-05-25
+08016	000	Bagà	2026-05-25
+08016	000	Bagà	2026-08-03
+08017	000	Balenyà	2026-01-21
+08017	000	Balenyà	2026-07-24
+08018	000	Balsareny	2026-02-09
+08018	000	Balsareny	2026-04-27
+08019	000	Barcelona	2026-05-25
+08019	000	Barcelona	2026-09-24
+08020	000	Begues	2026-01-20
+08020	000	Begues	2026-07-25
+08021	000	Bellprat	2026-08-07
+08021	000	Bellprat	2026-10-16
+08022	000	Berga	2026-06-04
+08022	000	Berga	2026-09-08
+08023	001	Bigues	2026-01-20
+08023	001	Bigues	2026-06-29
+08023	002	Riells del Fai	2026-01-22
+08023	002	Riells del Fai	2026-08-07
+08024	000	Borredà	2026-05-25
+08024	000	Borredà	2026-08-24
+08025	000	Bruc, el	2026-05-08
+08025	000	Bruc, el	2026-08-14
+08026	000	Brull, el	2026-10-01
+08026	000	Brull, el	2026-11-11
+08027	000	Cabanyes, les	2026-02-16
+08027	000	Cabanyes, les	2026-08-03
+08028	000	Cabrera d'Anoia	2026-01-19
+08028	000	Cabrera d'Anoia	2026-08-10
+08029	000	Cabrera de Mar	2026-05-25
+08029	000	Cabrera de Mar	2026-08-01
+08030	000	Cabrils	2026-03-20
+08030	000	Cabrils	2026-05-25
+08032	000	Caldes d'Estrac	2026-10-08
+08032	000	Caldes d'Estrac	2026-12-11
+08033	000	Caldes de Montbui	2026-05-25
+08033	000	Caldes de Montbui	2026-10-09
+08034	000	Calders	2026-01-22
+08034	000	Calders	2026-09-10
+08035	000	Calella	2026-06-16
+08035	000	Calella	2026-09-23
+08036	000	Calonge de Segarra	2026-09-28
+08036	000	Calonge de Segarra	2026-10-05
+08037	000	Calldetenes	2026-05-25
+08037	000	Calldetenes	2026-09-24
+08038	000	Callús	2026-06-29
+08038	000	Callús	2026-10-13
+08039	000	Campins	2026-05-11
+08039	000	Campins	2026-08-31
+08040	000	Canet de Mar	2026-06-29
+08040	000	Canet de Mar	2026-09-08
+08041	000	Canovelles	2026-05-15
+08041	000	Canovelles	2026-07-27
+08044	000	Capellades	2026-02-06
+08044	000	Capellades	2026-08-17
+08045	000	Capolat	2026-06-04
+08045	000	Capolat	2026-09-08
+08046	000	Cardedeu	2026-05-25
+08046	000	Cardedeu	2026-08-14
+08048	000	Carme	2026-07-16
+08048	000	Carme	2026-11-11
+08049	000	Casserres	2026-04-27
+08049	000	Casserres	2026-08-31
+08051	000	Castellar del Vallès	2026-03-19
+08051	000	Castellar del Vallès	2026-09-14
+08052	000	Castellar de n'Hug	2026-04-23
+08052	000	Castellar de n'Hug	2026-09-29
+08053	000	Castellbell i el Vilar	2026-02-16
+08053	000	Castellbell i el Vilar	2026-08-17
+08054	000	Castellbisbal	2026-01-22
+08054	000	Castellbisbal	2026-08-20
+08055	000	Castellcir	2026-05-25
+08055	000	Castellcir	2026-11-30
+08056	000	Castelldefels	2026-09-14
+08056	000	Castelldefels	2026-12-07
+08058	001	Casetes de la Gornal, les	2026-04-02
+08058	001	Casetes de la Gornal, les	2026-08-17
+08058	002	Castellet	2026-04-02
+08058	002	Castellet	2026-08-03
+08058	003	Clariana	2026-04-02
+08058	003	Clariana	2026-07-27
+08058	004	Gornal, la	2026-04-02
+08058	004	Gornal, la	2026-06-29
+08058	005	Masuques, les	2026-04-02
+08058	005	Masuques, les	2026-10-19
+08058	006	Rocallisa	2026-04-02
+08058	006	Rocallisa	2026-08-03
+08058	007	Rosers, els	2026-04-02
+08058	007	Rosers, els	2026-08-10
+08058	008	Sant Marçal	2026-04-02
+08058	008	Sant Marçal	2026-07-13
+08058	009	Torrelletes	2026-04-02
+08058	009	Torrelletes	2026-07-20
+08058	010	Trencarroques	2026-04-02
+08058	010	Trencarroques	2026-07-27
+08058	011	Valldemar	2026-04-02
+08058	011	Valldemar	2026-07-13
+08060	000	Castellfollit de Riubregós	2026-01-22
+08060	000	Castellfollit de Riubregós	2026-08-17
+08061	000	Castellgalí	2026-05-04
+08061	000	Castellgalí	2026-08-03
+08063	000	Castellolí	2026-04-07
+08063	000	Castellolí	2026-08-24
+08064	000	Castellterçol	2026-01-21
+08064	000	Castellterçol	2026-02-17
+08065	000	Castellví de la Marca	2026-04-02
+08065	000	Castellví de la Marca	2026-08-17
+08066	000	Castellví de Rosanes	2026-06-01
+08066	000	Castellví de Rosanes	2026-09-28
+08067	000	Centelles	2026-09-01
+08067	000	Centelles	2026-12-31
+08068	000	Cervelló	2026-05-25
+08068	000	Cervelló	2026-08-03
+08069	000	Collbató	2026-05-25
+08069	000	Collbató	2026-09-16
+08070	000	Collsuspina	2026-08-03
+08070	000	Collsuspina	2026-12-07
+08071	000	Copons	2026-04-07
+08071	000	Copons	2026-12-24
+08072	000	Corbera de Llobregat	2026-01-17
+08072	000	Corbera de Llobregat	2026-07-22
+08073	000	Cornellà de Llobregat	2026-05-25
+08073	000	Cornellà de Llobregat	2026-06-05
+08074	000	Cubelles	2026-07-30
+08074	000	Cubelles	2026-08-17
+08075	000	Dosrius	2026-05-25
+08075	000	Dosrius	2026-08-28
+08076	000	Esparreguera	2026-02-12
+08076	000	Esparreguera	2026-07-13
+08077	000	Esplugues de Llobregat	2026-05-25
+08077	000	Esplugues de Llobregat	2026-09-21
+08078	000	Espunyola, l'	2026-06-04
+08078	000	Espunyola, l'	2026-08-10
+08079	000	Estany, l'	2026-09-07
+08079	000	Estany, l'	2026-09-08
+08080	000	Fígols	2026-10-16
+08080	000	Fígols	2026-11-23
+08081	000	Fogars de Montclús	2026-05-08
+08081	000	Fogars de Montclús	2026-08-14
+08082	000	Fogars de la Selva	2026-05-15
+08082	000	Fogars de la Selva	2026-09-18
+08083	000	Folgueroles	2026-05-25
+08083	000	Folgueroles	2026-09-14
+08084	000	Fonollosa	2026-03-20
+08084	000	Fonollosa	2026-08-24
+08084	001	Camps	2026-02-20
+08084	001	Camps	2026-08-24
+08084	002	Fals	2026-02-20
+08084	002	Fals	2026-08-24
+08085	000	Font-rubí	2026-01-22
+08085	000	Font-rubí	2026-08-14
+08086	001	Bellavista	2026-05-15
+08086	001	Bellavista	2026-07-03
+08086	002	Corró d'Amunt	2026-05-15
+08086	002	Corró d'Amunt	2026-07-11
+08086	003	Corró d'Avall	2026-05-15
+08086	003	Corró d'Avall	2026-09-18
+08086	004	Llerona	2026-05-15
+08086	004	Llerona	2026-09-08
+08086	005	Marata	2026-05-15
+08086	005	Marata	2026-07-25
+08088	000	Garriga, la	2026-08-03
+08088	000	Garriga, la	2026-10-01
+08089	000	Gavà	2026-06-29
+08089	000	Gavà	2026-12-14
+08090	000	Gaià	2026-09-04
+08090	000	Gaià	2026-09-07
+08090	001	Galera	2026-07-03
+08090	001	Galera	2026-07-06
+08091	000	Gelida	2026-08-24
+08091	000	Gelida	2026-08-25
+08093	000	Gisclareny	2026-04-23
+08093	000	Gisclareny	2026-05-25
+08094	000	Granada, la	2026-07-13
+08094	000	Granada, la	2026-08-31
+08095	000	Granera	2026-04-01
+08095	000	Granera	2026-11-11
+08096	000	Granollers	2026-05-15
+08096	000	Granollers	2026-08-28
+08097	000	Gualba	2026-01-23
+08097	000	Gualba	2026-08-14
+08098	000	Sant Salvador de Guardiola	2026-02-21
+08098	000	Sant Salvador de Guardiola	2026-08-06
+08099	000	Guardiola de Berguedà	2026-04-25
+08099	000	Guardiola de Berguedà	2026-08-10
+08100	000	Gurb	2026-05-25
+08100	000	Gurb	2026-11-30
+08101	000	Hospitalet de Llobregat, l'	2026-05-25
+08101	000	Hospitalet de Llobregat, l'	2026-09-24
+08102	000	Igualada	2026-04-07
+08102	000	Igualada	2026-08-24
+08103	000	Jorba	2026-04-07
+08103	000	Jorba	2026-07-27
+08104	000	Llacuna, la	2026-04-07
+08104	000	Llacuna, la	2026-08-03
+08105	000	Llagosta, la	2026-03-19
+08105	000	Llagosta, la	2026-09-10
+08106	000	Llinars del Vallès	2026-09-07
+08106	000	Llinars del Vallès	2026-09-08
+08107	000	Lliçà d'Amunt	2026-01-07
+08107	000	Lliçà d'Amunt	2026-09-10
+08108	000	Lliçà de Vall	2026-04-27
+08108	000	Lliçà de Vall	2026-07-03
+08109	000	Lluçà	2026-05-25
+08109	000	Lluçà	2026-12-10
+08111	000	Malla	2026-01-22
+08111	000	Malla	2026-05-25
+08112	000	Manlleu	2026-04-02
+08112	000	Manlleu	2026-05-25
+08113	000	Manresa	2026-02-21
+08113	000	Manresa	2026-08-31
+08114	000	Martorell	2026-04-27
+08114	000	Martorell	2026-05-25
+08115	000	Martorelles	2026-05-25
+08115	000	Martorelles	2026-09-10
+08116	000	Masies de Roda, les	2026-07-15
+08116	000	Masies de Roda, les	2026-09-29
+08117	000	Masies de Voltregà, les	2026-09-07
+08117	000	Masies de Voltregà, les	2026-09-08
+08117	001	Gleva, la	2026-09-07
+08117	001	Gleva, la	2026-09-08
+08117	002	Vinyoles i Conangell	2026-07-13
+08117	002	Vinyoles i Conangell	2026-09-08
+08118	000	Masnou, el	2026-05-25
+08118	000	Masnou, el	2026-06-29
+08119	000	Masquefa	2026-07-21
+08119	000	Masquefa	2026-07-22
+08120	000	Matadepera	2026-01-19
+08120	000	Matadepera	2026-10-01
+08121	000	Mataró	2026-05-25
+08121	000	Mataró	2026-07-27
+08122	000	Mediona	2026-04-07
+08122	000	Mediona	2026-05-25
+08123	000	Molins de Rei	2026-05-25
+08123	000	Molins de Rei	2026-09-29
+08123	001	Caresrius de la Rierada	2026-05-25
+08123	001	Caresrius de la Rierada	2026-09-29
+08123	002	Sant Bartomeu de la Quadra	2026-05-25
+08123	002	Sant Bartomeu de la Quadra	2026-09-29
+08123	003	Vallpineda	2026-05-25
+08123	003	Vallpineda	2026-09-29
+08124	000	Mollet del Vallès	2026-01-22
+08124	000	Mollet del Vallès	2026-08-17
+08125	000	Montcada i Reixac	2026-05-25
+08125	000	Montcada i Reixac	2026-09-24
+08126	000	Montgat	2026-04-23
+08126	000	Montgat	2026-05-25
+08128	000	Monistrol de Calders	2026-05-08
+08128	000	Monistrol de Calders	2026-07-31
+08129	000	Muntanyola	2026-06-16
+08129	000	Muntanyola	2026-12-07
+08130	000	Montclar	2026-06-03
+08130	000	Montclar	2026-08-03
+08131	000	Montesquiu	2026-05-25
+08131	000	Montesquiu	2026-12-07
+08132	000	Montmajor	2026-06-04
+08132	000	Montmajor	2026-09-07
+08133	000	Montmaneu	2026-04-07
+08133	000	Montmaneu	2026-09-07
+08134	000	Figaró-Montmany	2026-04-13
+08134	000	Figaró-Montmany	2026-09-01
+08135	000	Montmeló	2026-05-25
+08135	000	Montmeló	2026-06-26
+08136	000	Montornès del Vallès	2026-09-18
+08136	000	Montornès del Vallès	2026-11-30
+08137	000	Montseny	2026-05-25
+08137	000	Montseny	2026-08-24
+08138	000	Moià	2026-01-20
+08138	000	Moià	2026-08-17
+08140	000	Navarcles	2026-02-16
+08140	000	Navarcles	2026-05-25
+08141	000	Navàs	2026-08-24
+08141	000	Navàs	2026-08-25
+08141	001	Palà de Torroella	2026-07-20
+08141	001	Palà de Torroella	2026-08-24
+08141	003	Valldeperes	2026-08-24
+08141	003	Valldeperes	2026-10-06
+08143	000	Òdena	2026-04-07
+08143	000	Òdena	2026-04-30
+08144	000	Olvan	2026-01-20
+08144	000	Olvan	2026-08-03
+08144	001	Cal Rosal	2026-06-04
+08144	001	Cal Rosal	2026-07-13
+08145	000	Olèrdola	2026-08-31
+08145	000	Olèrdola	2026-09-01
+08145	001	Moja	2026-08-31
+08145	001	Moja	2026-09-01
+08145	002	Sant Miquel d'Olèrdola	2026-08-31
+08145	002	Sant Miquel d'Olèrdola	2026-09-01
+08145	003	Sant Pere Molanta	2026-08-31
+08145	003	Sant Pere Molanta	2026-09-01
+08145	004	Viladellops	2026-08-31
+08145	004	Viladellops	2026-09-01
+08146	000	Olesa de Bonesvalls	2026-01-20
+08146	000	Olesa de Bonesvalls	2026-07-20
+08147	000	Olesa de Montserrat	2026-06-10
+08147	000	Olesa de Montserrat	2026-06-25
+08148	000	Olivella	2026-02-16
+08148	000	Olivella	2026-12-07
+08149	000	Olost	2026-05-25
+08149	000	Olost	2026-08-17
+08149	001	Santa Creu de Jotglar	2026-05-25
+08149	001	Santa Creu de Jotglar	2026-09-14
+08150	000	Orís	2026-08-25
+08150	000	Orís	2026-09-21
+08151	000	Oristà	2026-01-20
+08151	000	Oristà	2026-11-30
+08151	002	Torre d'Oristà, la	2026-01-19
+08151	002	Torre d'Oristà, la	2026-09-08
+08152	000	Orpí	2026-04-27
+08152	000	Orpí	2026-09-29
+08154	000	Pacs del Penedès	2026-08-03
+08154	000	Pacs del Penedès	2026-08-31
+08155	000	Palafolls	2026-08-25
+08155	000	Palafolls	2026-09-08
+08156	000	Palau-solità i Plegamans	2026-05-25
+08156	000	Palau-solità i Plegamans	2026-08-31
+08157	000	Pallejà	2026-02-12
+08157	000	Pallejà	2026-07-13
+08158	000	Papiol, el	2026-05-25
+08158	000	Papiol, el	2026-07-24
+08159	000	Parets del Vallès	2026-01-26
+08159	000	Parets del Vallès	2026-07-27
+08160	000	Perafita	2026-02-02
+08160	000	Perafita	2026-06-29
+08161	000	Piera	2026-04-28
+08161	000	Piera	2026-09-08
+08162	000	Hostalets de Pierola, els	2026-07-23
+08162	000	Hostalets de Pierola, els	2026-07-24
+08163	000	Pineda de Mar	2026-08-27
+08163	000	Pineda de Mar	2026-08-28
+08164	000	Pla del Penedès, el	2026-01-20
+08164	000	Pla del Penedès, el	2026-07-27
+08165	000	Pobla de Claramunt, la	2026-02-02
+08165	000	Pobla de Claramunt, la	2026-07-06
+08166	000	Pobla de Lillet, la	2026-05-25
+08166	000	Pobla de Lillet, la	2026-10-05
+08167	000	Polinyà	2026-01-20
+08167	000	Polinyà	2026-07-13
+08168	000	Pontons	2026-01-26
+08168	000	Pontons	2026-07-27
+08169	000	Prat de Llobregat, el	2026-05-25
+08169	000	Prat de Llobregat, el	2026-09-28
+08170	000	Prats de Rei, els	2026-01-05
+08170	000	Prats de Rei, els	2026-03-25
+08171	000	Prats de Lluçanès	2026-01-22
+08171	000	Prats de Lluçanès	2026-06-25
+08172	000	Premià de Mar	2026-02-16
+08172	000	Premià de Mar	2026-07-10
+08174	000	Puigdàlber	2026-01-07
+08174	000	Puigdàlber	2026-11-30
+08175	000	Puig-reig	2026-05-25
+08175	000	Puig-reig	2026-11-11
+08175	001	Ametlla de Merola, l'	2026-05-25
+08175	001	Ametlla de Merola, l'	2026-09-21
+08176	000	Pujalt	2026-01-20
+08176	000	Pujalt	2026-11-30
+08178	000	Rajadell	2026-05-04
+08178	000	Rajadell	2026-12-07
+08179	000	Rellinars	2026-04-02
+08179	000	Rellinars	2026-07-27
+08180	000	Ripollet	2026-05-25
+08180	000	Ripollet	2026-08-31
+08181	000	Roca del Vallès, la	2026-09-14
+08181	000	Roca del Vallès, la	2026-11-30
+08181	001	Santa Agnès de Malanyanes	2026-01-19
+08181	001	Santa Agnès de Malanyanes	2026-08-24
+08181	002	Torreta, la	2026-04-30
+08181	002	Torreta, la	2026-07-20
+08182	000	Pont de Vilomara i Rocafort, el	2026-03-09
+08182	000	Pont de Vilomara i Rocafort, el	2026-07-20
+08183	000	Roda de Ter	2026-05-25
+08183	000	Roda de Ter	2026-09-23
+08184	000	Rubí	2026-02-16
+08184	000	Rubí	2026-06-29
+08187	000	Sabadell	2026-05-11
+08187	000	Sabadell	2026-09-07
+08188	000	Sagàs	2026-10-16
+08188	000	Sagàs	2026-11-30
+08188	001	Guàrdia, la	2026-10-07
+08188	001	Guàrdia, la	2026-11-30
+08189	000	Sant Pere Sallavinera	2026-04-23
+08189	000	Sant Pere Sallavinera	2026-06-29
+08190	000	Saldes	2026-08-26
+08190	000	Saldes	2026-09-08
+08191	000	Sallent	2026-06-04
+08191	000	Sallent	2026-09-14
+08191	001	Cabrianes	2026-09-14
+08191	001	Cabrianes	2026-09-21
+08192	000	Santpedor	2026-06-15
+08192	000	Santpedor	2026-07-27
+08193	000	Sant Iscle de Vallalta	2026-04-23
+08193	000	Sant Iscle de Vallalta	2026-05-25
+08194	000	Sant Adrià de Besòs	2026-05-25
+08194	000	Sant Adrià de Besòs	2026-09-08
+08195	000	Sant Agustí de Lluçanès	2026-08-25
+08195	000	Sant Agustí de Lluçanès	2026-09-28
+08196	000	Sant Andreu de la Barca	2026-09-07
+08196	000	Sant Andreu de la Barca	2026-11-30
+08197	000	Sant Andreu de Llavaneres	2026-07-20
+08197	000	Sant Andreu de Llavaneres	2026-11-30
+08198	000	Sant Antoni de Vilamajor	2026-01-19
+08198	000	Sant Antoni de Vilamajor	2026-08-21
+08199	000	Sant Bartomeu del Grau	2026-05-25
+08199	000	Sant Bartomeu del Grau	2026-08-24
+08200	000	Sant Boi de Llobregat	2026-05-20
+08200	000	Sant Boi de Llobregat	2026-12-07
+08201	000	Sant Boi de Lluçanès	2026-05-20
+08201	000	Sant Boi de Lluçanès	2026-09-28
+08202	000	Sant Celoni	2026-09-07
+08202	000	Sant Celoni	2026-11-09
+08202	001	Batllòria, la	2026-08-24
+08202	001	Batllòria, la	2026-12-18
+08203	000	Sant Cebrià de Vallalta	2026-09-16
+08203	000	Sant Cebrià de Vallalta	2026-09-25
+08205	000	Sant Cugat del Vallès	2026-03-03
+08205	000	Sant Cugat del Vallès	2026-06-29
+08205	001	Valldoreix	2026-03-03
+08205	001	Valldoreix	2026-09-16
+08206	000	Sant Cugat Sesgarrigues	2026-07-24
+08206	000	Sant Cugat Sesgarrigues	2026-07-27
+08207	000	Sant Esteve de Palautordera	2026-08-03
+08207	000	Sant Esteve de Palautordera	2026-11-02
+08208	000	Sant Esteve Sesrovires	2026-04-02
+08208	000	Sant Esteve Sesrovires	2026-07-24
+08209	000	Sant Fost de Campsentelles	2026-07-27
+08209	000	Sant Fost de Campsentelles	2026-09-28
+08210	000	Sant Feliu de Codines	2026-01-17
+08210	000	Sant Feliu de Codines	2026-09-18
+08211	000	Sant Feliu de Llobregat	2026-05-25
+08211	000	Sant Feliu de Llobregat	2026-10-09
+08212	000	Sant Feliu Sasserra	2026-05-25
+08212	000	Sant Feliu Sasserra	2026-09-14
+08213	000	Sant Fruitós de Bages	2026-01-21
+08213	000	Sant Fruitós de Bages	2026-07-06
+08214	000	Vilassar de Dalt	2026-04-29
+08214	000	Vilassar de Dalt	2026-05-25
+08215	000	Sant Hipòlit de Voltregà	2026-09-07
+08215	000	Sant Hipòlit de Voltregà	2026-09-08
+08216	000	Sant Jaume de Frontanyà	2026-07-24
+08216	000	Sant Jaume de Frontanyà	2026-12-24
+08217	000	Sant Joan Despí	2026-05-25
+08217	000	Sant Joan Despí	2026-09-29
+08218	000	Sant Joan de Vilatorrada	2026-02-21
+08218	000	Sant Joan de Vilatorrada	2026-06-25
+08218	001	Sant Martí de Torroella	2026-06-25
+08218	001	Sant Martí de Torroella	2026-11-11
+08219	000	Vilassar de Mar	2026-06-25
+08219	000	Vilassar de Mar	2026-11-16
+08220	000	Sant Julià de Vilatorta	2026-05-25
+08220	000	Sant Julià de Vilatorta	2026-07-27
+08221	000	Sant Just Desvern	2026-05-25
+08221	000	Sant Just Desvern	2026-08-06
+08222	000	Sant Llorenç d'Hortons	2026-01-20
+08222	000	Sant Llorenç d'Hortons	2026-08-10
+08222	001	Beguda Alta, la	2026-01-20
+08222	001	Beguda Alta, la	2026-08-10
+08222	002	Sant Joan Samora	2026-01-20
+08222	002	Sant Joan Samora	2026-08-10
+08222	003	Beguda Baixa, la	2026-01-20
+08222	003	Beguda Baixa, la	2026-08-10
+08223	000	Sant Llorenç Savall	2026-08-28
+08223	000	Sant Llorenç Savall	2026-11-20
+08224	000	Sant Martí de Centelles	2026-05-25
+08224	000	Sant Martí de Centelles	2026-11-11
+08225	000	Sant Martí d'Albars	2026-04-02
+08225	000	Sant Martí d'Albars	2026-11-11
+08226	000	Sant Martí de Tous	2026-04-07
+08226	000	Sant Martí de Tous	2026-11-13
+08227	000	Sant Martí Sarroca	2026-07-20
+08227	000	Sant Martí Sarroca	2026-11-11
+08227	001	Bleda, la	2026-07-03
+08227	001	Bleda, la	2026-11-11
+08227	002	Rovira Roja, la	2026-08-10
+08227	002	Rovira Roja, la	2026-11-11
+08228	000	Sant Martí Sesgueioles	2026-08-17
+08228	000	Sant Martí Sesgueioles	2026-11-11
+08230	000	Premià de Dalt	2026-05-25
+08230	000	Premià de Dalt	2026-06-29
+08231	000	Sant Pere de Ribes	2026-01-26
+08231	000	Sant Pere de Ribes	2026-06-29
+08231	001	Roquetes, les	2026-02-12
+08231	001	Roquetes, les	2026-06-25
+08232	000	Sant Pere de Riudebitlles	2026-04-02
+08232	000	Sant Pere de Riudebitlles	2026-06-29
+08233	000	Sant Pere de Torelló	2026-06-29
+08233	000	Sant Pere de Torelló	2026-09-28
+08235	000	Sant Pol de Mar	2026-01-23
+08235	000	Sant Pol de Mar	2026-05-25
+08236	000	Sant Quintí de Mediona	2026-05-04
+08236	000	Sant Quintí de Mediona	2026-10-30
+08237	000	Sant Quirze de Besora	2026-05-25
+08237	000	Sant Quirze de Besora	2026-06-16
+08238	000	Sant Quirze del Vallès	2026-05-11
+08238	000	Sant Quirze del Vallès	2026-09-07
+08239	000	Sant Quirze Safaja	2026-01-17
+08239	000	Sant Quirze Safaja	2026-06-16
+08240	000	Sant Sadurní d'Anoia	2026-09-08
+08240	000	Sant Sadurní d'Anoia	2026-11-30
+08241	000	Sant Sadurní d'Osormort	2026-05-25
+08241	000	Sant Sadurní d'Osormort	2026-09-07
+08242	000	Marganell	2026-05-11
+08242	000	Marganell	2026-11-23
+08243	000	Santa Cecília de Voltregà	2026-04-02
+08243	000	Santa Cecília de Voltregà	2026-05-25
+08244	000	Santa Coloma de Cervelló	2026-12-07
+08244	000	Santa Coloma de Cervelló	2026-12-31
+08245	000	Santa Coloma de Gramenet	2026-05-25
+08245	000	Santa Coloma de Gramenet	2026-09-24
+08246	000	Santa Eugènia de Berga	2026-05-25
+08246	000	Santa Eugènia de Berga	2026-09-07
+08247	000	Santa Eulàlia de Riuprimer	2026-05-25
+08247	000	Santa Eulàlia de Riuprimer	2026-09-07
+08249	000	Santa Fe del Penedès	2026-02-23
+08249	000	Santa Fe del Penedès	2026-10-19
+08250	000	Santa Margarida de Montbui	2026-04-07
+08250	000	Santa Margarida de Montbui	2026-07-20
+08251	000	Santa Margarida i els Monjos	2026-04-02
+08251	000	Santa Margarida i els Monjos	2026-07-20
+08251	001	Ràpita, la	2026-04-02
+08251	001	Ràpita, la	2026-08-03
+08253	000	Santa Maria de Besora	2026-05-25
+08253	000	Santa Maria de Besora	2026-12-07
+08254	100	Esquirol, l'	2026-04-02
+08254	100	Esquirol, l'	2026-05-25
+08254	101	Cantonigròs	2026-04-02
+08254	101	Cantonigròs	2026-08-17
+08254	102	Sant Martí Sescorts	2026-04-02
+08254	102	Sant Martí Sescorts	2026-11-11
+08255	000	Santa Maria de Merlès	2026-08-14
+08255	000	Santa Maria de Merlès	2026-11-11
+08255	001	Sant Pau de Pinós	2026-08-14
+08255	001	Sant Pau de Pinós	2026-11-11
+08255	002	Sant Martí de Merlès	2026-08-14
+08255	002	Sant Martí de Merlès	2026-11-11
+08255	003	Sant Miquel de Terradelles	2026-08-14
+08255	003	Sant Miquel de Terradelles	2026-11-11
+08255	004	Molina, la	2026-08-14
+08255	004	Molina, la	2026-11-11
+08257	000	Santa Maria de Miralles	2026-04-07
+08257	000	Santa Maria de Miralles	2026-08-14
+08258	000	Santa Maria d'Oló	2026-01-20
+08258	000	Santa Maria d'Oló	2026-08-24
+08259	000	Santa Maria de Palautordera	2026-01-26
+08259	000	Santa Maria de Palautordera	2026-10-13
+08260	000	Santa Perpètua de Mogoda	2026-03-07
+08260	000	Santa Perpètua de Mogoda	2026-09-04
+08261	000	Santa Susanna	2026-08-10
+08261	000	Santa Susanna	2026-08-11
+08262	000	Sant Vicenç de Castellet	2026-01-22
+08262	000	Sant Vicenç de Castellet	2026-07-13
+08263	000	Sant Vicenç dels Horts	2026-01-22
+08263	000	Sant Vicenç dels Horts	2026-07-27
+08264	000	Sant Vicenç de Montalt	2026-01-22
+08264	000	Sant Vicenç de Montalt	2026-05-25
+08265	000	Sant Vicenç de Torelló	2026-01-22
+08265	000	Sant Vicenç de Torelló	2026-09-07
+08267	000	Sentmenat	2026-09-07
+08267	000	Sentmenat	2026-11-11
+08268	000	Cercs	2026-04-23
+08268	000	Cercs	2026-06-04
+08269	000	Seva	2026-05-25
+08269	000	Seva	2026-10-01
+08269	001	Sant Miquel de Balenyà	2026-05-25
+08269	001	Sant Miquel de Balenyà	2026-07-27
+08270	000	Sitges	2026-09-23
+08271	000	Sobremunt	2026-05-15
+08271	000	Sobremunt	2026-11-11
+08272	000	Sora	2026-05-25
+08272	000	Sora	2026-06-29
+08273	001	Ca l'Avi	2026-04-02
+08273	001	Ca l'Avi	2026-10-26
+08273	002	Can Batista	2026-04-02
+08273	002	Can Batista	2026-07-06
+08273	003	Can Cartró	2026-04-02
+08273	003	Can Cartró	2026-05-04
+08273	004	Can Rossell	2026-04-02
+08273	004	Can Rossell	2026-04-13
+08273	005	Casots, els	2026-04-02
+08273	005	Casots, els	2026-04-20
+08273	006	Lavern	2026-04-02
+08273	006	Lavern	2026-06-29
+08273	007	Ordal	2026-04-02
+08273	007	Ordal	2026-08-03
+08273	009	Sant Pau d'Ordal	2026-01-26
+08273	009	Sant Pau d'Ordal	2026-04-02
+08273	010	Can Bas	2026-04-02
+08273	010	Can Bas	2026-06-29
+08273	011	Cantallops	2026-01-26
+08273	011	Cantallops	2026-04-02
+08273	012	Pago, el	2026-01-26
+08273	012	Pago, el	2026-04-02
+08273	013	Urbanització Can Rossell	2026-04-02
+08273	013	Urbanització Can Rossell	2026-07-27
+08273	014	Urbanització Casablanca	2026-04-02
+08273	014	Urbanització Casablanca	2026-07-06
+08273	015	Urbanització la Muntanya Rodona	2026-01-26
+08273	015	Urbanització la Muntanya Rodona	2026-04-02
+08273	016	Rebato, el	2026-04-02
+08273	016	Rebato, el	2026-04-13
+08274	000	Súria	2026-01-20
+08274	000	Súria	2026-07-13
+08276	000	Tagamanent	2026-04-02
+08276	000	Tagamanent	2026-12-07
+08277	000	Talamanca	2026-04-02
+08277	000	Talamanca	2026-08-17
+08278	000	Taradell	2026-01-20
+08278	000	Taradell	2026-08-25
+08279	000	Terrassa	2026-04-02
+08279	000	Terrassa	2026-07-06
+08280	000	Tavertet	2026-04-02
+08280	000	Tavertet	2026-07-10
+08281	000	Teià	2026-05-25
+08281	000	Teià	2026-11-11
+08282	000	Tiana	2026-06-13
+08282	000	Tiana	2026-09-16
+08283	000	Tona	2026-05-25
+08283	000	Tona	2026-11-30
+08284	000	Tordera	2026-03-11
+08284	000	Tordera	2026-08-24
+08286	000	Torre de Claramunt, la	2026-04-07
+08286	000	Torre de Claramunt, la	2026-06-23
+08286	001	Serra, la	2026-04-07
+08286	001	Serra, la	2026-06-23
+08286	002	Vilanova d'Espoia	2026-04-07
+08286	002	Vilanova d'Espoia	2026-06-23
+08287	000	Torrelavit	2026-01-26
+08287	000	Torrelavit	2026-04-02
+08288	000	Torrelles de Foix	2026-08-25
+08288	000	Torrelles de Foix	2026-09-08
+08289	000	Torrelles de Llobregat	2026-05-25
+08289	000	Torrelles de Llobregat	2026-11-11
+08290	000	Ullastrell	2026-03-11
+08290	000	Ullastrell	2026-04-02
+08291	000	Vacarisses	2026-04-02
+08291	000	Vacarisses	2026-05-22
+08292	000	Vallbona d'Anoia	2026-05-25
+08292	000	Vallbona d'Anoia	2026-05-26
+08294	000	Vallgorguina	2026-09-24
+08294	000	Vallgorguina	2026-11-30
+08295	000	Vallirana	2026-01-20
+08295	000	Vallirana	2026-09-21
+08296	000	Vallromanes	2026-01-23
+08296	000	Vallromanes	2026-09-28
+08298	000	Vic	2026-05-25
+08298	000	Vic	2026-07-06
+08299	000	Vilada	2026-06-04
+08299	000	Vilada	2026-10-30
+08300	000	Viladecavalls	2026-07-13
+08300	000	Viladecavalls	2026-11-11
+08302	000	Vilanova del Camí	2026-04-07
+08302	000	Vilanova del Camí	2026-09-07
+08303	000	Vilanova de Sau	2026-01-05
+08303	000	Vilanova de Sau	2026-12-07
+08304	000	Vilobí del Penedès	2026-04-02
+08304	000	Vilobí del Penedès	2026-08-24
+08305	000	Vilafranca del Penedès	2026-08-31
+08305	000	Vilafranca del Penedès	2026-09-01
+08306	000	Vilalba Sasserra	2026-01-19
+08306	000	Vilalba Sasserra	2026-08-14
+08307	000	Vilanova i la Geltrú	2026-01-17
+08307	000	Vilanova i la Geltrú	2026-08-05
+08308	001	Sant Joan de Montdarn	2026-08-06
+08308	001	Sant Joan de Montdarn	2026-08-31
+08308	002	Serrateix	2026-05-11
+08308	002	Serrateix	2026-08-06
+08308	003	Viver	2026-08-06
+08308	003	Viver	2026-09-29
+08901	001	Pruit	2026-09-29
+08901	001	Pruit	2026-11-30
+08901	002	Rupit	2026-09-29
+08901	002	Rupit	2026-11-30
+08902	000	Vilanova del Vallès	2026-05-25
+08902	000	Vilanova del Vallès	2026-08-24
+08904	000	Badia del Vallès	2026-04-14
+08904	000	Badia del Vallès	2026-05-25
+08905	000	Palma de Cervelló, la	2026-05-15
+08905	000	Palma de Cervelló, la	2026-09-24
+17001	000	Agullana	2026-04-07
+17001	000	Agullana	2026-08-17
+17002	000	Aiguaviva	2026-07-25
+17002	000	Aiguaviva	2026-10-29
+17003	000	Albanyà	2026-06-29
+17003	000	Albanyà	2026-11-30
+17004	000	Albons	2026-02-17
+17004	000	Albons	2026-07-24
+17005	000	Far d'Empordà, el	2026-05-04
+17005	000	Far d'Empordà, el	2026-11-11
+17006	000	Alp	2026-02-16
+17006	000	Alp	2026-06-29
+17006	001	Molina, la	2026-02-16
+17006	001	Molina, la	2026-08-07
+17006	002	Masella	2026-06-29
+17006	002	Masella	2026-06-30
+17007	000	Amer	2026-03-27
+17007	000	Amer	2026-05-25
+17008	000	Anglès	2026-05-25
+17008	000	Anglès	2026-09-07
+17009	000	Arbúcies	2026-06-05
+17009	000	Arbúcies	2026-07-27
+17010	000	Argelaguer	2026-05-11
+17010	000	Argelaguer	2026-12-14
+17011	000	Armentera, l'	2026-07-24
+17011	000	Armentera, l'	2026-11-11
+17012	000	Avinyonet de Puigventós	2026-05-25
+17012	000	Avinyonet de Puigventós	2026-06-29
+17013	000	Begur	2026-05-25
+17013	000	Begur	2026-06-29
+17014	000	Vajol, la	2026-12-24
+17014	000	Vajol, la	2026-12-31
+17015	000	Banyoles	2026-10-23
+17015	000	Banyoles	2026-10-26
+17016	000	Bàscara	2026-07-24
+17016	000	Bàscara	2026-10-09
+17018	000	Bellcaire d'Empordà	2026-04-23
+17018	000	Bellcaire d'Empordà	2026-11-25
+17019	000	Besalú	2026-03-27
+17019	000	Besalú	2026-09-18
+17020	000	Bescanó	2026-08-10
+17020	000	Bescanó	2026-10-29
+17021	000	Beuda	2026-03-27
+17021	000	Beuda	2026-09-18
+17022	000	Bisbal d'Empordà, la	2026-05-25
+17022	000	Bisbal d'Empordà, la	2026-08-17
+17023	000	Blanes	2026-04-07
+17023	000	Blanes	2026-08-21
+17024	000	Bolvir	2026-05-15
+17024	000	Bolvir	2026-11-23
+17025	000	Bordils	2026-08-24
+17025	000	Bordils	2026-10-29
+17026	000	Borrassà	2026-05-25
+17026	000	Borrassà	2026-11-30
+17027	000	Breda	2026-09-07
+17027	000	Breda	2026-09-08
+17028	000	Brunyola	2026-01-23
+17028	000	Brunyola	2026-11-13
+17028	001	Sant Martí Sapresa	2026-01-23
+17028	001	Sant Martí Sapresa	2026-11-13
+17029	001	Boadella d'Empordà	2026-11-11
+17029	001	Boadella d'Empordà	2026-11-23
+17030	000	Cabanes	2026-01-23
+17030	000	Cabanes	2026-05-15
+17031	000	Cabanelles	2026-05-04
+17031	000	Cabanelles	2026-06-29
+17032	000	Cadaqués	2026-01-20
+17032	000	Cadaqués	2026-12-18
+17033	000	Caldes de Malavella	2026-08-03
+17033	000	Caldes de Malavella	2026-09-22
+17034	000	Calonge	2026-07-13
+17034	000	Calonge	2026-11-11
+17034	001	Sant Antoni de Calonge	2026-06-12
+17034	001	Sant Antoni de Calonge	2026-09-01
+17035	000	Camós	2026-10-23
+17035	000	Camós	2026-10-26
+17036	000	Campdevànol	2026-09-21
+17036	000	Campdevànol	2026-09-22
+17037	000	Campelles	2026-05-25
+17037	000	Campelles	2026-11-11
+17037	001	Baell, el	2026-08-24
+17037	001	Baell, el	2026-11-11
+17038	000	Campllong	2026-06-02
+17038	000	Campllong	2026-08-24
+17039	000	Camprodon	2026-06-22
+17039	000	Camprodon	2026-06-23
+17040	000	Canet d'Adri	2026-09-28
+17040	000	Canet d'Adri	2026-10-29
+17041	000	Cantallops	2026-05-11
+17041	000	Cantallops	2026-08-03
+17042	000	Capmany	2026-02-17
+17042	000	Capmany	2026-05-25
+17043	000	Queralbs	2026-07-24
+17043	000	Queralbs	2026-07-25
+17044	000	Cassà de la Selva	2026-06-01
+17044	000	Cassà de la Selva	2026-06-02
+17046	000	Castellfollit de la Roca	2026-05-25
+17046	000	Castellfollit de la Roca	2026-09-21
+17047	000	Castelló d'Empúries	2026-02-02
+17047	000	Castelló d'Empúries	2026-08-10
+17048	000	Castell-Platja d'Aro	2026-02-12
+17048	000	Castell-Platja d'Aro	2026-09-08
+17049	000	Celrà	2026-05-04
+17049	000	Celrà	2026-10-29
+17050	000	Cervià de Ter	2026-01-19
+17050	000	Cervià de Ter	2026-10-29
+17051	000	Cistella	2026-04-30
+17051	000	Cistella	2026-06-30
+17051	001	Vilaritgs	2026-04-30
+17051	001	Vilaritgs	2026-06-30
+17052	000	Siurana	2026-04-30
+17052	000	Siurana	2026-06-29
+17054	000	Colera	2026-05-08
+17054	000	Colera	2026-09-29
+17055	000	Colomers	2026-01-20
+17055	000	Colomers	2026-09-10
+17056	000	Cornellà de Terri	2026-06-29
+17056	000	Cornellà de Terri	2026-10-26
+17057	000	Corçà	2026-05-25
+17057	000	Corçà	2026-09-28
+17058	000	Crespià	2026-02-23
+17058	000	Crespià	2026-12-14
+17060	000	Darnius	2026-05-04
+17060	000	Darnius	2026-08-14
+17061	000	Das	2026-01-05
+17061	000	Das	2026-12-07
+17062	000	Escala, l'	2026-07-16
+17062	000	Escala, l'	2026-09-02
+17063	000	Espinelves	2026-01-22
+17063	000	Espinelves	2026-05-25
+17064	000	Espolla	2026-01-20
+17064	000	Espolla	2026-07-27
+17065	000	Esponellà	2026-02-09
+17065	000	Esponellà	2026-10-26
+17066	000	Figueres	2026-05-25
+17066	000	Figueres	2026-06-29
+17067	000	Flaçà	2026-07-07
+17067	000	Flaçà	2026-10-13
+17068	000	Foixà	2026-06-23
+17068	000	Foixà	2026-08-29
+17068	001	Sala, la	2026-06-23
+17068	001	Sala, la	2026-08-14
+17068	002	Sant Llorenç de les Arenes	2026-06-23
+17068	002	Sant Llorenç de les Arenes	2026-08-10
+17069	000	Fontanals de Cerdanya	2026-01-02
+17069	000	Fontanals de Cerdanya	2026-12-07
+17070	000	Fontanilles	2026-07-03
+17070	000	Fontanilles	2026-07-04
+17070	001	Llabià	2026-05-29
+17070	001	Llabià	2026-05-30
+17071	000	Fontcoberta	2026-07-31
+17071	000	Fontcoberta	2026-10-26
+17073	000	Fornells de la Selva	2026-10-01
+17073	000	Fornells de la Selva	2026-10-29
+17074	000	Fortià	2026-05-25
+17074	000	Fortià	2026-06-29
+17075	000	Garrigàs	2026-06-29
+17075	000	Garrigàs	2026-09-29
+17075	001	Arenys d'Empordà	2026-06-29
+17075	001	Arenys d'Empordà	2026-11-30
+17075	002	Ermedàs	2026-06-29
+17075	002	Ermedàs	2026-09-26
+17075	003	Tonyà	2026-06-29
+17075	003	Tonyà	2026-12-14
+17075	004	Vilajoan	2026-06-29
+17075	004	Vilajoan	2026-07-22
+17076	000	Garrigoles	2026-01-22
+17076	000	Garrigoles	2026-11-30
+17077	000	Garriguella	2026-08-24
+17077	000	Garriguella	2026-12-07
+17078	000	Ger	2026-09-07
+17078	000	Ger	2026-12-31
+17078	001	Gréixer	2026-06-08
+17078	001	Gréixer	2026-11-23
+17078	002	Saga	2026-05-18
+17078	002	Saga	2026-12-29
+17079	000	Girona	2026-07-25
+17079	000	Girona	2026-10-29
+17080	000	Gombrèn	2026-09-07
+17080	000	Gombrèn	2026-09-08
+17081	000	Gualta	2026-07-30
+17081	000	Gualta	2026-07-31
+17082	000	Guils de Cerdanya	2026-05-15
+17082	000	Guils de Cerdanya	2026-12-28
+17083	000	Hostalric	2026-07-06
+17083	000	Hostalric	2026-09-28
+17084	000	Isòvol	2026-09-24
+17084	000	Isòvol	2026-09-25
+17084	001	All	2026-08-13
+17084	001	All	2026-08-14
+17084	002	Olopte	2026-06-25
+17084	002	Olopte	2026-06-26
+17085	000	Jafre	2026-09-08
+17085	000	Jafre	2026-11-11
+17086	000	Jonquera, la	2026-05-25
+17086	000	Jonquera, la	2026-09-08
+17087	000	Juià	2026-09-07
+17087	000	Juià	2026-10-29
+17088	000	Lladó	2026-05-26
+17088	000	Lladó	2026-07-13
+17089	000	Llagostera	2026-05-25
+17089	000	Llagostera	2026-05-26
+17090	000	Llambilles	2026-07-13
+17090	000	Llambilles	2026-10-29
+17091	000	Llanars	2026-09-28
+17091	000	Llanars	2026-09-29
+17092	000	Llançà	2026-01-22
+17092	000	Llançà	2026-07-16
+17093	000	Llers	2026-05-25
+17093	000	Llers	2026-06-29
+17094	000	Llívia	2026-04-13
+17094	000	Llívia	2026-05-25
+17095	000	Lloret de Mar	2026-07-24
+17095	000	Lloret de Mar	2026-11-18
+17096	000	Llosses, les	2026-09-10
+17096	000	Llosses, les	2026-12-07
+17097	000	Madremanya	2026-08-03
+17097	000	Madremanya	2026-10-07
+17098	000	Maià de Montcal	2026-01-19
+17098	000	Maià de Montcal	2026-05-18
+17098	001	Dosquers	2026-05-18
+17098	001	Dosquers	2026-07-25
+17099	000	Meranges	2026-06-16
+17099	000	Meranges	2026-11-30
+17100	000	Masarac	2026-07-02
+17100	000	Masarac	2026-11-10
+17100	001	Vilarnadal	2026-04-21
+17100	001	Vilarnadal	2026-06-25
+17101	000	Massanes	2026-04-02
+17101	000	Massanes	2026-08-03
+17102	000	Maçanet de Cabrenys	2026-07-06
+17102	000	Maçanet de Cabrenys	2026-11-16
+17103	000	Maçanet de la Selva	2026-05-04
+17103	000	Maçanet de la Selva	2026-08-10
+17105	000	Mieres	2026-03-27
+17105	000	Mieres	2026-08-24
+17106	000	Mollet de Peralada	2026-04-11
+17106	000	Mollet de Peralada	2026-08-03
+17107	000	Molló	2026-07-13
+17107	000	Molló	2026-11-23
+17107	001	Espinavell	2026-08-05
+17107	001	Espinavell	2026-10-13
+17109	000	Montagut i Oix	2026-05-04
+17109	000	Montagut i Oix	2026-06-29
+17110	000	Mont-ras	2026-06-08
+17110	000	Mont-ras	2026-12-07
+17111	000	Navata	2026-04-30
+17111	000	Navata	2026-06-29
+17112	000	Ogassa	2026-12-03
+17112	000	Ogassa	2026-12-04
+17112	001	Sant Martí d'Ogassa	2026-12-03
+17112	001	Sant Martí d'Ogassa	2026-12-04
+17112	002	Sant Martí de Surroca	2026-12-03
+17112	002	Sant Martí de Surroca	2026-12-04
+17114	000	Olot	2026-09-07
+17114	000	Olot	2026-09-08
+17115	000	Ordis	2026-02-02
+17115	000	Ordis	2026-04-30
+17116	000	Osor	2026-06-29
+17116	000	Osor	2026-09-21
+17117	000	Palafrugell	2026-06-08
+17117	000	Palafrugell	2026-07-20
+17118	000	Palamós	2026-06-25
+17118	000	Palamós	2026-06-26
+17119	000	Palau de Santa Eulàlia	2026-04-30
+17119	000	Palau de Santa Eulàlia	2026-12-10
+17120	000	Palau-saverdera	2026-02-02
+17120	000	Palau-saverdera	2026-08-31
+17121	000	Palau-sator	2026-01-17
+17121	000	Palau-sator	2026-06-29
+17121	001	Fontclara	2026-01-15
+17121	001	Fontclara	2026-09-12
+17121	002	Sant Feliu de Boada	2026-07-25
+17121	002	Sant Feliu de Boada	2026-08-01
+17121	003	Sant Julià de Boada	2026-01-09
+17121	003	Sant Julià de Boada	2026-07-25
+17123	000	Palol de Revardit	2026-10-26
+17123	000	Palol de Revardit	2026-10-29
+17123	001	Riudellots de la Creu	2026-10-26
+17123	001	Riudellots de la Creu	2026-10-29
+17123	002	Sant Martí de la Mota	2026-10-26
+17123	002	Sant Martí de la Mota	2026-10-29
+17124	000	Pals	2026-08-03
+17124	000	Pals	2026-09-07
+17125	000	Pardines	2026-07-31
+17125	000	Pardines	2026-08-04
+17126	000	Parlavà	2026-05-25
+17126	000	Parlavà	2026-08-01
+17126	001	Fonolleres	2026-05-25
+17126	001	Fonolleres	2026-07-10
+17128	000	Pau	2026-02-16
+17128	000	Pau	2026-04-30
+17129	000	Pedret i Marzà	2026-05-11
+17129	000	Pedret i Marzà	2026-08-10
+17130	000	Pera, la	2026-05-25
+17130	000	Pera, la	2026-10-29
+17132	000	Peralada	2026-05-25
+17132	000	Peralada	2026-12-07
+17132	001	Vilanova de la Muga	2026-05-25
+17132	001	Vilanova de la Muga	2026-12-07
+17133	000	Planes d'Hostoles, les	2026-07-27
+17133	000	Planes d'Hostoles, les	2026-09-28
+17134	000	Planoles	2026-02-02
+17134	000	Planoles	2026-08-25
+17135	000	Pont de Molins	2026-01-20
+17135	000	Pont de Molins	2026-09-08
+17136	000	Pontós	2026-07-27
+17136	000	Pontós	2026-11-11
+17136	001	Romanyà d'Empordà	2026-07-27
+17136	001	Romanyà d'Empordà	2026-11-11
+17137	000	Porqueres	2026-05-18
+17137	000	Porqueres	2026-12-07
+17138	000	Portbou	2026-01-07
+17138	000	Portbou	2026-07-24
+17139	000	Preses, les	2026-09-07
+17139	000	Preses, les	2026-10-13
+17140	000	Port de la Selva, el	2026-05-20
+17140	000	Port de la Selva, el	2026-08-05
+17141	000	Puigcerdà	2026-07-20
+17141	000	Puigcerdà	2026-09-08
+17141	001	Age	2026-01-07
+17141	001	Age	2026-06-12
+17141	002	Ventajola	2026-07-03
+17141	002	Ventajola	2026-12-21
+17141	003	Vilallobent	2026-09-05
+17141	003	Vilallobent	2026-11-30
+17142	000	Quart	2026-07-20
+17142	000	Quart	2026-10-29
+17143	000	Rabós	2026-05-25
+17143	000	Rabós	2026-06-29
+17144	000	Regencós	2026-01-23
+17144	000	Regencós	2026-04-30
+17145	000	Ribes de Freser	2026-02-13
+17145	000	Ribes de Freser	2026-06-12
+17146	000	Riells i Viabrea	2026-08-03
+17146	000	Riells i Viabrea	2026-11-09
+17147	000	Ripoll	2026-05-11
+17147	000	Ripoll	2026-05-12
+17148	000	Riudarenes	2026-09-21
+17148	000	Riudarenes	2026-11-13
+17149	000	Riudaura	2026-01-20
+17149	000	Riudaura	2026-05-25
+17150	000	Riudellots de la Selva	2026-09-29
+17150	000	Riudellots de la Selva	2026-10-30
+17151	000	Riumors	2026-05-15
+17151	000	Riumors	2026-08-17
+17152	000	Roses	2026-02-13
+17152	000	Roses	2026-02-16
+17153	000	Rupià	2026-01-22
+17153	000	Rupià	2026-07-20
+17154	000	Sales de Llierca	2026-04-23
+17154	000	Sales de Llierca	2026-11-11
+17155	000	Salt	2026-07-25
+17155	000	Salt	2026-10-29
+17157	000	Sant Andreu Salou	2026-09-14
+17157	000	Sant Andreu Salou	2026-11-30
+17158	000	Sant Climent Sescebes	2026-08-29
+17158	000	Sant Climent Sescebes	2026-11-23
+17159	000	Sant Feliu de Buixalleu	2026-04-02
+17159	000	Sant Feliu de Buixalleu	2026-07-31
+17160	000	Sant Feliu de Guíxols	2026-02-13
+17160	000	Sant Feliu de Guíxols	2026-08-01
+17161	000	Sant Feliu de Pallerols	2026-05-25
+17161	000	Sant Feliu de Pallerols	2026-08-01
+17162	000	Sant Ferriol	2026-03-27
+17162	000	Sant Ferriol	2026-09-18
+17163	000	Sant Gregori	2026-07-20
+17163	000	Sant Gregori	2026-10-29
+17164	000	Sant Hilari Sacalm	2026-05-25
+17164	000	Sant Hilari Sacalm	2026-08-28
+17165	000	Sant Jaume de Llierca	2026-07-23
+17165	000	Sant Jaume de Llierca	2026-07-24
+17166	000	Sant Jordi Desvalls	2026-04-23
+17166	000	Sant Jordi Desvalls	2026-10-29
+17167	000	Sant Joan de les Abadesses	2026-09-14
+17167	000	Sant Joan de les Abadesses	2026-09-15
+17168	000	Sant Joan de Mollet	2026-01-20
+17168	000	Sant Joan de Mollet	2026-10-29
+17169	000	Sant Julià de Ramis	2026-10-01
+17169	000	Sant Julià de Ramis	2026-10-29
+17170	000	Vallfogona de Ripollès	2026-05-15
+17170	000	Vallfogona de Ripollès	2026-08-28
+17171	000	Sant Llorenç de la Muga	2026-08-10
+17171	000	Sant Llorenç de la Muga	2026-08-11
+17172	000	Sant Martí de Llémena	2026-01-02
+17172	000	Sant Martí de Llémena	2026-01-05
+17173	000	Sant Martí Vell	2026-07-25
+17173	000	Sant Martí Vell	2026-10-29
+17174	000	Sant Miquel de Campmajor	2026-05-22
+17174	000	Sant Miquel de Campmajor	2026-09-29
+17174	001	Briolf	2026-05-22
+17174	001	Briolf	2026-09-29
+17174	002	Falgons	2026-01-22
+17174	002	Falgons	2026-09-18
+17174	003	Sant Martí de Campmajor	2026-05-22
+17174	003	Sant Martí de Campmajor	2026-09-29
+17174	004	Ventajol	2026-05-22
+17174	004	Ventajol	2026-09-29
+17175	000	Sant Miquel de Fluvià	2026-05-04
+17175	000	Sant Miquel de Fluvià	2026-09-29
+17176	000	Sant Mori	2026-01-20
+17176	000	Sant Mori	2026-09-21
+17177	000	Sant Pau de Segúries	2026-09-07
+17177	000	Sant Pau de Segúries	2026-09-08
+17178	000	Sant Pere Pescador	2026-01-20
+17178	000	Sant Pere Pescador	2026-06-29
+17180	000	Santa Coloma de Farners	2026-04-07
+17180	000	Santa Coloma de Farners	2026-09-25
+17181	000	Santa Cristina d'Aro	2026-02-16
+17181	000	Santa Cristina d'Aro	2026-07-24
+17182	000	Santa Llogaia d'Àlguema	2026-05-02
+17182	000	Santa Llogaia d'Àlguema	2026-06-29
+17183	000	Sant Aniol de Finestres	2026-07-31
+17183	000	Sant Aniol de Finestres	2026-08-03
+17184	000	Santa Pau	2026-08-14
+17184	000	Santa Pau	2026-08-17
+17185	000	Sant Joan les Fonts	2026-06-23
+17185	000	Sant Joan les Fonts	2026-12-07
+17186	000	Sarrià de Ter	2026-07-25
+17186	000	Sarrià de Ter	2026-10-29
+17187	001	Camallera	2026-04-30
+17187	001	Camallera	2026-08-24
+17187	002	Llampaies	2026-04-30
+17187	002	Llampaies	2026-11-11
+17187	003	Saus	2026-04-30
+17187	003	Saus	2026-09-10
+17188	000	Selva de Mar, la	2026-01-20
+17188	000	Selva de Mar, la	2026-08-03
+17189	000	Cellera de Ter, la	2026-04-27
+17189	000	Cellera de Ter, la	2026-12-07
+17190	000	Serinyà	2026-05-11
+17190	000	Serinyà	2026-11-30
+17191	000	Serra de Daró	2026-04-23
+17191	000	Serra de Daró	2026-06-23
+17192	000	Setcases	2026-05-08
+17192	000	Setcases	2026-09-29
+17193	000	Sils	2026-07-13
+17193	000	Sils	2026-09-25
+17194	000	Susqueda	2026-01-22
+17194	000	Susqueda	2026-10-05
+17195	000	Tallada d'Empordà, la	2026-04-02
+17195	000	Tallada d'Empordà, la	2026-12-07
+17195	001	Canet de la Tallada	2026-04-02
+17195	001	Canet de la Tallada	2026-12-07
+17195	002	Marenyà	2026-04-02
+17195	002	Marenyà	2026-12-07
+17195	003	Tor	2026-04-02
+17195	003	Tor	2026-12-07
+17196	000	Terrades	2026-05-15
+17196	000	Terrades	2026-11-23
+17197	000	Torrent	2026-08-29
+17197	000	Torrent	2026-12-12
+17198	000	Torroella de Fluvià	2026-08-24
+17198	000	Torroella de Fluvià	2026-11-25
+17199	000	Torroella de Montgrí	2026-08-25
+17199	000	Torroella de Montgrí	2026-11-30
+17199	001	Estartit, l'	2026-07-27
+17199	001	Estartit, l'	2026-12-14
+17200	000	Tortellà	2026-04-27
+17200	000	Tortellà	2026-08-17
+17201	000	Toses	2026-07-10
+17201	000	Toses	2026-10-13
+17201	001	Dòrria	2026-07-10
+17201	001	Dòrria	2026-10-13
+17201	002	Fornells de la Muntanya	2026-07-10
+17201	002	Fornells de la Muntanya	2026-10-13
+17201	003	Nevà	2026-07-10
+17201	003	Nevà	2026-10-13
+17202	000	Tossa de Mar	2026-01-22
+17202	000	Tossa de Mar	2026-06-29
+17203	000	Ultramort	2026-05-25
+17203	000	Ultramort	2026-12-09
+17204	000	Ullà	2026-07-17
+17204	000	Ullà	2026-09-14
+17205	000	Ullastret	2026-05-25
+17205	000	Ullastret	2026-08-10
+17206	000	Urús	2026-08-14
+17206	000	Urús	2026-11-23
+17207	001	Hostalets d'en Bas, els	2026-08-14
+17207	001	Hostalets d'en Bas, els	2026-09-08
+17207	002	Joanetes	2026-07-24
+17207	002	Joanetes	2026-09-08
+17207	003	Mallol, el	2026-08-24
+17207	003	Mallol, el	2026-09-08
+17207	004	Pinya, la	2026-08-03
+17207	004	Pinya, la	2026-09-08
+17207	005	Puigpardines	2026-08-14
+17207	005	Puigpardines	2026-09-08
+17207	006	Sant Esteve d'en Bas	2026-09-08
+17207	006	Sant Esteve d'en Bas	2026-09-21
+17207	007	Sant Privat d'en Bas	2026-08-21
+17207	007	Sant Privat d'en Bas	2026-09-08
+17208	000	Vall de Bianya, la	2026-05-18
+17208	000	Vall de Bianya, la	2026-09-07
+17208	001	Canya, la	2026-05-18
+17208	001	Canya, la	2026-09-07
+17208	002	Llocalou	2026-05-18
+17208	002	Llocalou	2026-09-07
+17209	000	Vall-llobrega	2026-01-26
+17209	000	Vall-llobrega	2026-09-21
+17210	000	Ventalló	2026-05-11
+17210	000	Ventalló	2026-09-28
+17210	001	Montiró	2026-05-11
+17210	001	Montiró	2026-09-28
+17210	002	Pelacalç	2026-05-11
+17210	002	Pelacalç	2026-09-28
+17210	003	Saldet	2026-05-11
+17210	003	Saldet	2026-09-28
+17210	004	Valveralla	2026-05-11
+17210	004	Valveralla	2026-09-28
+17210	005	Vila-robau	2026-05-11
+17210	005	Vila-robau	2026-09-28
+17210	006	Mas Gros	2026-05-11
+17210	006	Mas Gros	2026-09-28
+17211	000	Verges	2026-02-17
+17211	000	Verges	2026-04-02
+17212	000	Vidrà	2026-01-12
+17212	000	Vidrà	2026-09-28
+17213	000	Vidreres	2026-02-17
+17213	000	Vidreres	2026-09-07
+17214	000	Vilabertran	2026-04-30
+17214	000	Vilabertran	2026-06-29
+17215	000	Vilablareix	2026-07-25
+17215	000	Vilablareix	2026-10-29
+17216	000	Viladasens	2026-01-22
+17216	000	Viladasens	2026-10-14
+17217	000	Viladamat	2026-07-31
+17217	000	Viladamat	2026-12-07
+17218	000	Vilademuls	2026-01-26
+17218	000	Vilademuls	2026-10-26
+17220	000	Viladrau	2026-09-08
+17220	000	Viladrau	2026-11-11
+17221	000	Vilafant	2026-05-04
+17221	000	Vilafant	2026-09-16
+17222	000	Vilaür	2026-07-25
+17222	000	Vilaür	2026-07-27
+17223	000	Vilajuïga	2026-01-19
+17223	000	Vilajuïga	2026-07-27
+17224	000	Vilallonga de Ter	2026-11-09
+17224	000	Vilallonga de Ter	2026-11-10
+17225	000	Vilamacolum	2026-02-16
+17225	000	Vilamacolum	2026-05-04
+17226	000	Vilamalla	2026-05-25
+17226	000	Vilamalla	2026-06-29
+17227	000	Vilamaniscle	2026-05-04
+17227	000	Vilamaniscle	2026-09-01
+17228	000	Vilanant	2026-04-30
+17228	000	Vilanant	2026-06-29
+17228	001	Taravaus	2026-04-30
+17228	001	Taravaus	2026-06-29
+17230	000	Vila-sacra	2026-05-25
+17230	000	Vila-sacra	2026-12-07
+17232	000	Vilopriu	2026-06-29
+17232	000	Vilopriu	2026-09-26
+17233	000	Vilobí d'Onyar	2026-07-20
+17233	000	Vilobí d'Onyar	2026-12-07
+17233	001	Salitja	2026-07-20
+17233	001	Salitja	2026-12-07
+17233	002	Sant Dalmai	2026-07-20
+17233	002	Sant Dalmai	2026-12-07
+17234	000	Biure	2026-02-17
+17234	000	Biure	2026-04-07
+17901	001	Cruïlles	2026-05-25
+17901	001	Cruïlles	2026-10-30
+17901	002	Monells	2026-05-25
+17901	002	Monells	2026-10-30
+17901	003	Sant Sadurní de l'Heura	2026-05-25
+17901	003	Sant Sadurní de l'Heura	2026-10-30
+17902	001	Canapost	2026-05-25
+17902	001	Canapost	2026-09-05
+17902	002	Fonteta	2026-05-25
+17902	002	Fonteta	2026-07-11
+17902	003	Peratallada	2026-05-25
+17902	003	Peratallada	2026-08-06
+17902	004	Sant Climent de Peralta	2026-05-25
+17902	004	Sant Climent de Peralta	2026-09-05
+17902	005	Vulpellac	2026-05-25
+17902	005	Vulpellac	2026-08-19
+17903	000	Sant Julià del Llor i Bonmatí	2026-04-23
+17903	000	Sant Julià del Llor i Bonmatí	2026-05-25
+25001	000	Abella de la Conca	2026-05-25
+25001	000	Abella de la Conca	2026-10-02
+25001	001	Bóixols	2026-04-27
+25001	001	Bóixols	2026-08-14
+25002	000	Àger	2026-01-22
+25002	000	Àger	2026-08-17
+25002	001	Agulló	2026-04-28
+25002	001	Agulló	2026-08-24
+25002	002	Corçà	2026-05-02
+25002	002	Corçà	2026-08-10
+25002	003	Fontdepou	2026-01-07
+25002	003	Fontdepou	2026-07-20
+25002	004	Masos de Millà, els	2026-05-09
+25002	004	Masos de Millà, els	2026-09-02
+25002	005	Millà	2026-05-30
+25002	005	Millà	2026-09-02
+25002	006	Règola, la	2026-05-23
+25002	006	Règola, la	2026-08-03
+25002	007	Vilamajor	2026-09-19
+25002	007	Vilamajor	2026-10-03
+25002	008	Sant Josep de Fontdepou	2026-01-07
+25002	008	Sant Josep de Fontdepou	2026-07-20
+25003	000	Agramunt	2026-09-04
+25003	000	Agramunt	2026-09-07
+25003	001	Almenara Alta	2026-08-01
+25003	001	Almenara Alta	2026-08-03
+25003	002	Donzell d'Urgell	2026-08-14
+25003	002	Donzell d'Urgell	2026-08-17
+25003	003	Mafet	2026-10-02
+25003	003	Mafet	2026-10-03
+25003	004	Montclar	2026-07-24
+25003	004	Montclar	2026-07-25
+25003	005	Puelles, les	2026-08-01
+25003	005	Puelles, les	2026-08-18
+25004	000	Alamús, els	2026-01-20
+25004	000	Alamús, els	2026-11-06
+25005	001	Alàs	2026-05-15
+25005	001	Alàs	2026-07-20
+25005	002	Cerc	2026-05-15
+25005	002	Cerc	2026-06-13
+25005	003	Bastida d'Hortons, la	2026-04-13
+25005	003	Bastida d'Hortons, la	2026-05-15
+25005	004	Ges, el	2026-05-15
+25005	004	Ges, el	2026-09-19
+25005	005	Torres d'Alàs	2026-05-15
+25005	005	Torres d'Alàs	2026-09-21
+25005	006	Vilanova de Banat	2026-05-15
+25005	006	Vilanova de Banat	2026-11-23
+25005	007	Artedó	2026-05-15
+25005	007	Artedó	2026-06-26
+25006	000	Albagés, l'	2026-01-20
+25006	000	Albagés, l'	2026-08-31
+25007	000	Albatàrrec	2026-05-08
+25007	000	Albatàrrec	2026-10-09
+25008	000	Albesa	2026-03-16
+25008	000	Albesa	2026-08-17
+25009	000	Albi, l'	2026-08-03
+25009	000	Albi, l'	2026-09-26
+25010	000	Alcanó	2026-02-03
+25010	000	Alcanó	2026-03-19
+25011	000	Alcarràs	2026-01-23
+25011	000	Alcarràs	2026-08-28
+25012	000	Alcoletge	2026-05-08
+25012	000	Alcoletge	2026-09-18
+25013	000	Alfarràs	2026-01-20
+25013	000	Alfarràs	2026-06-29
+25014	000	Alfés	2026-01-20
+25014	000	Alfés	2026-08-06
+25015	000	Algerri	2026-02-02
+25015	000	Algerri	2026-02-03
+25016	000	Alguaire	2026-05-29
+25016	000	Alguaire	2026-09-25
+25017	000	Alins	2026-01-22
+25017	000	Alins	2026-06-23
+25017	001	Ainet de Besan	2026-01-07
+25017	001	Ainet de Besan	2026-10-03
+25017	002	Araós	2026-01-22
+25017	002	Araós	2026-09-05
+25017	005	Àreu	2026-01-20
+25017	005	Àreu	2026-08-01
+25019	000	Almacelles	2026-03-02
+25019	000	Almacelles	2026-09-24
+25020	000	Almatret	2026-02-03
+25020	000	Almatret	2026-09-29
+25021	000	Almenar	2026-01-20
+25021	000	Almenar	2026-09-21
+25022	000	Alòs de Balaguer	2026-01-20
+25022	000	Alòs de Balaguer	2026-08-10
+25023	000	Alpicat	2026-01-17
+25023	000	Alpicat	2026-08-21
+25024	001	Alòs d'Isil	2026-02-17
+25024	001	Alòs d'Isil	2026-08-24
+25024	002	Borén	2026-02-17
+25024	002	Borén	2026-08-17
+25024	003	Isavarre	2026-02-17
+25024	003	Isavarre	2026-08-11
+25024	004	Isil	2026-02-17
+25024	004	Isil	2026-06-23
+25024	005	Son	2026-02-17
+25024	005	Son	2026-08-03
+25024	006	Sorpe	2026-02-17
+25024	006	Sorpe	2026-08-14
+25024	007	València d'Àneu	2026-02-17
+25024	007	València d'Àneu	2026-11-30
+25025	001	Arties	2026-06-25
+25025	001	Arties	2026-07-25
+25025	002	Bagergue	2026-07-20
+25025	002	Bagergue	2026-08-01
+25025	003	Baqueira	2026-07-02
+25025	003	Baqueira	2026-08-05
+25025	004	Garòs	2026-08-17
+25025	004	Garòs	2026-08-28
+25025	005	Gessa	2026-06-13
+25025	005	Gessa	2026-06-29
+25025	006	Salardú	2026-07-02
+25025	006	Salardú	2026-11-30
+25025	007	Tredòs	2026-08-03
+25025	007	Tredòs	2026-09-28
+25025	008	Unha	2026-09-19
+25025	008	Unha	2026-12-10
+25027	000	Anglesola	2026-09-14
+25027	000	Anglesola	2026-12-11
+25029	000	Arbeca	2026-07-27
+25029	000	Arbeca	2026-08-17
+25031	000	Arres	2026-01-20
+25031	000	Arres	2026-08-29
+25032	000	Arsèguel	2026-03-03
+25032	000	Arsèguel	2026-12-31
+25033	000	Artesa de Lleida	2026-08-31
+25033	000	Artesa de Lleida	2026-09-29
+25034	000	Artesa de Segre	2026-02-17
+25034	000	Artesa de Segre	2026-09-25
+25035	000	Sentiu de Sió, la	2026-05-08
+25035	000	Sentiu de Sió, la	2026-09-29
+25036	000	Aspa	2026-03-19
+25036	000	Aspa	2026-09-07
+25037	001	Avellanes, les	2026-04-23
+25037	001	Avellanes, les	2026-08-17
+25037	002	Santa Linya	2026-04-25
+25037	002	Santa Linya	2026-05-25
+25037	003	Tartareu	2026-08-24
+25037	003	Tartareu	2026-09-28
+25037	004	Vilanova de la Sal	2026-02-03
+25037	004	Vilanova de la Sal	2026-07-25
+25038	000	Aitona	2026-05-15
+25038	000	Aitona	2026-09-02
+25039	001	Baén	2026-01-20
+25039	001	Baén	2026-08-03
+25039	002	Gerri de la Sal	2026-01-20
+25039	002	Gerri de la Sal	2026-08-03
+25039	003	Peramea	2026-01-20
+25039	003	Peramea	2026-08-03
+25039	004	Montcortès	2026-01-20
+25039	004	Montcortès	2026-08-03
+25039	005	Bretui	2026-01-20
+25039	005	Bretui	2026-08-03
+25039	006	Sellui	2026-01-20
+25039	006	Sellui	2026-08-03
+25039	007	Bresca	2026-01-20
+25039	007	Bresca	2026-08-03
+25039	008	Pujol	2026-01-20
+25039	008	Pujol	2026-08-03
+25039	009	Balestui	2026-01-20
+25039	009	Balestui	2026-08-03
+25039	010	Enseu	2026-01-20
+25039	010	Enseu	2026-08-03
+25039	011	Peracalç	2026-01-20
+25039	011	Peracalç	2026-08-03
+25039	012	Mentui	2026-01-20
+25039	012	Mentui	2026-08-03
+25039	013	Cortscastell	2026-01-20
+25039	013	Cortscastell	2026-08-03
+25039	014	Ancs	2026-01-20
+25039	014	Ancs	2026-08-03
+25039	015	Buseu	2026-01-20
+25039	015	Buseu	2026-08-03
+25039	016	Useu	2026-01-20
+25039	016	Useu	2026-08-03
+25039	017	Cuberes	2026-01-20
+25039	017	Cuberes	2026-08-03
+25039	018	Solduga i l'Espluga de Cuberes	2026-01-20
+25039	018	Solduga i l'Espluga de Cuberes	2026-08-03
+25039	020	Cabestany	2026-01-20
+25039	020	Cabestany	2026-08-03
+25040	000	Balaguer	2026-07-13
+25040	000	Balaguer	2026-11-09
+25041	000	Barbens	2026-08-14
+25041	000	Barbens	2026-11-09
+25042	001	Bellfort	2026-02-17
+25042	001	Bellfort	2026-08-17
+25042	002	Gualter	2026-02-17
+25042	002	Gualter	2026-08-17
+25042	003	Palau de Rialb, el	2026-02-17
+25042	003	Palau de Rialb, el	2026-08-17
+25042	004	Pallerols	2026-02-17
+25042	004	Pallerols	2026-08-17
+25042	005	Politg	2026-02-17
+25042	005	Politg	2026-08-17
+25042	006	Puig de Rialb, el	2026-02-17
+25042	006	Puig de Rialb, el	2026-08-17
+25042	007	Serra de Rialb, la	2026-02-17
+25042	007	Serra de Rialb, la	2026-08-17
+25042	008	Torre de Rialb, la	2026-02-17
+25042	008	Torre de Rialb, la	2026-08-17
+25042	009	Vilaplana	2026-01-20
+25042	009	Vilaplana	2026-05-15
+25043	001	Barruera	2026-08-01
+25043	001	Barruera	2026-09-08
+25043	002	Boí	2026-02-13
+25043	002	Boí	2026-06-23
+25043	003	Cardet	2026-08-14
+25043	003	Cardet	2026-09-08
+25043	004	Cóll	2026-08-14
+25043	004	Cóll	2026-09-08
+25043	005	Durro	2026-06-16
+25043	005	Durro	2026-09-08
+25043	006	Erill la Vall	2026-02-12
+25043	006	Erill la Vall	2026-06-10
+25043	007	Saraís	2026-08-14
+25043	007	Saraís	2026-09-08
+25043	008	Taüll	2026-07-17
+25043	008	Taüll	2026-11-23
+25043	009	Pla de l'Ermita	2026-07-29
+25043	009	Pla de l'Ermita	2026-10-31
+25044	000	Bassella	2026-05-15
+25044	000	Bassella	2026-08-31
+25044	001	Aguilar	2026-05-04
+25044	001	Aguilar	2026-06-08
+25044	002	Altès	2026-05-25
+25044	002	Altès	2026-09-07
+25044	003	Castellnou de Bassella	2026-04-29
+25044	003	Castellnou de Bassella	2026-10-09
+25044	004	Clua, la	2026-01-20
+25044	004	Clua, la	2026-10-07
+25044	005	Guardiola	2026-05-15
+25044	005	Guardiola	2026-10-06
+25044	006	Mirambell	2026-05-15
+25044	006	Mirambell	2026-10-06
+25044	007	Ogern	2026-09-28
+25044	007	Ogern	2026-11-30
+25046	000	Belianes	2026-01-20
+25046	000	Belianes	2026-05-15
+25047	000	Bellcaire d'Urgell	2026-05-18
+25047	000	Bellcaire d'Urgell	2026-09-14
+25048	000	Bell-lloc d'Urgell	2026-09-28
+25048	000	Bell-lloc d'Urgell	2026-09-29
+25049	000	Bellmunt d'Urgell	2026-05-11
+25049	000	Bellmunt d'Urgell	2026-08-24
+25050	000	Bellpuig	2026-03-27
+25050	000	Bellpuig	2026-09-10
+25050	001	Seana	2026-03-27
+25050	001	Seana	2026-09-29
+25051	000	Bellver de Cerdanya	2026-06-12
+25051	000	Bellver de Cerdanya	2026-12-07
+25051	001	Baltarga	2026-06-12
+25051	001	Baltarga	2026-12-07
+25051	002	Bor	2026-06-12
+25051	002	Bor	2026-12-07
+25051	003	Pi	2026-06-12
+25051	003	Pi	2026-12-07
+25052	000	Bellvís	2026-01-20
+25052	000	Bellvís	2026-10-26
+25052	001	Arcs, els	2026-01-16
+25052	001	Arcs, els	2026-10-06
+25053	000	Benavent de Segrià	2026-01-26
+25053	000	Benavent de Segrià	2026-08-31
+25055	000	Biosca	2026-07-30
+25055	000	Biosca	2026-07-31
+25055	001	Lloberola	2026-07-30
+25055	001	Lloberola	2026-07-31
+25056	000	Bovera	2026-05-25
+25056	000	Bovera	2026-09-07
+25057	000	Bòrdes, Es	2026-09-08
+25057	000	Bòrdes, Es	2026-10-08
+25057	001	Arró	2026-08-28
+25057	001	Arró	2026-11-11
+25057	002	Begós	2026-05-04
+25057	002	Begós	2026-08-17
+25057	003	Benós	2026-06-23
+25057	003	Benós	2026-06-29
+25058	000	Borges Blanques, les	2026-09-07
+25058	000	Borges Blanques, les	2026-09-08
+25059	000	Bossòst	2026-08-17
+25059	000	Bossòst	2026-11-02
+25060	000	Cabanabona	2026-05-22
+25060	000	Cabanabona	2026-08-21
+25061	000	Cabó	2026-05-15
+25061	000	Cabó	2026-08-14
+25061	002	Vilar, el	2026-05-08
+25061	002	Vilar, el	2026-09-29
+25062	000	Camarasa	2026-04-23
+25062	000	Camarasa	2026-04-24
+25062	001	Ametlla de Montsec, l'	2026-07-24
+25062	001	Ametlla de Montsec, l'	2026-12-09
+25062	002	Baronia de Sant Oïsme, la	2026-04-23
+25062	002	Baronia de Sant Oïsme, la	2026-04-24
+25062	003	Figuerola de Meià	2026-05-04
+25062	003	Figuerola de Meià	2026-08-03
+25062	004	Fontllonga	2026-08-28
+25062	004	Fontllonga	2026-09-28
+25062	006	Sant Llorenç de Montgai	2026-05-22
+25062	006	Sant Llorenç de Montgai	2026-08-10
+25063	000	Canejan	2026-08-31
+25063	000	Canejan	2026-09-08
+25064	000	Castellar de la Ribera	2026-02-16
+25064	000	Castellar de la Ribera	2026-09-09
+25067	000	Castelldans	2026-09-03
+25067	000	Castelldans	2026-09-04
+25068	000	Castellnou de Seana	2026-02-06
+25068	000	Castellnou de Seana	2026-09-14
+25069	000	Castelló de Farfanya	2026-05-04
+25069	000	Castelló de Farfanya	2026-10-30
+25070	000	Castellserà	2026-01-20
+25070	000	Castellserà	2026-07-17
+25071	000	Cava	2026-10-24
+25071	000	Cava	2026-11-23
+25071	001	Ansovell	2026-09-08
+25071	001	Ansovell	2026-11-11
+25071	002	Querforadat, el	2026-02-19
+25071	002	Querforadat, el	2026-08-25
+25072	000	Cervera	2026-02-06
+25072	000	Cervera	2026-09-28
+25072	001	Cardosa, la	2026-01-02
+25072	001	Cardosa, la	2026-07-25
+25072	002	Castellnou d'Oluges	2026-05-18
+25072	002	Castellnou d'Oluges	2026-08-14
+25072	003	Malgrat	2026-01-24
+25072	003	Malgrat	2026-08-14
+25072	004	Prenyanosa, la	2026-08-08
+25072	004	Prenyanosa, la	2026-09-29
+25072	005	Vergós	2026-05-15
+25072	005	Vergós	2026-08-01
+25073	000	Cervià de les Garrigues	2026-05-15
+25073	000	Cervià de les Garrigues	2026-09-29
+25074	000	Ciutadilla	2026-05-04
+25074	000	Ciutadilla	2026-09-29
+25075	000	Clariana de Cardener	2026-02-05
+25075	000	Clariana de Cardener	2026-04-30
+25075	001	Hortoneda	2026-04-30
+25075	001	Hortoneda	2026-06-29
+25075	002	Sant Just i Joval	2026-04-30
+25075	002	Sant Just i Joval	2026-05-22
+25075	003	Sant Ponç	2026-02-02
+25075	003	Sant Ponç	2026-04-30
+25076	000	Cogul, el	2026-01-20
+25076	000	Cogul, el	2026-05-04
+25077	000	Coll de Nargó	2026-07-24
+25077	000	Coll de Nargó	2026-11-23
+25078	000	Corbins	2026-05-22
+25078	000	Corbins	2026-10-02
+25079	000	Cubells	2026-04-25
+25079	000	Cubells	2026-08-21
+25079	001	Torre de Fluvià, la	2026-08-28
+25079	001	Torre de Fluvià, la	2026-08-31
+25081	000	Espluga Calba, l'	2026-02-02
+25081	000	Espluga Calba, l'	2026-08-24
+25082	000	Espot	2026-09-22
+25082	000	Espot	2026-12-07
+25085	000	Estaràs	2026-01-07
+25085	000	Estaràs	2026-08-24
+25085	001	Alta-riba	2026-04-23
+25085	001	Alta-riba	2026-10-07
+25085	002	Ferran	2026-05-25
+25085	002	Ferran	2026-12-28
+25085	003	Gàver	2026-05-11
+25085	003	Gàver	2026-08-21
+25085	004	Vergós Guerrejat	2026-07-22
+25085	004	Vergós Guerrejat	2026-08-10
+25086	000	Esterri d'Àneu	2026-01-22
+25086	000	Esterri d'Àneu	2026-02-17
+25087	000	Esterri de Cardós	2026-03-17
+25087	000	Esterri de Cardós	2026-03-27
+25088	000	Estamariu	2026-01-22
+25088	000	Estamariu	2026-11-23
+25089	000	Farrera	2026-02-17
+25089	000	Farrera	2026-08-14
+25092	000	Floresta, la	2026-02-03
+25092	000	Floresta, la	2026-08-24
+25093	000	Fondarella	2026-01-20
+25093	000	Fondarella	2026-09-07
+25094	000	Foradada	2026-01-20
+25094	000	Foradada	2026-02-17
+25094	001	Marcovau	2026-06-01
+25094	001	Marcovau	2026-08-06
+25094	002	Montsonís	2026-02-17
+25094	002	Montsonís	2026-08-18
+25094	003	Rubió de Dalt	2026-02-17
+25094	003	Rubió de Dalt	2026-09-29
+25094	004	Rubió del Mig	2026-02-17
+25094	004	Rubió del Mig	2026-09-29
+25096	000	Fuliola, la	2026-07-24
+25096	000	Fuliola, la	2026-12-14
+25097	000	Fulleda	2026-08-28
+25097	000	Fulleda	2026-08-31
+25098	000	Gavet de la Conca	2026-01-19
+25098	000	Gavet de la Conca	2026-09-28
+25099	000	Golmés	2026-05-26
+25099	000	Golmés	2026-08-06
+25101	000	Granadella, la	2026-01-17
+25101	000	Granadella, la	2026-09-14
+25102	000	Granja d'Escarp, la	2026-01-20
+25102	000	Granja d'Escarp, la	2026-07-25
+25103	000	Granyanella	2026-07-31
+25103	000	Granyanella	2026-08-01
+25103	001	Curullada, la	2026-01-24
+25103	001	Curullada, la	2026-09-12
+25103	002	Fonolleres	2026-08-22
+25103	002	Fonolleres	2026-08-24
+25103	003	Móra, la	2026-07-17
+25103	003	Móra, la	2026-07-18
+25103	004	Tordera	2026-09-04
+25103	004	Tordera	2026-09-05
+25104	000	Granyena de Segarra	2026-09-10
+25104	000	Granyena de Segarra	2026-09-12
+25105	000	Granyena de les Garrigues	2026-03-19
+25105	000	Granyena de les Garrigues	2026-10-05
+25109	000	Guimerà	2026-01-17
+25109	000	Guimerà	2026-04-25
+25110	000	Guissona	2026-05-25
+25110	000	Guissona	2026-09-08
+25111	000	Guixers	2026-05-08
+25111	000	Guixers	2026-05-25
+25112	000	Ivars de Noguera	2026-01-20
+25112	000	Ivars de Noguera	2026-07-31
+25113	000	Ivars d'Urgell	2026-06-08
+25113	000	Ivars d'Urgell	2026-11-30
+25113	001	Vallverd	2026-03-20
+25113	001	Vallverd	2026-10-02
+25114	000	Ivorra	2026-04-23
+25114	000	Ivorra	2026-10-16
+25115	001	Basturs	2026-05-15
+25115	001	Basturs	2026-09-05
+25115	002	Benavent	2026-07-20
+25115	002	Benavent	2026-08-22
+25115	003	Biscarri	2026-09-26
+25115	003	Biscarri	2026-11-30
+25115	004	Conques	2026-03-19
+25115	004	Conques	2026-09-14
+25115	005	Figuerola d'Orcau	2026-01-17
+25115	005	Figuerola d'Orcau	2026-08-14
+25115	006	Isona	2026-01-24
+25115	006	Isona	2026-08-28
+25115	007	Orcau	2026-06-13
+25115	007	Orcau	2026-08-01
+25115	008	Sant Romà d'Abella	2026-04-29
+25115	008	Sant Romà d'Abella	2026-06-11
+25118	000	Juncosa	2026-05-15
+25118	000	Juncosa	2026-09-08
+25119	000	Juneda	2026-08-31
+25119	000	Juneda	2026-09-01
+25120	000	Lleida	2026-05-11
+25120	000	Lleida	2026-09-29
+25120	001	Raimat	2026-04-27
+25120	001	Raimat	2026-07-24
+25120	002	Sucs	2026-05-15
+25120	002	Sucs	2026-08-14
+25121	000	Les	2026-06-29
+25121	000	Les	2026-10-06
+25122	000	Linyola	2026-05-25
+25122	000	Linyola	2026-08-14
+25123	000	Lladorre	2026-07-27
+25123	000	Lladorre	2026-11-11
+25123	001	Aineto	2026-08-12
+25123	001	Aineto	2026-11-11
+25123	002	Boldís Jussà	2026-06-30
+25123	002	Boldís Jussà	2026-07-11
+25123	003	Boldís Sobirà	2026-01-20
+25123	003	Boldís Sobirà	2026-09-29
+25123	004	Lleret	2026-09-16
+25123	004	Lleret	2026-11-11
+25123	005	Tavascan	2026-08-05
+25123	005	Tavascan	2026-08-24
+25124	000	Lladurs	2026-05-15
+25124	000	Lladurs	2026-09-09
+25124	001	Llena, la	2026-05-15
+25124	001	Llena, la	2026-11-30
+25124	002	Montpol	2026-05-15
+25124	002	Montpol	2026-09-29
+25124	003	Timoneda	2026-05-15
+25124	003	Timoneda	2026-12-10
+25124	004	Torrents	2026-01-09
+25124	004	Torrents	2026-05-15
+25125	000	Llardecans	2026-04-20
+25125	000	Llardecans	2026-12-10
+25126	000	Llavorsí	2026-02-17
+25126	000	Llavorsí	2026-07-24
+25127	000	Lles de Cerdanya	2026-06-29
+25127	000	Lles de Cerdanya	2026-10-09
+25127	001	Arànser	2026-06-29
+25127	001	Arànser	2026-10-09
+25127	002	Músser	2026-06-29
+25127	002	Músser	2026-10-09
+25127	003	Travesseres	2026-06-29
+25127	003	Travesseres	2026-10-09
+25127	004	Viliella	2026-06-29
+25127	004	Viliella	2026-10-09
+25128	000	Llimiana	2026-05-25
+25128	000	Llimiana	2026-08-17
+25129	000	Llobera	2026-02-13
+25129	000	Llobera	2026-04-23
+25130	000	Maldà	2026-01-02
+25130	000	Maldà	2026-08-24
+25131	000	Massalcoreig	2026-01-16
+25131	000	Massalcoreig	2026-08-24
+25132	000	Massoteres	2026-05-25
+25132	000	Massoteres	2026-08-21
+25133	000	Maials	2026-01-20
+25133	000	Maials	2026-08-17
+25134	000	Menàrguens	2026-01-22
+25134	000	Menàrguens	2026-04-29
+25135	000	Miralcamp	2026-01-20
+25135	000	Miralcamp	2026-08-31
+25136	000	Molsosa, la	2026-01-20
+25136	000	Molsosa, la	2026-05-15
+25137	000	Mollerussa	2026-03-19
+25137	000	Mollerussa	2026-05-15
+25138	000	Montgai	2026-05-25
+25138	000	Montgai	2026-12-07
+25138	001	Butsènit	2026-05-25
+25138	001	Butsènit	2026-09-07
+25139	001	Martinet	2026-01-19
+25139	001	Martinet	2026-11-30
+25139	002	Montellà	2026-08-25
+25139	002	Montellà	2026-11-30
+25140	000	Montferrer i Castellbò	2026-01-22
+25140	000	Montferrer i Castellbò	2026-08-24
+25141	000	Montoliu de Segarra	2026-03-09
+25141	000	Montoliu de Segarra	2026-10-01
+25142	000	Montoliu de Lleida	2026-05-15
+25142	000	Montoliu de Lleida	2026-09-08
+25143	000	Montornès de Segarra	2026-08-29
+25143	000	Montornès de Segarra	2026-08-31
+25143	001	Mas de Bondia, el	2026-08-24
+25143	001	Mas de Bondia, el	2026-08-25
+25145	000	Nalec	2026-01-09
+25145	000	Nalec	2026-07-24
+25146	000	Navès	2026-04-23
+25146	000	Navès	2026-07-20
+25148	000	Odèn	2026-07-10
+25148	000	Odèn	2026-10-05
+25149	000	Oliana	2026-02-17
+25149	000	Oliana	2026-08-03
+25150	000	Oliola	2026-01-28
+25150	000	Oliola	2026-08-03
+25151	000	Olius	2026-09-08
+25151	000	Olius	2026-09-09
+25152	000	Oluges, les	2026-01-20
+25152	000	Oluges, les	2026-04-11
+25152	001	Montfalcó Murallat	2026-01-20
+25152	001	Montfalcó Murallat	2026-05-15
+25152	002	Santa Fe	2026-01-20
+25152	002	Santa Fe	2026-05-30
+25153	000	Omellons, els	2026-01-20
+25153	000	Omellons, els	2026-09-28
+25154	000	Omells de na Gaia, els	2026-04-23
+25154	000	Omells de na Gaia, els	2026-05-25
+25155	000	Organyà	2026-02-16
+25155	000	Organyà	2026-05-25
+25156	000	Os de Balaguer	2026-08-06
+25156	000	Os de Balaguer	2026-09-29
+25156	001	Alberola	2026-06-13
+25156	001	Alberola	2026-09-07
+25156	002	Gerb	2026-08-06
+25156	002	Gerb	2026-11-09
+25156	003	Monestir d'Avellanes	2026-08-06
+25156	003	Monestir d'Avellanes	2026-09-29
+25157	000	Ossó de Sió	2026-08-06
+25157	000	Ossó de Sió	2026-10-09
+25158	000	Palau d'Anglesola, el	2026-02-03
+25158	000	Palau d'Anglesola, el	2026-08-28
+25161	001	Aramunt	2026-01-21
+25161	001	Aramunt	2026-09-14
+25161	002	Claverol	2026-02-04
+25161	002	Claverol	2026-07-25
+25161	003	Erinyà	2026-05-15
+25161	003	Erinyà	2026-05-25
+25161	004	Hortoneda	2026-05-02
+25161	004	Hortoneda	2026-08-14
+25161	005	Pessonada	2026-07-31
+25161	005	Pessonada	2026-08-14
+25161	006	Pont de Claverol, el	2026-01-17
+25161	006	Pont de Claverol, el	2026-08-14
+25161	007	Rivert	2026-09-08
+25161	007	Rivert	2026-11-11
+25161	008	Sant Martí de Canals	2026-08-05
+25161	008	Sant Martí de Canals	2026-11-11
+25161	009	Serradell	2026-04-25
+25161	009	Serradell	2026-11-30
+25161	010	Sossís	2026-02-02
+25161	010	Sossís	2026-09-08
+25161	011	Toralla	2026-01-16
+25161	011	Toralla	2026-08-03
+25161	012	Torallola	2026-08-14
+25161	012	Torallola	2026-11-23
+25163	000	Coma i la Pedra, la	2026-05-25
+25163	000	Coma i la Pedra, la	2026-08-14
+25164	000	Penelles	2026-05-04
+25164	000	Penelles	2026-08-31
+25165	000	Peramola	2026-02-17
+25165	000	Peramola	2026-09-29
+25165	001	Nuncarga	2026-02-17
+25165	001	Nuncarga	2026-12-14
+25165	002	Tragó	2026-02-17
+25165	002	Tragó	2026-12-14
+25166	000	Pinell de Solsonès	2026-02-13
+25166	000	Pinell de Solsonès	2026-05-29
+25167	000	Pinós	2026-01-23
+25167	000	Pinós	2026-09-01
+25167	001	Ardèvol	2026-01-16
+25167	001	Ardèvol	2026-09-01
+25167	002	Matamargó	2026-06-12
+25167	002	Matamargó	2026-09-01
+25167	003	Sant Just d'Ardèvol	2026-08-17
+25167	003	Sant Just d'Ardèvol	2026-09-01
+25167	004	Vallmanya	2026-09-01
+25167	004	Vallmanya	2026-09-26
+25168	000	Poal, el	2026-03-19
+25168	000	Poal, el	2026-08-21
+25170	000	Bellaguarda	2026-01-17
+25170	000	Bellaguarda	2026-04-25
+25171	000	Pobla de Segur, la	2026-05-08
+25171	000	Pobla de Segur, la	2026-06-18
+25172	000	Ponts	2026-02-17
+25172	000	Ponts	2026-09-14
+25173	000	Pont de Suert, el	2026-01-20
+25173	000	Pont de Suert, el	2026-08-07
+25173	001	Llesp	2026-01-20
+25173	001	Llesp	2026-02-03
+25173	002	Malpàs	2026-01-20
+25173	002	Malpàs	2026-06-29
+25173	003	Viu de Llevata	2026-01-20
+25173	003	Viu de Llevata	2026-08-14
+25174	000	Portella, la	2026-03-06
+25174	000	Portella, la	2026-04-29
+25175	000	Prats i Sansor	2026-08-06
+25175	000	Prats i Sansor	2026-11-30
+25176	000	Preixana	2026-04-07
+25176	000	Preixana	2026-08-10
+25177	000	Preixens	2026-04-29
+25177	000	Preixens	2026-08-31
+25177	001	Pradell	2026-01-20
+25177	001	Pradell	2026-07-20
+25177	002	Ventoses, les	2026-07-25
+25177	002	Ventoses, les	2026-08-24
+25179	000	Prullans	2026-01-16
+25179	000	Prullans	2026-06-01
+25180	000	Puiggròs	2026-07-24
+25180	000	Puiggròs	2026-07-27
+25181	000	Puigverd d'Agramunt	2026-09-19
+25181	000	Puigverd d'Agramunt	2026-09-21
+25182	000	Puigverd de Lleida	2026-04-23
+25182	000	Puigverd de Lleida	2026-07-24
+25183	000	Rialp	2026-02-17
+25183	000	Rialp	2026-09-26
+25185	001	Adrall	2026-02-02
+25185	001	Adrall	2026-07-03
+25185	002	Arfa	2026-05-25
+25185	002	Arfa	2026-11-30
+25185	003	Montant de Tost	2026-05-18
+25185	003	Montant de Tost	2026-12-31
+25185	004	Parròquia d'Hortó, la	2026-09-07
+25185	004	Parròquia d'Hortó, la	2026-11-30
+25185	005	Pla de Sant Tirs, el	2026-01-28
+25185	005	Pla de Sant Tirs, el	2026-08-07
+25185	006	Castellar de Tost	2026-01-20
+25185	006	Castellar de Tost	2026-11-11
+25185	007	Torà de Tost	2026-09-07
+25185	007	Torà de Tost	2026-12-17
+25186	001	Freixinet	2026-07-10
+25186	001	Freixinet	2026-09-28
+25186	002	Miracle, el	2026-08-03
+25186	002	Miracle, el	2026-08-07
+25186	003	Santa Susanna	2026-02-03
+25186	003	Santa Susanna	2026-08-11
+25186	004	Su	2026-08-14
+25186	004	Su	2026-08-17
+25189	000	Rosselló	2026-09-02
+25189	000	Rosselló	2026-10-09
+25190	000	Salàs de Pallars	2026-08-05
+25190	000	Salàs de Pallars	2026-10-13
+25190	001	Sensui	2026-08-05
+25190	001	Sensui	2026-12-04
+25191	000	Sanaüja	2026-01-17
+25191	000	Sanaüja	2026-05-22
+25192	000	Sant Guim de Freixenet	2026-06-12
+25192	000	Sant Guim de Freixenet	2026-08-03
+25193	000	Sant Llorenç de Morunys	2026-05-25
+25193	000	Sant Llorenç de Morunys	2026-08-10
+25194	000	Sant Ramon	2026-07-25
+25194	000	Sant Ramon	2026-08-31
+25194	001	Gospí	2026-09-26
+25194	001	Gospí	2026-10-05
+25194	002	Portell	2026-05-04
+25194	002	Portell	2026-08-31
+25194	003	Viver de Segarra	2026-01-20
+25194	003	Viver de Segarra	2026-09-14
+25196	000	Sant Esteve de la Sarga	2026-05-25
+25196	000	Sant Esteve de la Sarga	2026-09-29
+25197	000	Sant Guim de la Plana	2026-08-14
+25197	000	Sant Guim de la Plana	2026-08-17
+25197	001	Comabella	2026-05-09
+25197	001	Comabella	2026-05-11
+25197	002	Vicfred	2026-10-03
+25197	002	Vicfred	2026-10-05
+25200	000	Sarroca de Lleida	2026-01-16
+25200	000	Sarroca de Lleida	2026-05-15
+25201	000	Sarroca de Bellera	2026-05-15
+25201	000	Sarroca de Bellera	2026-08-01
+25202	000	Senterada	2026-07-28
+25202	000	Senterada	2026-08-17
+25203	000	Seu d'Urgell, la	2026-01-20
+25203	000	Seu d'Urgell, la	2026-07-07
+25204	000	Seròs	2026-04-10
+25204	000	Seròs	2026-09-08
+25205	000	Sidamon	2026-02-03
+25205	000	Sidamon	2026-08-25
+25206	000	Soleràs, el	2026-04-23
+25206	000	Soleràs, el	2026-08-04
+25207	000	Solsona	2026-09-08
+25207	000	Solsona	2026-09-09
+25208	000	Soriguera	2026-02-17
+25208	000	Soriguera	2026-08-14
+25209	000	Sort	2026-02-17
+25209	000	Sort	2026-05-04
+25210	000	Soses	2026-05-08
+25210	000	Soses	2026-09-04
+25211	000	Sudanell	2026-10-02
+25211	000	Sudanell	2026-10-05
+25212	000	Sunyer	2026-03-19
+25212	000	Sunyer	2026-09-08
+25215	000	Talarn	2026-05-15
+25215	000	Talarn	2026-11-11
+25216	000	Talavera	2026-05-29
+25216	000	Talavera	2026-06-01
+25216	001	Bellmunt	2026-05-08
+25216	001	Bellmunt	2026-05-11
+25216	002	Civit	2026-05-04
+25216	002	Civit	2026-05-05
+25216	003	Pallerols	2026-07-24
+25216	003	Pallerols	2026-07-27
+25216	004	Pavia	2026-09-10
+25216	004	Pavia	2026-09-14
+25217	000	Tàrrega	2026-05-14
+25217	000	Tàrrega	2026-09-10
+25217	001	Talladell, el	2026-09-05
+25217	001	Talladell, el	2026-09-19
+25217	002	Claravalls	2026-07-31
+25217	002	Claravalls	2026-08-06
+25217	003	Altet	2026-05-14
+25217	003	Altet	2026-08-29
+25217	004	Riudovelles	2026-07-11
+25217	004	Riudovelles	2026-08-29
+25217	005	Santa Maria de Montmagastrell	2026-08-14
+25217	005	Santa Maria de Montmagastrell	2026-09-12
+25217	006	Figuerosa, la	2026-08-14
+25217	006	Figuerosa, la	2026-09-10
+25218	000	Tarrés	2026-05-15
+25218	000	Tarrés	2026-08-14
+25219	000	Tarroja de Segarra	2026-04-23
+25219	000	Tarroja de Segarra	2026-08-06
+25220	000	Térmens	2026-01-20
+25220	000	Térmens	2026-09-10
+25221	000	Tírvia	2026-01-19
+25221	000	Tírvia	2026-08-03
+25221	001	Terveu	2026-01-19
+25221	001	Terveu	2026-08-03
+25222	000	Tiurana	2026-02-17
+25222	000	Tiurana	2026-09-08
+25223	000	Torà	2026-08-25
+25223	000	Torà	2026-09-01
+25224	000	Torms, els	2026-03-19
+25224	000	Torms, els	2026-05-04
+25225	000	Tornabous	2026-05-15
+25225	000	Tornabous	2026-10-05
+25225	001	Guàrdia d'Urgell, la	2026-02-20
+25225	001	Guàrdia d'Urgell, la	2026-06-15
+25225	002	Tarròs, el	2026-06-08
+25225	002	Tarròs, el	2026-11-20
+25226	000	Torrebesses	2026-01-20
+25226	000	Torrebesses	2026-08-06
+25227	000	Torre de Cabdella, la	2026-08-10
+25227	000	Torre de Cabdella, la	2026-08-24
+25228	000	Torrefarrera	2026-01-19
+25228	000	Torrefarrera	2026-09-14
+25230	000	Torregrossa	2026-01-23
+25230	000	Torregrossa	2026-08-14
+25231	000	Torrelameu	2026-01-20
+25231	000	Torrelameu	2026-05-04
+25232	000	Torres de Segre	2026-05-11
+25232	000	Torres de Segre	2026-12-04
+25233	000	Torre-serona	2026-05-04
+25233	000	Torre-serona	2026-11-09
+25234	000	Tremp	2026-05-14
+25234	000	Tremp	2026-09-08
+25238	000	Vallbona de les Monges	2026-05-25
+25238	000	Vallbona de les Monges	2026-09-21
+25238	001	Montblanquet	2026-08-03
+25238	001	Montblanquet	2026-08-10
+25238	002	Rocallaura	2026-08-03
+25238	002	Rocallaura	2026-09-07
+25239	001	Anserall	2026-09-05
+25239	001	Anserall	2026-11-28
+25239	002	Arcavell	2026-08-01
+25239	002	Arcavell	2026-11-28
+25239	003	Argolell	2026-06-01
+25239	003	Argolell	2026-10-10
+25239	004	Ars	2026-08-01
+25239	004	Ars	2026-11-07
+25239	005	Asnurri	2026-09-12
+25239	005	Asnurri	2026-12-10
+25239	006	Baixos de Calbinyà	2026-07-07
+25239	006	Baixos de Calbinyà	2026-07-25
+25239	007	Bescaran	2026-07-11
+25239	007	Bescaran	2026-11-14
+25239	008	Calbinyà	2026-07-11
+25239	008	Calbinyà	2026-12-21
+25239	009	Civís	2026-07-04
+25239	009	Civís	2026-10-24
+25239	010	Farga de Moles, la	2026-05-25
+25239	010	Farga de Moles, la	2026-09-08
+25239	011	Os de Civís	2026-06-27
+25239	011	Os de Civís	2026-06-29
+25239	012	Sant Antoni	2026-06-13
+25239	012	Sant Antoni	2026-07-07
+25239	013	Sant Joan Fumat	2026-05-30
+25239	013	Sant Joan Fumat	2026-08-14
+25239	014	Sant Pere	2026-06-27
+25239	014	Sant Pere	2026-07-07
+25240	000	Vallfogona de Balaguer	2026-05-25
+25240	000	Vallfogona de Balaguer	2026-09-29
+25240	001	Hostal Nou i la Codosa, l'	2026-05-25
+25240	001	Hostal Nou i la Codosa, l'	2026-07-25
+25240	002	Ràpita, la	2026-05-25
+25240	002	Ràpita, la	2026-07-20
+25242	000	Verdú	2026-01-26
+25242	000	Verdú	2026-09-09
+25243	001	Arròs	2026-08-29
+25243	001	Arròs	2026-10-08
+25243	002	Aubèrt	2026-10-05
+25243	002	Aubèrt	2026-11-11
+25243	003	Betlan	2026-08-05
+25243	003	Betlan	2026-10-08
+25243	004	Betren	2026-10-09
+25243	004	Betren	2026-11-28
+25243	005	Casarilh	2026-10-08
+25243	005	Casarilh	2026-12-21
+25243	006	Casau	2026-07-25
+25243	006	Casau	2026-11-28
+25243	007	Escunhau	2026-06-29
+25243	007	Escunhau	2026-07-03
+25243	008	Gausac	2026-10-08
+25243	008	Gausac	2026-11-11
+25243	009	Mont	2026-08-10
+25243	009	Mont	2026-10-08
+25243	010	Montcorbau	2026-08-03
+25243	010	Montcorbau	2026-10-08
+25243	011	Vielha	2026-09-08
+25243	011	Vielha	2026-10-08
+25243	012	Vila	2026-08-17
+25243	012	Vila	2026-10-08
+25243	013	Vilac	2026-08-01
+25243	013	Vilac	2026-10-08
+25244	000	Vilagrassa	2026-01-20
+25244	000	Vilagrassa	2026-12-07
+25245	000	Vilaller	2026-08-17
+25245	000	Vilaller	2026-11-23
+25245	001	Senet	2026-05-15
+25245	001	Senet	2026-06-23
+25247	000	Vilamòs	2026-04-10
+25247	000	Vilamòs	2026-11-06
+25247	001	Bordeta, era	2026-04-10
+25247	001	Bordeta, era	2026-11-06
+25248	000	Vilanova de Bellpuig	2026-06-29
+25248	000	Vilanova de Bellpuig	2026-09-04
+25249	000	Vilanova de l'Aguda	2026-03-07
+25249	000	Vilanova de l'Aguda	2026-08-14
+25249	001	Alzina, l'	2026-08-06
+25249	001	Alzina, l'	2026-08-08
+25249	002	Guardiola	2026-04-25
+25249	002	Guardiola	2026-11-11
+25249	003	Ribelles	2026-05-16
+25249	003	Ribelles	2026-09-12
+25249	004	Vilalta	2026-08-01
+25249	004	Vilalta	2026-08-06
+25250	000	Vilanova de Meià	2026-09-14
+25250	000	Vilanova de Meià	2026-11-09
+25250	002	Boada	2026-04-29
+25250	002	Boada	2026-08-17
+25250	003	Gàrzola	2026-09-07
+25250	003	Gàrzola	2026-09-14
+25250	004	Lluçars	2026-09-14
+25250	004	Lluçars	2026-09-21
+25250	005	Santa Maria de Meià	2026-05-25
+25250	005	Santa Maria de Meià	2026-08-17
+25250	006	Tòrrec	2026-05-15
+25250	006	Tòrrec	2026-08-03
+25251	000	Vilanova de Segrià	2026-01-19
+25251	000	Vilanova de Segrià	2026-07-13
+25252	000	Vila-sana	2026-03-19
+25252	000	Vila-sana	2026-09-25
+25253	000	Vilosell, el	2026-01-19
+25253	000	Vilosell, el	2026-05-08
+25254	000	Vilanova de la Barca	2026-08-14
+25254	000	Vilanova de la Barca	2026-10-05
+25255	000	Vinaixa	2026-03-30
+25255	000	Vinaixa	2026-08-31
+25901	001	Ainet de Cardós	2026-02-17
+25901	001	Ainet de Cardós	2026-12-29
+25901	002	Anàs	2026-09-04
+25901	002	Anàs	2026-11-18
+25901	003	Bonestarre	2026-01-22
+25901	003	Bonestarre	2026-10-15
+25901	004	Cassibrós	2026-08-31
+25901	004	Cassibrós	2026-11-30
+25901	005	Estaon	2026-05-15
+25901	005	Estaon	2026-07-25
+25901	006	Lladrós	2026-02-17
+25901	006	Lladrós	2026-06-29
+25901	007	Ribera de Cardós	2026-02-17
+25901	007	Ribera de Cardós	2026-09-08
+25901	008	Surri	2026-08-10
+25901	008	Surri	2026-12-31
+25902	001	Llorenç de Rocafort	2026-05-04
+25902	001	Llorenç de Rocafort	2026-07-27
+25902	002	Rocafort de Vallbona	2026-01-20
+25902	002	Rocafort de Vallbona	2026-08-03
+25902	003	Sant Martí de Maldà	2026-05-11
+25902	003	Sant Martí de Maldà	2026-11-11
+25902	004	Vilet, el	2026-07-27
+25902	004	Vilet, el	2026-11-11
+25903	000	Guingueta d'Àneu, la	2026-02-17
+25903	000	Guingueta d'Àneu, la	2026-12-07
+25903	001	Escaló	2026-02-03
+25903	001	Escaló	2026-08-18
+25903	002	Escart	2026-02-17
+25903	002	Escart	2026-12-07
+25904	001	Cellers	2026-03-19
+25904	001	Cellers	2026-08-31
+25904	002	Collmorter	2026-03-19
+25904	002	Collmorter	2026-05-08
+25904	003	Guàrdia de Tremp	2026-03-19
+25904	003	Guàrdia de Tremp	2026-08-31
+25904	004	Meüll, el	2026-03-19
+25904	004	Meüll, el	2026-11-11
+25904	005	Puigmaçana	2026-03-19
+25904	005	Puigmaçana	2026-11-11
+25904	006	Santa Llúcia	2026-03-19
+25904	006	Santa Llúcia	2026-12-14
+25904	007	Vilamolat de Mur	2026-03-19
+25904	007	Vilamolat de Mur	2026-05-08
+25905	001	Briansó	2026-04-27
+25905	001	Briansó	2026-08-24
+25905	002	Gramuntell	2026-04-27
+25905	002	Gramuntell	2026-08-24
+25905	003	Hostalets	2026-04-27
+25905	003	Hostalets	2026-08-24
+25905	004	Llindars	2026-04-27
+25905	004	Llindars	2026-08-24
+25905	005	Montpalau	2026-04-27
+25905	005	Montpalau	2026-08-24
+25905	006	Pomar	2026-04-27
+25905	006	Pomar	2026-08-24
+25905	007	Sant Antolí i Vilanova	2026-04-27
+25905	007	Sant Antolí i Vilanova	2026-08-24
+25905	008	Sant Pere dels Arquells	2026-04-27
+25905	008	Sant Pere dels Arquells	2026-08-24
+25905	009	Sisquella, la	2026-04-27
+25905	009	Sisquella, la	2026-08-24
+25905	010	Rubinat	2026-04-27
+25905	010	Rubinat	2026-08-24
+25905	011	Montfar	2026-04-27
+25905	011	Montfar	2026-08-24
+25906	001	Guàrdia d'Ares	2026-08-17
+25906	001	Guàrdia d'Ares	2026-10-13
+25906	002	Noves de Segre	2026-02-16
+25906	002	Noves de Segre	2026-07-13
+25906	003	Taús	2026-05-30
+25906	003	Taús	2026-09-28
+25907	001	Bellveí	2026-01-20
+25907	001	Bellveí	2026-07-25
+25907	002	Far, el	2026-01-08
+25907	002	Far, el	2026-08-22
+25907	003	Florejacs	2026-05-15
+25907	003	Florejacs	2026-08-14
+25907	004	Gra	2026-05-15
+25907	004	Gra	2026-08-06
+25907	005	Granollers	2026-05-15
+25907	005	Granollers	2026-07-25
+25907	006	Llor, el	2026-01-08
+25907	006	Llor, el	2026-08-22
+25907	007	Morana, la	2026-05-15
+25907	007	Morana, la	2026-08-11
+25907	008	Palou	2026-05-09
+25907	008	Palou	2026-11-04
+25907	009	Riber	2026-05-15
+25907	009	Riber	2026-07-25
+25907	010	Sant Martí de la Morana	2026-05-15
+25907	010	Sant Martí de la Morana	2026-11-11
+25907	011	Sedó	2026-08-08
+25907	011	Sedó	2026-11-14
+25907	012	Selvanera	2026-01-20
+25907	012	Selvanera	2026-05-15
+25907	013	Torrefeta	2026-05-15
+25907	013	Torrefeta	2026-11-04
+25908	001	Alinyà	2026-05-11
+25908	001	Alinyà	2026-08-10
+25908	002	Alzina d'Alinyà, l'	2026-06-11
+25908	002	Alzina d'Alinyà, l'	2026-08-14
+25908	003	Fígols	2026-01-20
+25908	003	Fígols	2026-05-14
+25908	004	Perles	2026-05-25
+25908	004	Perles	2026-11-18
+25909	001	Adraén	2026-11-07
+25909	001	Adraén	2026-11-09
+25909	003	Cornellana	2026-06-27
+25909	003	Cornellana	2026-06-29
+25909	004	Fórnols	2026-11-14
+25909	004	Fórnols	2026-11-16
+25909	007	Sorribes de la Vansa	2026-08-01
+25909	007	Sorribes de la Vansa	2026-08-03
+25909	008	Sisquer	2026-08-08
+25909	008	Sisquer	2026-08-10
+25910	001	Josa de Cadí	2026-01-20
+25910	001	Josa de Cadí	2026-09-07
+25910	002	Tuixent	2026-01-20
+25910	002	Tuixent	2026-07-25
+25911	008	Pallargues, les	2026-03-09
+25911	008	Pallargues, les	2026-05-15
+25912	001	Gimenells	2026-05-15
+25912	001	Gimenells	2026-10-07
+25912	002	Pla de la Font, el	2026-05-04
+25912	002	Pla de la Font, el	2026-10-26
+25913	000	Riu de Cerdanya	2026-01-20
+25913	000	Riu de Cerdanya	2026-06-25
+43001	000	Aiguamúrcia	2026-08-14
+43001	000	Aiguamúrcia	2026-12-14
+43001	001	Alba, l'	2026-08-14
+43001	001	Alba, l'	2026-12-14
+43001	002	Pla de Manlleu, el	2026-05-04
+43001	002	Pla de Manlleu, el	2026-09-29
+43001	003	Pobles, les	2026-05-11
+43001	003	Pobles, les	2026-12-14
+43001	004	Santes Creus	2026-08-24
+43001	004	Santes Creus	2026-12-14
+43001	005	Masbarrat	2026-08-14
+43001	005	Masbarrat	2026-12-14
+43001	006	Destres, les	2026-08-14
+43001	006	Destres, les	2026-12-14
+43002	000	Albinyana	2026-07-16
+43002	000	Albinyana	2026-08-24
+43003	000	Albiol, l'	2026-07-13
+43003	000	Albiol, l'	2026-09-29
+43004	000	Alcanar	2026-05-15
+43004	000	Alcanar	2026-10-13
+43004	001	Cases d'Alcanar, les	2026-06-29
+43004	001	Cases d'Alcanar, les	2026-07-16
+43005	000	Alcover	2026-05-25
+43005	000	Alcover	2026-10-19
+43006	000	Aldover	2026-04-23
+43006	000	Aldover	2026-09-08
+43007	000	Aleixar, l'	2026-02-09
+43007	000	Aleixar, l'	2026-11-16
+43008	000	Alfara de Carles	2026-05-25
+43008	000	Alfara de Carles	2026-12-07
+43009	000	Alforja	2026-01-16
+43009	000	Alforja	2026-09-25
+43010	000	Alió	2026-01-19
+43010	000	Alió	2026-08-24
+43011	000	Almoster	2026-07-30
+43011	000	Almoster	2026-09-29
+43012	000	Altafulla	2026-04-07
+43012	000	Altafulla	2026-11-11
+43013	000	Ametlla de Mar, l'	2026-02-02
+43013	000	Ametlla de Mar, l'	2026-06-29
+43014	000	Amposta	2026-05-18
+43014	000	Amposta	2026-12-07
+43015	000	Arbolí	2026-01-19
+43015	000	Arbolí	2026-10-05
+43016	000	Arboç, l'	2026-01-09
+43016	000	Arboç, l'	2026-08-24
+43017	000	Argentera, l'	2026-08-20
+43017	000	Argentera, l'	2026-08-21
+43018	000	Arnes	2026-05-25
+43018	000	Arnes	2026-07-22
+43019	000	Ascó	2026-01-16
+43019	000	Ascó	2026-08-21
+43020	000	Banyeres del Penedès	2026-02-12
+43020	000	Banyeres del Penedès	2026-07-13
+43021	000	Barberà de la Conca	2026-04-23
+43021	000	Barberà de la Conca	2026-08-24
+43022	000	Batea	2026-08-03
+43022	000	Batea	2026-08-04
+43023	000	Bellmunt del Priorat	2026-12-04
+43023	000	Bellmunt del Priorat	2026-12-28
+43024	000	Bellvei	2026-05-18
+43024	000	Bellvei	2026-08-17
+43025	000	Benifallet	2026-09-08
+43025	000	Benifallet	2026-09-09
+43026	000	Benissanet	2026-01-16
+43026	000	Benissanet	2026-07-27
+43027	000	Bisbal de Montsant, la	2026-05-15
+43027	000	Bisbal de Montsant, la	2026-09-08
+43028	000	Bisbal del Penedès, la	2026-04-23
+43028	000	Bisbal del Penedès, la	2026-08-14
+43029	000	Blancafort	2026-04-23
+43029	000	Blancafort	2026-05-25
+43030	000	Bonastre	2026-05-22
+43030	000	Bonastre	2026-07-22
+43031	000	Borges del Camp, les	2026-06-11
+43031	000	Borges del Camp, les	2026-09-08
+43032	000	Bot	2026-02-02
+43032	000	Bot	2026-02-03
+43033	000	Botarell	2026-02-02
+43033	000	Botarell	2026-08-10
+43034	000	Bràfim	2026-07-25
+43034	000	Bràfim	2026-12-10
+43035	000	Cabacés	2026-02-03
+43035	000	Cabacés	2026-05-15
+43036	000	Cabra del Camp	2026-08-21
+43036	000	Cabra del Camp	2026-08-24
+43037	000	Calafell	2026-06-29
+43037	000	Calafell	2026-07-16
+43037	001	Segur de Calafell	2026-07-16
+43037	001	Segur de Calafell	2026-09-29
+43038	000	Cambrils	2026-06-29
+43038	000	Cambrils	2026-09-08
+43039	000	Capafonts	2026-07-30
+43039	000	Capafonts	2026-08-17
+43040	000	Capçanes	2026-07-31
+43040	000	Capçanes	2026-08-03
+43041	000	Caseres	2026-08-21
+43041	000	Caseres	2026-08-24
+43042	000	Castellvell del Camp	2026-01-22
+43042	000	Castellvell del Camp	2026-07-27
+43043	000	Catllar, el	2026-08-21
+43043	000	Catllar, el	2026-12-14
+43044	000	Sénia, la	2026-03-19
+43044	000	Sénia, la	2026-05-11
+43045	000	Colldejou	2026-08-10
+43045	000	Colldejou	2026-10-23
+43046	000	Conesa	2026-05-20
+43046	000	Conesa	2026-11-17
+43047	000	Constantí	2026-01-20
+43047	000	Constantí	2026-08-01
+43048	000	Corbera d'Ebre	2026-08-17
+43048	000	Corbera d'Ebre	2026-08-18
+43049	000	Cornudella de Montsant	2026-07-10
+43049	000	Cornudella de Montsant	2026-08-24
+43049	001	Albarca	2026-01-22
+43049	001	Albarca	2026-08-14
+43049	002	Siurana	2026-05-09
+43049	002	Siurana	2026-08-14
+43050	000	Creixell	2026-07-27
+43050	000	Creixell	2026-12-07
+43051	000	Cunit	2026-01-20
+43051	000	Cunit	2026-07-14
+43052	000	Xerta	2026-07-25
+43052	000	Xerta	2026-11-11
+43053	000	Duesaigües	2026-05-25
+43053	000	Duesaigües	2026-09-25
+43054	000	Espluga de Francolí, l'	2026-07-31
+43054	000	Espluga de Francolí, l'	2026-08-03
+43055	000	Falset	2026-05-25
+43055	000	Falset	2026-08-17
+43056	000	Fatarella, la	2026-02-09
+43056	000	Fatarella, la	2026-09-08
+43058	000	Figuera, la	2026-01-15
+43058	000	Figuera, la	2026-11-11
+43059	000	Figuerola del Camp	2026-04-02
+43059	000	Figuerola del Camp	2026-07-27
+43060	000	Flix	2026-08-13
+43060	000	Flix	2026-08-14
+43061	000	Forès	2026-09-04
+43061	000	Forès	2026-12-07
+43062	000	Freginals	2026-08-24
+43062	000	Freginals	2026-10-16
+43063	000	Galera, la	2026-03-19
+43063	000	Galera, la	2026-08-10
+43064	000	Gandesa	2026-09-04
+43064	000	Gandesa	2026-09-07
+43065	000	Garcia	2026-01-16
+43065	000	Garcia	2026-08-14
+43066	000	Garidells, els	2026-01-17
+43066	000	Garidells, els	2026-07-25
+43067	000	Ginestar	2026-11-06
+43067	000	Ginestar	2026-11-09
+43068	000	Godall	2026-02-17
+43068	000	Godall	2026-05-25
+43069	000	Gratallops	2026-01-20
+43069	000	Gratallops	2026-08-10
+43070	000	Guiamets, els	2026-08-21
+43070	000	Guiamets, els	2026-12-28
+43071	000	Horta de Sant Joan	2026-03-18
+43071	000	Horta de Sant Joan	2026-09-08
+43072	000	Lloar, el	2026-08-03
+43072	000	Lloar, el	2026-09-29
+43073	000	Llorac	2026-08-28
+43073	000	Llorac	2026-08-29
+43073	001	Albió	2026-09-04
+43073	001	Albió	2026-09-05
+43073	002	Cirera, la	2026-04-25
+43073	002	Cirera, la	2026-08-14
+43073	003	Rauric	2026-10-02
+43073	003	Rauric	2026-10-03
+43074	000	Llorenç del Penedès	2026-08-10
+43074	000	Llorenç del Penedès	2026-08-11
+43075	000	Margalef	2026-08-06
+43075	000	Margalef	2026-09-29
+43076	000	Marçà	2026-08-17
+43076	000	Marçà	2026-12-28
+43077	000	Mas de Barberans	2026-04-27
+43077	000	Mas de Barberans	2026-12-07
+43078	000	Masdenverge	2026-05-25
+43078	000	Masdenverge	2026-12-07
+43079	000	Masllorenç	2026-01-07
+43079	000	Masllorenç	2026-08-03
+43080	000	Masó, la	2026-01-19
+43080	000	Masó, la	2026-07-20
+43081	000	Maspujols	2026-05-04
+43081	000	Maspujols	2026-08-17
+43082	000	Masroig, el	2026-08-21
+43082	000	Masroig, el	2026-08-24
+43083	000	Milà, el	2026-05-18
+43083	000	Milà, el	2026-10-26
+43084	000	Miravet	2026-05-25
+43084	000	Miravet	2026-12-07
+43085	000	Molar, el	2026-08-17
+43085	000	Molar, el	2026-08-18
+43086	000	Montblanc	2026-09-08
+43086	000	Montblanc	2026-09-09
+43088	000	Montbrió del Camp	2026-05-25
+43088	000	Montbrió del Camp	2026-06-29
+43089	000	Montferri	2026-01-20
+43089	000	Montferri	2026-08-24
+43090	000	Montmell, el	2026-05-25
+43090	000	Montmell, el	2026-10-05
+43091	000	Mont-ral	2026-08-21
+43091	000	Mont-ral	2026-08-28
+43091	001	Farena	2026-08-21
+43091	001	Farena	2026-08-28
+43092	000	Mont-roig del Camp	2026-09-08
+43092	000	Mont-roig del Camp	2026-09-29
+43092	001	Miami Platja	2026-03-19
+43092	001	Miami Platja	2026-07-27
+43093	000	Móra d'Ebre	2026-01-16
+43093	000	Móra d'Ebre	2026-08-28
+43094	000	Móra la Nova	2026-08-03
+43094	000	Móra la Nova	2026-10-23
+43095	000	Morell, el	2026-08-03
+43095	000	Morell, el	2026-11-09
+43096	000	Morera de Montsant, la	2026-09-07
+43096	000	Morera de Montsant, la	2026-09-08
+43096	001	Escaladei	2026-09-24
+43096	001	Escaladei	2026-12-07
+43097	000	Nou de Gaià, la	2026-07-22
+43097	000	Nou de Gaià, la	2026-08-05
+43098	000	Nulles	2026-01-20
+43098	000	Nulles	2026-07-24
+43099	000	Palma d'Ebre, la	2026-04-29
+43099	000	Palma d'Ebre, la	2026-05-15
+43100	000	Pallaresos, els	2026-01-20
+43100	000	Pallaresos, els	2026-08-06
+43101	001	Passanant	2026-05-12
+43101	001	Passanant	2026-10-05
+43101	002	Belltall	2026-05-12
+43101	002	Belltall	2026-10-05
+43101	003	Glorieta	2026-05-12
+43101	003	Glorieta	2026-10-05
+43101	004	Pobla de Ferran, la	2026-05-12
+43101	004	Pobla de Ferran, la	2026-10-05
+43101	005	Sala de Comalats	2026-05-12
+43101	005	Sala de Comalats	2026-10-05
+43102	000	Paüls	2026-05-25
+43102	000	Paüls	2026-06-08
+43103	000	Perafort	2026-01-19
+43103	000	Perafort	2026-06-29
+43103	001	Puigdelfí	2026-01-19
+43103	001	Puigdelfí	2026-06-29
+43104	000	Perelló, el	2026-01-16
+43104	000	Perelló, el	2026-01-20
+43105	000	Piles, les	2026-11-10
+43105	000	Piles, les	2026-12-15
+43105	001	Biure	2026-05-02
+43105	001	Biure	2026-09-02
+43105	002	Guialmons	2026-05-08
+43105	002	Guialmons	2026-05-09
+43105	003	Sant Gallard	2026-09-02
+43105	003	Sant Gallard	2026-09-09
+43106	000	Pinell de Brai, el	2026-04-17
+43106	000	Pinell de Brai, el	2026-09-07
+43107	000	Pira	2026-07-31
+43107	000	Pira	2026-08-03
+43108	000	Pla de Santa Maria, el	2026-01-07
+43108	000	Pla de Santa Maria, el	2026-04-02
+43109	000	Pobla de Mafumet, la	2026-02-02
+43109	000	Pobla de Mafumet, la	2026-06-25
+43110	000	Pobla de Massaluca, la	2026-01-16
+43110	000	Pobla de Massaluca, la	2026-08-14
+43111	000	Pobla de Montornès, la	2026-09-08
+43111	000	Pobla de Montornès, la	2026-10-14
+43112	000	Poboleda	2026-08-04
+43112	000	Poboleda	2026-08-05
+43113	000	Pont d'Armentera, el	2026-01-02
+43113	000	Pont d'Armentera, el	2026-07-22
+43114	000	Porrera	2026-02-03
+43114	000	Porrera	2026-11-09
+43115	000	Pradell de la Teixeta	2026-07-20
+43115	000	Pradell de la Teixeta	2026-09-28
+43116	000	Prades	2026-08-24
+43116	000	Prades	2026-10-19
+43117	000	Prat de Comte	2026-04-02
+43117	000	Prat de Comte	2026-08-25
+43118	000	Pratdip	2026-07-20
+43118	000	Pratdip	2026-09-08
+43120	000	Querol	2026-04-02
+43120	000	Querol	2026-12-07
+43121	000	Rasquera	2026-08-04
+43121	000	Rasquera	2026-08-05
+43122	000	Renau	2026-12-10
+43122	000	Renau	2026-12-14
+43123	000	Reus	2026-06-29
+43123	000	Reus	2026-09-25
+43124	000	Riba, la	2026-08-07
+43124	000	Riba, la	2026-11-27
+43125	000	Riba-roja d'Ebre	2026-02-05
+43125	000	Riba-roja d'Ebre	2026-08-24
+43126	000	Riera de Gaià, la	2026-07-20
+43126	000	Riera de Gaià, la	2026-09-14
+43127	000	Riudecanyes	2026-07-27
+43127	000	Riudecanyes	2026-09-21
+43128	000	Riudecols	2026-06-29
+43128	000	Riudecols	2026-06-30
+43129	000	Riudoms	2026-07-25
+43129	000	Riudoms	2026-11-23
+43130	000	Rocafort de Queralt	2026-05-15
+43130	000	Rocafort de Queralt	2026-08-06
+43131	000	Roda de Berà	2026-08-24
+43131	000	Roda de Berà	2026-12-07
+43132	000	Rodonyà	2026-01-26
+43132	000	Rodonyà	2026-08-31
+43133	000	Roquetes	2026-04-14
+43133	000	Roquetes	2026-07-06
+43134	000	Rourell, el	2026-05-18
+43134	000	Rourell, el	2026-06-29
+43135	000	Salomó	2026-05-04
+43135	000	Salomó	2026-08-21
+43136	000	Ràpita, la	2026-07-25
+43136	000	Ràpita, la	2026-09-08
+43137	000	Sant Jaume dels Domenys	2026-07-24
+43137	000	Sant Jaume dels Domenys	2026-07-27
+43138	000	Santa Bàrbara	2026-05-11
+43138	000	Santa Bàrbara	2026-12-04
+43139	000	Santa Coloma de Queralt	2026-05-25
+43139	000	Santa Coloma de Queralt	2026-12-31
+43139	001	Aguiló	2026-01-22
+43139	001	Aguiló	2026-09-26
+43139	002	Pobla de Carivenys, la	2026-06-23
+43139	002	Pobla de Carivenys, la	2026-08-29
+43139	003	Roques, les	2026-05-13
+43139	003	Roques, les	2026-06-29
+43140	000	Santa Oliva	2026-01-23
+43140	000	Santa Oliva	2026-08-27
+43141	000	Pontils	2026-07-24
+43141	000	Pontils	2026-07-25
+43141	001	Santa Perpètua de Gaià	2026-08-07
+43141	001	Santa Perpètua de Gaià	2026-08-08
+43141	002	Vallespinosa	2026-07-31
+43141	002	Vallespinosa	2026-08-01
+43141	003	Seguer	2026-08-14
+43141	004	Sant Magí de Brufaganya	2026-08-19
+43141	004	Sant Magí de Brufaganya	2026-09-16
+43142	000	Sarral	2026-07-24
+43142	000	Sarral	2026-09-25
+43142	001	Montbrió de la Marca	2026-01-20
+43142	001	Montbrió de la Marca	2026-08-10
+43142	002	Vallverd	2026-05-08
+43142	002	Vallverd	2026-08-17
+43143	000	Savallà del Comtat	2026-10-02
+43143	000	Savallà del Comtat	2026-10-03
+43143	001	Segura	2026-05-15
+43143	001	Segura	2026-05-16
+43144	000	Secuita, la	2026-07-10
+43144	000	Secuita, la	2026-08-14
+43144	001	Argilaga, l'	2026-01-24
+43144	001	Argilaga, l'	2026-08-14
+43144	002	Gunyoles, les	2026-01-20
+43144	002	Gunyoles, les	2026-07-25
+43144	003	Vistabella	2026-01-05
+43144	003	Vistabella	2026-08-22
+43145	000	Selva del Camp, la	2026-06-08
+43145	000	Selva del Camp, la	2026-11-30
+43146	000	Senan	2026-01-02
+43146	000	Senan	2026-01-05
+43147	000	Solivella	2026-09-09
+43147	000	Solivella	2026-09-10
+43148	000	Tarragona	2026-08-19
+43148	000	Tarragona	2026-09-23
+43149	000	Tivenys	2026-01-16
+43149	000	Tivenys	2026-09-29
+43150	000	Tivissa	2026-07-23
+43150	000	Tivissa	2026-07-24
+43150	001	Darmós	2026-02-02
+43150	001	Darmós	2026-08-14
+43150	002	Llaberia	2026-01-17
+43150	002	Llaberia	2026-08-29
+43150	003	Serra d'Almos, la	2026-01-02
+43150	003	Serra d'Almos, la	2026-08-10
+43151	000	Torre de Fontaubella, la	2026-01-02
+43151	000	Torre de Fontaubella, la	2026-08-01
+43152	000	Torre de l'Espanyol, la	2026-01-16
+43152	000	Torre de l'Espanyol, la	2026-07-24
+43153	000	Torredembarra	2026-07-15
+43153	000	Torredembarra	2026-09-04
+43154	000	Torroja del Priorat	2026-05-11
+43154	000	Torroja del Priorat	2026-09-29
+43155	000	Tortosa	2026-05-25
+43155	000	Tortosa	2026-09-07
+43155	001	Bítem	2026-05-25
+43155	001	Bítem	2026-09-18
+43155	002	Campredó	2026-05-25
+43155	002	Campredó	2026-07-27
+43155	003	Jesús	2026-05-25
+43155	003	Jesús	2026-09-07
+43155	004	Reguers, els	2026-05-25
+43155	004	Reguers, els	2026-09-07
+43155	005	Vinallop	2026-05-25
+43155	005	Vinallop	2026-09-07
+43156	000	Ulldecona	2026-05-25
+43156	000	Ulldecona	2026-10-30
+43157	000	Ulldemolins	2026-09-14
+43157	000	Ulldemolins	2026-12-10
+43158	000	Vallclara	2026-08-21
+43158	000	Vallclara	2026-08-24
+43159	000	Vallfogona de Riucorb	2026-07-10
+43159	000	Vallfogona de Riucorb	2026-12-04
+43160	000	Vallmoll	2026-04-02
+43160	000	Vallmoll	2026-12-07
+43161	000	Valls	2026-02-02
+43161	000	Valls	2026-06-25
+43161	001	Fontscaldes	2026-02-02
+43161	001	Fontscaldes	2026-06-25
+43161	002	Picamoixons	2026-03-19
+43161	002	Picamoixons	2026-08-01
+43162	001	Almadrava, l'	2026-07-17
+43162	001	Almadrava, l'	2026-07-18
+43162	002	Hospitalet de l'Infant, l'	2026-06-29
+43162	002	Hospitalet de l'Infant, l'	2026-08-14
+43162	003	Masboquera	2026-07-31
+43162	003	Masboquera	2026-11-14
+43162	004	Masriudoms	2026-07-24
+43162	004	Masriudoms	2026-07-25
+43162	005	Vandellòs	2026-05-15
+43162	005	Vandellòs	2026-09-25
+43163	000	Vendrell, el	2026-07-27
+43163	000	Vendrell, el	2026-07-28
+43164	000	Vespella de Gaià	2026-01-20
+43164	000	Vespella de Gaià	2026-09-29
+43165	000	Vilabella	2026-07-31
+43165	000	Vilabella	2026-08-22
+43166	000	Vilallonga del Camp	2026-07-27
+43166	000	Vilallonga del Camp	2026-11-09
+43167	000	Vilanova d'Escornalbou	2026-01-26
+43167	000	Vilanova d'Escornalbou	2026-08-28
+43168	000	Vilanova de Prades	2026-06-13
+43168	000	Vilanova de Prades	2026-08-06
+43169	000	Vilaplana	2026-01-20
+43169	000	Vilaplana	2026-05-15
+43170	000	Vila-rodona	2026-01-20
+43170	000	Vila-rodona	2026-08-10
+43171	000	Vila-seca	2026-01-17
+43171	000	Vila-seca	2026-08-03
+43172	000	Vilaverd	2026-07-10
+43172	000	Vilaverd	2026-11-13
+43173	000	Vilella Alta, la	2026-01-19
+43173	000	Vilella Alta, la	2026-12-14
+43174	000	Vilella Baixa, la	2026-05-22
+43174	000	Vilella Baixa, la	2026-05-25
+43175	000	Vilalba dels Arcs	2026-04-17
+43175	000	Vilalba dels Arcs	2026-08-11
+43176	000	Vimbodí i Poblet	2026-01-16
+43176	000	Vimbodí i Poblet	2026-08-06
+43177	000	Vinebre	2026-08-27
+43177	000	Vinebre	2026-08-28
+43178	000	Vinyols i els Arcs	2026-05-25
+43178	000	Vinyols i els Arcs	2026-11-23
+43901	000	Deltebre	2026-05-22
+43901	000	Deltebre	2026-10-09
+43902	000	Sant Jaume d'Enveja	2026-06-23
+43902	000	Sant Jaume d'Enveja	2026-07-25
+43902	001	Muntells, els	2026-02-16
+43902	001	Muntells, els	2026-08-10
+43903	000	Camarles	2026-07-25
+43903	000	Camarles	2026-12-07
+43904	000	Aldea, l'	2026-04-20
+43904	000	Aldea, l'	2026-05-26
+43905	000	Salou	2026-02-06
+43905	000	Salou	2026-10-30
+43906	000	Ampolla, l'	2026-07-16
+43906	000	Ampolla, l'	2026-11-13
+43907	000	Canonja, la	2026-01-20
+43907	000	Canonja, la	2026-04-15
