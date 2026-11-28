@@ -88,7 +88,7 @@ interface TownLike {
  * re-render on that night comes from `snippetRefreshPaths` (christmas-fairs/snippet-refresh.ts).
  */
 export const SNIPPET_HOLDS: Readonly<Record<string, { fairId: string; until: string; headline?: boolean; lapses?: boolean }>> = {
-  "08019": { fairId: "agenda:2026110300020", until: "2026-12-14", lapses: true }, // head 28 Nov: the lead changed 16 Nov, so the 28-day rule keeps the title/meta until 14 Dec (owner may bring it forward)
+  "08019": { fairId: "agenda:2026110300020", until: "2026-12-01", lapses: true }, // owner exception 28 Nov ("el que tu creguis"): from 2 Dec although the lead changed 16 Nov
   "08043": { fairId: "vm32:24033377", until: "2026-12-18", headline: true },
 };
 
@@ -169,7 +169,7 @@ export interface LiveSnippet {
 export const LIVE_SNIPPETS: Readonly<Record<string, LiveSnippet>> = {
   "08019": {
     fairId: "agenda:2026110300020",
-    from: "2026-12-15",
+    from: "2026-12-02",
     until: "2026-12-23",
     title: {
       ca: "Fira de Santa Llúcia Barcelona 2026: 27 nov.–23 des., horari",

@@ -16398,3 +16398,4 @@ Why. ES: "t casual 1 zona" 128 impressions at **3.9, 0 clicks** and "tarjeta t c
 
 **Outcome:** _pending_
 - 28 Nov (head): Santa Llúcia snippet switch moved from 2 Dec to **15 Dec** — the Barcelona fair page's lead changed on 16 Nov, so the owner's 28-day rule holds title/meta until 14 Dec. The owner may allow an exception to start on 2 Dec (one-line change: SNIPPET_HOLDS["08019"].until / LIVE_SNIPPETS["08019"].from, plus the test dates). Review 22 Dec and 5 Jan.
+- 28 Nov (head, later): owner exception ("el que tu creguis") — the Santa Llúcia snippet starts on **2 Dec** after all. Confounded with the 16 Nov lead change and the 28 Nov body changes; read the 9 and 16 Dec reviews with that in mind.

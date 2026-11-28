@@ -49,7 +49,7 @@ const ALL_FAIRS: Record<FairsLocale, string> = {
 
 test("before 2 Dec (and without a day): the 3 Nov snippet, unchanged", () => {
   for (const locale of FAIRS_LOCALES) {
-    for (const day of [undefined, "2026-11-28", "2026-12-01", "2026-12-14"]) {
+    for (const day of [undefined, "2026-11-28", "2026-12-01"]) {
       assert.equal(townTitle(bcn(), locale, day), HELD[locale].title, `${locale} ${day}`);
       assert.equal(townDescription(bcn(), locale, day), HELD[locale].description, `${locale} ${day}`);
     }
@@ -58,7 +58,7 @@ test("before 2 Dec (and without a day): the 3 Nov snippet, unchanged", () => {
 
 test("2-23 Dec: Santa Llúcia, its dates, hours and place, within the limits", () => {
   for (const locale of FAIRS_LOCALES) {
-    for (const day of ["2026-12-15", "2026-12-20", "2026-12-23"]) {
+    for (const day of ["2026-12-02", "2026-12-12", "2026-12-23"]) {
       const title = townTitle(bcn(), locale, day);
       const description = townDescription(bcn(), locale, day);
       assert.equal(title, LIVE[locale], `${locale} ${day}`);
@@ -96,8 +96,8 @@ test("the live strings agree with the fair's data (dates, hours, place)", () => 
   assert.equal(fair.end, live.until, "the snippet ends on the fair's last day");
   assert.equal(fair.place, "Avinguda de la Catedral");
   assert.deepEqual(fair.details?.times, { opens: "10:00", closes: "21:00" });
-  assert.equal(live.from, "2026-12-15", "the day after the 16 Nov lead change's 28-day window");
-  assert.equal(SNIPPET_HOLDS["08019"]?.until, "2026-12-14");
+  assert.equal(live.from, "2026-12-02", "owner exception: the day after the 3 Nov title hold");
+  assert.equal(SNIPPET_HOLDS["08019"]?.until, "2026-12-01");
   assert.equal(SNIPPET_HOLDS["08019"]?.lapses, true);
   // Another town is not touched by the day.
   const canyelles = townBySlug("canyelles")!;
@@ -107,12 +107,12 @@ test("the live strings agree with the fair's data (dates, hours, place)", () => 
 });
 
 test("the 00:05 cron re-renders Barcelona's three pages on 2 and 24 Dec only", () => {
-  assert.deepEqual(snippetSwitchNights("08019"), ["2026-12-15", "2026-12-24"]);
+  assert.deepEqual(snippetSwitchNights("08019"), ["2026-12-02", "2026-12-24"]);
   assert.ok(hasEnglish(bcn()));
   const paths = ["/ca/fires-de-nadal/barcelona", "/es/mercados-navidad/barcelona", "/en/christmas-markets/barcelona"];
-  assert.deepEqual(snippetRefreshPaths("2026-12-15"), paths);
+  assert.deepEqual(snippetRefreshPaths("2026-12-02"), paths);
   assert.deepEqual(snippetRefreshPaths("2026-12-24"), paths);
-  for (const day of ["2026-12-01", "2026-12-02", "2026-12-16", "2026-12-23", "2026-12-25"]) assert.deepEqual(snippetRefreshPaths(day), [], day);
+  for (const day of ["2026-12-01", "2026-12-03", "2026-12-15", "2026-12-23", "2026-12-25"]) assert.deepEqual(snippetRefreshPaths(day), [], day);
   const cron = read("src/app/api/cron/publish-scheduled/route.ts");
   assert.match(cron, /const fairSnippetPaths = snippetRefreshPaths\(todayInCatalonia\(\)\);\s*for \(const path of fairSnippetPaths\) revalidate\(path\);/);
   assert.ok(cron.indexOf("snippetRefreshPaths(") < cron.indexOf("const db = getDb()"), "before the database step");
