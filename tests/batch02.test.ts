@@ -1034,13 +1034,14 @@ test("climate CA/ES: November and December in the snippet and lead, official for
   for (const locale of ["ca", "es"] as const) {
     const edition = CLIMATE.editions[locale];
     assert.ok(edition.seoTitle.length <= 60 && edition.seoDescription.length <= 155, edition.seoDescription);
-    assert.match(edition.seoDescription, /^(Novembre|Noviembre): (màximes|máximas) de 17,3 °C.*8,6 °C.*14,3 (i|y) 5,7 °C/);
+    // 28 Nov 2026 (batch 11D): the snippet now leads with the coldest month and keeps December (tests/ctr-snippets-28nov.test.ts).
+    assert.match(edition.seoDescription, /13,6 °C.*4,7 °C.*28,5 °C.*91 mm.*14,3 (i|y) 5,7 °C/);
     const first = bodyToPlainText(edition.blocks).slice(0, 320);
     assert.match(first, /13,6 °C.*28,5 °C.*91 mm/, `${locale}: range in the first lines`);
     assert.match(first, /17,3 °C/, `${locale}: November in the lead`);
     assert.ok(JSON.stringify(edition.blocks).includes(forecast[locale]), `${locale}: official forecast link`);
   }
-  assert.match(CLIMATE.editions.ca.seoTitle, /^Temps a Barcelona mes a mes/);
+  assert.match(CLIMATE.editions.ca.seoTitle, /^Temperatura Barcelona per mesos/);
 });
 
 /**

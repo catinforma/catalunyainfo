@@ -140,9 +140,9 @@ export const COPY: Record<Locale, TaxCopy> = {
   ca: {
     path: "guies/taxa-turistica-barcelona-catalunya",
     title: "Quant és la taxa turística a Barcelona? Tarifes 2026 a Barcelona i Catalunya",
-    seoTitle: "Taxa turística Barcelona 2026: de {minInt} a {maxInt} € per persona i nit",
+    seoTitle: "Taxa turística Barcelona 2026: de {minInt} a {maxInt} € i pujada del 2027",
     seoDescription:
-      "Taxa turística a Barcelona: de {minInt} a {maxInt} € per persona i nit (Generalitat + {surInt} € de l'Ajuntament). Màxim {max} nits; fins a {age} anys, gratis. Calculadora.",
+      "De {minInt} a {maxInt} € per persona i nit (Generalitat + {surInt} € de l'Ajuntament). Hotel de 4 estrelles, {bcn4}; des de l'1 d'abril de 2027, {bcn4next}. Màxim {max} nits.",
     excerpt:
       "Quant costa realment la taxa turística segons on dorms, quantes persones tributen i quantes nits. Amb calculadora i tarifes oficials verificades.",
 
@@ -315,9 +315,9 @@ export const COPY: Record<Locale, TaxCopy> = {
   es: {
     path: "guias/tasa-turistica-barcelona-cataluna",
     title: "¿Cuánto es la tasa turística en Barcelona? Tarifas 2026 en Barcelona y Cataluña",
-    seoTitle: "Tasa turística Barcelona 2026: {minInt} a {maxInt} € por persona y noche",
+    seoTitle: "Tasa turística Barcelona 2026: de {minInt} a {maxInt} € y subida en 2027",
     seoDescription:
-      "Tasa turística en Barcelona: de {minInt} a {maxInt} € por persona y noche (Generalitat + {surInt} € del Ayuntamiento). Máximo {max} noches; hasta {age} años, gratis.",
+      "De {minInt} a {maxInt} € por persona y noche (Generalitat + {surInt} € del Ayuntamiento). Hotel de 4 estrellas, {bcn4}; desde el 1 de abril de 2027, {bcn4next}. Máximo {max} noches.",
     excerpt:
       "Cuánto cuesta realmente la tasa turística según dónde duermes, cuántas personas tributan y cuántas noches. Con calculadora y tarifas oficiales verificadas.",
 

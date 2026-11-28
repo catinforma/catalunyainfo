@@ -149,8 +149,9 @@ test("the new paths collide with no registry path, no route folder and no legacy
 });
 
 test("titles fit in 60 characters and descriptions in 155, carry 2027 and the searched words, before and after Barcelona publishes", () => {
-  const words: Record<Locale, RegExp> = { ca: /^Cavalcada de Reis 2027 Barcelona/, es: /^Cabalgata de Reyes 2027 Barcelona/, en: /^Three Kings Parade 2027 Barcelona/ };
-  const asked: Record<Locale, RegExp> = { ca: /horari i recorregut/, es: /horario y recorrido/, en: /times and route/ };
+  // 28 Nov 2026 (batch 11D): the pending title opens "Cabalgata de Reyes 2027:" and answers the day; Barcelona follows.
+  const words: Record<Locale, RegExp> = { ca: /^Cavalcada de Reis 2027\b.*Barcelona/, es: /^Cabalgata de Reyes 2027\b.*Barcelona/, en: /^Three Kings Parade 2027\b.*Barcelona/ };
+  const asked: Record<Locale, RegExp> = { ca: /5 de gener/, es: /5 de enero/, en: /5 January/ };
   for (const locale of LOCALES) {
     const { seoTitle, seoDescription, title, excerpt } = REIS.editions[locale];
     for (const slot of [null, BCN_2027, BCN_PROGRAMME]) {

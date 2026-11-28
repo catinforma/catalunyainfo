@@ -241,8 +241,9 @@ test("Barcelona's future surcharges in the prose come from the rate table", () =
  */
 test("the search title states Barcelona's range per night, computed from the rate table", () => {
   const { seoFor } = PUBLISH;
-  assert.equal(seoFor("es").seoTitle, "Tasa turística Barcelona 2026: 6 a 12 € por persona y noche");
-  assert.equal(seoFor("ca").seoTitle, "Taxa turística Barcelona 2026: de 6 a 12 € per persona i nit");
+  // ca/es retitled 28 Nov 2026 (batch 11D): the range stays, plus the 1 April 2027 rise the FAQ answers.
+  assert.equal(seoFor("es").seoTitle, "Tasa turística Barcelona 2026: de 6 a 12 € y subida en 2027");
+  assert.equal(seoFor("ca").seoTitle, "Taxa turística Barcelona 2026: de 6 a 12 € i pujada del 2027");
   // EN retitled 30 Oct (CTR sweep: 215 impressions at 6.5, 1.4 %), same range;
   // 6 Nov (CTR sweep): the searchers' "city tax" and the calculator.
   assert.equal(seoFor("en").seoTitle, "Barcelona city tax 2026: €6-€12 a night, with calculator");

@@ -77,22 +77,25 @@ const SOURCES: B2Source[] = [
 // searchers' words ("barcelona weather january", "temperature by month") and a
 // description that promises the monthly table instead of only answering it.
 // Same AEMET figures. CA/ES unchanged (their snippets give the coming months).
+// ca/es seoTitle + seoDescription rewritten 28 Nov 2026 (batch 11D, CTR; review 26 Dec): the top query is
+// "temperatura barcelona", then "cual es el mes mas frio en barcelona"; the figures are NORMALS' TM/Tm/R
+// (January, August, October, December), asserted by tests/ctr-snippets-28nov.test.ts. EN is in its window.
 const META: Record<Locale, { path: string; title: string; seoTitle: string; seoDescription: string; excerpt: string }> = {
   ca: {
     path: "guies/temps-barcelona-mes-a-mes",
     title: "El temps a Barcelona mes a mes: temperatures, pluja i sol",
-    seoTitle: "Temps a Barcelona mes a mes: temperatures mitjanes i pluja",
+    seoTitle: "Temperatura Barcelona per mesos: màximes de 13,6 a 28,5 °C",
     seoDescription:
-      "Novembre: màximes de 17,3 °C i mínimes de 8,6 °C; desembre: 14,3 i 5,7 °C. El gener és el més fred i l'octubre el més plujós (91 mm). Mitjanes AEMET.",
+      "El gener, el mes més fred: 13,6 °C de màxima i 4,7 °C de mínima. L'agost, 28,5 °C; l'octubre, el més plujós (91 mm). Desembre: 14,3 i 5,7 °C. AEMET.",
     excerpt:
       "Quin temps fa a Barcelona cada mes, amb les mitjanes oficials de l'AEMET, les del centre de la ciutat segons el Meteocat i els rècords de cada mes.",
   },
   es: {
     path: "guias/tiempo-barcelona-mes-a-mes",
     title: "El tiempo en Barcelona mes a mes: clima, temperaturas y lluvia",
-    seoTitle: "Clima y tiempo en Barcelona por meses: temperatura y lluvia",
+    seoTitle: "Temperatura Barcelona por meses: máximas de 13,6 a 28,5 °C",
     seoDescription:
-      "Noviembre: máximas de 17,3 °C y mínimas de 8,6 °C; diciembre: 14,3 y 5,7 °C. Enero es el mes más frío y octubre el más lluvioso (91 mm). Medias AEMET.",
+      "Enero, el mes más frío: 13,6 °C de máxima y 4,7 °C de mínima. Agosto, 28,5 °C; octubre, el más lluvioso (91 mm). Diciembre: 14,3 y 5,7 °C. AEMET.",
     excerpt:
       "Qué tiempo hace en Barcelona cada mes, con las medias oficiales de la AEMET, las del centro de la ciudad según el Meteocat y los récords de cada mes.",
   },

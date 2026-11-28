@@ -8,6 +8,7 @@ import type { Locale } from "@/lib/i18n/config";
 
 import { calendarLine } from "./christmas-season-links";
 import { DAYS, PAST, dateYear, dayDate } from "./festive";
+import { shortDate } from "@/lib/content/holidays/calendar";
 import { REIS_TOWNS, REIS_TOWNS_AS_OF, REIS_TOWNS_LEFT_OUT, type ReisTown } from "./reis-towns";
 import {
   B2_TITLES,
@@ -1000,7 +1001,12 @@ export const REIS_META: Record<Locale, Meta> = {
   },
 };
 
-/** The search title: "horari i recorregut" until Barcelona publishes, then the start time. */
+/**
+ * The search title: the parade's day until Barcelona publishes, then the start time.
+ * Pending wording changed 28 Nov 2026 (batch 11D, CTR): the searches are "cabalgata de reyes 2027" and
+ * "cuándo es la cabalgata de reyes 2027" (Spain-wide, not only Barcelona), so the title opens with them
+ * and answers the day; "horario y recorrido" promised a 2027 timetable that is not published yet.
+ */
 export function reisSeoTitle(locale: Locale, barcelona: Parade | null = ANNOUNCED_2027.barcelona): string {
   if (barcelona) {
     return {
@@ -1009,10 +1015,11 @@ export function reisSeoTitle(locale: Locale, barcelona: Parade | null = ANNOUNCE
       en: `Three Kings Parade 2027 Barcelona: ${barcelona.time} start and route`,
     }[locale];
   }
+  const day = shortDate(PARADE_DAY, locale);
   return {
-    ca: "Cavalcada de Reis 2027 Barcelona: horari i recorregut",
-    es: "Cabalgata de Reyes 2027 Barcelona: horario y recorrido",
-    en: "Three Kings Parade 2027 Barcelona: times and route",
+    ca: `Cavalcada de Reis 2027: ${day}, Barcelona i Catalunya`,
+    es: `Cabalgata de Reyes 2027: ${day}, Barcelona y Cataluña`,
+    en: `Three Kings Parade 2027: ${day}, Barcelona and Catalonia`,
   }[locale];
 }
 
@@ -1027,10 +1034,22 @@ export function reisDescription(locale: Locale, barcelona: Parade | null = ANNOU
       en: `Barcelona's 2027 Three Kings parade: ${day}, ${arrival ? `Kings arrive at ${arrival}, ` : ""}parade starts at ${barcelona.time}. Route, passing times and other towns.`,
     }[locale];
   }
+  // Pending (28 Nov 2026, batch 11D): the day first, Barcelona's 2026 start time, and the towns whose
+  // 2027 start time is already on the page (names only, from the filled slots); the old wording if it does not fit.
+  const eve = dayDate(PARADE_DAY, locale, false);
+  const names = joinList(allTowns().filter((t) => t.slot).map((t) => t.name), locale);
+  const withTowns = names
+    ? {
+        ca: `La Cavalcada de Reis 2027: el vespre del ${eve}. Barcelona encara no té hora (el 2026, ${BARCELONA_2026.time}); ja la tenen ${names}.`,
+        es: `La Cabalgata de Reyes 2027: la tarde del ${eve}. Barcelona aún no tiene hora (en 2026, ${BARCELONA_2026.time}); ya la tienen ${names}.`,
+        en: `The 2027 Three Kings parade: the evening of ${eve}. No Barcelona time yet (${BARCELONA_2026.time} in 2026); ${names} have theirs.`,
+      }[locale]
+    : "";
+  if (withTowns && withTowns.length <= 155) return withTowns;
   return {
-    ca: `La Cavalcada de Reis 2027 de Barcelona és el vespre del ${dayDate(PARADE_DAY, "ca", false)}. Horari i recorregut del 2026, i les de Girona, Lleida i Tarragona.`,
-    es: `La Cabalgata de Reyes 2027 de Barcelona es la tarde del ${dayDate(PARADE_DAY, "es", false)}. Horario y recorrido de 2026, y las de Girona, Lleida y Tarragona.`,
-    en: `Barcelona's 2027 Three Kings parade is on the evening of ${dayDate(PARADE_DAY, "en", false)}. The 2026 route and times, plus Girona, Lleida and Tarragona.`,
+    ca: `La Cavalcada de Reis 2027 de Barcelona és el vespre del ${eve}. Horari i recorregut del 2026, i les de Girona, Lleida i Tarragona.`,
+    es: `La Cabalgata de Reyes 2027 de Barcelona es la tarde del ${eve}. Horario y recorrido de 2026, y las de Girona, Lleida y Tarragona.`,
+    en: `Barcelona's 2027 Three Kings parade is on the evening of ${eve}. The 2026 route and times, plus Girona, Lleida and Tarragona.`,
   }[locale];
 }
 
