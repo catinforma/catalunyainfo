@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 
 import { absoluteUrl } from "@/lib/site";
 
+import { BOE_2027 } from "./boe-2027";
 import { MONTHS, type DateLocale } from "./format";
-import { NEXT_YEAR, SNAPSHOT, byComarca, regionalDays, unlistedTowns } from "./data";
+import { NEXT_YEAR, SNAPSHOT, byComarca, regionalDays, unlistedTowns, type UnlistedTown } from "./data";
 import { englishTowns, hasEnglishPage } from "./english";
 import { slugify } from "./slug";
 
@@ -195,9 +196,33 @@ export interface FamilyPath {
   translations: Partial<Record<DateLocale, string>>;
 }
 
+/*
+ * The data date of each page: when the figures it prints were read. One
+ * function per kind of page, read by the sitemap (lastmod), the Dataset
+ * markup (dateModified) and the page's own "Dades llegides el..." line, so
+ * the three cannot drift (28 Nov 2026 audit: 1,572 holiday and fair URLs
+ * carried the deploy's time in the sitemap while their Dataset said 30 Oct).
+ * A template change does not move it; new data does.
+ */
+
+/** Hub, comarca and town pages: the 2026 snapshot, or next year's DOGC order once it is parsed. */
+export function holidayDataDate(): string {
+  return [SNAPSHOT.readOn, NEXT_YEAR.readOn ?? ""].sort().at(-1)!;
+}
+
+/** A date page: the 2027 ones also print the BOE's 2027 list (read after the snapshot). */
+export function datePageDataDate(iso: string): string {
+  return TRANCHE_4.includes(iso) ? [SNAPSHOT.readOn, BOE_2027.readOn].sort().at(-1)! : SNAPSHOT.readOn;
+}
+
+/** A town with no 2026 days: the council's act it prints, while the DOGC order is not out. */
+export function unlistedTownDataDate(u: Pick<UnlistedTown, "council" | "next">): string {
+  return u.council && !u.next ? u.council.readOn : holidayDataDate();
+}
+
 /** Every URL of the family, for the sitemap and for IndexNow. */
 export function holidayFamilyPaths(): FamilyPath[] {
-  const localDate = NEXT_YEAR.readOn ?? SNAPSHOT.readOn;
+  const localDate = holidayDataDate();
   const out: FamilyPath[] = [];
   for (const locale of MUNI_LOCALES) {
     out.push({ path: hubPath(locale), lastModified: localDate, translations: hubTranslations() });
@@ -209,7 +234,7 @@ export function holidayFamilyPaths(): FamilyPath[] {
     }
     // Councils with no 2026 days whose 2027 days are known (17 Nov 2026).
     for (const u of unlistedTowns()) {
-      out.push({ path: municipalityPath(locale, u.slug), lastModified: localDate, translations: municipalityTranslations(u.slug) });
+      out.push({ path: municipalityPath(locale, u.slug), lastModified: unlistedTownDataDate(u), translations: municipalityTranslations(u.slug) });
     }
   }
   // English: the hub and the towns of the English selection (no comarca pages).
@@ -219,7 +244,7 @@ export function holidayFamilyPaths(): FamilyPath[] {
   }
   for (const locale of DATE_LOCALES) {
     for (const iso of DATE_PAGES) {
-      out.push({ path: datePath(locale, iso), lastModified: SNAPSHOT.readOn, translations: dateTranslations(iso) });
+      out.push({ path: datePath(locale, iso), lastModified: datePageDataDate(iso), translations: dateTranslations(iso) });
     }
   }
   return out;

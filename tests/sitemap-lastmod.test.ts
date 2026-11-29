@@ -269,3 +269,61 @@ test("routeFiles on a scratch tree: layouts on the way are part of the route", (
   assert.deepEqual(lib.routeFiles("/ca/fams/x/", root), ["src/app/(public)/[locale]/fams/layout.tsx", "src/app/(public)/[locale]/fams/[slug]/page.tsx"]);
   assert.deepEqual(lib.routeFiles("/ca/missing/", root), []);
 });
+
+/* ---- dataset families: lastmod = the dateModified the page states (28 Nov 2026 audit) ---- */
+
+test("dated(..., { dataOnly }): a template-only body date never lifts the data date; the floor still does", () => {
+  const entries = [{ url: "https://www.catalunyainfo.com/ca/festius/x/", lastModified: new Date("2026-10-30T00:00:00Z") }];
+  const out = bodyDates.dated("fam", entries, { file: FILE, dataOnly: true });
+  assert.equal((out[0]!.lastModified as Date).toISOString(), "2026-10-30T00:00:00.000Z");
+  const floored = bodyDates.dated("fam", entries, { file: FILE, dataOnly: true, floor: new Date("2026-11-01T00:00:00Z") });
+  assert.equal((floored[0]!.lastModified as Date).toISOString(), "2026-11-01T00:00:00.000Z");
+});
+
+test("sitemap.ts dates the holidays and the Christmas fairs by their data only", () => {
+  assert.match(SITEMAP, /\.\.\.dated\("holidays", \[\.\.\.holidaySitemapEntries\(\)\], \{ dataOnly: true \}\)/);
+  assert.match(SITEMAP, /\.\.\.dated\("christmas-fairs", \[\.\.\.christmasFairsSitemapEntries\(\)\], \{ dataOnly: true \}\)/);
+});
+
+test("holidays: every page's sitemap lastmod is the Dataset dateModified it prints", async () => {
+  const paths = await import("../src/lib/programmatic/holidays/paths.ts");
+  const structured = await import("../src/lib/programmatic/holidays/structured.ts");
+  const data = await import("../src/lib/programmatic/holidays/data.ts");
+  const { englishTowns } = await import("../src/lib/programmatic/holidays/english.ts");
+  const entries = paths.holidaySitemapEntries();
+  const lastmod = new Map(entries.map((e) => [e.url, (e.lastModified as Date).toISOString().slice(0, 10)]));
+  const check = (path: string, node: { dateModified?: unknown } | null) => {
+    const url = `https://www.catalunyainfo.com${path}`;
+    assert.ok(lastmod.has(url), `${path} not in the sitemap`);
+    if (node) assert.equal(lastmod.get(url), node.dateModified, path);
+  };
+  const m = data.municipalityBySlug("barcelona")!;
+  check(paths.municipalityPath("ca", "barcelona"), structured.municipalityDataset(m, "ca"));
+  check(paths.municipalityPath("es", "barcelona"), structured.municipalityDataset(m, "es"));
+  const en = englishTowns()[0]!;
+  check(paths.municipalityPath("en", en.slug), structured.englishTownDataset(en));
+  check(paths.hubPath("ca"), structured.holidayHubDataset("ca"));
+  check(paths.hubPath("en"), structured.englishHubDataset());
+  const group = data.byComarca()[0]!;
+  check(paths.comarcaPath("es", group.slug), structured.comarcaDataset(group, "es"));
+  // The 2027 date pages print the BOE's 2027 list too: their Dataset and lastmod say so alike.
+  for (const iso of paths.DATE_PAGES) {
+    for (const locale of ["ca", "es", "en"] as const) {
+      const node = structured.dateDataset(iso, locale);
+      const url = `https://www.catalunyainfo.com${paths.datePath(locale, iso)}`;
+      assert.equal(lastmod.get(url), node?.dateModified ?? paths.datePageDataDate(iso), url);
+    }
+  }
+  // And nothing is dated by a deploy: only read days the data files hold.
+  const allowed = new Set([data.SNAPSHOT.readOn, paths.holidayDataDate(), ...paths.DATE_PAGES.map(paths.datePageDataDate), ...data.unlistedTowns().map(paths.unlistedTownDataDate)]);
+  for (const [url, day] of lastmod) assert.ok(allowed.has(day), `${url}: ${day}`);
+});
+
+test("Christmas fairs: each town's lastmod is the day its fairs were checked, the date its lead prints", async () => {
+  const sitemap = await import("../src/lib/programmatic/christmas-fairs/sitemap.ts");
+  const fairs = await import("../src/lib/programmatic/christmas-fairs/data.ts");
+  const fairPaths = await import("../src/lib/programmatic/christmas-fairs/paths.ts");
+  const byPath = new Map(sitemap.christmasFairsPaths().map((p) => [p.path, p.lastModified]));
+  for (const town of fairs.towns()) assert.equal(byPath.get(fairPaths.townPath("ca", town.slug)), fairs.lastChecked(town), town.slug);
+  assert.equal(byPath.get(fairPaths.fairsHubPath("es")), fairs.familyLastChecked());
+});

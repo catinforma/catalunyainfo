@@ -10,13 +10,12 @@
 
 import { GENCAT_OPEN_DATA_LICENCE, datasetSchema, faqSchema, townPlaceId } from "@/lib/seo/jsonld";
 
-import { BOE_2027 } from "./boe-2027";
 import { comarcaDescription, comarcaH1, displayName, hubCopy, municipalityDescription, municipalityH1 } from "./copy";
 import { NEXT, SNAPSHOT, YEAR, councilApproved2027, nextYearFor, type ComarcaGroup } from "./data";
 import { dateContent } from "./dates";
 import { enName, englishHubCopy, englishTownDescription, englishTownH1 } from "./english-copy";
 import type { DateLocale } from "./format";
-import { comarcaPath, datePath, hubPath, municipalityPath, type DatePage, type MuniLocale } from "./paths";
+import { comarcaPath, datePageDataDate, datePath, holidayDataDate, hubPath, municipalityPath, type DatePage, type MuniLocale } from "./paths";
 import { dateQuestion } from "./question";
 import type { SnapshotMunicipality } from "./types";
 
@@ -48,7 +47,7 @@ export function municipalityDataset(m: SnapshotMunicipality, locale: MuniLocale)
     spatialCoverage: `${displayName(m, locale)}, ${CATALONIA[locale]}`,
     spatialId: townPlaceId(m.ine),
     temporalCoverage: coverage(m.slug),
-    dateModified: SNAPSHOT.readOn,
+    dateModified: holidayDataDate(),
   });
 }
 
@@ -64,7 +63,7 @@ export function comarcaDataset(g: ComarcaGroup, locale: MuniLocale) {
     isBasedOn: basedOn(),
     spatialCoverage: `${g.comarca}, ${CATALONIA[locale]}`,
     temporalCoverage: String(YEAR),
-    dateModified: SNAPSHOT.readOn,
+    dateModified: holidayDataDate(),
   });
 }
 
@@ -82,7 +81,7 @@ export function englishTownDataset(m: SnapshotMunicipality) {
     spatialCoverage: `${enName(m)}, Catalonia`,
     spatialId: townPlaceId(m.ine),
     temporalCoverage: coverage(m.slug),
-    dateModified: SNAPSHOT.readOn,
+    dateModified: holidayDataDate(),
   });
 }
 
@@ -98,7 +97,7 @@ export function englishHubDataset() {
     isBasedOn: basedOn(),
     spatialCoverage: "Catalonia",
     temporalCoverage: String(YEAR),
-    dateModified: SNAPSHOT.readOn,
+    dateModified: holidayDataDate(),
   });
 }
 
@@ -121,7 +120,7 @@ export function dateDataset(iso: DatePage, locale: DateLocale) {
     isBasedOn: content.basedOn,
     spatialCoverage: { ca: "Catalunya", es: "Cataluña", en: "Catalonia" }[locale],
     temporalCoverage: iso,
-    dateModified: [SNAPSHOT.readOn, BOE_2027.readOn].sort().at(-1),
+    dateModified: datePageDataDate(iso),
   });
 }
 
@@ -153,6 +152,6 @@ export function holidayHubDataset(locale: MuniLocale) {
     isBasedOn: basedOn(),
     spatialCoverage: CATALONIA[locale],
     temporalCoverage: String(YEAR),
-    dateModified: SNAPSHOT.readOn,
+    dateModified: holidayDataDate(),
   });
 }
