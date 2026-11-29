@@ -167,7 +167,8 @@ test("Catalonia hub: a permanent 'Vagues anteriors' section with a compact row p
   // Deterministic and permanent: the same section the week after.
   const later = buildStrikesBody("es", "2026-12-07") as AnyBlock[];
   assert.ok(sectionAt(later, PAST_STRIKES_ID.es) > 0);
-  assert.ok(STRIKES_AS_OF <= "2026-11-28");
+  // 29 Nov 2026: the check is that the "week after" day stays after the as-of day (it was pinned to 28 Nov).
+  assert.ok(STRIKES_AS_OF < "2026-12-07");
 });
 
 test("Spain hub: a permanent 'Huelgas anteriores' section, one row per past strike and the 11N general strike city by city", () => {
