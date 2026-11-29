@@ -1018,7 +1018,8 @@ test("climate: humidity column from AEMET, °F in English, the answer in the EN 
   // 11 Nov 2026 (CTR retitles, docs/SEO_EXPERIMENTS.md): the answer-only
   // snippet (coldest, warmest, wettest) took 0.2-0.5 % at 7-8; the title now
   // carries "january" and the description promises the monthly table.
-  assert.match(en.seoTitle, /^Barcelona weather by month: temperature, January to December$/);
+  // 29 Nov 2026 (owner exception to the 28-day rule, audit 28 Nov): the January and August highs go into the title.
+  assert.equal(en.seoTitle, "Barcelona weather by month: January 13.6 °C, August 28.5 °C");
   assert.match(en.seoDescription, /^Month by month: .*January highs of 13\.6 °C \(56 °F\), August 28\.5 °C \(83 °F\)/);
   const first = bodyToPlainText(en.blocks).slice(0, 220);
   assert.match(first, /January.*coldest.*13\.6 °C \(56 °F\)/, "answer in the first lines");

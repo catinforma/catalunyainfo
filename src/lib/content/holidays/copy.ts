@@ -200,7 +200,7 @@ export const COPY: Record<Locale, HolidayCopy> = {
 
     easterTitle: "Setmana Santa i Pasqua 2027: quins dies són festius",
     easterIntro:
-      "A Catalunya són festius el Divendres Sant i el Dilluns de Pasqua Florida, de manera que, amb el cap de setmana, fan quatre dies seguits de festa. El Dijous Sant, que és festiu a la majoria de comunitats, aquí és laborable. La Pasqua Granada, set setmanes després, només és festa local als municipis que la trien, com Barcelona.",
+      "Per [Setmana Santa 2027](/ca/guies/setmana-santa-2027-catalunya/) són festius a Catalunya el Divendres Sant i el Dilluns de Pasqua Florida, de manera que, amb el cap de setmana, fan quatre dies seguits de festa. El Dijous Sant, que és festiu a la majoria de comunitats, aquí és laborable. La Pasqua Granada, set setmanes després, només és festa local als municipis que la trien, com Barcelona.",
     easterHeaders: ["Data", "Dia", "Què és", "És festiu?"],
     easterNames: { maundy: "Dijous Sant", sunday: "Diumenge de Pasqua" },
     easterStatus: {
@@ -342,7 +342,7 @@ export const COPY: Record<Locale, HolidayCopy> = {
 
     easterTitle: "Semana Santa 2027 en Cataluña: qué días son festivos",
     easterIntro:
-      "En Cataluña son festivos el Viernes Santo y el Lunes de Pascua Florida, así que, con el fin de semana, suman cuatro días seguidos de fiesta. El Jueves Santo, festivo en la mayoría de comunidades, aquí es laborable. La Pascua Granada, siete semanas después, solo es fiesta local en los municipios que la eligen, como Barcelona.",
+      "En [Semana Santa 2027](/es/guias/semana-santa-2027-cataluna/) son festivos en Cataluña el Viernes Santo y el Lunes de Pascua Florida, así que, con el fin de semana, suman cuatro días seguidos de fiesta. El Jueves Santo, festivo en la mayoría de comunidades, aquí es laborable. La Pascua Granada, siete semanas después, solo es fiesta local en los municipios que la eligen, como Barcelona.",
     easterHeaders: ["Fecha", "Día", "Qué es", "¿Es festivo?"],
     easterNames: { maundy: "Jueves Santo", sunday: "Domingo de Pascua" },
     easterStatus: {
@@ -484,7 +484,7 @@ export const COPY: Record<Locale, HolidayCopy> = {
 
     easterTitle: "Easter 2027 in Catalonia: which days are holidays",
     easterIntro:
-      "Good Friday and Easter Monday are public holidays in Catalonia, so with the weekend they make four days off in a row. Maundy Thursday, a holiday in most of Spain, is a working day here. Whit Monday (Pasqua Granada), seven weeks later, is only a local holiday in the towns that choose it, such as Barcelona.",
+      "Over [Easter 2027](/en/guides/easter-2027-catalonia/), Good Friday and Easter Monday are public holidays in Catalonia, so with the weekend they make four days off in a row. Maundy Thursday, a holiday in most of Spain, is a working day here. Whit Monday (Pasqua Granada), seven weeks later, is only a local holiday in the towns that choose it, such as Barcelona.",
     easterHeaders: ["Date", "Day", "What it is", "Public holiday?"],
     easterNames: { maundy: "Maundy Thursday", sunday: "Easter Sunday" },
     easterStatus: {

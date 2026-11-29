@@ -286,31 +286,37 @@ const SOURCES: B2Source[] = [
   { name: "Ley 49/2002, de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo (artículo 19)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039", publisher: "BOE" },
 ];
 
+/**
+ * 29 Nov 2026, OWNER EXCEPTION to the 28-day rule (owner, 29 Nov 01:10; worker 14A, docs/SEO_EXPERIMENTS.md):
+ * the date goes into the title (CA string from the 28 Nov audit, ES/EN to match). 3Cat re-read 29 Nov 2026 with
+ * curl (https://www.3cat.cat/tv3/marato/, 200): «13 de desembre està dedicada a les malalties neurodegeneratives
+ * i neuromusculars». 13 Dec 2026 is a Sunday (MARATO.date). H1 and lead unchanged.
+ */
 export const MARATO_META: Record<Locale, { path: string; title: string; seoTitle: string; seoDescription: string; excerpt: string }> = {
   ca: {
     path: "guies/la-marato-tv3-3cat",
     title: "La Marató de TV3 2026: diumenge 13 de desembre, a què es dedica i com fer un donatiu",
-    seoTitle: "La Marató TV3 2026: horari, presentadors i com donar",
+    seoTitle: "La Marató TV3 2026: diumenge 13 de desembre, horari i donar",
     seoDescription:
-      "Diumenge 13 de desembre a TV3, per a les malalties neurodegeneratives i neuromusculars. Qui la presenta, on veure-la, Bizum 33333 i quant desgrava donar.",
+      "Diumenge 13 de desembre a TV3, per a les malalties neurodegeneratives i neuromusculars. Horari, presentadors, Bizum 33333 i quant desgrava.",
     excerpt:
       "La Marató 2026, la 35a: quan és, a quines malalties es dedica, qui la presenta, com veure-la i com col·laborar-hi per canals oficials.",
   },
   es: {
     path: "guias/la-marato-tv3-3cat",
     title: "La Marató de TV3 2026: domingo 13 de diciembre, a qué se dedica y cómo donar",
-    seoTitle: "La Marató TV3 2026: horario, presentadores y cómo donar",
+    seoTitle: "La Marató TV3 2026: domingo 13 de diciembre, horario y donar",
     seoDescription:
-      "Domingo 13 de diciembre en TV3, para las enfermedades neurodegenerativas y neuromusculares. Quién la presenta, dónde verla, Bizum 33333 y cuánto desgrava.",
+      "Domingo 13 de diciembre en TV3, para las enfermedades neurodegenerativas y neuromusculares. Horario, presentadores, Bizum 33333 y cuánto desgrava.",
     excerpt:
       "La Marató 2026, la 35ª: cuándo es, a qué enfermedades se dedica, quién la presenta, cómo verla y cómo colaborar por canales oficiales.",
   },
   en: {
     path: "guides/la-marato-tv3-telethon",
     title: "La Marató 2026: Catalonia's TV3 telethon on Sunday 13 December, cause and how to donate",
-    seoTitle: "La Marató TV3 2026: schedule, presenters and how to donate",
+    seoTitle: "La Marató TV3 2026: Sunday 13 December, times and donating",
     seoDescription:
-      "TV3 telethon on Sunday 13 December, for neurodegenerative and neuromuscular diseases. Who presents it, where to watch, Bizum code 33333 and the tax relief.",
+      "TV3 telethon on Sunday 13 December, for neurodegenerative and neuromuscular diseases. Schedule, presenters, Bizum code 33333 and the tax relief.",
     excerpt:
       "The 35th La Marató: when it is, which diseases it is for, who presents it, how to watch it and how to give through the official channels.",
   },

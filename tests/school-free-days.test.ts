@@ -269,9 +269,10 @@ test("the December bridge links the hub once, in the body, and keeps its title a
   // Retitled 11 Nov 2026 (CTR retitles, docs/SEO_EXPERIMENTS.md); the free
   // days link stays a body-only change.
   const titles: Record<Locale, string> = {
-    ca: "Pont de desembre 2026 (Puríssima) a Catalunya, dia a dia",
-    es: "Puente de diciembre 2026 (Purísima) en Cataluña, día a día",
-    en: "December 2026 holidays in Catalonia: the bridge day by day",
+    // 29 Nov 2026: owner exception to the 28-day rule (audit 28 Nov).
+    ca: "Pont de la Puríssima 2026 a Catalunya: festiu dimarts 8",
+    es: "Puente de la Purísima 2026 en Cataluña: festivo el martes 8",
+    en: "December long weekend 2026, Catalonia: holiday Tuesday 8",
   };
   for (const locale of LOCALES) {
     const edition = DECEMBER_BRIDGE.editions[locale];

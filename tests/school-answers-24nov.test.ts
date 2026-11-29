@@ -61,8 +61,9 @@ test("Christmas and Easter boxes: weekdays, last day of class, day back, the ord
     assert.ok(christmas.text!.includes("](https://portaldogc.gencat.cat/utilsEADOP/PDF/9653/2147443.pdf)"), `${locale}: the order's DOGC PDF`);
     assert.match(christmas.title!, /2026-2027/, locale);
     assert.match(easter.title!, /2027/, locale);
-    // The only link to the Easter 2027 page stays in the days-off section (tests/easter-2027.test.ts).
-    assert.ok(!/easter-2027|semana-santa-2027|setmana-santa-2027/.test(easter.text!), `${locale}: no link in the Easter box`);
+    // 29 Nov 2026 (audit 28 Nov, action 9): the Easter box ends with the guide, anchor "Setmana Santa 2027" (tests/easter-2027.test.ts).
+    const guide = { ca: "[Setmana Santa 2027](/ca/guies/setmana-santa-2027-catalunya/)", es: "[Semana Santa 2027](/es/guias/semana-santa-2027-cataluna/)", en: "[Easter 2027](/en/guides/easter-2027-catalonia/)" }[locale];
+    assert.ok(easter.text!.includes(guide), `${locale}: the Easter box links the guide`);
   }
   // The dates are the order's (art. 3.4 a): 22 Dec 2026 to 7 Jan 2027, 20 to 29 Mar 2027.
   assert.deepEqual([Y.christmas, Y.easter], [["2026-12-22", "2027-01-07"], ["2027-03-20", "2027-03-29"]]);

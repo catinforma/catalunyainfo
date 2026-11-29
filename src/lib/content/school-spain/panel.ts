@@ -45,7 +45,7 @@ function short(iso: string, locale: Locale): string {
 }
 
 /** "23 dic – 7 ene" */
-function shortSpan(period: Period, locale: Locale): string {
+export function shortSpan(period: Period, locale: Locale): string {
   return period.from === period.to ? short(period.from, locale) : `${short(period.from, locale)} – ${short(period.to, locale)}`;
 }
 

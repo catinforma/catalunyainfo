@@ -80,6 +80,8 @@ const SOURCES: B2Source[] = [
 // ca/es seoTitle + seoDescription rewritten 28 Nov 2026 (batch 11D, CTR; review 26 Dec): the top query is
 // "temperatura barcelona", then "cual es el mes mas frio en barcelona"; the figures are NORMALS' TM/Tm/R
 // (January, August, October, December), asserted by tests/ctr-snippets-28nov.test.ts. EN is in its window.
+// 29 Nov 2026, OWNER EXCEPTION to the 28-day rule (worker 14A): EN seoTitle + seoDescription from the 28 Nov
+// audit; 13.6 and 28.5 are NORMALS January and August TM (mean daily highs), 56 and 83 °F their conversions.
 const META: Record<Locale, { path: string; title: string; seoTitle: string; seoDescription: string; excerpt: string }> = {
   ca: {
     path: "guies/temps-barcelona-mes-a-mes",
@@ -102,9 +104,9 @@ const META: Record<Locale, { path: string; title: string; seoTitle: string; seoD
   en: {
     path: "guides/barcelona-weather-by-month",
     title: "Barcelona weather and temperature by month (°C and °F)",
-    seoTitle: "Barcelona weather by month: temperature, January to December",
+    seoTitle: "Barcelona weather by month: January 13.6 °C, August 28.5 °C",
     seoDescription:
-      "Month by month: highs, lows, rain days, sunshine and records, in °C and °F. January highs of 13.6 °C (56 °F), August 28.5 °C (83 °F). AEMET averages.",
+      "Month by month: highs, lows, rain days and sunshine in °C and °F, from AEMET averages. January highs of 13.6 °C (56 °F), August 28.5 °C (83 °F).",
     excerpt:
       "What the weather is like in Barcelona each month, from AEMET's official averages and Meteocat's figures for the city centre.",
   },

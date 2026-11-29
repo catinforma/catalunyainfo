@@ -61,6 +61,6 @@ test("weather ca/es: title starts with 'Temperatura Barcelona' and every figure 
       assert.ok(text.includes(figure), `${locale}: ${figure} on the page`);
     }
   }
-  // EN is inside its window (11 Nov retitle; body review 9 Dec): untouched.
-  assert.equal(CLIMATE.editions.en.seoTitle, "Barcelona weather by month: temperature, January to December");
+  // EN: 29 Nov 2026 owner exception (audit 28 Nov), the same NORMALS highs as the ca/es titles.
+  assert.equal(CLIMATE.editions.en.seoTitle, "Barcelona weather by month: January 13.6 °C, August 28.5 °C");
 });

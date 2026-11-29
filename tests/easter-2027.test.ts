@@ -51,6 +51,8 @@ import { hasEnglishPage } from "../src/lib/programmatic/holidays/english.ts";
 import { capitalize, weekdayDayMonth } from "../src/lib/programmatic/holidays/format.ts";
 import { GUIDES } from "../src/lib/programmatic/holidays/links.ts";
 import { holidayFamilyPaths, municipalityPath } from "../src/lib/programmatic/holidays/paths.ts";
+import { DAY_PAGES } from "../src/lib/programmatic/spain-2027/days.ts";
+import { spainDayPath } from "../src/lib/programmatic/spain-2027/paths.ts";
 
 /**
  * Easter 2027 in Catalonia (31 Oct 2026): one dated page per language.
@@ -75,6 +77,8 @@ const PUBLISHED = new Set([
   ),
   ...holidayFamilyPaths().map((p) => p.path),
   ...SPAIN_REGIONS.flatMap((r) => LOCALES.map((locale) => `/${locale}/${regionPath(r.slug, locale)}/`)),
+  // 28 Nov 2026: the Spain-wide day pages ("¿es festivo el 25 de marzo de 2027?"), linked from the regions section.
+  ...DAY_PAGES.flatMap((iso) => LOCALES.map((locale) => spainDayPath(iso, locale))),
 ]);
 
 /* -------------------------------------------------------------------------- */
@@ -413,17 +417,27 @@ test("traditions: official 2027 dates only; no time for Verges or Tarragona, no 
 /* Links in, and the publish route                                            */
 /* -------------------------------------------------------------------------- */
 
-test("the work calendar, the school calendar and the holiday hubs link the page, one sentence each", () => {
+test("the work calendar, the school calendar and the holiday hubs link the page; 29 Nov: the first link on each says just 'Setmana Santa 2027'", () => {
+  // 29 Nov 2026 (audit 28 Nov, action 9): the work calendar's Easter section and the school calendar's Easter
+  // callout open with the short anchor (the head query "setmana santa 2027"); their later sentence stays.
+  const short: Record<Locale, string> = { ca: "Setmana Santa 2027", es: "Semana Santa 2027", en: "Easter 2027" };
   for (const locale of LOCALES) {
     const link = `](${href(locale)})`;
+    const exact = `[${short[locale]}](${href(locale)})`;
     assert.equal(GUIDES.easter2027[locale], href(locale));
     const calendar = JSON.stringify(buildHolidayBody(locale));
-    assert.equal(calendar.split(link).length - 1, 1, `work calendar -> easter ${locale}`);
+    assert.equal(calendar.split(link).length - 1, 2, `work calendar -> easter ${locale}`);
+    assert.ok(calendar.indexOf(exact) >= 0 && calendar.indexOf(exact) === calendar.indexOf(link) - short[locale].length - 1, `work calendar: first link is "${short[locale]}" (${locale})`);
     const school = JSON.stringify(buildSchoolBody(locale));
-    assert.equal(school.split(link).length - 1, 1, `school calendar -> easter ${locale}`);
+    assert.equal(school.split(link).length - 1, 2, `school calendar -> easter ${locale}`);
+    assert.ok(school.indexOf(exact) >= 0 && school.indexOf(exact) === school.indexOf(link) - short[locale].length - 1, `school calendar: first link is "${short[locale]}" (${locale})`);
   }
-  for (const locale of ["ca", "es"] as const) assert.equal(hubCopy(locale).easter.split(`](${href(locale)})`).length - 1, 1, `hub ${locale}`);
+  for (const locale of ["ca", "es"] as const) {
+    assert.equal(hubCopy(locale).easter.split(`](${href(locale)})`).length - 1, 1, `hub ${locale}`);
+    assert.ok(hubCopy(locale).easter.startsWith(`[${short[locale]}](${href(locale)})`), `hub anchor ${locale}`);
+  }
   assert.equal(englishHubCopy().easter.split(`](${href("en")})`).length - 1, 1, "english hub");
+  assert.ok(englishHubCopy().easter.startsWith(`[Easter 2027](${href("en")})`), "english hub anchor");
   for (const file of ["src/components/programmatic/holidays/HubPage.tsx", "src/components/programmatic/holidays/EnglishHubPage.tsx"]) {
     assert.match(readFileSync(new URL(`../${file}`, import.meta.url), "utf8"), /renderInline\(t\.easter\)/, file);
   }
@@ -468,8 +482,8 @@ test("the FAQ opens with the searched 'when is Holy Week 2027' and answers Easte
 test("the body links the bridges guide and the work calendar in words, and gives the same year's school Christmas", () => {
   assert.deepEqual(SCHOOL_CHRISTMAS, { from: SCHOOL_YEARS.find((y) => y.label === SCHOOL_LABEL)!.christmas[0], to: SCHOOL_YEARS.find((y) => y.label === SCHOOL_LABEL)!.christmas[1] });
   assert.deepEqual(SCHOOL_CHRISTMAS, { from: "2026-12-22", to: "2027-01-07" });
-  const reread: Record<Locale, string> = { ca: "20 de novembre de 2026", es: "20 de noviembre de 2026", en: "20 November 2026" };
-  assert.equal(EASTER_DATES_REREAD, "2026-11-20");
+  const reread: Record<Locale, string> = { ca: "29 de novembre de 2026", es: "29 de noviembre de 2026", en: "29 November 2026" };
+  assert.equal(EASTER_DATES_REREAD, "2026-11-29");
   for (const locale of LOCALES) {
     const blocks = EASTER_2027.editions[locale].blocks;
     // Everything but the related rail (the last block).
