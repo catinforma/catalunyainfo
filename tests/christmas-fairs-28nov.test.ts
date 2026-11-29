@@ -50,14 +50,14 @@ test("Barcelona: Santa Llúcia leads the body and has its own FAQ question, with
   assert.equal(townTitle(bcn, "es"), "Feria de Santa Llúcia de Barcelona 2026: fechas y lugar");
 });
 
-// 28 Nov 2026 (worker 11E): the lights row was re-read with the whole table after the 27 Nov switch-ons, so its read date is 28 Nov.
+// 28 Nov 2026 (worker 11E): the lights row was re-read with the whole table after the 27 Nov switch-ons; 29 Nov 2026 (worker 15A): again after the 28 Nov ones, so its read date is 29 Nov.
 test("Girona: the lights switch-on on the fair page, no time because the council gives none, past tense after the read", () => {
   const girona = townBySlug("girona")!;
   assert.equal(lastChecked(girona), "2026-11-28");
   const line = { ca: lightsLine(girona, "ca")!, es: lightsLine(girona, "es")!, en: lightsLine(girona, "en")! };
-  assert.match(line.ca, /^\*\*Encesa de llums de Nadal 2026 de Girona:\*\* Divendres 27 de novembre de 2026 \(plaça de Catalunya\)\. L'Ajuntament no n'ha publicat l'hora\. Font: Ajuntament de Girona, llegit el 28 de novembre de 2026\./);
+  assert.match(line.ca, /^\*\*Encesa de llums de Nadal 2026 de Girona:\*\* Divendres 27 de novembre de 2026 \(plaça de Catalunya\)\. L'Ajuntament no n'ha publicat l'hora\. Font: Ajuntament de Girona, llegit el 29 de novembre de 2026\./);
   assert.match(line.es, /Viernes 27 de noviembre de 2026 \(plaça de Catalunya\)\. El Ayuntamiento no ha publicado la hora\. Fuente: Ayuntamiento de Girona/);
-  assert.match(line.en, /Friday 27 November 2026 \(Plaça de Catalunya\)\. The council has not published a time\. Source: Girona City Council, read on 28 November 2026\./);
+  assert.match(line.en, /Friday 27 November 2026 \(Plaça de Catalunya\)\. The council has not published a time\. Source: Girona City Council, read on 29 November 2026\./);
   assert.match(line.ca, /\]\(\/ca\/guies\/encesa-llums-nadal-barcelona\/\)\.$/);
   const faq = townFaqFor(girona, "ca");
   assert.equal(faq.at(-1)!.question, "Quan va ser l'encesa de llums de Nadal de Girona el 2026?");
