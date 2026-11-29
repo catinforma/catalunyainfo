@@ -848,7 +848,8 @@ export function SpainBridgesPage() {
             </table>
           </div>
 
-          <AdSlot kind="top" locale="es" path={crumbPath(bridgesCrumbs())} />
+          {/* No ad box on the bridges page (28 Nov 2026 audit): its body is a table with a link per community and a
+              list of community links, so no place in it is away from links. */}
           <h2 id="por-comunidad">Fines de semana largos sin vacaciones, por comunidad</h2>
           <ul>
             {COMMUNITIES_AZ.map((c) => {

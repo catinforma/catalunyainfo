@@ -16619,4 +16619,26 @@ Shops: the stored strings keep polling day for Sunday 29 Nov itself (they name i
 
 **Review 2026-12-27** (`snapshot.py page setmana-santa-2027 28`, `page semana-santa-2027 28`, `page fires-de-nadal 28`, `page mercats-de-nadal 28`, `page setas-cataluna 28`; the queries above against this baseline). Christmas: the merge decision after 7 Jan.
 
+## 2026-11-29 — Ads page experience: no unit next to clickable elements, no insertion in view, no collapse in view (worker 14C, owner-approved ads batch)
+
+**Why.** 28 Nov code audit: in-article/end units were inserted 400 ms after hydration as close as half a screen from the top (CLS); unfilled non-top boxes collapsed after being reserved (CLS); and several boxes stood next to links, navs or calculator controls (AdSense counts accidental clicks as invalid traffic). Publisher id, slot ids, script loading, auto ads, consent and the PVPC pages are untouched; no unit added, none moved closer to another.
+
+**What changed (ca/es/en; layout only, no title/meta/H1/lead/text change).**
+- Units built in the browser (in-article, end) are inserted only a full screen below the viewport's bottom at insertion time (`lib/ads/placement.ts` `insertFloor`); before, from half a screen.
+- An unfilled or unfillable box keeps its space (label and rule hidden); it is removed only when wholly below the screen at that moment (`.ci-ad-collapsed`).
+- Neighbour rule (`neighbourKind`/`slotFits`): no box or unit next to a nav, link list, table of links, jump links, `<details>`, button, form/calculator or another unit; checked in the browser for every unit, and over the source for every `<AdSlot>` (`tests/ads-adjacency.test.ts`).
+- Moved: the article top box from under the phone index into the body after the first text block (`entryTopAdIndex`; strikes hub included); 25 calculator pages' top box from under the related-calculators nav to after the first text/table of the next section; town holiday pages (ca/es/en) after the live box instead of under the next-step links; reservoirs hub between the "about" and "Ebro" text instead of above the `<nav>`; fuel hub, place and Spain pages between the first two guidance sections instead of beside the price/area tables and FAQ; euribor, IPC, rent, ITV, letras, butane, traffic fines and day pages to text-only spots; home end box between the last two card grids instead of above the footer; home top box +1.5rem under the hero's calculator links. The 2027 day page (6 Jan) shows its December link above the notes.
+- Removed: the top box of the 2027 bridges pages (es, ca, en: no text-only place); the desktop sidebar unit when the sidebar ends with its "in this page" index; the end unit when no place in the lower half is away from links.
+- Calculator rail (desktop) starts under the calculator, its result and the related-calculators nav (`railSpan`), so never beside inputs or the button.
+
+**Baseline.** Not pulled by the worker: CrUX/Search Console Core Web Vitals (CLS, mobile) for `/es/calculadoras/`, `/es/guias/huelga-hoy-cataluna/`, `/es/festivos/` families, and AdSense page RPM and invalid-traffic deductions for the 28 days to 29 Nov. Head to record before deploy.
+
+**Prediction.** Mobile CLS p75 on article and calculator pages at or under 0.1; fewer units per page on the bridges, long articles and sidebar pages; page RPM flat or up through viewability and fewer invalid-click deductions.
+
+**Tests.** New `tests/ads-placement-rules.test.ts`, `tests/ads-adjacency.test.ts`; updated `ads-live`, `continue-reading`, `next-step`, `shops-answer-first-27nov`.
+
+**Go-live.** Code only: takes effect with the deploy; no publish group or IndexNow needed.
+
+**Review 2026-12-27**: CWV report (CLS mobile) and AdSense page RPM for the same URL families against the baseline.
+
 **Outcome:** _pending_

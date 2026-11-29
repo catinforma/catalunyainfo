@@ -406,7 +406,6 @@ export function LetrasRoute({ locale, data }: { locale: LetrasLocale; data: Letr
                 {sourceLine} <A href={latestResultsUrl(locale)}>{resultsLink}</A> · <A href={URLS.tesoroPastResults}>{pastLink}</A>
               </p>
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="por-letra">{h.per1000}</h2>
               <div className="ci-table-scroll mt-4">
                 <table className="ci-local-table ci-stack-table">
@@ -439,6 +438,7 @@ export function LetrasRoute({ locale, data }: { locale: LetrasLocale; data: Letr
                   </tbody>
                 </table>
               </div>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <p className="text-sm">{per1000Note}</p>
 
               <h2 id="proximas-subastas">{h.next}</h2>

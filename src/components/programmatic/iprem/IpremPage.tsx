@@ -445,7 +445,6 @@ export function IpremRoute({ locale }: { locale: IpremLocale }) {
               </p>
               <CalculatorNextStep current="iprem" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="iprem-2026">{hd.now}</h2>
               <Table
                 stack={false}
@@ -453,6 +452,7 @@ export function IpremRoute({ locale }: { locale: IpremLocale }) {
                 rows={nowRows}
                 caption={L(locale, { es: `${law.short}, ${law.provision} (${law.boeId}), prorrogada en ${y}.`, ca: `${da90} (${law.boeId}), prorrogada el ${y}.`, en: `${da90} (${law.boeId}), extended in ${y}.` })}
               />
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <p>{nowText[0]}</p>
               <Quote text={QUOTE.da90} href={SOURCES.pge2023.url} label={lbl.da90a} />
               <p>{nowText[1]}</p>

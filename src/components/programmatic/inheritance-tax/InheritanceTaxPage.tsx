@@ -332,13 +332,13 @@ export function InheritanceTaxRoute({ locale }: { locale: IsdLocale }) {
               </p>
               <CalculatorNextStep current="inheritance-tax" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="com-es-calcula">{hd.how}</h2>
               <ol>
                 {steps.map((s) => (
                   <li key={s}>{md(s)}</li>
                 ))}
               </ol>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
 
               <h2 id="grups">{hd.groups}</h2>
               <div className="ci-table-scroll mt-4">

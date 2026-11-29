@@ -388,9 +388,9 @@ export function SickLeaveRoute({ locale }: { locale: SlLocale }) {
               <SickLeaveCalculator locale={locale} initial={DEFAULT_INPUT} />
               <CalculatorNextStep current="sick-leave" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="porcentajes">{h.pct}</h2>
               <p>{pctText[0]}</p>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <ScheduleTable bands={schedule("common", "menstruation", REFORM_FROM)} locale={locale} caption={captions.common} />
               {quote(QUOTE.lgss173common, SOURCES.lgss.url, `${lgss("173.1")} (${SOURCES.lgss.ref})`)}
               {quote(QUOTE.rd53, SOURCES.rd53.url, `Real Decreto 53/1980, artículo único (${SOURCES.rd53.ref})`)}

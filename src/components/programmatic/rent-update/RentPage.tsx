@@ -300,7 +300,6 @@ export function RentRoute({ locale, data }: { locale: RentLocale; data: ServerRe
               <p className="text-sm text-[var(--color-muted)]">{disclaimer}</p>
               <CalculatorNextStep current="rent-update" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="indices">{h.table}</h2>
               <div className="ci-table-scroll mt-4">
                 <table className="ci-local-table ci-stack-table">
@@ -337,6 +336,7 @@ export function RentRoute({ locale, data }: { locale: RentLocale; data: ServerRe
                 <>
                   <h2 id="ejemplos">{ex8.title}</h2>
                   <p>{ex8.intro}</p>
+                  <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
                   <div className="ci-table-scroll mt-4">
                     <table className="ci-local-table ci-stack-table">
                       <caption className="pb-2 text-left text-sm text-[var(--color-muted)]">{ex8.caption}</caption>

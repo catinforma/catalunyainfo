@@ -150,7 +150,6 @@ export function FuelHubPage({ locale, prices = null, now }: { locale: FuelHubLoc
 
           <AreaTable locale={locale} summary={areaSummary(prices, now)} />
 
-          <AdSlot kind="top" locale={locale} path={crumbPath(hubCrumbs(locale))} />
           <h2 id="zones">{t.provinces}</h2>
           {provinces().map((p) => {
             const comarques = comarquesIn(p.code);
@@ -199,7 +198,8 @@ export function FuelHubPage({ locale, prices = null, now }: { locale: FuelHubLoc
 
           <RestOfSpain locale={locale} />
 
-          <Guidance locale={locale} />
+          {/* The ad box between the first two guidance sections (fuel/parts.tsx Guidance), away from the price table and the link lists. */}
+          <Guidance locale={locale} ad={<AdSlot kind="top" locale={locale} path={crumbPath(hubCrumbs(locale))} />} />
         </div>
 
         <DriverGuides locale={locale} />

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment, type ReactNode } from "react";
 
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 
@@ -9,16 +10,26 @@ import type { FuelHubLocale } from "@/lib/programmatic/fuel/paths";
 
 /** Shared pieces of the fuel pages, all server-rendered and price-free. */
 
-export function Guidance({ locale, read = "open" }: { locale: FuelHubLocale; read?: GuidanceRead }) {
+/**
+ * `ad` (the page's server-rendered ad box) goes between the first and the
+ * second section, the one place on the fuel pages with text on both sides:
+ * the rest of them are the live price table (a fuel picker and map links),
+ * tables with a link per place, and lists of links (28 Nov 2026 audit, invalid-click
+ * policy). With fewer than two sections there is no box.
+ */
+export function Guidance({ locale, read = "open", ad }: { locale: FuelHubLocale; read?: GuidanceRead; ad?: ReactNode }) {
   return (
     <>
       {guidance(locale, read).map((section, i) => (
-        <section key={section.title} aria-labelledby={`ci-fuel-guide-${i}`}>
-          <h2 id={`ci-fuel-guide-${i}`}>{section.title}</h2>
-          {section.paragraphs.map((text) => (
-            <p key={text}>{renderInline(text)}</p>
-          ))}
-        </section>
+        <Fragment key={section.title}>
+          {i === 1 ? ad : null}
+          <section aria-labelledby={`ci-fuel-guide-${i}`}>
+            <h2 id={`ci-fuel-guide-${i}`}>{section.title}</h2>
+            {section.paragraphs.map((text) => (
+              <p key={text}>{renderInline(text)}</p>
+            ))}
+          </section>
+        </Fragment>
       ))}
     </>
   );

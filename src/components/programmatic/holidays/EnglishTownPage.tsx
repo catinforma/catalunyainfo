@@ -141,7 +141,6 @@ export function EnglishTownPage({ m }: { m: SnapshotMunicipality }) {
           {t.nucleiLead ? <p>{t.nucleiLead}</p> : null}
           {t.correction ? <p className="ci-callout ci-callout-official">{t.correction}</p> : null}
 
-          <AdSlot kind="top" locale="en" path={crumbPath(englishTownCrumbs(m))} />
           <h2 id="today">{t.statusTitle}</h2>
           <HolidayStatus
             place={name}
@@ -150,6 +149,7 @@ export function EnglishTownPage({ m }: { m: SnapshotMunicipality }) {
             locale="en"
             labels={STATUS_LABELS}
           />
+          <AdSlot kind="top" locale="en" path={crumbPath(englishTownCrumbs(m))} />
 
           {/* The town's licensed photograph (lib/content/place-photos.ts), after the dates and the today box; lazy-loaded. */}
           <PlacePhoto photo={townPhoto(m.slug, "en")} locale="en" />

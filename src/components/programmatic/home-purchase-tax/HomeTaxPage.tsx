@@ -188,7 +188,6 @@ export function HomeTaxRoute({ locale }: { locale: HtLocale }) {
               <p className="text-sm text-[var(--color-muted)]">{disclaimer}</p>
               <CalculatorNextStep current="home-purchase-tax" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="itp">{h.itp}</h2>
               <p>
                 {L(locale, {
@@ -197,6 +196,7 @@ export function HomeTaxRoute({ locale }: { locale: HtLocale }) {
                   en: "Buying a used home, or a new one that is no longer the developer's first sale, is exempt from IVA (VAT Act art. 20.Uno.22) and pays ITP. Each region sets the rate in its law on ceded taxes; if it set none, the state act's fall-back is 6% (art. 11.1.a; official text in Spanish):",
                 })}
               </p>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <Quote>{QUOTE.secondDelivery}</Quote>
               <Quote>{QUOTE.itpDefault}</Quote>
               <p>

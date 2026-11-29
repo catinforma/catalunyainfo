@@ -338,9 +338,9 @@ export function ExtraPayRoute({ locale }: { locale: EpLocale }) {
               <ExtraPayCalculator locale={locale} initial={DEFAULT_INPUT} />
               <CalculatorNextStep current="extra-pay" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="cuando">{h.when}</h2>
               <p>{when[0]}</p>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <Quote text={QUOTE.et31} cite={L(locale, { es: "Estatuto de los Trabajadores, art. 31", ca: "Estatut dels Treballadors, art. 31", en: "Workers' Statute, art. 31" })} href={SOURCES.et.url} />
               <p>
                 {when[1]}{" "}

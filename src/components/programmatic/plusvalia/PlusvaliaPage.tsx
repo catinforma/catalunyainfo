@@ -222,13 +222,13 @@ export function PlusvaliaRoute({ locale }: { locale: PvLocale }) {
               </p>
               <CalculatorNextStep current="plusvalia" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="como-se-calcula">{hd.how}</h2>
               <ol>
                 {steps.map((s) => (
                   <li key={s}>{md(s)}</li>
                 ))}
               </ol>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <Quote text={QUOTE.base} href={law} label={boe(ARTICLE.base)} />
               <Quote text={QUOTE.landValue} href={law} label={boe(ARTICLE.landValue)} />
               <p>

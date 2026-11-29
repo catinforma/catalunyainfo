@@ -9,6 +9,7 @@ import { HomeCalculators, HomeTopTools } from "@/components/HomeTools";
 import { SearchBox } from "@/components/SearchBox";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { homeEndBefore } from "@/lib/ads/placement";
 import { B2_PATHS } from "@/lib/content/batch02/shared";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { homeLeadKey, rotationIndex } from "@/lib/content/home-lead";
@@ -96,6 +97,8 @@ export default async function HomePage({
   const populated = sections.filter((s) => s.items.length > 0);
   // The first section that is a grid of cards (not the event list) carries the in-feed ad.
   const feedKey = populated.find((s) => s.key !== "events" && s.items.length > 2)?.key;
+  // The end box goes between two card grids, not above the footer's links (lib/ads/placement.ts homeEndBefore, 28 Nov 2026 audit).
+  const endBefore = homeEndBefore(populated.map((s) => ({ key: s.key, grid: s.key !== "events" })), feedKey);
 
   return (
     <>
@@ -142,32 +145,35 @@ export default async function HomePage({
         {/* 12 Nov 2026, owner: no "Útil ara mateix" card grid between the
             hero and the articles; the four top tiles and the menu carry the
             utilities. */}
-        {populated.map(({ key, items }) => (
-          <section key={key} className="ci-shell py-12">
-            <div className="ci-section-head">
-              {/* The "guides" bucket is every article and guide the site has,
-                  not the guides section. Heading it "Guides" made the homepage
-                  look as though nothing else were published. */}
-              <h2>{key === "guides" ? t.home.allArticles : t.nav[key]}</h2>
-              <Link href={sectionPath(key, locale)} className="text-sm">
-                {t.common.seeAll}
-              </Link>
-            </div>
-
-            {key === "events" ? (
-              <EventList items={items as typeof data.events} locale={locale} />
-            ) : (
-              <div className="ci-grid ci-grid--hub">
-                {items.map((item, i) => (
-                  <Fragment key={item.translationId}>
-                    <EntryCard entry={item} locale={locale} phoneThumb />
-                    {/* One in-feed ad as the 3rd item of the first headlines grid (owner, 24 Nov 2026), box in the HTML. */}
-                    {i === 1 && key === feedKey ? <AdSlot kind="home-feed" locale={locale} path={`/${locale}/`} /> : null}
-                  </Fragment>
-                ))}
+        {populated.map(({ key, items }, index) => (
+          <Fragment key={key}>
+            {index === endBefore ? <AdSlot kind="home-end" locale={locale} path={`/${locale}/`} className="ci-shell" /> : null}
+            <section className="ci-shell py-12">
+              <div className="ci-section-head">
+                {/* The "guides" bucket is every article and guide the site has,
+                    not the guides section. Heading it "Guides" made the homepage
+                    look as though nothing else were published. */}
+                <h2>{key === "guides" ? t.home.allArticles : t.nav[key]}</h2>
+                <Link href={sectionPath(key, locale)} className="text-sm">
+                  {t.common.seeAll}
+                </Link>
               </div>
-            )}
-          </section>
+
+              {key === "events" ? (
+                <EventList items={items as typeof data.events} locale={locale} />
+              ) : (
+                <div className="ci-grid ci-grid--hub">
+                  {items.map((item, i) => (
+                    <Fragment key={item.translationId}>
+                      <EntryCard entry={item} locale={locale} phoneThumb />
+                      {/* One in-feed ad as the 3rd item of the first headlines grid (owner, 24 Nov 2026), box in the HTML. */}
+                      {i === 1 && key === feedKey ? <AdSlot kind="home-feed" locale={locale} path={`/${locale}/`} /> : null}
+                    </Fragment>
+                  ))}
+                </div>
+              )}
+            </section>
+          </Fragment>
         ))}
 
         {/* No published content yet. Rather than render five empty section
@@ -191,7 +197,6 @@ export default async function HomePage({
             </ul>
           </section>
         ) : null}
-        <AdSlot kind="home-end" locale={locale} path={`/${locale}/`} className="ci-shell" />
       </main>
 
       <SiteFooter locale={locale} />

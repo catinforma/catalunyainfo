@@ -466,9 +466,9 @@ export function RetirementAgeRoute({ locale }: { locale: RaLocale }) {
               </p>
               <CalculatorNextStep current="retirement-age" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="tabla">{hd.table}</h2>
               <p>{md(tableNote)}</p>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <div className="ci-table-scroll mt-4">
                 <table className="ci-local-table ci-stack-table" lang={locale === "es" ? "es" : undefined}>
                   <caption className="pb-2 text-left text-sm text-[var(--color-muted)]">{tableCaption}</caption>

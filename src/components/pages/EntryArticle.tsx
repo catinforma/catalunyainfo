@@ -18,6 +18,7 @@ import { PageFeedback } from "@/components/PageFeedback";
 import { ShareBar } from "@/components/share/ShareBar";
 import { PreferredSource } from "@/components/share/PreferredSource";
 import { FollowChannel } from "@/components/share/FollowChannel";
+import { entryTopAdIndex } from "@/lib/ads/placement";
 import { isDailyFollowPage } from "@/lib/share/channel";
 import { headingId, tableOfContents } from "@/lib/content/blocks";
 import { continueReading, storedRelated } from "@/lib/engagement/continue-reading";
@@ -135,6 +136,13 @@ export function EntryArticle({
     related && onward && relatedHeading?.type === "heading"
       ? { at: related.list, replace: true, node: <ContinueReading data={onward} locale={locale} labelledBy={headingId(relatedHeading)} /> }
       : undefined;
+
+  // The top ad box (owner, 24 Nov 2026), in the body before the first block whose neighbours are text
+  // (lib/ads/placement.ts entryTopAdIndex). Until the 28 Nov 2026 audit it stood before the body, right under
+  // the phone index's jump links (and, on the strikes hub, under the summary's links); it is never next to
+  // the "next useful step", the "keep reading" box or the end of the body either. No such place = no box.
+  const adAt = entryTopAdIndex(body, [bodyInsert, onwardInsert].filter((x): x is NonNullable<typeof x> => Boolean(x)));
+  const adInsert = adAt === null ? undefined : { at: adAt, node: <AdSlot kind="top" locale={locale} path={entry.href} /> };
 
   // Phones never see the sidebar index; long pages get it collapsed, without
   // JavaScript. On answer-first pages it sits under the summary, closed.
@@ -303,11 +311,9 @@ export function EntryArticle({
 
             {layout?.summary ? null : phoneToc}
 
-            {/* Ad at the start of the article (owner, 24 Nov 2026), its box
-                in the server HTML so it moves nothing (components/AdSlot). */}
-            <AdSlot kind="top" locale={locale} path={entry.href} />
-
-            <BlockRenderer body={body} context={context} insert={[bodyInsert, onwardInsert]} />
+            {/* The ad box near the start of the article (owner, 24 Nov 2026) goes in the body (adInsert):
+                in the server HTML, so it moves nothing. */}
+            <BlockRenderer body={body} context={context} insert={[bodyInsert, onwardInsert, adInsert]} />
 
             {/* The calculator its readers need next (lib/engagement/calculator-line.ts, 26 Nov 2026), right after the body. */}
             <CalculatorLine line={calculatorLine} className="mt-8" />

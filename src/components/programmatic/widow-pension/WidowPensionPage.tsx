@@ -591,12 +591,12 @@ export function WidowPensionRoute({ locale }: { locale: WpLocale }) {
               </p>
               <CalculatorNextStep current="widow-pension" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="porcentajes">{hd.pct}</h2>
               {table(
                 pctCols,
                 pctRows.map(([p, when, rule]) => [<strong key="p">{P(p)}</strong>, when, rule]),
               )}
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               {pctText.map((p) => (
                 <p key={p}>{md(p)}</p>
               ))}

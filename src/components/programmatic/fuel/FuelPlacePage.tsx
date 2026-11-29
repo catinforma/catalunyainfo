@@ -94,7 +94,6 @@ export function FuelPlacePage({ place, locale, prices = null, now }: { place: Pl
             initial={initialPrices(prices, placeFilter(place), now)}
           />
 
-          <AdSlot kind="top" locale={locale} path={crumbPath(placeCrumbs(place, locale))} />
           <h2 id="estacions">{t.stations}</h2>
           <StationSection place={place} locale={locale} />
 
@@ -109,7 +108,8 @@ export function FuelPlacePage({ place, locale, prices = null, now }: { place: Pl
             </>
           )}
 
-          <Guidance locale={locale} />
+          {/* The ad box between the first two guidance sections (fuel/parts.tsx Guidance), away from the price table and the link lists. */}
+          <Guidance locale={locale} ad={<AdSlot kind="top" locale={locale} path={crumbPath(placeCrumbs(place, locale))} />} />
         </div>
 
         <Siblings place={place} locale={locale} />

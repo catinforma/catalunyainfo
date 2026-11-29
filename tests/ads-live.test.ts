@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { AD_FEED_LAYOUT_KEY, AD_FREE_PATHS, AD_SLOTS, ADS_LIVE, adClient, allowsAdUnits, isAdFreePath } from "../src/lib/ads/config.ts";
-import { MAX_UNITS_PER_PAGE, MAX_UNITS_WITH_RAIL, RAIL_CHROME, RAIL_MIN_TEXT, RAIL_MIN_VIEWPORT, RAIL_TWO_MIN_TEXT, UNIT_HEIGHT, isCalculatorToolPath, planInArticle, railCount, railUnitHeight, unitBudget } from "../src/lib/ads/placement.ts";
+import { MAX_UNITS_PER_PAGE, MAX_UNITS_WITH_RAIL, RAIL_CHROME, RAIL_MIN_TEXT, RAIL_MIN_VIEWPORT, RAIL_TWO_MIN_TEXT, UNIT_HEIGHT, insertFloor, isCalculatorToolPath, planInArticle, railCount, railUnitHeight, unitBudget } from "../src/lib/ads/placement.ts";
 import { contentSecurityPolicy } from "../src/lib/security-headers.ts";
 
 /*
@@ -66,7 +66,10 @@ test("the CSP opens to HTTPS only while ads are live, and keeps the rest closed"
 test("the runtime follows the placement rules", () => {
   const src = readFileSync(new URL("../src/components/AdsRuntime.tsx", import.meta.url), "utf8");
   // In-article units: planned by lib/ads/placement.ts, after the first section, every ~2 screens, five units at most.
-  assert.match(src, /planInArticle\(\{ headings: body\.map\(topOf\), units, viewport, budget \}\)/);
+  assert.match(src, /planInArticle\(\{ headings: body\.map\(topOf\), units, viewport, budget, floor, fits \}\)/);
+  // 28 Nov 2026 audit: nothing is inserted on or near the screen, and no heading next to links is a candidate.
+  assert.match(src, /const floor = insertFloor\(window\.scrollY, viewport\)/);
+  assert.match(src, /const fits = body\.map\(\(h\) => fitsBefore\(h, main\)\)/);
   assert.match(src, /unitBudget\(boxes\.length \+ \(sideBox \? 1 : 0\) \+ rails\.length, rails\.length \? MAX_UNITS_WITH_RAIL : undefined\)/);
   assert.match(src, /const slot = i === picks\[0\] \? AD_SLOTS\.middle : AD_SLOTS\.middle2/);
   // Never inside a table, list or block; never before the sources heading (only the headings above it are candidates).
@@ -123,8 +126,9 @@ const TEMPLATES: Record<string, number> = {
   [`${P}holidays/MunicipalityPage.tsx`]: 1,
   [`${P}holidays/EnglishTownPage.tsx`]: 1,
   // Spain 2027: community, hub, bridges (es + ca/en), city (es + ca/en), day pages.
-  [`${P}spain-2027/pages.tsx`]: 3,
-  [`${P}spain-2027/pages-intl.tsx`]: 3,
+  // The bridges pages have none since the 28 Nov 2026 audit (their body is community links): community + hub.
+  [`${P}spain-2027/pages.tsx`]: 2,
+  [`${P}spain-2027/pages-intl.tsx`]: 2,
   [`${P}spain-2027/city-page.tsx`]: 1,
   [`${P}spain-2027/city-page-intl.tsx`]: 1,
   [`${P}spain-2027/days.tsx`]: 1,
@@ -168,7 +172,8 @@ test("the top box never stands above the H1 or the lead: it comes inside the bod
   const muni = read(`${P}holidays/MunicipalityPage.tsx`);
   assert.ok(muni.indexOf('<AdSlot kind="top"') > muni.indexOf("firstScreenOrder(locale).map"), "after answer, table and lead");
   assert.ok(muni.indexOf('<AdSlot kind="top"') > muni.indexOf("<NextStep"), "after the next step");
-  assert.ok(muni.indexOf('<AdSlot kind="top"') < muni.indexOf('<h2 id="avui">'), "before the live box");
+  // 28 Nov 2026 audit: after the live box, not right under the next step's links.
+  assert.ok(muni.indexOf('<AdSlot kind="top"') > muni.indexOf("<HolidayStatus"), "after the live box");
   const en = read(`${P}holidays/EnglishTownPage.tsx`);
   assert.ok(en.indexOf('<AdSlot kind="top"') > en.indexOf('<p className="ci-lead">'), "after the lead");
   const day = read(`${P}spain-2027/days.tsx`);
@@ -185,10 +190,15 @@ test("CLS: the top box reserves the ad plus its own label, rule and padding; the
   assert.match(css, /@media \(min-width: 48rem\) \{\s*\.ci-ad-top,\s*\.ci-ad-home-top \{\s*--ci-ad-h: 280px;/);
   assert.match(css, /\.ci-ad-label \{[^}]*line-height: 1\.25rem;/);
   assert.match(css, /\.ci-ad-top ins\.adsbygoogle,\s*\.ci-ad-home-top ins\.adsbygoogle \{\s*height: var\(--ci-ad-h\);/);
-  // Unfilled: the top boxes keep their space and lose the label; every other box collapses.
-  assert.match(css, /\.ci-ad\.ci-ad-top:has\(ins\.adsbygoogle\[data-ad-status="unfilled"\]\),\s*\.ci-ad\.ci-ad-home-top:has\([^)]*\) \{\s*display: block;/);
-  assert.match(css, /\.ci-ad-top:has\(ins\.adsbygoogle\[data-ad-status="unfilled"\]\) \.ci-ad-label,[^{]*\{\s*visibility: hidden;/);
-  assert.match(css, /\.ci-ad:has\(ins\.adsbygoogle\[data-ad-status="unfilled"\]\) \{\s*display: none;/);
+  // Unfilled (28 Nov 2026 audit): every box keeps its space and loses the label and rule; only a box wholly
+  // below the screen is removed, by AdsRuntime (.ci-ad-collapsed), where removing it moves nothing in view.
+  assert.match(css, /\.ci-ad:has\(ins\.adsbygoogle\[data-ad-status="unfilled"\]\),\s*\.ci-ad\.ci-ad-empty \{\s*border-color: transparent;/);
+  assert.match(css, /\.ci-ad:has\(ins\.adsbygoogle\[data-ad-status="unfilled"\]\) \.ci-ad-label,\s*\.ci-ad\.ci-ad-empty \.ci-ad-label \{\s*visibility: hidden;/);
+  assert.doesNotMatch(css, /\.ci-ad:has\(ins\.adsbygoogle\[data-ad-status="unfilled"\]\) \{\s*display: none;/);
+  assert.match(css, /\.ci-ad\.ci-ad-collapsed \{\s*display: none;/);
+  const runtime = read("components/AdsRuntime.tsx");
+  assert.match(runtime, /if \(box\.getBoundingClientRect\(\)\.top >= window\.innerHeight\) box\.classList\.add\("ci-ad-collapsed"\);\s*else box\.classList\.add\("ci-ad-empty"\);/);
+  assert.match(runtime, /attributeFilter: \["data-ad-status"\]/);
 });
 
 test("CLS: every <ins> sits in a .ci-ad-slot wrapper, because Google zeroes min-height on the <ins>'s parent", () => {
@@ -274,11 +284,11 @@ test("no ad box on the REE routes (PVPC today and tomorrow, /hoy, /avui, /today)
   assert.match(read(`${P}today/TodayPage.tsx`), /<main/);
 });
 
-test("placement: first unit after the first section, then every ~2 screens, five at most", () => {
+test("placement: first unit after the first section, then every ~2 screens, five at most (spacing only: floor 0)", () => {
   const viewport = 800;
   // Twelve sections, 700 px each, first heading at 300.
   const headings = Array.from({ length: 12 }, (_, i) => 300 + i * 700);
-  const picks = planInArticle({ headings, units: [], viewport, budget: 4 });
+  const picks = planInArticle({ headings, units: [], viewport, budget: 4, floor: 0 });
   assert.equal(picks[0], 1, "the first goes before the second H2 (after the first section)");
   for (let k = 1; k < picks.length; k++) {
     const apart = headings[picks[k]!]! - headings[picks[k - 1]!]! + UNIT_HEIGHT;
@@ -289,40 +299,42 @@ test("placement: first unit after the first section, then every ~2 screens, five
   assert.equal(MAX_UNITS_PER_PAGE, 5);
   assert.equal(unitBudget(3), 2);
   assert.equal(unitBudget(7), 0);
-  assert.deepEqual(planInArticle({ headings, units: [], viewport, budget: 0 }), []);
+  assert.deepEqual(planInArticle({ headings, units: [], viewport, budget: 0, floor: 0 }), []);
 });
 
 test("placement: keeps 0.75 of a screen from the top box and the end unit, nothing above the answer", () => {
   const viewport = 800;
   const headings = [200, 500, 1000, 3000, 5000, 7000];
   // A server box at 450-700: the headings at 500 and 1000 are too close (need 600 px of text).
-  const picks = planInArticle({ headings, units: [{ top: 450, bottom: 700 }], viewport, budget: 3 });
+  const picks = planInArticle({ headings, units: [{ top: 450, bottom: 700 }], viewport, budget: 3, floor: 0 });
   assert.ok(!picks.includes(1) && !picks.includes(2), `${picks}`);
   for (const i of picks) assert.ok(headings[i]! - 700 >= 0.75 * viewport, `gap after the box at heading ${i}`);
   // An end unit at 5200: the heading at 5000 is too close, the one at 3000 is not.
-  const near = planInArticle({ headings, units: [{ top: 5200, bottom: 5500 }], viewport, budget: 5 });
+  const near = planInArticle({ headings, units: [{ top: 5200, bottom: 5500 }], viewport, budget: 5, floor: 0 });
   assert.ok(!near.includes(4), `${near}`);
   assert.ok(near.includes(3));
   // Nothing before the second heading, ever: the answer comes first.
-  assert.ok(!planInArticle({ headings: [100, 150], units: [], viewport, budget: 5 }).includes(0));
+  assert.ok(!planInArticle({ headings: [100, 150], units: [], viewport, budget: 5, floor: 0 }).includes(0));
 });
 
 test("placement on a small viewport (360x640 phone): same rules, tighter pixels", () => {
   const viewport = 640;
+  // Loaded at the top: nothing is inserted above two screens (the screen, plus one of margin).
+  const floor = insertFloor(0, viewport);
   const headings = Array.from({ length: 14 }, (_, i) => 500 + i * 650);
-  const picks = planInArticle({ headings, units: [{ top: 700, bottom: 1016 }], viewport, budget: 3 });
+  const picks = planInArticle({ headings, units: [{ top: 700, bottom: 1016 }], viewport, budget: 3, floor });
   assert.ok(picks.length > 0 && picks.length <= 3, `${picks}`);
-  // The box at 700-1016 pushes the first unit to a heading at least 0.75 screen (480 px) below it, and past half a screen.
+  // The box at 700-1016 pushes the first unit to a heading at least 0.75 screen (480 px) below it, and the floor past two screens.
   assert.ok(headings[picks[0]!]! - 1016 >= 0.75 * viewport, `${headings[picks[0]!]}`);
-  assert.ok(headings[picks[0]!]! > 0.5 * viewport);
+  assert.ok(headings[picks[0]!]! >= 2 * viewport);
   for (let k = 1; k < picks.length; k++) {
     const between = headings[picks[k]!]! - headings[picks[k - 1]!]!;
     assert.ok(between >= 0.75 * viewport, "0.75 of a screen of text between units");
     assert.ok(between + UNIT_HEIGHT >= 2 * viewport - 1, "~2 screens top to top");
   }
-  // A short page (two screens) gets at most one unit, and nothing when the only room is above half a screen.
-  assert.ok(planInArticle({ headings: [200, 400, 900], units: [], viewport, budget: 3 }).length <= 2);
-  assert.deepEqual(planInArticle({ headings: [100, 250], units: [], viewport, budget: 3 }), []);
+  // A short page (two screens) gets nothing: every heading is on or near the first screen.
+  assert.deepEqual(planInArticle({ headings: [200, 400, 900], units: [], viewport, budget: 3, floor }), []);
+  assert.deepEqual(planInArticle({ headings: [100, 250], units: [], viewport, budget: 3, floor }), []);
 });
 
 test("key-facts grid caps the label column so a long label cannot squeeze the value (25 Nov 2026)", () => {

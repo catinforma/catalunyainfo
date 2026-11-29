@@ -271,7 +271,6 @@ export function InheritanceCompareRoute({ locale }: { locale: CmpLocale }) {
                   en: `Reductions: kinship and the home, in the law's order. Tax: after the group II coefficient with no prior wealth. For Catalonia, Madrid, Andalusia and the Valencia region the site's own calculator works it out (linked from the name); elsewhere, the rules quoted below, step by step, rounded to the cent. A territory missing any rule is not computed.`,
                 })}
               </p>
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <CalculatorNextStep current="inheritance-tax-by-region" locale={locale} />
 
               <h2 id="herencias">{hd.inheritance}</h2>
@@ -282,6 +281,7 @@ export function InheritanceCompareRoute({ locale }: { locale: CmpLocale }) {
                   en: "Group II: children and descendants aged 21 or more, the spouse (and, depending on the law, a registered partner) and ascendants. Group III: siblings, nephews, nieces, uncles, aunts and in-laws. Reductions come off the base; the rebate comes off the tax.",
                 })}
               </p>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <RulesTable
                 cols={inheritanceCols}
                 rows={TERRITORIES.map((t) => ({

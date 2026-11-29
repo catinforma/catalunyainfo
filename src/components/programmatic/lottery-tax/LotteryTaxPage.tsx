@@ -302,7 +302,6 @@ export function LotteryTaxRoute({ locale }: { locale: LtLocale }) {
               </p>
               <CalculatorNextStep current="lottery-tax" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="tabla">{hd.table}</h2>
               <div className="ci-table-scroll mt-4">
                 <table className="ci-local-table ci-stack-table">
@@ -328,6 +327,7 @@ export function LotteryTaxRoute({ locale }: { locale: LtLocale }) {
                   </tbody>
                 </table>
               </div>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <p className="text-sm">{ninoNote}</p>
 
               <h2 id="por-importe">{hd.amounts}</h2>

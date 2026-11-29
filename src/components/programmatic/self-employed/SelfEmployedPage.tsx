@@ -355,9 +355,9 @@ export function SelfEmployedRoute({ locale }: { locale: SeLocale }) {
               </p>
               <CalculatorNextStep current="self-employed" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="tramos">{h.table}</h2>
               <p>{tableLead}</p>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <div className="ci-table-scroll mt-4">
                 <table className="ci-local-table ci-stack-table">
                   <caption className="pb-2 text-left text-sm text-[var(--color-muted)]">{caption}</caption>
