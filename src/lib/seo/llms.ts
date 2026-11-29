@@ -78,7 +78,9 @@ import { SEASON_YEAR } from "@/lib/programmatic/christmas-fairs/classify";
 import { FAIRS as CHRISTMAS_FAIRS, englishTowns as christmasEnglishTowns, towns as christmasTowns } from "@/lib/programmatic/christmas-fairs/data";
 import { fairsHubPath } from "@/lib/programmatic/christmas-fairs/paths";
 import { hubPath as electionsHub, PAGES_PER_LOCALE } from "@/lib/programmatic/elections/paths";
-import { electionDescription, electionTitle, electionTranslations, municipalitiesFor } from "@/lib/programmatic/elections/pages";
+import { electionPhase } from "@/lib/programmatic/elections/election-day";
+import { electionTranslations, municipalitiesFor } from "@/lib/programmatic/elections/pages";
+import { townDescription, townTitle } from "@/lib/programmatic/elections/results-snippets";
 import { STATIONS, selectPages } from "@/lib/programmatic/fuel/data";
 import { fuelHubPath, spainHubTranslations } from "@/lib/programmatic/fuel/paths";
 import { spainProvinces } from "@/lib/programmatic/fuel/spain";
@@ -269,7 +271,9 @@ function topLandingTools(): LiveTool[] {
     if (!town) continue;
     const hubs = electionTranslations(town);
     const main: Locale = hubs.en ? "en" : "ca";
-    out.push({ name: electionTitle(main, town), hubs, description: electionDescription(main, town) });
+    // The page's own title and description in the phase of the day (from 30 Nov: the 29N results ones).
+    const phase = electionPhase(new Date());
+    out.push({ name: townTitle(main, town, phase), hubs, description: townDescription(main, town, phase) });
   }
   out.push({
     name: "Electricity price in Spain tomorrow (PVPC), hour by hour",

@@ -126,3 +126,47 @@ figures. `elections-live-replay.ts` refuses `--out` under `/srv`.
   slot returns to the empty state ("results will appear when...").
 - Live block (if it is ever wired): flag `ELECTION_LIVE_RESULTS` off plus
   restart, or point `current` back one version (design 2.7).
+
+## 7. Go/no-go for provisional figures by municipality, re-read on polling day (29 Nov, worker 16B)
+
+**NO-GO.** No official, downloadable, licensed per-municipality provisional
+file exists for us. Evidence (curl from the server, 29 Nov 2026, UTC; every
+read is also in `src/lib/programmatic/elections/final-file.ts`):
+
+| Channel | Read | What it says |
+| --- | --- | --- |
+| Interior's note of 26 Nov (La Moncloa) | 13:09, 200 | Website + app only: «permitirán acceder tanto al total nacional como a su desglose por comunidades autónomas y provincias»; results «Desde las 21 horas». No download, no file, no reuse terms. |
+| `resultados.29neleccionesgenerales.es` | 13:06, 200 (SPA on CloudFront; robots.txt allows all) | Has a "Descargas" page. Its config (`/backend-difu/web/getConfig`, v176): groups "Descarga dossier", "Aplicación de consulta", "Resultados de mesa" (Provisionales/Definitivos, Congreso/Senado), **`links: []` in all of them**; the polling-table group's disclaimer is **"Lorem ipsum..." placeholder**: no terms. Legal notice = interior.gob.es/opencms/es/aviso-legal: 403 (not read). |
+| Same site, territory list (`/backend-difu/nomenclator/getNomenclator`, v14, one read) | 13:12, 200 | 8,132 municipalities at level 90 by INE code, all 947 Catalan ones: the site can show a town. Display is not a licence; the JSON is undocumented. Never scraped, no figure read. |
+| Media repository (accredited media, plain-text files incl. municipal turnout and provisional count) | (design doc 1.5) | Registration closed 28 Oct; we are not accredited. |
+| Infoelectoral download area and Aviso legal | 13:07, 403 | Cloudflare challenge: not read. |
+
+**2023, for the dates** (vote 23 Jul 2023): no provisional file in any
+channel we could read (the 23J site's `/descargas` content is not recoverable:
+Wayback answered 429 again today). Official results in the BOE on 1 Sep 2023,
+province level (BOE-A-2023-18907, «Resolución de 30 de agosto de 2023, de la
+Presidencia de la Junta Electoral Central, por la que se publica el resumen de
+los resultados...», read today). Per-municipality file `02202307_MUNI.zip`:
+data dated 10 Nov 2023, archive December 2023 (~4 months).
+
+**So for 29N:** general count 4-7 Dec; BOE by about 8 Jan 2027 (forty days,
+LOREG 108.6); `02202611_MUNI.zip` most likely Feb-Apr 2027. The importer is
+ready (section 4) and keeps refusing anything not marked "Datos oficiales" = S.
+
+**Dated guards** (`tests/election-results-titles.test.ts`):
+- `FINAL_FILE_CHECKS` = 9 Dec 2026, 11 Jan 2027, then the 1st of each month to
+  May 2027: the test fails from each date until someone opens the download
+  area in a browser (Congreso, Noviembre 2026) and either imports the file or
+  moves `FINAL_FILE_CHECKED` (final-file.ts) to that day.
+- `PROVISIONAL_RECHECK_BY` = 1 Dec: re-read the results site's Descargas config
+  once after the night (one request to `/backend-difu/web/getConfig`, look at
+  `downloads.groups[].links` and the "resultados" disclaimer) and move
+  `PROVISIONAL_DOWNLOADS_CHECKED`. Files **and** a real reuse licence = a new
+  go/no-go for the head (the format is unknown today; nothing is built for it).
+
+**What the pages do instead from Mon 30 Nov** (results-snippets.ts, SEO log
+"29 Nov 2026 — 29N results titles"): titles say where to see the results
+("dónde ver los resultados") and the election-day block opens with the link to
+Interior's results site, then when the result becomes official. No figure
+until the final file is imported; then the title names the most-voted list,
+its share and the turnout from that file.

@@ -472,3 +472,16 @@ night).
 ### Runbook (results site address is a build-time constant)
 
 Check **27-28 Nov** (browser) for Interior's official results site on 29neleccionesgenerales.es, La Moncloa's Interior notes and interior.gob.es (`resultados.29neleccionesgenerales.es` currently answers 401, Basic auth: not public, do not link). If it is announced: set `ELECTION_NIGHT_RESULTS_URL` and `ELECTION_NIGHT_RESULTS_SOURCE` in `results-night.ts`, run the election tests, deploy and publish **before the 29 Nov 19:00 freeze**. Nothing else needs a deploy on the night: the phase, the 21:00 title, the poll blackout and the button switch by clock (routes regenerate every 60 s until 8 Dec).
+
+## Update 29 Nov 2026 (polling day, worker 16B): go/no-go 2.9 = NO-GO
+
+Line 1 of 2.9 fails: no media credentials, and the 29N results site's own
+"Descargas" config has every download group empty (`links: []`, read 13:06 UTC)
+with a placeholder disclaimer, so lines 2-4 cannot even be tested. The site's
+territory list does hold all 947 Catalan municipalities by INE code (it can
+show a town), but nothing licenses reuse and its JSON is undocumented.
+Link-out stays. Evidence, the 2023 dates and the dated re-checks:
+`docs/RESULTS_NIGHT_29N.md` section 7 and
+`src/lib/programmatic/elections/final-file.ts`. The pages instead switch their
+titles to "where to see the results" from Mon 30 Nov
+(`results-snippets.ts`).
