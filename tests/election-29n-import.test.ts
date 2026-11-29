@@ -37,7 +37,8 @@ import {
 } from "../src/lib/programmatic/elections/interior.ts";
 import { ELECTION_NIGHT_RESULTS_URL, buildElectionPage } from "../src/lib/programmatic/elections/model.ts";
 import { ELECTION_NIGHT_RESULTS_SOURCE, RESULTS_SITE_ADDRESS } from "../src/lib/programmatic/elections/results-night.ts";
-import { electionsStaticParams, latestDataDate, municipalitiesFor, resolveElectionPage } from "../src/lib/programmatic/elections/pages.ts";
+import { comarcaTitle, comarques, DESCRIPTION_LIMIT, electionsStaticParams, electionTitle, latestDataDate, municipalitiesFor, resolveElectionPage, TITLE_LIMIT } from "../src/lib/programmatic/elections/pages.ts";
+import { comarcaMetaTitle, hubMetaFor, townDescription, townFigures, townTitle } from "../src/lib/programmatic/elections/results-snippets.ts";
 import { generalView, residents, share } from "../src/lib/programmatic/elections/results.ts";
 import { SNAPSHOT } from "../src/lib/programmatic/elections/snapshot.ts";
 import type { ElectionsSnapshot, General2026, InteriorList, Municipality } from "../src/lib/programmatic/elections/types.ts";
@@ -657,6 +658,49 @@ test("render with g2026: percentages from counts, nothing claims provisional res
   // A town the import did not cover keeps the empty slot (the real import refuses to leave any out).
   const other = snap.municipalities.find((m) => m.slug === "terrassa")!;
   assert.equal(buildElectionPage(other, "ca", snap).slot.results, null);
+});
+
+test("titles from Mon 30 Nov with the imported file: the most-voted list, its share and the turnout, from the file's counts", () => {
+  // 29 Nov 2026 (results-snippets.ts): the 2023 file in the 2026 slot, as the real format would come in.
+  const snap = snapshotWith2023();
+  const sabadell = snap.municipalities.find((m) => m.slug === "sabadell")!;
+  assert.deepEqual(townFigures(sabadell, "es", snap), { leader: "PSC", share: "38,9 %", turnout: "66,3 %" }, "the slot's own figures (39,729 votes, 38.9 %; turnout 66.3 %)");
+  // With the turnout it is 68 characters: the list and its share stay, the turnout goes to the description.
+  assert.equal(townTitle("es", sabadell, "after", snap), "Resultados elecciones 29N Sabadell: PSC 38,9 %");
+  assert.match(townTitle("ca", sabadell, "over", snap), /^Resultats eleccions 29N Sabadell: PSC 38,9 %/);
+  assert.match(townDescription("ca", sabadell, "after", snap), /PSC, la (candidatura )?més votada, amb el 38,9 %.*participació del 66,3 %/);
+  assert.match(townDescription("es", sabadell, "after", snap), /PSC, la (candidatura )?más votada, con el 38,9 %.*participación del 66,3 %/);
+  const salou = snap.municipalities.find((m) => m.slug === "salou")!;
+  assert.match(townTitle("en", salou, "after", snap), /^Salou 29 Nov election results: \S+ [\d.]+%/);
+  for (const slug of Object.keys(TOWNS)) {
+    const m = snap.municipalities.find((x) => x.slug === slug)!;
+    for (const locale of LOCALES) {
+      for (const phase of ["after", "over"] as const) {
+        const title = townTitle(locale, m, phase, snap);
+        assert.ok(title.length <= TITLE_LIMIT, `${locale}/${slug}: ${title}`);
+        assert.ok(townDescription(locale, m, phase, snap).length <= DESCRIPTION_LIMIT, `${locale}/${slug}`);
+        assert.match(title, /29N|29 Nov/);
+        assert.doesNotMatch(title, /dónde ver|on veure|where to see|provisional/i, `${locale}/${slug}: the page shows the results`);
+      }
+      // Before Monday the polling-place title stays, data or not.
+      assert.equal(townTitle(locale, m, "count", snap), electionTitle(locale, m));
+    }
+  }
+  // A town without g2026 in a snapshot that has the file: still the pending title (nothing to show for it).
+  const other = snap.municipalities.find((m) => !m.g2026 && m.slug === "terrassa")!;
+  assert.match(townTitle("es", other, "after", snap), /dónde ver los resultados/);
+  // A tie names no winner.
+  const tied = { ...sabadell, g2026: { ...sabadell.g2026!, votes: { ...sabadell.g2026!.votes } } };
+  const [a, b] = Object.entries(tied.g2026.votes).sort((x, y) => y[1] - x[1]);
+  tied.g2026.votes[b![0]] = a![1];
+  const tieSnap = { ...snap, municipalities: snap.municipalities.map((m) => (m.slug === "sabadell" ? tied : m)) };
+  assert.equal(townFigures(tied, "es", tieSnap)!.leader, null);
+  assert.doesNotMatch(townTitle("es", tied, "after", tieSnap), /gana|PSC/);
+  assert.match(townTitle("es", tied, "after", tieSnap), /participación/);
+  // Hub: the 29N title once the file is in; comarca pages keep their 2023 title (no 29N figure on them).
+  assert.match(hubMetaFor("es", "after", snap).title, /^Resultados elecciones 29N por municipio/);
+  const g = comarques().find((x) => x.slug === "valles-occidental")!;
+  assert.equal(comarcaMetaTitle("es", g, "after", snap), comarcaTitle("es", g));
 });
 
 test("render with g2026: a tie at the top names every list with most votes", () => {

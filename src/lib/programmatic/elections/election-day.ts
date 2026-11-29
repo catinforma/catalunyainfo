@@ -269,7 +269,7 @@ const COPY: Record<Locale, Copy> = {
       eve: "Demà es vota: diumenge 29 de novembre, de 9 a 20 h",
       polling: "Avui es vota: diumenge 29 de novembre, de 9 a 20 h",
       count: "Urnes tancades: l'escrutini provisional, aquesta nit",
-      after: "Eleccions del 29 de novembre: resultat oficial pendent de l'escrutini general",
+      after: "Resultats del 29N: on veure'ls; resultat oficial pendent de l'escrutini general",
     },
     canaryTitle: "Col·legis tancats, excepte a les Canàries (fins a les 21:00 hora peninsular): l'escrutini provisional, aquesta nit",
     ctaLabel: "Resultats al web oficial del Ministeri de l'Interior",
@@ -307,9 +307,9 @@ const COPY: Record<Locale, Copy> = {
       }
       return [
         url
-          ? `**Escrutini provisional:** el de la nit electoral, que el Ministeri de l'Interior publica al seu [web oficial de resultats](${url}). No és el resultat oficial.`
+          ? `**On veure els resultats:** l'escrutini provisional de la nit electoral és al [web oficial de resultats del Ministeri de l'Interior](${url}) i a l'app mòbil **${RESULTS_APP}**. És provisional: no és el resultat oficial.`
           : `**Escrutini provisional:** el de la nit electoral va ser el que el Govern va donar a partir de les còpies de les actes de les meses ([LOREG, article 98.2](${LOREG})). No és el resultat oficial.`,
-        `**Escrutini general:** el fan les juntes electorals provincials el cinquè dia després de la votació, el divendres 4 de desembre, i ha d'acabar com a molt tard el dilluns 7 ([LOREG, articles 103 i 107](${LOREG})). Quan acaba i es resolen les reclamacions, es proclamen els electes, i la Junta Electoral Central publica al BOE els resultats generals i per circumscripcions en un termini de quaranta dies ([article 108](${LOREG})).`,
+        `**Quan són oficials (escrutini general):** el fan les juntes electorals provincials el cinquè dia després de la votació, el divendres 4 de desembre, i ha d'acabar com a molt tard el dilluns 7 ([LOREG, articles 103 i 107](${LOREG})). Quan acaba i es resolen les reclamacions, es proclamen els electes, i la Junta Electoral Central publica al BOE els resultats generals i per circumscripcions en un termini de quaranta dies ([article 108](${LOREG})).`,
         ...townLine,
         url
           ? "**Resultat oficial definitiu: pendent** de l'escrutini general."
@@ -323,7 +323,7 @@ const COPY: Record<Locale, Copy> = {
       eve: "Mañana se vota: domingo 29 de noviembre, de 9 a 20 h",
       polling: "Hoy se vota: domingo 29 de noviembre, de 9 a 20 h",
       count: "Urnas cerradas: el escrutinio provisional, esta noche",
-      after: "Elecciones del 29 de noviembre: resultado oficial pendiente del escrutinio general",
+      after: "Resultados del 29N: dónde verlos; resultado oficial pendiente del escrutinio general",
     },
     canaryTitle: "Colegios cerrados, salvo en Canarias (hasta las 21:00 hora peninsular): el escrutinio provisional, esta noche",
     ctaLabel: "Resultados en la web oficial del Ministerio del Interior",
@@ -361,9 +361,9 @@ const COPY: Record<Locale, Copy> = {
       }
       return [
         url
-          ? `**Escrutinio provisional:** el de la noche electoral, que el Ministerio del Interior publica en su [web oficial de resultados](${url}). No es el resultado oficial.`
+          ? `**Dónde ver los resultados:** el escrutinio provisional de la noche electoral está en la [web oficial de resultados del Ministerio del Interior](${url}) y en la app móvil **${RESULTS_APP}**. Es provisional: no es el resultado oficial.`
           : `**Escrutinio provisional:** el de la noche electoral fue el que el Gobierno dio a partir de las copias de las actas de las mesas ([LOREG, artículo 98.2](${LOREG})). No es el resultado oficial.`,
-        `**Escrutinio general:** lo hacen las juntas electorales provinciales el quinto día siguiente a la votación, el viernes 4 de diciembre, y debe concluir a más tardar el lunes 7 ([LOREG, artículos 103 y 107](${LOREG})). Al terminar y resolverse las reclamaciones, se proclaman los electos, y la Junta Electoral Central publica en el BOE los resultados generales y por circunscripciones en el plazo de cuarenta días ([artículo 108](${LOREG})).`,
+        `**Cuándo son oficiales (escrutinio general):** lo hacen las juntas electorales provinciales el quinto día siguiente a la votación, el viernes 4 de diciembre, y debe concluir a más tardar el lunes 7 ([LOREG, artículos 103 y 107](${LOREG})). Al terminar y resolverse las reclamaciones, se proclaman los electos, y la Junta Electoral Central publica en el BOE los resultados generales y por circunscripciones en el plazo de cuarenta días ([artículo 108](${LOREG})).`,
         ...townLine,
         url
           ? "**Resultado oficial definitivo: pendiente** del escrutinio general."
@@ -377,7 +377,7 @@ const COPY: Record<Locale, Copy> = {
       eve: "Polling day is tomorrow: Sunday 29 November, 9:00 to 20:00",
       polling: "Polling day is today: Sunday 29 November, 9:00 to 20:00",
       count: "Polls closed: the provisional count comes in tonight",
-      after: "29 November election: official result pending the general count",
+      after: "29 November results: where to see them; official result pending the general count",
     },
     canaryTitle: "Polls closed except in the Canary Islands (open until 21:00 peninsular time): the provisional count comes in tonight",
     ctaLabel: "Results on the Spanish Interior Ministry's official site",
@@ -415,9 +415,9 @@ const COPY: Record<Locale, Copy> = {
       }
       return [
         url
-          ? `**Provisional count:** election night's, which the Interior Ministry publishes on its [official results site](${url}). It is not the official result.`
+          ? `**Where to see the results:** election night's provisional count is on the [Interior Ministry's official results site](${url}) and in the mobile app **${RESULTS_APP}**. It is provisional, not the official result.`
           : `**Provisional count:** election night's was the one the Government gave from copies of the polling tables' count sheets ([electoral law, article 98.2](${LOREG})). It is not the official result.`,
-        `**General count:** the provincial electoral boards hold it on the fifth day after the vote, Friday 4 December, and it must finish no later than Monday 7 December ([electoral law, articles 103 and 107](${LOREG})). Once it ends and any claims are resolved, the elected members are proclaimed, and the Central Electoral Board publishes the general and by-constituency results in the BOE within forty days ([article 108](${LOREG})).`,
+        `**When they become official (general count):** the provincial electoral boards hold it on the fifth day after the vote, Friday 4 December, and it must finish no later than Monday 7 December ([electoral law, articles 103 and 107](${LOREG})). Once it ends and any claims are resolved, the elected members are proclaimed, and the Central Electoral Board publishes the general and by-constituency results in the BOE within forty days ([article 108](${LOREG})).`,
         ...townLine,
         url
           ? "**Final official result: pending** the general count."

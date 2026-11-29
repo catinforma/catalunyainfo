@@ -15,7 +15,9 @@ import type { Locale } from "@/lib/i18n/config";
 import { GENCAT_OPEN_DATA_LICENCE, datasetSchema, townPlaceId } from "@/lib/seo/jsonld";
 
 import { INTERIOR_DOWNLOADS } from "./model";
-import { comarcaDescription, comarcaH1, electionDescription, hubMeta, latestDataDate, placeName, type ComarcaGroup } from "./pages";
+import { electionPhase } from "./election-day";
+import { comarcaH1, hubMeta, latestDataDate, placeName, type ComarcaGroup } from "./pages";
+import { comarcaMetaDescription, hubMetaFor, townDescription } from "./results-snippets";
 import { comarcaPath, electionPath, hubPath, type ComarcaLocale } from "./paths";
 import { SNAPSHOT } from "./snapshot";
 import type { Municipality } from "./types";
@@ -36,11 +38,11 @@ function common() {
 }
 
 /** `name` is the page's H1, built with the rest of the page model. */
-export function electionDataset(m: Municipality, locale: Locale, name: string) {
+export function electionDataset(m: Municipality, locale: Locale, name: string, now: Date = new Date()) {
   return datasetSchema({
     path: electionPath(locale, m.slug),
     name,
-    description: electionDescription(locale, m),
+    description: townDescription(locale, m, electionPhase(now)),
     locale,
     ...common(),
     spatialCoverage: `${placeName(m, locale)}, ${CATALONIA[locale]}`,
@@ -53,12 +55,12 @@ export function electionDataset(m: Municipality, locale: Locale, name: string) {
  * A comarca page tabulates one election, the 2023 local one, from the
  * Generalitat's votes, turnout and calls; nothing from the 29N file.
  */
-export function electionComarcaDataset(g: ComarcaGroup, locale: ComarcaLocale) {
+export function electionComarcaDataset(g: ComarcaGroup, locale: ComarcaLocale, now: Date = new Date()) {
   const { votes, turnout, elections } = SNAPSHOT.sources;
   return datasetSchema({
     path: comarcaPath(locale, g.slug),
     name: comarcaH1(locale, g),
-    description: comarcaDescription(locale, g),
+    description: comarcaMetaDescription(locale, g, electionPhase(now)),
     locale,
     creator: votes.publisher,
     license: GENCAT_OPEN_DATA_LICENCE,
@@ -69,12 +71,12 @@ export function electionComarcaDataset(g: ComarcaGroup, locale: ComarcaLocale) {
   });
 }
 
-export function electionHubDataset(locale: Locale) {
+export function electionHubDataset(locale: Locale, now: Date = new Date()) {
   const meta = hubMeta(locale);
   return datasetSchema({
     path: hubPath(locale),
     name: meta.h1,
-    description: meta.description,
+    description: hubMetaFor(locale, electionPhase(now)).description,
     locale,
     ...common(),
     spatialCoverage: CATALONIA[locale],
