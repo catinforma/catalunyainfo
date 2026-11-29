@@ -413,17 +413,27 @@ test("traditions: official 2027 dates only; no time for Verges or Tarragona, no 
 /* Links in, and the publish route                                            */
 /* -------------------------------------------------------------------------- */
 
-test("the work calendar, the school calendar and the holiday hubs link the page, one sentence each", () => {
+test("the work calendar, the school calendar and the holiday hubs link the page; 29 Nov: the first link on each says just 'Setmana Santa 2027'", () => {
+  // 29 Nov 2026 (audit 28 Nov, action 9): the work calendar's Easter section and the school calendar's Easter
+  // callout open with the short anchor (the head query "setmana santa 2027"); their later sentence stays.
+  const short: Record<Locale, string> = { ca: "Setmana Santa 2027", es: "Semana Santa 2027", en: "Easter 2027" };
   for (const locale of LOCALES) {
     const link = `](${href(locale)})`;
+    const exact = `[${short[locale]}](${href(locale)})`;
     assert.equal(GUIDES.easter2027[locale], href(locale));
     const calendar = JSON.stringify(buildHolidayBody(locale));
-    assert.equal(calendar.split(link).length - 1, 1, `work calendar -> easter ${locale}`);
+    assert.equal(calendar.split(link).length - 1, 2, `work calendar -> easter ${locale}`);
+    assert.ok(calendar.indexOf(exact) >= 0 && calendar.indexOf(exact) === calendar.indexOf(link) - short[locale].length - 1, `work calendar: first link is "${short[locale]}" (${locale})`);
     const school = JSON.stringify(buildSchoolBody(locale));
-    assert.equal(school.split(link).length - 1, 1, `school calendar -> easter ${locale}`);
+    assert.equal(school.split(link).length - 1, 2, `school calendar -> easter ${locale}`);
+    assert.ok(school.indexOf(exact) >= 0 && school.indexOf(exact) === school.indexOf(link) - short[locale].length - 1, `school calendar: first link is "${short[locale]}" (${locale})`);
   }
-  for (const locale of ["ca", "es"] as const) assert.equal(hubCopy(locale).easter.split(`](${href(locale)})`).length - 1, 1, `hub ${locale}`);
+  for (const locale of ["ca", "es"] as const) {
+    assert.equal(hubCopy(locale).easter.split(`](${href(locale)})`).length - 1, 1, `hub ${locale}`);
+    assert.ok(hubCopy(locale).easter.startsWith(`[${short[locale]}](${href(locale)})`), `hub anchor ${locale}`);
+  }
   assert.equal(englishHubCopy().easter.split(`](${href("en")})`).length - 1, 1, "english hub");
+  assert.ok(englishHubCopy().easter.startsWith(`[Easter 2027](${href("en")})`), "english hub anchor");
   for (const file of ["src/components/programmatic/holidays/HubPage.tsx", "src/components/programmatic/holidays/EnglishHubPage.tsx"]) {
     assert.match(readFileSync(new URL(`../${file}`, import.meta.url), "utf8"), /renderInline\(t\.easter\)/, file);
   }

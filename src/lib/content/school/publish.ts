@@ -626,8 +626,10 @@ function christmasSection(year: SchoolYear, locale: Locale): Block[] {
 /**
  * "Vacances de Setmana Santa 2027": the second question, answered under the
  * Christmas box (search: "setmana santa 2027 calendari escolar", position 7.8).
- * No link to the Easter 2027 page here: the days-off section carries the only
- * one (tests/easter-2027.test.ts counts it).
+ * 29 Nov 2026 (audit 28 Nov, action 9; docs/SEO_EXPERIMENTS.md): it also links
+ * the Easter guide with the searched words, "Setmana Santa 2027" (the head
+ * query, 755 impressions at 8.5 on the guide), where the year has a guide; the
+ * days-off section keeps its own sentence (tests/easter-2027.test.ts counts 2).
  */
 function easterCallout(year: SchoolYear, locale: Locale): Block {
   const [from, to] = year.easter;
@@ -636,15 +638,24 @@ function easterCallout(year: SchoolYear, locale: Locale): Block {
   const back = day(firstClassAfter(to), locale);
   const holiday = holidayOn(to);
   const note = holiday ? ` (${holiday.name[locale]})` : "";
+  const guide = EASTER_PAGE[y]?.[locale];
+  const guideLine = guide
+    ? L(
+        locale,
+        ` Quins dies són festius i quins ponts surten, a [Setmana Santa ${y}](${guide}).`,
+        ` Qué días son festivos y qué puentes salen, en [Semana Santa ${y}](${guide}).`,
+        ` Which days are public holidays and the long weekends they make: [Easter ${y}](${guide}).`,
+      )
+    : "";
   return {
     type: "callout",
     tone: "info",
     title: L(locale, `Vacances de Setmana Santa ${y}`, `Vacaciones de Semana Santa ${y} en los colegios de Cataluña`, `Easter school holidays ${y}`),
     text: L(
       locale,
-      `Del **${day(from, locale)}** al **${day(to, locale)}**${note}, tots dos inclosos. L'últim dia de classe és el ${last} i es torna a classe el **${back}**.`,
-      `Del **${day(from, locale)}** al **${day(to, locale)}**${note}, ambos incluidos. El último día de clase es el ${last} y se vuelve a clase el **${back}**.`,
-      `From **${day(from, locale)}** to **${day(to, locale)}**${note}, both included. The last day of class is ${last} and classes restart on **${back}**.`,
+      `Del **${day(from, locale)}** al **${day(to, locale)}**${note}, tots dos inclosos. L'últim dia de classe és el ${last} i es torna a classe el **${back}**.${guideLine}`,
+      `Del **${day(from, locale)}** al **${day(to, locale)}**${note}, ambos incluidos. El último día de clase es el ${last} y se vuelve a clase el **${back}**.${guideLine}`,
+      `From **${day(from, locale)}** to **${day(to, locale)}**${note}, both included. The last day of class is ${last} and classes restart on **${back}**.${guideLine}`,
     ),
   };
 }

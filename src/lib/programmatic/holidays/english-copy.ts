@@ -476,7 +476,7 @@ export function englishHubCopy() {
     },
     editions: `The Catalan and Spanish editions cover all ${SNAPSHOT.municipalities.length} towns with local holidays in ${YEAR}, with a table for each comarca:`,
     next: `The local holidays for ${NEXT} have not been published yet; the order for ${YEAR} appeared in the DOGC on 17 December 2025.${councilLine(towns)}`,
-    easter: `Which days are public holidays over Easter 2027, the school Easter break and the local holidays next to it: [Easter 2027 in Catalonia](${GUIDES.easter2027.en}).`,
+    easter: `[Easter 2027](${GUIDES.easter2027.en}) in Catalonia: which days are public holidays, the school Easter break and the local holidays next to it.`,
     bridges: bridgesLine("en"),
     datesTitle: "Is it a public holiday on…?",
     guidesTitle: "More on public holidays",
