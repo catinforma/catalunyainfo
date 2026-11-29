@@ -16703,3 +16703,11 @@ Shops: the stored strings keep polling day for Sunday 29 Nov itself (they name i
 **Go-live.** Publish `?only=strikes` (Catalan hub, Renfe guide, Spain calendar). IndexNow: `/ca/guies/vaga-avui-catalunya/ /es/guias/huelga-hoy-cataluna/ /en/guides/strike-barcelona-catalonia-today/ /ca/guies/vagues-espanya/ /es/guias/huelgas-espana/ /en/guides/strikes-spain/`.
 
 **Outcome:** _pending_
+
+## 2026-11-29 — Audit tooling v2 and the owner's three skills v2 (worker 16A, ci-analitica) — tooling only, no page change, no deploy needed
+
+**Changed.** `scripts/analyze_gsc.py`: page-level inputs (`--pages-current/--pages-previous`) for hub share, low CTR and decay; coverage of each file against `--totals` (warning < 80%); #fragments merged inside the script (impression-weighted position); ca/es/en versions no longer counted as cannibalisation; "caducat" rows (past dates, `config/esdeveniments.txt`) moved out of striking distance / low CTR; previous period < 25% of current clicks flags decay as unreliable; 7-day non-peak median as a fast signal; 28-day window column from this log (`scripts/seo_window.py`). `scripts/export_audit_data.py` also writes `-gsc-pagines-actual/-anterior.csv`. New `scripts/date_guards.py` (guards expiring in N days) and `scripts/adsense_trend.py` (RPM by day/URL, sustained page-CTR rise alert). Stdlib unit tests: `python3 -I -m unittest discover -s scripts/tests`. Skills v2 in `docs/skills/`.
+
+**Baseline.** Re-run on the 28 Nov exports: hub share 32.1% by page (22.0% by query+page); coverage query+page 17.1%, page 100.3%; base 945/day, fast signal 589/day.
+
+**Outcome:** n/a (tooling)

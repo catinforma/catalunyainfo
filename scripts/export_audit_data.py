@@ -3,11 +3,15 @@
 
 Writes to informes/dades/ (gitignored):
   <D>-gsc-actual.csv, <D>-gsc-anterior.csv  query,page,clicks,impressions,position (28 d each, paginated)
-  <D>-gsc-totals.csv                         period,clicks,impressions (no dimensions: includes anonymised queries)
+  <D>-gsc-pagines-actual.csv, -anterior.csv  page,clicks,impressions,position (dimension page only: ~100% of clicks,
+                                             because anonymised queries still count on their page)
+  <D>-gsc-totals.csv                         period,start,end,clicks_total,impressions_total,clicks_in_csv,rows,
+                                             clicks_in_pages_csv,page_rows (no dimensions: includes anonymised queries)
   <D>-ga4-organic.csv                        date,sessions (Organic Search, last 56 complete days)
 <D> = today. Current period = the 28 days ending 3 days ago; previous = the 28 days before.
+URLs are written as Search Console returns them (with #fragments); analyze_gsc.py merges those.
 
-Run with the GSC venv python:
+Run with the GSC venv python, then feed every file to analyze_gsc.py (see its docstring):
   ~/.local/share/pipx/venvs/mcp-search-console/bin/python scripts/export_audit_data.py
 """
 import csv
@@ -22,10 +26,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "informes", "dades")
 
 
-def gsc_rows(svc, start, end):
+def gsc_rows(svc, start, end, dims=("query", "page")):
     rows, start_row = [], 0
     while True:
-        body = {"startDate": str(start), "endDate": str(end), "dimensions": ["query", "page"],
+        body = {"startDate": str(start), "endDate": str(end), "dimensions": list(dims),
                 "rowLimit": 25000, "startRow": start_row, "type": "web", "dataState": "final"}
         batch = svc.searchanalytics().query(siteUrl=SITE, body=body).execute().get("rows", [])
         rows += batch
@@ -57,14 +61,23 @@ def main():
             w.writerow(["query", "page", "clicks", "impressions", "position"])
             for r in rows:
                 w.writerow([r["keys"][0], r["keys"][1], r["clicks"], r["impressions"], round(r["position"], 2)])
+        pages = gsc_rows(svc, s, e, ("page",))
+        with open(os.path.join(OUT, f"{today}-gsc-pagines-{name}.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["page", "clicks", "impressions", "position"])
+            for r in pages:
+                w.writerow([r["keys"][0], r["clicks"], r["impressions"], round(r["position"], 2)])
         c, i = gsc_total(svc, s, e)
         csv_clicks = sum(r["clicks"] for r in rows)
-        totals.append([name, s, e, c, i, csv_clicks, len(rows)])
-        print(f"{name} {s}..{e}: {len(rows)} rows, csv clicks {csv_clicks:.0f} / total {c:.0f} "
-              f"({csv_clicks / c * 100 if c else 0:.1f}%), impressions total {i:.0f}")
+        page_clicks = sum(r["clicks"] for r in pages)
+        totals.append([name, s, e, c, i, csv_clicks, len(rows), page_clicks, len(pages)])
+        print(f"{name} {s}..{e}: total clicks {c:.0f}, impressions {i:.0f}; "
+              f"query+page {len(rows)} rows = {csv_clicks / c * 100 if c else 0:.1f}% of clicks; "
+              f"page {len(pages)} rows = {page_clicks / c * 100 if c else 0:.1f}%")
     with open(os.path.join(OUT, f"{today}-gsc-totals.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["period", "start", "end", "clicks_total", "impressions_total", "clicks_in_csv", "rows"])
+        w.writerow(["period", "start", "end", "clicks_total", "impressions_total", "clicks_in_csv", "rows",
+                    "clicks_in_pages_csv", "page_rows"])
         w.writerows(totals)
 
     ga_end = today - dt.timedelta(days=1)
