@@ -16670,3 +16670,17 @@ Shops: the stored strings keep polling day for Sunday 29 Nov itself (they name i
 **Review 2026-12-27**: Search Console Discover report (calculators, home), `snapshot.py families 28` against the baseline, URL Inspection of `/es/calculadoras/sueldo-neto/` (og:image crawled, WebPage author detected) and of one holiday town (sitemap lastmod = 2026-10-30).
 
 **Outcome:** _pending_
+
+## 2026-11-29 — Strikes re-read the day after SMU's first phase (worker 15B, ci-fonts; ca/es/en; body only, no title/description/H1/lead change) (review 2026-12-27)
+
+**URLs:** `/ca/guies/vaga-avui-catalunya/`, `/es/guias/huelga-hoy-cataluna/`, `/en/guides/strike-barcelona-catalonia-today/`; `/ca/guies/vagues-espanya/`, `/es/guias/huelgas-espana/`, `/en/guides/strikes-spain/`.
+
+**Changed.** Catalan hub: `STRIKES_AS_OF` and `STRIKES_VERIFIED` → 2026-11-29, so the Sindicato Médicos Unidos strike (ICS/SISCAT, 16 Nov to 08:00 on 28 Nov) renders under "Vagues anteriors"; new fact on its entry: later phases need at least ten calendar days' notice (SMU notice PDF: «La fecha de inicio y la duración de cada fase posterior se comunicarán [...] con una antelación mínima de diez días naturales») and none was announced on 29 Nov (documentation page). Metges de Catalunya's indefinite strike: "where it stands" moved to 29 Nov (news list newest 26 Nov, no suspension). Spain calendar: Outsmart (Barajas SATE) now cites the Ministry's new resolution nº 57 (signed 27 Nov: «el 50% de la plantilla programada diaria para el mantenimiento del SATE», «entrará en vigor el 1 de diciembre de 2026 y estará vigente hasta el día 31 de enero de 2027»), `msValidUntil` → 2027-01-31; SMU `hours` gained the same ten-day sentence. `STRIKES_SPAIN_AS_OF` stays 2026-11-27 (ELA's Osakidetza note behind an Anubis bot check again, so `STRIKES_SPAIN_VERIFIED` stays 26 Nov and the test allows one day). `tests/strikes-merged.test.ts`: the pinned `STRIKES_AS_OF <= "2026-11-28"` became `< "2026-12-07"` (its intent: the "week after" day is after the as-of day).
+
+**Sources read 29 Nov 2026, 01:45-02:15 CET (curl + grep / pdftotext):** SMU notice PDF, documentation page, home, huelgamedica.es home and feed (newest 26 Nov); Metges de Catalunya news list, home, 26 Nov and 28 Oct items; Treball's list (newest 23/11/2026); DOGC `summaryLastPublishedDOGC` (núm. 9804, 27 Nov); Rodalies (newest 18/11/2026); TMB; Ministry rail list (newest 12 Nov) and air list; SEMAF; SCF (SCFCOM 42, not a strike); CSIF Madrid 97107 («30 de noviembre de 2026 y 1, 10, 11, 16 y 18 de diciembre de 2026»); Basque list (newest 17 Nov); LAB note; CESM; Correos press room; BOE Orden INT/1239/2026; BOE núm. 295 and 296 summaries (no strike item); USCA. Not read: ELA (bot check). No new strike found for 30 Nov-14 Dec beyond those already listed.
+
+**Follow-ups:** 1 Dec — SAERCO and Groundforce resolutions end 30 Nov («hasta el 30 de noviembre de 2026»): cite the new ones or remove (Spain test fails, Catalan hub's Groundforce line says "vigent fins al 30 de novembre"). 30 Nov — Spain hub week rolls over: re-read and move `STRIKES_SPAIN_AS_OF`. 2 Dec — Osakidetza Mesa Sectorial (9-14 Dec condition). ~9 Dec earliest for any SMU second phase (10-day notice).
+
+**Go-live.** Publish `?only=strikes` (Catalan hub, Renfe guide, Spain calendar). IndexNow: `/ca/guies/vaga-avui-catalunya/ /es/guias/huelga-hoy-cataluna/ /en/guides/strike-barcelona-catalonia-today/ /ca/guies/vagues-espanya/ /es/guias/huelgas-espana/ /en/guides/strikes-spain/`.
+
+**Outcome:** _pending_

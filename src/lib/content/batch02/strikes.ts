@@ -496,8 +496,20 @@ import { STRIKE_TOMORROW_ANCHOR, STRIKE_TOMORROW_ID } from "./strike-tomorrow-li
  * notice PDF «hasta las 08:00 horas del sábado 28 de noviembre de 2026», no call-off. Rodalies (newest alteration 18/11, no strike), TMB (no
  * strike notice), Ministry rail list (newest 12 Nov), SEMAF (newest nº 2026-39), SCF (SCFCOM 41, not a strike): no new call. FGC's home answered
  * 403 (it is a "where to check" link in the table, not a source of any fact).
+ *
+ * 29 Nov 2026 (01:45-02:10 CET, Sunday): re-read the day after the SMU strike's first phase ended (08:00 on 28 Nov). It moves to "past
+ * strikes". SMU: notice PDF «La primera fase se extenderá desde ese momento hasta las 08:00 horas del sábado 28 de noviembre de 2026» and «La
+ * fecha de inicio y la duración de cada fase posterior se comunicarán [...] con una antelación mínima de diez días naturales» (added to its
+ * facts); documentation page: only the notices «Presentado el 4 de noviembre» and the regional orders, no new phase; medicosunidos.es home and
+ * huelgamedica.es (feed newest 26 Nov, an article on on-call hours): no new phase, no call-off. So nothing of SMU before about 9 Dec at the
+ * earliest, and only with a new notice. Metges de Catalunya: news list newest 26 Nov (the parties' answers for the 29-N election; the
+ * mediation proposal); home and the 26 Nov item re-read: no suspension yet, strike goes on ("On és" moved to 29 Nov). Treball's list: newest
+ * entry 23/11/2026 (education), nothing new. DOGC: newest issue still núm. 9804 (27 Nov; summaryLastPublishedDOGC), no weekend issue.
+ * Rodalies (newest alteration 18/11/2026), TMB (no strike notice), Ministry rail list (newest 12 Nov), SEMAF (newest the call-off analysis
+ * nº 2026-39), SCF (newest SCFCOM 42 «Nuevos permisos», not a strike): no new call for 30 Nov-14 Dec. Ministry air list: a new Outsmart
+ * resolution (Barajas, from 1 Dec; Spain calendar only); nothing new for Groundforce at El Prat, whose resolution ends on 30 Nov (re-read 1 Dec).
  */
-export const STRIKES_AS_OF: string = "2026-11-27";
+export const STRIKES_AS_OF: string = "2026-11-29";
 
 /**
  * The day the facts on the page were last read on the sources. Every "fonts
@@ -506,7 +518,7 @@ export const STRIKES_AS_OF: string = "2026-11-27";
  * a re-read must not make the page claim one. Typed as string so a test that
  * compares the two never narrows it to `never`.
  */
-export const STRIKES_VERIFIED: string = "2026-11-27";
+export const STRIKES_VERIFIED: string = "2026-11-29";
 
 /** The date a "checked on" line may claim for a page built as of `asOf`: the last re-read, never later than the as-of day. */
 export function checkedOn(asOf: string, verified: string = STRIKES_VERIFIED): string {
@@ -830,21 +842,21 @@ export const STRIKES: Strike[] = [
       ca: [
         "**Convocatòria:** el sindicat Metges de Catalunya (MC), que la va registrar el 15 de setembre de 2026. Els sindicats mèdics de tot l'Estat havien acordat començar una vaga indefinida el 28 d'octubre, i MC la fa a Catalunya.",
         "**Des de quan:** des de les 8.00 h del dimecres 28 d'octubre de 2026, sense data de final. En paraules del secretari general de MC, Xavier Lleonart, «té data d'inici, però no de final».",
-        `**On és:** el 27 de novembre de 2026 la vaga continuava, sense cap acord amb el Departament de Salut ni data de final a ${link(U.metgesNews, "les notícies de Metges de Catalunya")}. El 26 de novembre, MC va proposar al Govern una mediació especialitzada i, si l'accepta, plantejarà als seus afiliats «la suspensió temporal de la vaga», segons ${link(U.metgesMediation, "la seva notícia d'aquell dia")}.`,
+        `**On és:** el 29 de novembre de 2026 la vaga continuava, sense cap acord amb el Departament de Salut ni data de final a ${link(U.metgesNews, "les notícies de Metges de Catalunya")}. El 26 de novembre, MC va proposar al Govern una mediació especialitzada i, si l'accepta, plantejarà als seus afiliats «la suspensió temporal de la vaga», segons ${link(U.metgesMediation, "la seva notícia d'aquell dia")}.`,
         "**Qui hi està cridat:** el personal facultatiu (metges i altres facultatius, també els residents en formació) dels hospitals, els CAP i la resta de centres de la xarxa sanitària pública SISCAT i de les entitats adscrites al CatSalut o al Departament de Salut.",
         `**Per què:** MC reclama un conveni propi per als metges i que el Departament de Salut negociï amb el sindicat; diu que només hi ha «dues sortides possibles» per a la vaga, una negociació «real i efectiva» amb MC o unes eleccions, segons ${link(U.metgesStrike, "el seu comunicat del 28 d'octubre")}.`,
       ],
       es: [
         "**Convocatoria:** el sindicato Metges de Catalunya (MC), que la registró el 15 de septiembre de 2026. Los sindicatos médicos de toda España habían acordado empezar una huelga indefinida el 28 de octubre, y MC la hace en Cataluña.",
         "**Desde cuándo:** desde las 8.00 h del miércoles 28 de octubre de 2026, sin fecha de final. En palabras del secretario general de MC, Xavier Lleonart, «té data d'inici, però no de final» (tiene fecha de inicio, pero no de final).",
-        `**Cómo está:** el 27 de noviembre de 2026 la huelga seguía, sin ningún acuerdo con el Departament de Salut ni fecha de final en ${link(U.metgesNews, "las noticias de Metges de Catalunya")}. El 26 de noviembre, MC propuso al Govern una mediación especializada y, si la acepta, planteará a sus afiliados «la suspensió temporal de la vaga» (la suspensión temporal de la huelga), según ${link(U.metgesMediation, "su noticia de ese día")}.`,
+        `**Cómo está:** el 29 de noviembre de 2026 la huelga seguía, sin ningún acuerdo con el Departament de Salut ni fecha de final en ${link(U.metgesNews, "las noticias de Metges de Catalunya")}. El 26 de noviembre, MC propuso al Govern una mediación especializada y, si la acepta, planteará a sus afiliados «la suspensió temporal de la vaga» (la suspensión temporal de la huelga), según ${link(U.metgesMediation, "su noticia de ese día")}.`,
         "**A quién llama:** al personal facultativo (médicos y otros facultativos, también los residentes en formación) de los hospitales, los CAP y el resto de centros de la red sanitaria pública SISCAT y de las entidades adscritas al CatSalut o al Departament de Salut.",
         `**Por qué:** MC reclama un convenio propio para los médicos y que el Departament de Salut negocie con el sindicato; dice que solo hay dos salidas posibles para la huelga, una negociación real y efectiva con MC o unas elecciones, según ${link(U.metgesStrike, "su comunicado del 28 de octubre")}.`,
       ],
       en: [
         "**Called by:** the doctors' union Metges de Catalunya (MC), which registered it on 15 September 2026. Doctors' unions across Spain had agreed to start an indefinite strike on 28 October, and MC is holding it in Catalonia.",
         "**Since when:** 08:00 on Wednesday 28 October 2026, with no end date. In the words of MC's general secretary, Xavier Lleonart, it \"té data d'inici, però no de final\" (has a start date but no end date).",
-        `**Where it stands:** on 27 November 2026 the strike was still on, with no agreement with the Health Department and no end date in ${link(U.metgesNews, "Metges de Catalunya's news")}. On 26 November MC proposed a specialist mediation to the Catalan government and, if it accepts, will put "la suspensió temporal de la vaga" (a temporary suspension of the strike) to its members, according to ${link(U.metgesMediation, "its news item that day")}.`,
+        `**Where it stands:** on 29 November 2026 the strike was still on, with no agreement with the Health Department and no end date in ${link(U.metgesNews, "Metges de Catalunya's news")}. On 26 November MC proposed a specialist mediation to the Catalan government and, if it accepts, will put "la suspensió temporal de la vaga" (a temporary suspension of the strike) to its members, according to ${link(U.metgesMediation, "its news item that day")}.`,
         "**Who is called out:** doctors and other medical graduates (residents in training included) at hospitals, primary care centres (CAP) and the other centres of Catalonia's public health network SISCAT and the bodies attached to CatSalut or the Health Department.",
         `**Why:** MC wants a collective agreement of doctors' own and for the Health Department to negotiate with the union; it says there are only two ways out of the strike, real and effective negotiation with MC or elections, according to ${link(U.metgesStrike, "its statement of 28 October")}.`,
       ],
@@ -879,7 +891,7 @@ export const STRIKES: Strike[] = [
     sources: [
       { name: "Ordre EMT/209/2026, de 22 d'octubre: servei essencial d'assistència sanitària dels centres del SISCAT (DOGC núm. 9780, 26/10/2026)", url: U.ordreMetges, publisher: "DOGC" },
       { name: "MC: «Prou d'excuses, Salut pot negociar si vol i fins ara no ha volgut» (28/10/2026)", url: U.metgesStrike, publisher: "Metges de Catalunya" },
-      { name: "Notícies de Metges de Catalunya (consultades el 27/11/2026)", url: U.metgesNews, publisher: "Metges de Catalunya" },
+      { name: "Notícies de Metges de Catalunya (consultades el 29/11/2026)", url: U.metgesNews, publisher: "Metges de Catalunya" },
       { name: "Metges de Catalunya proposa al Govern suspendre la vaga indefinida si accepta una mediació (26/11/2026)", url: U.metgesMediation, publisher: "Metges de Catalunya" },
       { name: "Els sindicats mèdics acorden iniciar la vaga indefinida de facultatius el proper 28 d'octubre (10/09/2026)", url: U.metgesCall, publisher: "Metges de Catalunya" },
     ],
@@ -1149,18 +1161,22 @@ export const STRIKES: Strike[] = [
       ca: [
         `**Convocatòria:** el Sindicato Médicos Unidos (SMU), d'àmbit estatal, en ${link(U.smuNotice, "el seu preavís")}; a Catalunya la va registrar el 5 de novembre de 2026, segons l'ordre de serveis mínims. És una convocatòria diferent de la vaga indefinida de Metges de Catalunya, que també continua.`,
         "**Quan:** des de les 8.00 h del dilluns 16 fins a les 8.00 h del dissabte 28 de novembre, cada dia. El sindicat la planteja com la primera fase d'una vaga indefinida.",
+        // 29 Nov 2026: SMU notice PDF re-read: «La fecha de inicio y la duración de cada fase posterior se comunicarán a la autoridad laboral y a los empleadores afectados con una antelación mínima de diez días naturales»; the documentation page lists only the notices of 4 Nov.
+        `**Després del 28:** segons el preavís, l'inici i la durada de cada fase següent s'han de comunicar amb almenys deu dies naturals d'antelació. El 29 de novembre de 2026 el sindicat no n'havia anunciat cap a ${link(U.smuDocs, "la documentació de la convocatòria")}.`,
         "**Qui hi està cridat:** el personal mèdic, també els residents en formació, dels centres de l'Institut Català de la Salut (hospitals i CAP) i de la resta d'entitats públiques proveïdores del Servei Català de la Salut.",
         `**Manifestació:** el dijous 19 de novembre a les 18.00 h a Barcelona, de la plaça de les Drassanes a la plaça d'Espanya, segons ${link(U.smuMarches, "la llista de manifestacions del sindicat")}.`,
       ],
       es: [
         `**Convocatoria:** el Sindicato Médicos Unidos (SMU), de ámbito estatal, en ${link(U.smuNotice, "su preaviso")}; en Cataluña la registró el 5 de noviembre de 2026, según la orden de servicios mínimos. Es una convocatoria distinta de la huelga indefinida de Metges de Catalunya, que también sigue.`,
         "**Cuándo:** desde las 8.00 h del lunes 16 hasta las 8.00 h del sábado 28 de noviembre, todos los días. El sindicato la plantea como la primera fase de una huelga indefinida.",
+        `**Después del 28:** según el preaviso, el inicio y la duración de cada fase siguiente deben comunicarse con al menos diez días naturales de antelación. El 29 de noviembre de 2026 el sindicato no había anunciado ninguna en ${link(U.smuDocs, "la documentación de la convocatoria")}.`,
         "**A quién llama:** al personal médico, también los residentes en formación, de los centros del Institut Català de la Salut (hospitales y CAP) y del resto de entidades públicas proveedoras del Servei Català de la Salut.",
         `**Manifestación:** el jueves 19 de noviembre a las 18.00 h en Barcelona, de la plaza de las Drassanes a la plaza de España, según ${link(U.smuMarches, "la lista de manifestaciones del sindicato")}.`,
       ],
       en: [
         `**Called by:** Sindicato Médicos Unidos (SMU), a nationwide doctors' union, in ${link(U.smuNotice, "its strike notice")}; in Catalonia it registered the call on 5 November 2026, according to the minimum-services order. It is a different call from Metges de Catalunya's indefinite strike, which also continues.`,
         "**When:** from 08:00 on Monday 16 to 08:00 on Saturday 28 November, every day. The union describes it as the first phase of an open-ended strike.",
+        `**After the 28th:** under the notice, the start and length of each later phase must be announced at least ten calendar days ahead. On 29 November 2026 the union had announced none in ${link(U.smuDocs, "its strike documents")}.`,
         "**Who is called out:** doctors, residents in training included, at the Catalan Health Institute (ICS: hospitals and primary care centres) and the other public providers of the Catalan Health Service.",
         `**March:** on Thursday 19 November at 18:00 in Barcelona, from Plaça de les Drassanes to Plaça d'Espanya, according to ${link(U.smuMarches, "the union's list of marches")}.`,
       ],
@@ -1196,6 +1212,7 @@ export const STRIKES: Strike[] = [
       { name: "Informació de vagues amb serveis mínims: ordre del 13 de novembre de 2026, assistència sanitària de l'ICS i del SISCAT (vaga del Sindicato Médicos Unidos)", url: U.treballMs, publisher: "Departament d'Empresa i Treball" },
       { name: "Comunicación de huelga de ámbito estatal del personal médico del Sistema Nacional de Salud (4 de noviembre de 2026)", url: U.smuNotice, publisher: "Sindicato Médicos Unidos (SMU)" },
       { name: "Manifestaciones del 19 de noviembre de 2026", url: U.smuMarches, publisher: "Sindicato Médicos Unidos (SMU)" },
+      { name: "Documentación de la convocatoria: preavisos y órdenes de servicios mínimos (consultada el 29/11/2026)", url: U.smuDocs, publisher: "Sindicato Médicos Unidos (SMU)" },
     ],
   },
   {

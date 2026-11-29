@@ -291,6 +291,21 @@ import type { SpainNotHappening, SpainOpenStrike, SpainStrike } from "./strikes-
  * ALFERRO (newest 83/2026), CCOO rail (no call). BOE núm. 294 (26 Nov, 285 items): no strike or minimum-services item; BOCM núm. 284 (26 Nov,
  * full issue PDF): none. Not out at read time: BOE of 27 Nov (API 404) and BOCM núm. 285 (403/404). NOT READ: ELA's Osakidetza note (Anubis bot
  * check, by curl and WebFetch), so STRIKES_SPAIN_VERIFIED stays 26 Nov; LAB's note, read today, carries the same sentence.
+ *
+ * 29 Nov 2026 (01:45-02:15 CET, Sunday): re-read the day after the SMU strike's first phase. SMU and Correos (last days 28 and 27 Nov) are past.
+ * CHANGED: Ministry air list, new item: «Se publica la Resolución de Servicios Mínimos para la huelga convocada en OUTSMART ASSISTANCE S.L
+ * [...] los efectos de la resolución serán del 1 de diciembre de 2026 hasta el 31 de enero de 2027»; the PDF (nº 57, signed 27/11/2026 01:06
+ * PM): «el 50% de la plantilla programada diaria para el mantenimiento del SATE», «Esta resolución entrará en vigor el 1 de diciembre de 2026 y
+ * estará vigente hasta el día 31 de enero de 2027»: Outsmart's entry cites it and runs to 31 Jan. SAERCO and Groundforce: no new resolution on
+ * the list (both «hasta el 30 de noviembre de 2026»): re-read on 1 Dec. SMU: notice PDF («hasta las 08:00 horas del sábado 28 de noviembre de
+ * 2026»; later phases «con una antelación mínima de diez días naturales», added to `hours`), documentation page (notices of 4 Nov only),
+ * huelgamedica.es (feed newest 26 Nov): no new phase, no call-off. Correos: Orden INT/1239/2026 unchanged; press room has nothing on a new
+ * strike. CSIF Madrid: call page 97107 unchanged («30 de noviembre de 2026 y 1, 10, 11, 16 y 18 de diciembre de 2026», 9:00-11:00 and
+ * 17:00-19:00). Basque list: newest still the two care-home orders of 17 Nov; LAB note unchanged (2 Dec condition for 9-14 Dec). ELA's note:
+ * Anubis bot check again (curl and WebFetch), NOT READ, so STRIKES_SPAIN_VERIFIED stays 26 Nov and STRIKES_SPAIN_AS_OF stays 27 Nov (a test
+ * allows one day between them); the content changes below carry their own 29 Nov read date. CESM: newest items still 9-13 Nov. SEMAF, SCF (SCFCOM 42 «Nuevos
+ * permisos»), rail list (newest 12 Nov): no new call. BOE núm. 295 (27 Nov, 227 items) and 296 (28 Nov, 328 items): no strike or
+ * minimum-services item. BOCM of 28 Nov: home read, issue not searched.
  */
 export const STRIKES_SPAIN_AS_OF: string = "2026-11-27";
 
@@ -443,6 +458,8 @@ export const SPAIN_URLS = {
   saercoResolution: `${CDN}/aereo/huelga-servicios-minimos/51_26-10-01--resolucion-huelga-saerco_vi.pdf`,
   groundforceResolution: STRIKE_URLS.groundforce,
   outsmartResolution: `${CDN}/aereo/huelga-servicios-minimos/48_26-10-01---resolucion-outsmart--sate-mad_vi.pdf`,
+  // 29 Nov 2026: new on the Ministry's air list, in force 1 Dec 2026 to 31 Jan 2027.
+  outsmartResolutionDec: `${CDN}/aereo/huelga-servicios-minimos/57_26-12-01---resolucion-outsmart--sate-mad_vi.pdf`,
   /**
    * Ministry of Transport, resolution signed 24 Nov 2026 20:45 (read 25 Nov 2026, ~10:10 CET; HTTP 200, on the air list that morning): «El Comité de Empresa de
    * SERVEO FACILITY MANAGEMENT, S.A.U. […] ha convocado una huelga de carácter indefinido, que comenzará el día 25 de noviembre de 2026, a las 23:00 horas,
@@ -801,9 +818,9 @@ const SPAIN_STRIKES_ALL: SpainStrike[] = [
       en: "Doctors, residents in training (MIR) included, at the public health centres of every region's health service and those run by INGESA in Ceuta and Melilla.",
     },
     hours: {
-      ca: "Des de les 8.00 h del dilluns 16 fins a les 8.00 h del dissabte 28 de novembre (a Canàries, hora local), cada dia: és la primera fase d'una vaga indefinida, amb aturada total excepte els serveis mínims.",
-      es: "Desde las 8.00 h del lunes 16 hasta las 8.00 h del sábado 28 de noviembre (en Canarias, hora local), todos los días: es la primera fase de una huelga indefinida, con cese total de la actividad salvo los servicios mínimos.",
-      en: "From 08:00 on Monday 16 to 08:00 on Saturday 28 November (local time in the Canaries), every day: it is the first phase of an open-ended strike, a full stoppage except for minimum services.",
+      ca: "Des de les 8.00 h del dilluns 16 fins a les 8.00 h del dissabte 28 de novembre (a Canàries, hora local), cada dia: és la primera fase d'una vaga indefinida, amb aturada total excepte els serveis mínims. Segons el preavís, l'inici i la durada de cada fase següent s'han de comunicar amb almenys deu dies naturals d'antelació; el 29 de novembre de 2026 el sindicat no n'havia anunciat cap.",
+      es: "Desde las 8.00 h del lunes 16 hasta las 8.00 h del sábado 28 de noviembre (en Canarias, hora local), todos los días: es la primera fase de una huelga indefinida, con cese total de la actividad salvo los servicios mínimos. Según el preaviso, el inicio y la duración de cada fase siguiente deben comunicarse con al menos diez días naturales de antelación; el 29 de noviembre de 2026 el sindicato no había anunciado ninguna.",
+      en: "From 08:00 on Monday 16 to 08:00 on Saturday 28 November (local time in the Canaries), every day: it is the first phase of an open-ended strike, a full stoppage except for minimum services. Under the notice, the start and length of each later phase must be announced at least ten calendar days ahead; on 29 November 2026 the union had announced none.",
     },
     calledBy: {
       ca: `El Sindicato Médicos Unidos (SMU), en ${link(U.smuNotice, "el seu preavís de vaga d'àmbit estatal")}, adreçat al Ministeri de Treball, al de Sanitat i als serveis de salut. Convoca també manifestacions el dijous 19 de novembre a les 18.00 h en una vintena de ciutats, entre les quals Madrid, Barcelona, Sevilla, Bilbao i Palma (${link(U.smuMarches, "llista del sindicat")}). És una convocatòria diferent de la de CESM, que continua ajornada.`,
@@ -1342,7 +1359,8 @@ export const SPAIN_OPEN_STRIKES: SpainOpenStrike[] = [
   },
   {
     id: "huelga-outsmart-barajas",
-    msValidUntil: "2026-11-30",
+    // 29 Nov 2026: a new resolution (nº 57, signed 27 Nov) is in force from 1 Dec 2026 to 31 Jan 2027 (quotes in the 29 Nov note above STRIKES_SPAIN_AS_OF).
+    msValidUntil: "2027-01-31",
     // The resolution's effects start on 1 Oct 2026; the Ministry's list gives no start day for the call itself. Mondays, Thursdays to Sundays only.
     inForceFrom: "2026-10-01",
     weekdays: [1, 4, 5, 6, 0],
@@ -1353,12 +1371,13 @@ export const SPAIN_OPEN_STRIKES: SpainOpenStrike[] = [
       en: "Outsmart: baggage system at Madrid-Barajas",
     },
     text: {
-      ca: `Vaga convocada pel sindicat ASC a Outsmart Assistance S.L.: aturades parcials de 5.00 a 7.00 h i de 13.00 a 15.00 h els dilluns, dijous, divendres, dissabtes i diumenges, que afecten el sistema automatitzat de tractament d'equipatges (SATE) de totes les terminals de l'aeroport Adolfo Suárez Madrid-Barajas. La ${link(U.outsmartResolution, "resolució de serveis mínims")} vigent té efectes de l'1 d'octubre al 30 de novembre de 2026, segons ${link(U.ministryAir, "la llista del Ministeri de Transports")}.`,
-      es: `Huelga convocada por el sindicato ASC en Outsmart Assistance S.L.: paros parciales de 5.00 a 7.00 h y de 13.00 a 15.00 h los lunes, jueves, viernes, sábados y domingos, que afectan al sistema automatizado de tratamiento de equipajes (SATE) de todas las terminales del aeropuerto Adolfo Suárez Madrid-Barajas. La ${link(U.outsmartResolution, "resolución de servicios mínimos")} vigente tiene efectos del 1 de octubre al 30 de noviembre de 2026, según ${link(U.ministryAir, "la lista del Ministerio de Transportes")}.`,
-      en: `A strike called by the ASC union at Outsmart Assistance S.L.: partial stoppages from 05:00 to 07:00 and from 13:00 to 15:00 on Mondays, Thursdays, Fridays, Saturdays and Sundays, affecting the automated baggage handling system (SATE) in every terminal of Adolfo Suárez Madrid-Barajas airport. The ${link(U.outsmartResolution, "minimum-services resolution")} in force runs from 1 October to 30 November 2026, according to ${link(U.ministryAir, "the Ministry of Transport's list")}.`,
+      ca: `Vaga convocada pel sindicat ASC a Outsmart Assistance S.L.: aturades parcials de 5.00 a 7.00 h i de 13.00 a 15.00 h els dilluns, dijous, divendres, dissabtes i diumenges, que afecten el sistema automatitzat de tractament d'equipatges (SATE) de totes les terminals de l'aeroport Adolfo Suárez Madrid-Barajas. La ${link(U.outsmartResolution, "resolució de serveis mínims")} vigent té efectes de l'1 d'octubre al 30 de novembre de 2026, i ${link(U.outsmartResolutionDec, "la següent")}, de l'1 de desembre de 2026 al 31 de gener de 2027, fixa com a serveis mínims el 50% de la plantilla programada diària per al manteniment del SATE, segons ${link(U.ministryAir, "la llista del Ministeri de Transports")}.`,
+      es: `Huelga convocada por el sindicato ASC en Outsmart Assistance S.L.: paros parciales de 5.00 a 7.00 h y de 13.00 a 15.00 h los lunes, jueves, viernes, sábados y domingos, que afectan al sistema automatizado de tratamiento de equipajes (SATE) de todas las terminales del aeropuerto Adolfo Suárez Madrid-Barajas. La ${link(U.outsmartResolution, "resolución de servicios mínimos")} vigente tiene efectos del 1 de octubre al 30 de noviembre de 2026, y ${link(U.outsmartResolutionDec, "la siguiente")}, del 1 de diciembre de 2026 al 31 de enero de 2027, fija como servicios mínimos el 50% de la plantilla programada diaria para el mantenimiento del SATE, según ${link(U.ministryAir, "la lista del Ministerio de Transportes")}.`,
+      en: `A strike called by the ASC union at Outsmart Assistance S.L.: partial stoppages from 05:00 to 07:00 and from 13:00 to 15:00 on Mondays, Thursdays, Fridays, Saturdays and Sundays, affecting the automated baggage handling system (SATE) in every terminal of Adolfo Suárez Madrid-Barajas airport. The ${link(U.outsmartResolution, "minimum-services resolution")} in force runs from 1 October to 30 November 2026, and ${link(U.outsmartResolutionDec, "the next one")}, from 1 December 2026 to 31 January 2027, sets the minimum services at 50% of the daily scheduled staff for maintaining the SATE, according to ${link(U.ministryAir, "the Ministry of Transport's list")}.`,
     },
     sources: [
       { name: "Resolución de servicios mínimos de la huelga en Outsmart Assistance S.L., SATE de Madrid-Barajas (efectos del 1 de octubre al 30 de noviembre de 2026)", url: U.outsmartResolution, publisher: MINISTRY },
+      { name: "Resolución de servicios mínimos de la huelga en Outsmart Assistance S.L., SATE de Madrid-Barajas (del 1 de diciembre de 2026 al 31 de enero de 2027)", url: U.outsmartResolutionDec, publisher: MINISTRY },
       SRC.ministryAir,
     ],
   },
