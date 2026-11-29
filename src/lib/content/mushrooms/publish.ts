@@ -8,7 +8,7 @@ import { relatedBlocks } from "@/lib/content/features/shared";
 import { withReadNext } from "@/lib/content/batch02/shared";
 import { zoneHref, zonesFor } from "@/lib/content/mushroom-zones/registry";
 import { LEVEL_RULE, READ_AT, SOURCE, WINDOW_DAYS, ZONE_READINGS } from "./conditions";
-import { liveDescription, liveSummary, readDate } from "./live-summary";
+import { liveDescription, liveSummary, readDate, seasonStatus } from "./live-summary";
 import { COPY, HERO, LIVE_COPY, SOURCES, ZONES } from "./payload";
 
 /**
@@ -116,6 +116,9 @@ export function buildBody(locale: Locale, heroMediaId?: string): Block[] {
   // below (it replaces the hand-written second intro paragraph). Then the
   // weekly-report line and the "conditions, not mushrooms" caveat.
   blocks.push({ type: "paragraph", text: live.intro, lead: true });
+  // 29 Nov 2026 (audit action 10): the dated end-of-autumn status, from the page's own reading (live-summary.ts).
+  const status = seasonStatus(locale);
+  if (status) blocks.push({ type: "paragraph", text: status });
   copy.intro.forEach((text, index) => {
     if (index !== 1) blocks.push({ type: "paragraph", text });
   });

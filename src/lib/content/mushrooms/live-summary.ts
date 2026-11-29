@@ -93,6 +93,38 @@ function join(items: string[], locale: Locale): string {
   return `${items.slice(0, -1).join(", ")} ${and} ${items[items.length - 1]}`;
 }
 
+/**
+ * 29 Nov 2026 (audit 28 Nov, action 10; docs/SEO_EXPERIMENTS.md): a dated
+ * status line for the end of the autumn, written ONLY from what the page
+ * itself holds. The reading date and the count of zones in the two top bands
+ * come from `conditions.ts`; the October frost is the Pyrenees section's own
+ * XEMA reading (Bonaigua, sub-zero minimums 8-9 and 20-23 Oct 2026, read 26
+ * Oct; payload.ts). It does not say the season is over or that there are no
+ * mushrooms: the rainfall cannot show either, and the line says so. "The
+ * autumn's last stretch" is the calendar (autumn ends 21 December). Shown
+ * only for a 2026 reading from 15 November to 21 December, so a 2027 refresh
+ * or a winter reading drops it by itself. The URL stays the annual hub.
+ */
+export function seasonStatus(locale: Locale, readAt: string = READ_AT, readings: readonly ZoneReading[] = ZONE_READINGS): string | null {
+  const [year, month, day] = readAt.split("-").map(Number) as [number, number, number];
+  const lateAutumn = year === 2026 && ((month === 11 && day >= 15) || (month === 12 && day <= 21));
+  if (!lateAutumn) return null;
+  const n = readings.filter((r) => r.level === "very" || r.level === "favourable").length;
+  const total = readings.length;
+  const [, , d] = readAt.split("-");
+  const date = locale === "en" ? `${Number(d)} ${MONTHS.en[month - 1]} ${year}` : `${Number(d)} ${MONTHS[locale][month - 1]} de ${year}`;
+  if (locale === "ca") {
+    const rain = n > 0 ? `encara situa **${n} de les ${total} zones** en condicions favorables o molt favorables` : `ja no situa cap de les ${total} zones en condicions favorables`;
+    return `**Estat de la temporada ${caAl(date)} (última lectura del Meteocat):** la tardor entra en el tram final, però la pluja dels últims ${WINDOW_DAYS} dies ${rain}. Aquest mapa només mesura pluja: no diu res del fred, i a cota alta ja glaçava a l'octubre (mínimes sota zero a la Bonaigua). Aquesta pàgina és la mateixa cada temporada.`;
+  }
+  if (locale === "es") {
+    const rain = n > 0 ? `todavía sitúa **${n} de las ${total} zonas** en condiciones favorables o muy favorables` : `ya no sitúa ninguna de las ${total} zonas en condiciones favorables`;
+    return `**Estado de la temporada al ${date} (última lectura de Meteocat):** el otoño entra en su tramo final, pero la lluvia de los últimos ${WINDOW_DAYS} días ${rain}. Este mapa solo mide lluvia: no dice nada del frío, y en cota alta ya helaba en octubre (mínimas bajo cero en la Bonaigua). Esta página es la misma cada temporada.`;
+  }
+  const rain = n > 0 ? `still puts **${n} of the ${total} areas** at favourable or very favourable` : `no longer puts any of the ${total} areas at favourable`;
+  return `**Season status on ${date} (latest Meteocat reading):** autumn is in its last stretch, but rain over the last ${WINDOW_DAYS} days ${rain}. This map measures rain only: it says nothing about the cold, and at altitude it was already freezing in October (sub-zero minimums at Bonaigua). This page stays the same from one season to the next.`;
+}
+
 /** Zones ordered by band, then by rainfall: the order every sentence uses. */
 export function ranked(): ZoneReading[] {
   return [...ZONE_READINGS].sort((a, b) => RANK[a.level] - RANK[b.level] || b.mm - a.mm);

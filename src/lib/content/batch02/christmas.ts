@@ -411,6 +411,20 @@ function countSentence(locale: Locale): string {
   }[locale];
 }
 
+/**
+ * 29 Nov 2026 (audit 28 Nov, "Fusions": no merge in season; docs/SEO_EXPERIMENTS.md):
+ * "fires de nadal catalunya 2026" is split between this guide and the fairs hub,
+ * so a prominent line right under the lead sends the list query to the hub, in
+ * the audit's words. The count is the hub's own (FAMILY.fairs). No title change.
+ */
+export function hubLine(locale: Locale): string {
+  return {
+    ca: `**[Totes les fires de Nadal 2026 per municipi](${fairsHubPath("ca")})**: les ${FAMILY.fairs} que tenen data oficial, ordenades per dia i amb el lloc de cadascuna.`,
+    es: `**[Todas las ferias de Navidad 2026 por municipio](${fairsHubPath("es")})**: las ${FAMILY.fairs} que tienen fecha oficial, ordenadas por día y con el lugar de cada una.`,
+    en: `**[All 2026 Christmas fairs by town](${fairsHubPath("en")})**: the ${FAMILY.fairs} with an official date, in date order and with each one's venue.`,
+  }[locale];
+}
+
 /** The fairs on the December bridge and on La Marató's weekend, with both pages linked. */
 function busyWeekends(locale: Locale): string {
   return {
@@ -426,6 +440,7 @@ function body(locale: Locale) {
       lead(
         `${countSentence("ca")} La **Fira de Santa Llúcia 2026** de Barcelona es fa **${slRange("ca")}, ${hoursText(SL_HOURS, "ca")}**, davant de la Catedral, segons ${SL_SOURCE.ca}. La de la **Sagrada Família** va ${sfRange("ca")}, segons ${SF_SOURCE.ca}. Entre les altres, la **Fira de l'Avet d'Espinelves** va del 28 de novembre al 8 de desembre de 2026.`,
       ),
+      ...paras(hubLine("ca")),
       callout(
         "info",
         "Com llegir aquesta pàgina",
@@ -512,6 +527,7 @@ function body(locale: Locale) {
       lead(
         `${countSentence("es")} La **Fira de Santa Llúcia 2026** de Barcelona se celebra **${slRange("es")}, ${hoursText(SL_HOURS, "es")}**, frente a la Catedral, según ${SL_SOURCE.es}. La de la **Sagrada Família** va ${sfRange("es")}, según ${SF_SOURCE.es}. Entre las demás, la **Fira de l'Avet de Espinelves** va del 28 de noviembre al 8 de diciembre de 2026.`,
       ),
+      ...paras(hubLine("es")),
       callout(
         "info",
         "Cómo leer esta página",
@@ -597,6 +613,7 @@ function body(locale: Locale) {
     lead(
       `Barcelona's Christmas market is the **Fira de Santa Llúcia**, in front of the Cathedral, and **the 2026 fair runs from ${slRange("en")}, ${hoursText(SL_HOURS, "en")}**, according to ${SL_SOURCE.en}. The city's second fair, at the **Sagrada Família**, runs from ${sfRange("en")}, according to ${SF_SOURCE.en}. Elsewhere in Catalonia, the **Espinelves Fir Tree Fair** runs from 28 November to 8 December 2026, and Barcelona is this year's **European Capital of Christmas**, according to the City Council.`,
     ),
+    ...paras(hubLine("en")),
     callout(
       "info",
       "How to read this page",
