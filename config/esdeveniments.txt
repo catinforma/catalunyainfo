@@ -1,0 +1,17 @@
+# Esdeveniments acabats per a scripts/analyze_gsc.py (--events). Format: AAAA-MM-DD|terme
+# Una consulta o URL que contingui el terme (sense accents, en minúscules, paraula sencera)
+# es marca "caducat" a partir de l'endemà de la data: no se'n fan accions, només fusions/301.
+# Les dates escrites a la consulta ("vaga 26 de novembre", "huelga 17N") ja es detecten soles:
+# aquí només hi van els esdeveniments que es cerquen sense data.
+# Eleccions generals del 29 de novembre de 2026 (29N)
+2026-11-29|2026 spain general election
+2026-11-29|spain general election 2026
+2026-11-29|general election 2026
+2026-11-29|elecciones generales 2026
+2026-11-29|eleccions generals 2026
+2026-11-29|como votar
+2026-11-29|com votar
+2026-11-29|how to vote
+# Castanyada i Tots Sants 2026
+2026-11-01|castanyada 2026
+2026-11-01|tots sants 2026
