@@ -3,8 +3,10 @@ import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { PageByline } from "@/components/PageByline";
 import { IntentLink } from "@/components/nav/IntentLink";
 import { ShareBar } from "@/components/share/ShareBar";
+import { TopicPhoto } from "@/components/TopicPhoto";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getMessages } from "@/lib/i18n";
@@ -74,6 +76,8 @@ export function CalculatorsHubRoute({ locale }: { locale: CalcLocale }) {
             <Breadcrumbs items={crumbs} locale={locale} />
             <h1 className="ci-measure">{c.h1}</h1>
             <p className="ci-measure mt-4 text-lg text-[var(--color-ink-soft)]">{c.lead}</p>
+            {/* The hub tracks no review day of its own (each tool prints its own): the name alone. */}
+            <PageByline locale={locale} path={calculatorsHubPath(locale)} name={c.h1} />
           </div>
         </header>
 
@@ -122,6 +126,7 @@ export function CalculatorsHubRoute({ locale }: { locale: CalcLocale }) {
             </p>
           </section>
 
+          <TopicPhoto path={calculatorsHubPath(locale)} locale={locale} />
           <ShareBar locale={locale} path={calculatorsHubPath(locale)} title={c.h1} contentType="calculators_hub" variant="full" />
         </div>
       </main>

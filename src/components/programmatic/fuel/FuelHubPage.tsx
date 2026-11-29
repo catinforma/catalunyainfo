@@ -2,7 +2,9 @@ import { AdSlot } from "@/components/AdSlot";
 import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
+import { PageByline } from "@/components/PageByline";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
+import { TopicPhoto } from "@/components/TopicPhoto";
 import { getMessages } from "@/lib/i18n";
 import { areaSummary, type AreaPrice, type AreaSummary } from "@/lib/programmatic/fuel/areas";
 import { GEOPORTAL_HOME, areaLabels, hubLead, hubMeta, liveLabels, placeName, readLine, sectionTitles } from "@/lib/programmatic/fuel/copy";
@@ -129,6 +131,7 @@ export function FuelHubPage({ locale, prices = null, now }: { locale: FuelHubLoc
               <time dateTime={STATIONS.readOn}>{readLine(STATIONS.readOn, locale)}</time>
             </span>
           </div>
+          <PageByline locale={locale} path={crumbPath(hubCrumbs(locale))} name={meta.h1} />
           <ShareBar locale={locale} path={crumbPath(hubCrumbs(locale))} title={meta.h1} contentType="fuel_hub" />
         </div>
       </header>
@@ -204,6 +207,7 @@ export function FuelHubPage({ locale, prices = null, now }: { locale: FuelHubLoc
 
         <DriverGuides locale={locale} />
         <Sources locale={locale} />
+        <TopicPhoto path={crumbPath(hubCrumbs(locale))} locale={locale} />
         <ShareBar locale={locale} path={crumbPath(hubCrumbs(locale))} title={meta.h1} contentType="fuel_hub" variant="full" />
       </div>
     </article>

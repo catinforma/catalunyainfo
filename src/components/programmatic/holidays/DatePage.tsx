@@ -5,6 +5,7 @@ import { CalculatorLine } from "@/components/CalculatorLine";
 import { ContinueReading } from "@/components/ContinueReading";
 import { ElectionLine } from "@/components/ElectionLine";
 import { NextStep } from "@/components/NextStep";
+import { PageByline } from "@/components/PageByline";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { dateCalculatorLine } from "@/lib/engagement/calculator-line";
@@ -12,15 +13,13 @@ import { dateOnward } from "@/lib/engagement/continue-templates";
 import { dateElectionLine } from "@/lib/engagement/election-line";
 import { holidayDateNextStep } from "@/lib/engagement/next-step";
 import { getMessages } from "@/lib/i18n";
-import { BOE_2027 } from "@/lib/programmatic/holidays/boe-2027";
 import { DATE_UI, dateQuestion } from "@/lib/programmatic/holidays/copy";
-import { SNAPSHOT } from "@/lib/programmatic/holidays/data";
 import { dateContent } from "@/lib/programmatic/holidays/dates";
 import { isTranche4 } from "@/lib/programmatic/holidays/dates-2027";
 import { hasEnglishPage } from "@/lib/programmatic/holidays/english";
 import { longDate, type DateLocale } from "@/lib/programmatic/holidays/format";
 import { esName } from "@/lib/programmatic/holidays/names";
-import { datePath, hubPath, municipalityPath, sameDayIn2026, sameDayIn2027, type DatePage as DatePageIso } from "@/lib/programmatic/holidays/paths";
+import { datePageDataDate, datePath, hubPath, municipalityPath, sameDayIn2026, sameDayIn2027, type DatePage as DatePageIso } from "@/lib/programmatic/holidays/paths";
 import { restOfSpainLabel } from "@/lib/programmatic/spain-2027/day-copy";
 import { restOfSpainLabelIntl } from "@/lib/programmatic/spain-2027/day-copy-intl";
 import { hasDayPage } from "@/lib/programmatic/spain-2027/days";
@@ -90,6 +89,7 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
         <div className="ci-shell py-5 md:py-8 lg:py-12">
           <Breadcrumbs items={dateCrumbs(iso, locale)} locale={locale} />
           <h1 className="ci-measure">{dateQuestion(iso, locale)}</h1>
+          <PageByline locale={locale} path={crumbPath(dateCrumbs(iso, locale))} name={dateQuestion(iso, locale)} reviewedOn={datePageDataDate(iso)} />
           <ShareBar locale={locale} path={crumbPath(dateCrumbs(iso, locale))} title={dateQuestion(iso, locale)} contentType="holidays_date" />
         </div>
       </header>
@@ -219,7 +219,7 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
           locale={locale}
           title={ui.sourcesTitle}
           extra={content.extraSources ?? []}
-          readOn={tranche4 ? [SNAPSHOT.readOn, BOE_2027.readOn].sort().at(-1) : undefined}
+          readOn={datePageDataDate(iso)}
         />
         <ShareBar locale={locale} path={crumbPath(dateCrumbs(iso, locale))} title={dateQuestion(iso, locale)} contentType="holidays_date" variant="full" />
       </div>

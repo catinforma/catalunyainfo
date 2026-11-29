@@ -8,7 +8,7 @@ import { YEAR as PLANNER_YEAR } from "@/lib/content/holidays/payload";
 import { BOE_2027 } from "@/lib/programmatic/holidays/boe-2027";
 import type { CouncilSource } from "@/lib/programmatic/holidays/copy";
 import type { Town2027Line } from "@/lib/programmatic/holidays/first-screen";
-import { DATE_PAGES, datePath } from "@/lib/programmatic/holidays/paths";
+import { DATE_PAGES, datePath, holidayDataDate } from "@/lib/programmatic/holidays/paths";
 import { dateQuestion } from "@/lib/programmatic/holidays/question";
 import { SNAPSHOT, type HolidayRow } from "@/lib/programmatic/holidays/data";
 import { dayMonth, dayMonthYear, weekdayName, type DateLocale } from "@/lib/programmatic/holidays/format";
@@ -298,14 +298,14 @@ export function Sources({
   locale,
   title,
   extra = [],
-  readOn = SNAPSHOT.readOn,
+  readOn = holidayDataDate(),
 }: {
   keys: readonly SourceKey[];
   locale: DateLocale;
   title: string;
   /** Sources outside the snapshot, listed last: the council's page for next year's days. */
   extra?: readonly { name: string; ref: string; url: string }[];
-  /** When the newest of these sources was read; the snapshot's date unless a page reads one after it (the 2027 BOE list). */
+  /** When the newest of these sources was read: the family's data date (paths.ts, the same as the Dataset's dateModified and the sitemap's lastmod) unless the page reads one after it. */
   readOn?: string;
 }) {
   const read = dayMonthYear(readOn, locale);

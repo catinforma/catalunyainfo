@@ -1,4 +1,5 @@
 import { AdSlot } from "@/components/AdSlot";
+import { PageByline } from "@/components/PageByline";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -365,6 +366,7 @@ export function NetSalaryRoute({ locale }: { locale: NetLocale }) {
               <Breadcrumbs items={crumbs} locale={locale} />
               <h1 className="ci-measure">{meta.h1}</h1>
               <p className="ci-measure mt-4 text-lg text-[var(--color-ink-soft)]">{lead}</p>
+              <PageByline locale={locale} path={crumbPath(crumbs)} name={meta.h1} reviewedOn={SALARY_RULES_AS_OF} />
             </div>
           </header>
 

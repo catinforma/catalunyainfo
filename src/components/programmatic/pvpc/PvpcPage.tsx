@@ -2,9 +2,11 @@ import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { PageByline } from "@/components/PageByline";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
+import { TopicPhoto } from "@/components/TopicPhoto";
 import { renderInline } from "@/lib/content/inline";
 import { bonoSocialPath } from "@/lib/programmatic/bono-social/copy";
 import { butanePath } from "@/lib/programmatic/butane/paths";
@@ -269,6 +271,7 @@ export function PvpcArticle({ locale, which, view }: { locale: Locale; which: Pv
                 ) : null}
               </div>
               {view.source === "snapshot" && view.fetchedAt && which === "today" ? <p className="ci-measure mt-2 text-sm">{snapshotNote(view.fetchedAt, locale)}</p> : null}
+              <PageByline locale={locale} path={crumbPath(trail)} name={h1} />
               <ShareBar locale={locale} path={crumbPath(trail)} title={h1} contentType="pvpc" />
             </div>
           </header>
@@ -342,6 +345,7 @@ export function PvpcArticle({ locale, which, view }: { locale: Locale; which: Pv
               <LinkList title={w.related} id="ci-pvpc-related" links={relatedLinks(locale, which)} />
 
               <Sources title={w.sourcesTitle} note={w.sourcesNote} items={sources(locale)} locale={locale} />
+              <TopicPhoto path={crumbPath(trail)} locale={locale} />
             </div>
             <ShareBar locale={locale} path={crumbPath(trail)} title={h1} contentType="pvpc" variant="full" />
           </div>

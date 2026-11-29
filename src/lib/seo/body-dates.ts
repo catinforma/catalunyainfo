@@ -100,13 +100,22 @@ export function latestDate(...dates: ReadonlyArray<Date | string | null | undefi
  * A family's sitemap entries with `lastModified` raised to its body date (and
  * to `floor`, when given: the start of an election-day phase, say). An entry
  * already newer keeps its own date.
+ *
+ * `dataOnly`: the family's pages are views of one dataset and each states that
+ * data's date on the page and in its markup (the holidays' Dataset
+ * `dateModified` and "Dades llegides el..." line, the fairs' checked day). A
+ * template change is not a change to those figures, and a lastmod newer than
+ * the dateModified the page declares contradicts it: the 28 Nov 2026 audit
+ * found 1,572 such URLs stamped with the deploy (27 Nov 08:16) while their
+ * Dataset said 30 Oct. Their entries keep the data date their own sitemap
+ * function gives; the floor still applies.
  */
 export function dated(
   key: string,
   entries: MetadataRoute.Sitemap,
-  { floor = null, file = FILE }: { floor?: Date | null; file?: BodyDatesFile } = {},
+  { floor = null, file = FILE, dataOnly = false }: { floor?: Date | null; file?: BodyDatesFile; dataOnly?: boolean } = {},
 ): MetadataRoute.Sitemap {
-  const body = bodyDate(key, file);
+  const body = dataOnly ? null : bodyDate(key, file);
   return entries.map((entry) => {
     const lastModified = latestDate(entry.lastModified, body, floor);
     return lastModified ? { ...entry, lastModified } : entry;

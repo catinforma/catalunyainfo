@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { town2027Days } from "../src/lib/programmatic/holidays/town-2027.ts";
+import { BOE_2027 } from "../src/lib/programmatic/holidays/boe-2027.ts";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -1209,8 +1210,15 @@ test("sitemap: 2,054 URLs plus the unlisted towns, unique, dated with the datase
   assert.deepEqual(Object.keys((comarca.alternates?.languages ?? {}) as Record<string, string>).sort(), ["ca", "es", "x-default"]);
   assert.equal(new Set(entries.map((e) => e.url)).size, entries.length);
   assert.equal(holidayFamilyPaths().length, entries.length);
+  // Dated with the data each page prints (29 Nov 2026, paths.ts): the snapshot; the 2027 date pages the
+  // BOE's 2027 list too; a town with no 2026 days the council act it prints. Never a deploy.
+  const unlistedDates = new Map(unlistedTowns().map((u) => [u.slug, u.council && !u.next ? u.council.readOn : SNAPSHOT.readOn]));
   for (const e of entries) {
-    assert.equal((e.lastModified as Date).toISOString().slice(0, 10), SNAPSHOT.readOn);
+    const day = (e.lastModified as Date).toISOString().slice(0, 10);
+    const slug = /\/([^/]+)\/$/.exec(e.url)![1]!;
+    if (unlistedDates.has(slug)) assert.equal(day, unlistedDates.get(slug), e.url);
+    else if (/\/(?:dia|day)\//.test(e.url)) assert.ok([SNAPSHOT.readOn, BOE_2027.readOn].includes(day), e.url);
+    else assert.equal(day, SNAPSHOT.readOn, e.url);
     const languages = (e.alternates?.languages ?? {}) as Record<string, string>;
     assert.ok(languages["x-default"], e.url);
     assert.ok(languages.ca && languages.es, e.url);

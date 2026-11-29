@@ -1,4 +1,5 @@
 import { AdSlot } from "@/components/AdSlot";
+import { PageByline } from "@/components/PageByline";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -387,6 +388,7 @@ export function AverageSalaryRoute({ locale }: { locale: WageLocale }) {
                   en: `INE data checked ${onDay(S.asOf, "en")}. Source: INE.`,
                 })}
               </p>
+              <PageByline locale={locale} path={crumbPath(crumbs)} name={meta.h1} reviewedOn={S.asOf} />
             </div>
           </header>
 

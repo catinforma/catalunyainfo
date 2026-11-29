@@ -16641,4 +16641,32 @@ Shops: the stored strings keep polling day for Sunday 29 Nov itself (they name i
 
 **Review 2026-12-27**: CWV report (CLS mobile) and AdSense page RPM for the same URL families against the baseline.
 
+## 2026-11-29 — Code audit 28 Nov, items 1-3 (worker 14B, ci-enginyeria; ca/es/en): 16:9 topic photographs as og:image, sitemap lastmod = data date for holidays and fairs, byline + `author`/`reviewedBy` on holidays, calculators and live pages (no title, description, H1 or lead changed; ships with the deploy, no publish group) (review 2026-12-27)
+
+**1. og:image.** `buildMetadata` (lib/seo/metadata.ts) now takes, when a page passes no image, its topic photograph (new `lib/seo/topic-photos.ts`) as the 16:9 crop `/img/16x9/<key>.jpg` (1920 x 1080, the housing one 1360 x 765), else the brand card in 16:9 (`/social-card-wide.png`, 1200 x 675; `/social-card.png` 1200 x 630 stays for old shares, no page names it). Every photograph is one the site already shows, from the manifest, open licence, Commons credit; none generated or new. Each page shows it below the answer with its credit (`components/TopicPhoto.tsx`, PlacePhoto) and its ImageObject (`#photo`, creditText, creator, license, acquireLicensePage).
+
+| Page type | Before | After |
+|---|---|---|
+| Home `/ca/` `/es/` `/en/` | /social-card.png 1200x630 text card | barcelona-hub-vista-carmel (Barcelona from the Bunkers del Carmel, CC BY-SA 4.0) |
+| News hub `/ca/actualitat/` … | same card | clima-rambla-sol-hivern (La Rambla, CC0) |
+| Calculators hub + 39 tools | same card | tax tools: irpf-agencia-tributaria-aduana-barcelona (CC BY-SA 2.0); housing: taxa-turistica-barcelona-skyline (CC BY 2.0); ITV, fines: b2-zbe-gran-via-barcelona (CC BY-SA 4.0); working days: calendari-laboral-catalunya-diada (CC BY 2.0); the rest (work, pensions, official figures, bono social, hub): the city view |
+| Electricity price (PVPC) today/tomorrow | same card | city view (no electricity photograph on the site: closest used) |
+| Rodalies hub + lines | same card | trains-hero (Rodalies trains at Estació de França, CC BY-SA 4.0) |
+| Fuel (Catalonia hub, places, Spain) | same card | b2-zbe-gran-via-barcelona (traffic on the Gran Via) |
+| Any other page without an image | /social-card.png 1200x630 | /social-card-wide.png 1200x675 |
+
+**2. lastmod.** `dated(key, entries, { dataOnly: true })` for `holidays` and `christmas-fairs` (src/app/sitemap.ts): the body date (template deploys) no longer lifts their lastmod. Holiday data dates are one function per page kind in `holidays/paths.ts` (`holidayDataDate`, `datePageDataDate`, `unlistedTownDataDate`), read by the sitemap, the Dataset `dateModified` and the visible "Dades llegides el…" line. Effect: 1,572 indexable holiday + fair URLs from 27 Nov 08:16 (deploy stamp) back to 30 Oct (holidays; the 2027 date pages 2 Nov, as their Dataset already said; the towns with no 2026 days the council act they print, 17 Nov) and each town's checked day (fairs, 13-28 Nov).
+
+**3. Byline.** `components/PageByline.tsx`: "Per Martí Aguilera · revisat el 30 d'octubre de 2026" / "Por … · revisado el …" / "By … · reviewed on …", linking `/ca/autors/marti-aguilera/`, under the H1 (holidays: hub, comarca, town, date, unlisted, en hub/town) or at the end of the header (calculators, PVPC, Rodalies, fuel, butane), plus a WebPage node (`author` = the founder Person; `reviewedBy` + `lastReviewed` only with a date). Dates: each calculator's rules date it already prints (RULES_AS_OF & co.; SMI the decree read day it prints; average salary the INE snapshot day), holidays their data date, Rodalies SNAPSHOT.readOn / OFFICIAL_VERIFIED, butane BUTANE_CHECKED. No date (name only): IPC, PVPC, fuel, calculators hub (they print only automatic reading times).
+
+**Baseline (GSC 2 Nov-29 Nov, family: pages / clicks / impressions / CTR).** /es/festivos/ 1,249 / 1,948 / 114,593 / 1.70 %; /ca/festius/ 1,080 / 1,352 / 49,789 / 2.72 %; /es/festivos/dia/ 34 / 855 / 26,973; /es/mercados-navidad/ 47 / 594 / 24,605; /ca/fires-de-nadal/ 49 / 419 / 16,856; /es/calculadoras/ 38 / 244 / 25,220 / 0.97 %; /ca/calculadores/ 40 / 93 / 6,174; /en/calculators/ 33 / 28 / 2,610; /es/rodalies/ 20 / 28 / 4,515; /ca/rodalies/ 20 / 13 / 1,807; /es/gasolineras/ 70 / 1 / 2,737; PVPC and news hubs: under 50 impressions.
+
+**Prediction.** Discover impressions above 0 for the calculators and home within 28 days; Search Console "Sitemaps" stops re-crawling the 1,572 holiday/fair URLs on each deploy; calculator CTR from 0.97 % towards 1.5 % (byline/E-E-A-T, no snippet change).
+
+**Tests.** New `tests/topic-photos-byline-29nov.test.ts` (11); `tests/sitemap-lastmod.test.ts` (+4); `tests/place-photos.test.ts` (card URL).
+
+**Go-live.** Deploy only (code). IndexNow prefixes: `/ca/ /es/ /en/`, `/ca/actualitat/ /es/actualidad/ /en/news/`, `/ca/calculadores/ /es/calculadoras/ /en/calculators/`, `/ca/preu-llum/ /es/precio-luz/ /en/electricity-price-spain/`, `/ca/rodalies/ /es/rodalies/ /en/rodalies/`, `/ca/benzineres/ /es/gasolineras/ /en/fuel-prices-catalonia/ /en/fuel-prices-spain/`, `/ca/festius/ /es/festivos/ /en/holidays/`, `/ca/preu-buta/ /es/precio-butano/ /en/butane-price-spain/`.
+
+**Review 2026-12-27**: Search Console Discover report (calculators, home), `snapshot.py families 28` against the baseline, URL Inspection of `/es/calculadoras/sueldo-neto/` (og:image crawled, WebPage author detected) and of one holiday town (sitemap lastmod = 2026-10-30).
+
 **Outcome:** _pending_

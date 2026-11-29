@@ -205,12 +205,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Every code-rendered family is dated no earlier than its body date: when the code and data
   // that render its pages last changed them, stamped at the deploy that shipped it
   // (lib/seo/body-dates.ts; scripts/body-dates.ts). Keys: scripts/lib/body-families.ts.
+  // The `dataOnly` families keep the data date their pages and markup state.
   const all: MetadataRoute.Sitemap = [
     ...systemEntries,
     ...entries,
     // From 28 Nov the 29N layer changes the pages at each phase (election-day.ts): never older than the phase.
     ...dated("elections", [...electionsSitemap()], { floor: electionPhaseStart(new Date()) }),
-    ...dated("holidays", [...holidaySitemapEntries()]),
+    // Dataset pages: lastmod = the data's read day, the Dataset dateModified they print (paths.ts),
+    // not a template deploy (lib/seo/body-dates.ts, dataOnly; 28 Nov 2026 audit).
+    ...dated("holidays", [...holidaySitemapEntries()], { dataOnly: true }),
     // Calendario laboral 2027 en España: hub, bridges and the 19 communities (Spanish only).
     ...dated("spain-2027", [...spainSitemapEntries()]),
     // "¿Es festivo el … de 2027?" for all Spain: one page per date, in ca, es and en.
@@ -307,7 +310,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...dated("reservoirs", [...reservoirSitemapEntries(await loadLatestReadingDate())]),
     ...dated("weekend", [...weekendSitemapEntries()]),
     ...dated("today", [...todaySitemapEntries()]),
-    ...dated("christmas-fairs", [...christmasFairsSitemapEntries()]),
+    // Each town's fair list is dated by the day it was checked, the date the page prints.
+    ...dated("christmas-fairs", [...christmasFairsSitemapEntries()], { dataOnly: true }),
     // The Christmas lottery hubs; provinces and towns only once the 22 December snapshot lists them.
     ...dated("gordo", [...gordoSitemapEntries()]),
     // The Christmas lottery checker (es, ca, en): always; last modified when the snapshot was read.

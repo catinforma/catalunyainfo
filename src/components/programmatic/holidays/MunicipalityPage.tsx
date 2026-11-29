@@ -6,6 +6,7 @@ import { renderInline } from "@/lib/content/inline";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { ContinueReading } from "@/components/ContinueReading";
 import { NextStep } from "@/components/NextStep";
+import { PageByline } from "@/components/PageByline";
 import { PlacePhoto } from "@/components/PlacePhoto";
 import { townPhoto } from "@/lib/content/place-photos";
 import { TownHub } from "@/components/TownHub";
@@ -45,7 +46,7 @@ import { town2027DateLink, town2027Days } from "@/lib/programmatic/holidays/town
 import { dayMonth, weekdayDayMonth } from "@/lib/programmatic/holidays/format";
 import { OFFICIAL } from "@/lib/programmatic/holidays/links";
 import { caComarca, joinList } from "@/lib/programmatic/holidays/names";
-import { comarcaPath, datePath, hubPath, municipalityPath, type MuniLocale } from "@/lib/programmatic/holidays/paths";
+import { comarcaPath, datePath, holidayDataDate, hubPath, municipalityPath, type MuniLocale } from "@/lib/programmatic/holidays/paths";
 import { dateQuestion } from "@/lib/programmatic/holidays/copy";
 import type { SnapshotMunicipality } from "@/lib/programmatic/holidays/types";
 
@@ -154,6 +155,7 @@ export function MunicipalityPage({ m, locale }: { m: SnapshotMunicipality; local
           <Breadcrumbs items={crumbs} locale={locale} />
           <p className="ci-label mb-3 max-md:hidden">{m.comarca}</p>
           <h1 className="ci-measure">{municipalityH1(m, locale)}</h1>
+          <PageByline locale={locale} path={crumbPath(crumbs)} name={municipalityH1(m, locale)} reviewedOn={holidayDataDate()} photo={townPhoto(m.slug, locale) !== null} />
           <ShareBar locale={locale} path={crumbPath(crumbs)} title={municipalityH1(m, locale)} contentType="holidays_town" />
         </div>
       </header>

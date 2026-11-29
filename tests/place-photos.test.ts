@@ -126,7 +126,7 @@ test("og:image and twitter:image are the 16:9 crop; a town without a photograph 
   assert.ok(og.width >= 1200 && og.width * 9 === og.height * 16);
   assert.deepEqual(meta.twitter && "images" in meta.twitter ? meta.twitter.images : null, [og.url]);
   const none = buildMetadata({ locale: "es", path: "/es/festivos/x/", title: "t", image: photoMetaImage(townPhoto("not-a-town", "es")) });
-  assert.match((none.openGraph?.images as { url: string }[])[0]!.url, /\/social-card\.png$/);
+  assert.match((none.openGraph?.images as { url: string }[])[0]!.url, /\/social-card-wide\.png$/);
 });
 
 test("election and reservoir metadata carry the photograph", () => {

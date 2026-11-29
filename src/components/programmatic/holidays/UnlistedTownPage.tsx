@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
+import { PageByline } from "@/components/PageByline";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { TownHub } from "@/components/TownHub";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
@@ -11,7 +12,7 @@ import { workCalendarLine } from "@/lib/programmatic/holidays/copy";
 import { YEAR, comarcaBySlug, isAran, regionalDays, unlistedYearRows, type UnlistedTown } from "@/lib/programmatic/holidays/data";
 import { OFFICIAL } from "@/lib/programmatic/holidays/links";
 import { caComarca, caDe } from "@/lib/programmatic/holidays/names";
-import { comarcaPath, hubPath, municipalityPath, type MuniLocale } from "@/lib/programmatic/holidays/paths";
+import { comarcaPath, hubPath, municipalityPath, unlistedTownDataDate, type MuniLocale } from "@/lib/programmatic/holidays/paths";
 import { slugify } from "@/lib/programmatic/holidays/slug";
 import { unlistedCopy } from "@/lib/programmatic/holidays/unlisted-copy";
 
@@ -46,6 +47,7 @@ export function UnlistedTownPage({ u, locale }: { u: UnlistedTown; locale: MuniL
           <Breadcrumbs items={crumbs} locale={locale} />
           <p className="ci-label mb-3 max-md:hidden">{u.comarca}</p>
           <h1 className="ci-measure">{t.h1}</h1>
+          <PageByline locale={locale} path={crumbPath(crumbs)} name={t.h1} reviewedOn={unlistedTownDataDate(u)} />
           <ShareBar locale={locale} path={crumbPath(crumbs)} title={t.h1} contentType="holidays_town" />
         </div>
       </header>
@@ -105,7 +107,7 @@ export function UnlistedTownPage({ u, locale }: { u: UnlistedTown; locale: MuniL
           locale={locale}
           title={ca ? "Fonts" : "Fuentes"}
           extra={u.council && !u.next ? [u.council.source] : []}
-          readOn={u.council && !u.next ? u.council.readOn : undefined}
+          readOn={unlistedTownDataDate(u)}
         />
         <ShareBar locale={locale} path={crumbPath(crumbs)} title={t.h1} contentType="holidays_town" variant="full" />
       </div>
