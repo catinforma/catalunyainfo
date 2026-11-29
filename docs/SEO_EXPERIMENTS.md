@@ -16670,3 +16670,22 @@ Shops: the stored strings keep polling day for Sunday 29 Nov itself (they name i
 **Review 2026-12-27**: Search Console Discover report (calculators, home), `snapshot.py families 28` against the baseline, URL Inspection of `/es/calculadoras/sueldo-neto/` (og:image crawled, WebPage author detected) and of one holiday town (sitemap lastmod = 2026-10-30).
 
 **Outcome:** _pending_
+
+## 2026-11-29 — Christmas lights re-read after 28 Nov: Olot and Terrassa confirmed as announced, Tortosa's time moved (worker 15A, ci-fonts; ca/es/en; data and the tests that pinned the reading day only: no title, description, H1 or lead text touched) (group `llums-nadal`) (review 2026-12-05)
+
+**Why.** The date guard of `tests/christmas-lights-2026.test.ts` ("a switch-on day has passed") failed on 29 Nov for the two rows of Saturday 28 Nov (Olot, Terrassa). Reads 01:30-01:45 CET, curl with a browser UA, each sentence grepped; downloads in the scratch dir. Council pages only.
+
+**Read.** Neither council moved, postponed or cancelled it. Olot: announcement «Aquest 2026 tindrà lloc el dissabte 28 de novembre a la plaça Major a les 18:30 h» unchanged; note of 25 Nov «Els llums de Nadal d'Olot s'encendran el dissabte 28 de novembre a les 19 h»; the news list (newest 27 Nov) has no note of the evening yet. Terrassa: the Christmas site's event «28 novembre | 18:00 [...] Encesa de llums [...] Raval de Montserrat», schema.org `EventScheduled`, iCal `DTSTART;TZID=Europe/Paris:20261128T180000`, `LAST-MODIFIED:20261126T115330Z`; www.terrassa.cat answers 403, so no council note of the evening could be read. As on 28 Nov, "va encendre" rests on unchanged announcements with no postponement, not on a wrap-up note. Every other row read again: unchanged except Tortosa. Cornellà, Vilanova: no 2026 switch-on. Santa Coloma: 403 (kept as not re-read, 4 Nov).
+
+**Changed (data, `christmas-lights-towns.ts`).**
+- **Tortosa**: time 17:30 → 18:00. The same council note (id=14463) now reads «l'encesa dels llums de Nadal tindrà lloc a la plaça de l'Ajuntament a partir de les 18.00 hores»; no "17.30" left on the page. Day (Fri 4 Dec) and place unchanged.
+- `LIGHTS_TOWNS_AS_OF` → 2026-11-29 and every re-read 2026 row's `read` → 2026-11-29 (fair pages' lights line: "llegit el 29 de novembre de 2026"). Olot and Terrassa are now past whatever the clock: Terrassa's FAQ "Quan va ser… / ¿Cuándo fue… / When was…", "va encendre / encendió / switched on". `LIGHTS_SWITCH_ON_CHECKED` stays 2026-11-27.
+- Tests: Terrassa joins the past-tense FAQ checks; the reading-day test follows `LIGHTS_TOWNS_AS_OF`; the "past day printed with 2026" guard accepts the table's check date (29 Nov is also Terrassa's 2025 day); fairs test read date 29 Nov.
+
+**Baseline.** As in the 28 Nov entry (GSC lags; 22-27 Nov).
+
+**Publish.** Deploy, then group `llums-nadal` (the town count stays 24, so `llums-nadal-links` is not needed). IndexNow: `/ca/guies/encesa-llums-nadal-barcelona/ /es/guias/encendido-luces-navidad-barcelona/ /en/guides/barcelona-christmas-lights/`; fair pages (Tortosa, Olot, Terrassa lights lines) ride on the deploy and the family prefixes `/ca/fires-de-nadal/ /es/mercados-navidad/ /en/christmas-markets/`.
+
+**Follow-ups.** 4 Dec: Tarragona (3 Dec). 5 Dec: Tortosa (4 Dec). Olot/Terrassa wrap-up notes, if published, can replace the announcement as source. Cornellà, Vilanova, Santa Coloma still without 2026.
+
+**Review** 2026-12-05.

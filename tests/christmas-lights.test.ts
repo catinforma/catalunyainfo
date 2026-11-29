@@ -355,7 +355,8 @@ test("every Barcelona or town 2024/2025 date in the prose sits in a sentence tha
     PAST.lights2025.switchOn,
     ...LIGHTS_TOWNS.flatMap((t) => [t.y2025?.date, t.y2024?.date].filter((d): d is string => Boolean(d))),
   ];
-  const official2026 = new Set([SANTA_LLUCIA_2026.from, SANTA_LLUCIA_2026.to, ...LIGHTS_TOWNS.flatMap((t) => (t.y2026 ? [t.y2026.date] : []))].map((iso) => iso.slice(5)));
+  // The table's check date (LIGHTS_TOWNS_AS_OF, "comprovat el 29 de novembre de 2026") is a 2026 date of this page too: Terrassa's 2025 day is 29 Nov.
+  const official2026 = new Set([SANTA_LLUCIA_2026.from, SANTA_LLUCIA_2026.to, LIGHTS_TOWNS_AS_OF, ...LIGHTS_TOWNS.flatMap((t) => (t.y2026 ? [t.y2026.date] : []))].map((iso) => iso.slice(5)));
   let checked = 0;
   for (const locale of LOCALES) {
     // Prose only: the table is checked cell by cell above.

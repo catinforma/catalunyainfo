@@ -91,7 +91,8 @@ test("twenty-four of the 27 towns published their 2026 switch-on on their own si
     "sant-cugat": "2026-11-27 18:30 plaça d'Octavià",
     sabadell: "2026-11-27 18:00 passeig de la Plaça Major",
     reus: "2026-11-26 - -",
-    tortosa: "2026-12-04 17:30 plaça de l'Ajuntament",
+    // 29 Nov 2026: Tortosa's note now says «a partir de les 18.00 hores».
+    tortosa: "2026-12-04 18:00 plaça de l'Ajuntament",
     "sant-boi": "2026-11-20 18:00 plaça de l'Ajuntament",
     cerdanyola: "2026-11-27 17:30 plaça de Francesc Layret, plaça d'Abat Oliba",
     // 27 Nov 2026: three more councils (note of 25 Nov, note of 26 Nov, municipal agenda).
@@ -103,8 +104,8 @@ test("twenty-four of the 27 towns published their 2026 switch-on on their own si
   });
   assert.equal(LIGHTS_TOWNS.length, 27);
   for (const t of LIGHTS_TOWNS) assert.deepEqual(switchOnProblems(t, 2026), [], t.key);
-  assert.equal(LIGHTS_TOWNS_AS_OF, "2026-11-28");
-  // The ones with no 2026 switch-on on their news pages on 28 Nov.
+  assert.equal(LIGHTS_TOWNS_AS_OF, "2026-11-29");
+  // The ones with no 2026 switch-on on their news pages on 29 Nov.
   for (const key of ["cornella", "vilanova", "santa-coloma"]) assert.equal(LIGHTS_TOWNS.find((t) => t.key === key)?.y2026, null, key);
   // Only Santa Coloma's site (403) could not be read: it keeps its last reading, printed under the table.
   assert.deepEqual(LIGHTS_TOWNS_NOT_REREAD.map((u) => `${u.key} ${u.read}`), ["santa-coloma 2026-11-04"]);
@@ -162,15 +163,12 @@ test("FAQ: the towns people search have their own question; a day before the rea
   for (const locale of LOCALES) {
     const faq = (lightsEdition(locale, PRE).blocks as Block[]).find((b) => b.type === "faq") as { items: { question: string; answer: string }[] };
     for (const pattern of asked[locale]) assert.ok(faq.items.some((i) => pattern.test(i.question)), `${locale}: ${pattern}`);
-    // El Prat switched on on 21 Nov and L'Hospitalet on the 26th, both before the reading date of 27 Nov; Terrassa is on the 28th.
-    for (const town of [/Prat/, /Hospitalet/]) {
+    // El Prat switched on on 21 Nov, L'Hospitalet on the 26th and (29 Nov re-read) Terrassa on the 28th: all before the reading date.
+    for (const town of [/Prat/, /Hospitalet/, /Terrassa/]) {
       const item = faq.items.find((i) => town.test(i.question))!;
       assert.match(item.answer, past[locale], `${locale}: ${town}`);
       assert.doesNotMatch(item.answer, future[locale], `${locale}: ${town}`);
     }
-    const terrassa = faq.items.find((i) => /Terrassa/.test(i.question))!;
-    assert.match(terrassa.answer, future[locale], locale);
-    assert.doesNotMatch(terrassa.answer, past[locale], locale);
   }
   assert.equal(of("L'Hospitalet", "ca"), "de l'Hospitalet");
   assert.equal(of("El Prat", "ca"), "del Prat");
@@ -252,12 +250,15 @@ test("after the switch: Barcelona's lead, snippet, switch-on section and FAQ are
   }
 });
 
-// 28 Nov 2026: with LIGHTS_TOWNS_AS_OF on 28 Nov, a 27 Nov row is past whatever the clock; a 28 Nov row (Olot, Terrassa) only from 29 Nov.
+// 29 Nov 2026: with LIGHTS_TOWNS_AS_OF on 29 Nov, a 28 Nov row (Olot, Terrassa) is past whatever the clock; a row of the reading day only from the next day.
 test("towns: a 26 Nov row (L'Hospitalet, Reus) is past on 27 Nov; a row of the reading day only from the next day", () => {
   assert.equal(isHeld({ date: "2026-11-26" }, POST), true);
   assert.equal(isHeld({ date: "2026-11-27" }, POST), true, "before the reading date");
-  assert.equal(isHeld({ date: LIGHTS_TOWNS_AS_OF }, LATER), false);
-  assert.equal(isHeld({ date: LIGHTS_TOWNS_AS_OF }, new Date("2026-11-29T00:00:00+01:00")), true);
+  assert.equal(isHeld({ date: "2026-11-28" }, PRE), true, "Olot and Terrassa, read after the day");
+  const readingDay = new Date(`${LIGHTS_TOWNS_AS_OF}T10:00:00+01:00`);
+  const nextDay = new Date(readingDay.getTime() + 86_400_000);
+  assert.equal(isHeld({ date: LIGHTS_TOWNS_AS_OF }, readingDay), false);
+  assert.equal(isHeld({ date: LIGHTS_TOWNS_AS_OF }, new Date(`${nextDay.toISOString().slice(0, 10)}T00:00:00+01:00`)), true);
 });
 
 /**
