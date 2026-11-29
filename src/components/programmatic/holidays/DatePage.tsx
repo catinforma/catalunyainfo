@@ -5,6 +5,7 @@ import { CalculatorLine } from "@/components/CalculatorLine";
 import { ContinueReading } from "@/components/ContinueReading";
 import { ElectionLine } from "@/components/ElectionLine";
 import { NextStep } from "@/components/NextStep";
+import { PageByline } from "@/components/PageByline";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { dateCalculatorLine } from "@/lib/engagement/calculator-line";
@@ -88,6 +89,7 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
         <div className="ci-shell py-5 md:py-8 lg:py-12">
           <Breadcrumbs items={dateCrumbs(iso, locale)} locale={locale} />
           <h1 className="ci-measure">{dateQuestion(iso, locale)}</h1>
+          <PageByline locale={locale} path={crumbPath(dateCrumbs(iso, locale))} name={dateQuestion(iso, locale)} reviewedOn={datePageDataDate(iso)} />
           <ShareBar locale={locale} path={crumbPath(dateCrumbs(iso, locale))} title={dateQuestion(iso, locale)} contentType="holidays_date" />
         </div>
       </header>

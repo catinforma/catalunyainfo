@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
+import { PageByline } from "@/components/PageByline";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { TownHub } from "@/components/TownHub";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
@@ -46,6 +47,7 @@ export function UnlistedTownPage({ u, locale }: { u: UnlistedTown; locale: MuniL
           <Breadcrumbs items={crumbs} locale={locale} />
           <p className="ci-label mb-3 max-md:hidden">{u.comarca}</p>
           <h1 className="ci-measure">{t.h1}</h1>
+          <PageByline locale={locale} path={crumbPath(crumbs)} name={t.h1} reviewedOn={unlistedTownDataDate(u)} />
           <ShareBar locale={locale} path={crumbPath(crumbs)} title={t.h1} contentType="holidays_town" />
         </div>
       </header>

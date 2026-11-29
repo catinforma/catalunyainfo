@@ -1,4 +1,5 @@
 import { AdSlot } from "@/components/AdSlot";
+import { PageByline } from "@/components/PageByline";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -16,7 +17,7 @@ import { getMessages } from "@/lib/i18n";
 import { hubCrumb } from "@/lib/programmatic/calculators/hub";
 import { REF_NAME, REF_SHORT, bareDay, euriborEditions, euriborPath, monthText, ofMonth, points, rate3, type EuriborLocale } from "@/lib/programmatic/euribor/copy";
 import { euriborMeta, freshnessText, leadText, nextText } from "@/lib/programmatic/euribor/page";
-import { QUOTE, URLS } from "@/lib/programmatic/euribor/rules";
+import { QUOTE, RULES_AS_OF, URLS } from "@/lib/programmatic/euribor/rules";
 import { BDE_CSV_URL, BDE_TABLE_PDF, REF_IDS, REF_SERIES, boeDayRange, boeLink, change, latestPoint, monthAfter, pointOf, tableRows, yearBefore, type BoeGroup, type RefId } from "@/lib/programmatic/euribor/series";
 import type { EuriborData } from "@/lib/programmatic/euribor/server";
 import { mortgagePath } from "@/lib/programmatic/mortgage/copy";
@@ -160,6 +161,7 @@ export function EuriborRoute({ locale, data }: { locale: EuriborLocale; data: Eu
               <h1 className="ci-measure">{meta.h1}</h1>
               <p className="ci-measure mt-4 text-lg text-[var(--color-ink-soft)]">{lead}</p>
               <p className="ci-measure mt-2 text-sm text-[var(--color-muted)]">{freshness}</p>
+              <PageByline locale={locale} path={crumbPath(crumbs)} name={meta.h1} reviewedOn={RULES_AS_OF} />
             </div>
           </header>
 

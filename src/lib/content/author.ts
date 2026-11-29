@@ -4,6 +4,7 @@ import { section } from "@/lib/content/pages/types";
 import { BYLINE_ENTRY_TYPES, type AuthorView, type EntryDetail } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n/config";
 import { sectionPath } from "@/lib/i18n/routes";
+import { caDayArticle, dayMonthYear } from "@/lib/programmatic/holidays/format";
 
 /**
  * The named author of the site's written pieces.
@@ -86,6 +87,29 @@ export function bylineAuthor(entry: Pick<EntryDetail, "type" | "locale" | "autho
 export function withByline<T extends EntryDetail>(entry: T): T {
   const author = bylineAuthor(entry);
   return author === entry.author ? entry : { ...entry, author };
+}
+
+/* -------------------------------------------------------------------------- */
+/* The byline of the data pages                                               */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The byline of the code-built pages on money, work and legal topics (the
+ * holidays, the calculators, the live-data pages): "Per Martí Aguilera ·
+ * revisat el 30 d'octubre de 2026". The guides already carried his byline;
+ * these pages carried none (28 Nov 2026 audit, E-E-A-T). The date is the one
+ * the page already tracks and prints as the day its official data or rules
+ * were read or checked, never one made up for the byline: a page that tracks
+ * none gets the name alone (components/PageByline.tsx).
+ */
+export const BYLINE_BY: Record<Locale, string> = { ca: "Per", es: "Por", en: "By" };
+
+/** "revisat el 30 d'octubre de 2026", "revisado el 30 de octubre de 2026", "reviewed on 30 October 2026". */
+export function reviewedPhrase(iso: string, locale: Locale): string {
+  const day = dayMonthYear(iso, locale);
+  if (locale === "ca") return `revisat ${caDayArticle(iso)}${day}`;
+  if (locale === "es") return `revisado el ${day}`;
+  return `reviewed on ${day}`;
 }
 
 /* -------------------------------------------------------------------------- */

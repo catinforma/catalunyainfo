@@ -2,17 +2,19 @@ import { AdSlot } from "@/components/AdSlot";
 import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
+import { PageByline } from "@/components/PageByline";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { TopicPhoto } from "@/components/TopicPhoto";
 import type { Block } from "@/lib/content/blocks";
 import { renderInline } from "@/lib/content/inline";
 import { getMessages } from "@/lib/i18n";
 import { INTL_LOCALE, type Locale } from "@/lib/i18n/config";
 import { alertsAnswer, lineCopy, siblingLinks, stationConnections } from "@/lib/programmatic/rodalies/copy";
 import { LINES, SNAPSHOT } from "@/lib/programmatic/rodalies/data";
-import { officialUrl } from "@/lib/programmatic/rodalies/official";
+import { OFFICIAL_VERIFIED, officialUrl } from "@/lib/programmatic/rodalies/official";
 import { hubPath, linePath, lineTranslations, type LineLocale } from "@/lib/programmatic/rodalies/paths";
 import { timetableFaq, timetableLinks, timetableLinksLabel, timetableView } from "@/lib/programmatic/rodalies/timetable-copy";
 import type { AlertsOk, LineId, SnapshotLine } from "@/lib/programmatic/rodalies/types";
@@ -81,6 +83,7 @@ export function LinePage({ line, locale, initial = null, today }: { line: Snapsh
                   <time dateTime={SNAPSHOT.readOn}>{t.readLine}</time>
                 </span>
               </div>
+              <PageByline locale={locale} path={crumbPath(crumbs)} name={t.h1} reviewedOn={OFFICIAL_VERIFIED} />
               <ShareBar locale={locale} path={crumbPath(crumbs)} title={t.h1} contentType="rodalies_line" />
             </div>
           </header>
@@ -197,6 +200,7 @@ export function LinePage({ line, locale, initial = null, today }: { line: Snapsh
                 <LinkList title={t.relatedTitle} id="ci-rodalies-related" links={t.related} />
 
                 <Sources title={t.sourcesTitle} note={t.sourcesNote} items={t.sources} locale={locale} />
+                <TopicPhoto path={crumbPath(crumbs)} locale={locale} />
               </div>
 
               <div className="ci-article-aside hidden lg:block">

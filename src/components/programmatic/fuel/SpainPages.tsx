@@ -2,8 +2,10 @@ import { AdSlot } from "@/components/AdSlot";
 import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
+import { PageByline } from "@/components/PageByline";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
+import { TopicPhoto } from "@/components/TopicPhoto";
 import { renderInline } from "@/lib/content/inline";
 import { getMessages } from "@/lib/i18n";
 import { BOE_ORDER_URL, GEOPORTAL_HOME, attribution, liveLabels, readLine } from "@/lib/programmatic/fuel/copy";
@@ -344,6 +346,7 @@ export function SpainProvincePage({ province, locale, summary }: { province: Spa
           <h1 className="ci-measure">{spainProvinceH1(province, locale)}</h1>
           <p className="ci-measure mt-4 text-lg text-[var(--color-ink-soft)]">{spainProvinceLead(province, locale, summary)}</p>
           <ReadStamp summary={summary} locale={locale} />
+          <PageByline locale={locale} path={crumbPath(crumbs)} name={spainProvinceH1(province, locale)} />
         </div>
       </header>
 
@@ -371,6 +374,7 @@ export function SpainProvincePage({ province, locale, summary }: { province: Spa
         <OtherProvinces current={province} locale={locale} />
         <DriverGuides locale={locale} />
         <SpainSources locale={locale} />
+        <TopicPhoto path={crumbPath(crumbs)} locale={locale} />
       </div>
     </article>
   );
@@ -450,6 +454,7 @@ export function SpainHubPage({ locale, summary }: { locale: FuelHubLocale; summa
           <h1 className="ci-measure">{meta.h1}</h1>
           <p className="ci-measure mt-4 text-lg text-[var(--color-ink-soft)]">{spainHubLead(locale, summary)}</p>
           <ReadStamp summary={summary} locale={locale} />
+          <PageByline locale={locale} path={crumbPath(crumbs)} name={meta.h1} />
           <ShareBar locale={locale} path={crumbPath(crumbs)} title={meta.h1} contentType="fuel_spain" />
         </div>
       </header>
@@ -465,6 +470,7 @@ export function SpainHubPage({ locale, summary }: { locale: FuelHubLocale; summa
         <OtherProvinces current={null} locale={locale} />
         <DriverGuides locale={locale} />
         <SpainSources locale={locale} />
+        <TopicPhoto path={crumbPath(crumbs)} locale={locale} />
       </div>
     </article>
   );

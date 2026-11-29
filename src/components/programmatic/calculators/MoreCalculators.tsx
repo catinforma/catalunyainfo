@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { IntentLink } from "@/components/nav/IntentLink";
 import { NextStep } from "@/components/NextStep";
+import { TopicPhoto } from "@/components/TopicPhoto";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { calculatorNextStepKeys, calculatorSeasonal } from "@/lib/engagement/continue-calculators";
 import { SEASONAL_NOTE } from "@/lib/engagement/continue-reading";
@@ -20,7 +21,8 @@ import { Year2027Status } from "./Year2027Status";
  * 26 Nov 2026), then "Más calculadoras", the other tools of the registry
  * (never the page itself nor a related one), each with its hub one-liner,
  * then the hub. `extra` adds page-specific links at the end of the list (the
- * pay-dates guide on the unemployment calculator).
+ * pay-dates guide on the unemployment calculator). Last, the tool's topic
+ * photograph with its credit (components/TopicPhoto.tsx).
  *
  * Server-rendered, no state: nothing moves after the first paint. The related
  * block is `data-ci-placement="related_calculators"`, which the click
@@ -92,6 +94,8 @@ export function MoreCalculators({ current, locale, extra }: { current: Calculato
           </li>
         </ul>
       </section>
+      {/* The tool's topic photograph, the one its og:image crops (lib/seo/topic-photos.ts, 29 Nov 2026). */}
+      <TopicPhoto path={calcPath(current, locale)} locale={locale} />
     </>
   );
 }

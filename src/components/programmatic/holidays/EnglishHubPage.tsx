@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
+import { PageByline } from "@/components/PageByline";
 import { PlacePhoto } from "@/components/PlacePhoto";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { renderInline } from "@/lib/content/inline";
@@ -14,7 +15,7 @@ import { workCalendarLine } from "@/lib/programmatic/holidays/copy";
 import { weekdayDayMonth } from "@/lib/programmatic/holidays/format";
 import { joinList } from "@/lib/programmatic/holidays/names";
 import { GUIDES } from "@/lib/programmatic/holidays/links";
-import { hubPath, municipalityPath } from "@/lib/programmatic/holidays/paths";
+import { holidayDataDate, hubPath, municipalityPath } from "@/lib/programmatic/holidays/paths";
 import { REPORT_COPY, reportPath } from "@/lib/programmatic/holidays/report-copy";
 import type { SnapshotMunicipality } from "@/lib/programmatic/holidays/types";
 
@@ -81,6 +82,7 @@ export function EnglishHubPage() {
           <Breadcrumbs items={englishHubCrumbs()} locale="en" />
           <h1 className="ci-measure">{t.h1}</h1>
           <p className="ci-measure mt-4 text-lg text-[var(--color-ink-soft)]">{t.lead}</p>
+          <PageByline locale={"en"} path={crumbPath(englishHubCrumbs())} name={t.h1} reviewedOn={holidayDataDate()} photo={hubPhoto("holidays", "en") !== null} />
           <ShareBar locale="en" path={crumbPath(englishHubCrumbs())} title={t.h1} contentType="holidays_hub" />
         </div>
       </header>

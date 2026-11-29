@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
+import { PageByline } from "@/components/PageByline";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { getMessages } from "@/lib/i18n";
 import { comarcaCopy, comarcaH1, dateQuestion, displayName, hubCopy } from "@/lib/programmatic/holidays/copy";
@@ -9,7 +10,7 @@ import { slugify } from "@/lib/programmatic/holidays/slug";
 import { LOCAL_DATE_PAGES } from "@/lib/programmatic/holidays/dates";
 import { dayMonth, dayPair, weekdayDayMonth } from "@/lib/programmatic/holidays/format";
 import { caDe, esName, joinList } from "@/lib/programmatic/holidays/names";
-import { comarcaPath, datePath, hubPath, municipalityPath, type MuniLocale } from "@/lib/programmatic/holidays/paths";
+import { comarcaPath, datePath, holidayDataDate, hubPath, municipalityPath, type MuniLocale } from "@/lib/programmatic/holidays/paths";
 
 import { DateQuestions, GuideLinks, Sources } from "./parts";
 
@@ -44,6 +45,7 @@ export function ComarcaPage({ g, locale }: { g: ComarcaGroup; locale: MuniLocale
         <div className="ci-shell py-5 md:py-8 lg:py-12">
           <Breadcrumbs items={comarcaCrumbs(g, locale)} locale={locale} />
           <h1 className="ci-measure">{comarcaH1(g, locale)}</h1>
+          <PageByline locale={locale} path={crumbPath(comarcaCrumbs(g, locale))} name={comarcaH1(g, locale)} reviewedOn={holidayDataDate()} />
           <ShareBar locale={locale} path={crumbPath(comarcaCrumbs(g, locale))} title={comarcaH1(g, locale)} contentType="holidays_comarca" />
         </div>
       </header>

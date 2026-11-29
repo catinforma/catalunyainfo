@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
-import { ShareBar } from "@/components/share/ShareBar";
+import { PageByline } from "@/components/PageByline";
+import { crumbPath, ShareBar } from "@/components/share/ShareBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
@@ -298,6 +299,7 @@ export function RegionalInheritanceTaxBody({ region, locale, crumbs, nextStep, m
               <h1 className="ci-measure">{meta.h1}</h1>
               <p className="ci-measure mt-4 text-lg text-[var(--color-ink-soft)]">{lead}</p>
               <p className="ci-measure mt-2 text-sm text-[var(--color-muted)]">{fresh}</p>
+              <PageByline locale={locale} path={crumbPath(crumbs)} name={meta.h1} reviewedOn={RULES_AS_OF} />
             </div>
           </header>
 

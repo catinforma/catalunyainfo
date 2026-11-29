@@ -9,6 +9,7 @@ import { HomeCalculators, HomeTopTools } from "@/components/HomeTools";
 import { SearchBox } from "@/components/SearchBox";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { TopicPhoto } from "@/components/TopicPhoto";
 import { B2_PATHS } from "@/lib/content/batch02/shared";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { homeLeadKey, rotationIndex } from "@/lib/content/home-lead";
@@ -192,6 +193,10 @@ export default async function HomePage({
           </section>
         ) : null}
         <AdSlot kind="home-end" locale={locale} path={`/${locale}/`} className="ci-shell" />
+        {/* The photograph the home's og:image crops, with its credit (lib/seo/topic-photos.ts, 29 Nov 2026). */}
+        <div className="ci-shell">
+          <TopicPhoto path={`/${locale}/`} locale={locale} />
+        </div>
       </main>
 
       <SiteFooter locale={locale} />

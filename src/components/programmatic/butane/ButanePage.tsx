@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { PageByline } from "@/components/PageByline";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
@@ -147,6 +148,7 @@ export function ButaneArticle({ locale, day }: { locale: Locale; day: string }) 
               <time dateTime={BUTANE_CHECKED}>{w.checked(BUTANE_CHECKED)}</time>
             </span>
           </div>
+          <PageByline locale={locale} path={crumbPath(trail)} name={w.h1} reviewedOn={BUTANE_CHECKED} />
           <ShareBar locale={locale} path={crumbPath(trail)} title={w.h1} contentType="butane" />
         </div>
       </header>

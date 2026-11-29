@@ -94,6 +94,30 @@ export function personNode(author: AuthorView, locale: Locale): Json {
 }
 
 /**
+ * A code-built data page (holidays, calculators, live data) as the WebPage its
+ * byline signs (components/PageByline.tsx): the founder as `author`, and as
+ * `reviewedBy` with `lastReviewed` only when the page tracks the day its
+ * official data or rules were read or checked (that day, as the page prints
+ * it). `primaryImageOfPage` points at the page's photograph node (`#photo`,
+ * place-photos.ts) when it has one.
+ */
+export function authoredPageNode(input: { path: string; name: string; locale: Locale; reviewedOn?: string | null; photo?: boolean }): Json {
+  const url = absoluteUrl(input.path);
+  const person = sitePersonNode(input.locale);
+  return {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: input.name,
+    inLanguage: HTML_LANG[input.locale],
+    isPartOf: { "@id": WEBSITE_ID },
+    author: person,
+    ...(input.reviewedOn ? { reviewedBy: person, lastReviewed: input.reviewedOn } : {}),
+    ...(input.photo ? { primaryImageOfPage: { "@id": `${url}#photo` } } : {}),
+  };
+}
+
+/**
  * The author page (`/ca/autors/marti-aguilera/`): Google's ProfilePage, whose
  * main entity is the same Person the articles name as author. No dates: the
  * page has no publication date of its own to state.

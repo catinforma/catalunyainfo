@@ -1,10 +1,12 @@
 import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
+import { PageByline } from "@/components/PageByline";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { TopicPhoto } from "@/components/TopicPhoto";
 import { renderInline } from "@/lib/content/inline";
 import { getMessages } from "@/lib/i18n";
 import { INTL_LOCALE, type Locale } from "@/lib/i18n/config";
@@ -56,6 +58,7 @@ export function HubPage({ locale, initial = null, today }: { locale: Locale; ini
                 <time dateTime={SNAPSHOT.readOn}>{t.readLine}</time>
               </span>
             </div>
+            <PageByline locale={locale} path={crumbPath(crumbs)} name={t.h1} reviewedOn={SNAPSHOT.readOn} />
             <ShareBar locale={locale} path={crumbPath(crumbs)} title={t.h1} contentType="rodalies_hub" />
           </div>
         </header>
@@ -133,6 +136,7 @@ export function HubPage({ locale, initial = null, today }: { locale: Locale; ini
             <LinkList title={t.relatedTitle} id="ci-rodalies-related" links={t.related} />
 
             <Sources title={t.sourcesTitle} note={t.sourcesNote} items={t.sources} locale={locale} />
+            <TopicPhoto path={crumbPath(crumbs)} locale={locale} />
           </div>
           <ShareBar locale={locale} path={crumbPath(crumbs)} title={t.h1} contentType="rodalies_hub" variant="full" />
         </div>

@@ -4,8 +4,9 @@ import type { ReactNode } from "react";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { PageByline } from "@/components/PageByline";
 import { MoreCalculators } from "@/components/programmatic/calculators/MoreCalculators";
-import { ShareBar } from "@/components/share/ShareBar";
+import { crumbPath, ShareBar } from "@/components/share/ShareBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
@@ -104,6 +105,7 @@ export function CalcLayout({
               <Breadcrumbs items={crumbs} locale={locale} />
               <h1 className="ci-measure">{meta.h1}</h1>
               <div className="ci-measure mt-4 text-lg text-[var(--color-ink-soft)]">{lead}</div>
+              <PageByline locale={locale} path={crumbPath(crumbs)} name={meta.h1} reviewedOn={RULES_AS_OF} />
             </div>
           </header>
 

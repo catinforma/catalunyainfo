@@ -13,6 +13,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { AuthorProfile } from "@/components/pages/AuthorProfile";
 import { EntryArticle } from "@/components/pages/EntryArticle";
+import { TopicPhoto } from "@/components/TopicPhoto";
 import {
   SITE_AUTHOR_SLUG,
   SITE_AUTHOR_SUMMARY,
@@ -367,6 +368,8 @@ export default async function CatchAllPage({
               <EmptyState locale={locale} />
             )}
           </div>
+          {/* The news hub's photograph, the one its og:image crops (lib/seo/topic-photos.ts); none on the other hubs. */}
+          <TopicPhoto path={sectionPath(key, locale)} locale={locale} />
         </main>
         <JsonLd json={graph([breadcrumbSchema(crumbs)])} />
         <SiteFooter locale={locale} />

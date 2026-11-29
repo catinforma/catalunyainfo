@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 
 import { SITE, absoluteUrl, indexingAllowed, siteOrigin } from "@/lib/site";
+import { photoMetaImage } from "@/lib/content/place-photos";
 import { feedPath, feedTitle } from "@/lib/seo/feed-paths";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
 import { isRedirectSource } from "@/lib/seo/redirected";
+import { SHARE_CARD } from "@/lib/seo/share-card";
+import { topicPhoto } from "@/lib/seo/topic-photos";
 import {
   HTML_LANG,
   LOCALES,
@@ -230,16 +233,21 @@ export function buildMetadata(input: PageMetadataInput): Metadata {
   const lowDemand = isLowDemandPath(path);
   const robotsIndexable = indexingAllowed() && !noindex && !lowDemand;
 
-  const ogImages = image
+  // The page's own image; else its topic photograph (home, news hub,
+  // calculators, electricity price, Rodalies, fuel: lib/seo/topic-photos.ts);
+  // else the 16:9 brand card. Discover wants 16:9 at 1,200 px or more and no
+  // logo or text card (28 Nov 2026 audit), so the card is the last resort.
+  const shareImage = image ?? photoMetaImage(topicPhoto(path, locale));
+  const ogImages = shareImage
     ? [
         {
-          url: image.url.startsWith("http") ? image.url : absoluteUrl(image.url),
-          width: image.width ?? undefined,
-          height: image.height ?? undefined,
-          alt: image.alt ?? title,
+          url: shareImage.url.startsWith("http") ? shareImage.url : absoluteUrl(shareImage.url),
+          width: shareImage.width ?? undefined,
+          height: shareImage.height ?? undefined,
+          alt: shareImage.alt ?? title,
         },
       ]
-    : [{ url: absoluteUrl("/social-card.png"), width: 1200, height: 630, alt: SITE.name }];
+    : [{ url: absoluteUrl(SHARE_CARD.url), width: SHARE_CARD.width, height: SHARE_CARD.height, alt: SITE.name }];
 
   return {
     metadataBase: new URL(siteOrigin()),

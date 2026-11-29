@@ -1,8 +1,10 @@
 import { AdSlot } from "@/components/AdSlot";
+import { PageByline } from "@/components/PageByline";
 import { crumbPath } from "@/components/share/ShareBar";
 import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
+import { TopicPhoto } from "@/components/TopicPhoto";
 import { getMessages } from "@/lib/i18n";
 import { GEOPORTAL_HOME, fuelH1, hubMeta, inPlace, liveLabels, ofPlace, placeLead, placeName, readLine, sectionTitles } from "@/lib/programmatic/fuel/copy";
 import {
@@ -75,6 +77,7 @@ export function FuelPlacePage({ place, locale, prices = null, now }: { place: Pl
               <time dateTime={STATIONS.readOn}>{readLine(STATIONS.readOn, locale)}</time>
             </span>
           </div>
+          <PageByline locale={locale} path={crumbPath(crumbs)} name={fuelH1(place, locale)} />
         </div>
       </header>
 
@@ -115,6 +118,7 @@ export function FuelPlacePage({ place, locale, prices = null, now }: { place: Pl
         <Siblings place={place} locale={locale} />
         <DriverGuides locale={locale} />
         <Sources locale={locale} />
+        <TopicPhoto path={crumbPath(crumbs)} locale={locale} />
       </div>
     </article>
   );
