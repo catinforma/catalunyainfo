@@ -187,18 +187,18 @@ test("shops snippet: the stored strings until polling day, then the same days wi
       assert.equal(d, SHOPS_SNIPPET_AFTER[locale].description);
       assert.ok(d.length <= 155, `${locale}: ${d.length}`);
       assert.doesNotMatch(d, /29|elecci|eleccion|election/);
-      assert.match(d, /6, 8, 13, 20 (i|y|and) 27/);
+      // 29 Nov 2026 (owner exception, audit 28 Nov): Sundays first, then Tuesday 8.
+      assert.match(d, /6, 13, 20 (i|y|and) 27 (i el dimarts|y el martes|and Tuesday) 8/);
+      assert.match(d, /25/);
       assert.match(d, / 30 /);
     }
     const stored = SHOPS.editions[locale];
-    if (locale === "ca") {
-      assert.equal(liveShopsTitle("ca", AFTER), "Botigues obertes a Barcelona: diumenges de desembre");
-      assert.ok(liveShopsTitle("ca", AFTER)!.length <= 60);
-      assert.match(stored.seoTitle, /diumenge 29 nov/, "the stored CA title is the one the snippet corrects");
-    } else {
-      assert.equal(liveShopsTitle(locale, AFTER), null, `${locale}: the stored title names no date`);
-      assert.doesNotMatch(stored.seoTitle, /29/);
-    }
+    // 29 Nov 2026 (owner exception to the 28-day rule): every edition gets the audit's December title from 30 Nov.
+    const after = { ca: "Botigues obertes diumenges i festius, Catalunya, des. 2026", es: "Tiendas abiertas domingos y festivos, Cataluña, dic. 2026", en: "Shops open on Sundays and holidays, Catalonia, Dec 2026" }[locale];
+    for (const now of [AFTER, OVER]) assert.equal(liveShopsTitle(locale, now), after);
+    assert.ok(after.length <= 60, `${locale}: ${after.length}`);
+    if (locale === "ca") assert.match(stored.seoTitle, /diumenge 29 nov/, "the stored CA title is the one the snippet corrects");
+    else assert.doesNotMatch(stored.seoTitle, /29/);
     // Wired for the shops guide only: the page that carries `shopsToday`.
     const body = parseBody(SHOPS.editions[locale].blocks);
     assert.equal(await liveEntryTitle(body, locale), liveShopsTitle(locale));

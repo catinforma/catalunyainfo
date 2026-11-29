@@ -84,9 +84,9 @@ test("weather guide: FAQs in the searchers' words, figures from the tables", () 
   assert.match(answer("When is the rainy season in Barcelona?"), /91 mm on 6\.3 days.*81 mm on 5\.2 days.*2\.8 days in October and 3\.5 in September.*21 mm/);
 });
 
-test("weather guide: title, description and lead unchanged (measurement windows to 9 Dec)", () => {
-  assert.equal(CLIMATE_META.en.seoTitle, "Barcelona weather by month: temperature, January to December");
-  assert.match(CLIMATE_META.en.seoDescription, /^Month by month: highs, lows, rain days, sunshine and records/);
+test("weather guide: H1 and lead unchanged; title and description are the owner-exception audit strings (29 Nov)", () => {
+  assert.equal(CLIMATE_META.en.seoTitle, "Barcelona weather by month: January 13.6 °C, August 28.5 °C");
+  assert.match(CLIMATE_META.en.seoDescription, /^Month by month: highs, lows, rain days and sunshine in °C and °F, from AEMET averages\./);
   assert.equal(CLIMATE_META.en.title, "Barcelona weather and temperature by month (°C and °F)");
   const lead = blocksOf("en").find((b) => b.type === "lead");
   assert.match(lead?.text ?? JSON.stringify(blocksOf("en")[0]), /\*\*January\*\* is Barcelona's coldest month/);

@@ -415,31 +415,37 @@ function bridgeMuseums(locale: Locale): string {
 /* Meta                                                                       */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * 29 Nov 2026, OWNER EXCEPTION to the 28-day rule (owner, 29 Nov 01:10, "vull que fagis tot"; worker 14A,
+ * docs/SEO_EXPERIMENTS.md): seoTitle + seoDescription from the 28 Nov audit ("Títols i descripcions nous"),
+ * EN written to match. Facts from this file: 8 Dec 2026 is a Tuesday and a Catalonia-wide holiday (Ordre
+ * EMT/66/2025), Monday 7 a local holiday in LOCAL_MONDAY_7.municipalities = 43 towns. H1, lead unchanged.
+ */
 export const DECEMBER_BRIDGE_META: Record<Locale, { path: string; title: string; seoTitle: string; seoDescription: string; excerpt: string }> = {
   ca: {
     path: "guies/pont-desembre-catalunya",
     title: "Pont de desembre 2026 a Catalunya: quins dies són festius, escoles i botigues",
-    seoTitle: "Pont de desembre 2026 (Puríssima) a Catalunya, dia a dia",
+    seoTitle: "Pont de la Puríssima 2026 a Catalunya: festiu dimarts 8",
     seoDescription:
-      "Festius de desembre 2026 a Catalunya: dimarts 8 (la Immaculada), 25 i 26. Dilluns 7, només en 43 municipis: taula dia a dia, què demanar, escola i trànsit.",
+      "Dimarts 8 de desembre és festiu a tot Catalunya; dilluns 7, només en 43 municipis. Taula dia a dia, quin dia demanar, escola i trànsit.",
     excerpt:
       "Quins dies són festius al desembre del 2026 a Catalunya, per què el 6 i el 7 no ho són, com fer pont, si hi ha escola i si obren les botigues.",
   },
   es: {
     path: "guias/puente-diciembre-cataluna",
     title: "Puente de diciembre 2026 en Cataluña: qué días son festivos, colegios y tiendas",
-    seoTitle: "Puente de diciembre 2026 (Purísima) en Cataluña, día a día",
+    seoTitle: "Puente de la Purísima 2026 en Cataluña: festivo el martes 8",
     seoDescription:
-      "Festivos de diciembre 2026 en Cataluña: martes 8 (la Purísima), 25 y 26. El lunes 7, solo en 43 municipios: tabla día a día, qué pedir, colegios y tráfico.",
+      "El martes 8 de diciembre es festivo en toda Cataluña; el lunes 7, solo en 43 municipios. Tabla día a día, qué día pedir, colegios y tráfico.",
     excerpt:
       "Qué días son festivos en diciembre de 2026 en Cataluña, por qué el 6 y el 7 no lo son, cómo hacer puente, si hay colegio y si abren las tiendas.",
   },
   en: {
     path: "guides/december-long-weekend-catalonia",
     title: "December 2026 long weekend in Catalonia: which days are public holidays",
-    seoTitle: "December 2026 holidays in Catalonia: the bridge day by day",
+    seoTitle: "December long weekend 2026, Catalonia: holiday Tuesday 8",
     seoDescription:
-      "Holidays on Tuesday 8, Friday 25 and Saturday 26 December 2026; Monday 7 only in 43 towns. Day-by-day table, days to take off, schools, shops, traffic.",
+      "Tuesday 8 December is a public holiday across Catalonia; Monday 7, only in 43 towns. Day-by-day table, which day to take off, schools and traffic.",
     excerpt:
       "Which days are public holidays in Catalonia in December 2026, why the 6th and 7th are not, how to make a long weekend, schools and shops.",
   },

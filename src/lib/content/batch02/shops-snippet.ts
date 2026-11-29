@@ -18,20 +18,28 @@ import { electionPhase } from "@/lib/programmatic/elections/election-day";
  * The guide carries the day-dependent `shopsToday` block, so the nightly cron
  * re-renders it at 00:05 and the head is printed from the render clock, like
  * the school calendar's live title (content/live-title.ts). Null = the stored
- * strings, as today. ES and EN titles name no date and stay as stored.
+ * strings, as today.
+ *
+ * 29 Nov 2026, OWNER EXCEPTION to the 28-day rule (owner, 29 Nov 01:10; worker
+ * 14A, docs/SEO_EXPERIMENTS.md): from the same 30 Nov switch, all three titles
+ * and descriptions are the 28 Nov audit's ("Títols i descripcions nous"; ES
+ * string verbatim, CA/EN to match). Polling day stays in the stored strings
+ * for 29 Nov itself. Facts as above: Sundays 6, 13, 20, 27 and Tuesday 8
+ * December 2026 (Barcelona and the towns on the default days), 25-26 closed,
+ * 30 towns in TOWNS_NOV_DEC.
  */
 export const SHOPS_SNIPPET_AFTER: Record<Locale, { title: string | null; description: string }> = {
   ca: {
-    title: "Botigues obertes a Barcelona: diumenges de desembre",
-    description: "Al desembre, sí que poden obrir a Barcelona i Catalunya el 6, 8, 13, 20 i 27; 25 i 26, no. 30 municipis canvien.",
+    title: "Botigues obertes diumenges i festius, Catalunya, des. 2026",
+    description: "Els diumenges 6, 13, 20 i 27 i el dimarts 8 de desembre poden obrir; el 25 i el 26, no. Data a data i els 30 municipis que canvien.",
   },
   es: {
-    title: null,
-    description: "En diciembre, 6, 8, 13, 20 y 27: pueden abrir; 25 y 26, no. Tabla fecha a fecha y los 30 municipios que cambian.",
+    title: "Tiendas abiertas domingos y festivos, Cataluña, dic. 2026",
+    description: "Los domingos 6, 13, 20 y 27 y el martes 8 de diciembre pueden abrir; el 25 y el 26, no. Fecha a fecha y los 30 municipios que cambian.",
   },
   en: {
-    title: null,
-    description: "Shops may open on 6, 8, 13, 20 and 27 December, not on 25-26. Date-by-date table and the 30 towns that differ.",
+    title: "Shops open on Sundays and holidays, Catalonia, Dec 2026",
+    description: "Shops may open on Sundays 6, 13, 20 and 27 and Tuesday 8 December; not on the 25th or 26th. Date by date, and the 30 towns that differ.",
   },
 };
 
