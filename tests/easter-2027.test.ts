@@ -51,6 +51,8 @@ import { hasEnglishPage } from "../src/lib/programmatic/holidays/english.ts";
 import { capitalize, weekdayDayMonth } from "../src/lib/programmatic/holidays/format.ts";
 import { GUIDES } from "../src/lib/programmatic/holidays/links.ts";
 import { holidayFamilyPaths, municipalityPath } from "../src/lib/programmatic/holidays/paths.ts";
+import { DAY_PAGES } from "../src/lib/programmatic/spain-2027/days.ts";
+import { spainDayPath } from "../src/lib/programmatic/spain-2027/paths.ts";
 
 /**
  * Easter 2027 in Catalonia (31 Oct 2026): one dated page per language.
@@ -75,6 +77,8 @@ const PUBLISHED = new Set([
   ),
   ...holidayFamilyPaths().map((p) => p.path),
   ...SPAIN_REGIONS.flatMap((r) => LOCALES.map((locale) => `/${locale}/${regionPath(r.slug, locale)}/`)),
+  // 28 Nov 2026: the Spain-wide day pages ("¿es festivo el 25 de marzo de 2027?"), linked from the regions section.
+  ...DAY_PAGES.flatMap((iso) => LOCALES.map((locale) => spainDayPath(iso, locale))),
 ]);
 
 /* -------------------------------------------------------------------------- */
@@ -478,8 +482,8 @@ test("the FAQ opens with the searched 'when is Holy Week 2027' and answers Easte
 test("the body links the bridges guide and the work calendar in words, and gives the same year's school Christmas", () => {
   assert.deepEqual(SCHOOL_CHRISTMAS, { from: SCHOOL_YEARS.find((y) => y.label === SCHOOL_LABEL)!.christmas[0], to: SCHOOL_YEARS.find((y) => y.label === SCHOOL_LABEL)!.christmas[1] });
   assert.deepEqual(SCHOOL_CHRISTMAS, { from: "2026-12-22", to: "2027-01-07" });
-  const reread: Record<Locale, string> = { ca: "20 de novembre de 2026", es: "20 de noviembre de 2026", en: "20 November 2026" };
-  assert.equal(EASTER_DATES_REREAD, "2026-11-20");
+  const reread: Record<Locale, string> = { ca: "29 de novembre de 2026", es: "29 de noviembre de 2026", en: "29 November 2026" };
+  assert.equal(EASTER_DATES_REREAD, "2026-11-29");
   for (const locale of LOCALES) {
     const blocks = EASTER_2027.editions[locale].blocks;
     // Everything but the related rail (the last block).

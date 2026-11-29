@@ -4,9 +4,10 @@ import { HOLIDAYS_BY_YEAR, WEEKDAY_NAMES, addDays, daysBetween, holidayOn, short
 import { BARCELONA_LOCAL } from "@/lib/content/holidays/payload";
 import { metroDay, metroLines } from "@/lib/content/metro/tonight";
 import { SCHOOL_SOURCE, SCHOOL_YEARS } from "@/lib/content/school/calendar";
-import { SPAIN_REGIONS, regionPath } from "@/lib/content/school-spain/regions";
+import { shortSpan } from "@/lib/content/school-spain/panel";
+import { SPAIN_REGIONS, hubRegions, regionPath } from "@/lib/content/school-spain/regions";
 import type { Locale } from "@/lib/i18n/config";
-import { BOE_2027_ROWS, REGION_NAME, type Region } from "@/lib/programmatic/holidays/boe-2027";
+import { BOE_2027_ROWS, REGIONS, REGION_NAME, type BoeRow, type Region } from "@/lib/programmatic/holidays/boe-2027";
 import { councilLabel, displayName } from "@/lib/programmatic/holidays/copy";
 import type { CouncilApproved } from "@/lib/programmatic/holidays/council-2027";
 import { aranSwap, councilApproved2027, municipalities, nextYearFor, nextYearPublished } from "@/lib/programmatic/holidays/data";
@@ -15,6 +16,8 @@ import { dayPair } from "@/lib/programmatic/holidays/format";
 import { joinList } from "@/lib/programmatic/holidays/names";
 import { datePath, isDatePage, municipalityPath } from "@/lib/programmatic/holidays/paths";
 import type { SnapshotMunicipality } from "@/lib/programmatic/holidays/types";
+import { hasDayPage } from "@/lib/programmatic/spain-2027/days";
+import { spainDayPath } from "@/lib/programmatic/spain-2027/paths";
 
 import { MONTSERRAT_FREE } from "./day-trips";
 import { SIBLING_PATHS, runAround, runWords, type Run } from "./december-bridge";
@@ -103,8 +106,26 @@ export const EASTER_VERIFIED = "2026-10-31";
  * calendarifestius page, "el 2027 hi ha 14 festius, entre els quals
  * s'inclouen el 17 de maig i el 24 de setembre com a festius locals". The
  * other facts (councils, shops, TMB, the Passions) keep EASTER_VERIFIED.
+ *
+ * Re-read again on 28 Nov 2026 (worker 12D), curl + grep, same words: the
+ * Ordre EMT/52/2026 PDF (portaldogc documentId=1040896) "26 de març,
+ * divendres", "29 de març, dilluns", "Al territori d'Aran, la festa del dia
+ * 29 de març (Pasqua Florida) queda substituïda per la de 17 de juny";
+ * treball.gencat.cat's calendari-festes-2027 page, the same three; the
+ * Ordre EDF/66/2026 PDF "Setmana Santa: del 20 de març al 29 de març de
+ * 2027, ambdós inclosos"; BOE-A-2026-21254, "25 Jueves Santo." marked in 17
+ * columns, "26 Viernes Santo." in 19, "29 Lunes de Pascua." in 6.
+ *
+ * 29 Nov 2026 (worker 14A, reviewing and taking in 12D's work): the same four
+ * sources re-read with curl (all 200) + pdftotext + grep, the same words
+ * found: EMT/52/2026 "26 de març, divendres", "29 de març, dilluns", "Al
+ * territori d'Aran, la festa del dia 29 de març (Pasqua Florida) queda
+ * substituïda per la de 17 de juny"; the Treball page, the same three;
+ * EDF/66/2026 "Setmana Santa: del 20 de març al 29 de març de 2027, ambdós
+ * inclosos"; BOE-A-2026-21254, marks recounted from the table cells: 17, 19
+ * and 6 of 19 columns.
  */
-export const EASTER_DATES_REREAD = "2026-11-20";
+export const EASTER_DATES_REREAD = "2026-11-29";
 
 /** The year this page is about. The URL carries it, so the page never rolls over. */
 export const EASTER_YEAR = 2027;
@@ -765,6 +786,146 @@ export function planBlocks(locale: Locale): Block[] {
   ];
 }
 
+/* -------------------------------------------------------------------------- */
+/* 28 Nov 2026: Easter 2027 region by region (worker 12D)                      */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * 28 Nov 2026 (worker 12D, docs/SEO_EXPERIMENTS.md): "semana santa 2027" (44
+ * impressions at 13.0, 28 d), "festivos semana santa 2027" (25 at 10.4) and
+ * the school-holiday queries without a region ("cuando son las vacaciones de
+ * semana santa 2027" 29 at 9.4, "vacaciones escolares semana santa 2027" 18
+ * at 7.9) ask about Spain, and the page answered only for Catalonia, Madrid
+ * and Valencia. One table, nothing typed:
+ *
+ *  - Holidays: `BOE_2027_ROWS` (BOE-A-2026-21254, re-read 28 Nov 2026 with
+ *    curl + grep: "25 Jueves Santo." with 17 "**" marks, "26 Viernes Santo."
+ *    with 19 "*", "29 Lunes de Pascua." with 6 "***"; the module's own test
+ *    holds every row to the BOE table fixture).
+ *  - School breaks: `hubRegions()` (school-spain: each community's own order
+ *    or resolution for 2026-2027, the same cells as the Spain school hub;
+ *    Catalonia from Ordre EDF/66/2026, re-read 28 Nov 2026: "Setmana Santa:
+ *    del 20 de març al 29 de març de 2027, ambdós inclosos").
+ *
+ * Re-read both before the February peak: `EASTER_REGIONS_REREAD_BY`
+ * (tests/easter-regions-28nov.test.ts fails from that day).
+ */
+export const EASTER_REGIONS_REREAD_BY = "2027-02-15";
+
+function boeEasterRow(name: string): BoeRow {
+  const row = BOE_2027_ROWS.find((r) => r.name === name && r.date >= LOCAL_WINDOW.from && r.date <= LOCAL_WINDOW.to);
+  if (!row) throw new Error(`easter page: no ${name} row in the BOE 2027 table`);
+  return row;
+}
+
+const THURSDAY_ROW = boeEasterRow("Jueves Santo");
+const FRIDAY_ROW = boeEasterRow("Viernes Santo");
+const MONDAY_ROW = boeEasterRow("Lunes de Pascua");
+const SAN_JOSE_ROW = BOE_2027_ROWS.find((r) => r.name === "San José" && r.date.startsWith(String(EASTER_YEAR)));
+if (THURSDAY_ROW.date !== EASTER.holyThursday || FRIDAY_ROW.date !== EASTER.goodFriday || MONDAY_ROW.date !== EASTER.easterMonday) {
+  throw new Error("easter page: the BOE table and the Catalan calendar disagree on Holy Week");
+}
+
+/** Where each day is a holiday, in the BOE's column order. */
+export const EASTER_BOE = {
+  thursday: REGIONS.filter((r) => THURSDAY_ROW.marks[r]),
+  friday: REGIONS.filter((r) => FRIDAY_ROW.marks[r]),
+  monday: REGIONS.filter((r) => MONDAY_ROW.marks[r]),
+  sanJose: SAN_JOSE_ROW ? REGIONS.filter((r) => SAN_JOSE_ROW.marks[r]) : [],
+  sanJoseDate: SAN_JOSE_ROW?.date ?? null,
+} as const;
+
+/** One row per community and autonomous city: name (linked to its school calendar), Thursday, Monday, school break. */
+export function regionEasterRows(locale: Locale): string[][] {
+  const yes = { ca: "Sí", es: "Sí", en: "Yes" }[locale];
+  const aran = { ca: "Sí (a l'Aran, no)", es: "Sí (en Arán, no)", en: "Yes (not in Aran)" }[locale];
+  return hubRegions(locale).map((r) => {
+    const page = r.boe === "CT" ? `/${locale}/${SIBLING_PATHS.school[locale]}/` : `/${locale}/${regionPath(r.slug, locale)}/`;
+    const monday = MONDAY_ROW.marks[r.boe] ? (r.boe === "CT" ? aran : yes) : "No";
+    // The Spain school hub's cell: the record's own short label where it has one (Andalucía), "*" for a minimum (País Vasco).
+    const school = `${r.easter.labelShort ?? shortSpan(r.easter, locale)}${r.easter.minimum ? "*" : ""}`;
+    return [`[${r.short}](${page})`, THURSDAY_ROW.marks[r.boe] ? yes : "No", monday, school];
+  });
+}
+
+/** Every community's school break: the earliest and latest first day, and the earliest and latest last day, without class. */
+export function regionSchoolRange(): { firstFrom: string; lastFrom: string; firstTo: string; lastTo: string } {
+  const all = hubRegions("es").map((r) => r.easter);
+  const froms = all.map((p) => p.from).sort();
+  const tos = all.map((p) => p.to).sort();
+  return { firstFrom: froms[0]!, lastFrom: froms.at(-1)!, firstTo: tos[0]!, lastTo: tos.at(-1)! };
+}
+
+export function regionBlocks(locale: Locale): Block[] {
+  const E = EASTER;
+  const n = REGIONS.length;
+  const thu = EASTER_BOE.thursday.length;
+  const mon = EASTER_BOE.monday.length;
+  const noThu = joinList(REGIONS.filter((r) => !THURSDAY_ROW.marks[r]).map((r) => REGION_NAME[r][locale]), locale);
+  const sanJose =
+    EASTER_BOE.sanJoseDate && EASTER_BOE.sanJose.length
+      ? { date: EASTER_BOE.sanJoseDate, where: joinList(EASTER_BOE.sanJose.map((r) => REGION_NAME[r][locale]), locale) }
+      : null;
+  const dayLink = (iso: string, label: string) => (hasDayPage(iso) ? `[${label}](${spainDayPath(iso, locale)})` : null);
+  const days = [
+    dayLink(E.holyThursday, { ca: `és festiu el ${dm(E.holyThursday, "ca")} del ${EASTER_YEAR}?`, es: `¿es festivo el ${dm(E.holyThursday, "es")} de ${EASTER_YEAR}?`, en: `is ${dm(E.holyThursday, "en")} ${EASTER_YEAR} a holiday?` }[locale]),
+    dayLink(E.goodFriday, { ca: `i el ${dm(E.goodFriday, "ca")}?`, es: `¿y el ${dm(E.goodFriday, "es")}?`, en: `${dm(E.goodFriday, "en")}?` }[locale]),
+    dayLink(E.easterMonday, { ca: `i el ${dm(E.easterMonday, "ca")}?`, es: `¿y el ${dm(E.easterMonday, "es")}?`, en: `${dm(E.easterMonday, "en")}?` }[locale]),
+  ].filter((x): x is string => x !== null);
+  const dayLine = days.length
+    ? { ca: ` Dia a dia, per a tot Espanya: ${days.join(" · ")}`, es: ` Día a día, para toda España: ${days.join(" · ")}`, en: ` Day by day, for all of Spain: ${days.join(" · ")}` }[locale]
+    : "";
+  const sj = sanJose
+    ? {
+        ca: ` El ${dayDate(sanJose.date, "ca", false)} (Sant Josep) també és festiu a ${sanJose.where}.`,
+        es: ` El ${dayDate(sanJose.date, "es", false)} (San José) también es festivo en ${sanJose.where}.`,
+        en: ` ${cap(dayDate(sanJose.date, "en", false))} (St Joseph's Day) is also a holiday in ${sanJose.where}.`,
+      }[locale]
+    : "";
+  const heading = {
+    ca: `Setmana Santa ${EASTER_YEAR} per comunitats: Dijous Sant, Dilluns de Pasqua i vacances escolars`,
+    es: `Semana Santa ${EASTER_YEAR} por comunidades: Jueves Santo, Lunes de Pascua y vacaciones escolares`,
+    en: `Easter ${EASTER_YEAR} across Spain: Maundy Thursday, Easter Monday and school holidays by region`,
+  }[locale];
+  const intro = {
+    ca: `El **Divendres Sant (${dm(E.goodFriday, "ca")}) és festiu a tot Espanya**. El Dijous Sant i el Dilluns de Pasqua depenen de la comunitat: segons la relació de festes del 2027 del BOE (13 d'octubre de 2026), el Dijous Sant és festiu a ${thu} de les ${n} comunitats i ciutats autònomes (totes excepte ${noThu}) i el Dilluns de Pasqua, només a ${mon}. Les vacances escolars també canvien: cada comunitat fixa les seves.${sj}${dayLine}`,
+    es: `El **Viernes Santo (${dm(E.goodFriday, "es")}) es festivo en toda España**. El Jueves Santo y el Lunes de Pascua dependen de la comunidad: según la relación de fiestas de 2027 del BOE (13 de octubre de 2026), el Jueves Santo es festivo en ${thu} de las ${n} comunidades y ciudades autónomas (todas salvo ${noThu}) y el Lunes de Pascua, solo en ${mon}. Las vacaciones escolares también cambian: cada comunidad fija las suyas.${sj}${dayLine}`,
+    en: `**Good Friday (${dm(E.goodFriday, "en")}) is a public holiday across Spain**. Maundy Thursday and Easter Monday depend on the region: according to the 2027 list of holidays in the BOE (13 October 2026), Maundy Thursday is a holiday in ${thu} of the ${n} regions and autonomous cities (all but ${noThu}) and Easter Monday in only ${mon}. School holidays differ too: each region sets its own.${sj}${dayLine}`,
+  }[locale];
+  const caption = { ca: `Setmana Santa ${EASTER_YEAR} a cada comunitat`, es: `Semana Santa ${EASTER_YEAR} en cada comunidad`, en: `Easter ${EASTER_YEAR} in each region of Spain` }[locale];
+  const headers = {
+    ca: ["Comunitat", `Dijous Sant (${dm(E.holyThursday, "ca")})`, `Dilluns de Pasqua (${dm(E.easterMonday, "ca")})`, "Vacances escolars"],
+    es: ["Comunidad", `Jueves Santo (${dm(E.holyThursday, "es")})`, `Lunes de Pascua (${dm(E.easterMonday, "es")})`, "Vacaciones escolares"],
+    en: ["Region", `Maundy Thursday (${dm(E.holyThursday, "en")})`, `Easter Monday (${dm(E.easterMonday, "en")})`, "School Easter holidays"],
+  }[locale];
+  const note = {
+    ca: `Festius: BOE del 13 d'octubre de 2026 (el Divendres Sant ho és a totes); a l'Aran, el Dilluns de Pasqua passa al ${dm(E.aranDay, "ca")}. Cada municipi hi suma les seves festes locals. Vacances: primer i últim dia sense classe d'Infantil i Primària, segons l'ordre o resolució de cada comunitat per al curs ${SCHOOL_LABEL}. * País Basc: és el mínim; cada centre les pot allargar.`,
+    es: `Festivos: BOE del 13 de octubre de 2026 (el Viernes Santo lo es en todas); en Arán, el Lunes de Pascua pasa al ${dm(E.aranDay, "es")}. Cada municipio suma sus fiestas locales. Vacaciones: primer y último día sin clase de Infantil y Primaria, según la orden o resolución de cada comunidad para el curso ${SCHOOL_LABEL}. * País Vasco: es el mínimo; cada centro puede alargarlas.`,
+    en: `Holidays: BOE, 13 October 2026 (Good Friday is one in all of them); in Aran, Easter Monday moves to ${dm(E.aranDay, "en")}. Each town adds its own local holidays. School: first and last day without class for infant and primary pupils, from each region's order or resolution for ${SCHOOL_LABEL}. * Basque Country: a minimum; each school may lengthen it.`,
+  }[locale];
+  return [...h2(heading, intro), table(caption, headers, regionEasterRows(locale), note)];
+}
+
+/**
+ * 28 Nov 2026: the Catalan date pages of Holy Week (each lists the towns, the
+ * shops and the transport of its day), right under the day table:
+ * /es/festivos/dia/25-marzo-2027/, 26 and 29.
+ */
+export function datePagesLine(locale: Locale): Block[] {
+  const E = EASTER;
+  const items = [E.holyThursday, E.goodFriday, E.easterMonday]
+    .filter((iso) => isDatePage(iso))
+    .map((iso) => `[${{ ca: `${dm(iso, "ca")} del ${EASTER_YEAR}`, es: `${dm(iso, "es")} de ${EASTER_YEAR}`, en: `${dm(iso, "en")} ${EASTER_YEAR}` }[locale]}](${datePath(locale, iso)})`);
+  if (!items.length) return [];
+  return paras(
+    {
+      ca: `Cada dia a la seva pàgina, amb els municipis, les botigues i el transport: ${joinList(items, "ca")}.`,
+      es: `Cada día en su página, con los municipios, las tiendas y el transporte: ${joinList(items, "es")}.`,
+      en: `Each day on its own page, with the towns, shops and transport: ${joinList(items, "en")}.`,
+    }[locale],
+  );
+}
+
 export function buildEasterBody(locale: Locale): Block[] {
   const E = EASTER;
   const school = schoolEdges();
@@ -817,6 +978,12 @@ export function buildEasterBody(locale: Locale): Block[] {
     return local ? ` (${local})` : "";
   };
   const thursday = locale === "en" ? `Thursday the ${ordinal(Number(E.holyThursday.slice(8)))}` : `${{ ca: "dijous", es: "jueves" }[locale]} ${Number(E.holyThursday.slice(8))}`;
+  // 28 Nov 2026 (worker 12D): the rest of Spain, from the BOE table and every community's school order (regionBlocks).
+  const thuN = EASTER_BOE.thursday.length;
+  const monN = EASTER_BOE.monday.length;
+  const allN = REGIONS.length;
+  const noThu = joinList(REGIONS.filter((r) => !EASTER_BOE.thursday.includes(r)).map((r) => REGION_NAME[r][locale]), locale);
+  const range = regionSchoolRange();
 
   if (locale === "ca") {
     return [
@@ -831,6 +998,7 @@ export function buildEasterBody(locale: Locale): Block[] {
         { label: "Dilluns de Pasqua (dia de la mona)", value: `${cap(d(E.easterMonday, "ca"))}: festiu, excepte a l'Aran` },
         { label: "Vacances escolars", value: `${cap(runWords({ from: E.schoolFrom, to: E.schoolTo, days: 0 }, "ca"))}; es torna el ${d(school.back, "ca")}` },
         { label: "Pont amb un dia", value: `Demanant el ${thursday}: ${thursdayRun.days} dies, ${runWords(thursdayRun, "ca")}` },
+        { label: "A la resta d'Espanya", value: `Dijous Sant festiu a ${thuN} de ${allN} comunitats i ciutats autònomes (totes excepte ${noThu}); Dilluns de Pasqua, només a ${monN}` },
         ...(localSum ? [{ label: "Festes locals a tocar", value: `${cap(localSum)}${pending ? ", pendents del DOGC" : ""}` }] : []),
       ]),
       callout(
@@ -853,6 +1021,7 @@ export function buildEasterBody(locale: Locale): Block[] {
         `Dos: el **Divendres Sant, ${d(E.goodFriday, "ca")}**, i el **Dilluns de Pasqua, ${d(E.easterMonday, "ca")}**. Són dos dels ${b2link("workCalendar", "ca", "dotze festius del 2027 a tot Catalunya")}; a l'Aran, el Dilluns de Pasqua no és festiu, perquè el substitueix la Festa d'Aran, el ${d(E.aranDay, "ca")}.`,
       ),
       dayTable("ca"),
+      ...datePagesLine("ca"),
       ...h2(
         "És festiu el Divendres Sant del 2027?",
         `Sí. El ${d(E.goodFriday, "ca")} és festiu a tot Catalunya, i també a la resta d'Espanya: la relació estatal de festes el marca com a festa nacional a totes les comunitats.`,
@@ -862,6 +1031,7 @@ export function buildEasterBody(locale: Locale): Block[] {
         `No. El ${d(E.holyThursday, "ca")} és un dia feiner a Catalunya. Segons la relació de festes del 2027 publicada al BOE el 13 d'octubre de 2026, és festiu a totes les comunitats autònomes i a Ceuta i Melilla, **excepte a Catalunya i a la Comunitat Valenciana**. Catalunya fa festa, en canvi, el Dilluns de Pasqua, que també és festiu a ${regions}, i enlloc més.`,
         "Si viatges o tens família en una altra comunitat, compta amb el seu calendari: a Madrid o a Andalusia el Dijous Sant és festiu i el Dilluns de Pasqua, no.",
       ),
+      ...regionBlocks("ca"),
       ...h2(
         "El Dilluns de Pasqua del 2027",
         `És el ${d(E.easterMonday, "ca")}, festiu a tot Catalunya excepte a l'Aran, on el canvia la Festa d'Aran (${d(E.aranDay, "ca")}). És el dia de la mona.${schoolOnMonday ? " Les escoles, també les de l'Aran, encara són de vacances aquell dia." : ""}${mondayPage}`,
@@ -930,6 +1100,8 @@ export function buildEasterBody(locale: Locale): Block[] {
         { question: "És festiu el Divendres Sant del 2027?", answer: `Sí: el ${d(E.goodFriday, "ca")} és festiu a tot Catalunya i a tota Espanya.` },
         { question: "El Dijous Sant del 2027 és festiu a Catalunya?", answer: `No. El ${d(E.holyThursday, "ca")} és feiner a Catalunya. És festiu a totes les comunitats autònomes llevat de Catalunya i la Comunitat Valenciana.` },
         { question: `Quan és Pasqua el ${EASTER_YEAR}?`, answer: `El Diumenge de Pasqua és el ${dm(E.easterSunday, "ca")} i el Dilluns de Pasqua, el dia de la mona, el ${d(E.easterMonday, "ca")}. El dilluns és festiu a tot Catalunya excepte a l'Aran, on el substitueix la Festa d'Aran, el ${dm(E.aranDay, "ca")}.` },
+        { question: `És festiu el Dilluns de Pasqua del ${EASTER_YEAR}?`, answer: `A Catalunya, sí: el ${d(E.easterMonday, "ca")} és festiu a tot Catalunya excepte a l'Aran, que el canvia pel ${dm(E.aranDay, "ca")}. A la resta d'Espanya només ho és a ${regions}; a les altres comunitats, com Madrid o Andalusia, és feiner.` },
+        { question: `Quan són les vacances de Setmana Santa ${EASTER_YEAR} a la resta d'Espanya?`, answer: `Cada comunitat fixa les seves: comencen entre el ${d(range.firstFrom, "ca")} i el ${d(range.lastFrom, "ca")} i acaben entre el ${d(range.firstTo, "ca")} i el ${d(range.lastTo, "ca")}. A Catalunya van ${runWords({ from: E.schoolFrom, to: E.schoolTo, days: 0 }, "ca")}, tots dos inclosos. Les de cada comunitat són a la taula «Setmana Santa ${EASTER_YEAR} a cada comunitat».` },
         // 26 Nov 2026: "dia de la mona 2027" (GSC). Mercats de Barcelona, read 26 Nov 2026: «Cada Dilluns de Pasqua [...] la mona», «el regal estrella dels padrins als seus fillols»; the holiday, Ordre EMT/52/2026 on Treball's 2027 calendar page (read 26 Nov 2026).
         { question: `Quan és el dia de la mona del ${EASTER_YEAR}?`, answer: `El Dilluns de Pasqua, ${d(E.easterMonday, "ca")}: és el dia que els padrins regalen la mona als fillols, segons Mercats de Barcelona. És festiu a tot Catalunya excepte a l'Aran, i les escoles encara són de vacances.` },
         { question: `Quins dies són festius per Setmana Santa del ${EASTER_YEAR} a Barcelona?`, answer: `Els mateixos que a tot Catalunya: el Divendres Sant, ${dm(E.goodFriday, "ca")}, i el Dilluns de Pasqua, ${dm(E.easterMonday, "ca")}. Les dues festes locals de Barcelona del ${EASTER_YEAR} són més endavant: el ${d(E.whitMonday, "ca")} (Pasqua Granada) i el ${d(BCN_MERCE, "ca")} (la Mercè).` },
@@ -957,6 +1129,7 @@ export function buildEasterBody(locale: Locale): Block[] {
         { label: "Lunes de Pascua (día de la mona)", value: `${cap(d(E.easterMonday, "es"))}: festivo, salvo en Arán` },
         { label: "Vacaciones escolares", value: `${cap(runWords({ from: E.schoolFrom, to: E.schoolTo, days: 0 }, "es"))}; se vuelve el ${d(school.back, "es")}` },
         { label: "Puente con un día", value: `Pidiendo el ${thursday}: ${thursdayRun.days} días, ${runWords(thursdayRun, "es")}` },
+        { label: "En el resto de España", value: `Jueves Santo festivo en ${thuN} de ${allN} comunidades y ciudades autónomas (todas salvo ${noThu}); Lunes de Pascua, solo en ${monN}` },
         ...(localSum ? [{ label: "Fiestas locales junto a Semana Santa", value: `${cap(localSum)}${pending ? ", pendientes del DOGC" : ""}` }] : []),
       ]),
       callout(
@@ -976,6 +1149,7 @@ export function buildEasterBody(locale: Locale): Block[] {
         `Dos: el **Viernes Santo, ${d(E.goodFriday, "es")}**, y el **Lunes de Pascua, ${d(E.easterMonday, "es")}**. Son dos de los ${b2link("workCalendar", "es", "doce festivos de 2027 en toda Cataluña")}; en Arán, el Lunes de Pascua no es festivo, porque lo sustituye la Fiesta de Arán, el ${d(E.aranDay, "es")}.`,
       ),
       dayTable("es"),
+      ...datePagesLine("es"),
       ...h2(
         "¿Es festivo el Viernes Santo de 2027?",
         `Sí. El ${d(E.goodFriday, "es")} es festivo en toda Cataluña, y también en el resto de España: la relación estatal de fiestas lo marca como fiesta nacional en todas las comunidades.`,
@@ -985,6 +1159,7 @@ export function buildEasterBody(locale: Locale): Block[] {
         `No. El ${d(E.holyThursday, "es")} es laborable en Cataluña. Según la relación de fiestas de 2027 publicada en el BOE el 13 de octubre de 2026, es festivo en todas las comunidades autónomas y en Ceuta y Melilla, **salvo en Cataluña y en la Comunitat Valenciana**. Cataluña tiene fiesta, en cambio, el Lunes de Pascua, que también es festivo en ${regions}, y en ningún otro sitio.`,
         "Si viajas o tienes familia en otra comunidad, cuenta con su calendario: en Madrid o en Andalucía el Jueves Santo es festivo y el Lunes de Pascua, no.",
       ),
+      ...regionBlocks("es"),
       ...h2(
         "El Lunes de Pascua de 2027",
         `Es el ${d(E.easterMonday, "es")}, festivo en toda Cataluña salvo en Arán, donde lo cambia la Fiesta de Arán (${d(E.aranDay, "es")}). Es el día de la mona.${schoolOnMonday ? " Los colegios, también los de Arán, siguen de vacaciones ese día." : ""}${mondayPage}`,
@@ -1053,6 +1228,8 @@ export function buildEasterBody(locale: Locale): Block[] {
         { question: "¿Es festivo el Viernes Santo de 2027?", answer: `Sí: el ${d(E.goodFriday, "es")} es festivo en toda Cataluña y en toda España.` },
         { question: "¿El Jueves Santo de 2027 es festivo en Cataluña?", answer: `No. El ${d(E.holyThursday, "es")} es laborable en Cataluña. Es festivo en todas las comunidades autónomas salvo en Cataluña y en la Comunitat Valenciana.` },
         { question: `¿Cuándo es Pascua en ${EASTER_YEAR}?`, answer: `El Domingo de Pascua es el ${dm(E.easterSunday, "es")} y el Lunes de Pascua (Pascua Florida, el día de la mona), el ${d(E.easterMonday, "es")}. El lunes es festivo en toda Cataluña salvo en Arán, donde lo sustituye la Fiesta de Arán, el ${dm(E.aranDay, "es")}.` },
+        { question: `¿Es festivo el Lunes de Pascua de ${EASTER_YEAR}?`, answer: `En Cataluña, sí: el ${d(E.easterMonday, "es")} es festivo en toda Cataluña salvo en Arán, que lo cambia por el ${dm(E.aranDay, "es")}. En el resto de España solo lo es en ${regions}; en las demás comunidades, como Madrid o Andalucía, es laborable.` },
+        { question: `¿Cuándo son las vacaciones de Semana Santa ${EASTER_YEAR}?`, answer: `En Cataluña, ${runWords({ from: E.schoolFrom, to: E.schoolTo, days: 0 }, "es")}, ambos incluidos. En el resto de España cada comunidad fija las suyas: empiezan entre el ${d(range.firstFrom, "es")} y el ${d(range.lastFrom, "es")} y terminan entre el ${d(range.firstTo, "es")} y el ${d(range.lastTo, "es")}. Las de cada comunidad están en la tabla «Semana Santa ${EASTER_YEAR} en cada comunidad».` },
         { question: `¿Cuándo es el día de la mona de ${EASTER_YEAR}?`, answer: `El Lunes de Pascua, ${d(E.easterMonday, "es")}: es el día en que los padrinos regalan la mona a sus ahijados, según Mercats de Barcelona. Es festivo en toda Cataluña salvo en Arán, y los colegios todavía están de vacaciones.` },
         { question: `¿Qué días son festivos en Semana Santa de ${EASTER_YEAR} en Barcelona?`, answer: `Los mismos que en toda Cataluña: el Viernes Santo, ${dm(E.goodFriday, "es")}, y el Lunes de Pascua, ${dm(E.easterMonday, "es")}. Las dos fiestas locales de Barcelona en ${EASTER_YEAR} llegan después: el ${d(E.whitMonday, "es")} (Pascua Granada) y el ${d(BCN_MERCE, "es")} (La Mercè).` },
         { question: "¿Cuándo son las vacaciones de Semana Santa 2027 en los colegios de Cataluña?", answer: `${cap(runWords({ from: E.schoolFrom, to: E.schoolTo, days: 0 }, "es"))}, ambos incluidos. El último día de clase es el ${d(school.lastClass, "es")} y se vuelve el ${d(school.back, "es")}.` },
@@ -1078,6 +1255,7 @@ export function buildEasterBody(locale: Locale): Block[] {
       { label: "Easter Monday (day of the mona cake)", value: `${d(E.easterMonday, "en")}: public holiday, except in Aran` },
       { label: "School Easter holidays", value: `${cap(runWords({ from: E.schoolFrom, to: E.schoolTo, days: 0 }, "en"))}; back on ${d(school.back, "en")}` },
       { label: "Long weekend with one day off", value: `Take ${thursday} off: ${thursdayRun.days} days, ${runWords(thursdayRun, "en")}` },
+      { label: "Rest of Spain", value: `Maundy Thursday off in ${thuN} of ${allN} regions and autonomous cities (all but ${noThu}); Easter Monday in only ${monN}` },
       ...(localSum ? [{ label: "Local holidays next to it", value: `${cap(localSum)}${pending ? ", pending the DOGC order" : ""}` }] : []),
     ]),
     callout(
@@ -1097,6 +1275,7 @@ export function buildEasterBody(locale: Locale): Block[] {
       `Two: **Good Friday, ${d(E.goodFriday, "en")}**, and **Easter Monday, ${d(E.easterMonday, "en")}**. They are two of ${b2link("workCalendar", "en", "Catalonia's twelve public holidays in 2027")}; in Aran, Easter Monday is not a holiday, because the Festa d'Aran on ${d(E.aranDay, "en")} replaces it.`,
     ),
     dayTable("en"),
+    ...datePagesLine("en"),
     ...h2(
       "Is Good Friday 2027 a public holiday?",
       `Yes. ${d(E.goodFriday, "en")} is a public holiday across Catalonia and the rest of Spain: the national list marks it as a national holiday in every region.`,
@@ -1106,6 +1285,7 @@ export function buildEasterBody(locale: Locale): Block[] {
       `No. ${d(E.holyThursday, "en")} is a working day in Catalonia. According to the list of 2027 holidays published in the BOE (Spain's official gazette) on 13 October 2026, it is a holiday in every autonomous community and in Ceuta and Melilla **except Catalonia and the Valencian Community**. Catalonia has Easter Monday off instead, which is also a holiday in ${regions}, and nowhere else.`,
       "If you are travelling or have family elsewhere in Spain, go by their calendar: in Madrid or Andalusia Maundy Thursday is a holiday and Easter Monday is not.",
     ),
+    ...regionBlocks("en"),
     ...h2(
       "Easter Monday 2027",
       `It is ${d(E.easterMonday, "en")}, a public holiday across Catalonia except in Aran, which swaps it for the Festa d'Aran (${d(E.aranDay, "en")}). It is the day of the mona, the Easter cake.${schoolOnMonday ? " Schools, Aran's included, are still on holiday that day." : ""}${mondayPage}`,
@@ -1174,6 +1354,8 @@ export function buildEasterBody(locale: Locale): Block[] {
       { question: "Is Good Friday 2027 a public holiday in Barcelona?", answer: `Yes: ${d(E.goodFriday, "en")} is a public holiday in Barcelona, across Catalonia and in the whole of Spain.` },
       { question: "Is Maundy Thursday 2027 a holiday in Catalonia?", answer: `No. ${d(E.holyThursday, "en")} is a working day in Catalonia. It is a holiday in every other autonomous community except the Valencian Community.` },
       { question: `When is Easter ${EASTER_YEAR}?`, answer: `Easter Sunday is ${dm(E.easterSunday, "en")} and Easter Monday, the day of the mona cake, is ${d(E.easterMonday, "en")}. The Monday is a public holiday across Catalonia except in Aran, where the Festa d'Aran on ${dm(E.aranDay, "en")} replaces it.` },
+      { question: `Is Easter Monday ${EASTER_YEAR} a holiday in Spain?`, answer: `Only in some regions. In Catalonia, yes: ${d(E.easterMonday, "en")} is a public holiday everywhere except Aran, which swaps it for ${dm(E.aranDay, "en")}. Elsewhere it is a holiday only in ${regions}; in the other regions, such as Madrid or Andalusia, it is a working day.` },
+      { question: `When are the Easter ${EASTER_YEAR} school holidays in the rest of Spain?`, answer: `Each region sets its own: they start between ${d(range.firstFrom, "en")} and ${d(range.lastFrom, "en")} and end between ${d(range.firstTo, "en")} and ${d(range.lastTo, "en")}. In Catalonia they run from ${runWords({ from: E.schoolFrom, to: E.schoolTo, days: 0 }, "en")}, both included. Every region is in the table "Easter ${EASTER_YEAR} in each region of Spain".` },
       { question: `When is mona day (the Easter cake day) in ${EASTER_YEAR}?`, answer: `Easter Monday, ${d(E.easterMonday, "en")}: the day godparents give their godchildren the mona, according to Barcelona's municipal markets (Mercats de Barcelona). It is a public holiday across Catalonia except in Aran, and schools are still on holiday.` },
       { question: "When are the Easter 2027 school holidays in Catalonia?", answer: `From ${runWords({ from: E.schoolFrom, to: E.schoolTo, days: 0 }, "en")}, both included. The last school day is ${d(school.lastClass, "en")} and classes restart on ${d(school.back, "en")}.` },
       { question: "What long weekend can I make over Easter 2027?", answer: `Without booking anything, ${easterRun.days} days (${runWords(easterRun, "en")}). Taking ${thursday} off, ${thursdayRun.days} days (${runWords(thursdayRun, "en")}). Taking ${leaveWords(weekBefore, "en")} off, ${weekBeforeRun.days} days, ${runWords(weekBeforeRun, "en")}${matchesSchool ? ": the same dates as the school holidays" : ""}.` },
