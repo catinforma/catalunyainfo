@@ -55,7 +55,9 @@ test("body-dates.json: real instants, not one build time, never in the future", 
     assert.ok(!Number.isNaN(Date.parse(date)), date);
     assert.ok(Date.parse(date) <= Date.now() + 60_000, `${date} is in the future`);
   }
-  assert.ok(new Set(dates).size >= 15, `only ${new Set(dates).size} distinct dates: looks like one stamp for everything`);
+  // >= 12: on 29 Nov one commit (14B: the byline on every calculator, PVPC, Rodalies, fuel and
+  // butane template) really changed 38 families at once, leaving 14 distinct dates of ~60.
+  assert.ok(new Set(dates).size >= 12, `only ${new Set(dates).size} distinct dates: looks like one stamp for everything`);
   for (const record of Object.values(JSON_FILE.families)) {
     assert.match(record.fingerprint, new RegExp(`^v${JSON_FILE.version}:[0-9a-f]{32}$`));
     assert.ok(record.files > 0);
