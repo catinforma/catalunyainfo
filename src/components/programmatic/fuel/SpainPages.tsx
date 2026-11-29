@@ -457,9 +457,9 @@ export function SpainHubPage({ locale, summary }: { locale: FuelHubLocale; summa
       <div className="ci-shell py-10">
         <div className="ci-prose">
           {summary ? <ProvinceTable summary={summary} locale={locale} /> : <NoPrices locale={locale} />}
-          <AdSlot kind="top" locale={locale} path={crumbPath(spainHubCrumbs(locale))} />
           <FaqSection faq={spainHubFaq(locale, summary)} locale={locale} />
-          <Guidance locale={locale} read="render" />
+          {/* The ad box between the first two guidance sections (fuel/parts.tsx Guidance), away from the province table and the questions. */}
+          <Guidance locale={locale} read="render" ad={<AdSlot kind="top" locale={locale} path={crumbPath(spainHubCrumbs(locale))} />} />
         </div>
 
         <OtherProvinces current={null} locale={locale} />

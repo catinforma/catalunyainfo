@@ -208,7 +208,6 @@ export function EuriborRoute({ locale, data }: { locale: EuriborLocale; data: Eu
 
               {rows.length ? (
                 <>
-                  <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
                   <h2 id="ultimos-24-meses">{h.table}</h2>
                   <div className="ci-table-scroll mt-4">
                     <table className="ci-local-table ci-stack-table">
@@ -336,6 +335,8 @@ export function EuriborRoute({ locale, data }: { locale: EuriborLocale; data: Eu
                   en: "The “Next” column is not an official date: it is the range of days the BOE came out on over the last 12 months. The Banco de España publishes no calendar for these resolutions.",
                 })}
               </p>
+              {/* Between two passages of text: the tables above carry a BOE link per row (28 Nov 2026 audit). */}
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
 
               <h2 id="hipoteca">{h.how}</h2>
               {how.map((p) => (

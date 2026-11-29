@@ -995,7 +995,8 @@ export function SpainBridgesPageIntl({ locale }: { locale: Edition }) {
             </table>
           </div>
 
-          <AdSlot kind="top" locale={locale} path={crumbPath(bridgesCrumbsIntl(locale))} />
+          {/* No ad box on the bridges page (28 Nov 2026 audit): its body is a table with a link per community and a
+              list of community links, so no place in it is away from links. */}
           <h2 id="per-comunitat">{tr(locale, "Caps de setmana llargs sense vacances, per comunitat", "Long weekends with no leave, by region")}</h2>
           <ul>
             {editionCommunitiesAZ(locale).map((c) => {

@@ -445,7 +445,6 @@ export function TrafficFinesRoute({ locale }: { locale: TfLocale }) {
               </p>
               <CalculatorNextStep current="traffic-fines" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="servicios-oficiales">{hd.services}</h2>
               <ul>
                 {services.map((s) => (
@@ -456,6 +455,7 @@ export function TrafficFinesRoute({ locale }: { locale: TfLocale }) {
               </ul>
               <p>{servicesNote}</p>
               <Quote text={QUOTE.dgtEmail} href={SOURCES.dgtFine.url} label={dgtLabel} />
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
 
               <h2 id="plazos">{hd.deadlines}</h2>
               <div className="ci-table-scroll mt-4">

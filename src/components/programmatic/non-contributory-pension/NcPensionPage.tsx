@@ -516,13 +516,13 @@ export function NcPensionRoute({ locale }: { locale: NcLocale }) {
               </p>
               <CalculatorNextStep current="non-contributory-pension" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="cuantia">{hd.amounts}</h2>
               {table(
                 amountCols,
                 amountRows.map(([label, annual]) => [label, <strong key="m">{M(monthly(annual))}</strong>, Y(annual)]),
                 amountCaption,
               )}
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               {[...amountText, pensionRevaluationLine(locale, "non-contributory")].map((p) => (
                 <p key={p}>{md(p)}</p>
               ))}

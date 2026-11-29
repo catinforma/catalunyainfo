@@ -12,8 +12,10 @@ import { adsensePublisherId } from "@/lib/site";
  * "top" goes on every programmatic template after its first answer block and
  * at the start of EntryArticle bodies; "home-feed" is one card-sized item in
  * the first headlines grid of the home pages. Each box reserves its height in
- * CSS (.ci-ad-*); Google's `unfilled` status collapses it (the top boxes keep
- * their space).
+ * CSS (.ci-ad-*); an unfilled box keeps its space unless it is wholly below
+ * the screen (AdsRuntime). A box is never placed next to a nav, links, jump
+ * links, buttons or a form: tests/ads-adjacency.test.ts reads every caller
+ * (28 Nov 2026 audit).
  */
 const LABEL: Record<Locale, string> = { ca: "Publicitat", es: "Publicidad", en: "Advertisement" };
 

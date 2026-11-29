@@ -282,7 +282,6 @@ export function PurchaseCostsRoute({ locale }: { locale: PcLocale }) {
               <p className="text-sm text-[var(--color-muted)]">{disclaimer}</p>
               <CalculatorNextStep current="home-purchase-costs" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               {/* 27 Nov 2026: "cuánto cuesta escriturar una casa" and the notary-price queries; every cell is one engine run (page.ts deedCostTable). */}
               <h2 id="cuanto-cuesta-escriturar">{hd.deedCost}</h2>
               <p>
@@ -292,6 +291,7 @@ export function PurchaseCostsRoute({ locale }: { locale: PcLocale }) {
                   en: `Notary and Land Registry with their VAT, for one person buying a second-hand free-market home, with a ${EXAMPLE.folios}-folio deed, the first copy and one simple copy. The purchase taxes come on top:`,
                 })}
               </p>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <div className="ci-table-scroll mt-4">
                 <table className="ci-local-table ci-stack-table">
                   <thead>

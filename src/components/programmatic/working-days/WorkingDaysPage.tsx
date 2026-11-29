@@ -286,13 +286,13 @@ export function WorkingDaysRoute({ locale }: { locale: WdLocale }) {
               <p className="text-sm text-[var(--color-muted)]">{disclaimer}</p>
               <CalculatorNextStep current="working-days" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="ejemplos">{h.examples}</h2>
               <ul>
                 {examples.map((e) => (
                   <li key={e}>{e}</li>
                 ))}
               </ul>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
 
               <h2 id="administrativo">{h.admin}</h2>
               <Quote text={LEGAL_TEXTS.art30} locale={locale} />

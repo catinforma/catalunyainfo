@@ -347,7 +347,6 @@ export function ReservoirHubPage({ locale, server, totals }: { locale: Locale; s
               yearAgo={server.yearAgo}
             />
 
-            <AdSlot kind="top" locale={locale} path={crumbPath(hubCrumbs(locale))} />
             <nav aria-labelledby="ci-reservoir-pages">
               <h2 id="ci-reservoir-pages">{w.hub}</h2>
               <ul>
@@ -366,6 +365,9 @@ export function ReservoirHubPage({ locale, server, totals }: { locale: Locale; s
             {t.about.map((text) => (
               <p key={text}>{renderInline(text)}</p>
             ))}
+            {/* The ad box sits between two sections of text: not beside the levels table (a link per
+                reservoir) or the <nav> of reservoir pages (28 Nov 2026 audit, invalid-click policy). */}
+            <AdSlot kind="top" locale={locale} path={crumbPath(hubCrumbs(locale))} />
 
             <h2 id="ebre">{t.ebroTitle}</h2>
             <Paragraphs items={t.ebro} />

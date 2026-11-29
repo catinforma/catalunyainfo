@@ -404,6 +404,7 @@ export function SpainDayPage({ iso, locale = "es" }: { iso: string; locale?: Dat
   const w = dayWords(locale);
   const ui = UI[locale];
   const sections = w.sections(day);
+  const notes = w.notes(day);
   const { prev, next } = neighbours(iso);
   const sources = daySources(day);
   const shape = dayShape(day);
@@ -430,16 +431,18 @@ export function SpainDayPage({ iso, locale = "es" }: { iso: string; locale?: Dat
             </p>
           </div>
           <p className="ci-lead">{w.lead(day)}</p>
-          {w.notes(day).map((n) => (
-            <p key={n}>{n}</p>
-          ))}
           {iso === "2027-01-06" ? (
             <p>
               {ui.december} <Link href={december}>{ui.decemberLink}</Link>.
             </p>
           ) : null}
+          {notes.map((n) => (
+            <p key={n}>{n}</p>
+          ))}
 
-          <AdSlot kind="top" locale={locale} path={crumbPath(dayCrumbs(iso, locale))} />
+          {/* After the lead and the notes (text), never right under the December link (28 Nov 2026 audit):
+              on 6 Jan without notes there is no box. */}
+          {iso === "2027-01-06" && notes.length === 0 ? null : <AdSlot kind="top" locale={locale} path={crumbPath(dayCrumbs(iso, locale))} />}
           {sections.map((s) => (
             <section key={s.id} aria-labelledby={`ci-dia-${s.id}`}>
               <h2 id={`ci-dia-${s.id}`}>{s.question}</h2>

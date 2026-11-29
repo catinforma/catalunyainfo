@@ -282,9 +282,9 @@ export function ItvRoute({ locale }: { locale: ItvLocale }) {
                 <A href={catLinks.stationsUrl}>{L(locale, { es: "estaciones ITV de Cataluña", ca: "estacions ITV de Catalunya", en: "ITV stations in Catalonia" })}</A>
               </p>
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="frecuencia">{h.table}</h2>
               <p>{tableText[0]}</p>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <Quote>{QUOTE.age}</Quote>
               <div className="ci-table-scroll mt-4">
                 <table className="ci-local-table ci-stack-table">

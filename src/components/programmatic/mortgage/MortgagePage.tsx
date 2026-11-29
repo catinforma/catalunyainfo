@@ -165,11 +165,11 @@ export function MortgageRoute({ locale, data }: { locale: MortgageLocale; data: 
               </p>
               <CalculatorNextStep current="mortgage" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="como-se-calcula">{h.how}</h2>
               {how.map((p) => (
                 <p key={p}>{p}</p>
               ))}
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
 
               <h2 id="ley">{h.law}</h2>
               {law.map((item) => (

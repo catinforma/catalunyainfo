@@ -258,7 +258,6 @@ export function IpcRoute({ locale, data }: { locale: IpcLocale; data: ServerIpcD
 
               {rows.length ? (
                 <>
-                  <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
                   <h2 id="ultimos-24-meses">{h.table}</h2>
                   <div className="ci-table-scroll mt-4">
                     <table className="ci-local-table ci-stack-table">
@@ -306,6 +305,7 @@ export function IpcRoute({ locale, data }: { locale: IpcLocale; data: ServerIpcD
 
               <h2 id="calendario">{h.calendar}</h2>
               <p>{calIntro}</p>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <div className="ci-table-scroll mt-4">
                 <table className="ci-local-table ci-stack-table">
                   <thead>

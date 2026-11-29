@@ -216,7 +216,6 @@ export function MunicipalityPage({ m, locale }: { m: SnapshotMunicipality; local
           {/* The next useful step (lib/engagement/next-step-towns.ts): the 2027 planner for this town, then its Christmas fair. */}
           <NextStep step={townNextStep(m.slug, name, locale, crumbPath(crumbs), todayInCatalonia())} locale={locale} />
 
-          <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
           <h2 id="avui">{t.statusTitle}</h2>
           <HolidayStatus
             place={name}
@@ -225,6 +224,7 @@ export function MunicipalityPage({ m, locale }: { m: SnapshotMunicipality; local
             locale={locale}
             labels={STATUS_LABELS[locale]}
           />
+          <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
 
           {/* The 2027 days that sat here (t.nextLead) are on the first screen now (Town2027FirstLine). */}
           {t.nucleiLead ? <p>{t.nucleiLead}</p> : null}

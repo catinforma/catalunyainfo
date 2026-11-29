@@ -480,9 +480,9 @@ export function SubsidyRoute({ locale }: { locale: SubLocale }) {
               <SubsidyCalculator locale={locale} initial={DEFAULT_INPUT} />
               <CalculatorNextStep current="unemployment-subsidy" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="cuantia">{h.amount}</h2>
               <p>{amountText}</p>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <Table head={amountHead} rows={amountRows} />
               <Quote text={QUOTE.art278} url={SOURCES.lgss.url} label={lgss(L(locale, { es: "art. 278", ca: "art. 278", en: "art. 278" }))} />
               <p>

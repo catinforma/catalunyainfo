@@ -384,7 +384,6 @@ export function BonoSocialRoute({ locale }: { locale: BsLocale }) {
               </p>
               <CalculatorNextStep current="bono-social" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="descuento">{hd.discount}</h2>
               <div className="ci-table-scroll mt-4">
                 <table className="ci-local-table ci-stack-table">
@@ -412,6 +411,7 @@ export function BonoSocialRoute({ locale }: { locale: BsLocale }) {
                   </tbody>
                 </table>
               </div>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <p>{md(discountNote)}</p>
               <Quote text={`${QUOTE.window2026} ${QUOTE.rates2026}`} href={SOURCES.rdl7.url} label={rdl7(L(locale, { es: "art. 1.1", ca: "art. 1.1", en: "art. 1.1" }))} />
               <Quote text={`${QUOTE.permanent} ${QUOTE.permanentSevere}`} href={SOURCES.rd897.url} label={rd(L(locale, { es: "art. 6.3", ca: "art. 6.3", en: "art. 6.3" }))} />

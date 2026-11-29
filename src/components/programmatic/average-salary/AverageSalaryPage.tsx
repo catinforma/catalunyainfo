@@ -407,9 +407,9 @@ export function AverageSalaryRoute({ locale }: { locale: WageLocale }) {
               <WageFinder locale={locale} data={finderData(S)} initial={FINDER_DEFAULT} />
               <CalculatorNextStep current="average-salary" locale={locale} />
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="comunidades">{hd.regions}</h2>
               <RegionChart locale={locale} rows={ranking} national={h.mean} year={y} tableId={TABLES.dist.id} />
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <Grid
                 locale={locale}
                 caption={`${yearly}, ${y}. ${L(locale, { es: "Percentil 10: el 10 % gana menos; P25, P75 y P90, igual.", ca: "Percentil 10: el 10 % guanya menys; P25, P75 i P90, igual.", en: "10th percentile: 10% earn less; likewise P25, P75 and P90." })}`}

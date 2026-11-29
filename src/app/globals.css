@@ -1250,6 +1250,13 @@
   .ci-ad-home-top ins.adsbygoogle {
     height: var(--ci-ad-h);
   }
+  /* The home top box stands under the hero, whose last line is a row of
+     calculator links: 1.5rem more than the hero's own padding, so the label
+     never sits close under a link (28 Nov 2026 audit). In the HTML from the
+     start, so it moves nothing. */
+  .ci-ad-home-top {
+    margin-top: 1.5rem;
+  }
   /* A top box inside an article body (programmatic templates: after the first
      answer block), with room on both sides. */
   .ci-prose > .ci-ad-top {
@@ -1281,20 +1288,23 @@
     text-transform: uppercase;
     color: var(--color-muted);
   }
-  .ci-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
-    display: none;
+  /* Every box keeps its space when Google has nothing for it, or when
+     AdsRuntime leaves it empty because it stands next to links (without the
+     label and the rule): collapsing it after it was reserved would shift the
+     text up while it is read (28 Nov 2026 audit; until then only the top
+     boxes kept it). AdsRuntime removes a box (.ci-ad-collapsed) only if it is
+     wholly below the screen at that moment, where removing it moves nothing
+     the reader sees (CLS counts only shifts of visible content). */
+  .ci-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]),
+  .ci-ad.ci-ad-empty {
+    border-color: transparent;
   }
-  /* The top boxes keep their space when Google has nothing for them (without
-     the label and the rule): collapsing them later would shift the text up
-     after the reader has started reading. */
-  .ci-ad.ci-ad-top:has(ins.adsbygoogle[data-ad-status="unfilled"]),
-  .ci-ad.ci-ad-home-top:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
-    display: block;
-    border-top-color: transparent;
-  }
-  .ci-ad-top:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ci-ad-label,
-  .ci-ad-home-top:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ci-ad-label {
+  .ci-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ci-ad-label,
+  .ci-ad.ci-ad-empty .ci-ad-label {
     visibility: hidden;
+  }
+  .ci-ad.ci-ad-collapsed {
+    display: none;
   }
 
   /* --- Calculator right rail (components/AdsRuntime.tsx, lib/ads/placement.ts) ---

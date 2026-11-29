@@ -423,9 +423,9 @@ export function SmiRoute({ locale, data }: { locale: SmiLocale; data: SmiPageDat
                 </>
               ) : null}
 
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="smi-2026">{h.y26}</h2>
               <p>{y26Text[0]}</p>
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <Quote>{QUOTE.rd126art1}</Quote>
               <AmountsTable y={SMI_2026} locale={locale} caption={caption(SMI_2026)} />
               <p>{y26Text[1]}</p>
