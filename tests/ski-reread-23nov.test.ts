@@ -69,14 +69,15 @@ test("ski: Wednesday half price from FGC's 6 Nov note, with its own question; th
   }
 });
 
-test("ski: re-read due before the season starts (moved on 25 Nov, when Baqueira postponed 28 Nov)", () => {
+test("ski: re-read due before the season starts (moved on 25 Nov, when Baqueira postponed 28 Nov; on 30 Nov to the FGC opening)", () => {
   // 25 Nov 2026: Baqueira's news of 24 Nov postponed the 28 Nov opening and
   // gave no new date; the page says so. From 30 Nov 2026 (it may announce
   // over the weekend) re-read baqueira.es/es/noticias, the FGC calendars and
   // masella.com, write the opening section in the present or past tense
   // where it applies, move VERIFIED, then move this date to the FGC opening
   // (4 Dec) and then to the end of the FGC offers (8 Dec).
-  const REREAD_BY = "2026-11-30";
+  // 30 Nov 2026 (worker 19A): re-read; nothing open, no new Baqueira date, FGC calendars unchanged. Next: the FGC opening day.
+  const REREAD_BY = "2026-12-04";
   const today = new Date().toISOString().slice(0, 10);
   assert.ok(today < REREAD_BY || SKI.verifiedAt >= REREAD_BY, `ski: verified ${SKI.verifiedAt}, re-read due ${REREAD_BY}`);
 });

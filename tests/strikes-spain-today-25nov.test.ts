@@ -25,8 +25,10 @@ test("open airport strikes: Serveo starts at 23:00 on 25 Nov, so it is on from t
   assert.ok(!ids("2026-11-25").includes("huelga-outsmart-barajas"));
   assert.ok(ids("2026-11-26").includes("huelga-outsmart-barajas"));
   assert.ok(ids("2026-11-27").includes("huelga-outsmart-barajas"));
-  // The cited resolutions end on 30 Nov, except Serveo's (31 Jan 2027).
-  assert.deepEqual(ids("2026-12-01"), [SERVEO]);
+  // 30 Nov 2026: SAERCO's new resolution (nº 56) runs 1 Dec 2026 to 31 Jan 2027, like Serveo's; Groundforce's ended on 30 Nov; Outsmart's
+  // new one (nº 57) is in force too, but 1 Dec is a Tuesday.
+  assert.deepEqual(ids("2026-12-01"), ["huelga-saerco-controladores", SERVEO]);
+  assert.ok(ids("2026-12-03").includes("huelga-outsmart-barajas"), "Thursday 3 Dec");
   for (const s of SPAIN_OPEN_STRIKES) assert.match(s.inForceFrom, /^\d{4}-\d{2}-\d{2}$/, s.id);
 });
 

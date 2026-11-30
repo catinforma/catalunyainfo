@@ -100,5 +100,6 @@ test("ski 25 Nov: Vallter's closed chairlift is on the ski guide and Setcases; d
     const urls = JSON.stringify(module.sources);
     assert.doesNotMatch(urls, /informacio-tecnica|planol-pistes-fitxa-tecnica/, `${module.key}: 404 La Molina URL`);
   }
-  assert.equal(SKI.verifiedAt, "2026-11-25");
+  // 30 Nov 2026: re-read again (no opening, no new date); later re-reads move it on.
+  assert.ok(SKI.verifiedAt >= "2026-11-30", SKI.verifiedAt);
 });

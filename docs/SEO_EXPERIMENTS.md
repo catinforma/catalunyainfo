@@ -16747,3 +16747,19 @@ Shops: the stored strings keep polling day for Sunday 29 Nov itself (they name i
 **Go-live.** Deploy, then `publish.sh gran-recapte`, `publish.sh gran-recapte-links`, `publish.sh vot-correu`. IndexNow: the nine guide paths above.
 
 **Review 2026-12-21** (Gran Recapte results re-check, test guard); postal vote with the 14 Dec election review.
+
+## 2026-11-30 — Strikes Spain and ski re-read (worker 19A, ci-fonts, 13:30-14:30 CET; ca/es/en; body, key facts and sources only: no title, meta description, H1 or lead changed) (groups `huelgas-espana`, `ski`) (review 2026-12-14)
+
+**URLs:** `/ca/guies/vagues-espanya/`, `/es/guias/huelgas-espana/`, `/en/guides/strikes-spain/`; `/ca/guies/estacions-esqui-catalunya/`, `/es/guias/estaciones-esqui-cataluna/`, `/en/guides/ski-resorts-catalonia/`.
+
+**Why.** Two date guards failed on 30 Nov: `tests/strikes-spain.test.ts` ("this week" still 23-29 Nov) and `tests/ski-reread-23nov.test.ts` (ski re-read due 30 Nov, Baqueira had postponed 28 Nov).
+
+**Strikes Spain, changed.** `STRIKES_SPAIN_AS_OF` and `STRIKES_SPAIN_VERIFIED` → 2026-11-30. SAERCO: the Ministry of Transport's air list has a new resolution (nº 56, signed 30/11/2026 10:42; PDF: «entrará en vigor el 1 de diciembre de 2026 y estará vigente hasta el día 31 de enero de 2027»; the list's own line says «del 1 de noviembre», the PDF is followed), 98 workers, El Hierro excluded («con fecha 17 de noviembre de 2026, se produjo el cese de operaciones de la empresa en la dependencia de la torre de control del aeropuerto de El Hierro»): entry title now "eight airports", `msValidUntil` 2027-01-31. CSIF Madrid: BOCM núm. 287 (30 Nov) item 30, the TSJ's summons in CSIF's appeal against Orden 4977/2026 (Procedimiento de Derechos Fundamentales 1675/2026); CSIF (item 101044): «no supone la anulación de la orden recurrida»; added as a source and one clause. Osakidetza: ELA's site still behind an Anubis bot check (curl and WebFetch), so the basis line now says LAB had not called it off on the check day and ELA had not on 24 Nov (its last read); LAB's 2 Dec condition re-read unchanged.
+
+**Strikes Spain, unchanged.** Groundforce (El Prat): no new resolution on the air list at 14:00 (still to 30 Nov); kept today; the expiry test fails on 1 Dec (re-read the list then; cite or remove). Outsmart nº 57 and Serveo nº 55 (to 31 Jan 2027); rail list (newest the 12 Nov resolution); SEMAF (20 Nov), SCF (SCFCOM 42), ALFERRO (83/2026), CCOO rail, USCA, CESM, SMU (no new phase; huelgamedica.es feed newest 26 Nov), Basque list (newest 17 Nov), Treball (newest 23 Nov), Correos (Orden INT/1239/2026, past), CSIF call page 97107, FSC-CCOO road (23-24 Dec draft stays draft). BOE núm. 296 (28 Nov) and 297 (30 Nov): no strike item. No new strike for 30 Nov-14 Dec.
+
+**Ski, changed.** `VERIFIED` → 2026-11-30; read dates of the opening facts move to 30 Nov (FGC calendars, Masella, Port del Comte, Tavascan, Infoneu/Baqueira status, Vallter's 14,15 km); Baqueira FAQ says the 24 Nov note is still its newest. Nothing opened: Baqueira news newest 24/11/2026 («pospone la apertura»), the six FGC calendars unchanged (4 Dec; Espot 5 Dec; Núria 4-8, 12-13, from 19 Dec; to 4 Apr 2027), Masella blog 9926 «Fins a data d'inauguració de la temporada 2026-27», Port del Comte «ESTACIÓ TANCAT», 0,0 km. Transport dates keep 25 Nov (not re-read). `tests/ski-reread-23nov.test.ts` REREAD_BY → 2026-12-04 (the FGC opening), then 8 Dec.
+
+**Baseline (GSC, `snapshot.py page … 28`, 22-29 Nov):** huelgas-espana 332 clicks / 14,444 impressions, position 6.4-8.6; estaciones-esqui-cataluna 11 / 941, 5.6-8.3; estacions-esqui-catalunya 12 / 886, 4.8-5.6; ski-resorts-catalonia 0 / 11.
+
+**Review** 2026-12-14: same queries; ski after the FGC opening.
