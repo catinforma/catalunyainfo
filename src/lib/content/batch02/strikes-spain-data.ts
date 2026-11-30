@@ -306,15 +306,39 @@ import type { SpainNotHappening, SpainOpenStrike, SpainStrike } from "./strikes-
  * allows one day between them); the content changes below carry their own 29 Nov read date. CESM: newest items still 9-13 Nov. SEMAF, SCF (SCFCOM 42 «Nuevos
  * permisos»), rail list (newest 12 Nov): no new call. BOE núm. 295 (27 Nov, 227 items) and 296 (28 Nov, 328 items): no strike or
  * minimum-services item. BOCM of 28 Nov: home read, issue not searched.
+ *
+ * 30 Nov 2026 (13:30-14:30 CET, Monday): re-read (worker 19A, ci-fonts; docs/SEO_EXPERIMENTS.md, "2026-11-30 — Strikes Spain and ski re-read").
+ * CHANGED: Ministry air list, new first item: «Se publica la Resolución de Servicios Mínimos para la huelga indefinida convocada en SAERCO por los
+ * sindicatos USCA y CCOO, en los centros de trabajo de los aeropuertos de Jerez de la Frontera, A Coruña, Madrid-Cuatro Vientos, Sevilla, Vigo,
+ * Fuerteventura, Lanzarote y La Palma» (the list says «del 1 de noviembre de 2026 hasta el 31 de enero de 2027»; the PDF, nº 56, signed 30/11/2026
+ * 10:42 AM, says «Esta resolución entrará en vigor el 1 de diciembre de 2026 y estará vigente hasta el día 31 de enero de 2027»: the PDF is followed).
+ * The PDF also says «la huelga afecta a 98 trabajadores» and «con fecha 17 de noviembre de 2026, se produjo el cese de operaciones de la empresa en la
+ * dependencia de la torre de control del aeropuerto de El Hierro, quedando por tanto excluido ese aeropuerto»: SAERCO's entry cites it, runs to 31 Jan
+ * and lists eight airports. Groundforce (El Prat): no new resolution on the list at 14:00 (still «del 1 de octubre hasta el 30 de noviembre de 2026»);
+ * the strike is kept today, the day its resolution still covers, and the expiry test fails on 1 Dec: re-read the list that morning, then cite the new
+ * resolution or remove the entry (CGT Catalunya's site: nothing on Groundforce). Outsmart nº 57 and Serveo nº 55 still on the list (to 31 Jan 2027).
+ * CSIF Madrid: call page 97107 unchanged («30 de noviembre de 2026 y 1, 10, 11, 16 y 18 de diciembre de 2026», 9:00-11:00 and 17:00-19:00); new item
+ * 101044 (30 Nov) and BOCM núm. 287 (30 Nov), item 30: the TSJ's summons of interested parties in CSIF's appeal against Orden 4977/2026
+ * («Procedimiento de Derechos Fundamentales 1675/2026», five days); CSIF: «el emplazamiento judicial no supone la anulación de la orden recurrida»; no
+ * other strike item in that issue. Osakidetza: Basque list unchanged (newest the two care-home orders of 17 Nov; Osakidetza order of 26 Oct); LAB's note
+ * unchanged («si en la siguiente Mesa Sectorial del 2 de diciembre no se producen avances, mantendremos las jornadas de huelga convocadas para el 9 de
+ * diciembre en Araba, el 10 en Bizkaia, el 11 en Gipuzkoa y el 14 en el conjunto de Osakidetza»); LAB's home: nothing newer on Osakidetza. ELA's note:
+ * Anubis bot check again (curl and WebFetch), NOT READ: its entry's basis now says what LAB said on the check day and that ELA's site was last read on
+ * 24 Nov, so the "checked" date no longer vouches for ELA, and STRIKES_SPAIN_VERIFIED moves with everything else to 30 Nov. Correos: Orden
+ * INT/1239/2026 (BOE-A-2026-24259) unchanged, past. SMU: documentation page (preavisos of 4 Nov only), news list (newest 19 Nov), huelgamedica.es
+ * feed (newest 26 Nov): no new phase. CESM (newest 12 Nov), SEMAF (newest 20 Nov), SCF (SCFCOM 42, 27 Nov, permits), ALFERRO (newest 83/2026), CCOO
+ * rail, USCA (newest 3 Nov), the Ministry's rail list (newest the 12 Nov resolution for 17 Nov): no new call. Treball's list: newest 23/11/2026. FSC-CCOO
+ * road (26 Nov: «CCOO mantiene la huelga en el transporte profesional el 23 y 24 de diciembre»): the draft entry stays a draft (outside 30 Nov-14 Dec).
+ * BOE núm. 297 (30 Nov, 266 items) and 296 (28 Nov, 328 items): no strike or minimum-services item. No new strike found for 30 Nov-14 Dec.
  */
-export const STRIKES_SPAIN_AS_OF: string = "2026-11-27";
+export const STRIKES_SPAIN_AS_OF: string = "2026-11-30";
 
 /**
  * Printed as the page's "last verified" date and in every "checked on" line.
  * Typed as string (not the literal) so a test comparing it with the as-of
  * day never narrows it to `never` when the two differ.
  */
-export const STRIKES_SPAIN_VERIFIED: string = "2026-11-26";
+export const STRIKES_SPAIN_VERIFIED: string = "2026-11-30";
 
 const CDN = "https://cdn.transportes.gob.es/portal-web-transportes";
 const FICA = "https://ugt-fica.org/component/content/article";
@@ -439,6 +463,13 @@ export const SPAIN_URLS = {
   madridOrder4977: "https://www.bocm.es/bocm-20261119-16",
   /** CSIF Educación Madrid, 23 Sep 2026: «los días 20, 22, 26 y 30 de octubre de 2026, 3, 5, 11, 13, 16, 20, 24, 26 y 30 de noviembre de 2026 y 1, 10, 11, 16 y 18 de diciembre de 2026, en las franjas desde las 9:00 a las 11:00 horas de la mañana y desde las 17:00 a las 19:00 horas de la tarde». */
   csifMadrid: "https://www.csif.es/es/articulo/comunidaddemadrid/educacion/97107",
+  /**
+   * BOCM núm. 287 of 30 Nov 2026, item 30 (read that day): Resolución de 23 de noviembre de 2026 del Viceconsejero de Política y Organización Educativa, summons
+   * of interested parties: the TSJ of Madrid «ha instado a la Comunidad de Madrid para que realice los emplazamientos a cuantos aparezcan como interesados en el
+   * Procedimiento de Derechos Fundamentales 1675/2026», «en el plazo de cinco días». CSIF (item 101044, 30 Nov): «el emplazamiento judicial no supone la
+   * anulación de la orden recurrida».
+   */
+  madridSummons: "https://www.bocm.es/bocm-20261130-30",
   /** CSIF Educación Madrid, 21 Nov 2026: «Ayer, día 20 de noviembre de 2026, CSIF presentó un Recurso Contencioso Administrativo ante el TSJ de Madrid impugnando la La Orden 4977/2026». */
   csifMadridAppeal: "https://www.csif.es/es/articulo/comunidaddemadrid/educacion/100572",
   // Adif, 17 and 19 Nov: SCFCOM 37 (16 Nov 2026).
@@ -456,6 +487,8 @@ export const SPAIN_URLS = {
   // Airports.
   usca: "https://www.usca.es/usca-y-ccoo-convocan-huelga-indefinida-en-saerco-por-recortes-de-plantilla-y-riesgos-para-la-seguridad-operacional/",
   saercoResolution: `${CDN}/aereo/huelga-servicios-minimos/51_26-10-01--resolucion-huelga-saerco_vi.pdf`,
+  // 30 Nov 2026: new on the Ministry's air list (nº 56, signed 30 Nov 10:42), in force 1 Dec 2026 to 31 Jan 2027; El Hierro excluded (quotes in the 30 Nov note).
+  saercoResolutionDec: `${CDN}/aereo/huelga-servicios-minimos/56_26-12-01--resolucion_huelga_saerco_vi.pdf`,
   groundforceResolution: STRIKE_URLS.groundforce,
   outsmartResolution: `${CDN}/aereo/huelga-servicios-minimos/48_26-10-01---resolucion-outsmart--sate-mad_vi.pdf`,
   // 29 Nov 2026: new on the Ministry's air list, in force 1 Dec 2026 to 31 Jan 2027.
@@ -1165,9 +1198,9 @@ const SPAIN_STRIKES_ALL: SpainStrike[] = [
       en: `The SATSE, ELA, LAB, CCOO and UGT unions, according to ${link(U.euskadiOsakidetza, "the Basque Government's minimum-services order of 26 October")}. There is a condition: ${link(U.labOsakidetza, "LAB (13 November)")} and ${link(U.elaOsakidetza, "ELA (17 November)")} say they will keep the strike days of 9, 10, 11 and 14 December if the talks of 2 December (the health service's bargaining table) bring no progress.`,
     },
     basis: {
-      ca: `${link(U.euskadiOsakidetza, "L'ordre del Govern Basc del 26 d'octubre")}, a ${link(U.euskadiList, "la seva llista d'ordres de serveis mínims")}. El {checked} ni LAB ni ELA no l'havien desconvocada als seus webs; els tornarem a llegir després de la mesa del 2 de desembre.`,
-      es: `${link(U.euskadiOsakidetza, "La orden del Gobierno Vasco del 26 de octubre")}, en ${link(U.euskadiList, "su lista de órdenes de servicios mínimos")}. El {checked} ni LAB ni ELA la habían desconvocado en sus webs; volveremos a leerlos después de la mesa del 2 de diciembre.`,
-      en: `${link(U.euskadiOsakidetza, "The Basque Government's order of 26 October")}, on ${link(U.euskadiList, "its list of minimum-services orders")}. On {checked} neither LAB nor ELA had called it off on their websites; we will read them again after the talks of 2 December.`,
+      ca: `${link(U.euskadiOsakidetza, "L'ordre del Govern Basc del 26 d'octubre")}, a ${link(U.euskadiList, "la seva llista d'ordres de serveis mínims")}. El {checked} LAB no l'havia desconvocada al seu web; ELA tampoc no ho havia fet el 24 de novembre, l'última vegada que se'n va poder llegir el web. Els tornarem a llegir després de la mesa del 2 de desembre.`,
+      es: `${link(U.euskadiOsakidetza, "La orden del Gobierno Vasco del 26 de octubre")}, en ${link(U.euskadiList, "su lista de órdenes de servicios mínimos")}. El {checked} LAB no la había desconvocado en su web; ELA tampoco lo había hecho el 24 de noviembre, la última vez que se pudo leer la suya. Volveremos a leerlos después de la mesa del 2 de diciembre.`,
+      en: `${link(U.euskadiOsakidetza, "The Basque Government's order of 26 October")}, on ${link(U.euskadiList, "its list of minimum-services orders")}. On {checked} LAB had not called it off on its website; nor had ELA on 24 November, the last day its website could be read. We will read them again after the talks of 2 December.`,
     },
     minimumServices: {
       status: "published",
@@ -1233,9 +1266,9 @@ const SPAIN_STRIKES_ALL: SpainStrike[] = [
         en: "Madrid order: school heads and one teacher per 50, 70 or 90 pupils",
       },
       text: {
-        ca: `${link(U.madridOrder4252, "L'Ordre 4252/2026")} fixa els serveis mínims i ${link(U.madridOrder4977, "l'Ordre 4977/2026, de 17 de novembre")} (BOCM del 19; efectes des del dia següent) la modifica; no hi va haver acord amb els comitès de vaga. Ara, a cada centre: el director i el cap d'estudis; **un mestre per cada 50 alumnes** o fracció als centres amb segon cicle d'Infantil i Primària, **un professor per cada 90** alumnes d'ESO i FP Bàsica i **un per cada 70** de Batxillerat i cicles de grau mitjà i superior; un professor més per cada tres unitats a 6è de Primària, 4t d'ESO i els cursos finals de FP. A 2n de Batxillerat, a més, el professorat de les matèries de la PAU durant el **50%** de les hores setmanals de cada grup fins al 31 de gener de 2027 (75% fins al 30 d'abril i 90% després). El {checked}, ${link(U.csifMadridAppeal, "segons CSIF")}, l'ordre del 17 de novembre està impugnada davant el TSJ de Madrid (recurs del 20 de novembre) i al seu web no hi consta cap resolució.`,
-        es: `${link(U.madridOrder4252, "La Orden 4252/2026")} fija los servicios mínimos y ${link(U.madridOrder4977, "la Orden 4977/2026, de 17 de noviembre")} (BOCM del 19; efectos desde el día siguiente) la modifica; no hubo acuerdo con los comités de huelga. Ahora, en cada centro: el director y el jefe de estudios; **un maestro por cada 50 alumnos** o fracción en los centros con segundo ciclo de Infantil y Primaria, **un profesor por cada 90** alumnos de ESO y FP Básica y **uno por cada 70** de Bachillerato y ciclos de grado medio y superior; un profesor más por cada tres unidades en 6.º de Primaria, 4.º de ESO y los cursos finales de FP. En 2.º de Bachillerato, además, el profesorado de las materias de la PAU durante el **50%** de las horas semanales de cada grupo hasta el 31 de enero de 2027 (75% hasta el 30 de abril y 90% después). El {checked}, ${link(U.csifMadridAppeal, "según CSIF")}, la orden del 17 de noviembre está recurrida ante el TSJ de Madrid (recurso del 20 de noviembre) y en su web no consta ninguna resolución.`,
-        en: `${link(U.madridOrder4252, "Order 4252/2026")} sets the minimum services and ${link(U.madridOrder4977, "Order 4977/2026 of 17 November")} (BOCM, 19 November; in force from the next day) amends it; there was no agreement with the strike committees. Now, in each school: the head and the head of studies; **one teacher per 50 pupils** or part of 50 in schools with the second cycle of nursery (Infantil) and primary, **one teacher per 90** pupils of ESO and basic vocational training, and **one per 70** in Bachillerato and intermediate and higher vocational cycles; one more teacher per three classes in the last year of primary, 4th year of ESO and the final years of vocational training. In the second year of Bachillerato, teachers of the university-entrance (PAU) subjects also count during **50%** of each group's weekly hours until 31 January 2027 (75% until 30 April and 90% after). On {checked}, ${link(U.csifMadridAppeal, "according to CSIF")}, the order of 17 November is under appeal to the Madrid High Court (TSJ; filed on 20 November) and its website shows no ruling.`,
+        ca: `${link(U.madridOrder4252, "L'Ordre 4252/2026")} fixa els serveis mínims i ${link(U.madridOrder4977, "l'Ordre 4977/2026, de 17 de novembre")} (BOCM del 19; efectes des del dia següent) la modifica; no hi va haver acord amb els comitès de vaga. Ara, a cada centre: el director i el cap d'estudis; **un mestre per cada 50 alumnes** o fracció als centres amb segon cicle d'Infantil i Primària, **un professor per cada 90** alumnes d'ESO i FP Bàsica i **un per cada 70** de Batxillerat i cicles de grau mitjà i superior; un professor més per cada tres unitats a 6è de Primària, 4t d'ESO i els cursos finals de FP. A 2n de Batxillerat, a més, el professorat de les matèries de la PAU durant el **50%** de les hores setmanals de cada grup fins al 31 de gener de 2027 (75% fins al 30 d'abril i 90% després). El {checked}, ${link(U.csifMadridAppeal, "segons CSIF")}, l'ordre del 17 de novembre està impugnada davant el TSJ de Madrid (recurs del 20 de novembre) i al seu web no hi consta cap resolució; el ${link(U.madridSummons, "BOCM del 30 de novembre")} publica l'emplaçament dels interessats en aquest procediment (1675/2026), que, com diu CSIF, no anul·la l'ordre.`,
+        es: `${link(U.madridOrder4252, "La Orden 4252/2026")} fija los servicios mínimos y ${link(U.madridOrder4977, "la Orden 4977/2026, de 17 de noviembre")} (BOCM del 19; efectos desde el día siguiente) la modifica; no hubo acuerdo con los comités de huelga. Ahora, en cada centro: el director y el jefe de estudios; **un maestro por cada 50 alumnos** o fracción en los centros con segundo ciclo de Infantil y Primaria, **un profesor por cada 90** alumnos de ESO y FP Básica y **uno por cada 70** de Bachillerato y ciclos de grado medio y superior; un profesor más por cada tres unidades en 6.º de Primaria, 4.º de ESO y los cursos finales de FP. En 2.º de Bachillerato, además, el profesorado de las materias de la PAU durante el **50%** de las horas semanales de cada grupo hasta el 31 de enero de 2027 (75% hasta el 30 de abril y 90% después). El {checked}, ${link(U.csifMadridAppeal, "según CSIF")}, la orden del 17 de noviembre está recurrida ante el TSJ de Madrid (recurso del 20 de noviembre) y en su web no consta ninguna resolución; el ${link(U.madridSummons, "BOCM del 30 de noviembre")} publica el emplazamiento de los interesados en ese procedimiento (1675/2026), que, como dice CSIF, no anula la orden.`,
+        en: `${link(U.madridOrder4252, "Order 4252/2026")} sets the minimum services and ${link(U.madridOrder4977, "Order 4977/2026 of 17 November")} (BOCM, 19 November; in force from the next day) amends it; there was no agreement with the strike committees. Now, in each school: the head and the head of studies; **one teacher per 50 pupils** or part of 50 in schools with the second cycle of nursery (Infantil) and primary, **one teacher per 90** pupils of ESO and basic vocational training, and **one per 70** in Bachillerato and intermediate and higher vocational cycles; one more teacher per three classes in the last year of primary, 4th year of ESO and the final years of vocational training. In the second year of Bachillerato, teachers of the university-entrance (PAU) subjects also count during **50%** of each group's weekly hours until 31 January 2027 (75% until 30 April and 90% after). On {checked}, ${link(U.csifMadridAppeal, "according to CSIF")}, the order of 17 November is under appeal to the Madrid High Court (TSJ; filed on 20 November) and its website shows no ruling; the ${link(U.madridSummons, "BOCM of 30 November")} publishes the summons of interested parties in that case (1675/2026), which, as CSIF says, does not annul the order.`,
       },
     },
     sources: [
@@ -1243,6 +1276,7 @@ const SPAIN_STRIKES_ALL: SpainStrike[] = [
       { name: "ORDEN 4977/2026, de 17 de noviembre, por la que se modifica la Orden 4252/2026 (BOCM núm. 278, 19 de noviembre de 2026)", url: U.madridOrder4977, publisher: "Comunidad de Madrid, Boletín Oficial (BOCM)" },
       { name: "CSIF Educación Madrid convoca huelga indefinida a partir del 14 de octubre (23 de septiembre de 2026)", url: U.csifMadrid, publisher: "CSIF Educación Madrid" },
       { name: "CSIF lleva a los tribunales los servicios mínimos abusivos impuestos por la Consejería de Educación (21 de noviembre de 2026)", url: U.csifMadridAppeal, publisher: "CSIF Educación Madrid" },
+      { name: "Resolución de 23 de noviembre de 2026: emplazamiento de los interesados en el recurso contencioso-administrativo de CSIF contra la Orden 4977/2026, Procedimiento de Derechos Fundamentales 1675/2026 (BOCM núm. 287, 30 de noviembre de 2026)", url: U.madridSummons, publisher: "Comunidad de Madrid, Boletín Oficial (BOCM)" },
     ],
   },
   /*
@@ -1309,31 +1343,33 @@ export const SPAIN_STRIKES: SpainStrike[] = SPAIN_STRIKES_ALL.filter((strike) =>
 /* -------------------------------------------------------------------------- */
 
 /**
- * The three strikes with a minimum-services resolution in force on the
- * Ministry of Transport's air list on 10 Nov 2026 ("los efectos de la
- * resolución serán del 1 de octubre hasta el 30 de noviembre de 2026").
+ * The strikes with a minimum-services resolution in force on the Ministry of
+ * Transport's air list (first three from 10 Nov 2026 ("los efectos de la
+ * resolución serán del 1 de octubre hasta el 30 de noviembre de 2026"; Serveo from 25 Nov; SAERCO and Outsmart renewed to 31 Jan 2027).
  * Wording follows the list's own text; the resolutions' figures are not
  * restated.
  */
 export const SPAIN_OPEN_STRIKES: SpainOpenStrike[] = [
   {
     id: "huelga-saerco-controladores",
-    msValidUntil: "2026-11-30",
+    // 30 Nov 2026: a new resolution (nº 56, signed 30 Nov) is in force from 1 Dec 2026 to 31 Jan 2027; SAERCO left El Hierro's tower on 17 Nov.
+    msValidUntil: "2027-01-31",
     inForceFrom: "2026-04-17",
     short: { ca: "controladors aeris de SAERCO", es: "controladores aéreos de SAERCO", en: "SAERCO air traffic controllers" },
     title: {
-      ca: "Controladors aeris de SAERCO: nou aeroports",
-      es: "Controladores aéreos de SAERCO: nueve aeropuertos",
-      en: "SAERCO air traffic controllers: nine airports",
+      ca: "Controladors aeris de SAERCO: vuit aeroports",
+      es: "Controladores aéreos de SAERCO: ocho aeropuertos",
+      en: "SAERCO air traffic controllers: eight airports",
     },
     text: {
-      ca: `Vaga indefinida convocada pels sindicats USCA i CCOO a les torres de control que gestiona SAERCO, des de les 0.00 h del 17 d'abril de 2026 (${link(U.usca, "USCA")}). Afecta els aeroports de Jerez de la Frontera, la Corunya, Madrid-Cuatro Vientos, Sevilla, Vigo, El Hierro, Fuerteventura, Lanzarote i La Palma. La ${link(U.saercoResolution, "resolució de serveis mínims")} vigent té efectes de l'1 d'octubre al 30 de novembre de 2026, segons ${link(U.ministryAir, "la llista del Ministeri de Transports")}.`,
-      es: `Huelga indefinida convocada por los sindicatos USCA y CCOO en las torres de control que gestiona SAERCO, desde las 0.00 h del 17 de abril de 2026 (${link(U.usca, "USCA")}). Afecta a los aeropuertos de Jerez de la Frontera, A Coruña, Madrid-Cuatro Vientos, Sevilla, Vigo, El Hierro, Fuerteventura, Lanzarote y La Palma. La ${link(U.saercoResolution, "resolución de servicios mínimos")} vigente tiene efectos del 1 de octubre al 30 de noviembre de 2026, según ${link(U.ministryAir, "la lista del Ministerio de Transportes")}.`,
-      en: `An indefinite strike called by the unions USCA and CCOO at the control towers run by SAERCO, from 00:00 on 17 April 2026 (${link(U.usca, "USCA")}). It affects the airports of Jerez de la Frontera, A Coruña, Madrid-Cuatro Vientos, Seville, Vigo, El Hierro, Fuerteventura, Lanzarote and La Palma. The ${link(U.saercoResolution, "minimum-services resolution")} in force runs from 1 October to 30 November 2026, according to ${link(U.ministryAir, "the Ministry of Transport's list")}.`,
+      ca: `Vaga indefinida convocada pels sindicats USCA i CCOO a les torres de control que gestiona SAERCO, des de les 0.00 h del 17 d'abril de 2026 (${link(U.usca, "USCA")}). Afecta els aeroports de Jerez de la Frontera, la Corunya, Madrid-Cuatro Vientos, Sevilla, Vigo, Fuerteventura, Lanzarote i La Palma; el del Hierro ja no, perquè SAERCO va deixar d'operar-ne la torre de control el 17 de novembre de 2026. La ${link(U.saercoResolution, "resolució de serveis mínims")} vigent té efectes de l'1 d'octubre al 30 de novembre de 2026, i ${link(U.saercoResolutionDec, "la següent")}, signada el 30 de novembre, de l'1 de desembre de 2026 al 31 de gener de 2027 (diu que la vaga afecta 98 treballadors), segons ${link(U.ministryAir, "la llista del Ministeri de Transports")}.`,
+      es: `Huelga indefinida convocada por los sindicatos USCA y CCOO en las torres de control que gestiona SAERCO, desde las 0.00 h del 17 de abril de 2026 (${link(U.usca, "USCA")}). Afecta a los aeropuertos de Jerez de la Frontera, A Coruña, Madrid-Cuatro Vientos, Sevilla, Vigo, Fuerteventura, Lanzarote y La Palma; al de El Hierro ya no, porque SAERCO dejó de operar su torre de control el 17 de noviembre de 2026. La ${link(U.saercoResolution, "resolución de servicios mínimos")} vigente tiene efectos del 1 de octubre al 30 de noviembre de 2026, y ${link(U.saercoResolutionDec, "la siguiente")}, firmada el 30 de noviembre, del 1 de diciembre de 2026 al 31 de enero de 2027 (dice que la huelga afecta a 98 trabajadores), según ${link(U.ministryAir, "la lista del Ministerio de Transportes")}.`,
+      en: `An indefinite strike called by the unions USCA and CCOO at the control towers run by SAERCO, from 00:00 on 17 April 2026 (${link(U.usca, "USCA")}). It affects the airports of Jerez de la Frontera, A Coruña, Madrid-Cuatro Vientos, Seville, Vigo, Fuerteventura, Lanzarote and La Palma; no longer El Hierro, whose control tower SAERCO stopped operating on 17 November 2026. The ${link(U.saercoResolution, "minimum-services resolution")} in force runs from 1 October to 30 November 2026, and ${link(U.saercoResolutionDec, "the next one")}, signed on 30 November, from 1 December 2026 to 31 January 2027 (it says the strike affects 98 workers), according to ${link(U.ministryAir, "the Ministry of Transport's list")}.`,
     },
     sources: [
       { name: "USCA y CCOO convocan huelga indefinida en SAERCO (7 de abril de 2026)", url: U.usca, publisher: "USCA" },
       { name: "Resolución de servicios mínimos de la huelga indefinida en SAERCO (efectos del 1 de octubre al 30 de noviembre de 2026)", url: U.saercoResolution, publisher: MINISTRY },
+      { name: "Resolución de servicios mínimos de la huelga indefinida en SAERCO (del 1 de diciembre de 2026 al 31 de enero de 2027; firmada el 30 de noviembre de 2026)", url: U.saercoResolutionDec, publisher: MINISTRY },
       SRC.ministryAir,
     ],
   },

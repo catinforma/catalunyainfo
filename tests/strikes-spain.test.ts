@@ -674,6 +674,8 @@ test("25 Nov 2026: Madrid public schools, CSIF's partial stoppages (BOCM Orden 4
       "https://www.bocm.es/bocm-20261119-16",
       "https://www.csif.es/es/articulo/comunidaddemadrid/educacion/97107",
       "https://www.csif.es/es/articulo/comunidaddemadrid/educacion/100572",
+      // 30 Nov 2026: BOCM núm. 287, the TSJ's summons in CSIF's appeal (procedure 1675/2026).
+      "https://www.bocm.es/bocm-20261130-30",
     ],
   );
   for (const locale of LOCALES) {
