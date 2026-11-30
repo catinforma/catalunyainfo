@@ -9,7 +9,7 @@ import { CopyPostButton } from "./CopyPostButton";
  * button, and what to check before pasting. Shared by the private token page
  * (`/canal/<token>/`) and the CMS (`/admin/canal/`).
  */
-function Post({ id, title, message }: { id: string; title: string; message: ChannelMessage }) {
+function Post({ id, title, message, note }: { id: string; title: string; message: ChannelMessage; note?: string }) {
   return (
     <section className="mt-8" aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`} className="text-xl">
@@ -34,13 +34,16 @@ function Post({ id, title, message }: { id: string; title: string; message: Chan
         </ul>
       ) : null}
       <p className="mt-2 text-xs text-[var(--color-muted)]">
-        {message.notable ? "Hi ha alguna cosa destacada: l'enllaç va a la pàgina corresponent." : "Dia tranquil: l'enllaç va a una pàgina de temporada."}
+        {note ?? (message.notable ? "Hi ha alguna cosa destacada: l'enllaç va a la pàgina corresponent." : "Dia tranquil: l'enllaç va a una pàgina de temporada.")}
       </p>
     </section>
   );
 }
 
-export function ChannelPosts({ today, tomorrow, liveNote }: { today: ChannelMessage; tomorrow: ChannelMessage; liveNote: string }) {
+type AgentPost = { text: string; source: "agent" | "fallback"; at: string } | null;
+
+export function ChannelPosts({ today, tomorrow, liveNote, agent = null }: { today: ChannelMessage; tomorrow: ChannelMessage; liveNote: string; agent?: AgentPost }) {
+  const agentLines = agent ? agent.text.split("\n") : [];
   return (
     <main className="ci-shell py-8">
       <p className="ci-label">Canal de WhatsApp</p>
@@ -52,7 +55,15 @@ export function ChannelPosts({ today, tomorrow, liveNote }: { today: ChannelMess
         </a>{" "}
         i enganxa&apos;l. Només conté dades que el web ja mostra verificades per a aquell dia. {liveNote}
       </p>
-      <Post id="post-today" title="Avui" message={today} />
+      {agent && agent.source === "agent" ? (
+        <Post
+          id="post-agent"
+          title="Avui · versió del dia (agent de les 00:05)"
+          message={{ ...today, text: agent.text, lines: agentLines, warnings: [] }}
+          note="Escrit cada nit amb els mateixos fets verificats, canviant el tema segons el dia i sense repetir els últims dies; un control automàtic comprova enllaços, xifres i repeticions. Sense preus ni embassaments: són al missatge de sota."
+        />
+      ) : null}
+      <Post id="post-today" title={agent && agent.source === "agent" ? "Avui · versió fixa (amb dades en directe)" : "Avui"} message={today} />
       <Post id="post-tomorrow" title="Demà" message={tomorrow} />
     </main>
   );

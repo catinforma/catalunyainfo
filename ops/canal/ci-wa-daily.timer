@@ -1,0 +1,9 @@
+[Unit]
+Description=CatalunyaInfo: WhatsApp channel post every night at 00:05 (Europe/Madrid)
+
+[Timer]
+OnCalendar=*-*-* 00:05:00 Europe/Madrid
+Persistent=true
+
+[Install]
+WantedBy=timers.target

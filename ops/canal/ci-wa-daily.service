@@ -1,0 +1,14 @@
+[Unit]
+Description=CatalunyaInfo: nightly WhatsApp channel post (agent + checker, ops/canal/wa-daily.sh)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=claude
+Group=claude
+Environment=HOME=/home/claude
+Environment=PATH=/home/claude/.local/bin:/usr/local/bin:/usr/bin:/bin
+WorkingDirectory=/home/claude/catinfov2
+ExecStart=/bin/bash -c '/home/claude/catinfov2/ops/canal/wa-daily.sh >> /home/claude/ops-log/wa-daily.log 2>&1'
+TimeoutStartSec=900
+Nice=10
