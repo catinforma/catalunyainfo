@@ -99,16 +99,38 @@ import {
  * them equal.
  */
 
-export const GRAN_RECAPTE_AS_OF = "2026-11-16";
+export const GRAN_RECAPTE_AS_OF = "2026-11-30";
 /**
  * First full read (4 Nov 2026). The volunteer and shop facts were read that
  * day and not again: the collection was over when the page was re-read on
  * 16 Nov (home, donation pages, ACATBAL's "fins a mitjans de desembre",
  * transparency: 2025 figures unchanged, no 2026 results yet).
+ *
+ * Re-read 30 Nov 2026 (curl, raw HTML), still no 2026 results anywhere:
+ *  - https://www.granrecapte.org/ca/transparencia/ (and /es/) and the home
+ *    page: "Les xifres de l'edició 2025 ... +5.2 M€ ... 1.556 tones ...
+ *    17.500 persones" (unchanged; no 2026 figure).
+ *  - https://acatbal.org/el-gran-recapte/: still "Dades del 2025 5.257.693
+ *    Total recaptat 1.341.766 Kg ... 17.542 Voluntariat" and "Durant la
+ *    campanya i fins a mitjans de desembre, també es poden fer donacions
+ *    econòmiques a través del web".
+ *  - https://acatbal.org/ (home): "Pots fer una donació per la web, o per
+ *    Bizum 33596 o trucant al 900 898 076 fins el 29 de novembre". This
+ *    disagrees with "mitjans de desembre": the lead now prints both, attributed,
+ *    and no longer says you can still give by Bizum or phone.
+ *  - The Catalan donation pages (/ca/fes-un-donatiu/, /ca/fes-un-donatiu-economic/,
+ *    /ca/fes-una-donacio-daliments/) answer 404 and /ca/fes-voluntariat/
+ *    redirects to an image; the menu now points to /ca/vull-fer-un-donatiu/
+ *    and /ca/vull-fer-voluntariat/ ("Vull fer un donatiu: Banc dels Aliments
+ *    de Barcelona ... Girona ... Lleida ... Tarragona", one button per food
+ *    bank). The Spanish pages and the online form still answer 200.
  */
 export const GRAN_RECAPTE_FIRST_READ = "2026-11-04";
-/** From this day the page must have been re-read for the organisers' 2026 results (a test fails otherwise). */
-export const GRAN_RECAPTE_RESULTS_RECHECK_BY = "2026-11-30";
+/**
+ * From this day the page must have been re-read for the organisers' 2026 results (a test fails otherwise).
+ * 30 Nov: nothing published yet; next look after the web donations close (mid-December, per ACATBAL).
+ */
+export const GRAN_RECAPTE_RESULTS_RECHECK_BY = "2026-12-21";
 /** After this day the page must have been re-read after the campaign (a test fails otherwise). */
 export const GRAN_RECAPTE_REFRESH_BY = "2026-11-20";
 
@@ -123,16 +145,20 @@ export const GRAN_RECAPTE = {
 export const GR_URLS = {
   home: { ca: "https://www.granrecapte.org/ca/", es: "https://www.granrecapte.org/es/" },
   edition: { ca: "https://www.granrecapte.org/ca/gran-recapte-2026/", es: "https://www.granrecapte.org/es/gran-recapte-2026/" },
-  food: { ca: "https://www.granrecapte.org/ca/fes-una-donacio-daliments/", es: "https://www.granrecapte.org/es/haz-una-donacion-de-alimentos/" },
-  money: { ca: "https://www.granrecapte.org/ca/fes-un-donatiu-economic/", es: "https://www.granrecapte.org/es/haz-un-donativo-economico/" },
-  donate: { ca: "https://www.granrecapte.org/ca/fes-un-donatiu/", es: "https://www.granrecapte.org/es/haz-un-donativo/" },
+  // 30 Nov 2026: the Catalan versions of food/money/donate answer 404, so only the Spanish pages are linked.
+  food: { es: "https://www.granrecapte.org/es/haz-una-donacion-de-alimentos/" },
+  money: { es: "https://www.granrecapte.org/es/haz-un-donativo-economico/" },
+  donate: { es: "https://www.granrecapte.org/es/haz-un-donativo/" },
+  /** Since the campaign: one "Vull donar" button per food bank. */
+  donateBanks: { ca: "https://www.granrecapte.org/ca/vull-fer-un-donatiu/", es: "https://www.granrecapte.org/es/vull-fer-un-donatiu/" },
   online: "https://www.granrecapte.org/ca/fes-un-donatiu-economic/en-linia/",
-  volunteer: { ca: "https://www.granrecapte.org/ca/fes-voluntariat/", es: "https://www.granrecapte.org/es/haz-voluntariado/" },
+  volunteer: { ca: "https://www.granrecapte.org/ca/vull-fer-voluntariat/", es: "https://www.granrecapte.org/es/haz-voluntariado/" },
   signUp: "https://voluntariat.granrecapte.org/vol/",
   transparency: { ca: "https://www.granrecapte.org/ca/transparencia/", es: "https://www.granrecapte.org/es/transparencia/" },
   shopList: "https://www.granrecapte.org/wp-content/uploads/2026/10/supermercats-Gran-Recapte-donacions.pdf",
   acatbal2026: "https://acatbal.org/gran-recapte-2026/",
   acatbal: "https://acatbal.org/el-gran-recapte/",
+  acatbalHome: "https://acatbal.org/",
   girona: "https://bancdelsalimentsgirona.org/gran-recapte/",
   gironaNote: "https://bancdelsalimentsgirona.org/el-gran-recapte-2026-es-mobilitza-pel-pais/",
   lleida: "https://www.bancalimentslleida.cat/",
@@ -280,14 +306,14 @@ export function granRecapteMention(locale: Locale, where: "marato" | "markets"):
   const markets = joinNames(MARKETS_BCN[locale], locale);
   const texts: Record<"marato" | "markets", Record<Locale, string>> = {
     marato: {
-      ca: `Al novembre hi va haver l'altra gran campanya solidària de l'any: el Gran Recapte d'aliments, ${bare}, als supermercats de tot Catalunya. Fins a mitjans de desembre encara s'hi pot fer un donatiu en línia: com fer-ho, a ${b2link("granRecapte", "ca", "la guia del Gran Recapte 2026")}.`,
-      es: `En noviembre fue la otra gran campaña solidaria del año: el Gran Recapte de alimentos, ${bare}, en los supermercados de toda Cataluña. Hasta mediados de diciembre todavía se puede hacer un donativo en línea: cómo hacerlo, en ${b2link("granRecapte", "es", "la guía del Gran Recapte 2026")}.`,
-      en: `In November came the year's other big charity drive: the Gran Recapte food collection, on ${bare}, in supermarkets across Catalonia. Online donations stay open until mid-December: how to give is in ${b2link("granRecapte", "en", "our Gran Recapte 2026 guide")}.`,
+      ca: `Al novembre hi va haver l'altra gran campanya solidària de l'any: el Gran Recapte d'aliments, ${bare}, als supermercats de tot Catalunya. Si encara hi vols donar diners, a ${b2link("granRecapte", "ca", "la guia del Gran Recapte 2026")} expliquem com i fins quan.`,
+      es: `En noviembre fue la otra gran campaña solidaria del año: el Gran Recapte de alimentos, ${bare}, en los supermercados de toda Cataluña. Si todavía quieres donar dinero, en ${b2link("granRecapte", "es", "la guía del Gran Recapte 2026")} explicamos cómo y hasta cuándo.`,
+      en: `In November came the year's other big charity drive: the Gran Recapte food collection, on ${bare}, in supermarkets across Catalonia. If you still want to give money, ${b2link("granRecapte", "en", "our Gran Recapte 2026 guide")} explains how and until when.`,
     },
     markets: {
-      ca: `**Gran Recapte:** ${days}, sis mercats municipals de Barcelona (${markets}) van tenir un punt de donació del Gran Recapte d'aliments. Fins a mitjans de desembre encara s'hi pot donar en línia: ho expliquem a ${b2link("granRecapte", "ca", "la guia del Gran Recapte 2026")}.`,
-      es: `**Gran Recapte:** ${days}, seis mercados municipales de Barcelona (${markets}) tuvieron un punto de donación del Gran Recapte de alimentos. Hasta mediados de diciembre todavía se puede donar en línea: lo explicamos en ${b2link("granRecapte", "es", "la guía del Gran Recapte 2026")}.`,
-      en: `**Gran Recapte:** on ${days}, six of Barcelona's municipal markets (${markets}) had a donation point for the Gran Recapte food drive. Online donations stay open until mid-December: details in ${b2link("granRecapte", "en", "our Gran Recapte 2026 guide")}.`,
+      ca: `**Gran Recapte:** ${days}, sis mercats municipals de Barcelona (${markets}) van tenir un punt de donació del Gran Recapte d'aliments. Si encara hi vols donar diners, ho expliquem a ${b2link("granRecapte", "ca", "la guia del Gran Recapte 2026")}.`,
+      es: `**Gran Recapte:** ${days}, seis mercados municipales de Barcelona (${markets}) tuvieron un punto de donación del Gran Recapte de alimentos. Si todavía quieres donar dinero, lo explicamos en ${b2link("granRecapte", "es", "la guía del Gran Recapte 2026")}.`,
+      en: `**Gran Recapte:** on ${days}, six of Barcelona's municipal markets (${markets}) had a donation point for the Gran Recapte food drive. If you still want to give money, details are in ${b2link("granRecapte", "en", "our Gran Recapte 2026 guide")}.`,
     },
   };
   return texts[where][locale];
@@ -312,7 +338,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
   if (locale === "ca") {
     return [
       lead(
-        `**El Gran Recapte 2026 va ser ${days}**, als supermercats col·laboradors de tot Catalunya: la ${edition}a edició, dedicada a les «noves pobreses». La recollida d'aliments a les botigues ja s'ha acabat, però **encara pots fer un donatiu en diners**: per internet fins a mitjans de desembre, segons l'Associació Catalana de Bancs dels Aliments, per Bizum amb el codi ${bizum} o per telèfon al ${phone}. L'organització encara no ha publicat el balanç del 2026 (el ${asOf}); quan ho faci, l'afegirem aquí.`,
+        `**El Gran Recapte 2026 va ser ${days}**, als supermercats col·laboradors de tot Catalunya: la ${edition}a edició, dedicada a les «noves pobreses». La recollida d'aliments a les botigues ja s'ha acabat. Per als **donatius en diners**, l'Associació Catalana de Bancs dels Aliments dona dues dates: a la seva portada, per web, per Bizum (codi ${bizum}) o per telèfon (${phone}) «fins el 29 de novembre»; a la seva pàgina del Gran Recapte, per internet «fins a mitjans de desembre». Ara la web del Gran Recapte envia els donatius a ${link(GR_URLS.donateBanks.ca, "cada Banc dels Aliments")}. L'organització encara no ha publicat el balanç del 2026 (el ${asOf}); quan ho faci, l'afegirem aquí.`,
       ),
       keyFacts("El Gran Recapte 2026, d'un cop d'ull", [
         { label: "Dies", value: daysCap.charAt(0).toUpperCase() + daysCap.slice(1) },
@@ -336,7 +362,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
       ),
       ...h2(
         "On donar: supermercats i mercats que hi participen",
-        `**Als supermercats que col·laboren amb el Gran Recapte.** A la seva ${link(GR_URLS.food.ca, "pàgina de donació d'aliments")}, l'organització hi mostra aquestes cadenes: ${chains}. A la mateixa pàgina hi ha el ${link(GR_URLS.shopList, "llistat de botigues per població (PDF)")}, amb municipis de la província de Barcelona; a les comarques de Girona, Lleida i Tarragona, informa-te'n al ${link(GR_URLS.girona, "Banc dels Aliments de Girona")}, al ${link(GR_URLS.lleida, "de Lleida")} o al ${link(GR_URLS.tarragona, "de Tarragona")}.`,
+        `**Als supermercats que col·laboren amb el Gran Recapte.** A la seva ${link(GR_URLS.food.es, "pàgina de donació d'aliments")} (en castellà; la versió catalana ja no hi és), l'organització hi mostra aquestes cadenes: ${chains}. A la mateixa pàgina hi ha el ${link(GR_URLS.shopList, "llistat de botigues per població (PDF)")}, amb municipis de la província de Barcelona; a les comarques de Girona, Lleida i Tarragona, informa-te'n al ${link(GR_URLS.girona, "Banc dels Aliments de Girona")}, al ${link(GR_URLS.lleida, "de Lleida")} o al ${link(GR_URLS.tarragona, "de Tarragona")}.`,
         `**${moneyOnly}** també hi col·laboren, però d'una altra manera: segons la web del Gran Recapte, en aquests supermercats només s'hi pot fer un donatiu en diners directament a la caixa, no una donació d'aliments.`,
         `**Mercats municipals de Barcelona.** A la ciutat de Barcelona, ${days} també es pot fer un donatiu al punt senyalitzat de sis mercats: ${markets}. Segons l'organització, les entitats socials de cada barri faran servir aquests diners per comprar producte fresc als mateixos mercats i repartir-lo entre els veïns que més ho necessiten.`,
       ),
@@ -360,7 +386,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
       ),
       ...h2(
         "Com fer un donatiu en diners al Gran Recapte",
-        `La ${link(GR_URLS.donate.ca, "pàgina de donatius del Gran Recapte")} ofereix aquestes vies:`,
+        `Durant la campanya, la ${link(GR_URLS.donate.es, "pàgina de donatius del Gran Recapte")} (ara només en castellà) oferia aquestes vies. Després, la web en català remet a ${link(GR_URLS.donateBanks.ca, "cada Banc dels Aliments")}, amb un botó per donar a cadascun.`,
       ),
       list(
         `**Per internet**, amb el ${link(GR_URLS.online, "formulari de donatiu")}: targeta, PayPal, Bizum o domiciliació bancària.`,
@@ -381,7 +407,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
       ),
       ...h2(
         "Resultats del Gran Recapte 2025",
-        `Segons ${link(GR_URLS.transparency.ca, "la pàgina de transparència del Gran Recapte")}, consultada el ${asOf}, l'edició del 2025 va recollir l'equivalent a més de 5,2 milions d'euros, entre aliments i donatius en diners, i hi van participar 17.500 persones voluntàries. Els resultats del 2026 els publicarà l'organització després de la campanya; els afegirem aquí.`,
+        `Segons ${link(GR_URLS.transparency.ca, "la pàgina de transparència del Gran Recapte")}, consultada el ${asOf}, l'edició del 2025 va recollir l'equivalent a més de 5,2 milions d'euros, entre aliments i donatius en diners, i hi van participar 17.500 persones voluntàries. Els resultats del 2026 encara no s'han publicat: el ${asOf}, ni la pàgina de transparència ni la de l'Associació Catalana de Bancs dels Aliments en donaven cap xifra. Els afegirem aquí quan l'organització els publiqui.`,
       ),
       faq([
         { question: "Quan és el Gran Recapte 2026?", answer: `${daysYear.charAt(0).toUpperCase() + daysYear.slice(1)}, als supermercats col·laboradors de tot Catalunya.` },
@@ -393,6 +419,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
         { question: "Puc donar aliments a Mercadona?", answer: `No. Segons l'organització, a ${moneyOnly} només s'hi pot fer un donatiu en diners a la caixa, ${days}.` },
         { question: "Els donatius al Gran Recapte desgraven?", answer: "Sí. Segons la web del Gran Recapte, els particulars es poden deduir el 80% dels primers 250 € i el 40% de la resta (el 45% els donants habituals), fins al 10% de la base liquidable." },
         { question: "Quant es va recollir al Gran Recapte 2025?", answer: "L'equivalent a més de 5,2 milions d'euros, entre aliments i donatius, amb 17.500 persones voluntàries, segons l'organització." },
+        { question: "Quant s'ha recollit al Gran Recapte 2026?", answer: `Encara no s'ha publicat: el ${asOf}, l'organització no en donava cap xifra. Les afegirem aquí quan les publiqui.` },
       ]),
       ...paras(verifiedLine("ca", GRAN_RECAPTE_AS_OF)),
       ...b2Related(RELATED, "ca"),
@@ -402,7 +429,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
   if (locale === "es") {
     return [
       lead(
-        `**El Gran Recapte 2026 fue ${days}**, en los supermercados colaboradores de toda Cataluña: la ${edition}.ª edición, dedicada a las «nuevas pobrezas». La recogida de alimentos en las tiendas ya ha terminado, pero **todavía puedes hacer un donativo en dinero**: por internet hasta mediados de diciembre, según la Associació Catalana de Bancs dels Aliments, por Bizum con el código ${bizum} o por teléfono en el ${phone}. La organización aún no ha publicado el balance de 2026 (a ${asOf}); cuando lo haga, lo añadiremos aquí.`,
+        `**El Gran Recapte 2026 fue ${days}**, en los supermercados colaboradores de toda Cataluña: la ${edition}.ª edición, dedicada a las «nuevas pobrezas». La recogida de alimentos en las tiendas ya ha terminado. Para los **donativos en dinero**, la Associació Catalana de Bancs dels Aliments da dos fechas: en su portada, por web, por Bizum (código ${bizum}) o por teléfono (${phone}) hasta el 29 de noviembre; en su página del Gran Recapte, por internet hasta mediados de diciembre. Ahora la web del Gran Recapte remite los donativos a ${link(GR_URLS.donateBanks.es, "cada Banc dels Aliments")}. La organización aún no ha publicado el balance de 2026 (a ${asOf}); cuando lo haga, lo añadiremos aquí.`,
       ),
       keyFacts("El Gran Recapte 2026, de un vistazo", [
         { label: "Días", value: daysCap.charAt(0).toUpperCase() + daysCap.slice(1) },
@@ -450,7 +477,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
       ),
       ...h2(
         "Cómo hacer un donativo en dinero al Gran Recapte",
-        `La ${link(GR_URLS.donate.es, "página de donativos del Gran Recapte")} ofrece estas vías:`,
+        `Durante la campaña, la ${link(GR_URLS.donate.es, "página de donativos del Gran Recapte")} ofrecía estas vías. Después, la web remite a ${link(GR_URLS.donateBanks.es, "cada Banc dels Aliments")}, con un botón para donar a cada uno.`,
       ),
       list(
         `**Por internet**, con el ${link(GR_URLS.online, "formulario de donativo")}: tarjeta, PayPal, Bizum o domiciliación bancaria.`,
@@ -471,7 +498,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
       ),
       ...h2(
         "Resultados del Gran Recapte 2025",
-        `Según ${link(GR_URLS.transparency.es, "la página de transparencia del Gran Recapte")}, consultada el ${asOf}, la edición de 2025 recaudó el equivalente a más de 5,2 millones de euros, entre alimentos y donativos en dinero, y participaron 17.500 personas voluntarias. Los resultados de 2026 los publicará la organización después de la campaña; los añadiremos aquí.`,
+        `Según ${link(GR_URLS.transparency.es, "la página de transparencia del Gran Recapte")}, consultada el ${asOf}, la edición de 2025 recaudó el equivalente a más de 5,2 millones de euros, entre alimentos y donativos en dinero, y participaron 17.500 personas voluntarias. Los resultados de 2026 todavía no se han publicado: a ${asOf}, ni la página de transparencia ni la de la Associació Catalana de Bancs dels Aliments daban ninguna cifra. Los añadiremos aquí cuando la organización los publique.`,
       ),
       faq([
         { question: "¿Cuándo es el Gran Recapte 2026?", answer: `${daysYear.charAt(0).toUpperCase() + daysYear.slice(1)}, en los supermercados colaboradores de toda Cataluña.` },
@@ -483,6 +510,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
         { question: "¿Puedo donar alimentos en Mercadona?", answer: `No. Según la organización, en ${moneyOnly} solo se puede hacer un donativo en dinero en caja, ${days}.` },
         { question: "¿Los donativos al Gran Recapte desgravan?", answer: "Sí. Según la web del Gran Recapte, los particulares pueden deducirse el 80% de los primeros 250 € y el 40% del resto (el 45% los donantes habituales), hasta el 10% de la base liquidable." },
         { question: "¿Cuánto se recaudó en el Gran Recapte 2025?", answer: "El equivalente a más de 5,2 millones de euros, entre alimentos y donativos, con 17.500 personas voluntarias, según la organización." },
+        { question: "¿Cuánto se ha recogido en el Gran Recapte 2026?", answer: `Todavía no se ha publicado: a ${asOf}, la organización no daba ninguna cifra. Las añadiremos aquí cuando las publique.` },
       ]),
       ...paras(verifiedLine("es", GRAN_RECAPTE_AS_OF)),
       ...b2Related(RELATED, "es"),
@@ -491,7 +519,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
 
   return [
     lead(
-      `**The Gran Recapte 2026 took place on ${days}** in participating supermarkets across Catalonia: the ${edition}th edition, dedicated to the "new poverty". The food collection in shops is over, but **you can still give money**: online until mid-December, according to the Catalan association of food banks, by Bizum with code ${bizum} or by phone on ${phone}. As of ${asOf} the organisers had not published the 2026 results; we will add them here when they do.`,
+      `**The Gran Recapte 2026 took place on ${days}** in participating supermarkets across Catalonia: the ${edition}th edition, dedicated to the "new poverty". The food collection in shops is over. For **money donations**, the Catalan association of food banks gives two dates: its home page says web, Bizum (code ${bizum}) or phone (${phone}) donations run until 29 November; its Gran Recapte page says online donations run until mid-December. The Gran Recapte website now sends donors to ${link(GR_URLS.donateBanks.es, "each food bank")} (in Catalan and Spanish). As of ${asOf} the organisers had not published the 2026 results; we will add them here when they do.`,
     ),
     keyFacts("The Gran Recapte 2026 at a glance", [
       { label: "Days", value: daysCap },
@@ -539,7 +567,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
     ),
     ...h2(
       "How to give money to the Gran Recapte",
-      `The ${link(GR_URLS.donate.es, "Gran Recapte donation page")} lists these options:`,
+      `During the campaign, the ${link(GR_URLS.donate.es, "Gran Recapte donation page")} listed these options. Since then, the website sends donors to ${link(GR_URLS.donateBanks.es, "each food bank")}, with one button per bank.`,
     ),
     list(
       `**Online**, with the ${link(GR_URLS.online, "donation form")}: card, PayPal, Bizum or direct debit.`,
@@ -560,7 +588,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
     ),
     ...h2(
       "Gran Recapte 2025 results",
-      `According to ${link(GR_URLS.transparency.es, "the Gran Recapte transparency page")}, checked on ${asOf}, the 2025 edition raised the equivalent of more than €5.2 million in food and money donations, with 17,500 volunteers. The organisers will publish the 2026 results after the campaign; we will add them here.`,
+      `According to ${link(GR_URLS.transparency.es, "the Gran Recapte transparency page")}, checked on ${asOf}, the 2025 edition raised the equivalent of more than €5.2 million in food and money donations, with 17,500 volunteers. The 2026 results have not been published yet: as of ${asOf}, neither the transparency page nor the Catalan association of food banks gave any figure. We will add them here when the organisers publish them.`,
     ),
     faq([
       { question: "When is the Gran Recapte 2026?", answer: `On ${daysYear}, in participating supermarkets across Catalonia.` },
@@ -572,6 +600,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
       { question: "Can I give food at Mercadona?", answer: `No. According to the organisers, in ${moneyOnly} you can only give money at the till, on ${days}.` },
       { question: "Are donations to the Gran Recapte tax-deductible?", answer: "Yes, for Spanish income tax payers. According to the Gran Recapte website, individuals can deduct 80% of the first €250 and 40% of the rest (45% for regular donors), up to 10% of the taxable base." },
       { question: "How much did the Gran Recapte 2025 raise?", answer: "The equivalent of more than €5.2 million in food and money, with 17,500 volunteers, according to the organisers." },
+      { question: "How much did the Gran Recapte 2026 raise?", answer: `Not published yet: as of ${asOf}, the organisers gave no figure. We will add them here when they publish them.` },
     ]),
     ...paras(verifiedLine("en", GRAN_RECAPTE_AS_OF)),
     ...b2Related(RELATED, "en"),
@@ -586,20 +615,20 @@ const SOURCES: B2Source[] = [
   { name: "Gran Recapte d'aliments", url: GR_URLS.home.ca, publisher: "Associació Catalana Banc dels Aliments" },
   { name: "Gran Recapte 2026", url: GR_URLS.edition.ca, publisher: "Associació Catalana Banc dels Aliments" },
   { name: "Gran Recapte 2026 (castellano)", url: GR_URLS.edition.es, publisher: "Associació Catalana Banc dels Aliments" },
-  { name: "Fes una donació d'aliments", url: GR_URLS.food.ca, publisher: "Associació Catalana Banc dels Aliments" },
   { name: "Haz una donación de alimentos", url: GR_URLS.food.es, publisher: "Associació Catalana Banc dels Aliments" },
   { name: "Supermercats del Gran Recapte per població (PDF)", url: GR_URLS.shopList, publisher: "Associació Catalana Banc dels Aliments" },
-  { name: "Fes un donatiu econòmic", url: GR_URLS.money.ca, publisher: "Associació Catalana Banc dels Aliments" },
   { name: "Haz un donativo económico", url: GR_URLS.money.es, publisher: "Associació Catalana Banc dels Aliments" },
-  { name: "Fes un donatiu ara", url: GR_URLS.donate.ca, publisher: "Associació Catalana Banc dels Aliments" },
+  { name: "Vull fer un donatiu", url: GR_URLS.donateBanks.ca, publisher: "Associació Catalana Banc dels Aliments" },
+  { name: "Vull fer un donatiu (castellano)", url: GR_URLS.donateBanks.es, publisher: "Associació Catalana Banc dels Aliments" },
   { name: "Haz un donativo ahora", url: GR_URLS.donate.es, publisher: "Associació Catalana Banc dels Aliments" },
   { name: "Donatiu econòmic en línia", url: GR_URLS.online, publisher: "Associació Catalana Banc dels Aliments" },
-  { name: "Fes voluntariat", url: GR_URLS.volunteer.ca, publisher: "Associació Catalana Banc dels Aliments" },
+  { name: "Vull fer voluntariat", url: GR_URLS.volunteer.ca, publisher: "Associació Catalana Banc dels Aliments" },
   { name: "Haz voluntariado", url: GR_URLS.volunteer.es, publisher: "Associació Catalana Banc dels Aliments" },
   { name: "Transparència: les xifres de l'edició 2025", url: GR_URLS.transparency.ca, publisher: "Associació Catalana Banc dels Aliments" },
   { name: "Transparencia: las cifras de la edición 2025", url: GR_URLS.transparency.es, publisher: "Associació Catalana Banc dels Aliments" },
   { name: "Gran Recapte 2026. Ja ha començat el compte enrere", url: GR_URLS.acatbal2026, publisher: "ACATBAL" },
   { name: "El Gran Recapte", url: GR_URLS.acatbal, publisher: "ACATBAL" },
+  { name: "Associació Catalana Banc dels Aliments", url: GR_URLS.acatbalHome, publisher: "ACATBAL" },
   { name: "El Gran Recapte 2026 es mobilitza pel país", url: GR_URLS.gironaNote, publisher: "Banc dels Aliments de Girona" },
   { name: "Gran Recapte", url: GR_URLS.girona, publisher: "Banc dels Aliments de Girona" },
   { name: "Crida per aconseguir 1.100 voluntaris per al Gran Recapte 2026", url: GR_URLS.lleidaNote, publisher: "Banc dels Aliments de les Comarques de Lleida" },

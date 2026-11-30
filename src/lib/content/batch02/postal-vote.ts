@@ -172,7 +172,20 @@ import { VOTING } from "./voting";
  *    the 25th (`deliverByLaw`); the JEC moved it to the 26th, 14:00.
  * The "open" copy is left as it was live (it never renders again for 29N).
  */
-export const POSTAL_AS_OF = "2026-11-20";
+/*
+ * 30 Nov 2026: polling day is past, so the page shows the "over" copy. Checked that day whether another
+ * election with a postal vote has been called: BOE summaries of 20, 21, 23-28 and 30 Nov (open-data API,
+ * /datosabiertos/api/boe/sumario/AAAAMMDD) carry no Real Decreto or decree calling an election; the only
+ * electoral items are the 29N ones (correction of proclaimed candidacies, BOE-A-2026-24503, 21 Nov; INE
+ * contracts) and a Delegación del Gobierno en Madrid tender for the "elecciones locales y autonómicas 2027"
+ * (BOE-B-2026-38853, 25 Nov), which plans them but does not call them. So the copy keeps "the municipal
+ * elections are expected on 23 May 2027 but have not been called yet" and adds nothing new.
+ * Not re-read: the JEC (www.juntaelectoralcentral.es answers 403 to this server) and sede.ine.gob.es (no
+ * connection from this server). Link rot after polling day: Correos' postal-vote page now serves its "no
+ * hemos podido encontrar la página" page (HTTP 200) and https://www.ine.es/dyngs/CEL/index.htm?cid=1700
+ * answers 404 (the whole /dyngs/CEL/ section does); both are still linked, flagged to the head.
+ */
+export const POSTAL_AS_OF = "2026-11-30";
 
 export const POSTAL_29N = {
   election: "2026-11-29",
