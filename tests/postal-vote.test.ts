@@ -40,6 +40,8 @@ import { LOCALES, type Locale } from "../src/lib/i18n/config.ts";
 
 const PHASES: PostalPhase[] = ["open", "closed", "over"];
 const AT: Record<PostalPhase, string> = { open: "2026-11-05", closed: "2026-11-20", over: "2026-11-30" };
+/** The closed-phase article as it was live 20-29 Nov (since 30 Nov POSTAL_VOTE carries the "over" copy). */
+const CLOSED = buildPostalVote(AT.closed);
 
 const text = (blocks: Block[]) => bodyToPlainText(blocks);
 // 26 Nov 2026: the closed copy stores its hand-in stretches as `electionPhased` blocks (postal-vote.ts HANDIN_PAST_COPY);
@@ -225,7 +227,8 @@ test("'already applied, can I vote in person?' is answered no, with the census '
     en: /can no longer vote in person/,
   };
   for (const locale of LOCALES) {
-    assert.match(leadOf(locale), no[locale], `${locale}: in the lead`);
+    // The lead said so while 29N postal votes were live (open and closed copies); the "over" lead looks ahead.
+    assert.match(leadOf(locale, CLOSED), no[locale], `${locale}: in the closed lead`);
     assert.match(body(locale), /«C»|"C"/, `${locale}: the census mark`);
     const faqs = (stored(locale).find((b) => b.type === "faq") as { items: { question: string; answer: string }[] }).items;
     const inPerson = faqs.find((f) => /en persona|in person/.test(f.question));
@@ -419,7 +422,7 @@ test("hand-in callout: nothing before Thu 26 Nov 14:00, the callout from 14:00 t
   const AT_HANDIN = new Date("2026-11-26T14:00:00+01:00");
   assert.equal(HANDIN_CLOSES.getTime(), AT_HANDIN.getTime());
   for (const locale of LOCALES) {
-    const stored = parseBody(POSTAL_VOTE.editions[locale].blocks);
+    const stored = parseBody(CLOSED.editions[locale].blocks);
     assert.ok(bodySchema.safeParse(stored).success, `${locale}: stored body parses`);
     const phased = stored.filter((b) => b.type === "electionPhased");
     // The callout plus, since 26 Nov, the lead, steps, hand-in list and FAQ in their past-tense variants.
@@ -449,7 +452,7 @@ test("hand-in callout: past tense, the deadline, the official quotes and no prom
     en: /you can still vote in person if|still time to hand/i,
   };
   for (const locale of LOCALES) {
-    const stored = parseBody(POSTAL_VOTE.editions[locale].blocks);
+    const stored = parseBody(CLOSED.editions[locale].blocks);
     const callout = resolveElectionPhased(stored, new Date("2026-11-27T10:00:00+01:00")).find((b) => b.type === "callout" && b.tone === "warning");
     assert.ok(callout && callout.type === "callout", locale);
     const all = `${callout.title} ${callout.text}`;
@@ -466,5 +469,7 @@ test("hand-in callout exists only in the closed copy; the open and over copies a
     assert.ok(!buildPostalVote(AT.over).editions[locale].blocks.some((b) => b.type === "electionPhased"), `${locale}: over`);
     assert.ok(buildPostalVote(AT.closed).editions[locale].blocks.some((b) => b.type === "electionPhased"), `${locale}: closed`);
   }
-  assert.ok(POSTAL_AS_OF >= "2026-11-20" && POSTAL_AS_OF <= "2026-11-29", "POSTAL_AS_OF is the closed phase and was not moved by this change");
+  // 30 Nov 2026: POSTAL_AS_OF moved past polling day; the live article is the "over" copy, with no phased block.
+  assert.ok(POSTAL_AS_OF > POSTAL_29N.election, "POSTAL_AS_OF is past polling day");
+  for (const locale of LOCALES) assert.ok(!POSTAL_VOTE.editions[locale].blocks.some((b) => b.type === "electionPhased"), `${locale}: live copy`);
 });

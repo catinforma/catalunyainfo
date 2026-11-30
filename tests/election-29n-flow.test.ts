@@ -106,8 +106,14 @@ function guideMeta(article: B2Article, locale: Locale): string[] {
   return [ed.title, ed.seoTitle, ed.seoDescription, ed.excerpt].filter((s): s is string => typeof s === "string");
 }
 
+/**
+ * The postal guide as it was live from 20 to 29 Nov (closed copy). Since 30 Nov 2026 POSTAL_AS_OF is past polling
+ * day and POSTAL_VOTE carries the "over" copy; the instants below up to 29 Nov are checked against what was live then.
+ */
+const POSTAL_CLOSED = buildPostalVote("2026-11-20");
+
 const GUIDES: Record<string, B2Article> = {
-  postal: POSTAL_VOTE,
+  postal: POSTAL_CLOSED,
   night: ELECTION_NIGHT,
   congress: CONGRESS_RESULTS,
   parliament: PARLIAMENT_RESULTS,
@@ -334,8 +340,8 @@ for (const rule of RULES) {
 test("postal guide carries the past-tense hand-in callout from 26 Nov 14:00, not before", () => {
   const PASTHAND: Record<Locale, RegExp> = { ca: /ja ha acabat/, es: /ya ha terminado/, en: /has passed/ };
   for (const l of LOCALES) {
-    const before = guideTexts(POSTAL_VOTE, INSTANTS["26 Nov 13:59"]!, l).join(" ");
-    const after = guideTexts(POSTAL_VOTE, INSTANTS["26 Nov 14:00"]!, l).join(" ");
+    const before = guideTexts(POSTAL_CLOSED, INSTANTS["26 Nov 13:59"]!, l).join(" ");
+    const after = guideTexts(POSTAL_CLOSED, INSTANTS["26 Nov 14:00"]!, l).join(" ");
     assert.doesNotMatch(before, PASTHAND[l], l);
     assert.match(after, PASTHAND[l], l);
   }
@@ -353,16 +359,30 @@ test("postal guide: the 14:01:30 publish of vot-correu renders the past-tense le
   };
   const ENDED: Record<Locale, RegExp> = { ca: /va acabar el dijous 26 de novembre a les 14 h/, es: /terminó el jueves 26 de noviembre a las 14 h/, en: /ended on Thursday 26 November at 14:00/ };
   for (const l of LOCALES) {
-    const before = guideTexts(POSTAL_VOTE, INSTANTS["26 Nov 13:59"]!, l).join(" ");
-    const published = guideTexts(POSTAL_VOTE, PUBLISH, l).join(" ");
-    const monday = guideTexts(POSTAL_VOTE, INSTANTS["30 Nov 00:00"]!, l).join(" ");
+    const before = guideTexts(POSTAL_CLOSED, INSTANTS["26 Nov 13:59"]!, l).join(" ");
+    const published = guideTexts(POSTAL_CLOSED, PUBLISH, l).join(" ");
+    const monday = guideTexts(POSTAL_CLOSED, INSTANTS["30 Nov 00:00"]!, l).join(" ");
     assert.match(before, INSTRUCTION[l], `${l}: before 14:00 the guide still says how to hand it in`);
     assert.doesNotMatch(published, INSTRUCTION[l], `${l}: at the 14:01:30 publish`);
     assert.match(published, ENDED[l], `${l}: the lead says the hand-in ended`);
-    assert.doesNotMatch(monday, INSTRUCTION[l], `${l}: 30 Nov, before POSTAL_AS_OF moves to "over"`);
+    assert.doesNotMatch(monday, INSTRUCTION[l], `${l}: 30 Nov, closed copy`);
     // The first block the reader sees is still a lead, in every variant.
-    const first = resolveElectionPhased(parseBody(POSTAL_VOTE.editions[l].blocks), PUBLISH)[0];
+    const first = resolveElectionPhased(parseBody(POSTAL_CLOSED.editions[l].blocks), PUBLISH)[0];
     assert.ok(first?.type === "paragraph" && first.lead, l);
+  }
+});
+
+test("postal guide from 30 Nov: the live copy says the 29N postal vote is over and the next election is not called", () => {
+  const OVER: Record<Locale, RegExp[]> = {
+    ca: [/ja s'ha acabat/, /23 de maig de 2027/, /encara no s'han convocat/],
+    es: [/ya ha terminado/, /23 de mayo de 2027/, /aún no se han convocado/],
+    en: [/is over/, /23 May 2027/, /have not been called yet/],
+  };
+  for (const l of LOCALES) {
+    const blocks = parseBody(POSTAL_VOTE.editions[l].blocks);
+    assert.ok(!blocks.some((b) => b.type === "electionPhased"), `${l}: no phased block in the over copy`);
+    const all = guideTexts(POSTAL_VOTE, INSTANTS["30 Nov 00:00"]!, l).join(" ");
+    for (const re of OVER[l]) assert.match(all, re, `${l}: ${re}`);
   }
 });
 
