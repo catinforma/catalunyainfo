@@ -342,3 +342,25 @@ test("after the campaign: the lead is in the past tense and the 2026 results are
     );
   }
 });
+
+/**
+ * 30 Nov 2026 re-read: ACATBAL's home page gives "fins el 29 de novembre" for web, Bizum and phone donations,
+ * its Gran Recapte page "fins a mitjans de desembre". The lead prints both and promises nothing; the Catalan
+ * donation pages that now answer 404 are no longer linked.
+ */
+test("30 Nov: the lead gives both ACATBAL dates, no 'you can still give' promise, no dead Catalan donation pages", () => {
+  const both: Record<Locale, RegExp[]> = {
+    ca: [/29 de novembre/, /mitjans de desembre/],
+    es: [/29 de noviembre/, /mediados de diciembre/],
+    en: [/29 November/, /mid-December/],
+  };
+  for (const locale of LOCALES) {
+    const lead = text(GRAN_RECAPTE_GUIDE.editions[locale].blocks.slice(0, 1));
+    for (const pattern of both[locale]) assert.match(lead, pattern, `${locale}: ${pattern}`);
+    assert.doesNotMatch(lead, /encara pots fer un donatiu|todavía puedes hacer un donativo|you can still give money/, locale);
+    assert.ok(json(locale).includes("vull-fer-un-donatiu"), `${locale}: links the per-bank donation page`);
+    const dead = /\/ca\/(?:fes-un-donatiu\/|fes-un-donatiu-economic\/(?!en-linia)|fes-una-donacio-daliments\/|fes-voluntariat\/)/;
+    assert.doesNotMatch(json(locale), dead, locale);
+    for (const source of GRAN_RECAPTE_GUIDE.sources) assert.doesNotMatch(source.url, dead, source.url);
+  }
+});
