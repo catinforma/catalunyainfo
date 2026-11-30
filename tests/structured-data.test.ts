@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import * as resultsSnippets from "../src/lib/programmatic/elections/results-snippets.ts";
+import * as electionDay from "../src/lib/programmatic/elections/election-day.ts";
 import { test } from "node:test";
 
 // Absolute URLs are built for the production host only in production.
@@ -135,11 +137,13 @@ test("every reservoir page carries a Dataset credited as the ACA's licence asks"
 
 test("every election page carries a Dataset spanning the three elections it tabulates", () => {
   const { SNAPSHOT } = electionSnapshot;
+  const NOW = new Date();
   for (const locale of LOCALES) {
     for (const m of electionPages.municipalitiesFor(locale)) {
-      const node = elections.electionDataset(m, locale, `H1 ${m.name}`);
+      const node = elections.electionDataset(m, locale, `H1 ${m.name}`, NOW);
       assert.ok(node, `${locale} ${m.slug}`);
-      assert.equal(node.description, electionPages.electionDescription(locale, m));
+      // 30 Nov 2026 (16B): the Dataset carries the page's own phase-aware description (results-snippets.ts).
+      assert.equal(node.description, resultsSnippets.townDescription(locale, m, electionDay.electionPhase(NOW)));
       // Up to the 2024 Parliament election; to 29 Nov 2026 once the Interior file is imported.
       assert.equal(node.temporalCoverage, `2023-05-28/${["2024-05-12", SNAPSHOT.general2026?.date ?? ""].sort().at(-1)}`);
       assert.equal((node.creator as Json).name, SNAPSHOT.sources.votes.publisher);

@@ -405,8 +405,9 @@ test("llms.txt names the weekend zones, town election pages and tomorrow's PVPC 
   // The strike guides are still there, once, as tools.
   for (const href of Object.values(GUIDES.strikes)) assert.equal(seen.get(`${ORIGIN}${href}`), 1, href);
   // The tool lines of the new entries are one line of the page's own language: the election lines carry the page's description.
-  assert.ok(/Badalona elections: where to vote/.test(text));
-  assert.ok(/\[Eleccions el Masnou: on votar/.test(text));
+  // Until 29 Nov "where to vote"; from 30 Nov the town lines say where to see the 29N results (16B, results-snippets.ts).
+  assert.ok(/Badalona elections: where to vote|Badalona elections 29 Nov|Badalona 29 Nov|Badalona elections: .*results/.test(text));
+  assert.ok(/\[Eleccions el Masnou: on votar|\[Eleccions el Masnou 29N/.test(text));
 });
 
 /**
