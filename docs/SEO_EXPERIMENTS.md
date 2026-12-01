@@ -16763,3 +16763,56 @@ Shops: the stored strings keep polling day for Sunday 29 Nov itself (they name i
 **Baseline (GSC, `snapshot.py page … 28`, 22-29 Nov):** huelgas-espana 332 clicks / 14,444 impressions, position 6.4-8.6; estaciones-esqui-cataluna 11 / 941, 5.6-8.3; estacions-esqui-catalunya 12 / 886, 4.8-5.6; ski-resorts-catalonia 0 / 11.
 
 **Review** 2026-12-14: same queries; ski after the FGC opening.
+
+## 2026-12-01 — Thin-template audit before the December core update: 126 pages noindex,follow (5 Spain 2027 city pages without 2027 days, 121 Spain fuel province pages under plan 0.4) (worker 20A, ci-analitica + ci-enginyeria; deploy only, no publish group) (review 1 week after the December core update ends, at the latest 2027-01-11)
+
+**Why.** PLA-10K phase 0 (0.1-0.4): Google says some signals apply to the whole site, and that low-value pages produced at scale can make it lose confidence in the site; it has announced a December core update. Every per-place template was measured on page count, demand and own data before any decision. Audit table (Catalan): `informes/2026-12-01-auditoria-plantilles.md`.
+
+**Method.**
+- Indexable pages: the live sitemap of 1 Dec (3,332 URLs); the family totals come from the families' sitemap builders.
+- Demand: GSC per page, the higher of 30 Oct-26 Nov (`2026-11-29-gsc-pagines-actual.csv`) and 3-30 Nov (API).
+- Sign of an external link: a GA4 landing in 90 days on the Referral, Organic Social or Unassigned channels.
+- Own data: counted from the code's data sources (local days, election rows, confirmed fairs, Ministry stations, day holders).
+- Bar: never noindex a page with a click, 20 impressions or a referral landing. The whitelist is the dated snapshot `tests/fixtures/thin-audit-2026-12-01.json` (2,275 protected pages, read 1 Dec).
+
+**Findings (indexable / clicks ≥1 / rich / thin / unsure).**
+- Town holidays ca/es: 647 / 535 / 647 / 0 / 0.
+- EN towns: 15 / 10 / 15 / 0 / 0.
+- Date pages (Catalonia): 96 / 45 / 84 / 0 / 12 (the "not a holiday" answers).
+- Spain 2027 cities: 596 / 197 / 565 / 30 / 1.
+- Election towns: 912 / 836 / 912 / 0 / 0 (28-52 vote rows each).
+- Christmas fairs: 103 / 95 / 103 / 0 / 0.
+- Spain fuel provinces: 144 / 1 / 144 / 0 / 0.
+- Catalan fuel places: 0 indexable (noindex since 11 Nov).
+- Rodalies 60, reservoirs 30, weekly markets 9, zona azul 15, ZBE 15: all rich.
+
+**What changed (code).**
+- `src/lib/seo/low-demand.ts`: a separate rule set, `THIN_AUDIT_PATHS` (`spain-2027-pending` 5, `fuel-spain-province` 121: ca 48, es 35, en 38), plus `isThinAuditPath` and `isNoindexPath` (= low-demand + audit). `THIN_AUDIT_AS_OF` is 2026-12-01 and `THIN_AUDIT_REVIEW_BY` is 2027-01-11.
+- `lib/seo/metadata.ts` (robots meta, `indexableCluster`, `indexableSitemapLanguages`) and `app/sitemap.ts` now read `isNoindexPath`.
+- The internal-link filters still read `isLowDemandPath`, so no link to these pages is removed.
+- `tests/thin-template-audit.test.ts` checks:
+  - the counts per rule and language;
+  - that no listed page is in the whitelist;
+  - that every listed city still has no 2027 day (it fails the day its bulletin publishes them);
+  - that only Spain province pages are listed, never Catalonia's;
+  - noindex, sitemap and hreflang wiring, with links untouched;
+  - the review date.
+- `tests/low-demand.test.ts`: the wiring regexes now expect `isNoindexPath`.
+- No title, description, H1, lead or body changed; no page deleted, no URL changed.
+
+**Baseline (28 d, 3-30 Nov).**
+- The 5 city pages: 0 clicks and 39 impressions between them.
+- The 121 fuel pages: 0 clicks; the 144 fuel province pages had 1 click and 1,741 impressions in all.
+- Families kept: town holidays ca/es 2,804 clicks / 124,715 impressions; election towns 9,023 / 147,923; fairs 1,074 / 45,620; Spain 2027 cities 472 / 48,085; date pages 557 / 29,595.
+
+**Prediction.** By the review, GSC coverage shows the 126 pages as "Excluded by noindex tag", and the families kept are not hit by the core update beyond the site average (`snapshot.py families 7`, before and after).
+
+**Uncertain.**
+- Fuel provinces have about 10 days of data (shipped 21 Nov) and are rich in data. The noindex follows plan 0.4, a demand rule; drop the `fuel-spain-province` key to undo it.
+- The noindexed Catalan fuel place pages still drew 17 clicks / 3,187 impressions in 28 days (10 Dec low-demand review).
+
+**Review.** One week after the December core update ends (Search Status Dashboard), and by 2027-01-11 at the latest:
+- re-read both windows; a page that clears the bar leaves the list;
+- take a city off the list the day its bulletin publishes its 2027 days (the test fails).
+
+**Go-live.** Deploy only (code routes; robots meta and sitemap change on deploy). No publish group, no IndexNow (the URLs leave the sitemap).

@@ -2693,20 +2693,228 @@ export const LOW_DEMAND_PATHS: readonly string[] = [
 
 const SET = new Set(LOW_DEMAND_PATHS);
 
-/**
- * True for a path (or absolute URL) kept out of the index: on the list, in a
- * rule's group (and not kept), or a date page past its grace period. The
- * trailing slash is optional; `today` (Madrid ISO date) defaults to now.
- */
-export function isLowDemandPath(pathOrUrl: string, today: string = madridToday()): boolean {
+/** A site path with both slashes, from a path or an absolute URL; null when the URL does not parse. */
+function sitePath(pathOrUrl: string): string | null {
   let path = pathOrUrl;
   if (/^https?:\/\//.test(path)) {
     try {
       path = new URL(path).pathname;
     } catch {
-      return false;
+      return null;
     }
   }
-  if (!path.endsWith("/")) path += "/";
+  return path.endsWith("/") ? path : `${path}/`;
+}
+
+/**
+ * True for a path (or absolute URL) kept out of the index: on the list, in a
+ * rule's group (and not kept), or a date page past its grace period. The
+ * trailing slash is optional; `today` (Madrid ISO date) defaults to now.
+ * The internal-link filters read this one; the robots meta, the sitemap and
+ * the hreflang clusters read `isNoindexPath`, which adds the 1 Dec audit below.
+ */
+export function isLowDemandPath(pathOrUrl: string, today: string = madridToday()): boolean {
+  const path = sitePath(pathOrUrl);
+  if (!path) return false;
   return SET.has(path) || lowDemandRule(path) !== null || expiredDatePage(path, today);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Thin-template audit, 1 Dec 2026                                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Thin-template audit of 1 Dec 2026, before Google's announced December core
+ * update (PLA-10K phase 0, tasks 0.1-0.4; the audit table is
+ * informes/2026-12-01-auditoria-plantilles.md, the log docs/SEO_EXPERIMENTS.md,
+ * entry of that day). A rule set of its own, separate from the lists above:
+ *
+ *  - Its pages are noindex,follow, out of the sitemap and out of every
+ *    hreflang cluster (`isNoindexPath`, read by lib/seo/metadata.ts and
+ *    app/sitemap.ts), and they still render for anyone who reaches them.
+ *  - Every internal link to them stays: the link filters (town hubs, related
+ *    links, city neighbours…) read `isLowDemandPath`, which leaves these out.
+ *  - Never a page that, in either 28-day Search Console window read for the
+ *    audit (30 Oct-26 Nov and 3-30 Nov 2026), had a click or 20 impressions,
+ *    nor one GA4 saw a referral, social or unassigned landing on in 90 days
+ *    (a sign of an external link). That whitelist is the dated snapshot
+ *    tests/fixtures/thin-audit-2026-12-01.json; tests/thin-template-audit.test.ts
+ *    checks every page below against it.
+ *
+ * Every per-place family in the 1 Dec sitemap was measured on its own data
+ * (data rows the page prints for its place, from the repo's sources). Only two
+ * groups qualified:
+ *  - `spain-2027-pending`: "Calendario laboral 2027" city pages whose 2027
+ *    local days are not published (community list pending, or the list leaves
+ *    the city out: Burgos) and that carry no other 2027 day of their own
+ *    (island or community-wide local day): they answer the 2027 query with
+ *    last year's days only. The community page (/es/festivos/2027/<c>/) holds
+ *    the rest of their calendar and keeps linking them. The test fails as
+ *    soon as the bulletin publishes a city's 2027 days (status no longer
+ *    "pending"/"missing" in cities-data.ts): the page then has its own data
+ *    and leaves this list.
+ *  - `fuel-spain-province`: PLA-10K task 0.4, fuel pages "with no click and
+ *    no useful impressions" stay out of the index until bet 11.2 is tested.
+ *    This is a demand rule, not a data one: each province page prints the
+ *    Ministry's live station list (Catalonia's town pages have been noindex
+ *    since 11 Nov). Shipped 21 Nov (about ten days of data); every page here
+ *    had 0 clicks and fewer than 20 impressions.
+ *
+ * Re-read one week after the December core update finishes (Google Search
+ * Status Dashboard), and by THIN_AUDIT_REVIEW_BY at the latest (a test fails
+ * from that day): a page that cleared the bar leaves the list.
+ */
+export const THIN_AUDIT_AS_OF = "2026-12-01";
+export const THIN_AUDIT_REVIEW_BY = "2027-01-11";
+
+export type ThinAuditRule = "spain-2027-pending" | "fuel-spain-province";
+
+export const THIN_AUDIT_PATHS: Readonly<Record<ThinAuditRule, readonly string[]>> = {
+  "spain-2027-pending": [
+    "/es/festivos/2027/castilla-la-mancha/talavera-de-la-reina/",
+    "/es/festivos/2027/castilla-la-mancha/toledo/",
+    "/es/festivos/2027/castilla-y-leon/burgos/",
+    "/es/festivos/2027/madrid/arganda-del-rey/",
+    "/es/festivos/2027/madrid/torrejon-de-ardoz/",
+  ],
+  "fuel-spain-province": [
+    "/ca/benzineres/provincia/a-coruna/",
+    "/ca/benzineres/provincia/albacete/",
+    "/ca/benzineres/provincia/alicante/",
+    "/ca/benzineres/provincia/almeria/",
+    "/ca/benzineres/provincia/araba-alava/",
+    "/ca/benzineres/provincia/asturias/",
+    "/ca/benzineres/provincia/avila/",
+    "/ca/benzineres/provincia/badajoz/",
+    "/ca/benzineres/provincia/bizkaia/",
+    "/ca/benzineres/provincia/burgos/",
+    "/ca/benzineres/provincia/caceres/",
+    "/ca/benzineres/provincia/cadiz/",
+    "/ca/benzineres/provincia/cantabria/",
+    "/ca/benzineres/provincia/castellon/",
+    "/ca/benzineres/provincia/ceuta/",
+    "/ca/benzineres/provincia/ciudad-real/",
+    "/ca/benzineres/provincia/cordoba/",
+    "/ca/benzineres/provincia/cuenca/",
+    "/ca/benzineres/provincia/gipuzkoa/",
+    "/ca/benzineres/provincia/granada/",
+    "/ca/benzineres/provincia/guadalajara/",
+    "/ca/benzineres/provincia/huelva/",
+    "/ca/benzineres/provincia/huesca/",
+    "/ca/benzineres/provincia/illes-balears/",
+    "/ca/benzineres/provincia/jaen/",
+    "/ca/benzineres/provincia/la-rioja/",
+    "/ca/benzineres/provincia/las-palmas/",
+    "/ca/benzineres/provincia/leon/",
+    "/ca/benzineres/provincia/lugo/",
+    "/ca/benzineres/provincia/madrid/",
+    "/ca/benzineres/provincia/malaga/",
+    "/ca/benzineres/provincia/melilla/",
+    "/ca/benzineres/provincia/murcia/",
+    "/ca/benzineres/provincia/navarra/",
+    "/ca/benzineres/provincia/ourense/",
+    "/ca/benzineres/provincia/palencia/",
+    "/ca/benzineres/provincia/pontevedra/",
+    "/ca/benzineres/provincia/salamanca/",
+    "/ca/benzineres/provincia/santa-cruz-de-tenerife/",
+    "/ca/benzineres/provincia/segovia/",
+    "/ca/benzineres/provincia/sevilla/",
+    "/ca/benzineres/provincia/soria/",
+    "/ca/benzineres/provincia/teruel/",
+    "/ca/benzineres/provincia/toledo/",
+    "/ca/benzineres/provincia/valencia/",
+    "/ca/benzineres/provincia/valladolid/",
+    "/ca/benzineres/provincia/zamora/",
+    "/ca/benzineres/provincia/zaragoza/",
+    "/en/fuel-prices-spain/a-coruna/",
+    "/en/fuel-prices-spain/albacete/",
+    "/en/fuel-prices-spain/araba-alava/",
+    "/en/fuel-prices-spain/asturias/",
+    "/en/fuel-prices-spain/avila/",
+    "/en/fuel-prices-spain/badajoz/",
+    "/en/fuel-prices-spain/bizkaia/",
+    "/en/fuel-prices-spain/burgos/",
+    "/en/fuel-prices-spain/caceres/",
+    "/en/fuel-prices-spain/cadiz/",
+    "/en/fuel-prices-spain/cantabria/",
+    "/en/fuel-prices-spain/castellon/",
+    "/en/fuel-prices-spain/ceuta/",
+    "/en/fuel-prices-spain/ciudad-real/",
+    "/en/fuel-prices-spain/cordoba/",
+    "/en/fuel-prices-spain/cuenca/",
+    "/en/fuel-prices-spain/granada/",
+    "/en/fuel-prices-spain/guadalajara/",
+    "/en/fuel-prices-spain/huelva/",
+    "/en/fuel-prices-spain/huesca/",
+    "/en/fuel-prices-spain/illes-balears/",
+    "/en/fuel-prices-spain/jaen/",
+    "/en/fuel-prices-spain/la-rioja/",
+    "/en/fuel-prices-spain/leon/",
+    "/en/fuel-prices-spain/lugo/",
+    "/en/fuel-prices-spain/melilla/",
+    "/en/fuel-prices-spain/navarra/",
+    "/en/fuel-prices-spain/ourense/",
+    "/en/fuel-prices-spain/palencia/",
+    "/en/fuel-prices-spain/pontevedra/",
+    "/en/fuel-prices-spain/salamanca/",
+    "/en/fuel-prices-spain/segovia/",
+    "/en/fuel-prices-spain/soria/",
+    "/en/fuel-prices-spain/teruel/",
+    "/en/fuel-prices-spain/toledo/",
+    "/en/fuel-prices-spain/valladolid/",
+    "/en/fuel-prices-spain/zamora/",
+    "/en/fuel-prices-spain/zaragoza/",
+    "/es/gasolineras/provincia/a-coruna/",
+    "/es/gasolineras/provincia/almeria/",
+    "/es/gasolineras/provincia/araba-alava/",
+    "/es/gasolineras/provincia/asturias/",
+    "/es/gasolineras/provincia/avila/",
+    "/es/gasolineras/provincia/bizkaia/",
+    "/es/gasolineras/provincia/burgos/",
+    "/es/gasolineras/provincia/caceres/",
+    "/es/gasolineras/provincia/cantabria/",
+    "/es/gasolineras/provincia/castellon/",
+    "/es/gasolineras/provincia/ceuta/",
+    "/es/gasolineras/provincia/ciudad-real/",
+    "/es/gasolineras/provincia/cuenca/",
+    "/es/gasolineras/provincia/gipuzkoa/",
+    "/es/gasolineras/provincia/granada/",
+    "/es/gasolineras/provincia/guadalajara/",
+    "/es/gasolineras/provincia/huelva/",
+    "/es/gasolineras/provincia/huesca/",
+    "/es/gasolineras/provincia/illes-balears/",
+    "/es/gasolineras/provincia/jaen/",
+    "/es/gasolineras/provincia/la-rioja/",
+    "/es/gasolineras/provincia/leon/",
+    "/es/gasolineras/provincia/lugo/",
+    "/es/gasolineras/provincia/melilla/",
+    "/es/gasolineras/provincia/navarra/",
+    "/es/gasolineras/provincia/palencia/",
+    "/es/gasolineras/provincia/pontevedra/",
+    "/es/gasolineras/provincia/salamanca/",
+    "/es/gasolineras/provincia/segovia/",
+    "/es/gasolineras/provincia/soria/",
+    "/es/gasolineras/provincia/toledo/",
+    "/es/gasolineras/provincia/valencia/",
+    "/es/gasolineras/provincia/valladolid/",
+    "/es/gasolineras/provincia/zamora/",
+    "/es/gasolineras/provincia/zaragoza/",
+  ],
+};
+
+const THIN_SET = new Set(Object.values(THIN_AUDIT_PATHS).flat());
+
+/** True for a page the 1 Dec 2026 audit took out of the index (path or absolute URL). */
+export function isThinAuditPath(pathOrUrl: string): boolean {
+  const path = sitePath(pathOrUrl);
+  return path !== null && THIN_SET.has(path);
+}
+
+/**
+ * Everything kept out of the index: the low-demand pages and the 1 Dec 2026
+ * audit's. Read by the robots meta, the sitemap and the hreflang clusters;
+ * never by an internal-link filter (those read `isLowDemandPath`).
+ */
+export function isNoindexPath(pathOrUrl: string, today: string = madridToday()): boolean {
+  return isLowDemandPath(pathOrUrl, today) || isThinAuditPath(pathOrUrl);
 }
