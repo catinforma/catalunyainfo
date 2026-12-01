@@ -137,6 +137,7 @@ const SRC_SMI: OfficialSource = { name: "Real Decreto 1013/2026 (BOE-A-2026-2418
 const SRC_DT43: OfficialSource = { name: "LGSS, disposición transitoria cuadragésima tercera", url: `${LGSS}#dt-14`, published: "2023-03-17" };
 const SRC_DT42: OfficialSource = { name: "LGSS, disposición transitoria cuadragésima segunda", url: `${LGSS}#dt-13`, published: "2023-03-17" };
 const SRC_RDL38: OfficialSource = { name: "Real Decreto-ley 38/2026, arts. 5 y 6 (BOE-A-2026-24120)", url: BOE("BOE-A-2026-24120"), published: "2026-11-18" };
+const SRC_RDL38_CONVALIDATION: OfficialSource = { name: "Convalidación del Real Decreto-ley 38/2026 (BOE-A-2026-25021)", url: BOE("BOE-A-2026-25021"), published: "2026-11-28" };
 
 /** LGSS DT 43.ª: "En el año 2027, será de 1 punto porcentual, del que el 0,83 corresponderá a la empresa y el 0,17 al trabajador." */
 export const MEI_2027 = { total: 1, employer: 0.83, worker: 0.17 } as const;
@@ -146,8 +147,13 @@ export const SOLIDARITY_2027 = [1.38, 1.5, 1.75] as const;
 export const SOLIDARITY_2026 = [1.15, 1.25, 1.46] as const;
 /** RDL 38/2026 art. 5 (new DA 61.ª LIRPF, effects 1 Jan 2027) and art. 6 (RIRPF art. 85.3, the withholding). */
 export const IRPF_SMI_DEDUCTION_2027 = { full: 1033.58, fullUpTo: 18004, endBelow: 23171.89, slope: 0.2, otherIncomeMax: 6500 } as const;
-/** RDL 38/2026 must be convalidated within 30 days of its promulgation (CE art. 86.2): read the BOE again by this day. */
-export const RDL38_CONVALIDATION_RECHECK_BY = "2026-12-18";
+/**
+ * RDL 38/2026 was convalidated (read in the BOE on 1 Dec 2026, BOE-A-2026-25021, BOE 28 Nov 2026): «la Diputación
+ * Permanente del Congreso de los Diputados, en su sesión del día de hoy, acordó convalidar el Real Decreto-ley 38/2026,
+ * de 17 de noviembre» (Resolución de 26 de noviembre de 2026). The caveat and its 18 Dec guard are gone.
+ */
+export const RDL38_STATUS = "convalidated" as const;
+export const RDL38_CONVALIDATION_BOE = "BOE-A-2026-25021";
 
 /** LGSS art. 275: 75 % of the monthly SMI, the extra payments left out. */
 export const SUBSIDY_INCOME_LIMIT_2027 = cents(SMI_2027.monthly * INCOME_LIMIT_SHARE);
@@ -164,12 +170,6 @@ const point = (n: number, locale: CalcLocale) => {
   const one = n === 1;
   const value = one ? "1" : pts(n, locale);
   return `${value} ${{ es: one ? "punto" : "puntos", ca: one ? "punt" : "punts", en: one ? "point" : "points" }[locale]}`;
-};
-
-const RDL38_CAVEAT: L = {
-  es: "Es un real decreto-ley de 17 de noviembre de 2026: el Congreso tiene que convalidarlo en 30 días (Constitución, art. 86.2).",
-  ca: "És un reial decret llei del 17 de novembre de 2026: el Congrés l'ha de convalidar en 30 dies (Constitució, art. 86.2).",
-  en: "It is a royal decree-law of 17 November 2026: Congress must ratify it within 30 days (Constitution, art. 86.2).",
 };
 
 function officialFacts(): Record<OfficialId, OfficialFact> {
@@ -191,8 +191,7 @@ function officialFacts(): Record<OfficialId, OfficialFact> {
     irpfSmi2027: {
       id: "irpfSmi2027",
       kind: "published",
-      sources: [SRC_RDL38],
-      caveat: RDL38_CAVEAT,
+      sources: [SRC_RDL38, SRC_RDL38_CONVALIDATION],
       text: t((l) => {
         const d = IRPF_SMI_DEDUCTION_2027;
         const o = SMI_DEDUCTION;
