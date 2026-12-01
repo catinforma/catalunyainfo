@@ -798,9 +798,10 @@ test("parking: per-rate limits, Trinitat Vella zone 36, the AREA map and a day-b
   // CA, 6 Nov (CTR sweep): hours and Saturday first; the prices are in the description.
   assert.equal(PARKING.editions.ca.seoTitle, "Zona blava i verda Barcelona 2026: horari, dissabte i preu");
   assert.match(PARKING.editions.ca.seoDescription, /1,15-3,75 €\/h/);
-  // ES, 3 Nov (CTR sweep): "horario zona azul barcelona" is the page's top
-  // visible query; the title leads with it and the lead answers it first.
-  assert.match(PARKING.editions.es.seoTitle, /^Horario zona azul y verde Barcelona: cuándo se paga y precio$/);
+  // ES, 3 Nov (CTR sweep) and 1 Dec (PLA-10K 5.3): "horario zona azul
+  // barcelona" is the page's top visible query; the title leads with it and
+  // the lead answers it first. Details in tests/ctr-parking-1dec.test.ts.
+  assert.match(PARKING.editions.es.seoTitle, /^Horario zona azul y verde Barcelona por días: ¿se paga hoy\?$/);
   assert.match(bodyToPlainText(PARKING.editions.es.blocks.slice(0, 1)), /^Horario: la zona azul se paga de lunes a viernes de 9:00 a 20:00/);
   // EN, 30 Oct (CTR sweep: 186 impressions at 6.0, 0.5 %): the zone words of
   // its queries in the title, the visitor answer in the description.

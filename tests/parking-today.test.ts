@@ -163,8 +163,8 @@ test("guide: the lead, then the today H2 and block, then the zone table; title, 
     for (const row of [days.rows[1]!, days.rows[2]!, days.rows[3]!]) assert.match(row[1]!, /Litoral/, `${locale}: ${row[0]}`);
     assert.doesNotMatch(days.rows[3]![1]!, /beach zone|zona de playa|zona de platja/i, `${locale}: holiday row is not "the beach zone"`);
   }
-  // The windows: nothing of title, description or lead moved (ES 3 Nov, CA 6 Nov, EN 30 Oct).
-  assert.equal(PARKING.editions.es.seoTitle, "Horario zona azul y verde Barcelona: cuándo se paga y precio");
+  // The windows: CA (6 Nov) and EN (30 Oct) titles unchanged; ES title changed 1 Dec 2026 (PLA-10K 5.3, tests/ctr-parking-1dec.test.ts).
+  assert.equal(PARKING.editions.es.seoTitle, "Horario zona azul y verde Barcelona por días: ¿se paga hoy?");
   assert.equal(PARKING.editions.ca.seoTitle, "Zona blava i verda Barcelona 2026: horari, dissabte i preu");
   assert.equal(PARKING.editions.en.seoTitle, "Barcelona blue and green zone parking: hours, prices, rules");
 });

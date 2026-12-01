@@ -26,7 +26,7 @@ import { townPageCount } from "@/lib/programmatic/holidays/towns";
 import { spainChristmasLine } from "@/lib/content/school-spain/body";
 import { SPAIN_SCHOOL_YEAR } from "@/lib/content/school-spain/logic";
 import { SCHOOL_SOURCE, SCHOOL_VERIFIED_AT, SCHOOL_YEARS, type SchoolYear } from "./calendar";
-import { bridgeDays, generalSchoolDays, weekdayDay } from "./snippet";
+import { bridgeDays, generalSchoolDays, schoolStretches, weekdayDay } from "./snippet";
 
 /**
  * "School calendar in Catalonia."
@@ -274,6 +274,8 @@ export function buildBody(locale: Locale, secondMediaId?: string): Block[] {
   // 27 Nov 2026: the Christmas section, shown from 1 November to the day back (date windows).
   blocks.push(...christmasSection(christmasYear, locale));
   blocks.push(...daysOff(year, locale));
+  // 1 Dec 2026: the three stretches of class and their school days ("cuándo acaba el primer trimestre").
+  blocks.push(...termsSection(year, locale));
   blocks.push(...barcelona(year, locale));
 
   const section = (heading: string, paragraphs: string[]) => {
@@ -803,6 +805,78 @@ function daysOff(year: SchoolYear, locale: Locale): Block[] {
   ];
 }
 
+/**
+ * 1 Dec 2026 (worker 21B-2, PLA-10K 5.6/5.8). GSC 4 Nov-1 Dec 2026: "cuando
+ * acaba el primer trimestre escolar" 8 impressions at 8.4 (ES guide), "cuando
+ * se acaba el primer trimestre", "el primer trimestre", "del primer trimestre"
+ * (CA guide), "cuantos dias lectivos quedan para navidad" (on the Andalusia
+ * page): the page counted the year's school days but not each part of it.
+ * Ordre EDF/66/2026 (DOGC 9653, PDF read 1 Dec 2026, pdftotext + grep): the
+ * free-choice days «s'han de distribuir entre els tres trimestres» (arts. 3.4 c,
+ * 4.4 c and the others), and nowhere does the order give a start or end date
+ * for a "trimestre"; its "Avaluacions" articles (6.4, 7.4...) are for
+ * batxillerat, FP and other stages; arts. 3 (infant and primary), 4 (ESO) and
+ * 5 (instituts escola) never mention "avaluació". So the
+ * section answers with the three stretches the two breaks leave, says the order
+ * gives no term dates, and sends families to the school for report dates. The
+ * counts are ours, from the order's dates and the Catalonia-wide holidays
+ * (as the 183 of schoolDaysCallout, which they add up to).
+ */
+export const TERMS_TITLE: Record<Locale, string> = {
+  ca: "Trimestres del curs {y}: quan acaben i quants dies de classe tenen",
+  es: "Trimestres del curso {y}: cuándo terminan y cuántos días de clase tienen",
+  en: "Terms in {y}: when they end and how many school days each has",
+};
+
+function termsSection(year: SchoolYear, locale: Locale): Block[] {
+  const stretches = schoolStretches(year);
+  const counted = stretches.every((s) => s.days !== null);
+  const total = generalSchoolDays(year);
+  const names = L(locale, ["Primer tram (fins a Nadal)", "Segon tram (de Nadal a Setmana Santa)", "Tercer tram (fins a final de curs)"], ["Primer tramo (hasta Navidad)", "Segundo tramo (de Navidad a Semana Santa)", "Tercer tramo (hasta el final de curso)"], ["First stretch (to Christmas)", "Second stretch (Christmas to Easter)", "Third stretch (to the end of the year)"]);
+  const rows = stretches.map((s, i) => [names[i]!, day(s.first, locale), day(s.last, locale), ...(counted ? [String(s.days)] : [])]);
+  if (counted && total !== null) rows.push([L(locale, "Tot el curs", "Todo el curso", "Whole year"), day(stretches[0]!.first, locale), day(stretches[2]!.last, locale), String(total)]);
+  const [s1] = stretches;
+  return [
+    { type: "heading", level: 2, text: TERMS_TITLE[locale].replace("{y}", year.label) },
+    {
+      type: "paragraph",
+      text: L(
+        locale,
+        `L'Ordre EDF/66/2026 parla de tres trimestres (hi reparteix els quatre dies de lliure disposició de cada escola), però **no en fixa les dates**. Les vacances de Nadal i de Setmana Santa parteixen el curs en tres trams de classe: el primer acaba el **${day(s1!.last, locale)}**, l'últim dia abans de Nadal.`,
+        `La Orden EDF/66/2026 habla de tres trimestres (reparte en ellos los cuatro días de libre disposición de cada colegio), pero **no fija sus fechas**. Las vacaciones de Navidad y de Semana Santa parten el curso en tres tramos de clase: el primero acaba el **${day(s1!.last, locale)}**, el último día antes de Navidad.`,
+        `Order EDF/66/2026 speaks of three terms (each school's four free-choice days are spread across them), but **gives no dates for them**. The Christmas and Easter breaks split the year into three stretches of class: the first ends on **${day(s1!.last, locale)}**, the last day before Christmas.`,
+      ),
+    },
+    {
+      type: "table",
+      caption: TERMS_TITLE[locale].replace("{y}", year.label),
+      headers: L(
+        locale,
+        ["Tram", "Primer dia de classe", "Últim dia de classe", ...(counted ? ["Dies de classe"] : [])],
+        ["Tramo", "Primer día de clase", "Último día de clase", ...(counted ? ["Días de clase"] : [])],
+        ["Stretch", "First day of class", "Last day of class", ...(counted ? ["School days"] : [])],
+      ),
+      rows,
+      note: L(
+        locale,
+        "Comptes nostres a partir de les dates de l'Ordre EDF/66/2026 i dels festius de tot Catalunya (calendari general d'infantil, primària i ESO). No hi compten els dos festius locals ni els quatre dies de lliure disposició de cada escola.",
+        "Cuentas nuestras a partir de las fechas de la Orden EDF/66/2026 y de los festivos de toda Cataluña (calendario general de infantil, primaria y ESO). No cuentan los dos festivos locales ni los cuatro días de libre disposición de cada colegio.",
+        "Our counts, from the dates in Order EDF/66/2026 and the Catalonia-wide public holidays (general calendar for infant, primary and ESO). Each town's two local holidays and each school's four free-choice days are not taken off.",
+      ),
+      stickyColumn: 0,
+    },
+    {
+      type: "paragraph",
+      text: L(
+        locale,
+        "Les dates de les avaluacions i dels informes a les famílies d'infantil, primària i ESO tampoc no surten a l'ordre (els articles 3 i 4 no en diuen res): pregunta-les a l'escola.",
+        "Las fechas de las evaluaciones y de los informes a las familias de infantil, primaria y ESO tampoco salen en la orden (sus artículos 3 y 4 no dicen nada de ellas): pregúntalas en el colegio.",
+        "Nor does the order give assessment or report dates for infant, primary and ESO (its articles 3 and 4 say nothing about them): ask the school.",
+      ),
+    },
+  ];
+}
+
 /** Barcelona's two local days inside the school year, from the holiday engine (2026) and the city's 2027 calendar. */
 function barcelonaLocalDays(year: SchoolYear): { date: string; name: Record<Locale, string> | null }[] {
   const dates = new Set([...(municipalityBySlug("barcelona")?.local ?? []), ...BARCELONA_LOCAL.map((h) => h.date)]);
@@ -1035,6 +1109,15 @@ function faq(year: SchoolYear, locale: Locale): Block {
   // 27 Nov 2026: the Christmas questions in the searchers' words (last day, back after Reis, other stages, free days).
   const xmasBack = firstClassAfter(c1);
   const by = xmasBack.slice(0, 4);
+  // 1 Dec 2026: "cuando acaba el primer trimestre" (termsSection; the order fixes no term dates).
+  const [t1, t2, t3] = schoolStretches(year);
+  const t1Days = t1!.days !== null ? t1!.days : null;
+  const termAnswer = L(
+    locale,
+    `L'Ordre EDF/66/2026 no fixa dates de trimestre. El primer tram de classe del curs ${year.label} acaba el ${d(t1!.last)}, l'últim dia abans de Nadal${t1Days !== null ? `, i té ${t1Days} dies de classe al calendari general` : ""}; el segon va del ${d(t2!.first)} al ${d(t2!.last)}, i el tercer, del ${d(t3!.first)} al ${d(t3!.last)}.`,
+    `La Orden EDF/66/2026 no fija fechas de trimestre. El primer tramo de clase del curso ${year.label} acaba el ${d(t1!.last)}, el último día antes de Navidad${t1Days !== null ? `, y tiene ${t1Days} días de clase en el calendario general` : ""}; el segundo va del ${d(t2!.first)} al ${d(t2!.last)}, y el tercero, del ${d(t3!.first)} al ${d(t3!.last)}.`,
+    `Order EDF/66/2026 sets no term dates. The first stretch of class in ${year.label} ends on ${d(t1!.last)}, the last day before Christmas${t1Days !== null ? `, and has ${t1Days} school days in the general calendar` : ""}; the second runs from ${d(t2!.first)} to ${d(t2!.last)}, and the third from ${d(t3!.first)} to ${d(t3!.last)}.`,
+  );
 
   const items: Record<Locale, { question: string; answer: string }[]> = {
     ca: [
@@ -1048,6 +1131,7 @@ function faq(year: SchoolYear, locale: Locale): Block {
       { question: "On puc consultar els dies de lliure disposició de la meva escola?", answer: `Al calendari del teu centre o a la web de l'ajuntament: no són els mateixos a tot Catalunya, perquè els tria cada escola. La [pàgina del calendari escolar de la Generalitat](${GENCAT_SCHOOL_PAGE.ca}) remet al calendari de cada centre, i els dies dels ${FREE_DAYS_TOWNS.length} municipis que els han publicat són a [dies de lliure disposició per municipi](${b2href("schoolFreeDays", "ca")}).` },
       { question: `Quan és la Setmana Santa ${ey} a les escoles de Catalunya?`, answer: `Del ${d(e0)} al ${d(e1)}, tots dos inclosos; les classes tornen el ${d(addDays(e1, 1))}.` },
       ...(next ? [{ question: `Quan és la Setmana Santa ${next.easter[0].slice(0, 4)} a les escoles?`, answer: `Del ${d(next.easter[0])} al ${d(next.easter[1])}, tots dos inclosos (curs ${next.label}).` }] : []),
+      { question: "Quan acaba el primer trimestre?", answer: termAnswer },
       { question: `Quan acaba el curs ${year.label}?`, answer: `El ${d(year.end)} a infantil, primària i ESO. Primer de batxillerat acaba el ${d(year.endBatxillerat1)}.` },
       ...(next ? [{ question: `Quan comença el curs ${next.label}?`, answer: `El ${d(next.start)} a infantil, primària, ESO i batxillerat (o el dia feiner següent, si és festiu); l'FP, com a més tard el ${d(next.startFP)}.` }] : []),
       { question: "Quants dies lectius té el curs escolar?", answer: `Entre 175 i 178, com fixa la Llei d'educació de Catalunya (article 54.1 de la Llei 12/2009).${schoolDays ? ` El curs ${year.label} té ${schoolDays} dies de classe al calendari general; una escola que faci els dos festius locals i els quatre de lliure disposició en dia lectiu en té ${schoolDays - 6}.` : " El nombre exacte de cada escola depèn dels festius locals i dels seus dies de lliure disposició."}` },
@@ -1066,6 +1150,7 @@ function faq(year: SchoolYear, locale: Locale): Block {
       { question: "¿Dónde puedo consultar los días de libre disposición de mi colegio?", answer: `En el calendario de tu centro o en la web del ayuntamiento: no son los mismos en toda Cataluña, porque los elige cada colegio. La [página del calendario escolar de la Generalitat](${GENCAT_SCHOOL_PAGE.es}) remite al calendario de cada centro, y los días de los ${FREE_DAYS_TOWNS.length} municipios que los han publicado están en [días de libre disposición por municipio](${b2href("schoolFreeDays", "es")}).` },
       { question: `¿Cuándo es Semana Santa ${ey} en los colegios de Cataluña?`, answer: `Del ${d(e0)} al ${d(e1)}, ambos incluidos; las clases vuelven el ${d(addDays(e1, 1))}.` },
       ...(next ? [{ question: `¿Cuándo es Semana Santa ${next.easter[0].slice(0, 4)} en los colegios?`, answer: `Del ${d(next.easter[0])} al ${d(next.easter[1])}, ambos incluidos (curso ${next.label}).` }] : []),
+      { question: "¿Cuándo acaba el primer trimestre escolar en Cataluña?", answer: termAnswer },
       { question: `¿Cuándo termina el curso ${year.label}?`, answer: `El ${d(year.end)} en infantil, primaria y ESO. Primero de bachillerato termina el ${d(year.endBatxillerat1)}.` },
       ...(next ? [{ question: `¿Cuándo empieza el curso ${next.label}?`, answer: `El ${d(next.start)} en infantil, primaria, ESO y bachillerato (o el siguiente día laborable, si es festivo); la FP, como muy tarde el ${d(next.startFP)}.` }] : []),
       { question: "¿Cuántos días lectivos tiene el curso escolar?", answer: `Entre 175 y 178, como fija la Ley de educación de Cataluña (artículo 54.1 de la Llei 12/2009).${schoolDays ? ` El curso ${year.label} tiene ${schoolDays} días de clase en el calendario general; un colegio que haga los dos festivos locales y los cuatro de libre disposición en día lectivo tiene ${schoolDays - 6}.` : " El número exacto de cada colegio depende de los festivos locales y de sus días de libre disposición."}` },
@@ -1084,6 +1169,7 @@ function faq(year: SchoolYear, locale: Locale): Block {
       { question: "Where can I find my school's free-choice days?", answer: `On your school's calendar or the town hall's website: they are not the same across Catalonia, because each school chooses its own. The [Generalitat's school calendar page](${GENCAT_SCHOOL_PAGE.en}) points to each school's calendar, and the days of the ${FREE_DAYS_TOWNS.length} towns that have published them are on [free-choice days by town](${b2href("schoolFreeDays", "en")}).` },
       { question: `When are the ${ey} Easter school holidays in Catalonia?`, answer: `From ${d(e0)} to ${d(e1)}, both included; classes restart on ${d(addDays(e1, 1))}.` },
       ...(next ? [{ question: `When are the ${next.easter[0].slice(0, 4)} Easter school holidays?`, answer: `From ${d(next.easter[0])} to ${d(next.easter[1])}, both included (${next.label} school year).` }] : []),
+      { question: "When does the first school term end in Catalonia?", answer: termAnswer },
       { question: `When does the ${year.label} school year end?`, answer: `On ${d(year.end)} for infant, primary and ESO. First-year batxillerat ends on ${d(year.endBatxillerat1)}.` },
       ...(next ? [{ question: `When does the ${next.label} school year start?`, answer: `On ${d(next.start)} for infant, primary, ESO and batxillerat (or the next working day if that is a holiday); vocational training by ${d(next.startFP)} at the latest.` }] : []),
       { question: "How many school days are there in a year?", answer: `Between 175 and 178, as Catalonia's education law sets (article 54.1 of Llei 12/2009).${schoolDays ? ` ${year.label} has ${schoolDays} school days in the general calendar; a school whose two local holidays and four free-choice days all fall on school days has ${schoolDays - 6}.` : " The exact number for each school depends on local holidays and its free-choice days."}` },
