@@ -147,6 +147,24 @@ export function WorkingDaysRoute({ locale }: { locale: WdLocale }) {
     en: { faq: "Questions", examples: "Examples", admin: "How an administrative deadline is counted", judicial: "Court deadlines: August and 24 December to 6 January", table: "Working days per month in 2026 and 2027", which: "Which holidays count", more: "More on holidays and calendars" },
   });
 
+  // PLA-10K 6.4 (1 Dec 2026): the most searched deadlines as a table, from the engine (pageFigures.cases).
+  const casesTitle = L(locale, {
+    es: `Los plazos más buscados: cuándo acaban si te notifican el ${d(ex.notified)}`,
+    ca: `Els terminis més buscats: quan acaben si et notifiquen el ${d(ex.notified)}`,
+    en: `The most searched deadlines: when they end if notified on ${d(ex.notified)}`,
+  });
+  const casesCols = L(locale, {
+    es: ["Plazo", `Último día en ${f.placeLabel}`, `Último día en ${f.other.label}`, "Si fueran días naturales"],
+    ca: ["Termini", `Últim dia a ${f.placeLabel}`, `Últim dia a ${f.other.label}`, "Si fossin dies naturals"],
+    en: ["Deadline", `Last day in ${f.placeLabel}`, `Last day in ${f.other.label}`, "As calendar days"],
+  });
+  const caseLabel = (n: number) => L(locale, { es: `${n} días hábiles`, ca: `${n} dies hàbils`, en: `${n} working days` });
+  const casesNote = L(locale, {
+    es: `Calculado con las reglas del plazo administrativo (Ley 39/2015, art. 30) y los festivos oficiales de cada lugar. La última columna cuenta los mismos días como naturales en ${f.placeLabel}; si el último cae en inhábil, pasa al siguiente hábil.`,
+    ca: `Calculat amb les regles del termini administratiu (Llei 39/2015, art. 30) i els festius oficials de cada lloc. L'última columna compta els mateixos dies com a naturals a ${f.placeLabel}; si l'últim cau en inhàbil, passa al següent hàbil.`,
+    en: `Worked out with the administrative deadline rules (Ley 39/2015, art. 30) and each place's official holidays. The last column counts the same number as calendar days in ${f.placeLabel}; if the last one is a non-working day, it moves to the next working day.`,
+  });
+
   const examples = L(locale, {
     es: [
       `Diez días hábiles notificados el lunes ${d(ex.notified)}: el plazo empieza el ${d(f.example.first)} y acaba el ${long(f.example.last)} en ${f.placeLabel}, y el ${long(f.other.result.last)} en ${f.other.label}. La diferencia es el 7 de diciembre: festivo en la Comunidad de Madrid y laborable en Cataluña.`,
@@ -297,6 +315,33 @@ export function WorkingDaysRoute({ locale }: { locale: WdLocale }) {
                   <li key={e}>{e}</li>
                 ))}
               </ul>
+              <h3 id="plazos-mas-buscados">{casesTitle}</h3>
+              <div className="ci-table-scroll mt-4">
+                <table className="ci-local-table ci-stack-table">
+                  <thead>
+                    <tr>
+                      {casesCols.map((c) => (
+                        <th key={c} scope="col">
+                          {c}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {f.cases.map((c) => (
+                      <tr key={c.amount}>
+                        <th scope="row" className="font-normal">
+                          {caseLabel(c.amount)}
+                        </th>
+                        <td data-label={casesCols[1]}>{long(c.place)}</td>
+                        <td data-label={casesCols[2]}>{long(c.other)}</td>
+                        <td data-label={casesCols[3]}>{long(c.calendar)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-sm">{casesNote}</p>
               <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
 
               <h2 id="administrativo">{h.admin}</h2>

@@ -323,6 +323,23 @@ test("page: the 30-day, date-span and month answers come from the engine, and th
   assert.match(page, /f\.span\.place\.working/);
 });
 
+test("page: the most-searched-deadlines table (PLA-10K 6.4, 1 Dec 2026) comes from the engine and agrees with the examples", () => {
+  // By hand, notified Monday 30 Nov 2026. Madrid: 1-4 Dec, then 7 and 8 Dec are holidays, so the 5th día hábil is Wednesday 9 Dec;
+  // December has 20 días hábiles in Madrid, so the 20th is Thursday 31 Dec. Barcelona: 1-4 and 7 Dec (5th), 21 in December (20th: 30 Dec).
+  // 5 calendar days end on Saturday 5 Dec, inhábil: Monday 7 and Tuesday 8 are Madrid holidays, so Wednesday 9 Dec.
+  const es = pageFigures(DATA, "es");
+  assert.deepEqual(es.cases.map((c) => c.amount), [5, 10, 15, 20, 30]);
+  const by = (n: number) => es.cases.find((c) => c.amount === n)!;
+  assert.deepEqual([by(5).place, by(5).other, by(5).calendar], ["2026-12-09", "2026-12-07", "2026-12-09"]);
+  assert.deepEqual([by(20).place, by(20).other], ["2026-12-31", "2026-12-30"]);
+  assert.deepEqual([by(10).place, by(10).other], [es.example.last, es.other.result.last]);
+  assert.deepEqual([by(15).place, by(15).other, by(15).calendar], [es.fifteen.last, es.fifteenOther.last, es.fifteenCalendar.last]);
+  assert.deepEqual([by(30).place, by(30).other], [es.thirty.last, es.thirtyOther.last]);
+  const page = read("src/components/programmatic/working-days/WorkingDaysPage.tsx");
+  assert.match(page, /f\.cases\.map/);
+  for (const w of ["Los plazos más buscados", "Els terminis més buscats", "The most searched deadlines"]) assert.ok(page.includes(w), w);
+});
+
 test("links: the work calendar guide, the Spain 2027 hubs and the leave planner link the calculator", () => {
   assert.match(read("src/lib/content/holidays/publish.ts"), /WORKING_DAYS_LINE\[locale\]/);
   assert.match(read("src/components/programmatic/spain-2027/pages.tsx"), /<WorkingDaysHubLink locale="es" \/>/);

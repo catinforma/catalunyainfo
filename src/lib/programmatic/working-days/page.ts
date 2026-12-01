@@ -61,7 +61,15 @@ export interface PageFigures {
   /** Mon–Fri days per month with only the holidays all of Spain shares. */
   monthly: { month: string; y2026: number; y2027: number }[];
   totals: { y2026: number; y2027: number };
+  /**
+   * The most searched deadlines ("10 dies habils", "15 dias habiles", "30 dias habiles": GSC 4 Nov-1 Dec 2026),
+   * notified on the default day: last day in días hábiles in both places, and as calendar days (PLA-10K 6.4).
+   */
+  cases: { amount: number; place: string; other: string; calendar: string }[];
 }
+
+/** The amounts of the most-searched-cases table, in días hábiles. */
+export const CASE_AMOUNTS = [5, 10, 15, 20, 30] as const;
 
 const OTHER: Record<string, string> = { "madrid/madrid": "barcelona", barcelona: "madrid/madrid" };
 
@@ -108,6 +116,12 @@ export function pageFigures(data: WdData, locale: WdLocale): PageFigures {
     return { month: mm, y2026: count(2026), y2027: count(2027) };
   });
   const totals = { y2026: monthly.reduce((a, m) => a + m.y2026, 0), y2027: monthly.reduce((a, m) => a + m.y2027, 0) };
+  const cases = CASE_AMOUNTS.map((amount) => ({
+    amount,
+    place: must(deadline(ex.notified, amount, "working", calendarFor(data, place), ADMIN), `case ${amount}`).last,
+    other: must(deadline(ex.notified, amount, "working", calendarFor(data, otherValue), ADMIN), `case ${amount} other`).last,
+    calendar: must(deadline(ex.notified, amount, "calendar", calendarFor(data, place), ADMIN), `case ${amount} calendar`).last,
+  }));
   return {
     place,
     placeLabel: here.item[1],
@@ -125,6 +139,7 @@ export function pageFigures(data: WdData, locale: WdLocale): PageFigures {
     months2026,
     monthly,
     totals,
+    cases,
   };
 }
 
