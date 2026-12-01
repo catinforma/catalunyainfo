@@ -844,8 +844,9 @@ test("the metro-hours and transport-passes guides gain exactly one body link eac
   }
   // Frozen titles (docs/SEO_EXPERIMENTS.md): transport EN to 16 Nov. The metro
   // hours ca/es freeze was lifted by the owner on 28 Oct 2026 (page-1 push).
-  assert.equal(HOURS.editions.ca.seoTitle, "Horari metro Barcelona avui: a quina hora obre i tanca");
-  assert.equal(HOURS.editions.es.seoTitle, "Horario metro Barcelona hoy: a qué hora abre y cierra");
+  // 1 Dec 2026 (25B, PLA 5.7, window open): the CA/ES titles changed on purpose; docs/SEO_EXPERIMENTS.md.
+  assert.equal(HOURS.editions.ca.seoTitle, "Horari metro Barcelona: a quina hora tanca avui i divendres");
+  assert.equal(HOURS.editions.es.seoTitle, "Metro Barcelona hoy: hasta qué hora hay y noches sin cierre");
   // EN retitled in the 30 Oct top-3 push, then 6 Nov (CTR sweep): "today", as the ca/es titles.
   assert.equal(HOURS.editions.en.seoTitle, "Barcelona metro hours today: last train and night buses");
   assert.equal(TRANSPORT.editions.en.seoTitle, "T-casual Barcelona 2026: €13 for 10 trips, or T-dia for 24h"); // retitled 27 Nov (batch 9C, after the 30 Oct window)

@@ -724,7 +724,8 @@ test("transport passes, metro hours, airport and strikes guides gain exactly one
     assert.ok(!JSON.stringify(AIRPORT.editions[locale].blocks).includes("aerobusbcn"));
   }
   // Titles as the 28 Oct page-1 push left them (docs/SEO_EXPERIMENTS.md).
-  assert.equal(HOURS.editions.ca.seoTitle, "Horari metro Barcelona avui: a quina hora obre i tanca");
+  // 1 Dec 2026 (25B, PLA 5.7, window open): the CA/ES titles changed on purpose; docs/SEO_EXPERIMENTS.md.
+  assert.equal(HOURS.editions.ca.seoTitle, "Horari metro Barcelona: a quina hora tanca avui i divendres");
   assert.equal(TRANSPORT.editions.en.seoTitle, "T-casual Barcelona 2026: €13 for 10 trips, or T-dia for 24h"); // retitled 27 Nov (batch 9C, after the 30 Oct window)
   const route = readFileSync(join(ROOT, "src/app/api/admin/publish/route.ts"), "utf8");
   assert.match(route, /wants\("rodalies-links"\)/);
