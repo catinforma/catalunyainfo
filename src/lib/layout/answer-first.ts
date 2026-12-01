@@ -40,6 +40,13 @@ export const ANSWER_FIRST_ENTRY_KEYS: readonly string[] = [
   // (ca/es/en). Measured live at 412x915 its answer began at 1,305 px, under
   // the photo and the top ad; its key-facts box (v1) goes above the photo.
   "guide-shops-open-holidays-catalonia", // tiendas abiertas en domingos y festivos (shops.ts)
+  // 1 Dec 2026 (PLA-10K bet 11.4, docs/SEO_EXPERIMENTS.md): three Spanish community school
+  // calendars get their holidays answer (keyFacts: Christmas, Easter, end of year, official
+  // source) above the photo; the other 15 community pages are the control. Must match
+  // HOLIDAY_ANSWER_TEST_SLUGS in content/school-spain/body.ts. Review 29 Dec 2026.
+  "guide-school-calendar-es-andalucia",
+  "guide-school-calendar-es-madrid",
+  "guide-school-calendar-es-comunidad-valenciana",
 ];
 
 /**
