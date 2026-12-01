@@ -39,6 +39,7 @@ import {
 import { CSV_ATTRIBUTION, CSV_PATH } from "@/lib/programmatic/average-salary/csv";
 import { SALARY_SNAPSHOT } from "@/lib/programmatic/average-salary/data";
 import { finderData, regionRanking, type FinderInput } from "@/lib/programmatic/average-salary/engine";
+import { wageExample } from "@/lib/programmatic/average-salary/example";
 import {
   AGE_BANDS,
   AGE_BANDS_5,
@@ -172,6 +173,8 @@ export function AverageSalaryRoute({ locale }: { locale: WageLocale }) {
   const ranking = regionRanking(S);
   const net = netEstimate(h.mean);
   const netMedian = netEstimate(h.median);
+  // PLA-10K 6.4 (1 Dec 2026): a worked example under the finder, from the same snapshot (lib/programmatic/average-salary/example.ts).
+  const example = wageExample(locale, S);
   const regionName = (r: RegionId) => REGION_LABEL[r][locale];
   const sexCols = SEXES.map((s) => SEX_LABEL[s][locale]);
 
@@ -410,6 +413,19 @@ export function AverageSalaryRoute({ locale }: { locale: WageLocale }) {
               <SourceMethod spec={calcSourceMethod("average-salary")} locale={locale} />
 
               <WageFinder locale={locale} data={finderData(S)} initial={FINDER_DEFAULT} />
+              {example ? (
+                <>
+                  <h3 id="ejemplo">{example.heading}</h3>
+                  <ol>
+                    {example.steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                  <p>
+                    <Link href={example.netLink.href}>{example.netLink.text}</Link>
+                  </p>
+                </>
+              ) : null}
               <CalculatorNextStep current="average-salary" locale={locale} />
 
               <h2 id="comunidades">{hd.regions}</h2>
