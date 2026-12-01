@@ -5,15 +5,15 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { chartGeometry, niceStep } from "../src/lib/programmatic/pvpc/chart.ts";
-import { dayAnswer, kwh, kwhUnit, missingTodayNote, notYetPublished, pvpcTitle, readLine } from "../src/lib/programmatic/pvpc/copy.ts";
+import { dayAnswer, kwh, kwhUnit, missingTodayNote, notYetPublished, pvpcTitle, readLine, windowValue, words } from "../src/lib/programmatic/pvpc/copy.ts";
 import { pvpcDataset, pvpcFamilyPaths } from "../src/lib/programmatic/pvpc/pages.ts";
 import { isCompleteDay, parseEsiosArchive, parseRedata, parseSpanishDecimal, withCym, type PvpcDay } from "../src/lib/programmatic/pvpc/parse.ts";
 import { pvpcPath, pvpcTranslations, resolvePvpc } from "../src/lib/programmatic/pvpc/paths.ts";
-import { hoursOf, isValleDay, periodOf, summarize } from "../src/lib/programmatic/pvpc/periods.ts";
+import { cheapestFrom, cheapestWindow, hoursOf, isValleDay, periodOf, summarize } from "../src/lib/programmatic/pvpc/periods.ts";
 import { SERVER_REVALIDATE_SECONDS, readSnapshot } from "../src/lib/programmatic/pvpc/server.ts";
 import { addDays, currentHourIndex, hourLabels, hourStarts, hoursInDay, madridDate, madridMidnight } from "../src/lib/programmatic/pvpc/time.ts";
 import { answeredAt, esiosUrl, loadPvpc, redataUrl, type FetchLike } from "../src/lib/programmatic/pvpc/upstream.ts";
-import { buildView, mergeDays, pruneDays, publishedYesterdayAt, type PvpcSnapshot } from "../src/lib/programmatic/pvpc/view.ts";
+import { buildView, extraDay, mergeDays, pruneDays, publishedYesterdayAt, type PvpcSnapshot } from "../src/lib/programmatic/pvpc/view.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const fixture = (name: string): unknown => JSON.parse(readFileSync(join(ROOT, "tests/fixtures/pvpc", name), "utf8"));
@@ -508,4 +508,63 @@ test("today page brief: today's REE prices only; the browser picks the current h
   assert.equal(PVPC_TODAY_ENDPOINT, "/api/pvpc/today/");
   const todayPage = readFileSync(join(ROOT, "src/components/programmatic/today/TodayPage.tsx"), "utf8");
   assert.match(todayPage, /<ElectricityToday locale=\{locale\}>/);
+});
+
+/* -------------------------------------------------------------------------- */
+/* 1 Dec 2026, PLA-10K bet 11.1: cheapest runs, rest of today, second table   */
+/* -------------------------------------------------------------------------- */
+
+test("cheapest runs of 2 and 3 hours: lowest mean of REE's own prices, ties to the earlier run", () => {
+  const s = summarize(dayOf(NOV, "2026-11-13"))!;
+  const two = cheapestWindow(s, 2)!;
+  assert.deepEqual([two.first.label.from, two.last.label.to], ["03:00", "05:00"]);
+  assert.equal(two.average, (132.67 + 132.75) / 2);
+  const three = cheapestWindow(s, 3)!;
+  assert.deepEqual([three.first.label.from, three.last.label.to], ["02:00", "05:00"]);
+  assert.equal(windowValue(two, 2, "es"), "03:00–05:00 (media 0,1327 €/kWh)");
+  assert.equal(windowValue(two, 2, "ca"), "03:00–05:00 (mitjana 0,1327 €/kWh)");
+  assert.equal(windowValue(two, 2, "en"), "03:00–05:00 (average €0.1327/kWh)");
+  assert.equal(cheapestWindow(s, 25), null);
+  assert.equal(cheapestWindow(s, 3, 22), null, "only two hours left after 22:00");
+  const starts = hourStarts("2026-11-16");
+  const flat: PvpcDay = { date: "2026-11-16", hours: starts.map((t) => ({ start: new Date(t).toISOString(), price: 100 })) };
+  assert.equal(cheapestWindow(summarize(flat)!, 3)!.first.index, 0);
+});
+
+test("a run across the clock change says so (25 Oct repeats 02:00, 29 Mar skips it)", () => {
+  const oct = summarize(dayOf(OCT25, "2026-10-25"))!;
+  const both = { first: oct.hours[2]!, last: oct.hours[3]!, average: 1 };
+  assert.match(windowValue(both, 2, "es"), /^02:00–03:00 \(media .*, cruza el cambio de hora\)$/);
+  const mar = summarize(dayOf(MAR29, "2026-03-29"))!;
+  const jump = { first: mar.hours[1]!, last: mar.hours[2]!, average: 1 };
+  assert.match(windowValue(jump, 2, "en"), /^01:00–04:00 .*across the clock change\)$/);
+  assert.doesNotMatch(windowValue(cheapestWindow(oct, 2)!, 2, "ca"), /canvi d'hora/);
+});
+
+test("rest of today: the cheapest hour from the current one on", () => {
+  const s = summarize(dayOf(NOV, "2026-11-13"))!;
+  assert.equal(cheapestFrom(s, 0)!.index, s.cheapest.index);
+  assert.equal(cheapestFrom(s, 15)!.label.from, "15:00");
+  assert.equal(cheapestFrom(s, 18)!.label.from, "23:00");
+  assert.equal(cheapestFrom(s, 24), null);
+});
+
+test("second table: tomorrow on the today page once published; today (named as today) on the tomorrow page until then", () => {
+  const before = buildView(LIVE, null, NOV13_1600);
+  assert.equal(extraDay(before, "today"), null, "tomorrow not out: no second table");
+  const waiting = extraDay(before, "tomorrow");
+  assert.equal(waiting?.kind, "todayWhile");
+  assert.equal(waiting?.day.date, "2026-11-13");
+  const tomorrow = { ...dayOf(NOV, "2026-11-13"), date: "2026-11-14" };
+  const after = { ...before, tomorrow };
+  assert.deepEqual(extraDay(after, "today"), { kind: "tomorrow", day: tomorrow });
+  assert.equal(extraDay(after, "tomorrow"), null, "the tomorrow page shows its own day");
+  assert.equal(extraDay({ today: null, tomorrow: null }, "tomorrow"), null, "nothing read: no table at all");
+  for (const locale of ["es", "ca", "en"] as const) {
+    const w = words(locale);
+    assert.ok(w.todayWhileTitle("x").length > 5 && w.tomorrowSectionTitle("x").length > 5);
+    assert.match(w.todayWhileNote, /20:15/);
+    assert.match(w.window(2), /2/);
+    assert.match(w.restOfDay("18:00"), /18:00/);
+  }
 });

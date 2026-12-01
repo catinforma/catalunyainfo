@@ -3,7 +3,13 @@
  * comes in as an argument, read from REE by the route; nothing here invents
  * or rounds a price beyond printing REE's €/MWh as €/kWh with four decimals.
  *
- * Facts verified 13 Nov 2026 (sources() lists the URLs):
+ * Facts verified 13 Nov 2026 (sources() lists the URLs); re-read 1 Dec 2026
+ * 21:30 UTC: REData series 1001 "PVPC" still one value per hour (72 for
+ * 30 Nov-2 Dec, last-update 2026-12-01T20:46:58+01:00), e·sios archive 70 for
+ * 2 Dec has 24 rows "00-01"…"23-24"; BOE-A-2023-15276 §4 still reads "Antes de
+ * las 20 h 15 de cada día, el operador del sistema publicará los valores de
+ * los componentes necesarios para el cálculo del PVPC para cada una de las
+ * veinticuatro horas del día siguiente". So the table stays at 24 hours.
  *  - REE publishes the next day's 2.0TD prices every day at 20:15; the
  *    operation procedure 14.12 says "antes de las 20 h 15 de cada día"
  *    (BOE-A-2023-15276, §4).
@@ -33,7 +39,7 @@ import { bonoSocialPath, rate } from "@/lib/programmatic/bono-social/copy";
 import { DISCOUNT_2026 } from "@/lib/programmatic/bono-social/rules";
 import { caEl, liveStamp } from "@/lib/programmatic/live-stamp";
 
-import type { DaySummary, HourView, Period } from "./periods";
+import type { DaySummary, HourView, HourWindow, Period } from "./periods";
 import { perKwh } from "./periods";
 import { pvpcPath } from "./paths";
 import { ESIOS_PVPC_PAGE, REE_PVPC_PAGE } from "./upstream";
@@ -93,6 +99,19 @@ export function hourRange(h: HourView, locale: Locale): string {
   return `${h.label.from}–${h.label.to}${dst}`;
 }
 
+/**
+ * A run of hours with its mean: "03:00–06:00 (media 0,1806 €/kWh)". A run
+ * that crosses the clock change says so, since its clock span is then not its
+ * length.
+ */
+export function windowValue(w: HourWindow, length: number, locale: Locale): string {
+  const hour = (t: string) => Number(t.slice(0, 2));
+  const span = (hour(w.last.label.to) - hour(w.first.label.from) + 24) % 24 || 24;
+  const dst = span === length ? "" : { es: ", cruza el cambio de hora", ca: ", travessa el canvi d'hora", en: ", across the clock change" }[locale];
+  const mean = { es: "media", ca: "mitjana", en: "average" }[locale];
+  return `${w.first.label.from}–${w.last.label.to} (${mean} ${kwhUnit(w.average, locale)}${dst})`;
+}
+
 /** In a sentence: "de 14:00 a 15:00" / "from 14:00 to 15:00". */
 export function hourSpan(h: HourView, locale: Locale): string {
   const dst = h.label.repeat ? ` (${REPEAT[locale][h.label.repeat]})` : "";
@@ -150,6 +169,15 @@ interface Words {
   cheapest3: string;
   dearest3: string;
   periodAvg: string;
+  /** 1 Dec 2026 (PLA-10K bet 11.1): the cheapest runs of hours and the rest of today. */
+  window: (hours: number) => string;
+  restOfDay: (from: string) => string;
+  /** Tomorrow's table on the today page, once REE has published it. */
+  tomorrowSectionTitle: (date: string) => string;
+  tomorrowSectionNote: string;
+  /** Today's table on the tomorrow page, while tomorrow is not out yet. */
+  todayWhileTitle: (date: string) => string;
+  todayWhileNote: string;
 }
 
 const WORDS: Record<Locale, Words> = {
@@ -180,7 +208,7 @@ const WORDS: Record<Locale, Words> = {
     bonoTitle: "Bono social eléctrico",
     quarterTitle: "¿Precio cada hora o cada 15 minutos?",
     sourcesTitle: "Fuentes",
-    sourcesNote: "Precios: Red Eléctrica. Normas: BOE. Comprobado el 13/11/2026.",
+    sourcesNote: "Precios: Red Eléctrica. Normas: BOE. Comprobado el 01/12/2026.",
     related: "Más datos de hoy",
     summaryTitle: "Resumen del día",
     average: "Precio medio",
@@ -189,6 +217,12 @@ const WORDS: Record<Locale, Words> = {
     cheapest3: "Las 3 horas más baratas",
     dearest3: "Las 3 horas más caras",
     periodAvg: "Media por periodo",
+    window: (n) => `Las ${n} horas seguidas más baratas`,
+    restOfDay: (from) => `La hora más barata de lo que queda de hoy (desde las ${from})`,
+    tomorrowSectionTitle: (d) => `Precio de la luz mañana por horas, ${d}`,
+    tomorrowSectionNote: "Red Eléctrica ya ha publicado los precios de mañana. Son estos, hora a hora:",
+    todayWhileTitle: (d) => `Mientras tanto: precio de la luz de hoy por horas, ${d}`,
+    todayWhileNote: `Son los precios de **hoy**, no los de mañana. Los de mañana aparecen en esta página en cuanto Red Eléctrica los publica, cada día antes de las ${PUBLISH_DEADLINE} h.`,
   },
   ca: {
     kicker: "Preu de la llum · PVPC",
@@ -217,7 +251,7 @@ const WORDS: Record<Locale, Words> = {
     bonoTitle: "Bo social elèctric",
     quarterTitle: "Preu cada hora o cada 15 minuts?",
     sourcesTitle: "Fonts",
-    sourcesNote: "Preus: Red Eléctrica. Normes: BOE. Comprovat el 13/11/2026.",
+    sourcesNote: "Preus: Red Eléctrica. Normes: BOE. Comprovat l'01/12/2026.",
     related: "Més dades d'avui",
     summaryTitle: "Resum del dia",
     average: "Preu mitjà",
@@ -226,6 +260,12 @@ const WORDS: Record<Locale, Words> = {
     cheapest3: "Les 3 hores més barates",
     dearest3: "Les 3 hores més cares",
     periodAvg: "Mitjana per període",
+    window: (n) => `Les ${n} hores seguides més barates`,
+    restOfDay: (from) => `L'hora més barata del que queda d'avui (des de les ${from})`,
+    tomorrowSectionTitle: (d) => `Preu de la llum demà per hores, ${d}`,
+    tomorrowSectionNote: "Red Eléctrica ja ha publicat els preus de demà. Són aquests, hora a hora:",
+    todayWhileTitle: (d) => `Mentrestant: preu de la llum d'avui per hores, ${d}`,
+    todayWhileNote: `Són els preus d'**avui**, no els de demà. Els de demà surten en aquesta pàgina tan aviat com Red Eléctrica els publica, cada dia abans de les ${PUBLISH_DEADLINE} h.`,
   },
   en: {
     kicker: "Electricity price · PVPC",
@@ -254,7 +294,7 @@ const WORDS: Record<Locale, Words> = {
     bonoTitle: "Bono social (discounted electricity)",
     quarterTitle: "A price per hour or per 15 minutes?",
     sourcesTitle: "Sources",
-    sourcesNote: "Prices: Red Eléctrica. Rules: BOE. Checked 13 Nov 2026.",
+    sourcesNote: "Prices: Red Eléctrica. Rules: BOE. Checked 1 Dec 2026.",
     related: "More data for today",
     summaryTitle: "The day at a glance",
     average: "Average price",
@@ -263,6 +303,12 @@ const WORDS: Record<Locale, Words> = {
     cheapest3: "3 cheapest hours",
     dearest3: "3 dearest hours",
     periodAvg: "Average by period",
+    window: (n) => `Cheapest ${n} hours in a row`,
+    restOfDay: (from) => `Cheapest hour in the rest of today (from ${from})`,
+    tomorrowSectionTitle: (d) => `Electricity price tomorrow by hour, ${d}`,
+    tomorrowSectionNote: "Red Eléctrica has already published tomorrow's prices. Here they are, hour by hour:",
+    todayWhileTitle: (d) => `Meanwhile: today's electricity price by hour, ${d}`,
+    todayWhileNote: `These are **today's** prices, not tomorrow's. Tomorrow's appear on this page as soon as Red Eléctrica publishes them, every day before ${PUBLISH_DEADLINE} (Spanish time).`,
   },
 };
 

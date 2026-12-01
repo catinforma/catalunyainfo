@@ -967,9 +967,55 @@ function provinceDaysOffSection(region: RegionCalendar): Block[] {
 }
 
 /** The whole body of one community's page, in the record's language. */
+/**
+ * PLA-10K bet 11.4 (1 Dec 2026, docs/SEO_EXPERIMENTS.md): on three pages only,
+ * the holiday answer goes above the photo. The pages most shown in Google
+ * (GSC 4 Nov-1 Dec): Andalucía 8,563 impressions at 0.2 % CTR, Madrid 3,286
+ * at 0.1 %, Comunidad Valenciana 1,978 at 0.3 %; the other 15 community pages
+ * are the control. Their entry keys are switched on in
+ * lib/layout/answer-first.ts, which lifts this keyFacts block into the
+ * first-screen summary. Rule: CTR > 2 % → every community page; no change →
+ * take both out. Review 29 Dec 2026.
+ */
+export const HOLIDAY_ANSWER_TEST_SLUGS: readonly string[] = ["andalucia", "madrid", "comunidad-valenciana"];
+
+/**
+ * The holidays answer: Christmas, Easter, the end of the year and the official
+ * text, each computed from the record (the dates of the panel's table, in
+ * the short form so all four fit the summary's first screen).
+ */
+export function holidayAnswerFacts(region: RegionCalendar): Extract<Block, { type: "keyFacts" }> {
+  const L = lang(region);
+  const c = region.christmas;
+  const e = region.easter;
+  const main = region.levels[0]!;
+  const back = breakDays(region, "christmas").back;
+  const min = t(L, "como mínimo ", "com a mínim ", "at least ");
+  const christmas = c.label
+    ? `${L === "en" ? "from " : ""}${c.label}`
+    : t(
+        L,
+        `${c.minimum ? min : ""}${span(c)}; vuelta a clase el ${weekdayDay(back)}`,
+        `${c.minimum ? min : ""}${span(c, L)}; tornada a classe ${caEl(weekdayDay(back, L))}`,
+        `${c.minimum ? min : "from "}${span(c, L)}; back to school on ${weekdayDay(back, L)}`,
+      );
+  const easter = `${e.minimum ? min : L === "en" ? "from " : ""}${e.label ?? span(e, L)}`;
+  return {
+    type: "keyFacts",
+    title: t(L, `Vacaciones escolares ${Y} ${region.inName}`, `Vacances escolars ${Y} ${region.inName}`, `School holidays ${Y} ${region.inName}`),
+    items: [
+      { label: t(L, "Navidad", "Nadal", "Christmas"), value: christmas },
+      { label: t(L, "Semana Santa", "Setmana Santa", "Easter"), value: easter },
+      { label: t(L, "Fin de curso", "Final de curs", "End of the school year"), value: endWords(main, L) },
+      { label: t(L, "Fuente oficial", "Font oficial", "Official source"), value: orderLink(region) },
+    ],
+  };
+}
+
 export function buildRegionBody(region: RegionCalendar): Block[] {
   const L = lang(region);
   return [
+    ...(HOLIDAY_ANSWER_TEST_SLUGS.includes(region.slug) ? [holidayAnswerFacts(region)] : []),
     { type: "paragraph", lead: true, text: lead(region) },
     ...flexibleCallout(region),
     { type: "spainSchoolCalendar", region: region.slug },

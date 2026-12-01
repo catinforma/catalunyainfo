@@ -37,13 +37,14 @@ import {
   tomorrowTeaser,
   versusYesterday,
   whatParagraphs,
+  windowValue,
   words,
 } from "@/lib/programmatic/pvpc/copy";
 import { pvpcDataset } from "@/lib/programmatic/pvpc/pages";
-import { summarize, type DaySummary, type HourView } from "@/lib/programmatic/pvpc/periods";
+import { cheapestFrom, cheapestWindow, summarize, type DaySummary, type HourView } from "@/lib/programmatic/pvpc/periods";
 import { pvpcPath, pvpcTranslations, type PvpcDayView } from "@/lib/programmatic/pvpc/paths";
 import { currentHourIndex } from "@/lib/programmatic/pvpc/time";
-import { publishedYesterdayAt, type PvpcView } from "@/lib/programmatic/pvpc/view";
+import { extraDay, publishedYesterdayAt, type PvpcView } from "@/lib/programmatic/pvpc/view";
 import { todayPath } from "@/lib/programmatic/today/paths";
 import { breadcrumbSchema, graph } from "@/lib/seo/jsonld";
 
@@ -54,6 +55,12 @@ import { LinkList, Paragraphs, Sources } from "../rodalies/parts";
  * read by the route (lib/programmatic/pvpc/server.ts, every 15 minutes):
  * every price, the chart and the table are in the HTML. No client code, no
  * clock: the current hour is the hour of `view.renderedAt`.
+ *
+ * Order of the body (1 Dec 2026, PLA-10K bet 11.1, docs/SEO_EXPERIMENTS.md):
+ * cheapest and dearest hours, the hour table, then the chart; the today page
+ * adds tomorrow's table once REE has published it, and the tomorrow page
+ * prints today's table (as today's) until tomorrow's is out. Nothing is
+ * loaded after the HTML, so nothing moves once painted.
  */
 
 function crumbs(locale: Locale, which: PvpcDayView): Crumb[] {
@@ -173,19 +180,20 @@ function HourTable({ summary, locale, current, system }: { summary: DaySummary; 
   );
 }
 
-function SummaryFacts({ summary, locale }: { summary: DaySummary; locale: Locale }) {
+/** Cheapest and dearest hours first, then the cheapest runs and, on today's page, the rest of the day. */
+function SummaryFacts({ summary, locale, current = -1 }: { summary: DaySummary; locale: Locale; current?: number }) {
   const w = words(locale);
   const list = (hours: HourView[]) => hours.map((h) => `${hourRange(h, locale)} (${kwh(h.price, locale)})`).join(" · ");
   const periods = (["punta", "llano", "valle"] as const)
     .filter((p) => summary.periodAverage[p] !== undefined)
     .map((p) => `${PERIOD_NAME[locale][p]} ${kwh(summary.periodAverage[p]!, locale)}`)
     .join(" · ");
+  const windows = WINDOW_LENGTHS.map((n) => ({ n, run: cheapestWindow(summary, n) })).filter((x) => x.run !== null);
+  // Once the day's cheapest hour is behind us, the cheapest one still ahead.
+  const rest = current > 0 ? cheapestFrom(summary, current) : null;
+  const showRest = rest !== null && rest.index !== summary.cheapest.index;
   return (
     <dl className="ci-facts">
-      <div className="contents">
-        <dt>{w.average}</dt>
-        <dd>{kwhUnit(summary.average, locale)}</dd>
-      </div>
       <div className="contents">
         <dt>{w.cheapest3}</dt>
         <dd>{list(summary.cheapest3)}</dd>
@@ -194,6 +202,22 @@ function SummaryFacts({ summary, locale }: { summary: DaySummary; locale: Locale
         <dt>{w.dearest3}</dt>
         <dd>{list(summary.dearest3)}</dd>
       </div>
+      {showRest ? (
+        <div className="contents">
+          <dt>{w.restOfDay(summary.hours[current]!.label.from)}</dt>
+          <dd>{`${hourRange(rest, locale)} (${kwhUnit(rest.price, locale)})`}</dd>
+        </div>
+      ) : null}
+      {windows.map(({ n, run }) => (
+        <div className="contents" key={n}>
+          <dt>{w.window(n)}</dt>
+          <dd>{windowValue(run!, n, locale)}</dd>
+        </div>
+      ))}
+      <div className="contents">
+        <dt>{w.average}</dt>
+        <dd>{kwhUnit(summary.average, locale)}</dd>
+      </div>
       <div className="contents">
         <dt>{w.periodAvg}</dt>
         <dd>{`${periods} (€/kWh)`}</dd>
@@ -201,6 +225,9 @@ function SummaryFacts({ summary, locale }: { summary: DaySummary; locale: Locale
     </dl>
   );
 }
+
+/** Runs of consecutive hours worth naming: a dishwasher or washing machine cycle. */
+const WINDOW_LENGTHS = [2, 3] as const;
 
 function relatedLinks(locale: Locale, which: PvpcDayView) {
   const w = words(locale);
@@ -239,6 +266,9 @@ export function PvpcArticle({ locale, which, view }: { locale: Locale; which: Pv
   const renderedMs = Date.parse(view.renderedAt);
   const current = which === "today" && day ? currentHourIndex(day.hours.map((h) => Date.parse(h.start)), renderedMs) : -1;
   const shown = summary ?? latestSummary;
+  const extra = extraDay(view, which);
+  const extraSummary = extra ? summarize(extra.day) : null;
+  const extraCurrent = extra?.kind === "todayWhile" ? currentHourIndex(extra.day.hours.map((h) => Date.parse(h.start)), renderedMs) : -1;
 
   return (
         <article>
@@ -283,21 +313,33 @@ export function PvpcArticle({ locale, which, view }: { locale: Locale; which: Pv
                   <h2 id="horas" className="!mt-0">
                     {w.tableTitle(longDate(shown.date, locale))}
                   </h2>
-                  <Chart summary={shown} locale={locale} current={summary ? current : -1} />
                   <h3>{w.summaryTitle}</h3>
-                  <SummaryFacts summary={shown} locale={locale} />
+                  <SummaryFacts summary={shown} locale={locale} current={summary ? current : -1} />
                   <HourTable summary={shown} locale={locale} current={summary ? current : -1} system="pcb" />
-                  {cym && summary ? (
-                    <>
-                      <h2 id="ceuta-melilla">{w.cymTitle}</h2>
-                      <p>{w.cymIntro}</p>
-                      <HourTable summary={cym} locale={locale} current={current} system="cym" />
-                    </>
-                  ) : null}
+                  <Chart summary={shown} locale={locale} current={summary ? current : -1} />
                 </>
               ) : null}
 
-              <h2 id="publicacion" className={shown ? undefined : "!mt-0"}>
+              {extra && extraSummary ? (
+                <>
+                  <h2 id={extra.kind === "tomorrow" ? "manana" : "hoy"} className={shown ? undefined : "!mt-0"}>
+                    {extra.kind === "tomorrow" ? w.tomorrowSectionTitle(longDate(extraSummary.date, locale)) : w.todayWhileTitle(longDate(extraSummary.date, locale))}
+                  </h2>
+                  <p>{renderInline(extra.kind === "tomorrow" ? w.tomorrowSectionNote : w.todayWhileNote)}</p>
+                  <SummaryFacts summary={extraSummary} locale={locale} current={extraCurrent} />
+                  <HourTable summary={extraSummary} locale={locale} current={extraCurrent} system="pcb" />
+                </>
+              ) : null}
+
+              {shown && cym && summary ? (
+                <>
+                  <h2 id="ceuta-melilla">{w.cymTitle}</h2>
+                  <p>{w.cymIntro}</p>
+                  <HourTable summary={cym} locale={locale} current={current} system="cym" />
+                </>
+              ) : null}
+
+              <h2 id="publicacion" className={shown || extraSummary ? undefined : "!mt-0"}>
                 {w.publishTitle}
               </h2>
               <Paragraphs items={publishParagraphs(locale)} />
