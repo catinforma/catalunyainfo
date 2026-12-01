@@ -131,8 +131,8 @@ test("Parla and Fuenlabrada: the Pleno's own minutes, labelled pending the BOCM,
     assert.match(cityAnswer(c).rest, /Las aprobó el Pleno del Ayuntamiento el \d{1,2} de octubre de 2026; falta que las publique el BOCM \(consultado hasta el BOCM núm\. 288, de 1\.12\.2026\)\./, slug);
     for (const d of list.days) assert.equal(["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][new Date(`${d.date}T12:00:00Z`).getUTCDay()], d.printedWeekday, `${slug} ${d.date}`);
   }
-  // Still pending in Madrid: no act that meets the rule.
-  for (const slug of ["madrid", "alcobendas", "alcorcon", "pinto", "valdemoro", "san-sebastian-de-los-reyes"]) assert.equal(cityBySlug("MD", slug)!.status2027, "pending", slug);
+  // Still pending in Madrid: no act that meets the rule (Madrid city's agreement was found on 1 Dec 2026: spain-2027-laboral-1dec.test.ts).
+  for (const slug of ["alcobendas", "alcorcon", "pinto", "valdemoro", "san-sebastian-de-los-reyes"]) assert.equal(cityBySlug("MD", slug)!.status2027, "pending", slug);
 });
 
 test("pending FAQ: '¿Cuáles son los festivos locales de <ciudad> en 2027?' answered first, es/ca/en", () => {

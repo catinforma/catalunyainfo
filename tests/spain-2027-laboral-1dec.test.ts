@@ -4,6 +4,9 @@ import { test } from "node:test";
 import { CITIES, cityBySlug, cityReadOn, pendingCheck } from "../src/lib/programmatic/spain-2027/cities.ts";
 import { CITIES_STATUS_READ_ON } from "../src/lib/programmatic/spain-2027/cities-data.ts";
 import { WAITING_RECHECK_BY } from "../src/lib/programmatic/spain-2027/cities-more.ts";
+import { COUNCIL_1DEC_READ_ON } from "../src/lib/programmatic/spain-2027/cities-data.ts";
+import { bulletinLocal2027, local2027 } from "../src/lib/programmatic/spain-2027/cities.ts";
+import { cityAnswer } from "../src/lib/programmatic/spain-2027/city-copy.ts";
 import { PENDING_CHECKS, PENDING_READ_ON, SOURCES, STATUS_RECHECK_BY } from "../src/lib/programmatic/spain-2027/sources.ts";
 
 /**
@@ -35,4 +38,32 @@ test("every pending or council city of the three communities shows the last issu
     if (c.status2027 === "pending") assert.equal(cityReadOn(c), PENDING_READ_ON, c.slug);
   }
   assert.equal(pendingCheck(cityBySlug("MD", "madrid")!)?.through, "BOCM núm. 288, de 1.12.2026");
+});
+
+
+test("Madrid, Toledo, Guadalajara and Ciudad Real: the council's own act, read on 1 Dec 2026, pending the bulletin", () => {
+  const WEEKDAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  for (const [region, slug, kind, host, days] of [
+    ["MD", "madrid", "pleno", "transparencia.madrid.es", [["2027-05-15", "San Isidro Labrador"], ["2027-11-09", "Nuestra Señora de La Almudena"]]],
+    ["CM", "toledo", "junta", "www.toledo.es", [["2027-03-19", "San José"], ["2027-03-29", "Lunes de Pascua"]]],
+    ["CM", "guadalajara", "pleno", "www.guadalajara.es", [["2027-09-08", "Virgen de la Antigua"], ["2027-09-17", "Viernes de Ferias"]]],
+    ["CM", "ciudad-real", "pleno", "www.ciudadreal.es", [["2027-05-17", "Romería de Santa María de Alarcos"], ["2027-07-31", "Día de la Pandorga"]]],
+  ] as const) {
+    const c = cityBySlug(region, slug)!;
+    assert.equal(c.status2027, "council", slug);
+    assert.equal(c.local2026, null, slug);
+    assert.equal(cityReadOn(c), COUNCIL_1DEC_READ_ON, slug);
+    const list = local2027(c)!;
+    assert.deepEqual(list.days.map((d) => [d.date, d.name]), days.map((d) => [...d]), slug);
+    assert.equal(list.act?.kind, kind, slug);
+    assert.equal(list.act?.date, list.source.date, slug);
+    assert.ok(list.source.date < COUNCIL_1DEC_READ_ON, slug);
+    assert.equal(new URL(list.source.url).hostname, host, slug);
+    for (const d of list.days) if (d.printedWeekday) assert.equal(WEEKDAYS[new Date(`${d.date}T12:00:00Z`).getUTCDay()], d.printedWeekday, `${slug} ${d.date}`);
+    // Not the bulletin's: the .ics feed, the widget and the working-days calculator leave them out.
+    assert.equal(bulletinLocal2027(c), null, slug);
+    assert.match(cityAnswer(c).rest, /falta que las publique (el BOCM|el DOCM)/, slug);
+  }
+  assert.match(cityAnswer(cityBySlug("CM", "toledo")!).rest, /^ Las aprobó la Junta de Gobierno Local el 15 de julio de 2026;/);
+  assert.equal(COUNCIL_1DEC_READ_ON, PENDING_READ_ON, "the acts were read the day the bulletins were searched");
 });

@@ -368,17 +368,34 @@ function pending(region: Region, province: string, base: Base, days: LocalDay[])
  * them out); read on `COUNCIL_READ_ON`. The day the community's list is out, the row goes back to
  * `published` with the bulletin's days.
  */
-function councilCity(region: Region, province: string, base: Base, days: LocalDay[], source: OfficialText): CityRow {
+function councilCity(
+  region: Region,
+  province: string,
+  base: Base,
+  days: LocalDay[],
+  source: OfficialText,
+  { kind = "pleno", readOn = COUNCIL_READ_ON }: { kind?: CouncilAct["kind"]; readOn?: string } = {},
+): CityRow {
   return {
     ...base,
     region,
     province,
     status2027: "council",
-    local2027: { year: 2027, days, source, act: { kind: "pleno", date: source.date } },
+    local2027: { year: 2027, days, source, act: { kind, date: source.date } },
     local2026: null,
-    readOn: COUNCIL_READ_ON,
+    readOn,
   };
 }
+
+/**
+ * The council acts found on 1 Dec 2026 for four core cities still waiting for their community's list
+ * (Madrid, Toledo, Guadalajara, Ciudad Real): each document downloaded that day from the council's own
+ * site (HTTP 200, application/pdf) and both 2027 dates read in its text; the verbatim line is the
+ * comment above each row. Madrid's is the Secretaría General's record of the agreements adopted by the
+ * Pleno (the session's acta was approved on 27.10.2026, as the record says); it does not print the vote.
+ * Toledo's days were fixed by its Junta de Gobierno (municipio de gran población), not the Pleno.
+ */
+export const COUNCIL_1DEC_READ_ON = "2026-12-01";
 
 /** Aragón's 2027 list came out on 27 Nov 2026 (BOA núm. 230); its rows were read that day. */
 export const ARAGON_READ_ON = "2026-11-27";
@@ -419,16 +436,73 @@ const CANTABRIA: CityRow[] = [
 const CASTILLA_LA_MANCHA: CityRow[] = [
   // DOCM núm. 240, de 12.12.2025: dates only.
   pending("CM", "Albacete", { ine: "02003", slug: "albacete", name: "Albacete", ineName: "Albacete", population: 175400, ineTable: 2855, capital: true }, [d("2026-06-24", null), d("2026-09-08", null)]),
-  pending("CM", "Toledo", { ine: "45168", slug: "toledo", name: "Toledo", ineName: "Toledo", population: 87216, ineTable: 2902, capital: true }, [d("2026-01-23", null), d("2026-11-26", null)]),
-  pending("CM", "Guadalajara", { ine: "19130", slug: "guadalajara", name: "Guadalajara", ineName: "Guadalajara", population: 92834, ineTable: 2872, capital: true }, [d("2026-09-08", null), d("2026-09-18", null)]),
+  // «la Junta de Gobierno de la ciudad de Toledo acuerda designar días festivos de carácter local para el año 2027, las fechas que se
+  // indican a continuación: ➢ 19 de marzo (San José). ➢ 29 de marzo (Lunes de Pascua).» (punto 16º; signed 28.7.2026)
+  councilCity(
+    "CM",
+    "Toledo",
+    { ine: "45168", slug: "toledo", name: "Toledo", ineName: "Toledo", population: 87216, ineTable: 2902, capital: true },
+    [d("2027-03-19", "San José"), d("2027-03-29", "Lunes de Pascua")],
+    {
+      title: "Acta de la sesión ordinaria celebrada por la Junta de Gobierno de la ciudad de Toledo el día 15 de julio de 2026, punto 16º: determinación de las fiestas de carácter local para el año 2027",
+      ref: "acta de la Junta de Gobierno de Toledo de 15.7.2026, p. 62",
+      date: "2026-07-15",
+      url: "https://www.toledo.es/wp-content/uploads/2026/07/20260715.pdf",
+    },
+    { kind: "junta", readOn: COUNCIL_1DEC_READ_ON },
+  ),
+  // «… proponiendo el Equipo de Gobierno, los días 8 -Festividad de la Virgen de la Antigua, Patrona de la ciudad de Guadalajara- y 17 de
+  // septiembre -viernes de Ferias-. … la Corporación por 24 votos a favor …, 1 abstención … y ningún voto en contra, acuerda: Aprobar como
+  // días festivos no recuperables para el año 2027, los días 8 y 17 de septiembre de 2027.» (punto 11, expediente 16437/2026)
+  councilCity(
+    "CM",
+    "Guadalajara",
+    { ine: "19130", slug: "guadalajara", name: "Guadalajara", ineName: "Guadalajara", population: 92834, ineTable: 2872, capital: true },
+    [d("2027-09-08", "Virgen de la Antigua"), d("2027-09-17", "Viernes de Ferias")],
+    {
+      title: "Acta de la sesión ordinaria del Pleno del Ayuntamiento de Guadalajara de 30 de octubre de 2026 (PLN/2026/11), punto 11: determinación de los días festivos de carácter local para el año 2027",
+      ref: "acta del Pleno de Guadalajara de 30.10.2026, pp. 50-51",
+      date: "2026-10-30",
+      url: "https://www.guadalajara.es/recursos/doc/portal/2026/03/20/acta-del-pleno-de-2026-10-30.pdf",
+    },
+    { readOn: COUNCIL_1DEC_READ_ON },
+  ),
   pending("CM", "Toledo", { ine: "45165", slug: "talavera-de-la-reina", name: "Talavera de la Reina", short: "Talavera", ineName: "Talavera de la Reina", population: 83803, ineTable: 2902, capital: false }, [d("2026-05-15", null), d("2026-09-08", null)]),
-  pending("CM", "Ciudad Real", { ine: "13034", slug: "ciudad-real", name: "Ciudad Real", ineName: "Ciudad Real", population: 76217, ineTable: 2866, capital: true }, [d("2026-05-25", null), d("2026-08-22", null)]),
+  // «PRIMERO.- Declarar Fiestas Locales: - El día 17 de mayo, Lunes (Romería de Santa María de Alarcos). - El día 31 de julio, Sábado (Día
+  // de la pandorga)» («Aprobar la transcrita propuesta, sin enmienda alguna», punto 6; 24 votos a favor, 1 abstención; signed, CVE)
+  councilCity(
+    "CM",
+    "Ciudad Real",
+    { ine: "13034", slug: "ciudad-real", name: "Ciudad Real", ineName: "Ciudad Real", population: 76217, ineTable: 2866, capital: true },
+    [d("2027-05-17", "Romería de Santa María de Alarcos", { printedWeekday: "lunes" }), d("2027-07-31", "Día de la Pandorga", { printedWeekday: "sábado" })],
+    {
+      title: "Acta de la sesión ordinaria celebrada por el Pleno del Ayuntamiento de Ciudad Real el día 29 de julio de 2026 (núm. 07/2026), punto 6: fiestas locales 2027",
+      ref: "acta del Pleno de Ciudad Real de 29.7.2026, pp. 18-19",
+      date: "2026-07-29",
+      url: "https://www.ciudadreal.es/documentos/actasyplenos/2026/ACTA_PLENO_DE_29_DE_JULIO_DE_2026.pdf",
+    },
+    { readOn: COUNCIL_1DEC_READ_ON },
+  ),
   pending("CM", "Cuenca", { ine: "16078", slug: "cuenca", name: "Cuenca", ineName: "Cuenca", population: 53600, ineTable: 2869, capital: true }, [d("2026-06-01", null), d("2026-09-21", null)]),
 ];
 
 const MADRID: CityRow[] = [
   // BOCM núm. 296, de 12.12.2025 (dates only); its correction (BOCM núm. 6, de 8.1.2026) changes none of these.
-  pending("MD", "Madrid", { ine: "28079", slug: "madrid", name: "Madrid", ineName: "Madrid", population: 3506730, ineTable: 2881, capital: true }, [d("2026-05-15", null), d("2026-11-09", null)]),
+  // «Punto 21. Fijar como fiestas locales, para su inclusión en el calendario laboral del año 2027, el 15 de mayo, sábado, San Isidro
+  // Labrador, y el 9 de noviembre, martes, Nuestra Señora de La Almudena.» («Siendo el acuerdo adoptado del siguiente tenor literal», p. 5)
+  councilCity(
+    "MD",
+    "Madrid",
+    { ine: "28079", slug: "madrid", name: "Madrid", ineName: "Madrid", population: 3506730, ineTable: 2881, capital: true },
+    [d("2027-05-15", "San Isidro Labrador", { printedWeekday: "sábado" }), d("2027-11-09", "Nuestra Señora de La Almudena", { printedWeekday: "martes" })],
+    {
+      title: "Acuerdos adoptados en la sesión (9/2026) ordinaria del Pleno del Ayuntamiento de Madrid de 29 de septiembre de 2026, punto 21: fiestas locales para el calendario laboral del año 2027",
+      ref: "acuerdos del Pleno de Madrid de 29.9.2026, p. 5",
+      date: "2026-09-29",
+      url: "https://transparencia.madrid.es/UnidadesDescentralizadas/UDCPleno/Actividad/Pleno/2026/2026-09-29/AC_PO_29_09_26.pdf",
+    },
+    { readOn: COUNCIL_1DEC_READ_ON },
+  ),
   pending("MD", "Madrid", { ine: "28092", slug: "mostoles", name: "Móstoles", ineName: "Móstoles", population: 214817, ineTable: 2881, capital: false }, [d("2026-05-15", null), d("2026-09-12", null)]),
   pending("MD", "Madrid", { ine: "28005", slug: "alcala-de-henares", name: "Alcalá de Henares", ineName: "Alcalá de Henares", population: 203208, ineTable: 2881, capital: false }, [d("2026-08-06", null), d("2026-10-09", null)]),
   pending("MD", "Madrid", { ine: "28074", slug: "leganes", name: "Leganés", ineName: "Leganés", population: 195734, ineTable: 2881, capital: false }, [d("2026-08-14", null), d("2026-10-09", null)]),
