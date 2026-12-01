@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -381,6 +383,7 @@ export function BonoSocialRoute({ locale }: { locale: BsLocale }) {
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <BonoSocialCalculator locale={locale} initial={DEFAULT_INPUT} />
+              <SourceMethod spec={calcSourceMethod("bono-social")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">
                 {disclaimer} <A href={SOURCES.mitecoRequisitos.url}>{mitecoLink}</A>.
               </p>

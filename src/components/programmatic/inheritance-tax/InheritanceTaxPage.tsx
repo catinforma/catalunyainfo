@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -329,6 +331,7 @@ export function InheritanceTaxRoute({ locale }: { locale: IsdLocale }) {
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <InheritanceTaxCalculator locale={locale} initial={DEFAULT_INPUT} />
+              <SourceMethod spec={calcSourceMethod("inheritance-tax")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">
                 {disclaimer} {officialLinks}.
               </p>

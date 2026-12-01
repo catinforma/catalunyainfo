@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -159,6 +161,7 @@ export function MortgageRoute({ locale, data }: { locale: MortgageLocale; data: 
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <MortgageCalculator locale={locale} euribor={e ? { value: e.value, month: e.month } : null} defaults={{ kind: "variable", amount: 150_000, years: 25, fixedPct: 2.5, fixedYears: 5, spreadPct: 0.75 }} />
+              <SourceMethod spec={calcSourceMethod("mortgage")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">{disclaimer}</p>
 
               <div id="revision">{options.length ? <RevisionCalculator locale={locale} options={options} defaults={{ balance: 120_000, years: 20, months: 0, spreadPct: 0.8 }} calculatorId="mortgage-revision" /> : null}</div>

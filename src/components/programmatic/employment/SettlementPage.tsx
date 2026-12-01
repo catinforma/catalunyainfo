@@ -1,3 +1,5 @@
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import Link from "next/link";
 
 import { dateWords, money, num } from "@/lib/programmatic/employment/paths";
@@ -204,6 +206,7 @@ export function SettlementRoute({ locale }: { locale: CalcLocale }) {
   return (
     <CalcLayout calcKey="settlement" locale={locale} meta={SETTLEMENT_META[locale]} lead={copy.lead} sources={["etArt49", "etArt31", "etArt38", "etArt53", "lgss", "irpf"]}>
       <SettlementCalculator locale={locale} initial={SETTLEMENT_EXAMPLE} />
+      <SourceMethod spec={calcSourceMethod("settlement")} locale={locale} />
       <CalculatorNextStep current="settlement" locale={locale} />
 
       <h2 id="incluye">{copy.inTitle}</h2>

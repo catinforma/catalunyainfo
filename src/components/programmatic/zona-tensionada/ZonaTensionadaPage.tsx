@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -310,6 +312,7 @@ export function ZonaTensionadaRoute({ locale }: { locale: ZtLocale }) {
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <ZonaTensionadaChecker locale={locale} initial={checkerTown(INITIAL_TOWN)} ctx={ctx} dataUrl={ZT_DATA_PATH} />
+              <SourceMethod spec={calcSourceMethod("zona-tensionada")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">
                 {disclaimer} <A href={SOURCES.serpaviApp.url}>{serpaviLink}</A> · <A href={SOURCES.mivauZones.url}>{zonesLink}</A>.
               </p>

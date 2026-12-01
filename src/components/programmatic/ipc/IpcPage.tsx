@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -194,6 +196,7 @@ export function IpcRoute({ locale, data }: { locale: IpcLocale; data: ServerIpcD
                     ))}
                   </dl>
                   {flashLine ? <p>{flashLine}</p> : null}
+                  <SourceMethod spec={calcSourceMethod("ipc")} locale={locale} />
                   {catalonia ? (
                     <>
                       <h2 id="catalunya">{catalonia.heading}</h2>

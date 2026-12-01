@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath, ShareBar } from "@/components/share/ShareBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -409,6 +411,7 @@ export function PensionRoute({ locale, data }: { locale: PensionLocale; data: Se
           <div className="ci-shell py-10">
             <div className="ci-prose">
               {status ? <PensionCalculator locale={locale} status={status} initial={DEFAULT_INPUT} /> : null}
+              <SourceMethod spec={calcSourceMethod("pensions-2027")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">
                 {disclaimer} <A href={OFFICIAL_LINKS.ssRevaluation}>{ssLink}</A>.
               </p>

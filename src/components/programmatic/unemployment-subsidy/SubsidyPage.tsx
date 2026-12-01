@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -480,6 +482,7 @@ export function SubsidyRoute({ locale }: { locale: SubLocale }) {
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <SubsidyCalculator locale={locale} initial={DEFAULT_INPUT} />
+              <SourceMethod spec={calcSourceMethod("unemployment-subsidy")} locale={locale} />
               <CalculatorNextStep current="unemployment-subsidy" locale={locale} />
 
               <h2 id="cuantia">{h.amount}</h2>

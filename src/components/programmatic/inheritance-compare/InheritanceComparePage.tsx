@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -273,6 +275,7 @@ export function InheritanceCompareRoute({ locale }: { locale: CmpLocale }) {
                   en: `Reductions: kinship and the home, in the law's order. Tax: after the group II coefficient with no prior wealth. For Catalonia, Madrid, Andalusia and the Valencia region the site's own calculator works it out (linked from the name); elsewhere, the rules quoted below, step by step, rounded to the cent. A territory missing any rule is not computed.`,
                 })}
               </p>
+              <SourceMethod spec={calcSourceMethod("inheritance-tax-by-region")} locale={locale} />
               <CalculatorNextStep current="inheritance-tax-by-region" locale={locale} />
 
               <h2 id="herencias">{hd.inheritance}</h2>

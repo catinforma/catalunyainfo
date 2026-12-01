@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -405,6 +407,7 @@ export function AverageSalaryRoute({ locale }: { locale: WageLocale }) {
                   </div>
                 ))}
               </dl>
+              <SourceMethod spec={calcSourceMethod("average-salary")} locale={locale} />
 
               <WageFinder locale={locale} data={finderData(S)} initial={FINDER_DEFAULT} />
               <CalculatorNextStep current="average-salary" locale={locale} />

@@ -7,6 +7,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ElectionDayCallout } from "@/components/programmatic/ElectionDayCallout";
 import { ReturnStep } from "@/components/ReturnStep";
+import { SourceMethod } from "@/components/SourceMethod";
+import { electionSourceMethod } from "@/lib/programmatic/elections/source-method";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { returnStepForElectionHub } from "@/lib/engagement/return-step";
 import { renderInline } from "@/lib/content/inline";
@@ -82,6 +84,7 @@ export function ElectionsHubPage({ locale }: { locale: Locale }) {
 
             {/* The "keep it" block (lib/engagement/return-step.ts), after the intro. */}
             <ReturnStep step={returnStepForElectionHub(locale, crumbPath(crumbs), todayInCatalonia())} locale={locale} />
+            <SourceMethod spec={electionSourceMethod(latestDataDate())} locale={locale} />
 
             <h2 id="comarques">{copy.listTitle}</h2>
             <nav aria-label={copy.jumpLabel} className="text-sm">

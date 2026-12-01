@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -364,6 +366,7 @@ export function LetrasRoute({ locale, data }: { locale: LetrasLocale; data: Letr
                 </aside>
               ) : null}
               {options.length ? <LetrasCalculator locale={locale} options={options} initialTerm={12} initialAmount={10_000} /> : null}
+              <SourceMethod spec={calcSourceMethod("treasury-bills")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">{disclaimer}</p>
               <CalculatorNextStep current="treasury-bills" locale={locale} />
 

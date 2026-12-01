@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath, ShareBar } from "@/components/share/ShareBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -306,6 +308,7 @@ export function RegionalInheritanceTaxBody({ region, locale, crumbs, nextStep, m
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <RegionalInheritanceTaxCalculator locale={locale} rules={rules} initial={regionDefaultInput(region)} />
+              <SourceMethod spec={calcSourceMethod(rules.calculatorId)} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">
                 {disclaimer} {officialLinks}.
               </p>

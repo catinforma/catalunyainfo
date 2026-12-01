@@ -1,3 +1,5 @@
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import Link from "next/link";
 
 import { PAY_DATES_PATH, dateWords, money, num, pct } from "@/lib/programmatic/employment/paths";
@@ -180,6 +182,7 @@ export function UnemploymentRoute({ locale }: { locale: CalcLocale }) {
   return (
     <CalcLayout calcKey="unemployment" locale={locale} meta={UNEMPLOYMENT_META[locale]} lead={copy.lead} sources={["lgssArt269", "lgssArt270", "lgss", "sepeAmounts", "sepeContributory", "pge2023", "cotizacion2026"]} faq={faqLd}>
       <UnemploymentCalculator locale={locale} initial={UNEMPLOYMENT_EXAMPLE} />
+      <SourceMethod spec={calcSourceMethod("unemployment")} locale={locale} />
       <p>{copy.pay}</p>
       <CalculatorNextStep current="unemployment" locale={locale} />
 

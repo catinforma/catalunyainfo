@@ -16,6 +16,8 @@ import { PollingSection } from "@/components/programmatic/ElectionPollingSection
 import { ElectionDayStatus } from "@/components/programmatic/ElectionDayStatus";
 import { ElectionDayCallout } from "@/components/programmatic/ElectionDayCallout";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
+import { SourceMethod } from "@/components/SourceMethod";
+import { electionSourceMethod } from "@/lib/programmatic/elections/source-method";
 import { slugifyAnchor, type Block } from "@/lib/content/blocks";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { renderInline } from "@/lib/content/inline";
@@ -153,6 +155,8 @@ export function ElectionResultsPage({ locale, municipality }: { locale: Locale; 
                     ))}
                   </section>
                 )}
+
+                <SourceMethod spec={electionSourceMethod(model.dataDate)} locale={locale} />
 
                 {/* The "keep it" block (lib/engagement/return-step.ts): the WhatsApp alert, the town's calendar, "is today a holiday?". */}
                 <ReturnStep step={returnStepForElectionTown(municipality.slug, locale, crumbPath(crumbs), todayInCatalonia())} locale={locale} />
