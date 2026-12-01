@@ -64,7 +64,10 @@ export type AnalyticsEvent =
   | { name: "whatsapp_channel_click"; params: { link_context: ChannelLinkContext; locale: string } }
   // The town/city "add to your calendar" block. `method` is GA4's own
   // dimension, the same one `share` fills.
-  | { name: "ics_subscribe_click"; params: { method: IcsMethod; locale: string } }
+  // 1 Dec 2026 (plan 9.4): `link_context` "ics_top" when the click is in the
+  // compact line on the town page's first screen (CalendarSubscribeLine),
+  // absent in the full block further down.
+  | { name: "ics_subscribe_click"; params: { method: IcsMethod; locale: string; link_context?: typeof ICS_TOP_PLACEMENT } }
   // 25 Nov 2026: a visitor picked a municipality (or a year) in one of the
   // selectors the audit found unmeasured. `tool` is a closed list (the town's
   // name is never sent): is the municipal search used at all? One event per
@@ -81,6 +84,8 @@ export type AnalyticsEvent =
 
 /** `data-ci-placement` of the school calendar's "go to your community" list, and the prefix of its row ids (school-spain/body.ts CCAA_ROW_PREFIX). */
 export const SCHOOL_JUMP_PLACEMENT = "school_jump";
+/** `data-ci-placement` of the compact "add to your calendar" line at the top of a town holiday page (plan 9.4). */
+export const ICS_TOP_PLACEMENT = "ics_top";
 export const SCHOOL_ROW_PREFIX = "ccaa-";
 /** The community slugs of the Christmas table (a test keeps this list in step with school-spain/regions.ts). */
 export const SCHOOL_JUMP_REGIONS = [

@@ -1,4 +1,5 @@
 import {
+  ICS_TOP_PLACEMENT,
   NEXT_STEP_PLACEMENT,
   RELATED_LINK_CONTEXTS,
   RETURN_FAMILIES,
@@ -176,16 +177,18 @@ export function classifyLinkClick(click: LinkClick): AnalyticsEvent | null {
   const locale = click.locale;
 
   // Calendar feeds first: the webcal:// and Google links point at our own /ics/ path.
+  // The compact line at the top of a town page (plan 9.4) adds link_context "ics_top".
+  const icsTop: { link_context?: typeof ICS_TOP_PLACEMENT } = click.placement === ICS_TOP_PLACEMENT ? { link_context: ICS_TOP_PLACEMENT } : {};
   if (url.protocol === "webcal:" && host === site && isIcsPath(url.pathname)) {
-    return { name: "ics_subscribe_click", params: { method: "apple", locale } };
+    return { name: "ics_subscribe_click", params: { method: "apple", locale, ...icsTop } };
   }
   if (host === "calendar.google.com") {
     const cid = url.searchParams.get("cid") ?? "";
-    if (cid.includes("/ics/")) return { name: "ics_subscribe_click", params: { method: "google", locale } };
+    if (cid.includes("/ics/")) return { name: "ics_subscribe_click", params: { method: "google", locale, ...icsTop } };
     return null;
   }
   if ((url.protocol === "https:" || url.protocol === "http:") && host === site) {
-    if (isIcsPath(url.pathname)) return { name: "ics_subscribe_click", params: { method: "download", locale } };
+    if (isIcsPath(url.pathname)) return { name: "ics_subscribe_click", params: { method: "download", locale, ...icsTop } };
     // Our own page, from an onward-links box: the box's placement and the target path only.
     const related = RELATED_LINK_CONTEXTS.find((c) => c === click.placement);
     return related ? { name: "related_content_click", params: { link_context: related, link_url: safePath(url.pathname), locale } } : null;

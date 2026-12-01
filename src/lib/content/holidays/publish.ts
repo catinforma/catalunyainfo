@@ -229,8 +229,15 @@ function easterSection(copy: HolidayCopy, locale: Locale): Block[] {
  * núm. 9798 (19 Nov) to 9804 (27 Nov), "NOT PUBLISHED", Treball's "Normativa
  * relacionada" lists no 2027 local order, and the open data's newest
  * `any_calendari` is still 2026.
+ * Read again on 1 Dec 2026 (17:41 UTC): `holidays:snapshot -- watch` over DOGC
+ * up to núm. 9806 (1 Dec), "NOT PUBLISHED: no "calendari de festes locals a
+ * Catalunya per a l'any 2027""; open data b4eh-r8up 0 rows for 2027 (rows
+ * updated 2 Mar 2026); Treball's "Normativa relacionada" lists no 2027 local
+ * order. tests/holiday-town-2027.test.ts also fails when the watcher's state is
+ * more than two days old in December-January, or when it has seen the order
+ * and `local-2027.json` is still empty.
  */
-export const LOCAL_ORDER_CHECKED = "2026-11-27";
+export const LOCAL_ORDER_CHECKED = "2026-12-01";
 /** How many of the largest towns the local-days table lists. */
 export const LOCAL_TABLE_TOWNS = 15;
 

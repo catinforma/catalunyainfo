@@ -13,7 +13,7 @@ import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { WidgetPlaceLink } from "@/components/programmatic/embed-2027/WidgetLink";
 import { LeavePlaceLink } from "@/components/programmatic/leave-2027/LeaveLink";
 import { WorkingDaysPlaceLink } from "@/components/programmatic/working-days/WorkingDaysLink";
-import { CalendarSubscribe } from "@/components/programmatic/ics/CalendarSubscribe";
+import { CalendarSubscribe, CalendarSubscribeLine } from "@/components/programmatic/ics/CalendarSubscribe";
 import { getMessages } from "@/lib/i18n";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { townOnward } from "@/lib/engagement/continue-templates";
@@ -132,6 +132,8 @@ export function EnglishTownPage({ m }: { m: SnapshotMunicipality }) {
           <TownShopsLine m={m} locale="en" tight />
           {/* 2027 on the first screen (first-screen.ts town2027Line, 27 Nov 2026), above the 2026 table. */}
           <Town2027FirstLine line={town2027Line(m, "en", days2027)} anchor="holidays-2027" />
+          {/* The town's calendar feed in one line, on the first screen (plan 9.4, 1 Dec 2026); the full block stays in the 2027 section. */}
+          <CalendarSubscribeLine locale="en" place={{ kind: "town", m }} />
           {/* Dates first (12 Nov 2026, answer-first layout; docs/SEO_EXPERIMENTS.md): the list is the answer. */}
           <h2 id="holidays-2026">{t.tableTitle}</h2>
           <HolidayTable rows={yearRows(m, YEAR, "en")} locale="en" caption={t.tableCaption} />

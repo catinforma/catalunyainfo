@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 
 import { LOCAL_ORDER_CHECKED } from "../src/lib/content/holidays/publish.ts";
@@ -212,9 +214,27 @@ test("the pages: the 2027 line sits on the first screen above the 2026 table, th
 });
 
 test("date guard: 'the DOGC order has not come out' is re-read with the local-order check", () => {
-  // The pending line says the order is not out (DOGC read to núm. 9804, 27.11.2026, `holidays:snapshot -- find`).
+  // The pending line says the order is not out (DOGC read to núm. 9806, 1.12.2026, `holidays:snapshot -- watch`).
   // It rides on LOCAL_ORDER_CHECKED (lib/content/holidays/publish.ts), which holiday-serp-push-13nov guards for 21 days.
   if (NEXT_YEAR.order === null) {
     assert.ok(todayInCatalonia() <= addDays(LOCAL_ORDER_CHECKED, 21), `re-read the DOGC for the 2027 local order (holidays:snapshot -- find), then move LOCAL_ORDER_CHECKED (${LOCAL_ORDER_CHECKED})`);
+  }
+});
+
+test("date guard: in December-January the DOGC watcher has run in the last two days, and an order it found is loaded", (t) => {
+  // PLA 3.1 (1 Dec 2026): load the 2027 local days the same day the order is in the DOGC (precedents: DOGC 20 Dec 2019,
+  // 9 Dec 2021, 17 Dec 2025; signed 24 Nov-28 Dec). `npm run -s holidays:snapshot -- watch` keeps its state in
+  // ~/.cache/catalunyainfo/holidays-watch-2027.json; docs/HOLIDAYS_2027_RUNBOOK.md has the steps for the day it appears.
+  if (NEXT_YEAR.order !== null) return;
+  const statePath = join(homedir(), ".cache", "catalunyainfo", "holidays-watch-2027.json");
+  if (!existsSync(statePath)) {
+    t.skip(`no watcher state at ${statePath} (another machine)`);
+    return;
+  }
+  const state = JSON.parse(readFileSync(statePath, "utf8")) as { order: { title: string } | null; checkedAt: string; lastIssue: number };
+  assert.equal(state.order, null, `the DOGC 2027 local order is out (${state.order?.title}): run \`holidays:snapshot -- ingest\`, then \`ingest --write\` (docs/HOLIDAYS_2027_RUNBOOK.md)`);
+  const today = todayInCatalonia();
+  if (today >= "2026-12-01" && today <= "2027-01-31") {
+    assert.ok(state.checkedAt.slice(0, 10) >= addDays(today, -2), `run \`npm run -s holidays:snapshot -- watch\` (last run ${state.checkedAt}, DOGC read to núm. ${state.lastIssue}); the 2027 local order is due in December`);
   }
 });

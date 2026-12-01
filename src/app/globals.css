@@ -869,6 +869,17 @@
     font-size: 0.85em;
     user-select: all;
   }
+  /* Town holiday pages: the same feed as one line on the first screen (CalendarSubscribeLine, plan 9.4). Plain
+     text height, no box, so nothing below it moves; links padded to a 2.75rem tap height without a wider line. */
+  .ci-subscribe-line {
+    margin: 0.75rem 0 0;
+    font-size: 0.95rem;
+    color: var(--color-ink-soft);
+  }
+  .ci-subscribe-line a {
+    font-weight: 500;
+    padding-block: 0.6rem;
+  }
 
   /* Homepage: the most-searched utilities under the title (HomeTopTools). */
   .ci-home-top {
@@ -3052,6 +3063,7 @@
   .ci-ad,
   .ci-print-button,
   .ci-subscribe,
+  .ci-subscribe-line,
   .ci-embed-box,
   nav[aria-label] {
     display: none !important;

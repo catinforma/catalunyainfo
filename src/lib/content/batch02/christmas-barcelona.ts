@@ -5,6 +5,7 @@ import { fairsHubPath } from "@/lib/programmatic/christmas-fairs/paths";
 
 import { CALENDAR_FAIRS, SAGRADA_2026 } from "./christmas";
 import { calendarFaq, christmasCalendar, type CalendarFairs } from "./christmas-calendar";
+import { lightsPast } from "./christmas-lights";
 import { LIGHTS_TOWNS } from "./christmas-lights-towns";
 
 import {
@@ -262,8 +263,15 @@ export const CHECKED: Record<Locale, string> = {
   en: `checked on ${dateYear(ANNOUNCEMENTS_CHECKED, "en")}`,
 };
 
-export function lightsLead(locale: Locale, facts: Announcements = ANNOUNCED_2026): string {
+/**
+ * 1 Dec 2026 (PLA 3.4, factual tense fix): after the switch-on (LIGHTS_PAST_FROM, 27 Nov 00:00) the lead still said
+ * "Barcelona encén / enciende / switches on ... the City Council has announced" and "Enguany hi haurà" on the live
+ * page, while the lights page and this page's FAQ were already in the past tense. `now` picks the phase; the body is
+ * stored, so the group `christmas-bcn` must be published on or after 27 Nov for the past tense to show.
+ */
+export function lightsLead(locale: Locale, facts: Announcements = ANNOUNCED_2026, now: Date = new Date()): string {
   const a = facts.lightsSwitchOn;
+  const past = Boolean(a) && lightsPast(now);
   const plan: Record<Locale, string> = {
     ca: `Per a enguany preveu ${LIGHTS_PLAN_2026.km} km de carrers il·luminats, amb els llums d'autor de nou a cinc carrers del centre i dos emplaçaments nous: la Rambla de Prim i el passeig de Maragall.`,
     es: `Para este año prevé ${LIGHTS_PLAN_2026.km} km de calles iluminadas, con las luces de autor de nuevo en cinco calles del centro y dos emplazamientos nuevos: la Rambla de Prim y el paseo de Maragall.`,
@@ -273,6 +281,26 @@ export function lightsLead(locale: Locale, facts: Announcements = ANNOUNCED_2026
     plan.ca = `Enguany hi haurà prop de ${a.km} km de carrers il·luminats, amb els llums d'autor de nou a cinc carrers del centre i dos emplaçaments nous: la Rambla de Prim i el passeig de Maragall.`;
     plan.es = `Este año habrá cerca de ${a.km} km de calles iluminadas, con las luces de autor de nuevo en cinco calles del centro y dos emplazamientos nuevos: la Rambla de Prim y el paseo de Maragall.`;
     plan.en = `This year there will be about ${a.km} km of lit streets, with designer lights back on five central streets and in two new places, Rambla de Prim and Passeig de Maragall.`;
+    if (past) {
+      plan.ca = `Enguany hi ha prop de ${a.km} km de carrers il·luminats, amb els llums d'autor de nou a cinc carrers del centre i dos emplaçaments nous: la Rambla de Prim i el passeig de Maragall.`;
+      plan.es = `Este año hay cerca de ${a.km} km de calles iluminadas, con las luces de autor de nuevo en cinco calles del centro y dos emplazamientos nuevos: la Rambla de Prim y el paseo de Maragall.`;
+      plan.en = `This year there are about ${a.km} km of lit streets, with designer lights back on five central streets and in two new places, Rambla de Prim and Passeig de Maragall.`;
+    }
+  }
+  if (a && past) {
+    const head: Record<Locale, string> = {
+      ca: `**Barcelona va encendre els llums de Nadal ${when(a, "ca")}**, com havia anunciat l'Ajuntament.`,
+      es: `**Barcelona encendió las luces de Navidad ${when(a, "es")}**, como había anunciado el Ayuntamiento.`,
+      en: `**Barcelona switched on its Christmas lights on ${when(a, "en")}**, as the City Council had announced.`,
+    };
+    const who = a.who
+      ? {
+          ca: ` Segons l'anunci, l'encesa anava a càrrec de ${a.who.ca}.`,
+          es: ` Según el anuncio, el encendido corría a cargo de ${a.who.es}.`,
+          en: ` According to the announcement, the lights were to be switched on by ${a.who.en}.`,
+        }[locale]
+      : "";
+    return `${head[locale]}${who} ${plan[locale]}`;
   }
   if (a) {
     const head: Record<Locale, string> = {
