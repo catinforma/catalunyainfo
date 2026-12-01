@@ -40,6 +40,7 @@
     "rodalies-timetable:snapshot": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/register-alias.mjs scripts/rodalies-timetable.ts",
     "reservoirs:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/reservoirs-snapshot.ts",
     "rent:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/rent-index-snapshot.ts",
+    "recycling-centres:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/recycling-centres-snapshot.ts",
     "ipc:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/ipc-snapshot.ts",
     "salary:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/average-salary-snapshot.ts",
     "letras:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/letras-snapshot.ts",
