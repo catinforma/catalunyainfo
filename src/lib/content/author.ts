@@ -3,7 +3,7 @@ import { OWNER, aboutCopy } from "@/lib/content/pages/institutional";
 import { section } from "@/lib/content/pages/types";
 import { BYLINE_ENTRY_TYPES, type AuthorView, type EntryDetail } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n/config";
-import { sectionPath } from "@/lib/i18n/routes";
+import { legalPath, sectionPath } from "@/lib/i18n/routes";
 import { caDayArticle, dayMonthYear } from "@/lib/programmatic/holidays/format";
 
 /**
@@ -124,6 +124,33 @@ export const SITE_AUTHOR_LATEST_HEADING: Record<Locale, string> = {
 };
 
 /**
+ * The author page's links to the method behind his pages (1 Dec 2026, PLA-10K
+ * 0.7 and task 3): the editorial policy, the sources method and the
+ * corrections page, by name, so a reader who follows the byline from a
+ * calculator or an election page lands one click from how it is made.
+ */
+export function siteAuthorPolicyBlocks(locale: Locale): Block[] {
+  const editorial = legalPath("editorial-policy", locale);
+  const sources = legalPath("sources", locale);
+  const corrections = legalPath("corrections", locale);
+  const copy: Record<Locale, { heading: string; text: string }> = {
+    ca: {
+      heading: "Política editorial i metodologia",
+      text: `Com es decideix què es publica, com es fan les calculadores i les pàgines electorals i com es fa servir la IA: [política editorial](${editorial}). Com es trien i es comproven les fonts: [metodologia de fonts](${sources}). Com avisar d'un error: [correccions](${corrections}).`,
+    },
+    es: {
+      heading: "Política editorial y metodología",
+      text: `Cómo se decide qué se publica, cómo se hacen las calculadoras y las páginas electorales y cómo se usa la IA: [política editorial](${editorial}). Cómo se eligen y se comprueban las fuentes: [metodología de fuentes](${sources}). Cómo avisar de un error: [correcciones](${corrections}).`,
+    },
+    en: {
+      heading: "Editorial policy and methodology",
+      text: `How we decide what to publish, how the calculators and election pages are built and how AI is used: [editorial policy](${editorial}). How sources are chosen and checked: [sources methodology](${sources}). How to report an error: [corrections](${corrections}).`,
+    },
+  };
+  return section(copy[locale].heading, copy[locale].text);
+}
+
+/**
  * The author page's text, before the list of his latest pieces and after it.
  * Every section is the about page's, word for word (aboutCopy): who he is and
  * his links, what the site publishes, then the editorial method (with the
@@ -140,7 +167,9 @@ export function siteAuthorBlocks(locale: Locale): { intro: Block[]; method: Bloc
     ],
     method: [
       ...section(about.how.heading, ...about.how.paragraphs),
+      ...section(about.data.heading, ...about.data.paragraphs),
       ...section(about.ai.heading, ...about.ai.paragraphs),
+      ...siteAuthorPolicyBlocks(locale),
       ...section(about.help.heading, ...about.help.paragraphs),
     ],
   };

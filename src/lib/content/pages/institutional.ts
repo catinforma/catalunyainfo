@@ -47,6 +47,8 @@ export interface AboutCopy {
   what: AboutSection;
   /** The editorial method, linking the editorial policy and sources pages. */
   how: AboutSection;
+  /** Where the figures come from and how they are kept fresh (1 Dec 2026, PLA-10K 0.7). */
+  data: AboutSection;
   ai: AboutSection;
   funding: AboutSection;
   help: AboutSection;
@@ -88,10 +90,20 @@ export function aboutCopy(locale: Locale): AboutCopy {
           `Els criteris complets són a la [política editorial](${editorial}) i a la pàgina de [fonts](${sources}).`,
         ],
       },
+      data: {
+        heading: "D'on surten les dades",
+        paragraphs: [
+          "**Normes i imports oficials.** Les regles de les calculadores i de les guies (salari mínim, cotitzacions, IPREM, impostos, permisos, festius) es llegeixen al butlletí oficial (el BOE, el DOGC i els butlletins de les altres comunitats) o a la web de l'organisme que les aplica (Agència Tributària, Seguretat Social, SEPE, Agència Tributària de Catalunya). Al codi del web, cada xifra es desa amb la cita, l'enllaç i el dia en què es va llegir, i cada calculadora ho mostra al costat del resultat, en el requadre «Font i mètode».",
+          "**Dades obertes oficials.** Les estadístiques i les dades que canvien sovint es llegeixen directament de qui les publica: l'INE (IPC, salaris), Red Eléctrica (preu de la llum), el Ministeri per a la Transició Ecològica (carburants), l'Agència Catalana de l'Aigua (embassaments), i el portal de dades obertes de la Generalitat i el Ministeri de l'Interior (resultats electorals).",
+          "**Dates que avisen.** Una dada que caduca (una vaga, un preu regulat, les regles d'un any) es desa amb una data de relectura. Més d'un centenar de proves automàtiques del web comproven aquestes dates i fallen quan toca tornar a llegir la font, fins que algú l'ha rellegida i ha actualitzat la pàgina.",
+          "**Contrast amb els càlculs oficials.** Quan l'organisme publica exemples resolts o el seu propi algoritme de càlcul (l'Agència Tributària, l'Agència Tributària de Catalunya, la Comunitat de Madrid), les calculadores es comproven amb aquests casos.",
+        ],
+      },
       ai: {
         heading: "Intel·ligència artificial, dit clar",
         paragraphs: [
           "Bona part del text i del codi d'aquest web la redacten assistents d'IA, amb les regles de la política editorial: cada dada variable es llegeix a la font oficial i es publica amb l'enllaç i la data de lectura. La IA no és mai la font d'una dada, i la responsabilitat editorial és del fundador.",
+          "Abans de publicar-se, els canvis de text i de codi han de passar les proves automàtiques del web (dates de relectura, xifres que han de coincidir entre pàgines, enllaços i marcatge de dades), i la majoria els torna a llegir un segon assistent d'IA, que comprova de nou les fonts i el text. El fundador fixa les regles i les prioritats.",
           "Les dades en directe (preu de la llum, carburants, embassaments, avisos de Rodalies) es llegeixen automàticament de les fonts oficials i es mostren amb l'hora de lectura. Les imatges generades s'identifiquen sempre al peu de la imatge, i mai no les presentem com si fossin fotografies reals d'un lloc concret.",
         ],
       },
@@ -137,10 +149,20 @@ export function aboutCopy(locale: Locale): AboutCopy {
           `Los criterios completos están en la [política editorial](${editorial}) y en la página de [fuentes](${sources}).`,
         ],
       },
+      data: {
+        heading: "De dónde salen los datos",
+        paragraphs: [
+          "**Normas e importes oficiales.** Las reglas de las calculadoras y de las guías (salario mínimo, cotizaciones, IPREM, impuestos, permisos, festivos) se leen en el boletín oficial (el BOE, el DOGC y los boletines de las demás comunidades) o en la web del organismo que las aplica (Agencia Tributaria, Seguridad Social, SEPE, Agència Tributària de Catalunya). En el código del sitio, cada cifra se guarda con su cita, su enlace y el día en que se leyó, y cada calculadora lo muestra junto al resultado, en el recuadro «Fuente y método».",
+          "**Datos abiertos oficiales.** Las estadísticas y los datos que cambian a menudo se leen directamente de quien los publica: el INE (IPC, salarios), Red Eléctrica (precio de la luz), el Ministerio para la Transición Ecológica (carburantes), la Agència Catalana de l'Aigua (embalses), y el portal de datos abiertos de la Generalitat y el Ministerio del Interior (resultados electorales).",
+          "**Fechas que avisan.** Un dato que caduca (una huelga, un precio regulado, las reglas de un año) se guarda con una fecha de relectura. Más de un centenar de pruebas automáticas del sitio comprueban esas fechas y fallan cuando toca volver a leer la fuente, hasta que alguien la ha releído y ha actualizado la página.",
+          "**Contraste con los cálculos oficiales.** Cuando el organismo publica ejemplos resueltos o su propio algoritmo de cálculo (la Agencia Tributaria, la Agència Tributària de Catalunya, la Comunidad de Madrid), las calculadoras se comprueban con esos casos.",
+        ],
+      },
       ai: {
         heading: "Inteligencia artificial, dicho claro",
         paragraphs: [
           "Gran parte del texto y del código de este sitio lo redactan asistentes de IA, con las reglas de la política editorial: cada dato variable se lee en la fuente oficial y se publica con su enlace y la fecha de lectura. La IA nunca es la fuente de un dato, y la responsabilidad editorial es del fundador.",
+          "Antes de publicarse, los cambios de texto y de código tienen que pasar las pruebas automáticas del sitio (fechas de relectura, cifras que deben coincidir entre páginas, enlaces y marcado de datos), y la mayoría los vuelve a leer un segundo asistente de IA, que comprueba de nuevo las fuentes y el texto. El fundador fija las reglas y las prioridades.",
           "Los datos en directo (precio de la luz, carburantes, embalses, avisos de Rodalies) se leen automáticamente de las fuentes oficiales y se muestran con la hora de lectura. Las imágenes generadas se identifican siempre al pie de la imagen, y nunca las presentamos como fotografías reales de un lugar concreto.",
         ],
       },
@@ -186,10 +208,20 @@ export function aboutCopy(locale: Locale): AboutCopy {
           `The full criteria are in our [editorial policy](${editorial}) and on the [sources page](${sources}).`,
         ],
       },
+      data: {
+        heading: "Where the data comes from",
+        paragraphs: [
+          "**Official rules and amounts.** The rules behind the calculators and guides (minimum wage, contributions, IPREM, taxes, leave, holidays) are read in the official bulletin (the BOE, the DOGC and the other regions' bulletins) or on the website of the body that applies them (Tax Agency, Social Security, SEPE, Catalan Tax Agency). In the site's code, every figure is stored with its citation, its link and the day it was read, and every calculator shows this next to the result, in the \"Source and method\" box.",
+          "**Official open data.** Statistics and data that change often are read straight from whoever publishes them: the INE (CPI, wages), Red Eléctrica (electricity price), the Ministry for the Ecological Transition (fuel), the Catalan Water Agency (reservoirs), and the Government of Catalonia's open-data portal and the Interior Ministry (election results).",
+          "**Dates that raise an alarm.** A fact that expires (a strike, a regulated price, a year's rules) is stored with a re-read date. More than a hundred automated tests on the site check those dates and fail when the source is due to be read again, until someone has re-read it and updated the page.",
+          "**Checked against official calculations.** Where the authority publishes worked examples or its own calculation algorithm (the Tax Agency, the Catalan Tax Agency, the Madrid regional government), the calculators are checked against those cases.",
+        ],
+      },
       ai: {
         heading: "Artificial intelligence, plainly",
         paragraphs: [
           "Much of the text and code on this site is drafted by AI assistants, working to the rules of the editorial policy: every variable fact is read in the official source and published with its link and the date it was read. AI is never the source of a fact, and editorial responsibility lies with the founder.",
+          "Before going live, changes to text and code have to pass the site's automated tests (re-read dates, figures that must match across pages, links and structured data), and most are read again by a second AI assistant, which re-checks the sources and the wording. The founder sets the rules and the priorities.",
           "Live data (electricity price, fuel, reservoirs, Rodalies notices) is read automatically from the official sources and shown with the time it was read. Generated images are always labelled in the caption, and we never present them as real photographs of a specific place.",
         ],
       },
@@ -216,7 +248,7 @@ function aboutBlocks(locale: Locale): Block[] {
   const c = aboutCopy(locale);
   return [
     { type: "paragraph", lead: true, text: c.lead } as Block,
-    ...[c.who, c.what, c.how, c.ai, c.funding, c.help].flatMap((s) => section(s.heading, ...s.paragraphs)),
+    ...[c.who, c.what, c.how, c.data, c.ai, c.funding, c.help].flatMap((s) => section(s.heading, ...s.paragraphs)),
   ];
 }
 
@@ -247,7 +279,7 @@ const ABOUT_COPY: Record<Locale, Omit<PageCopy, "blocks">> = {
 export const ABOUT: PageSpec = {
   key: "page-about",
   path: sectionEntryPath("about"),
-  verifiedAt: "2026-11-17",
+  verifiedAt: "2026-12-01",
   copy: Object.fromEntries(
     LOCALES.map((locale) => [locale, { ...ABOUT_COPY[locale], blocks: aboutBlocks(locale) }]),
   ) as Record<Locale, PageCopy>,
@@ -267,6 +299,8 @@ export const ABOUT: PageSpec = {
 function contactBlocks(locale: Locale): Block[] {
   const corrections = legalPath("corrections", locale);
   const privacy = legalPath("privacy", locale);
+  const about = sectionPath("about", locale);
+  const editorial = legalPath("editorial-policy", locale);
 
   const copy: Record<Locale, Block[]> = {
     ca: [
@@ -288,6 +322,10 @@ function contactBlocks(locale: Locale): Block[] {
         ],
       } as Block,
       { type: "contactForm" } as Block,
+      ...section(
+        "Qui llegeix els missatges",
+        `Arriben a la bústia del fundador, ${OWNER.name}, que respon del web. Qui el fa, d'on surten les dades i com es fa servir la intel·ligència artificial ho expliquen [qui som](${about}) i la [política editorial](${editorial}).`,
+      ),
       ...section(
         "Si ens avises d'un error",
         `Inclou-hi l'adreça de la pàgina, quina frase o dada és incorrecta i, si el tens, l'enllaç a la font correcta. Amb això ho podem verificar i corregir el mateix dia. El procediment complet és a la pàgina de [correccions](${corrections}).`,
@@ -328,6 +366,10 @@ function contactBlocks(locale: Locale): Block[] {
       } as Block,
       { type: "contactForm" } as Block,
       ...section(
+        "Quién lee los mensajes",
+        `Llegan al buzón del fundador, ${OWNER.name}, que responde del sitio. Quién lo hace, de dónde salen los datos y cómo se usa la inteligencia artificial lo explican [quiénes somos](${about}) y la [política editorial](${editorial}).`,
+      ),
+      ...section(
         "Si nos avisas de un error",
         `Incluye la dirección de la página, qué frase o dato es incorrecto y, si lo tienes, el enlace a la fuente correcta. Con eso podemos verificarlo y corregirlo el mismo día. El procedimiento completo está en la página de [correcciones](${corrections}).`,
       ),
@@ -366,6 +408,10 @@ function contactBlocks(locale: Locale): Block[] {
         ],
       } as Block,
       { type: "contactForm" } as Block,
+      ...section(
+        "Who reads your message",
+        `Messages reach the inbox of the founder, ${OWNER.name}, who answers for the site. Who makes it, where the data comes from and how artificial intelligence is used are explained on the [about page](${about}) and in the [editorial policy](${editorial}).`,
+      ),
       ...section(
         "If you are reporting an error",
         `Include the page address, which sentence or figure is wrong and, if you have it, a link to the correct source. That lets us verify and fix it the same day. The full process is on the [corrections page](${corrections}).`,
@@ -418,7 +464,7 @@ const CONTACT_COPY: Record<Locale, Omit<PageCopy, "blocks">> = {
 export const CONTACT: PageSpec = {
   key: "page-contact",
   path: sectionEntryPath("contact"),
-  verifiedAt: "2026-11-11",
+  verifiedAt: "2026-12-01",
   copy: Object.fromEntries(
     LOCALES.map((locale) => [locale, { ...CONTACT_COPY[locale], blocks: contactBlocks(locale) }]),
   ) as Record<Locale, PageCopy>,

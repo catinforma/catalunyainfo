@@ -215,7 +215,9 @@ test("the author page is a ProfilePage of the same Person, built only from the a
 
     // Every heading and paragraph is the about page's, word for word.
     const about = aboutCopy(locale);
-    const aboutTexts = new Set([about.lead, ...[about.who, about.what, about.how, about.ai, about.funding, about.help].flatMap((s) => [s.heading, ...s.paragraphs])]);
+    const aboutTexts = new Set([about.lead, ...[about.who, about.what, about.how, about.data, about.ai, about.funding, about.help].flatMap((s) => [s.heading, ...s.paragraphs])]);
+    // 1 Dec 2026 (PLA-10K 0.7): plus the links to the editorial policy, the sources method and corrections.
+    for (const b of author.siteAuthorPolicyBlocks(locale)) if ("text" in b) aboutTexts.add(b.text);
     const { intro, method } = author.siteAuthorBlocks(locale);
     for (const block of [...intro, ...method]) {
       if (block.type === "paragraph" && block.lead) {
