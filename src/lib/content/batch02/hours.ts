@@ -102,18 +102,27 @@ const META: Record<Locale, { path: string; title: string; seoTitle: string; seoD
   ca: {
     path: "guies/horaris-metro-barcelona",
     title: "Horari del metro de Barcelona: a quina hora obre i tanca avui, divendres, dissabte i diumenge",
-    seoTitle: "Horari metro Barcelona avui: a quina hora obre i tanca",
+    // 1 Dec 2026 (worker 25B, PLA-10K 5.7/5.8; title of 28 Oct, window open): the queries are
+    // "horari metro divendres" 19 at 8.4 and "a quina hora tanca el metro avui" 16 at 8.1 (GSC 4 Nov-1 Dec);
+    // the results page gives the bare hours, so the title names today and Friday and the description adds
+    // the night before a holiday. TMB re-read 1 Dec (EN page: "Fridays and the nights before public holidays
+    // From 05:00 to 02:00"). Revert rule in docs/SEO_EXPERIMENTS.md (1 Dec, 25B).
+    seoTitle: "Horari metro Barcelona: a quina hora tanca avui i divendres",
     seoDescription:
-      "Obre a les 5:00 i tanca a les 24:00 de diumenge a dijous, a les 2:00 el divendres i tota la nit el dissabte. Horari d'avui, tramvia, funicular i NitBus.",
+      "Tanca a les 24:00 de diumenge a dijous, a les 2:00 els divendres i vigílies de festiu, i el dissabte no tanca; obre a les 5:00. Avui, per dies i NitBus.",
     excerpt:
       "A quina hora obre i tanca el metro de Barcelona avui i cada dia, les nits que funciona sense parar, i com moure's quan tanca: NitBus, tramvia i funicular.",
   },
   es: {
     path: "guias/horarios-metro-barcelona",
     title: "Horario del metro de Barcelona: a qué hora abre y cierra hoy, viernes, sábado y domingo",
-    seoTitle: "Horario metro Barcelona hoy: a qué hora abre y cierra",
+    // 1 Dec 2026 (worker 25B, PLA-10K 5.7/5.8; title of 28 Oct, window open): 0.1 % CTR at 10.5 on
+    // "a que hora cierra el metro hoy" 154 at 8.9 and "hasta que hora hay metro hoy" 55 at 9.0. Google
+    // already prints "5:00 a 24:00"; the title keeps the query words and promises what the page adds
+    // (today's computed answer, the nights it does not close). TMB re-read 1 Dec (same rules as 24-25 Nov).
+    seoTitle: "Metro Barcelona hoy: hasta qué hora hay y noches sin cierre",
     seoDescription:
-      "Abre a las 5:00 y cierra a las 24:00 de domingo a jueves, a las 2:00 el viernes y toda la noche el sábado. Horario de hoy, tranvía, funicular y NitBus.",
+      "Cierra a las 24:00 de domingo a jueves, a las 2:00 los viernes y vísperas de festivo, y el sábado no cierra; abre a las 5:00. Hoy, por días y NitBus.",
     excerpt:
       "A qué hora abre y cierra el metro de Barcelona hoy y cada día, las noches que funciona sin parar, y cómo moverse cuando cierra: NitBus, tranvía y funicular.",
   },
