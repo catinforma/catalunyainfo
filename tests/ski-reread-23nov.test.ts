@@ -77,6 +77,8 @@ test("ski: re-read due before the season starts (moved on 25 Nov, when Baqueira 
   // where it applies, move VERIFIED, then move this date to the FGC opening
   // (4 Dec) and then to the end of the FGC offers (8 Dec).
   // 30 Nov 2026 (worker 19A): re-read; nothing open, no new Baqueira date, FGC calendars unchanged. Next: the FGC opening day.
+  // 1 Dec 2026 (worker 23B): Baqueira's note of 30 Nov (no runs on 5 Dec, "después del puente") added to the page;
+  // VERIFIED and this date left as they are: the full re-read is due on the FGC opening day.
   const REREAD_BY = "2026-12-04";
   const today = new Date().toISOString().slice(0, 10);
   assert.ok(today < REREAD_BY || SKI.verifiedAt >= REREAD_BY, `ski: verified ${SKI.verifiedAt}, re-read due ${REREAD_BY}`);
