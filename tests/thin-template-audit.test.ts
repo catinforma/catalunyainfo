@@ -40,12 +40,9 @@ const ORIGIN = "https://www.catalunyainfo.com";
 
 test("thin audit: the counts per rule and per language", () => {
   assert.equal(THIN_AUDIT_PATHS["spain-2027-pending"].length, 5);
-  const fuel = THIN_AUDIT_PATHS["fuel-spain-province"];
-  assert.equal(fuel.length, 121);
-  assert.equal(fuel.filter((p) => p.startsWith("/ca/benzineres/provincia/")).length, 48);
-  assert.equal(fuel.filter((p) => p.startsWith("/es/gasolineras/provincia/")).length, 35);
-  assert.equal(fuel.filter((p) => p.startsWith("/en/fuel-prices-spain/")).length, 38);
-  assert.equal(ALL.length, 126);
+  // 1 Dec 2026, head review: the fuel province pages have their own data and stay indexed (bet 11.2).
+  assert.equal(THIN_AUDIT_PATHS["fuel-spain-province"].length, 0);
+  assert.equal(ALL.length, 5);
   assert.equal(new Set(ALL).size, ALL.length, "a path listed twice");
 });
 
@@ -99,25 +96,14 @@ test("thin audit: noindex, out of the sitemap and hreflang, but internal links u
   assert.ok(!isNoindexPath("/es/gasolineras/provincia/madrid/"));
   assert.ok(!isNoindexPath("/es/festivos/2027/madrid/alcobendas/"));
 
-  const { buildMetadata, buildAlternates, indexableSitemapLanguages } = await import("../src/lib/seo/metadata.ts");
+  const { buildMetadata } = await import("../src/lib/seo/metadata.ts");
   const listed = "/es/festivos/2027/madrid/torrejon-de-ardoz/";
   const meta = buildMetadata({ locale: "es", path: listed, title: "t", description: "d", translations: { es: listed } });
   assert.deepEqual(meta.robots, { index: false, follow: true });
 
-  // Madrid's fuel page: es and en indexed, ca listed -> the Catalan edition leaves the cluster.
-  const es = "/es/gasolineras/provincia/madrid/";
-  const ca = "/ca/benzineres/provincia/madrid/";
-  const en = "/en/fuel-prices-spain/madrid/";
-  assert.ok(isThinAuditPath(ca) && !isNoindexPath(es) && !isNoindexPath(en));
-  const cluster = buildAlternates({ path: es, translations: { ca, es, en } });
-  assert.deepEqual(cluster?.languages, { es: `${ORIGIN}${es}`, en: `${ORIGIN}${en}`, "x-default": `${ORIGIN}${en}` });
-  assert.deepEqual(indexableSitemapLanguages(`${ORIGIN}${es}`, { ca: `${ORIGIN}${ca}`, es: `${ORIGIN}${es}`, en: `${ORIGIN}${en}`, "x-default": `${ORIGIN}${en}` }), {
-    es: `${ORIGIN}${es}`,
-    en: `${ORIGIN}${en}`,
-    "x-default": `${ORIGIN}${en}`,
-  });
-  // A listed page names no alternates at all.
-  assert.deepEqual(buildAlternates({ path: ca, translations: { ca, es, en } })?.languages ?? {}, {});
+  // 1 Dec 2026, head review: no multi-language listed page remains (the fuel provinces left the list), so the
+  // cluster cases are covered by the low-demand tests; the listed city above stays noindex,follow.
+  assert.equal(isNoindexPath(listed), true);
 });
 
 test("thin audit is re-read after the December core update (THIN_AUDIT_REVIEW_BY)", () => {
