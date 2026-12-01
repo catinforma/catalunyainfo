@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -509,6 +511,7 @@ export function PaidLeaveRoute({ locale }: { locale: PlLocale }) {
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <PaidLeaveCalculator locale={locale} initial={initial} places={places} />
+              <SourceMethod spec={calcSourceMethod("paid-leave")} locale={locale} />
               <CalculatorNextStep current="paid-leave" locale={locale} />
 
               <h2 id="cambios-26-noviembre">{changes.h}</h2>

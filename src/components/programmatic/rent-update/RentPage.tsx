@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -299,6 +301,7 @@ export function RentRoute({ locale, data }: { locale: RentLocale; data: ServerRe
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <RentCalculator locale={locale} series={data.series} initial={defaultExample(data.today)} />
+              <SourceMethod spec={calcSourceMethod("rent-update")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">{disclaimer}</p>
               <CalculatorNextStep current="rent-update" locale={locale} />
 

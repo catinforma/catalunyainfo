@@ -480,6 +480,13 @@ function editorialBlocks(locale: Locale): Block[] {
         "Quan l'organisme publica el seu propi algoritme o servei de càlcul, el fem servir per comprovar els resultats: la de sou net, per exemple, s'ha contrastat cas per cas amb el càlcul de retencions de l'Agència Tributària. Cada calculadora explica al seu apartat de fonts d'on surt cada regla.",
         "Les regles que canvien cada any (cotitzacions, IPREM, salari mínim, taules de retenció) tenen data de caducitat al codi del web: quan arriba l'any següent o la data de relectura, una prova automàtica falla fins que es torna a llegir la norma i s'actualitza la calculadora.",
         "El resultat és una estimació amb la norma general: no substitueix el càlcul de la teva empresa, de la Seguretat Social, del SEPE o de l'Agència Tributària, ni el consell d'un professional, que pot tenir en compte el teu conveni i el teu cas.",
+        "Al costat del resultat, cada calculadora porta un requadre «Font i mètode»: l'organisme oficial i l'enllaç, la norma que aplica amb el seu número, el dia en què es va comprovar, qui la manté i, quan l'organisme en té, l'eina oficial per comprovar-ho.",
+      ),
+      ...section(
+        "Eleccions",
+        "Les pàgines electorals (resultats per municipi i per comarca, i les guies per votar, fer de membre de mesa o seguir l'escrutini) fan servir només fonts oficials: les dades obertes de la Generalitat, el Ministeri de l'Interior, l'Idescat i el BOE (la Llei orgànica del règim electoral general i el decret de convocatòria). Cada pàgina ho resumeix en un requadre «Font i mètode» amb la data de lectura.",
+        "Les xifres es copien dels fitxers oficials sense retocar; els percentatges els calculem nosaltres a partir d'aquestes xifres. Els resultats amb validesa legal són els que proclamen les juntes electorals.",
+        "Només publiquem enquestes oficials (el CIS i el Centre d'Estudis d'Opinió), amb les xifres tal com surten, i no les mostrem des de cinc dies abans de la votació fins que tanquen els col·legis, com mana l'article 69.7 de la llei electoral. No publiquem enquestes pròpies ni d'empreses privades, ni pronòstics.",
       ),
       ...section(
         "Intel·ligència artificial",
@@ -533,6 +540,13 @@ function editorialBlocks(locale: Locale): Block[] {
         "Cuando el organismo publica su propio algoritmo o servicio de cálculo, lo usamos para comprobar los resultados: la de sueldo neto, por ejemplo, se ha contrastado caso por caso con el cálculo de retenciones de la Agencia Tributaria. Cada calculadora explica en su apartado de fuentes de dónde sale cada regla.",
         "Las reglas que cambian cada año (cotizaciones, IPREM, salario mínimo, tablas de retención) tienen fecha de caducidad en el código del sitio: cuando llega el año siguiente o la fecha de relectura, una prueba automática falla hasta que se vuelve a leer la norma y se actualiza la calculadora.",
         "El resultado es una estimación con la norma general: no sustituye el cálculo de tu empresa, de la Seguridad Social, del SEPE o de la Agencia Tributaria, ni el consejo de un profesional, que puede tener en cuenta tu convenio y tu caso.",
+        "Junto al resultado, cada calculadora lleva un recuadro «Fuente y método»: el organismo oficial y su enlace, la norma que aplica con su número, el día en que se comprobó, quién la mantiene y, cuando el organismo la tiene, la herramienta oficial para comprobarlo.",
+      ),
+      ...section(
+        "Elecciones",
+        "Las páginas electorales (resultados por municipio y por comarca, y las guías para votar, ser miembro de mesa o seguir el escrutinio) usan solo fuentes oficiales: los datos abiertos de la Generalitat, el Ministerio del Interior, el Idescat y el BOE (la Ley Orgánica del Régimen Electoral General y el decreto de convocatoria). Cada página lo resume en un recuadro «Fuente y método» con la fecha de lectura.",
+        "Las cifras se copian de los ficheros oficiales sin retocar; los porcentajes los calculamos nosotros a partir de esas cifras. Los resultados con validez legal son los que proclaman las juntas electorales.",
+        "Solo publicamos encuestas oficiales (el CIS y el Centre d'Estudis d'Opinió), con las cifras tal como salen, y no las mostramos desde cinco días antes de la votación hasta que cierran los colegios, como manda el artículo 69.7 de la ley electoral. No publicamos encuestas propias ni de empresas privadas, ni pronósticos.",
       ),
       ...section(
         "Inteligencia artificial",
@@ -583,6 +597,13 @@ function editorialBlocks(locale: Locale): Block[] {
         "Where the public body publishes its own algorithm or calculation service, we use it to check the results: the net salary calculator, for example, has been checked case by case against the Tax Agency's withholding calculation. Each calculator's sources section says where every rule comes from.",
         "Rules that change every year (contributions, IPREM, minimum wage, withholding tables) carry an expiry date in the site's code: when the next year or the re-reading date arrives, an automated test fails until the rule has been read again and the calculator updated.",
         "The result is an estimate under the general rule: it does not replace the calculation by your employer, Social Security, the SEPE or the Tax Agency, or the advice of a professional who can take your collective agreement and your own case into account.",
+        "Next to the result, every calculator carries a \"Source and method\" box: the official body and its link, the rule it applies with its number, the day it was checked, who maintains it and, where the body has one, the official tool to check it against.",
+      ),
+      ...section(
+        "Elections",
+        "The election pages (results by town and by comarca, and the guides to voting, polling-station duty and the count) use official sources only: the Government of Catalonia's open data, the Interior Ministry, Idescat and the BOE (Spain's electoral law, the LOREG, and the decree calling the election). Each page sums this up in a \"Source and method\" box with the date the data was read.",
+        "Figures are copied from the official files unaltered; we calculate the percentages from those figures. The legally valid results are the ones the electoral boards declare.",
+        "We publish official polls only (the CIS and the Catalan Centre d'Estudis d'Opinió), with the figures as printed, and hide them from five days before polling day until the polls close, as article 69.7 of the electoral law requires. We publish no polls of our own or from private pollsters, and no forecasts.",
       ),
       ...section(
         "Artificial intelligence",
@@ -638,7 +659,7 @@ const EDITORIAL_COPY: Record<Locale, Omit<PageCopy, "blocks">> = {
 export const EDITORIAL_POLICY: PageSpec = {
   key: "page-editorial-policy",
   path: legalEntryPath("editorial-policy"),
-  verifiedAt: "2026-11-17",
+  verifiedAt: "2026-12-01",
   copy: Object.fromEntries(
     LOCALES.map((locale) => [
       locale,
@@ -665,6 +686,7 @@ function correctionsBlocks(locale: Locale): Block[] {
         "Com avisar-nos",
         `La via més ràpida és el [formulari de contacte](${contact}), triant «Corregir un error en una pàgina», o un correu a [${SITE.contactEmail}](mailto:${SITE.contactEmail}).`,
         "Ens ajuda molt que hi incloguis l'adreça de la pàgina, quina frase o dada és incorrecta i, si el tens, l'enllaç a la font correcta. Amb això podem verificar-ho i corregir-ho el mateix dia.",
+        "Si l'error és en una calculadora o en una pàgina electoral, digues-nos quines dades hi vas posar i quin resultat t'ha donat, i, si el tens, el de l'eina oficial que enllaça el requadre «Font i mètode». Si confirmem l'error, corregim la regla, actualitzem la data de comprovació del requadre i, si l'error era substancial, ho fem constar a la pàgina.",
       ),
       ...section(
         "Què fem amb un avís",
@@ -695,6 +717,7 @@ function correctionsBlocks(locale: Locale): Block[] {
         "Cómo avisarnos",
         `La vía más rápida es el [formulario de contacto](${contact}), eligiendo «Corregir un error en una página», o un correo a [${SITE.contactEmail}](mailto:${SITE.contactEmail}).`,
         "Nos ayuda mucho que incluyas la dirección de la página, qué frase o dato es incorrecto y, si lo tienes, el enlace a la fuente correcta. Con eso podemos verificarlo y corregirlo el mismo día.",
+        "Si el error está en una calculadora o en una página electoral, dinos qué datos pusiste y qué resultado te dio y, si lo tienes, el de la herramienta oficial que enlaza el recuadro «Fuente y método». Si confirmamos el error, corregimos la regla, actualizamos la fecha de comprobación del recuadro y, si el error era sustancial, lo hacemos constar en la página.",
       ),
       ...section(
         "Qué hacemos con un aviso",
@@ -725,6 +748,7 @@ function correctionsBlocks(locale: Locale): Block[] {
         "How to tell us",
         `The fastest route is the [contact form](${contact}), choosing "Report an error on a page", or an email to [${SITE.contactEmail}](mailto:${SITE.contactEmail}).`,
         "It helps enormously if you include the page address, which sentence or figure is wrong and, if you have it, a link to the correct source. That lets us verify and fix it the same day.",
+        "If the error is in a calculator or an election page, tell us what you entered and what result you got and, if you have it, the result of the official tool linked from the \"Source and method\" box. If we confirm the error, we fix the rule, update the box's checked date and, if the error was substantial, note the correction on the page.",
       ),
       ...section(
         "What we do with a report",

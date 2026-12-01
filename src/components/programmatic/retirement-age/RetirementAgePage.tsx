@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -463,6 +465,7 @@ export function RetirementAgeRoute({ locale }: { locale: RaLocale }) {
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <RetirementAgeCalculator locale={locale} initial={DEFAULT_INPUT} asOf={RULES_AS_OF} />
+              <SourceMethod spec={calcSourceMethod("retirement-age")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">
                 {disclaimer} <A href={OFFICIAL_TOOLS.simulator}>{simulatorLink}</A>.
               </p>

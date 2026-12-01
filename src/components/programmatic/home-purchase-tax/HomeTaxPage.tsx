@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -187,6 +189,7 @@ export function HomeTaxRoute({ locale }: { locale: HtLocale }) {
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <HomeTaxCalculator locale={locale} options={communityOptions(locale)} initial={clientCommunity(EXAMPLE.community)} dataUrl={HT_DATA_PATH} />
+              <SourceMethod spec={calcSourceMethod("home-purchase-tax")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">{disclaimer}</p>
               <CalculatorNextStep current="home-purchase-tax" locale={locale} />
 

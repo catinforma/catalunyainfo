@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -442,6 +444,7 @@ export function TrafficFinesRoute({ locale }: { locale: TfLocale }) {
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <TrafficFinesCalculator locale={locale} initial={DEFAULT_INPUT} places={places} defaultPlace={DEFAULT_PLACE[locale]} />
+              <SourceMethod spec={calcSourceMethod("traffic-fines")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">
                 {disclaimer} <A href={SOURCES.dgtFine.url}>{dgtLabel}</A>.
               </p>

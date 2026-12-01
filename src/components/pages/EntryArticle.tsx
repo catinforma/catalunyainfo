@@ -14,6 +14,7 @@ import { ElectionLine } from "@/components/ElectionLine";
 import { CalculatorLine } from "@/components/CalculatorLine";
 import { VerifiedStamp } from "@/components/VerifiedStamp";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
+import { SourceMethod } from "@/components/SourceMethod";
 import { PageFeedback } from "@/components/PageFeedback";
 import { ShareBar } from "@/components/share/ShareBar";
 import { PreferredSource } from "@/components/share/PreferredSource";
@@ -41,6 +42,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { SECTION_KEYS, sectionPath, type SectionKey } from "@/lib/i18n/routes";
 import { articleDates } from "@/lib/seo/article-dates";
 import { isNewsArticle } from "@/lib/seo/news-cycle";
+import { electionGuideSourceMethod } from "@/lib/programmatic/elections/source-method";
 
 /**
  * The content page.
@@ -107,6 +109,7 @@ export function EntryArticle({
       : { at: nextStepIndex(body), node: electionNode }
     : stepInsert;
   // One calculator line after the body (holiday, election, shops, lottery, pay-dates and death guides), unless the page already links it.
+  const electionSpec = electionGuideSourceMethod(entry);
   const calculatorLine = entryCalculatorLine({ href: entry.href, locale, body: entry.body }, step, todayInCatalonia());
   // 27 Nov 2026 (batch 8S): the "next useful step" box that strike and election pages show at the foot of the
   // page no longer repeats a link of the "keep it" block or the election line above it (the 26N page's box was
@@ -330,6 +333,9 @@ export function EntryArticle({
             {ret ? <NextStep step={footStep} locale={locale} className="mt-12" /> : null}
 
             <UsefulNow data={useful} locale={locale} />
+
+            {/* Election guides (PLA-10K 0.6): official source, rule, date checked, who maintains it, method. */}
+            {electionSpec ? <SourceMethod spec={electionSpec} locale={locale} className="ci-measure mt-12" /> : null}
 
             {entry.sources.length > 0 ? (
               <section className="ci-measure mt-12">

@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -373,6 +375,7 @@ export function NetSalaryRoute({ locale }: { locale: NetLocale }) {
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <NetSalaryCalculator locale={locale} initial={DEFAULT_INPUT} />
+              <SourceMethod spec={calcSourceMethod("net-salary")} locale={locale} />
               <CalculatorNextStep current="net-salary" locale={locale} />
               {expatFirst ? expatSections : null}
 

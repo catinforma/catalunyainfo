@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -513,6 +515,7 @@ export function NcPensionRoute({ locale }: { locale: NcLocale }) {
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <NcPensionCalculator locale={locale} initial={DEFAULT_INPUT} asOf={RULES_AS_OF} />
+              <SourceMethod spec={calcSourceMethod("non-contributory-pension")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">
                 {disclaimer} <A href={OFFICIAL_PROCEDURE.catRetirement}>{procedureLinks.ret}</A> · <A href={OFFICIAL_PROCEDURE.catInvalidity}>{procedureLinks.inv}</A>.
               </p>

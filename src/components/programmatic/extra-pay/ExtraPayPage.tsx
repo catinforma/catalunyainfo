@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -338,6 +340,7 @@ export function ExtraPayRoute({ locale }: { locale: EpLocale }) {
                 </p>
               </aside>
               <ExtraPayCalculator locale={locale} initial={DEFAULT_INPUT} />
+              <SourceMethod spec={calcSourceMethod("extra-pay")} locale={locale} />
               <CalculatorNextStep current="extra-pay" locale={locale} />
 
               <h2 id="cuando">{h.when}</h2>

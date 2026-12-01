@@ -8,6 +8,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ElectionDayCallout } from "@/components/programmatic/ElectionDayCallout";
 import { ReturnStep } from "@/components/ReturnStep";
+import { SourceMethod } from "@/components/SourceMethod";
+import { electionSourceMethod } from "@/lib/programmatic/elections/source-method";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { returnStepForElectionHub } from "@/lib/engagement/return-step";
@@ -120,6 +122,7 @@ export function ElectionsComarcaPage({ locale, group }: { locale: ComarcaLocale;
 
               {model.systems ? <p>{renderInline(model.systems)}</p> : null}
               <p>{model.general}</p>
+              <SourceMethod spec={electionSourceMethod(model.dataDate)} locale={locale} />
 
               <h2 id="properes">{model.next.title}</h2>
               {model.next.md.map((text) => (

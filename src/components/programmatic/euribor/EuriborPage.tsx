@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -198,6 +200,7 @@ export function EuriborRoute({ locale, data }: { locale: EuriborLocale; data: Eu
                       </dd>
                     </div>
                   </dl>
+                  <SourceMethod spec={calcSourceMethod("euribor")} locale={locale} />
                 </>
               ) : null}
 

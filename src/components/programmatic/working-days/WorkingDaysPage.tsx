@@ -1,5 +1,7 @@
 import { AdSlot } from "@/components/AdSlot";
 import { PageByline } from "@/components/PageByline";
+import { SourceMethod } from "@/components/SourceMethod";
+import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -285,6 +287,7 @@ export function WorkingDaysRoute({ locale }: { locale: WdLocale }) {
           <div className="ci-shell py-10">
             <div className="ci-prose">
               <WorkingDaysCalculator locale={locale} data={data} initial={initial} />
+              <SourceMethod spec={calcSourceMethod("working-days")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">{disclaimer}</p>
               <CalculatorNextStep current="working-days" locale={locale} />
 
