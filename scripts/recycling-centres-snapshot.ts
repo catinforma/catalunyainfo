@@ -170,7 +170,8 @@ function centre(r: Row): Centre {
     name: r.nom.trim(),
     kind: kindOf(r.nom),
     street: (r.via ?? "").trim(),
-    postcode: (r.cpostal ?? "").trim(),
+    // Barcelona province codes lose their leading zero in the register ("8400" for 08400).
+    postcode: /^\d{4}$/.test((r.cpostal ?? "").trim()) ? `0${(r.cpostal ?? "").trim()}` : (r.cpostal ?? "").trim(),
     town: (r.poblacio ?? "").trim(),
     ine,
     comarca: (r.comarca ?? "").trim(),
