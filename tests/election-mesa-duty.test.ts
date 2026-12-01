@@ -8,7 +8,7 @@ import { b2href } from "../src/lib/content/batch02/shared.ts";
 import { bodyToPlainText } from "../src/lib/content/blocks.ts";
 import { shortDate } from "../src/lib/content/holidays/calendar.ts";
 import { LOCALES, type Locale } from "../src/lib/i18n/config.ts";
-import { JEZ, MESA_72H, MESA_HELD_FROM, MESA_DUTY_CHECKED, MESA_DUTY_UNTIL, buildMesaDuty, jezFor, mesaStage } from "../src/lib/programmatic/elections/mesa-duty.ts";
+import { JEZ, MESA_72H, MESA_GONE_FROM, MESA_HELD_FROM, MESA_DUTY_CHECKED, MESA_DUTY_UNTIL, buildMesaDuty, jezFor, mesaStage } from "../src/lib/programmatic/elections/mesa-duty.ts";
 import { buildElectionPage } from "../src/lib/programmatic/elections/model.ts";
 import { municipalitiesFor } from "../src/lib/programmatic/elections/pages.ts";
 import { POLLING } from "../src/lib/programmatic/elections/polling.ts";
@@ -172,11 +172,22 @@ test("only the town's own row reaches the page: no client component imports the 
 });
 
 test("the section is about 29N: rewrite or remove it once polling day is over", () => {
+  // 1 Dec 2026 (20C): removed from the town pages from Tue 1 Dec 00:00 Madrid (MESA_GONE_FROM); the key fact and the FAQ go with it.
+  assert.equal(MESA_GONE_FROM, new Date("2026-11-30T23:00:00Z").getTime(), "00:00 CET on 1 Dec is 23:00 UTC on 30 Nov");
+  const sabadell = bySlug("sabadell");
+  assert.ok(buildMesaDuty(sabadell, "ca", iso, new Date("2026-11-30T23:59:59+01:00")), "still there on Monday 30 Nov");
+  assert.equal(buildMesaDuty(sabadell, "ca", iso, new Date("2026-12-01T00:00:00+01:00")), null, "gone from 00:00 on 1 Dec");
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
-  assert.ok(
-    today <= MESA_DUTY_UNTIL,
-    `Today is ${today}: the "Mesa electoral a <town>" section (src/lib/programmatic/elections/mesa-duty.ts) is past polling day. Remove it from the town pages or rewrite it for the next election.`,
-  );
+  if (today > MESA_DUTY_UNTIL) {
+    const now = new Date();
+    for (const locale of LOCALES) {
+      for (const m of municipalitiesFor(locale)) {
+        const page = buildElectionPage(m, locale, undefined, "after", now);
+        assert.equal(page.mesa, null, `${locale}/${m.slug}: the "Mesa electoral a <town>" section is past polling day`);
+        assert.ok(!JSON.stringify(page.faq).includes(MESA_29N.excuseApp), `${locale}/${m.slug}: no mesa FAQ`);
+      }
+    }
+  }
 });
 
 /**
