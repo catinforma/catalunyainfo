@@ -17132,7 +17132,7 @@ Every re-read with curl and a browser User-Agent on 1 Dec 2026 (19:40-21:00 CET)
 
 **Tests.** New `tests/school-holiday-answer-bet.test.ts` (3: only the 3 pages switched and carrying the box, 4 bullets shown with the order link, lead first in the body, dates equal the orders); `school-calendar-spain.test.ts` reads the lead by its flag (the box now opens 3 bodies). With `answer-first`, `school-calendar-spain-*`, `school-*`, `query-answers-25nov-demand`, `continue-reading`, `shops-answer-first-27nov`, `audit-actions-28nov`, `ads-placement-rules`: all pass.
 
-**Go-live.** Deploy, then `publish.sh calendario-escolar-espana` (bodies are stored). IndexNow: `/es/guias/calendario-escolar-andalucia/ /es/guias/calendario-escolar-madrid/ /es/guias/calendario-escolar-comunidad-valenciana/` and their `/ca/guies/` `/en/guides/` editions.
+**Go-live.** Deploy, then `publish.sh calendario-escolar-espana` (bodies are stored). IndexNow: `/es/guias/calendario-escolar-andalucia/ /es/guias/calendario-escolar-madrid/ /es/guias/calendario-escolar-comunidad-valenciana/` `/ca/guies/calendari-escolar-andalusia/ /ca/guies/calendari-escolar-madrid/ /ca/guies/calendari-escolar-comunitat-valenciana/ /en/guides/andalusia-school-calendar/ /en/guides/madrid-school-calendar/ /en/guides/valencian-community-school-calendar/`.
 
 **Review 2026-12-29** (`snapshot.py page calendario-escolar-andalucia 28`, same for madrid / comunidad-valenciana, and `pages 28 600` for the control; GA4 mobile engagement per page). Also from 4 Dec the title window opens: a title test must wait for this verdict or be logged as a separate change.
 
