@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { town2027Days } from "../src/lib/programmatic/holidays/town-2027.ts";
 import { BOE_2027 } from "../src/lib/programmatic/holidays/boe-2027.ts";
+import { DAY_REREADS } from "../src/lib/programmatic/holidays/day-reread.ts";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -1217,7 +1218,8 @@ test("sitemap: 2,054 URLs plus the unlisted towns, unique, dated with the datase
     const day = (e.lastModified as Date).toISOString().slice(0, 10);
     const slug = /\/([^/]+)\/$/.exec(e.url)![1]!;
     if (unlistedDates.has(slug)) assert.equal(day, unlistedDates.get(slug), e.url);
-    else if (/\/(?:dia|day)\//.test(e.url)) assert.ok([SNAPSHOT.readOn, BOE_2027.readOn].includes(day), e.url);
+    // Plan 2.3 (1 Dec 2026): a date re-read four weeks before it carries that reading (day-reread.ts).
+    else if (/\/(?:dia|day)\//.test(e.url)) assert.ok([SNAPSHOT.readOn, BOE_2027.readOn, ...Object.values(DAY_REREADS).map((r) => r.on)].includes(day), e.url);
     else assert.equal(day, SNAPSHOT.readOn, e.url);
     const languages = (e.alternates?.languages ?? {}) as Record<string, string>;
     assert.ok(languages["x-default"], e.url);
