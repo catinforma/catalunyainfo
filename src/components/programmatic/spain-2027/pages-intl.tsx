@@ -8,6 +8,7 @@ import { LeaveHubLink } from "@/components/programmatic/leave-2027/LeaveLink";
 import { WorkingDaysCommunityLink, WorkingDaysHubLink } from "@/components/programmatic/working-days/WorkingDaysLink";
 import { CalculatorsHubLink } from "@/components/programmatic/calculators/MoreCalculators";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
+import { PreferredSource } from "@/components/share/PreferredSource";
 import { getMessages } from "@/lib/i18n";
 import { REGIONS } from "@/lib/programmatic/holidays/boe-2027";
 import { municipalities } from "@/lib/programmatic/holidays/data";
@@ -728,6 +729,9 @@ export function SpainHubPageIntl({ locale }: { locale: Edition }) {
             {tr(locale, " i ", " and ")}
             <a href="#preguntes">{tr(locale, "preguntes freqüents", "frequently asked questions")}</a>.
           </p>
+
+          {/* Google's "Add to favorites" line after the answer and its source (plan 14.1); the lead stands between it and the ad box. */}
+          <PreferredSource locale={locale} />
 
           <p className="ci-lead">{hubLeadIntl(locale)}</p>
 

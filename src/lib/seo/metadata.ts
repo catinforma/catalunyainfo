@@ -151,6 +151,12 @@ export interface PageMetadataInput {
   authorLink?: { name: string; path: string } | null;
   /** Force noindex regardless of environment (search pages, previews, demo). */
   noindex?: boolean;
+  /**
+   * With `noindex`: keep the page's links followed ("noindex, follow"), for a
+   * list page held out of the index while its items are indexable (the news
+   * section index below its minimum, lib/seo/news-section.ts). Production only.
+   */
+  noindexFollow?: boolean;
   canonicalOverride?: string | null;
 }
 
@@ -218,6 +224,7 @@ export function buildMetadata(input: PageMetadataInput): Metadata {
     authors,
     authorLink,
     noindex = false,
+    noindexFollow = false,
     canonicalOverride,
   } = input;
 
@@ -281,7 +288,7 @@ export function buildMetadata(input: PageMetadataInput): Metadata {
             ...PREVIEW_DIRECTIVES,
           },
         }
-      : lowDemand && indexingAllowed() && !noindex
+      : indexingAllowed() && ((lowDemand && !noindex) || (noindex && noindexFollow))
         ? { index: false, follow: true }
         : { index: false, follow: false, nocache: true },
     openGraph: {

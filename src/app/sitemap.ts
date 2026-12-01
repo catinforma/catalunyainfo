@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 
 import { siteAuthorPath } from "@/lib/content/author";
-import { allIndexablePaths, countBySection } from "@/lib/content/repository";
+import { allIndexablePaths, countBySection, listBySection } from "@/lib/content/repository";
 import { HTML_LANG, LOCALES, X_DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { allSystemPaths, sectionPath } from "@/lib/i18n/routes";
 import { absoluteUrl, indexingAllowed } from "@/lib/site";
 import { indexableSitemapLanguages, isHomeCluster } from "@/lib/seo/metadata";
 import { isNoindexPath } from "@/lib/seo/low-demand";
+import { NEWS_INDEX_SCAN, newsIndexIndexable } from "@/lib/seo/news-section";
 import { isRedirectSource } from "@/lib/seo/redirected";
 import { electionsSitemap } from "@/lib/programmatic/elections/pages";
 import { holidaySitemapEntries } from "@/lib/programmatic/holidays/paths";
@@ -149,7 +150,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await Promise.all(
     LOCALES.flatMap((locale) =>
       HUBS.map(async (key) => {
-        if ((await countBySection(locale, key)) > 0) {
+        // The news index only once it may be indexed (plan 15.2, lib/seo/news-section.ts), as its robots meta says.
+        const listed =
+          key === "news"
+            ? newsIndexIndexable(await listBySection(locale, key, { limit: NEWS_INDEX_SCAN }))
+            : (await countBySection(locale, key)) > 0;
+        if (listed) {
           populatedHubs.add(sectionPath(key, locale));
         }
       }),

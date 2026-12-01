@@ -4,6 +4,7 @@ import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { PageByline } from "@/components/PageByline";
 import { PlacePhoto } from "@/components/PlacePhoto";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
+import { PreferredSource } from "@/components/share/PreferredSource";
 import { renderInline } from "@/lib/content/inline";
 import { hubPhoto } from "@/lib/content/place-photos";
 import { getMessages } from "@/lib/i18n";
@@ -104,6 +105,8 @@ export function EnglishHubPage() {
           <p>
             <Link href={reportPath("en")}>{REPORT_COPY.en.hubLink}</Link>
           </p>
+          {/* Google's "Add to favorites" line after the answer (plan 14.1, share/PreferredSource.tsx); no ad box on this page. */}
+          <PreferredSource locale="en" />
 
           {/* A licensed photograph of a festa major (lib/content/place-photos.ts), after both calendars; lazy-loaded. */}
           <PlacePhoto photo={hubPhoto("holidays", "en")} locale="en" />

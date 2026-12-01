@@ -18,6 +18,7 @@ import { SourceMethod } from "@/components/SourceMethod";
 import { PageFeedback } from "@/components/PageFeedback";
 import { ShareBar } from "@/components/share/ShareBar";
 import { PreferredSource } from "@/components/share/PreferredSource";
+import { preferredSourceForEntry } from "@/lib/share/preferred-source";
 import { FollowChannel } from "@/components/share/FollowChannel";
 import { entryTopAdIndex } from "@/lib/ads/placement";
 import { isDailyFollowPage } from "@/lib/share/channel";
@@ -103,11 +104,23 @@ export function EntryArticle({
   const electionLine = entryElectionLine({ href: entry.href, key: entry.key, locale });
   const electionInSummary = Boolean(electionLine && layout?.summary);
   const electionNode = electionLine && !electionInSummary ? <ElectionLine line={electionLine} className="my-6" /> : null;
-  const bodyInsert = electionNode
+  const stepAndElection = electionNode
     ? stepInsert
       ? { at: stepInsert.at, node: <>{stepInsert.node}{electionNode}</> }
       : { at: nextStepIndex(body), node: electionNode }
     : stepInsert;
+  // Google's "Add to favorites" line (plan 14.1, 1 Dec 2026; lib/share/preferred-source.ts), after the first
+  // answer block: the strike and election pages get it with their "keep it" block (ReturnStep); the holiday
+  // hubs and the shops guide here, under the summary or with the box after the answer in the body. The top ad
+  // keeps away from it as from that box (entryTopAdIndex sees the same insert).
+  const preferredNode = !ret && preferredSourceForEntry(entry.key) ? <PreferredSource locale={locale} /> : null;
+  const preferredInSummary = Boolean(preferredNode && layout?.summary);
+  const bodyInsert =
+    preferredNode && !preferredInSummary
+      ? stepAndElection
+        ? { at: stepAndElection.at, node: <>{stepAndElection.node}{preferredNode}</> }
+        : { at: nextStepIndex(body), node: preferredNode }
+      : stepAndElection;
   // One calculator line after the body (holiday, election, shops, lottery, pay-dates and death guides), unless the page already links it.
   const electionSpec = electionGuideSourceMethod(entry);
   const calculatorLine = entryCalculatorLine({ href: entry.href, locale, body: entry.body }, step, todayInCatalonia());
@@ -274,7 +287,6 @@ export function EntryArticle({
             {entry.lastVerifiedAt ? (
               <VerifiedStamp date={entry.lastVerifiedAt} locale={locale} />
             ) : null}
-            {answerFirst ? <PreferredSource locale={locale} /> : null}
           </div>
 
           <ShareBar locale={locale} path={entry.href} title={entry.title} contentType={entry.type} />
@@ -293,6 +305,7 @@ export function EntryArticle({
               <NextStep step={step} locale={locale} className="mt-3" />
             ) : null}
             {electionInSummary ? <ElectionLine line={electionLine} className="mt-3" /> : null}
+            {preferredInSummary ? preferredNode : null}
             {phoneToc}
           </div>
         </div>
