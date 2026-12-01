@@ -38,7 +38,7 @@
  *    - Infoelectoral (download area, Aviso legal): HTTP 403 to scripts, not read.
  *    => No official, downloadable, licensed per-municipality provisional file
  *       exists for us. The night count stays link-out (ELECTION_NIGHT_RESULTS_URL).
- *       Re-read the Descargas config once after the night (PROVISIONAL_RECHECK_BY):
+ *       Re-read the Descargas config after the night (done 1 Dec; next PROVISIONAL_RECHECK_BY):
  *       if "Resultados de mesa / Provisionales" gets files AND a real disclaimer
  *       allowing reuse, it is a new go/no-go for the head (format unknown today).
  *
@@ -79,13 +79,36 @@ export const FINAL_FILE_CHECKED_NOTE = "Polling day: not published (the general 
  */
 export const FINAL_FILE_CHECKS = ["2026-12-09", "2027-01-11", "2027-02-01", "2027-03-01", "2027-04-01", "2027-05-03"] as const;
 
-/** The results site's Descargas config, as read on polling day (UTC). */
-export const PROVISIONAL_DOWNLOADS_CHECKED = "2026-11-29T13:06:53Z";
-export const PROVISIONAL_DOWNLOADS_SEEN = { groups: ["dossier", "electron", "resultados"], links: 0, disclaimer: "placeholder (Lorem ipsum)" } as const;
-/** Re-read the Descargas config (one request) on or after this Madrid date (the day after the night)... */
-export const PROVISIONAL_RECHECK_FROM = "2026-11-30";
+/**
+ * The results site's Descargas config, as last read (UTC).
+ *
+ * Polling day, 29 Nov 13:06 UTC: groups "dossier", "electron", "resultados", links: [] everywhere, disclaimer Lorem ipsum.
+ *
+ * 1 Dec 2026, 12:29 UTC (worker 20C; one request to /backend-difu/web/getConfig, plus HEAD on three files):
+ *  - "dossier" ("Descarga dossier", folders pro/def): 6 links, all provisional PDFs, one per language
+ *    (/downloads/dossier/pro/{es-ES,ca-ES,gl,eu,ca-ES-valencia,en-EN}.pdf); ca-ES.pdf 200 application/pdf,
+ *    18,489,570 bytes, last-modified Mon, 30 Nov 2026 03:28:13 GMT. A printed report, not a data file.
+ *  - "electron" ("Aplicación de consulta"): 3 links, the provisional results app for Linux, Windows and macOS
+ *    (/downloads/electron/pro/29n-provisionales.{AppImage,exe,dmg}; .exe 221,751,088 bytes, 30 Nov 03:39 GMT).
+ *  - "resultados" ("Polling station results", folders pro, pro/congreso, pro/senado, def, def/congreso, def/senado):
+ *    links: [] (no file), and its disclaimer is still the Lorem ipsum placeholder.
+ *  - New top-level "notice", the same in every language: «Los datos que se van a descargar constituyen una información
+ *    provisional. Los resultados definitivos serán los que proclamen las Juntas Electorales competentes, una vez
+ *    finalizado el escrutinio general.» A provisional-data warning, not reuse terms.
+ *  => Still no per-municipality data file and no licence: nothing imported, the night count stays link-out. Next read
+ *     after the general count (from 9 Dec, with FINAL_FILE_CHECKS): the "def" folders and the disclaimer.
+ */
+export const PROVISIONAL_DOWNLOADS_CHECKED = "2026-12-01T12:29:57Z";
+export const PROVISIONAL_DOWNLOADS_SEEN = {
+  groups: ["dossier", "electron", "resultados"],
+  links: { dossier: 6, electron: 3, resultados: 0 },
+  disclaimer: "placeholder (Lorem ipsum)",
+  notice: "provisional-data warning, no reuse terms",
+} as const;
+/** Re-read the Descargas config (one request) on or after this Madrid date (after the general count, 4-7 Dec)... */
+export const PROVISIONAL_RECHECK_FROM = "2026-12-09";
 /** ...and by this one: the guard fails from it until PROVISIONAL_DOWNLOADS_CHECKED is on or after PROVISIONAL_RECHECK_FROM. */
-export const PROVISIONAL_RECHECK_BY = "2026-12-01";
+export const PROVISIONAL_RECHECK_BY = "2026-12-09";
 
 /** The next check date that has come and is not covered by the last read, or null. */
 export function finalFileCheckDue(today: string, checked: string = FINAL_FILE_CHECKED): string | null {

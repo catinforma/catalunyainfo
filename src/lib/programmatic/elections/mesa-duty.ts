@@ -75,8 +75,17 @@ export const JEZ = RAW as unknown as JezSnapshot;
 /** The date this section's facts were last checked (Interior, JEC, LOREG, the datasets). */
 export const MESA_DUTY_CHECKED = "2026-11-04";
 
-/** After polling day the section is stale: `tests/election-mesa-duty.test.ts` fails from this date. */
+/** The last Madrid day the section renders (the held stage covers 29 and 30 Nov, the day of the five hours off). */
 export const MESA_DUTY_UNTIL = "2026-11-30";
+
+/**
+ * 1 Dec 2026 (worker 20C): the section is about 29N and polling day is over, so it leaves the town pages from the
+ * first instant after MESA_DUTY_UNTIL (Tue 1 Dec 00:00 Madrid, CET). `buildMesaDuty` returns null from then on for a
+ * render clock, which also drops the mesa key fact and the mesa FAQ (model.ts). The page renders with the server clock
+ * and regenerates every 5 minutes, so no deploy is needed for the cut; callers without a clock keep the first copy
+ * (tests). The mesa guide (mesa.ts, publish group `mesa`) is separate and untouched.
+ */
+export const MESA_GONE_FROM = new Date(`${MESA_DUTY_UNTIL}T23:59:59.999+01:00`).getTime() + 1;
 
 const byCode = new Map(SNAPSHOT.municipalities.map((m) => [m.code, m]));
 
@@ -468,9 +477,10 @@ const HELD: Record<Locale, LateWords> = {
   },
 };
 
-/** Null only for a code missing from `jez.json`; every one of the 947 maps (tested). */
+/** Null for a code missing from `jez.json` (none: every one of the 947 maps, tested) and from MESA_GONE_FROM on. */
 /** `now` is the render instant: without it the section reads as in the first days (`early`). */
 export function buildMesaDuty(m: Municipality, locale: Locale, date: (iso: string) => string, now?: Date): MesaDutyModel | null {
+  if (now && now.getTime() >= MESA_GONE_FROM) return null;
   const jez = jezFor(m.code);
   if (!jez) return null;
   const w = WORDS[locale];

@@ -435,6 +435,12 @@ export function dateYear(iso: string, locale: Locale): string {
   return `${shortDate(iso, locale)}${locale === "en" ? " " : " de "}${iso.slice(0, 4)}`;
 }
 
+/** Catalan "el 22 de novembre de 2025", eliding before 1 and 11: "l'1 de desembre de 2026", "l'11 de gener de 2027". */
+export function elDateYear(iso: string): string {
+  const day = Number(iso.slice(8, 10));
+  return `${day === 1 || day === 11 ? "l'" : "el "}${dateYear(iso, "ca")}`;
+}
+
 /**
  * "del 13 de desembre al 5 de gener" / "del 13 de diciembre al 5 de enero" /
  * "13 December to 5 January". Catalan elides before 1 and 11 ("de l'1",

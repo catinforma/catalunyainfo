@@ -212,7 +212,8 @@ test("the copy moves with the dates: before 1 Dec, open, EU closed from 31 Dec, 
   assert.equal(foreignVotePhase("2026-12-31"), "euClosed");
   assert.equal(foreignVotePhase("2027-01-15"), "euClosed");
   assert.equal(foreignVotePhase("2027-01-16"), "closed");
-  assert.equal(foreignVotePhase(FOREIGN_VOTE_AS_OF), "before", "today's copy is the 'before' one");
+  // 1 Dec 2026: the agreement countries' window opened and the page was re-read that day (the INE's direct procedure, /tramite/cere/).
+  assert.equal(foreignVotePhase(FOREIGN_VOTE_AS_OF), "open", "today's copy is the 'open' one");
 
   const euAsk: Record<Locale, RegExp> = { ca: /declara la voluntat de votar fins al/, es: /declara tu voluntad de votar hasta/, en: /EU citizens: declare by/ };
   const euPast: Record<Locale, RegExp> = { ca: /es va acabar el 30 de desembre/, es: /terminó el 30 de diciembre/, en: /the deadline was 30 December/ };
@@ -449,5 +450,15 @@ test("the page is re-read at each deadline: 1 Dec, 31 Dec 2026, 16 Jan, 31 Mar a
       FOREIGN_VOTE_AS_OF > MUNICIPALS_2027.election,
       `FOREIGN_VOTE_AS_OF is ${FOREIGN_VOTE_AS_OF}: polling day (23 May 2027) is past. Rewrite the page for the next local elections or say these are over; ${redo}`,
     );
+  }
+});
+
+test("1 Dec 2026: agreement-country applicants get the INE's own procedure, not the e-office home", () => {
+  assert.equal(FOREIGN_VOTE_URL.agreementOnline, "https://sede.ine.gob.es/tramite/cere/");
+  for (const locale of LOCALES) {
+    const raw = JSON.stringify(FOREIGN_VOTE.editions[locale].blocks);
+    assert.ok(raw.includes("](https://sede.ine.gob.es/tramite/cere/)"), `${locale}: the direct link`);
+    assert.ok(!raw.includes("](https://sede.ine.gob.es/)"), `${locale}: no bare e-office link left`);
+    assert.doesNotMatch(raw, /did not list this procedure yet|aún no mostraba este trámite|encara no mostrava aquest tràmit/, `${locale}: the 10 Nov 'not listed' line is gone`);
   }
 });

@@ -113,8 +113,30 @@ import {
  *    2027 roll by a claim: no source read says so.
  */
 
-/** Last verified. Moving it past a deadline switches the copy (see foreignVotePhase). */
-export const FOREIGN_VOTE_AS_OF = "2026-11-10";
+/**
+ * Last verified. Moving it past a deadline switches the copy (see foreignVotePhase).
+ *
+ * 1 Dec 2026 (worker 20C, ci-fonts; curl, browser User-Agent; sede.ine.gob.es with the FNMT "AC Componentes
+ * Informáticos" intermediate from its AIA URL added to the CA bundle): the agreement countries' window opens today and
+ * the copy switches to "open". Re-read: INE cid=383, now with a section "Actualización del censo electoral de
+ * nacionales de países con Acuerdo de reciprocidad de voto residentes en España para las elecciones municipales de 23
+ * de mayo de 2027": "Quienes se inscribieron en el censo electoral de las elecciones municipales del año 2023, deberán
+ * inscribirse de nuevo"; residence "(tres años el día de la votación para los nacionales de Noruega, tres años en el
+ * momento de la solicitud para nacionales de Reino Unido y cinco años en el momento de la solicitud para el resto de
+ * los países)"; "en los últimos días del mes de noviembre de 2026, la OCE va a remitir una comunicación [...] Esta
+ * comunicación incluye una clave de tramitación telemática (CTT)"; online through the procedure "Solicitud de
+ * inscripción" of the e-office, "con su NIE y la clave de tramitación telemática (CTT)"; "El plazo establecido de
+ * presentación de solicitudes es del 1 de diciembre de 2026 al 15 de enero de 2027. Las solicitudes realizadas fuera
+ * del plazo anterior serán desestimadas". The e-office's own sheet (/tramite/cere/, FOREIGN_VOTE_URL.agreementOnline)
+ * says instead «en los primeros días de diciembre de 2026 la Oficina del Censo Electoral (OCE) va a remitir una
+ * comunicación» (and a letter without CTT when only the residence permit's validity could not be checked). The two
+ * INE pages disagree on the mailing date and neither says the letters have gone out: the page says the INE announced
+ * them for late November or early December and that applying does not need the letter. cid=47 unchanged (13
+ * countries, "El CERE Acuerdos se forma con motivo de cada elección municipal"). EU part unchanged ("no más tarde del
+ * día 30 de diciembre de 2026"; CTT access "desde el 1 de octubre hasta el 30 de diciembre de 2026"). Press note
+ * EM2027CEREUE unchanged.
+ */
+export const FOREIGN_VOTE_AS_OF = "2026-12-01";
 
 export const MUNICIPALS_2027 = {
   election: "2027-05-23",
@@ -155,11 +177,17 @@ export const FOREIGN_VOTE_URL = {
   dfaForm: "https://sede.ine.gob.es/manifestacionVotoPermanente/impresoDFA/cere.dfa_1_30ene26.pdf",
   rollLookup: "https://sede.ine.gob.es/tramite/censo_electoral/",
   /**
-   * Agreement countries apply here (BOE-A-2022-18872 names this address). No
-   * procedure of their own was listed on 10 Nov 2026: replace this with the
-   * direct link when the INE opens it.
+   * Agreement countries apply here. 10 Nov 2026: no procedure of their own was listed, so this was the e-office home
+   * (the address BOE-A-2022-18872 names). 1 Dec 2026 (worker 20C; the e-office's "Censo Electoral" procedure list,
+   * sede.ine.gob.es/index.htm?cid=1254734719739, read with the FNMT intermediate certificate added to curl's bundle):
+   * "Manifestación de la intención de ejercer en España el derecho de sufragio activo en las elecciones municipales
+   * por los electores del CERE nacionales de países con Acuerdos vigentes" at /tramite/cere/. Its sheet: "solicitar su
+   * inscripción en el censo electoral para las elecciones municipales de 23 de mayo de 2027"; "Mediante el sistema
+   * Cl@ve. Mediante el NIE y la clave de tramitación telemática (CTT) remitida por la Oficina del Censo Electoral a su
+   * domicilio por correo postal"; "del 1 de diciembre de 2026 al 15 de enero de 2027"; "Dirección de acceso al
+   * procedimiento: https://sede.ine.gob.es/tramite/cere/", "Código SIA: 2858158".
    */
-  agreementOnline: "https://sede.ine.gob.es/",
+  agreementOnline: "https://sede.ine.gob.es/tramite/cere/",
   boeEu: "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-3802",
   boeOrder: "https://www.boe.es/buscar/act.php?id=BOE-A-2010-13463",
   boeAgreements: "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-18872",
@@ -174,6 +202,7 @@ const SOURCES: B2Source[] = [
   { name: "Censo electoral: países con acuerdos para las elecciones municipales (CERE Acuerdos)", url: U.ineAgreements, publisher: "INE — Oficina del Censo Electoral" },
   { name: "Manifestación de voluntad de ejercer en España el derecho de sufragio activo de los ciudadanos de la UE (trámite con Cl@ve)", url: U.euClave, publisher: "INE — Sede Electrónica" },
   { name: "Manifestación de voluntad de voto de ciudadanos de la UE con clave de tramitación telemática (CTT)", url: U.euCtt, publisher: "INE — Sede Electrónica" },
+  { name: "Solicitud de inscripción en el censo electoral de los nacionales de países con Acuerdos (municipales de 23 de mayo de 2027)", url: U.agreementOnline, publisher: "INE — Sede Electrónica" },
   { name: "Consulta de inscripción en el Censo Electoral", url: U.rollLookup, publisher: "INE — Sede Electrónica" },
   { name: "Resolución de 5 de febrero de 2026, de la Oficina del Censo Electoral: inscripción de los ciudadanos de otros países de la Unión Europea residentes en España", url: U.boeEu, publisher: "Boletín Oficial del Estado" },
   { name: "Orden EHA/2264/2010, de 20 de julio: censo electoral de residentes en España nacionales de países con acuerdos para las elecciones municipales (texto consolidado)", url: U.boeOrder, publisher: "Boletín Oficial del Estado" },
@@ -312,7 +341,7 @@ const EN: Copy = {
     title: "Vote on Sunday 23 May 2027",
     text: "The Electoral Census Office sends every voter a polling card with their polling station. The decree calling the election, which sets the official calendar, has not been published yet.",
   },
-  note: `Everything on this page comes from the Electoral Census Office (part of the INE, Spain's statistics office) and from the BOE, the official gazette, as read on 10 November 2026. The decree calling the 2027 elections has not been published: the dates that depend on it are marked "to be confirmed". The INE has ${a("its own page in English", U.ine2027En)} for EU citizens.`,
+  note: `Everything on this page comes from the Electoral Census Office (part of the INE, Spain's statistics office) and from the BOE, the official gazette, as read on 10 November 2026; the INE's pages were read again on 1 December 2026. The decree calling the 2027 elections has not been published: the dates that depend on it are marked "to be confirmed". The INE has ${a("its own page in English", U.ine2027En)} for EU citizens.`,
   whoTitle: "Who can vote, at a glance",
   whoCaption: "Foreign residents and the local elections of 23 May 2027",
   whoHeaders: ["Nationality", "Can you vote?", "What you must do", "Deadline"],
@@ -324,7 +353,7 @@ const EN: Copy = {
     ["New Zealand", "It has an agreement in force; confirm the conditions with the Electoral Census Office", "Apply for this election", "1 December 2026 – 15 January 2027"],
     ["Any other country", "No", "—", "—"],
   ],
-  whoNote: "Sources: INE (Electoral Census Office), Orden EHA/2264/2010 and the Electoral Census Office's resolution of 10 November 2022, checked on 10 November 2026.",
+  whoNote: "Sources: INE (Electoral Census Office), Orden EHA/2264/2010 and the Electoral Census Office's resolution of 10 November 2022, checked on 10 November 2026 (the INE's pages again on 1 December 2026).",
   euTitle: "EU citizens: one declaration, by 30 December 2026",
   eu: [
     "If you hold the nationality of another EU country, live in Spain and will be 18 or older on polling day, you can vote in the local elections of 23 May 2027. The INE asks for two things: that you are on the padrón of your town, and that you have told the Electoral Census Office (Oficina del Censo Electoral, OCE) that you want to vote in Spain. Its deadline for both is **30 December 2026**.",
@@ -359,8 +388,8 @@ const EN: Copy = {
     "How to apply, according to that resolution:",
   ],
   agreementWays: [
-    "**If the OCE writes to you:** write your NIE on the letter, sign it and post it to the OCE's office in your province. It needs no stamp. By 10 November 2026 the INE had not announced its mailing for 2027.",
-    `**Online:** on the ${a("INE e-office", U.agreementOnline)}, with Cl@ve, or with your NIE and the code (CTT) printed in the letter. On 10 November 2026 the e-office did not list this procedure yet; we will add the direct link when the INE opens it.`,
+    "**If the OCE writes to you:** write your NIE on the letter, sign it and post it to the OCE's office in your province. It needs no stamp. The INE says it is mailing these letters in late November or early December 2026 (its two pages give different dates); you do not need the letter to apply.",
+    `**Online:** in the ${a("INE e-office's application for agreement countries", U.agreementOnline)}, open from 1 December 2026 to 15 January 2027, with Cl@ve, or with your NIE and the code (CTT) printed in the letter.`,
     "**A letter with no code** means the OCE could check everything except that your residence permit is still valid. Sign it and post it with a photocopy of your valid TIE or a residence certificate from the police.",
     "**At your town hall, in person,** letter or no letter, if you believe you meet the conditions: show your TIE (foreigner's identity card) and hand in a photocopy. The town hall has the form.",
   ],
@@ -492,7 +521,7 @@ const ES: Copy = {
     title: "Vota el domingo 23 de mayo de 2027",
     text: "La Oficina del Censo Electoral envía a cada elector una tarjeta censal con su mesa y su colegio. El decreto de convocatoria, que fija el calendario oficial, aún no se ha publicado.",
   },
-  note: `Todo lo que hay en esta página sale de la Oficina del Censo Electoral (INE) y del BOE, leídos el 10 de noviembre de 2026. El decreto de convocatoria de las elecciones de 2027 aún no se ha publicado: las fechas que dependen de él van marcadas como «por confirmar». La página del INE para estas elecciones es ${a("esta", U.ine2027)}.`,
+  note: `Todo lo que hay en esta página sale de la Oficina del Censo Electoral (INE) y del BOE, leídos el 10 de noviembre de 2026; las páginas del INE se volvieron a leer el 1 de diciembre de 2026. El decreto de convocatoria de las elecciones de 2027 aún no se ha publicado: las fechas que dependen de él van marcadas como «por confirmar». La página del INE para estas elecciones es ${a("esta", U.ine2027)}.`,
   whoTitle: "Quién puede votar, de un vistazo",
   whoCaption: "Residentes extranjeros y elecciones municipales del 23 de mayo de 2027",
   whoHeaders: ["Nacionalidad", "¿Puedes votar?", "Qué debes hacer", "Plazo"],
@@ -504,7 +533,7 @@ const ES: Copy = {
     ["Nueva Zelanda", "Tiene acuerdo en vigor; confirma las condiciones en la Oficina del Censo Electoral", "Solicitar la inscripción para estas elecciones", "1 de diciembre de 2026 – 15 de enero de 2027"],
     ["Cualquier otro país", "No", "—", "—"],
   ],
-  whoNote: "Fuentes: INE (Oficina del Censo Electoral), Orden EHA/2264/2010 y Resolución de la Oficina del Censo Electoral de 10 de noviembre de 2022, consultadas el 10 de noviembre de 2026.",
+  whoNote: "Fuentes: INE (Oficina del Censo Electoral), Orden EHA/2264/2010 y Resolución de la Oficina del Censo Electoral de 10 de noviembre de 2022, consultadas el 10 de noviembre de 2026 (las del INE, de nuevo el 1 de diciembre de 2026).",
   euTitle: "Ciudadanos de la UE: una sola declaración, hasta el 30 de diciembre de 2026",
   eu: [
     "Si tienes la nacionalidad de otro país de la Unión Europea, vives en España y el día de la votación tienes 18 años o más, puedes votar en las municipales del 23 de mayo de 2027. El INE pide dos cosas: estar empadronado en tu municipio y haber manifestado a la Oficina del Censo Electoral (OCE) tu voluntad de votar en España. El plazo para las dos es el **30 de diciembre de 2026**.",
@@ -539,8 +568,8 @@ const ES: Copy = {
     "Cómo solicitarlo, según esa resolución:",
   ],
   agreementWays: [
-    "**Si la OCE te escribe:** anota tu NIE en la carta, fírmala y envíala por correo a la delegación provincial de la OCE. No necesita sello. A 10 de noviembre de 2026 el INE no había anunciado el envío para 2027.",
-    `**Por internet:** en la ${a("sede electrónica del INE", U.agreementOnline)}, con Cl@ve o con el NIE y la clave (CTT) impresa en la carta. A 10 de noviembre de 2026 la sede aún no mostraba este trámite; añadiremos el enlace directo cuando el INE lo abra.`,
+    "**Si la OCE te escribe:** anota tu NIE en la carta, fírmala y envíala por correo a la delegación provincial de la OCE. No necesita sello. El INE dice que envía estas cartas a finales de noviembre o principios de diciembre de 2026 (sus dos páginas dan fechas distintas); para solicitarlo no hace falta la carta.",
+    `**Por internet:** en el ${a("trámite de la sede electrónica del INE para los países con acuerdo", U.agreementOnline)}, abierto del 1 de diciembre de 2026 al 15 de enero de 2027, con Cl@ve o con el NIE y la clave (CTT) impresa en la carta.`,
     "**Una carta sin clave** quiere decir que la OCE ha podido comprobarlo todo menos la vigencia de tu permiso de residencia. Fírmala y envíala con una fotocopia de la TIE en vigor o un certificado de residencia de la Comisaría de Policía.",
     "**En tu ayuntamiento, en persona,** con carta o sin ella, si crees que cumples las condiciones: identifícate con la TIE y entrega una fotocopia. El impreso lo tiene el ayuntamiento.",
   ],
@@ -673,7 +702,7 @@ const CA: Copy = {
     title: "Vota el diumenge 23 de maig del 2027",
     text: "L'Oficina del Cens Electoral envia a cada elector una targeta censal amb la mesa i el col·legi. El decret de convocatòria, que fixa el calendari oficial, encara no s'ha publicat.",
   },
-  note: `Tot el que hi ha en aquesta pàgina surt de l'Oficina del Cens Electoral (INE) i del BOE, llegits el 10 de novembre de 2026. El decret de convocatòria de les eleccions del 2027 encara no s'ha publicat: les dates que en depenen van marcades com a «per confirmar». La pàgina de l'INE per a aquestes eleccions és ${a("aquesta", U.ine2027)}.`,
+  note: `Tot el que hi ha en aquesta pàgina surt de l'Oficina del Cens Electoral (INE) i del BOE, llegits el 10 de novembre de 2026; les pàgines de l'INE es van tornar a llegir l'1 de desembre de 2026. El decret de convocatòria de les eleccions del 2027 encara no s'ha publicat: les dates que en depenen van marcades com a «per confirmar». La pàgina de l'INE per a aquestes eleccions és ${a("aquesta", U.ine2027)}.`,
   whoTitle: "Qui pot votar, d'un cop d'ull",
   whoCaption: "Residents estrangers i eleccions municipals del 23 de maig del 2027",
   whoHeaders: ["Nacionalitat", "Pots votar?", "Què has de fer", "Termini"],
@@ -685,7 +714,7 @@ const CA: Copy = {
     ["Nova Zelanda", "Té acord en vigor; confirma les condicions a l'Oficina del Cens Electoral", "Sol·licitar la inscripció per a aquestes eleccions", "1 de desembre del 2026 – 15 de gener del 2027"],
     ["Qualsevol altre país", "No", "—", "—"],
   ],
-  whoNote: "Fonts: INE (Oficina del Cens Electoral), Ordre EHA/2264/2010 i Resolució de l'Oficina del Cens Electoral de 10 de novembre de 2022, consultades el 10 de novembre de 2026.",
+  whoNote: "Fonts: INE (Oficina del Cens Electoral), Ordre EHA/2264/2010 i Resolució de l'Oficina del Cens Electoral de 10 de novembre de 2022, consultades el 10 de novembre de 2026 (les de l'INE, de nou l'1 de desembre de 2026).",
   euTitle: "Ciutadans de la UE: una sola declaració, fins al 30 de desembre del 2026",
   eu: [
     "Si tens la nacionalitat d'un altre país de la Unió Europea, vius a Espanya i el dia de la votació tens 18 anys o més, pots votar a les municipals del 23 de maig del 2027. L'INE demana dues coses: estar empadronat al teu municipi i haver manifestat a l'Oficina del Cens Electoral (OCE) la voluntat de votar a Espanya. El termini per a totes dues és el **30 de desembre del 2026**.",
@@ -720,8 +749,8 @@ const CA: Copy = {
     "Com sol·licitar-ho, segons aquesta resolució:",
   ],
   agreementWays: [
-    "**Si l'OCE t'escriu:** anota el teu NIE a la carta, signa-la i envia-la per correu a la delegació provincial de l'OCE. No necessita segell. El 10 de novembre de 2026 l'INE no havia anunciat l'enviament per al 2027.",
-    `**Per internet:** a la ${a("seu electrònica de l'INE", U.agreementOnline)}, amb Cl@ve o amb el NIE i la clau (CTT) impresa a la carta. El 10 de novembre de 2026 la seu encara no mostrava aquest tràmit; hi afegirem l'enllaç directe quan l'INE l'obri.`,
+    "**Si l'OCE t'escriu:** anota el teu NIE a la carta, signa-la i envia-la per correu a la delegació provincial de l'OCE. No necessita segell. L'INE diu que envia aquestes cartes a finals de novembre o a principis de desembre del 2026 (les seves dues pàgines donen dates diferents); per sol·licitar-ho no cal la carta.",
+    `**Per internet:** al ${a("tràmit de la seu electrònica de l'INE per als països amb acord", U.agreementOnline)}, obert de l'1 de desembre del 2026 al 15 de gener del 2027, amb Cl@ve o amb el NIE i la clau (CTT) impresa a la carta.`,
     "**Una carta sense clau** vol dir que l'OCE ho ha pogut comprovar tot excepte la vigència del teu permís de residència. Signa-la i envia-la amb una fotocòpia de la TIE en vigor o un certificat de residència de la Comissaria de Policia.",
     "**Al teu ajuntament, en persona,** amb carta o sense, si creus que compleixes les condicions: identifica't amb la TIE i lliura'n una fotocòpia. L'imprès el té l'ajuntament.",
   ],

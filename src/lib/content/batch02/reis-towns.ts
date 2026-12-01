@@ -65,8 +65,22 @@ import type { B2Key } from "./shared";
  * 2025's). Girona's parade page is half updated ("Dimarts 5 de gener de
  * 2026 - 18 a 20 h", with "El dilluns 5 de gener" further down): not
  * printed until the council's page is consistent.
+ * 1 Dec 2026 (worker 20C; curl, browser UA): every `watch` page re-read, HTTP
+ * 200 except Santa Coloma and Viladecans (403 again) and Mollet (503 twice,
+ * 200 on the third try: still "Nadal i Reis 2025 / 2026"). No new 2027 time or
+ * route. New on council pages: Lloret de Mar (press note of 27 Nov presenting
+ * "les Festes de Nadal i Reis", 27 Nov-10 Jan: the Kings arrive at 17:45 at the
+ * Club Nàutic, reception at 19:30 in the plaça de la Vila; no parade start
+ * time) and Calella (news of 27 Nov: Campament Reial at the Parc Dalmau on 2, 3
+ * and 4 January), both as news2027. Unchanged: Granollers ("Dimarts 5 de gener,
+ * a les 17.30 h"), Vic, Terrassa's yearless page (18 h / 19.45 h / helicopter
+ * 16.45 h), Girona (still "Dimarts 5 de gener de 2026"), Figueres (still
+ * "dilluns 5 de gener (19 h)"), Olot ("Campament Reial del 2026"), Sant Boi
+ * (yearless), Vilanova (undated), Castelldefels ("PROGRAMA DE REIS 2027" link),
+ * Badalona, Rubí, L'Hospitalet, Cornellà, El Prat, Manresa, Montcada, Ripollet,
+ * Sitges and Sant Cugat (no Reis item).
  */
-export const REIS_TOWNS_AS_OF = "2026-11-27";
+export const REIS_TOWNS_AS_OF = "2026-12-01";
 
 /**
  * The re-read checkpoints: from each of these days on, REIS_TOWNS_AS_OF (and
@@ -687,6 +701,22 @@ export const REIS_TOWNS: readonly ReisTown[] = [
       read: "2026-11-25",
     },
     y2027: null,
+    // Press note of 27-11-2026 (read 1 Dec 2026), "Lloret de Mar presenta les Festes de Nadal i Reis, amb la pista de gel
+    // única a davant del mar i l'estrena d'un tobogan gegant" ("que se celebren del 27 de novembre al 10 de gener"): "Un
+    // dels moments més esperats arribarà el 5 de gener amb la tradicional Cavalcada dels Reis d'Orient. Ses Majestats
+    // arribaran a les 17.45h a la zona del Club Nàutic i, a les 19.30h tindrà lloc la recepció a la plaça de la Vila, amb
+    // el discurs reial, el lliurament del pa i la sal i la recollida de cartes." "Els dies 5, 6 i 7 de desembre, els
+    // Jardins de Santa Clotilde acolliran l'Escola Oficial de Patges". No start time or route for the parade itself.
+    news2027: {
+      published: "2026-11-27",
+      confirmsDate: true,
+      url: "https://www.lloret.cat/ca/ajuntament/comunicacio-i-publicacions/notes-de-premsa/lloret-de-mar-presenta-les-festes-de-nadal-i-reis-amb-la-pista-de-gel-unica-a-davant-del-mar-i-l2019estrena-d2019un-tobogan-gegant",
+      text: {
+        ca: "El 27 de novembre de 2026 l'Ajuntament ja va anunciar l'arribada: el 5 de gener de 2027 els Reis arriben a les 17:45 a la zona del Club Nàutic, i a les 19:30 hi ha la recepció a la plaça de la Vila, amb el discurs reial, el pa i la sal i la recollida de cartes. L'hora de sortida de la cavalcada no la diu.",
+        es: "El 27 de noviembre de 2026 el Ayuntamiento ya anunció la llegada: el 5 de enero de 2027 los Reyes llegan a las 17:45 a la zona del Club Nàutic, y a las 19:30 hay la recepción en la plaza de la Vila, con el discurso real, el pan y la sal y la recogida de cartas. La hora de salida de la cabalgata no la dice.",
+        en: "On 27 November 2026 the council already announced the arrival: on 5 January 2027 the Kings arrive at 17:45 near the Club Nàutic, and at 19:30 there is the reception in Plaça de la Vila, with the royal speech, the bread and salt and the collection of letters. It does not give the parade's start time.",
+      },
+    },
     startText: {
       ca: "Cap a les 18:30, en direcció al Museu del Mar (la nota no diu el punt de sortida)",
       es: "Hacia las 18:30, en dirección al Museu del Mar (la nota no dice el punto de salida)",
@@ -738,6 +768,19 @@ export const REIS_TOWNS: readonly ReisTown[] = [
       read: "2026-11-25",
     },
     y2027: null,
+    // Council news "Calella encén el Nadal i programa una norantena d'activitats per gaudir de les festes en família"
+    // ("Divendres, 27 de novembre de 2026"; read 1 Dec 2026): "Les activitats arrencaran aquest cap de setmana mateix i
+    // s'allargaran fins passat Reis"; "visitar el Campament Reial, que s'instal·larà al Parc Dalmau els dies 2, 3 i 4 de
+    // gener". No parade time or route.
+    news2027: {
+      published: "2026-11-27",
+      url: "https://www.calella.cat/actualitat/noticies/calella-encen-el-nadal-i-programa-una-norantena-dactivitats-per-gaudir-de-les-festes-en-familia.html",
+      text: {
+        ca: "Amb el programa de Nadal (27 de novembre de 2026), l'Ajuntament ja ha anunciat que el Campament Reial serà al parc Dalmau els dies 2, 3 i 4 de gener de 2027.",
+        es: "Con el programa de Navidad (27 de noviembre de 2026), el Ayuntamiento ya ha anunciado que el Campamento Real estará en el parque Dalmau los días 2, 3 y 4 de enero de 2027.",
+        en: "With its Christmas programme (27 November 2026), the council has already announced that the royal camp will be in the Parc Dalmau on 2, 3 and 4 January 2027.",
+      },
+    },
   },
   {
     key: "olot",
@@ -770,10 +813,10 @@ export const REIS_TOWNS_LEFT_OUT: readonly { name: string; watch: string; read: 
     // for "la cavalcada de reis del 5 de gener de 2026"). The 2025 edition's details are not printed as 2026's.
     name: "Santa Coloma de Gramenet",
     watch: "https://ajuntamentinforma.gramenet.cat/les-noticies/",
-    // Read 25 and 27 Nov 2026: www.gramenet.cat and ajuntamentinforma.gramenet.cat answer 403 (BunkerWeb) to a plain request:
+    // Read 25 and 27 Nov and 1 Dec 2026: www.gramenet.cat and ajuntamentinforma.gramenet.cat answer 403 (BunkerWeb) to a plain request:
     // nothing about the 2027 parade could be read. Not published yet as far as we can read; re-checked from the
     // REIS_REREAD_BY days.
-    read: "2026-11-27",
+    read: "2026-12-01",
     status: "could not be read (403): no 2027 parade details",
     reason: {
       ca: "Santa Coloma de Gramenet no hi és perquè la web de l'Ajuntament ja no conserva l'horari ni el recorregut del 2026.",
@@ -783,10 +826,10 @@ export const REIS_TOWNS_LEFT_OUT: readonly { name: string; watch: string; read: 
   },
   {
     // www.viladecans.cat answered every request (plain, browser user agent, translation and reader proxies)
-    // with a bot challenge, and has no archived copy. Search snippets are not a source.
+    // with a bot challenge, and has no archived copy. Search snippets are not a source. 1 Dec 2026: 403 again.
     name: "Viladecans",
     watch: "https://www.viladecans.cat/es/navidad-y-reyes",
-    read: "2026-11-27",
+    read: "2026-12-01",
     status: "bot challenge (403): could not be read",
     reason: {
       ca: "Viladecans tampoc, perquè la seva web no s'ha pogut consultar.",
@@ -799,8 +842,9 @@ export const REIS_TOWNS_LEFT_OUT: readonly { name: string; watch: string; read: 
     // but no year or weekday, and no dated council page of Dec 2025-Jan 2026 confirms it: it cannot be labelled 2026.
     name: "Vilanova i la Geltrú",
     watch: "https://www.vilanova.cat/cavalcada_de_reis",
-    read: "2026-11-27",
-    status: "undated page, no 2027 details: not published yet (read 27 Nov 2026)",
+    // 1 Dec 2026: the same undated page ("El dia 5 de gener, a les 18.30h surten del Castell").
+    read: "2026-12-01",
+    status: "undated page, no 2027 details: not published yet (read 1 Dec 2026)",
     reason: {
       ca: "I Vilanova i la Geltrú només publica una pàgina de la cavalcada sense data, de manera que no podem dir que sigui la del 2026.",
       es: "Y Vilanova i la Geltrú solo publica una página de la cabalgata sin fecha, así que no podemos decir que sea la de 2026.",

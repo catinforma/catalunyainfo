@@ -18,7 +18,7 @@ import { announcedSiteSentence } from "@/lib/programmatic/elections/results-nigh
 import type { PollOrg } from "./types";
 
 /** ISO date of the page's last editorial change (metadata, sitemap, JSON-LD). */
-export const POLLS_PAGE_UPDATED = "2026-11-18";
+export const POLLS_PAGE_UPDATED = "2026-12-01";
 
 export const LOREG_URL = "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672";
 export const LOREG_ART69_URL = "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672#a69";
@@ -60,6 +60,12 @@ export function dateLabel(iso: string, locale: Locale): string {
   if (locale === "en") return `${Number(day)} ${name} ${year}`;
   const of = locale === "ca" && /^[aeiou]/.test(name) ? "d'" : "de ";
   return `${Number(day)} ${of}${name} de ${year}`;
+}
+
+/** Catalan "el 18 de novembre de 2026", eliding before 1 and 11: "l'1 de desembre de 2026". */
+function elLabel(iso: string): string {
+  const day = Number(iso.slice(8, 10));
+  return `${day === 1 || day === 11 ? "l'" : "el "}${dateLabel(iso, "ca")}`;
 }
 
 /** "del 2 al 9 d'octubre de 2026" style span for fieldwork dates. */
@@ -147,7 +153,7 @@ export function pollsCopy(locale: Locale): PollsCopy {
         "Estimació de vot i escons del CIS i del CEO per a les generals del 29N a Catalunya, per províncies quan la font les dona, amb la fitxa tècnica de cada enquesta.",
       crumb: "Enquestes oficials del 29N",
       lead: "Les enquestes de les dues institucions públiques que en fan: el Centre d'Investigacions Sociològiques (CIS), del Govern d'Espanya, i el Centre d'Estudis d'Opinió (CEO), de la Generalitat. Aquí hi ha les seves estimacions de vot i d'escons al Congrés per a Catalunya i, quan les donen, per províncies, amb la fitxa tècnica de cada enquesta. Cap enquesta privada ni de mitjans.",
-      verified: (iso) => `Fonts consultades el ${dateLabel(iso, "ca")}`,
+      verified: (iso) => `Fonts consultades ${elLabel(iso)}`,
       ruleTitle: "Del 24 al 29 de novembre, sense xifres",
       rule: "La llei electoral prohibeix publicar, difondre o reproduir enquestes electorals els cinc dies anteriors a la votació. Del **dimarts 24 de novembre a les 00.00** al **diumenge 29 de novembre a les 21.00** (hora peninsular), quan tanquen els últims col·legis, els de les Canàries, aquesta pàgina no mostra cap xifra d'enquesta.",
       blackoutTitle: "Les enquestes tornen diumenge 29 de novembre a les 21.00",
@@ -182,7 +188,7 @@ export function pollsCopy(locale: Locale): PollsCopy {
       expectedTitle: "Pendents de publicar",
       expectedOn: (iso) => `Data anunciada: ${dateLabel(iso, "ca")}.`,
       expectedUnknown: "Sense data anunciada.",
-      checkedOn: (iso) => `Consultat el ${dateLabel(iso, "ca")}.`,
+      checkedOn: (iso) => `Consultat ${elLabel(iso)}.`,
       readTitle: "Com llegir una estimació",
       read: [
         "Una estimació no és un resultat. Cada institució parteix de les respostes d'una mostra i hi aplica el seu propi model per calcular el vot probable de cada candidatura; el mètode surt als seus informes. Per això el CIS i el CEO poden donar xifres diferents, i sovint les donen en forquilla.",
