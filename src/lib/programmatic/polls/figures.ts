@@ -49,10 +49,23 @@ import type { Poll } from "./types";
  *    vote intention. REO register (analisi.transparenciacatalunya.cat,
  *    m5mb-xt5e) newest entry REO 1172 (13 Nov). No 3rd BOP wave or CEO
  *    pre-electoral survey announced.
+ *
+ * Read on 1 Dec 2026, after polling day (worker 20C; curl, browser User-Agent):
+ *  - CIS: cis.es home, newest items "23 Nov 2026 Advance on study results 3587
+ *    'Barómetro de noviembre 2026'" and "23 Nov 2026 Advance on study results
+ *    3584 'Preelectoral elecciones generales 2026'. Micro-data file". 3587's
+ *    page ("Madrid, 23 noviembre 2026") links 3587_estimacion-pdf: a national
+ *    vote estimate only (Cataluña appears in a footnote, no Catalan figure),
+ *    so nothing from it here. 3584's figures below unchanged.
+ *  - CEO: "Darrers estudis" still lists Òmnibus 2026-2, Òmnibus 2026-1, BOP
+ *    2a onada 2026 and 1a onada; REO register (m5mb-xt5e, ordered by
+ *    data_d_alta_al_reo) newest entry REO 1172 "Òmnibus de la Generalitat de
+ *    Catalunya. 2026-2" (2026-11-13). No 3rd BOP wave and no CEO
+ *    pre-electoral survey came out before the 29 November vote.
  */
 
 /** ISO date the CIS and CEO catalogues were last read for this file. */
-export const POLLS_CHECKED_ON = "2026-11-18";
+export const POLLS_CHECKED_ON = "2026-12-01";
 
 const CEO_DOCS = "https://documents.dadesobertes.gencat.cat/ceo/docs";
 const CEO_LATEST = "https://web.gencat.cat/ca/generalitat/dades-indicadors/centre-estudis-opinio/darrers-estudis";
@@ -259,14 +272,15 @@ export const POLLS: readonly Poll[] = [
     // 18 Nov 2026: no date announced. 20 Nov 2026: re-read, still none ("Darrers estudis" lists Òmnibus 2026-2 and 2026-1,
     // BOP 2a and 1a onada; REO register newest entry REO 1172, Òmnibus 2026-2). 24 Nov 2026: "Darrers estudis" re-read,
     // the same four studies. The blackout (24 Nov 00:00 to 29 Nov 21:00) hides this page's figures and no poll may be
-    // published in it, so the next re-read is the day after polling day.
-    recheckBy: "2026-11-30",
+    // published in it, so the next re-read is the day after polling day. 1 Dec 2026: re-read, the same four studies,
+    // REO register newest entry still REO 1172 (13 Nov); no third wave announced. Next re-read 15 Dec.
+    recheckBy: "2026-12-15",
     note: {
       ca: "La fitxa tècnica del baròmetre preveu tres onades el 2026. El CEO no ha anunciat la data de la tercera. Els seus darrers estudis són dues enquestes Òmnibus (6 i 13 de novembre), que no pregunten la intenció de vot, i el registre d'estudis d'opinió no inclou cap enquesta preelectoral del CEO per al 29N.",
       es: "La ficha técnica del barómetro prevé tres oleadas en 2026. El CEO no ha anunciado la fecha de la tercera. Sus últimos estudios son dos encuestas Òmnibus (6 y 13 de noviembre), que no preguntan la intención de voto, y el registro de estudios de opinión no incluye ninguna encuesta preelectoral del CEO para el 29N.",
       en: "The barometer's technical sheet plans three waves in 2026. The CEO has not announced a date for the third. Its latest studies are two Òmnibus surveys (6 and 13 November), which do not ask about voting intention, and the register of opinion studies lists no CEO pre-electoral survey for 29 November.",
     },
     page: CEO_LATEST,
-    checkedOn: "2026-11-24",
+    checkedOn: "2026-12-01",
   },
 ];

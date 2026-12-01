@@ -87,8 +87,15 @@ import {
  * room newest item 26.11.2026 06:48 (bus diversions for the Allianz Jean Bouin race), no Christmas or New Year's Eve
  * notice; TMB's hours page unchanged ("31 December", "Continuous service throughout New Year's Eve"). So still no
  * 2026-27 venue, time or night service to print.
+ * 1 Dec 2026 (worker 20C, ci-edicio; curl, browser UA): press room tag "nadal-2026" newest item 27/11/2026
+ * ("Barcelona encén el Nadal 2026 amb un gran ritual col·lectiu al Passeig de Gràcia"), no "cap d'any" or
+ * "campanades" anywhere on it; barcelona.cat/nadal/ca now says "Divendres 4 de desembre podràs consultar totes les
+ * activitats d'aquest Nadal 2026 a Barcelona" (menu still "Nadal 2025"); its Cap d'Any page still "Espectacle de cap
+ * d'any 2025 ... de 23.50 h a 00.10 h"; TMB's press room newest item 01.12.2026 12:11 (Bonaplata awards), no
+ * Christmas or New Year's Eve notice; TMB's hours page unchanged ("31 December", "Continuous service throughout New
+ * Year's Eve"). Still nothing for 2026-27 to print; the full Christmas programme is due on 4 Dec.
  */
-export const NEW_YEAR_CHECKED = "2026-11-27";
+export const NEW_YEAR_CHECKED = "2026-12-01";
 
 /**
  * "Cap d'Any 2026: quin dia cau i és festiu?" (27 Nov 2026, FAQ). Read that day: the Generalitat's 2026 calendar

@@ -412,10 +412,17 @@ test("llms.txt names the weekend zones, town election pages and tomorrow's PVPC 
 
 /**
  * The polls line names the 29 November 2026 general election and the LOREG art. 69.7 ban on publishing polls (src/lib/seo/llms.ts,
- * `topLandingTools`). It is true until the election: after 30 Nov 2026 re-read what the polls page says and reword the line
- * (and the name), then move this date.
+ * `topLandingTools`). 1 Dec 2026: reworded after polling day (pre-election polls, the ban in the past tense). It holds while the
+ * page keeps the pre-election figures: re-read the polls page by 15 Dec 2026 (the CEO's pending third wave, figures.ts) and
+ * reword the line again if the page has changed, then move this date.
  */
 test("date guard: the polls line in llms.txt is re-read after the 29 November 2026 election", () => {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
-  assert.ok(today <= "2026-11-30", `${today}: re-read the polls page and reword its llms.txt line (29 November election, LOREG art. 69.7)`);
+  assert.ok(today <= "2026-12-15", `${today}: re-read the polls page and reword its llms.txt line (29 November election, LOREG art. 69.7)`);
+  const line = buildLlmsTxt(ORIGIN, "CatalunyaInfo", {}).split("\n").find((l) => l.includes("spain-general-election-polls-catalonia"));
+  assert.ok(line, "the polls line is in llms.txt");
+  assert.match(line, /pre-election polls/);
+  assert.match(line, /published before the 29 November 2026 vote/);
+  assert.match(line, /ban on publishing polls ran from 24 to 29 November/);
+  assert.doesNotMatch(line, /the page shows no figures/);
 });

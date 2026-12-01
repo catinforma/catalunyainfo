@@ -261,9 +261,12 @@ function topLandingTools(): LiveTool[] {
     });
   }
   out.push({
-    name: "Official polls for Spain's 29 November general election in Catalonia (CIS and CEO)",
+    // 1 Dec 2026 (20C): reworded after polling day. The page (re-read live that day) shows the CEO's BOP 2nd wave and
+    // the CIS pre-electoral 3584 again, sources checked 1 Dec; neither body published another Catalan estimate before
+    // the vote, and the LOREG art. 69.7 ban ran from 24 to 29 November.
+    name: "Official pre-election polls for Spain's 29 November 2026 general election in Catalonia (CIS and CEO)",
     hubs: pollsTranslations(),
-    description: "the vote and Congress seat estimates for Catalonia from the two public pollsters, the CIS and the CEO, with each poll's technical sheet and no private or media polls; during the legal ban on publishing polls around polling day (LOREG art. 69.7) the page shows no figures.",
+    description: "the last vote and Congress seat estimates for Catalonia that the two public pollsters, the CIS and the CEO, published before the 29 November 2026 vote, with each poll's technical sheet and no private or media polls; the LOREG art. 69.7 ban on publishing polls ran from 24 to 29 November.",
   });
   const towns = municipalitiesFor("ca");
   for (const slug of ELECTION_TOWNS_LISTED) {
