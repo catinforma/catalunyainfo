@@ -16,8 +16,13 @@ test("season status: the reading date and the count of top-band zones, from cond
     const line = seasonStatus(locale, "2026-11-21", ZONE_READINGS);
     assert.ok(line, locale);
     assert.match(line!, /21 (de novembre de|de noviembre de|November) 2026/, locale);
-    assert.ok(line!.includes(`${n} ${locale === "en" ? "of the" : locale === "es" ? "de las" : "de les"} ${ZONE_READINGS.length}`), `${locale}: ${n} of ${ZONE_READINGS.length}`);
-    assert.match(line!, /Bonaigua/);
+    // 1 Dec 2026: with no zone in the top bands the line says so ("ja no situa cap…"), never "0 de les 8".
+    if (n > 0) {
+      assert.ok(line!.includes(`${n} ${locale === "en" ? "of the" : locale === "es" ? "de las" : "de les"} ${ZONE_READINGS.length}`), `${locale}: ${n} of ${ZONE_READINGS.length}`);
+      assert.match(line!, /Bonaigua/);
+    } else {
+      assert.match(line!, /ja no situa cap de les|ya no sitúa ninguna|no longer puts any|none of the/i, locale);
+    }
     // Never a claim the rainfall cannot support.
     assert.doesNotMatch(line!, /no hi ha bolets|no hay setas|no mushrooms|s'ha acabat|ha terminado|is over/i);
   }

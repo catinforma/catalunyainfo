@@ -60,7 +60,7 @@ const DESCRIPTION_BUDGET = 155;
 const SHORT_NAME: Record<string, Record<Locale, string>> = {
   pirineu: { ca: "Pirineu", es: "Pirineo", en: "the Pyrenees" },
 };
-const shortName = (id: string, locale: Locale) => SHORT_NAME[id]?.[locale] ?? (zoneName(id, locale).split(" / ")[0] ?? id);
+export const shortName = (id: string, locale: Locale) => SHORT_NAME[id]?.[locale] ?? (zoneName(id, locale).split(" / ")[0] ?? id);
 
 /**
  * The search description, rebuilt from the latest reading on every refresh:

@@ -109,11 +109,13 @@ for (const locale of LOCALES) {
    * that dated answer. Nothing in it may claim mushrooms are there.
    */
   test(`${locale}: the description and the lead carry the reading date and the wettest zone`, async () => {
-    const { liveDescription, ranked, readDay } = await import("../src/lib/content/mushrooms/live-summary.ts");
+    const { liveDescription, ranked, readDay, shortName } = await import("../src/lib/content/mushrooms/live-summary.ts");
     const description = liveDescription(locale);
     assert.ok(description.length <= 155, `${description.length}: ${description}`);
     assert.ok(description.includes(readDay(locale)), "no reading date in the description");
-    const first = ZONES.find((zone) => zone.id === ranked()[0]!.id)!.name[locale].split(" / ")[0]!;
+    // 1 Dec 2026: the snippet names a zone by its short name ("Pirineu" for the four-comarca Pyrenees zone, not its first comarca).
+    void ZONES;
+    const first = shortName(ranked()[0]!.id, locale);
     assert.ok(description.includes(first), `the wettest zone (${first}) is not named`);
     assert.doesNotMatch(description, /hi ha bolets|hay setas|there are mushrooms/i);
     const lead = buildBody(locale)[0] as { type: string; lead?: boolean; text?: string };
