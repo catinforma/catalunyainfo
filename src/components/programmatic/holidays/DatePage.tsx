@@ -11,7 +11,7 @@ import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { dateCalculatorLine } from "@/lib/engagement/calculator-line";
 import { dateOnward } from "@/lib/engagement/continue-templates";
 import { dateElectionLine } from "@/lib/engagement/election-line";
-import { holidayDateNextStep } from "@/lib/engagement/next-step";
+import { dateNextPath, nextDatePage, previousDatePage } from "@/lib/engagement/next-path";
 import { getMessages } from "@/lib/i18n";
 import { DATE_UI, dateQuestion } from "@/lib/programmatic/holidays/copy";
 import { dateContent } from "@/lib/programmatic/holidays/dates";
@@ -30,6 +30,13 @@ import { DateQuestions, GuideLinks, Sources, type SourceKey } from "./parts";
 
 /** The question before the link to the Spain-wide day page. */
 const REST_OF_SPAIN: Record<DateLocale, string> = { ca: "I a la resta d'Espanya?", es: "¿Y en el resto de España?", en: "And in the rest of Spain?" };
+
+/** Day to day (plan 9.2, 1 Dec 2026): the date pages before and after this one, in date order. */
+const DAY_TO_DAY: Record<DateLocale, { label: string; prev: string; next: string }> = {
+  ca: { label: "Data anterior i següent", prev: "Data anterior", next: "Data següent" },
+  es: { label: "Fecha anterior y siguiente", prev: "Fecha anterior", next: "Fecha siguiente" },
+  en: { label: "Previous and next date", prev: "Previous date", next: "Next date" },
+};
 
 /** The lead-in before the link from a 2027 date page to the same day in 2026. */
 const SAME_DAY_2026: Record<DateLocale, string> = { ca: "Busques el 2026?", es: "¿Buscas el de 2026?", en: "Looking for 2026?" };
@@ -64,7 +71,9 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
   const twin2027 = sameDayIn2027(iso);
   const sameDay2027 = twin2027 && !isLowDemandPath(datePath(locale, twin2027)) ? twin2027 : null;
   // The next-step box below, for the calculator line (which never repeats a link the box has).
-  const step = holidayDateNextStep(iso, locale, datePath(locale, iso), todayInCatalonia());
+  // 1 Dec 2026 (plan 9.1, lib/engagement/next-path.ts): the rebuilt box, the December bridge or the next date page, a
+  // strike that day or the shops, the working-days calculator, the electricity price.
+  const step = dateNextPath(iso, locale, datePath(locale, iso), todayInCatalonia());
   const sources: SourceKey[] = tranche4
     ? ["regional2027", "boe2027", "shopsOrder2027", "retailLaw", "school"]
     : year === "2026"
@@ -146,8 +155,8 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
             </p>
           ) : null}
 
-          {/* The next useful step (lib/engagement/next-step.ts): the December bridge or the 2027 bridges, and the 2027 leave planner. */}
-          <NextStep step={holidayDateNextStep(iso, locale, datePath(locale, iso), todayInCatalonia())} locale={locale} />
+          {/* The next useful step, rebuilt (lib/engagement/next-path.ts, 1 Dec 2026). */}
+          <NextStep step={step} locale={locale} />
           {/* 29N election line (lib/engagement/election-line.ts): the 27 Nov-8 Dec 2026 date pages, to 7 Dec. */}
           <ElectionLine line={dateElectionLine(iso, locale)} className="my-6" />
 
@@ -205,6 +214,8 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
 
         <section className="mt-12" aria-labelledby="ci-hol-other-dates">
           <h2 id="ci-hol-other-dates">{ui.otherDates}</h2>
+          {/* Day to day (plan 9.2, 1 Dec 2026): the indexable date pages just before and after this one. */}
+          <DayToDay iso={iso} locale={locale} />
           {/* By year, this page's year first: the dates next to it are the first links. */}
           <DateQuestions locale={locale} first={year} exclude={iso} />
           <p className="mt-4">
@@ -224,5 +235,29 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
         <ShareBar locale={locale} path={crumbPath(dateCrumbs(iso, locale))} title={dateQuestion(iso, locale)} contentType="holidays_date" variant="full" />
       </div>
     </article>
+  );
+}
+
+function DayToDay({ iso, locale }: { iso: DatePageIso; locale: DateLocale }) {
+  const today = todayInCatalonia();
+  const prev = previousDatePage(iso, locale, today);
+  const next = nextDatePage(iso, locale, today);
+  if (!prev && !next) return null;
+  const t = DAY_TO_DAY[locale];
+  return (
+    <nav aria-label={t.label} className="ci-day-to-day mt-4">
+      <ul>
+        {prev ? (
+          <li>
+            <span className="ci-day-to-day-dir">← {t.prev}</span> <Link href={datePath(locale, prev)}>{dateQuestion(prev, locale)}</Link>
+          </li>
+        ) : null}
+        {next ? (
+          <li>
+            <span className="ci-day-to-day-dir">{t.next} →</span> <Link href={datePath(locale, next)}>{dateQuestion(next, locale)}</Link>
+          </li>
+        ) : null}
+      </ul>
+    </nav>
   );
 }

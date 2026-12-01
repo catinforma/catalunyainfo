@@ -9,7 +9,7 @@ import { continueReading, seasonalCandidates, type ContinueReading } from "../sr
 import { dateOnward, dateOnwardExclude, pathsIn, townFamilyOnward, townGuideKeys, townHubHrefs, townOnward, townOnwardExclude } from "../src/lib/engagement/continue-templates.ts";
 import { christmasNextStep, electionTownNextStep } from "../src/lib/engagement/next-step.ts";
 import { pathOnly } from "../src/lib/engagement/next-step-core.ts";
-import { townNextStep } from "../src/lib/engagement/next-step-towns.ts";
+import { townNextPath } from "../src/lib/engagement/next-path.ts";
 import { returnStepForElectionTown } from "../src/lib/engagement/return-step.ts";
 import { townHub } from "../src/lib/engagement/town-hub.ts";
 import { LOCALES, type Locale } from "../src/lib/i18n/config.ts";
@@ -93,7 +93,7 @@ test("holiday town pages (ca/es, every town; en, the selection): one seasonal li
         const input = {
           slug: m.slug,
           locale,
-          step: townNextStep(m.slug, name, locale, self, today),
+          step: townNextPath(m, name, locale, self, today),
           hub: townHub(m.slug, locale, "holidays", today),
           guides: townGuideKeys(m.slug),
           faqLinks: municipalityFaq(m, locale, nextYearFor(m.slug), today).map((item) => item.link?.href),
@@ -114,7 +114,7 @@ test("holiday town pages (ca/es, every town; en, the selection): one seasonal li
     const input = {
       slug: m.slug,
       locale: "en" as const,
-      step: townNextStep(m.slug, enName(m), "en", self),
+      step: townNextPath(m, enName(m), "en", self, checked),
       hub: townHub(m.slug, "en", "holidays", checked),
       guides: ["holidayToday", "workCalendar", "localHolidays", "shops", "metroHours", "strikes", "decemberBridge", "school"] as const,
     };
@@ -190,14 +190,14 @@ test("wiring: each template renders the box from the same calls its other boxes 
   const date = read("src/components/programmatic/holidays/DatePage.tsx");
   assert.match(date, /<ContinueReading data=\{dateOnward\(iso, locale, todayInCatalonia\(\)\)\} locale=\{locale\}[^>]*\/>\s*<\/div>\s*<section className="mt-12" aria-labelledby="ci-hol-other-dates">/);
   const muni = read("src/components/programmatic/holidays/MunicipalityPage.tsx");
-  assert.match(muni, /step: townNextStep\(m\.slug, name, locale, crumbPath\(crumbs\), todayInCatalonia\(\)\),\s*hub: townHub\(m\.slug, locale, "holidays", todayInCatalonia\(\)\),\s*guides: townGuideKeys\(m\.slug\),/);
+  assert.match(muni, /const step = townNextPath\(m, name, locale, crumbPath\(crumbs\), todayInCatalonia\(\)\);[^]*?step,\s*hub: townHub\(m\.slug, locale, "holidays", todayInCatalonia\(\)\),\s*guides: townGuideKeys\(m\.slug\),/);
   // The page's guides list is the list townGuideKeys returns.
   const listed = /<GuideLinks\s+keys=\{\[([^\n]*)\]\}/.exec(muni)![1]!;
   const lib = /export function townGuideKeys\(slug: string\): GuideKey\[\] \{\s*return \[([^\n]*)\];/.exec(read("src/lib/engagement/continue-templates.ts"))![1]!;
   assert.equal(listed.replace(/m\.slug/g, "slug"), lib);
   assert.match(muni, /<TownHub hub=\{townHub\(m\.slug, locale, "holidays", todayInCatalonia\(\)\)\} \/>\s*\{\/\*[^*]*\*\/\}\s*<ContinueReading data=\{onward\}/);
   const en = read("src/components/programmatic/holidays/EnglishTownPage.tsx");
-  assert.match(en, /step: townNextStep\(m\.slug, name, "en", crumbPath\(englishTownCrumbs\(m\)\)\),\s*hub: townHub\(m\.slug, "en", "holidays", familyLastChecked\(\)\),\s*guides,/);
+  assert.match(en, /const step = townNextPath\(m, name, "en", crumbPath\(englishTownCrumbs\(m\)\), familyLastChecked\(\)\);[^]*?step,\s*hub: townHub\(m\.slug, "en", "holidays", familyLastChecked\(\)\),\s*guides,/);
   assert.match(en, /<TownHub hub=\{townHub\(m\.slug, "en", "holidays", familyLastChecked\(\)\)\} \/>\s*\{\/\*[^*]*\*\/\}\s*<ContinueReading data=\{onward\}/);
   const fair = read("src/components/programmatic/christmas-fairs/TownPage.tsx");
   assert.match(fair, /steps: \[christmasNextStep\(locale, crumbPath\(townCrumbs\(town, locale\)\), checked, \{ barcelona: town\.ine === BARCELONA_INE \}\)\],\s*hub: townHub\(town\.slug, locale, "fair", checked\),\s*links: \[\.\.\.guides, \.\.\.sameWeekendLinks, \.\.\.nearby, \{ href: fairsHubPath\(locale\) \}\],/);

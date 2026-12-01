@@ -32,8 +32,8 @@ test("first screen order: es answers today/tomorrow, then the table, then the le
 test("the town page renders its first screen from firstScreenOrder, before the next step and the live box", () => {
   const page = read("src/components/programmatic/holidays/MunicipalityPage.tsx");
   // One loop over the parts, in the order the module gives, then the next step, then #avui.
-  assert.match(page, /\{firstScreenOrder\(locale\)\.map\(\(part\) =>[^]*?<NextStep step=\{townNextStep\([^]*?<h2 id="avui">/);
-  const loop = page.slice(page.indexOf("{firstScreenOrder(locale).map("), page.indexOf("<NextStep step={townNextStep("));
+  assert.match(page, /\{firstScreenOrder\(locale\)\.map\(\(part\) =>[^]*?<NextStep step=\{step\}[^]*?<h2 id="avui">/);
+  const loop = page.slice(page.indexOf("{firstScreenOrder(locale).map("), page.indexOf("<NextStep step={step}"));
   // Each part's markup: the answer paragraph, the table (past rows collapsed where split), the lead.
   assert.match(loop, /part === "answer"[^]*?className="ci-lead ci-town-answer"/);
   assert.match(loop, /part === "table"[^]*?<h2 id="festius-2026"[^]*?<details className="ci-past-holidays">/);
@@ -41,7 +41,7 @@ test("the town page renders its first screen from firstScreenOrder, before the n
   // The answer is plain server HTML: no client box, no data-nosnippet.
   assert.doesNotMatch(loop, /data-nosnippet|HolidayStatus/);
   // The live box still follows (it answers with the reader's own clock).
-  assert.ok(page.indexOf("<HolidayStatus") > page.indexOf("<NextStep step={townNextStep("));
+  assert.ok(page.indexOf("<HolidayStatus") > page.indexOf("<NextStep step={step}"));
 });
 
 test("English town pages keep the table first (too little data at the 19 Nov review)", () => {
