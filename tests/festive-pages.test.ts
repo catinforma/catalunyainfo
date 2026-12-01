@@ -480,3 +480,19 @@ test("the shop rule matches Llei 18/2017: closed on 25 and 26 December and 1 and
   };
   for (const locale of LOCALES) assert.match(text(CHRISTMAS_BARCELONA.editions[locale].blocks), phrase[locale], locale);
 });
+
+test("Christmas in Barcelona lead: future tense before the switch-on, past tense from 27 Nov (PLA 3.4, 1 Dec 2026)", () => {
+  const facts: Announcements = { ...NONE, lightsSwitchOn: { ...GOOD, km: 140 } };
+  const before = new Date("2026-11-26T17:00:00+01:00");
+  const after = new Date("2026-11-27T00:00:00+01:00");
+  const future: Record<string, RegExp> = { ca: /Barcelona encén els llums de Nadal/, es: /Barcelona enciende las luces de Navidad/, en: /Barcelona switches on its Christmas lights/ };
+  const pastRe: Record<string, RegExp> = { ca: /^\*\*Barcelona va encendre els llums de Nadal el dijous 26 de novembre de 2026/, es: /^\*\*Barcelona encendió las luces de Navidad el jueves 26 de noviembre de 2026/, en: /^\*\*Barcelona switched on its Christmas lights on Thursday 26 November 2026/ };
+  const stale = /encén|enciende|switches on|hi haurà|habrá|there will be|segons ha anunciat|según ha anunciado|has announced/;
+  for (const locale of LOCALES) {
+    assert.match(lightsLead(locale, facts, before), future[locale]!, `${locale} before`);
+    const lead = lightsLead(locale, facts, after);
+    assert.match(lead, pastRe[locale]!, `${locale} after: ${lead}`);
+    assert.doesNotMatch(lead, stale, `${locale} after: ${lead}`);
+    assert.ok(lead.includes("140 km"), `${locale}: km kept`);
+  }
+});
