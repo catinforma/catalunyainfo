@@ -289,3 +289,16 @@ export function searchedCitiesOf(region: Region): City[] {
   if (!slugs) return citiesOf(region).slice(0, 4);
   return slugs.map((s) => cityBySlug(region, s)).filter((x): x is City => x !== null);
 }
+
+/**
+ * The cities of the line under the community's calendar (1 Dec 2026, plan
+ * items 1.3-1.4): the community's most populous city first when the searched
+ * list leaves it out ("calendario laboral madrid 2027" sits at position 36
+ * while the Madrid towns rank 5-10; the capital's page was not on the line),
+ * then the searched ones.
+ */
+export function lineCitiesOf(region: Region): City[] {
+  const searched = searchedCitiesOf(region);
+  const largest = citiesOf(region)[0];
+  return largest && !searched.some((x) => x.slug === largest.slug) ? [largest, ...searched] : searched;
+}

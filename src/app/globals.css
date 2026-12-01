@@ -715,6 +715,114 @@
     line-height: 1.3;
   }
 
+  /* Spain 2027 city and community pages: the year month by month, printable (YearGrid, 1 Dec 2026). */
+  .ci-year-grid .ci-year-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0.5rem 0 1rem;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+  .ci-year-grid .ci-year-legend li {
+    margin: 0;
+  }
+  .ci-year-swatch {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 2px;
+    vertical-align: -0.1rem;
+    border: 1px solid var(--color-rule-strong);
+  }
+  .ci-year-months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem 1.25rem;
+  }
+  .ci-month {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.82rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .ci-month caption {
+    text-align: left;
+    font-weight: 600;
+    padding-bottom: 0.25rem;
+  }
+  .ci-month caption small {
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+  .ci-month th {
+    font-weight: 500;
+    font-size: 0.72rem;
+    color: var(--color-muted);
+    padding: 0.1rem 0;
+  }
+  .ci-month abbr {
+    text-decoration: none;
+  }
+  .ci-month td {
+    padding: 0.2rem 0;
+    border: 1px solid transparent;
+  }
+  .ci-month td.is-weekend {
+    color: var(--color-muted);
+    background: var(--color-surface-sunk);
+  }
+  .ci-month td.is-boe,
+  .ci-year-swatch.is-boe {
+    background: var(--color-sea-wash);
+    border-color: var(--color-sea);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .ci-month td.is-island,
+  .ci-year-swatch.is-island {
+    background: var(--color-moss-wash);
+    border-color: var(--color-moss);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .ci-month td.is-local,
+  .ci-year-swatch.is-local {
+    background: var(--color-contour-wash);
+    border-color: var(--color-contour);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .ci-month td.is-council,
+  .ci-year-swatch.is-council {
+    background: var(--color-amber-wash);
+    border: 1px dashed var(--color-amber);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .ci-year-grid-from {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+  }
+  .ci-print-button {
+    min-height: 2.5rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--color-sea);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-sea-deep);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ci-print-button:hover,
+  .ci-print-button:focus-visible {
+    background: var(--color-sea-wash);
+  }
+
   /* Town and city holiday pages: subscribe to the .ics feed (CalendarSubscribe). */
   .ci-subscribe {
     margin: 1.25rem 0;
@@ -2934,4 +3042,47 @@
 .ci-footer nav li > a:hover,
 .ci-footer nav li > a:focus-visible {
   text-decoration-line: underline;
+}
+
+/* Print (1 Dec 2026, YearGrid): no site chrome, ads, share or embed tools on paper;
+   "Imprimir el calendario" (html[data-print="grid"]) keeps only the month-by-month grid. */
+@media print {
+  .ci-header,
+  .ci-footer,
+  .ci-ad,
+  .ci-print-button,
+  .ci-subscribe,
+  .ci-embed-box,
+  nav[aria-label] {
+    display: none !important;
+  }
+  .ci-month td.is-weekend,
+  .ci-month td.is-boe,
+  .ci-month td.is-island,
+  .ci-month td.is-local,
+  .ci-month td.is-council,
+  .ci-year-swatch {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .ci-month {
+    break-inside: avoid;
+  }
+  html[data-print="grid"] body * {
+    visibility: hidden;
+  }
+  html[data-print="grid"] [data-print-area],
+  html[data-print="grid"] [data-print-area] * {
+    visibility: visible;
+  }
+  html[data-print="grid"] [data-print-area] {
+    position: absolute;
+    inset: 0 0 auto 0;
+    margin: 0;
+    padding: 0 0.5cm;
+  }
+  html[data-print="grid"] .ci-year-months {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4cm 0.6cm;
+  }
 }

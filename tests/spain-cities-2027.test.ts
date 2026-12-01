@@ -186,8 +186,9 @@ test("rows: a sample transcribed by hand from each bulletin", () => {
   assert.equal(sakamoto("2027-07-31"), 6);
   // Pending communities: the 2026 days, from the 2026 lists.
   const days26 = (slug: string) => CITIES.find((c) => c.slug === slug)!.local2026!.days.map((d) => d.date);
-  assert.deepEqual(days26("madrid"), ["2026-05-15", "2026-11-09"]);
-  assert.deepEqual(days26("toledo"), ["2026-01-23", "2026-11-26"]);
+  assert.deepEqual(days26("getafe"), ["2026-05-14", "2026-05-25"]);
+  // Madrid and Toledo: the council's own act since 1 Dec 2026 (spain-2027-laboral-1dec.test.ts), no 2026 days.
+  for (const slug of ["madrid", "toledo"]) assert.equal(CITIES.find((c) => c.slug === slug)!.status2027, "council", slug);
   assert.deepEqual(days26("pamplona"), ["2026-11-30", "2026-12-03"]);
   // Navarra's 3 December 2027 is already fixed for every municipality: Pamplona's page counts it.
   const pamplona = CITIES.find((c) => c.slug === "pamplona")!;
@@ -262,7 +263,7 @@ test("intros: each city's own facts, no two alike; pending cities say so plainly
     if (c.status2027 === "published") {
       assert.ok(lead.includes(c.local2027!.source.ref), `${c.slug}: the bulletin`);
     } else if (c.status2027 === "council") {
-      assert.ok(lead.includes("Las aprobó el Pleno del Ayuntamiento") && lead.includes("falta que las publique"), `${c.slug}: the act, pending the bulletin`);
+      assert.ok(/Las aprobó (el Pleno del Ayuntamiento|la Junta de Gobierno Local)/.test(lead) && lead.includes("falta que las publique"), `${c.slug}: the act, pending the bulletin`);
     } else {
       assert.ok(lead.startsWith(`Las fiestas locales de 2027 de ${c.name} aún no se han publicado`), lead);
       assert.ok(pendingLine(c).includes("En 2026 fueron"), c.slug);

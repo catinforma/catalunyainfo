@@ -258,19 +258,19 @@
    "files": 12
   },
   "spain-2027": {
-   "date": "2026-12-01T14:09:47.000Z",
-   "fingerprint": "v1:339e422b38d14dd6bbdd791a65712e3b",
-   "files": 32
+   "date": "2026-12-01T14:34:48.238Z",
+   "fingerprint": "v1:27e74c6801bb96135740d419d93611e5",
+   "files": 37
   },
   "spain-2027-days": {
-   "date": "2026-11-29T00:30:10.000Z",
-   "fingerprint": "v1:7039a93b388723fd9751de06ed04da7b",
+   "date": "2026-12-01T14:34:48.238Z",
+   "fingerprint": "v1:203b4b8338305530f77d29cab99fd5db",
    "files": 24
   },
   "spain-2027-editions": {
-   "date": "2026-12-01T14:09:47.000Z",
-   "fingerprint": "v1:23b0670535e6b4672d8ae6ea4e8a24f7",
-   "files": 40
+   "date": "2026-12-01T14:34:48.238Z",
+   "fingerprint": "v1:fee44f38c71d4e07f0c2c58c795a037f",
+   "files": 44
   },
   "today": {
    "date": "2026-11-28T14:46:50.000Z",

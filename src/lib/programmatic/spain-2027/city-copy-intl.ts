@@ -113,7 +113,7 @@ export function areaNameIntl(place: string, locale: Edition): string {
 }
 
 /** The province in the page's language: "Sevilla" → "Seville", "Alicante" → "Alacant". */
-function provinceName(c: City, locale: Edition): string {
+export function provinceName(c: Pick<City, "province">, locale: Edition): string {
   return editionCityName({ name: placeName(c.province, locale) }, locale);
 }
 

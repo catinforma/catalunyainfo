@@ -15,7 +15,9 @@ import { esName } from "@/lib/programmatic/holidays/names";
 import { hubPath, municipalityPath } from "@/lib/programmatic/holidays/paths";
 import { dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { REGIONS } from "@/lib/programmatic/holidays/boe-2027";
-import { citiesOf, searchedCitiesOf } from "@/lib/programmatic/spain-2027/cities";
+import { citiesOf, lineCitiesOf } from "@/lib/programmatic/spain-2027/cities";
+import { communityGridDays } from "@/lib/programmatic/spain-2027/year-grid";
+import { communityGridCopy } from "@/lib/programmatic/spain-2027/year-grid-copy";
 import { CATALAN_CITIES } from "@/lib/programmatic/spain-2027/cities-data";
 import { cityListLine } from "@/lib/programmatic/spain-2027/city-copy";
 import {
@@ -67,6 +69,7 @@ import { BOE_REF, SOURCES, SOURCES_READ_ON, latestReading, type OfficialText } f
 
 import { DayDateLink, SpainDayIndex } from "./days";
 import { DecemberBridgeLine } from "./DecemberBridgeLine";
+import { YEAR_GRID_ID, YearGrid } from "./YearGrid";
 
 /** The Spain-wide 2027 pages (Spanish only), all server-rendered from the BOE table and `sources.ts`. */
 
@@ -201,7 +204,7 @@ function CityList({ c }: { c: CommunityNames }) {
  * sits further down the page.
  */
 function SearchedCities({ c }: { c: CommunityNames }) {
-  const cities = searchedCitiesOf(c.region);
+  const cities = lineCitiesOf(c.region);
   if (cities.length === 0) return null;
   const all = citiesOf(c.region).length;
   return (
@@ -210,7 +213,8 @@ function SearchedCities({ c }: { c: CommunityNames }) {
       {cities.map((x, i) => (
         <span key={x.slug}>
           {i > 0 ? " · " : ""}
-          <Link href={cityPath(x)}>{x.name}</Link> <small className="text-[var(--color-muted)]">({cityListLine(x)})</small>
+          {/* "Madrid capital": the city where it shares the community's name (1 Dec 2026). */}
+          <Link href={cityPath(x)}>{x.name === c.short ? `${x.name} capital` : x.name}</Link> <small className="text-[var(--color-muted)]">({cityListLine(x)})</small>
         </span>
       ))}
       {all > cities.length ? (
@@ -300,6 +304,7 @@ export function CommunityPage({ c }: { c: CommunityNames }) {
   const faq = communityFaq(c);
   const decree = s.decree;
   const moved = new Map(decree.status === "published" ? decree.moves.map((m) => [m.date, m.replaces] as const) : []);
+  const grid = communityGridCopy(c.region, "es");
 
   return (
     <article>
@@ -343,6 +348,10 @@ export function CommunityPage({ c }: { c: CommunityNames }) {
           </div>
           {weekend ? <p>{weekend}</p> : null}
           <SearchedCities c={c} />
+          {/* The month-by-month grid further down, printable (1 Dec 2026, plan item 1.7). */}
+          <p>
+            <a href={`#${YEAR_GRID_ID.es}`}>{grid.link}</a>
+          </p>
           {s.boeNote ? (
             <div role="note" className="ci-callout ci-callout-official">
               <p>
@@ -518,6 +527,8 @@ export function CommunityPage({ c }: { c: CommunityNames }) {
           ) : null}
 
           <CityList c={c} />
+
+          <YearGrid days={communityGridDays(c.region)} locale="es" heading={grid.heading} intro={grid.intro} path={communityPath(c)} workingDays={grid.workingDays} />
 
           <h2 id="fuente">Fuente y comprobación</h2>
           <p>

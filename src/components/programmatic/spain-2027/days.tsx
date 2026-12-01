@@ -258,6 +258,16 @@ export function DayDateLink({ iso, children, locale = "es" }: { iso: string; chi
 }
 
 /**
+ * A date linked to its day page only where Google keeps that page (1 Dec
+ * 2026, plan item 1.6): in Spanish every day page; in ca and en the one or
+ * two outside the low-demand list (`indexableDayPages`). The Catalan and
+ * English city tables use it; a link to a noindex page passes nothing on.
+ */
+export function KeptDayLink({ iso, children, locale }: { iso: string; children: ReactNode; locale: DateLocale }) {
+  return indexableDayPages(locale).includes(iso) ? <Link href={spainDayPath(iso, locale)}>{children}</Link> : <>{children}</>;
+}
+
+/**
  * The "Dia a dia / Día a día / Day by day" row of the Catalan and English
  * hubs and the Catalonia pages (25 Nov 2026 internal-link audit): the day
  * pages of the page's language that Google keeps. Pages in the low-demand
