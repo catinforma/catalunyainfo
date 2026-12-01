@@ -419,7 +419,6 @@ export const CARNIVAL_META: Record<Locale, { title: string; seoTitle: string; se
 function planBlocks(L: Locale, school: ReturnType<typeof schoolCounts>, localTowns: number): Block[] {
   const C = CARNIVAL;
   const plan = carnivalPlan();
-  const lowerFirst = (text: string) => (L === "en" ? text : text.charAt(0).toLowerCase() + text.slice(1));
   const sitges = townLocalDays2027("sitges");
   const sitgesInWeek = sitges?.dates.some(inWeek) ?? false;
   const sitgesDays = sitges ? joinNames(sitges.dates.map((iso) => shortDate(iso, L)), L) : "";

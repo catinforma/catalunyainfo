@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { classifyLinkClick } from "../src/lib/analytics/clicks.ts";
 import { headingId, type Block } from "../src/lib/content/blocks.ts";
 import { POSTAL_29N } from "../src/lib/content/batch02/postal-vote.ts";
-import { B2_PATHS, B2_TITLES, b2href, isMergedB2, type B2Key } from "../src/lib/content/batch02/shared.ts";
+import { B2_PATHS, b2href, isMergedB2, type B2Key } from "../src/lib/content/batch02/shared.ts";
 import { STRIKE_DAY } from "../src/lib/content/batch02/strike-days-1920n.ts";
 import { STRIKE_11N_CITY_REFS, strike11nCityHref } from "../src/lib/content/batch02/strike-11n-city-paths.ts";
 import { STRIKES_AS_OF } from "../src/lib/content/batch02/strikes.ts";
@@ -21,7 +21,6 @@ import {
   NEXT_STEP_MAX_LINKS,
   NEXT_STEP_TITLE,
   SPAIN_STRIKE_KEYS,
-  STRIKE_11N_SPAIN_KEY_PREFIX,
   VOTING_WHERE,
   b2KeyForHref,
   christmasNextStep,

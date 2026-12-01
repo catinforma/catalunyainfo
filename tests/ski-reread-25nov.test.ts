@@ -96,9 +96,9 @@ test("ski 25 Nov: Vallter's closed chairlift is on the ski guide and Setcases; d
     assert.match(text, /14[,.]15/, `${locale}: Vallter km kept with its caveat`);
     assert.match(bodyToPlainText(SETCASES.editions[locale].blocks), /Enric Planella/, `${locale}: Setcases`);
   }
-  for (const module of [SKI, SNOW, DECEMBER_BRIDGE, BARCELONA_DECEMBER]) {
-    const urls = JSON.stringify(module.sources);
-    assert.doesNotMatch(urls, /informacio-tecnica|planol-pistes-fitxa-tecnica/, `${module.key}: 404 La Molina URL`);
+  for (const guide of [SKI, SNOW, DECEMBER_BRIDGE, BARCELONA_DECEMBER]) {
+    const urls = JSON.stringify(guide.sources);
+    assert.doesNotMatch(urls, /informacio-tecnica|planol-pistes-fitxa-tecnica/, `${guide.key}: 404 La Molina URL`);
   }
   // 30 Nov 2026: re-read again (no opening, no new date); later re-reads move it on.
   assert.ok(SKI.verifiedAt >= "2026-11-30", SKI.verifiedAt);

@@ -25,9 +25,6 @@ import sys
 from collections import defaultdict
 from datetime import date, timedelta
 
-from google.oauth2.credentials import Credentials
-from googleapiclient.discovery import build
-
 SITE = "sc-domain:catalunyainfo.com"
 GA_PROPERTY = "properties/554310792"
 HOST = "https://www.catalunyainfo.com"
@@ -46,13 +43,21 @@ def _home(*parts):
     return os.path.join(os.path.expanduser("~"), *parts)
 
 
+def _build(api, version, tok):
+    # Imported here so the pure helpers (url_family, landing_family...) load with the stdlib alone
+    # (scripts/weekly_dashboard.py and its tests).
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    return build(api, version, cache_discovery=False, credentials=Credentials.from_authorized_user_file(tok))
+
+
 def gsc():
     tok = _first([
         _home(".config", "mcp-gsc", "token.json"),                       # Linux (mcp-gsc server)
         _home(".config", "gcloud-oauth", "google-token.json"),           # scripts/google-auth.py
         _home("AppData", "Local", "mcp-gsc", "mcp-gsc", "token.json"),   # Windows (mcp-gsc server)
     ])
-    return build("searchconsole", "v1", cache_discovery=False, credentials=Credentials.from_authorized_user_file(tok))
+    return _build("searchconsole", "v1", tok)
 
 
 def ga():
@@ -60,7 +65,7 @@ def ga():
         _home(".config", "gcloud", "application_default_credentials.json"),
         _home(".config", "gcloud-oauth", "analytics-token.json"),
     ])
-    return build("analyticsdata", "v1beta", cache_discovery=False, credentials=Credentials.from_authorized_user_file(tok))
+    return _build("analyticsdata", "v1beta", tok)
 
 
 def q(svc, start, end, dims, limit=25000, filters=None):
@@ -206,15 +211,25 @@ def cmd_page(a):
         print("  %6d %7d %5.1f%% %5.1f  %s" % (r["clicks"], r["impressions"], 100 * r["ctr"], r["position"], r["keys"][0][:80]))
 
 
+def url_family(url):
+    """URL family: first two path segments, three for /dia/, /day/ and /comarca/ lists.
+
+    Takes a GSC URL (with host and trailing slash) or a GA4 path (no trailing slash): same key.
+    """
+    path = short(url).strip("/")
+    if not path:
+        return "/"
+    parts = path.split("/")
+    return "/" + "/".join(parts[:3 if len(parts) > 3 and parts[2] in ("dia", "day", "comarca") else 2]) + "/"
+
+
 def cmd_families(a):
     days = int(a[0]) if a else 7
     start, end = window(days)
     rows = q(gsc(), start, end, ["page"])
     fam = defaultdict(lambda: [0, 0, 0])
     for r in rows:
-        parts = short(r["keys"][0]).strip("/").split("/")
-        key = "/" + "/".join(parts[:3 if len(parts) > 3 and parts[2] in ("dia", "day", "comarca") else 2]) + "/"
-        f = fam[key]
+        f = fam[url_family(r["keys"][0])]
         f[0] += r["clicks"]; f[1] += r["impressions"]; f[2] += 1
     tot = sum(v[1] for v in fam.values()) or 1
     print("%s..%s  family                         pages  clicks     impr  share   ctr" % (start, end))

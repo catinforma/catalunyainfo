@@ -6,7 +6,6 @@ import { test } from "node:test";
 import { bodySchema, bodyToPlainText, wordCount, type Block } from "../src/lib/content/blocks.ts";
 import { SIBLING_PATHS } from "../src/lib/content/batch02/december-bridge.ts";
 import { B2_PATHS, B2_TITLES, withReadNext } from "../src/lib/content/batch02/shared.ts";
-import { STRIKE_11N, buildStrike11nBody } from "../src/lib/content/batch02/strike-11n.ts";
 import {
   STRIKE_EDUCATION_GUIDE,
   STRIKE_GUIDE_SPECS,

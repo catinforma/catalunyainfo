@@ -160,7 +160,7 @@ export function LetrasRoute({ locale, data }: { locale: LetrasLocale; data: Letr
   const nextIntro = L(locale, {
     es: <>Las Letras a 6 y 12 meses se subastan la semana en que vencen las del mes y las de 3 y 9 meses el martes siguiente. Fechas del <A href={CALENDAR_2026_PDF}>calendario oficial de subastas del Tesoro para 2026 (PDF)</A>, que incluye enero de 2027:</>,
     ca: <>Les lletres a 6 i 12 mesos se subhasten la setmana que vencen les del mes i les de 3 i 9 mesos el dimarts següent. Dates del <A href={CALENDAR_2026_PDF}>calendari oficial de subhastes del Tresor per al 2026 (PDF)</A>, que inclou el gener del 2027:</>,
-    en: <>6- and 12-month bills are auctioned in the week the month's bills mature, 3- and 9-month bills on the following Tuesday. Dates from the <A href={CALENDAR_2026_PDF}>Treasury's official 2026 auction calendar (PDF)</A>, which includes January 2027:</>,
+    en: <>6- and 12-month bills are auctioned in the week the month&apos;s bills mature, 3- and 9-month bills on the following Tuesday. Dates from the <A href={CALENDAR_2026_PDF}>Treasury&apos;s official 2026 auction calendar (PDF)</A>, which includes January 2027:</>,
   });
   const deadlineNote = L(locale, {
     es: "Peticiones: el último día para los particulares con Cuenta Directa en el Banco de España, antes de las 14:00 (hora peninsular). Quien pide en una sucursal entregando el 2 % paga el resto el día de «Pago» antes de las 14:00; por transferencia, el dinero debe estar en el Banco de España antes de las 14:00 del día hábil anterior a la subasta (anuncio del Banco de España). Las festividades locales pueden adelantar estos plazos.",
@@ -172,13 +172,13 @@ export function LetrasRoute({ locale, data }: { locale: LetrasLocale; data: Letr
     : data.calendar2027Pdf
       ? L(locale, {
           es: <>El Tesoro ya ha publicado su calendario de 2027: <A href={data.calendar2027Pdf}>calendario de subastas 2027 (PDF)</A>. Añadimos aquí sus fechas en cuanto las comprobamos.</>,
-          ca: <>El Tresor ja ha publicat el calendari del 2027: <A href={data.calendar2027Pdf}>calendari de subhastes 2027 (PDF)</A>. N'afegim aquí les dates tan bon punt les comprovem.</>,
+          ca: <>El Tresor ja ha publicat el calendari del 2027: <A href={data.calendar2027Pdf}>calendari de subhastes 2027 (PDF)</A>. N&apos;afegim aquí les dates tan bon punt les comprovem.</>,
           en: <>The Treasury has published its 2027 calendar: <A href={data.calendar2027Pdf}>2027 auction calendar (PDF)</A>. We add its dates here as soon as we have checked them.</>,
         })
       : L(locale, {
           es: <>El calendario de 2027 aún no está publicado: el Tesoro lo publica en diciembre (el de 2026 lleva fecha del 3 de diciembre de 2025). Lo verás en la <A href={CALENDAR_PAGE_URL}>página del calendario del Tesoro</A> y aquí en cuanto salga.</>,
           ca: <>El calendari del 2027 encara no està publicat: el Tresor el publica al desembre (el del 2026 porta data del 3 de desembre de 2025). El veuràs a la <A href={CALENDAR_PAGE_URL}>pàgina del calendari del Tresor</A> i aquí tan bon punt surti.</>,
-          en: <>The 2027 calendar is not out yet: the Treasury publishes it in December (2026's is dated 3 December 2025). It will be on the <A href={CALENDAR_PAGE_URL}>Treasury's calendar page</A>, and here once out.</>,
+          en: <>The 2027 calendar is not out yet: the Treasury publishes it in December (2026&apos;s is dated 3 December 2025). It will be on the <A href={CALENDAR_PAGE_URL}>Treasury&apos;s calendar page</A>, and here once out.</>,
         });
 
   const yearRows = monthRows(data.results);
@@ -210,10 +210,10 @@ export function LetrasRoute({ locale, data }: { locale: LetrasLocale; data: Letr
       intro: "Hi ha tres vies, i totes compren la mateixa lletra a la mateixa subhasta:",
       items: [
         <>
-          <strong>Per internet, al servei de compravenda de valors del Tresor</strong> (<A href={URLS.tesoroBuyOnline}>tesoropublico.gob.es</A>): per a residents a Espanya majors d'edat, amb DNI electrònic, certificat digital o Cl@ve. Les lletres queden en un compte directe a nom teu al Banc d'Espanya. Les peticions per internet segueixen el calendari del Tresor.
+          <strong>Per internet, al servei de compravenda de valors del Tresor</strong> (<A href={URLS.tesoroBuyOnline}>tesoropublico.gob.es</A>): per a residents a Espanya majors d&apos;edat, amb DNI electrònic, certificat digital o Cl@ve. Les lletres queden en un compte directe a nom teu al Banc d&apos;Espanya. Les peticions per internet segueixen el calendari del Tresor.
         </>,
         <>
-          <strong>En una sucursal del Banc d'Espanya</strong>, amb <A href={URLS.bdeAppointment}>cita prèvia</A> per obrir el compte directe i per a la primera compra: DNI (o document que acrediti identitat i residència), un justificant en paper del compte bancari amb l'IBAN i la signatura de tots els titulars. Pagues el 100 % en demanar o un 2 % de lliurament i la resta el dia de pagament.
+          <strong>En una sucursal del Banc d&apos;Espanya</strong>, amb <A href={URLS.bdeAppointment}>cita prèvia</A> per obrir el compte directe i per a la primera compra: DNI (o document que acrediti identitat i residència), un justificant en paper del compte bancari amb l&apos;IBAN i la signatura de tots els titulars. Pagues el 100 % en demanar o un 2 % de lliurament i la resta el dia de pagament.
         </>,
         <>
           <strong>En un banc, caixa o agència de valors</strong>: ho pot demanar qualsevol persona, resident o no. Cada entitat fixa les comissions de compra i custòdia, que redueixen la rendibilitat: pregunta-les abans.
@@ -226,10 +226,10 @@ export function LetrasRoute({ locale, data }: { locale: LetrasLocale; data: Letr
       intro: "There are three routes, and all of them buy the same bill at the same auction:",
       items: [
         <>
-          <strong>Online, through the Treasury's securities purchase service</strong> (<A href={URLS.tesoroBuyOnline}>tesoropublico.gob.es</A>): for adults resident in Spain, with an electronic DNI, a digital certificate or Cl@ve. The bills are held in a Cuenta Directa in your name at the Banco de España. Online requests follow the Treasury's calendar.
+          <strong>Online, through the Treasury&apos;s securities purchase service</strong> (<A href={URLS.tesoroBuyOnline}>tesoropublico.gob.es</A>): for adults resident in Spain, with an electronic DNI, a digital certificate or Cl@ve. The bills are held in a Cuenta Directa in your name at the Banco de España. Online requests follow the Treasury&apos;s calendar.
         </>,
         <>
-          <strong>At a Banco de España branch</strong>, with an <A href={URLS.bdeAppointment}>appointment</A> to open the Cuenta Directa and for the first purchase: your DNI (or documents proving identity and Spanish residence), a paper statement of your bank account with the IBAN, and every holder's signature. You pay 100% when asking, or a 2% deposit and the rest on the payment day.
+          <strong>At a Banco de España branch</strong>, with an <A href={URLS.bdeAppointment}>appointment</A> to open the Cuenta Directa and for the first purchase: your DNI (or documents proving identity and Spanish residence), a paper statement of your bank account with the IBAN, and every holder&apos;s signature. You pay 100% when asking, or a 2% deposit and the rest on the payment day.
         </>,
         <>
           <strong>Through a bank or broker</strong>: open to anyone, resident or not. Each firm sets its own purchase and custody fees, which cut the return: ask first.

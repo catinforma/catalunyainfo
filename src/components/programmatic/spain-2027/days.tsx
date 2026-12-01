@@ -62,7 +62,7 @@ import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { dayReadOn } from "@/lib/programmatic/holidays/day-reread";
 import { spainNextAfterPast } from "@/lib/programmatic/holidays/past-day";
 import { PastDayNotice } from "@/components/programmatic/holidays/PastDayNotice";
-import { communityPath, indexableDayPages, spainBridgesPath, spainDayPath, spainDayTranslations, spainHubPath } from "@/lib/programmatic/spain-2027/paths";
+import { communityPath, indexableDayPages, spainBridgesPath, spainDayPath, spainDayTranslations } from "@/lib/programmatic/spain-2027/paths";
 import { BOE_REF, SOURCES, SOURCES_READ_ON } from "@/lib/programmatic/spain-2027/sources";
 import { breadcrumbSchema, datasetSchema, faqSchema, graph } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";

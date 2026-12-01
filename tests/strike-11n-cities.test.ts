@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { bodySchema, bodyToPlainText, wordCount, type Block } from "../src/lib/content/blocks.ts";
 import { SIBLING_PATHS } from "../src/lib/content/batch02/december-bridge.ts";
 import { B2_PATHS, RELATED_HEADING } from "../src/lib/content/batch02/shared.ts";
-import { NEXT_DATES_HEADING, NEXT_DATES_ID, STRIKE_11N, STRIKE_11N_META, buildStrike11nBody } from "../src/lib/content/batch02/strike-11n.ts";
+import { STRIKE_11N, STRIKE_11N_META } from "../src/lib/content/batch02/strike-11n.ts";
 import { CITIES, STATE_SERVICES, STRIKE_11N_CITIES_AS_OF, STRIKE_11N_CITIES_VERIFIED } from "../src/lib/content/batch02/strike-11n-cities-data.ts";
 import type { StateService, Strike11nCity } from "../src/lib/content/batch02/strike-11n-cities-model.ts";
 import {
@@ -24,7 +24,7 @@ import {
 import { STRIKE_11N_CITY_REFS, strike11nCityHref } from "../src/lib/content/batch02/strike-11n-city-paths.ts";
 import { CITY_TR, STATE_TR } from "../src/lib/content/batch02/strike-11n-cities-i18n/index.ts";
 import { STRIKE_11N_SPAIN, STRIKE_11N_SPAIN_PATHS, buildSpainBody } from "../src/lib/content/batch02/strike-11n-spain.ts";
-import { STRIKES_GUIDE, madridDate } from "../src/lib/content/batch02/strikes.ts";
+import { madridDate } from "../src/lib/content/batch02/strikes.ts";
 import { ARTICLE_PATHS } from "../src/lib/content/features/shared.ts";
 import { weekdayIndex } from "../src/lib/content/holidays/calendar.ts";
 import { PATHS as TOOL_PATHS } from "../src/lib/content/home-tools.ts";
@@ -78,7 +78,6 @@ function knownPaths(locale: (typeof LOCALES)[number]): Set<string> {
     leaveEditions()[locale],
   ]);
 }
-const PUBLISHED_ES = knownPaths("es");
 /** "/es/festivos/2027/aprovechar-vacaciones/#p=andalucia/sevilla&d=5" → its path, which must end in a slash. */
 const pathOf = (href: string) => href.split("#")[0]!;
 

@@ -1,13 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { bodySchema, bodyToPlainText, wordCount, type Block } from "../src/lib/content/blocks.ts";
 import { B2_PATHS } from "../src/lib/content/batch02/shared.ts";
-import { buildStrike11nBody } from "../src/lib/content/batch02/strike-11n.ts";
-import { STRIKE_11N_CITIES_AS_OF } from "../src/lib/content/batch02/strike-11n-cities-data.ts";
-import { buildSpainBody } from "../src/lib/content/batch02/strike-11n-spain.ts";
-import { buildStrikeGuideBody } from "../src/lib/content/batch02/strike-guides.ts";
 import {
   ADIF_MS_PUBLISHED,
   CERCANIAS_NETWORKS,
