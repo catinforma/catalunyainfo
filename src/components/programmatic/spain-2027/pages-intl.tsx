@@ -33,7 +33,9 @@ import {
   spainRuns,
   variableDates,
 } from "@/lib/programmatic/spain-2027/calendar";
-import { citiesOf, searchedCitiesOf } from "@/lib/programmatic/spain-2027/cities";
+import { citiesOf, lineCitiesOf } from "@/lib/programmatic/spain-2027/cities";
+import { communityGridDays } from "@/lib/programmatic/spain-2027/year-grid";
+import { communityGridCopy } from "@/lib/programmatic/spain-2027/year-grid-copy";
 import { CATALAN_CITIES } from "@/lib/programmatic/spain-2027/cities-data";
 import { cityListLineIntl } from "@/lib/programmatic/spain-2027/city-copy-intl";
 import {
@@ -82,7 +84,8 @@ import { BOE_REF, SOURCES, SOURCES_READ_ON, latestReading, type OfficialText } f
 import { SOURCE_PROSE, placeName } from "@/lib/programmatic/spain-2027/sources-intl";
 
 import { DecemberBridgeLine } from "./DecemberBridgeLine";
-import { DayByDayRow } from "./days";
+import { DayByDayRow, KeptDayLink } from "./days";
+import { YEAR_GRID_ID, YearGrid } from "./YearGrid";
 
 /**
  * The Catalan and English editions of the Spain-wide 2027 pages (pages.tsx
@@ -157,7 +160,7 @@ function catalanTowns(locale: Edition) {
 
 /** Right under the calendar, as the Spanish edition (18 Nov 2026): the most searched city pages, then the full list. */
 function SearchedCities({ c, locale }: { c: EditionNames; locale: Edition }) {
-  const cities = searchedCitiesOf(c.region);
+  const cities = lineCitiesOf(c.region);
   if (cities.length === 0) return null;
   const all = citiesOf(c.region).length;
   return (
@@ -166,7 +169,10 @@ function SearchedCities({ c, locale }: { c: EditionNames; locale: Edition }) {
       {cities.map((x, i) => (
         <span key={x.slug}>
           {i > 0 ? " · " : ""}
-          <Link href={editionCityPath(locale, x)}>{caStart(editionCityName(x, locale))}</Link>{" "}
+          <Link href={editionCityPath(locale, x)}>
+            {caStart(editionCityName(x, locale))}
+            {editionCityName(x, locale) === c.short ? tr(locale, " capital", " city") : ""}
+          </Link>{" "}
           <small className="text-[var(--color-muted)]">({cityListLineIntl(x, locale)})</small>
         </span>
       ))}
@@ -344,6 +350,7 @@ export function CommunityPageIntl({ c, locale }: { c: EditionNames; locale: Edit
   const decree = s.decree;
   const moved = new Map(decree.status === "published" ? decree.moves.map((m) => [m.date, m.replaces] as const) : []);
   const wd = (iso: string) => weekdayDateIntl(iso, locale);
+  const grid = communityGridCopy(c.region, locale);
   const ca = locale === "ca";
   const whose = ca ? (c.city ? "de la ciutat" : "de la comunitat") : c.city ? "the city's" : "the community's";
   const localWord = (st: typeof s.local.status) =>
@@ -374,7 +381,9 @@ export function CommunityPageIntl({ c, locale }: { c: EditionNames; locale: Edit
                 {days.map((d) => (
                   <tr key={`${d.date}-${d.name}`}>
                     <th scope="row" className="font-normal">
-                      <time dateTime={d.date}>{wd(d.date)}</time>
+                      <KeptDayLink iso={d.date} locale={locale}>
+                        <time dateTime={d.date}>{wd(d.date)}</time>
+                      </KeptDayLink>
                     </th>
                     <td data-label={tr(locale, "Festivitat", "Holiday")}>
                       {dayNameIntl(d, locale)}
@@ -391,6 +400,10 @@ export function CommunityPageIntl({ c, locale }: { c: EditionNames; locale: Edit
           </div>
           {weekend ? <p>{weekend}</p> : null}
           <SearchedCities c={c} locale={locale} />
+          {/* The month-by-month grid further down, printable (1 Dec 2026, plan item 1.7). */}
+          <p>
+            <a href={`#${YEAR_GRID_ID[locale]}`}>{grid.link}</a>
+          </p>
           {s.boeNote ? (
             <div role="note" className="ci-callout ci-callout-official">
               <p>
@@ -612,6 +625,8 @@ export function CommunityPageIntl({ c, locale }: { c: EditionNames; locale: Edit
           ) : null}
 
           <CityList c={c} locale={locale} />
+
+          <YearGrid days={communityGridDays(c.region)} locale={locale} heading={grid.heading} intro={grid.intro} path={editionCommunityPath(locale, c.region)} workingDays={grid.workingDays} />
 
           <h2 id="font">{tr(locale, "Font i comprovació", "Source and cross-check")}</h2>
           <p>

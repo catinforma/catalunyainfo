@@ -45,6 +45,7 @@ import {
   localNoteIntl,
   planWordsIntl,
   populationIntl,
+  provinceName,
 } from "@/lib/programmatic/spain-2027/city-copy-intl";
 import { KIND_LABEL_INTL, compactDatesIntl, dayNameIntl, runLineIntl, tr, weekdayDateIntl } from "@/lib/programmatic/spain-2027/copy-intl";
 import {
@@ -59,8 +60,13 @@ import {
 import { BOE_REF, SOURCES } from "@/lib/programmatic/spain-2027/sources";
 import { CITY_NOTE, SOURCE_PROSE, placeName } from "@/lib/programmatic/spain-2027/sources-intl";
 
+import { cityGridDays } from "@/lib/programmatic/spain-2027/year-grid";
+import { cityGridCopy } from "@/lib/programmatic/spain-2027/year-grid-copy";
+
 import { CityGlance } from "./CityGlance";
+import { KeptDayLink } from "./days";
 import { Header, SourceList, communityCrumbsIntl } from "./pages-intl";
+import { YEAR_GRID_ID, YearGrid } from "./YearGrid";
 
 /** One city's 2027 page in Catalan or English: the Spanish edition's sections (city-page.tsx), the same facts and sources. */
 
@@ -131,6 +137,17 @@ export function CityPageIntl({ c, locale }: { c: City; locale: Edition }) {
   // Indexable only: the Catalan and English city pages are mostly out of the index (low-demand.ts), and a link to one passes nothing on.
   const isKept = (x: City) => !isLowDemandPath(editionCityPath(locale, x));
   const similar = similarCities(c, neighbours.filter(isKept).length, isKept);
+  const near = neighbours.filter((x) => x.province === c.province);
+  const province = provinceName(c, locale);
+  const nearGroups =
+    near.length && near.length < neighbours.length
+      ? [
+          { label: tr(locale, `A la província ${caOf(province)}`, `In the province of ${province}`), cities: near },
+          { label: tr(locale, `A la resta ${r.of}`, `Elsewhere ${r.in}`), cities: neighbours.filter((x) => x.province !== c.province) },
+        ]
+      : neighbours.length
+        ? [{ label: null, cities: neighbours }]
+        : [];
   const weekend = weekendLocalDays(c);
   const common = commonLocalDays(c);
   const freeRuns = runs.filter((x) => x.take.length === 0).length;
@@ -138,6 +155,7 @@ export function CityPageIntl({ c, locale }: { c: City; locale: Edition }) {
   const islandPlace = island ? placeName(island.place, locale) : "";
   const answer = cityAnswerIntl(c, locale);
   const layers = cityLayerLinesIntl(c, locale);
+  const grid = cityGridCopy(c, locale);
 
   return (
     <article>
@@ -181,7 +199,10 @@ export function CityPageIntl({ c, locale }: { c: City; locale: Edition }) {
                 {calendar.map((d) => (
                   <tr key={`${d.date}-${d.kind}`}>
                     <th scope="row" className="font-normal">
-                      <time dateTime={d.date}>{weekdayDateIntl(d.date, locale)}</time>
+                      {/* The day page, where Google keeps it (1 Dec 2026, plan item 1.6). */}
+                      <KeptDayLink iso={d.date} locale={locale}>
+                        <time dateTime={d.date}>{weekdayDateIntl(d.date, locale)}</time>
+                      </KeptDayLink>
                     </th>
                     <td>
                       {d.kind === "local"
@@ -215,6 +236,10 @@ export function CityPageIntl({ c, locale }: { c: City; locale: Edition }) {
           <WidgetPlaceLink locale={locale} place={{ kind: "city", c }} />
           {/* The city's confirmed 2027 holidays as a calendar feed (.ics). */}
           <CalendarSubscribe locale={locale} place={{ kind: "city", c }} />
+          {/* The month-by-month grid further down, printable (1 Dec 2026, plan item 1.7). */}
+          <p>
+            <a href={`#${YEAR_GRID_ID[locale]}`}>{grid.link}</a>
+          </p>
 
           <p className="ci-lead">{cityLeadIntl(c, locale)}</p>
 
@@ -402,6 +427,8 @@ export function CityPageIntl({ c, locale }: { c: City; locale: Edition }) {
             <Link href={editionBridgesPath(locale)}>{tr(locale, `Ponts del ${YEAR} a tot Espanya`, `Long weekends ${YEAR} across Spain`)}</Link>
           </p>
 
+          <YearGrid days={cityGridDays(c)} locale={locale} heading={grid.heading} intro={grid.intro} path={editionCityPath(locale, c)} workingDays={grid.workingDays} />
+
           <h2 id="preguntas">{tr(locale, "Preguntes freqüents", "Frequently asked questions")}</h2>
           {faq.map((item) => (
             <section key={item.question}>
@@ -411,18 +438,22 @@ export function CityPageIntl({ c, locale }: { c: City; locale: Edition }) {
           ))}
 
           <h2 id="otras">{tr(locale, `Altres ciutats ${r.of}`, `Other cities ${r.in}`)}</h2>
-          {neighbours.length ? (
-            <ul>
-              {neighbours.map((x) => (
-                <li key={x.slug}>
-                  <Link href={editionCityPath(locale, x)}>
-                    {tr(locale, `Festius locals ${caOf(editionCityName(x, "ca"))}`, `${editionCityName(x, "en")} local holidays`)}
-                  </Link>{" "}
-                  <small className="text-[var(--color-muted)]">({cityListLineIntl(x, locale)})</small>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          {/* Same province first where the community has several (1 Dec 2026, plan item 1.6: the nearest cities). */}
+          {nearGroups.map((g) => (
+            <section key={g.label ?? "all"}>
+              {g.label ? <h3>{g.label}</h3> : null}
+              <ul>
+                {g.cities.map((x) => (
+                  <li key={x.slug}>
+                    <Link href={editionCityPath(locale, x)}>
+                      {tr(locale, `Festius locals ${caOf(editionCityName(x, "ca"))}`, `${editionCityName(x, "en")} local holidays`)}
+                    </Link>{" "}
+                    <small className="text-[var(--color-muted)]">({cityListLineIntl(x, locale)})</small>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
           {similar.length ? (
             <>
               <h3>{tr(locale, "Ciutats d'altres comunitats de mida semblant", "Cities of a similar size in other regions")}</h3>

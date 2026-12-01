@@ -45,8 +45,13 @@ import { KIND_LABEL, compactDates, dayName, runLine, weekdayDate } from "@/lib/p
 import { cityPath, communityPath, spainBridgesPath, spainHubPath } from "@/lib/programmatic/spain-2027/paths";
 import { BOE_REF, SOURCES } from "@/lib/programmatic/spain-2027/sources";
 
+import { cityGridDays } from "@/lib/programmatic/spain-2027/year-grid";
+import { cityGridCopy } from "@/lib/programmatic/spain-2027/year-grid-copy";
+
 import { CityGlance } from "./CityGlance";
+import { DayDateLink } from "./days";
 import { Header, SourceList, communityCrumbs } from "./pages";
+import { YEAR_GRID_ID, YearGrid } from "./YearGrid";
 
 /** One city's 2027 page (Spanish only): its local days with their source, the full calendar, the bridges, the FAQ. */
 
@@ -105,10 +110,21 @@ export function CityPage({ c }: { c: City }) {
   const s = SOURCES[c.region];
   const neighbours = citiesOf(c.region).filter((x) => x.slug !== c.slug);
   const similar = similarCities(c, neighbours.length, () => true);
+  const near = neighbours.filter((x) => x.province === c.province);
+  const nearGroups =
+    near.length && near.length < neighbours.length
+      ? [
+          { label: `En la provincia de ${c.province}`, cities: near },
+          { label: `En el resto ${c.community.de}`, cities: neighbours.filter((x) => x.province !== c.province) },
+        ]
+      : neighbours.length
+        ? [{ label: null, cities: neighbours }]
+        : [];
   const weekend = weekendLocalDays(c);
   const common = commonLocalDays(c);
   const answer = cityAnswer(c);
   const layers = cityLayerLines(c);
+  const grid = cityGridCopy(c, "es");
 
   return (
     <article>
@@ -152,7 +168,10 @@ export function CityPage({ c }: { c: City }) {
                 {calendar.map((d) => (
                   <tr key={`${d.date}-${d.kind}`}>
                     <th scope="row" className="font-normal">
-                      <time dateTime={d.date}>{weekdayDate(d.date)}</time>
+                      {/* "¿Es festivo el 19 de marzo de 2027?" for all Spain (1 Dec 2026, plan item 1.6). */}
+                      <DayDateLink iso={d.date}>
+                        <time dateTime={d.date}>{weekdayDate(d.date)}</time>
+                      </DayDateLink>
                     </th>
                     <td>{d.kind === "local" ? localName(d) : d.name ? dayName({ name: d.name, replaces: d.replaces ?? null }) : ""}</td>
                     <td>{KIND[d.kind]}</td>
@@ -172,6 +191,10 @@ export function CityPage({ c }: { c: City }) {
           <WidgetPlaceLink locale="es" place={{ kind: "city", c }} />
           {/* The city's confirmed 2027 holidays as a calendar feed (.ics). */}
           <CalendarSubscribe locale="es" place={{ kind: "city", c }} />
+          {/* The month-by-month grid further down, printable (1 Dec 2026, plan item 1.7). */}
+          <p>
+            <a href={`#${YEAR_GRID_ID.es}`}>{grid.link}</a>
+          </p>
 
           <p className="ci-lead">{cityLead(c)}</p>
 
@@ -304,6 +327,8 @@ export function CityPage({ c }: { c: City }) {
             <Link href={spainBridgesPath()}>Puentes de {YEAR} en toda España</Link>
           </p>
 
+          <YearGrid days={cityGridDays(c)} locale="es" heading={grid.heading} intro={grid.intro} path={cityPath(c)} workingDays={grid.workingDays} />
+
           <h2 id="preguntas">Preguntas frecuentes</h2>
           {faq.map((item) => (
             <section key={item.question}>
@@ -313,15 +338,19 @@ export function CityPage({ c }: { c: City }) {
           ))}
 
           <h2 id="otras">Otras ciudades {c.community.de}</h2>
-          {neighbours.length ? (
-            <ul>
-              {neighbours.map((x) => (
-                <li key={x.slug}>
-                  <Link href={cityPath(x)}>Festivos locales de {x.name}</Link> <small className="text-[var(--color-muted)]">({cityListLine(x)})</small>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          {/* Same province first where the community has several (1 Dec 2026, plan item 1.6: the nearest cities). */}
+          {nearGroups.map((g) => (
+            <section key={g.label ?? "all"}>
+              {g.label ? <h3>{g.label}</h3> : null}
+              <ul>
+                {g.cities.map((x) => (
+                  <li key={x.slug}>
+                    <Link href={cityPath(x)}>Festivos locales de {x.name}</Link> <small className="text-[var(--color-muted)]">({cityListLine(x)})</small>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
           {similar.length ? (
             <>
               <h3>Ciudades de otras comunidades de tamaño parecido</h3>
