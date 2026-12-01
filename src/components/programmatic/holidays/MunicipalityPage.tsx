@@ -14,7 +14,7 @@ import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { WidgetPlaceLink } from "@/components/programmatic/embed-2027/WidgetLink";
 import { LeavePlaceLink } from "@/components/programmatic/leave-2027/LeaveLink";
 import { WorkingDaysPlaceLink } from "@/components/programmatic/working-days/WorkingDaysLink";
-import { CalendarSubscribe } from "@/components/programmatic/ics/CalendarSubscribe";
+import { CalendarSubscribe, CalendarSubscribeLine } from "@/components/programmatic/ics/CalendarSubscribe";
 import { getMessages } from "@/lib/i18n";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { townGuideKeys, townOnward } from "@/lib/engagement/continue-templates";
@@ -187,6 +187,8 @@ export function MunicipalityPage({ m, locale }: { m: SnapshotMunicipality; local
                 {/* 2027 on the first screen, both editions (first-screen.ts town2027Line, 27 Nov 2026): the town's
                     days, who set them, or "pending"; the 2027 section below has the source and the table. */}
                 <Town2027FirstLine line={line2027} anchor="festius-2027" />
+                {/* The town's calendar feed in one line, on the first screen (plan 9.4, 1 Dec 2026); the full block stays in the 2027 section. */}
+                <CalendarSubscribeLine locale={locale} place={{ kind: "town", m }} />
                 {/* No mt-0 on ca any more: the 2027 line above it is always there (27 Nov 2026). */}
                 <h2 id="festius-2026">{t.tableTitle}</h2>
                 {split ? (

@@ -387,3 +387,36 @@ export function subscribeBlock(locale: FeedLocale, place: EmbedPlace): Subscribe
     url,
   };
 }
+
+/** The anchor of the full "add to your calendar" block (`CalendarSubscribe`). */
+export const SUBSCRIBE_ANCHOR = "afegeix-calendari";
+
+export interface SubscribeLine {
+  lead: string;
+  links: SubscribeLink[];
+  /** Jump to the full block (download, feed address, the pending-year note). */
+  more: SubscribeLink;
+}
+
+/**
+ * Plan 9.4 (1 Dec 2026): the same feed as `subscribeBlock`, as one compact line for the first screen of a town page
+ * (above the year's table). Google first (most visitors are on Android), then webcal for Apple Calendar and
+ * Outlook; the download, the feed address and the "local days pending" note stay in the full block lower down.
+ */
+export function subscribeLine(locale: FeedLocale, place: EmbedPlace): SubscribeLine {
+  const name = placeName(locale, place);
+  const url = absoluteUrl(feedPath(locale, place));
+  const t = {
+    ca: { lead: `Afegeix els festius ${caDe(name)} al teu calendari:`, apple: "iPhone, Mac i Outlook", more: "més opcions" },
+    es: { lead: `Añade los festivos de ${name} a tu calendario:`, apple: "iPhone, Mac y Outlook", more: "más opciones" },
+    en: { lead: `Add ${name}'s holidays to your calendar:`, apple: "iPhone, Mac and Outlook", more: "more options" },
+  }[locale];
+  return {
+    lead: t.lead,
+    links: [
+      { href: googleCalendarUrl(url), label: "Google Calendar" },
+      { href: webcalUrl(url), label: t.apple },
+    ],
+    more: { href: `#${SUBSCRIBE_ANCHOR}`, label: t.more },
+  };
+}
