@@ -375,27 +375,30 @@ const META: Record<Locale, { path: string; title: string; seoTitle: string; seoD
   ca: {
     path: "tradicions/pessebres-vivents-catalunya",
     title: "Pessebres vivents 2026 a Catalunya: calendari, dates i on veure'ls",
-    seoTitle: "Pessebres vivents 2026 a Catalunya: calendari i dates",
+    // 1 Dec 2026 (worker 25B, PLA-10K 5.7/5.8): title of 25 Oct and description of 3 Nov 20:58, window open
+    // from 1 Dec 20:58. The results page lists single nativities (often last year's); this page is the whole
+    // official agenda read every day, grouped by comarca. Revert rule in docs/SEO_EXPERIMENTS.md (1 Dec, 25B).
+    seoTitle: "Pessebres vivents 2026 a Catalunya: calendari per comarques",
     seoDescription:
-      "Pessebres vivents 2026-27 amb data oficial: Corbera (des del 28 de novembre), Tona, les Torres de Fals, l'Espluga, la Torre del Suro… i el calendari diari.",
+      "Llista diària de l'agenda de la Generalitat per comarques: Corbera des del 28 de novembre, Sant Fost, Tona, les Torres de Fals… Horari i preu si n'hi ha.",
     excerpt:
       "Els pessebres vivents d'aquest Nadal a Catalunya, llegits cada dia de l'agenda oficial: on es fan, quins dies i com saber si cal comprar entrada.",
   },
   es: {
     path: "tradiciones/belenes-vivientes-cataluna",
     title: "Belenes vivientes en Cataluña 2026: calendario, fechas y dónde verlos",
-    seoTitle: "Belenes vivientes Cataluña 2026: calendario y fechas",
+    seoTitle: "Belenes vivientes Cataluña 2026: calendario por comarcas",
     seoDescription:
-      "Belenes vivientes en Cataluña 2026-27 con fecha oficial: Corbera (desde el 28 de noviembre), Tona, les Torres de Fals, l'Espluga… y el calendario diario.",
+      "Agenda de la Generalitat leída cada día, por comarcas: Corbera desde el 28 de noviembre, Sant Fost, Tona, les Torres de Fals… Horario y precio si los hay.",
     excerpt:
       "Los belenes vivientes de esta Navidad en Cataluña, leídos cada día de la agenda oficial: dónde son, qué días y cómo saber si hace falta entrada.",
   },
   en: {
     path: "traditions/living-nativity-scenes-catalonia",
     title: "Living nativity scenes in Catalonia 2026: calendar and where to see them",
-    seoTitle: "Living nativity scenes in Catalonia 2026 (near Barcelona)",
+    seoTitle: "Living nativity scenes in Catalonia 2026: dates by county",
     seoDescription:
-      "Living nativity scenes in Catalonia 2026-27 with official dates: Corbera from 28 November, Tona, Barcelona's Torre del Suro on 21 December, and more.",
+      "Read daily from the Generalitat's agenda, county by county: Corbera from 28 November, Sant Fost, Tona, les Torres de Fals… Times and prices where given.",
     excerpt:
       "This Christmas's living nativity scenes in Catalonia, read daily from the official agenda: where they are, which days, and whether you need a ticket.",
   },
