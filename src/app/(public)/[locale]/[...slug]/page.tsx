@@ -59,6 +59,7 @@ import {
 import { articleDates } from "@/lib/seo/article-dates";
 import { cropsForUrl } from "@/lib/seo/discover-images";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { NEWS_INDEX_SCAN, newsIndexIndexable } from "@/lib/seo/news-section";
 import { isProduction } from "@/lib/site";
 import { isRedirectSource, redirectTarget } from "@/lib/seo/redirected";
 
@@ -182,8 +183,15 @@ export async function generateMetadata({
         translations: Object.fromEntries(
           LOCALES.map((l) => [l, sectionPath(key, l)]),
         ) as Partial<Record<Locale, string>>,
-        // An empty section index is a thin page (routes, news today).
-        noindex: (await listBySection(locale, key, { limit: 1 })).length === 0,
+        // An empty section index is a thin page (routes). The news index (plan 15.2, 1 Dec 2026) is open to
+        // Google only from NEWS_INDEX_MIN_PIECES dated, signed pieces with literal headlines, and keeps its
+        // links followed below that (lib/seo/news-section.ts).
+        ...(key === "news"
+          ? {
+              noindex: !newsIndexIndexable(await listBySection(locale, key, { limit: NEWS_INDEX_SCAN })),
+              noindexFollow: true,
+            }
+          : { noindex: (await listBySection(locale, key, { limit: 1 })).length === 0 }),
       });
     }
 
