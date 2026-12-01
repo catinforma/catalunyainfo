@@ -1,4 +1,4 @@
-import type { Block } from "@/lib/content/blocks";
+import { slugifyAnchor, type Block } from "@/lib/content/blocks";
 import { link } from "@/lib/content/features/shared";
 import { HOLIDAYS_BY_YEAR, WEEKDAY_NAMES, addDays, daysBetween, holidayOn, shortDate, weekdayIndex, type Holiday } from "@/lib/content/holidays/calendar";
 import { BARCELONA_LOCAL } from "@/lib/content/holidays/payload";
@@ -39,6 +39,7 @@ import {
 } from "./shared";
 import { CARNIVAL } from "./carnival";
 import { OPENING_2027 } from "./shops";
+import { FREE_DAYS_TOWNS } from "./school-free-days-towns";
 
 /**
  * "Setmana Santa 2027 a Catalunya": which days are holidays, the school
@@ -404,6 +405,9 @@ export function easterSources(): B2Source[] {
     seen.add(day.council.source.url);
     councils.push({ name: day.council.source.name, url: day.council.source.url, publisher: day.council.source.ref });
   }
+  // 1 Dec 2026: the CEMB proposal behind the Barcelona section's school sentence.
+  const cemb = FREE_DAYS_TOWNS.find((t) => t.slug === "barcelona");
+  if (cemb && !seen.has(cemb.url)) councils.push({ name: cemb.title, url: cemb.url, publisher: cemb.publisher });
   return [...STATIC_SOURCES, ...councils];
 }
 
@@ -906,6 +910,129 @@ export function regionBlocks(locale: Locale): Block[] {
   return [...h2(heading, intro), table(caption, headers, regionEasterRows(locale), note)];
 }
 
+/* -------------------------------------------------------------------------- */
+/* Barcelona (1 Dec 2026)                                                      */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * 1 Dec 2026 (worker 21B-2, PLA-10K 5.4/5.8). GSC 4 Nov-1 Dec 2026, ES guide:
+ * "semana santa 2027 barcelona" 207 impressions at 6.1, "semana santa
+ * barcelona 2027" 87 at 5.8, "semana santa 2027 en barcelona" 15 at 2.9, all
+ * 0 clicks. The city's answer was one FAQ; Google already shows the dates, so
+ * the section adds what a Barcelona family plans with: the city's two local
+ * days, its schools (the CEMB's proposed free days) and where the shops and
+ * metro answers are. Nothing is typed: every date comes from EASTER,
+ * BARCELONA_LOCAL, FREE_DAYS_TOWNS (row "barcelona"), OPENING_2027 and the
+ * metro model. Read 1 Dec 2026 (curl + grep / pdftotext):
+ *  - Ajuntament de Barcelona, https://ajuntament.barcelona.cat/calendarifestius/ca/:
+ *    «el 2027 hi ha 14 festius, entre els quals s'inclouen el 17 de maig i el 24
+ *    de setembre com a festius locals»; «26 de març Divendres Sant», «29 de març
+ *    Dilluns de Pasqua Florida».
+ *  - Ordre EDF/66/2026 (DOGC 9653, PDF): «Setmana Santa: del 20 de març al 29 de
+ *    març de 2027, ambdós inclosos»; art. 1: «Totes les referències que en
+ *    aquesta Ordre es fan als serveis territorials i a les seves direccions, a la
+ *    ciutat de Barcelona, s'han d'entendre referides al Consorci d'Educació de
+ *    Barcelona».
+ *  - CEMB, "Proposta de dies de lliure disposició del CEMB per al curs
+ *    2026-2027" (PDF, the URL of FREE_DAYS_TOWNS' row): «3r. Trimestre: -
+ *    Divendres, 14 de maig de 2027 (festivitat 2a Pasqua)»; «tot i que és una
+ *    proposta de ciutat, els centres educatius tenen autonomia de gestió».
+ *  - treball.gencat.cat calendari-festes-2027: «26 de març, divendres», «29 de
+ *    març, dilluns».
+ * The free-days row has its own re-read guard (FREE_DAYS_REREAD_BY).
+ */
+const BCN_FREE = FREE_DAYS_TOWNS.find((t) => t.slug === "barcelona");
+
+/** The day the Barcelona section was read on its sources. */
+export const EASTER_BARCELONA_READ = "2026-12-01";
+/**
+ * A test fails from this day: re-read the Ajuntament's holiday calendar and the
+ * CEMB proposal before the Easter peak (February-March), as the regions guard.
+ */
+export const EASTER_BARCELONA_REREAD_BY = "2027-02-15";
+
+/** The two headings the Barcelona section jumps to (same text as their h2 calls). */
+export const SHOPS_HEADING: Record<Locale, string> = {
+  ca: "Obren les botigues el Divendres Sant i el Dilluns de Pasqua?",
+  es: "¿Abren las tiendas el Viernes Santo y el Lunes de Pascua?",
+  en: "Are shops open on Good Friday and Easter Monday?",
+};
+export const METRO_HEADING: Record<Locale, string> = {
+  ca: "Metro i transport per Setmana Santa",
+  es: "Metro y transporte en Semana Santa",
+  en: "Metro and public transport over Easter",
+};
+
+export const BARCELONA_HEADING: Record<Locale, string> = {
+  ca: `Setmana Santa ${EASTER_YEAR} a Barcelona`,
+  es: `Semana Santa ${EASTER_YEAR} en Barcelona`,
+  en: `Easter ${EASTER_YEAR} in Barcelona`,
+};
+
+/**
+ * The CEMB's proposed free day that joins Pasqua Granada (Whit Monday, a local
+ * holiday in Barcelona) into a long weekend: a Friday three days before it.
+ */
+export function barcelonaWhitBridge(): { from: string; to: string; days: number } | null {
+  const friday = BCN_FREE?.days.find((iso) => iso === addDays(EASTER.whitMonday, -3) && weekdayIndex(iso) === 5);
+  return friday ? { from: friday, to: EASTER.whitMonday, days: daysBetween(friday, EASTER.whitMonday) + 1 } : null;
+}
+
+/** Does any of the CEMB's proposed days touch the Easter break (last class or day back)? */
+export function barcelonaFreeNextToEaster(): string[] {
+  const { lastClass, back } = schoolEdges();
+  return (BCN_FREE?.days ?? []).filter((iso) => iso === lastClass || iso === back);
+}
+
+export function barcelonaBlocks(locale: Locale): Block[] {
+  const E = EASTER;
+  const school = schoolEdges();
+  const localOutside = !inHolyWeek(E.whitMonday) && !inHolyWeek(BCN_MERCE);
+  const bridge = barcelonaWhitBridge();
+  const nextTo = barcelonaFreeNextToEaster();
+  const fridayClosed = !(OPENING_2027.general as readonly string[]).includes(E.goodFriday);
+  const allNight = metroDay(E.holySaturday).close === "allNight";
+  const shops = `#${slugifyAnchor(SHOPS_HEADING[locale])}`;
+  const metro = `#${slugifyAnchor(METRO_HEADING[locale])}`;
+  const city = locale !== "en" || hasEnglishPage("barcelona") ? municipalityPath(locale, "barcelona") : null;
+  const freeDays = b2link("schoolFreeDays", locale, { ca: "dies de lliure disposició per municipi", es: "días de libre disposición por municipio", en: "school free days by town" }[locale]);
+  const L = <T,>(ca: T, es: T, en: T): T => (locale === "ca" ? ca : locale === "es" ? es : en);
+
+  const holidays = L(
+    `A Barcelona són festius els mateixos dies que a tot Catalunya: el **Divendres Sant, ${d(E.goodFriday, "ca")}**, i el **Dilluns de Pasqua, ${d(E.easterMonday, "ca")}**. El Dijous Sant (${dm(E.holyThursday, "ca")}) és feiner.${localOutside ? ` Les dues festes locals de la ciutat del ${EASTER_YEAR} no toquen a la Setmana Santa: són el ${d(E.whitMonday, "ca")} (Pasqua Granada) i el ${d(BCN_MERCE, "ca")} (La Mercè), segons el calendari de festius de l'Ajuntament.` : ""}${city ? ` Tot l'any, a [festius de Barcelona](${city}).` : ""}`,
+    `En Barcelona son festivos los mismos días que en toda Cataluña: el **Viernes Santo, ${d(E.goodFriday, "es")}**, y el **Lunes de Pascua, ${d(E.easterMonday, "es")}**. El Jueves Santo (${dm(E.holyThursday, "es")}) es laborable.${localOutside ? ` Las dos fiestas locales de la ciudad en ${EASTER_YEAR} no tocan a la Semana Santa: son el ${d(E.whitMonday, "es")} (Pascua Granada) y el ${d(BCN_MERCE, "es")} (La Mercè), según el calendario de festivos del Ayuntamiento.` : ""}${city ? ` Todo el año, en [festivos de Barcelona](${city}).` : ""}`,
+    `Barcelona has the same public holidays as the rest of Catalonia: **Good Friday, ${d(E.goodFriday, "en")}**, and **Easter Monday, ${d(E.easterMonday, "en")}**. Maundy Thursday (${dm(E.holyThursday, "en")}) is a working day.${localOutside ? ` The city's two ${EASTER_YEAR} local holidays are not in Holy Week: they are ${d(E.whitMonday, "en")} (Whit Monday, Pasqua Granada) and ${d(BCN_MERCE, "en")} (La Mercè), according to the City Council's holiday calendar.` : ""}${city ? ` The whole year is on [Barcelona public holidays](${city}).` : ""}`,
+  );
+
+  const bridgeWords = bridge
+    ? L(
+        ` El que proposa per al tercer trimestre és el ${d(bridge.from, "ca")}, que amb la Pasqua Granada fa ${bridge.days} dies sense classe, del ${d(bridge.from, "ca")} al ${d(bridge.to, "ca")}.`,
+        ` El que propone para el tercer trimestre es el ${d(bridge.from, "es")}, que con la Pascua Granada deja ${bridge.days} días sin clase, del ${d(bridge.from, "es")} al ${d(bridge.to, "es")}.`,
+        ` Its third-term day is ${d(bridge.from, "en")}, which with Whit Monday makes ${bridge.days} days without school, ${d(bridge.from, "en")} to ${d(bridge.to, "en")}.`,
+      )
+    : "";
+  const cemb = BCN_FREE && !nextTo.length
+    ? L(
+        ` Cap dels dies de lliure disposició que el Consell d'Educació Municipal de Barcelona (CEMB) proposa a tots els centres no toca aquestes vacances.${bridgeWords} És una proposta de ciutat: cada escola decideix els seus dies (${freeDays}).`,
+        ` Ninguno de los días de libre disposición que el Consell d'Educació Municipal de Barcelona (CEMB) propone a todos los centros toca estas vacaciones.${bridgeWords} Es una propuesta de ciudad: cada colegio decide sus días (${freeDays}).`,
+        ` None of the free-choice days Barcelona's municipal education council (CEMB) proposes to every school touches this break.${bridgeWords} It is a city-wide proposal: each school decides its own days (${freeDays}).`,
+      )
+    : "";
+  const schools = L(
+    `**Escoles de Barcelona:** les vacances són les de tot Catalunya, del ${d(E.schoolFrom, "ca")} al ${d(E.schoolTo, "ca")}, tots dos inclosos; l'últim dia de classe és el ${d(school.lastClass, "ca")} i es torna el ${d(school.back, "ca")}. A la ciutat, el que l'ordre encarrega als serveis territorials d'Educació ho fa el Consorci d'Educació de Barcelona.${cemb}`,
+    `**Colegios de Barcelona:** las vacaciones son las de toda Cataluña, del ${d(E.schoolFrom, "es")} al ${d(E.schoolTo, "es")}, ambos incluidos; el último día de clase es el ${d(school.lastClass, "es")} y se vuelve el ${d(school.back, "es")}. En la ciudad, lo que la orden encarga a los servicios territoriales de Educación lo hace el Consorci d'Educació de Barcelona.${cemb}`,
+    `**Barcelona schools:** the break is the same as across Catalonia, ${d(E.schoolFrom, "en")} to ${d(E.schoolTo, "en")}, both included; the last day of class is ${d(school.lastClass, "en")} and classes restart on ${d(school.back, "en")}. In the city, the Consorci d'Educació de Barcelona does what the order gives to the education department's territorial services.${cemb}`,
+  );
+
+  const getAround = L(
+    `**Botigues i metro:** el ${d(E.easterSunday, "ca")} i el ${d(E.easterMonday, "ca")} les botigues amb horari general han de tancar${fridayClosed ? ", i el Divendres Sant no és cap dels festius d'obertura generals de l'any" : ""} ([obren les botigues per Setmana Santa?](${shops})).${allNight ? ` La nit del ${d(E.holySaturday, "ca")} al ${d(E.easterSunday, "ca")}, el metro no tanca;` : ""} els horaris de cada dia són a [metro i transport per Setmana Santa](${metro}).`,
+    `**Tiendas y metro:** el ${d(E.easterSunday, "es")} y el ${d(E.easterMonday, "es")} las tiendas con horario general deben cerrar${fridayClosed ? ", y el Viernes Santo no es ninguno de los festivos de apertura generales del año" : ""} ([¿abren las tiendas en Semana Santa?](${shops})).${allNight ? ` La noche del ${d(E.holySaturday, "es")} al ${d(E.easterSunday, "es")}, el metro no cierra;` : ""} los horarios de cada día están en [metro y transporte en Semana Santa](${metro}).`,
+    `**Shops and metro:** on ${d(E.easterSunday, "en")} and ${d(E.easterMonday, "en")} shops on general hours must close${fridayClosed ? ", and Good Friday is not one of the year's general opening holidays" : ""} ([are shops open over Easter?](${shops})).${allNight ? ` On the night of ${d(E.holySaturday, "en")} into ${d(E.easterSunday, "en")} the metro runs all night;` : ""} each day's hours are under [metro and public transport over Easter](${metro}).`,
+  );
+
+  return h2(BARCELONA_HEADING[locale], holidays, schools, getAround);
+}
+
 /**
  * 28 Nov 2026: the Catalan date pages of Holy Week (each lists the towns, the
  * shops and the transport of its day), right under the day table:
@@ -1031,6 +1158,8 @@ export function buildEasterBody(locale: Locale): Block[] {
         `No. El ${d(E.holyThursday, "ca")} és un dia feiner a Catalunya. Segons la relació de festes del 2027 publicada al BOE el 13 d'octubre de 2026, és festiu a totes les comunitats autònomes i a Ceuta i Melilla, **excepte a Catalunya i a la Comunitat Valenciana**. Catalunya fa festa, en canvi, el Dilluns de Pasqua, que també és festiu a ${regions}, i enlloc més.`,
         "Si viatges o tens família en una altra comunitat, compta amb el seu calendari: a Madrid o a Andalusia el Dijous Sant és festiu i el Dilluns de Pasqua, no.",
       ),
+      // 1 Dec 2026: "semana santa 2027 barcelona" (see barcelonaBlocks). Body only.
+      ...barcelonaBlocks("ca"),
       ...regionBlocks("ca"),
       ...h2(
         "El Dilluns de Pasqua del 2027",
@@ -1065,13 +1194,13 @@ export function buildEasterBody(locale: Locale): Block[] {
         `Els altres ponts de l'any, amb els dies que cal demanar per a cadascun i els de les festes locals de les grans ciutats, són a ${b2link("bridges2027", "ca", "ponts 2027 a Catalunya")}.`,
       ),
       ...h2(
-        "Obren les botigues el Divendres Sant i el Dilluns de Pasqua?",
+        SHOPS_HEADING.ca,
         `**El ${d(E.easterSunday, "ca")} i el ${d(E.easterMonday, "ca")}, les botigues amb horari general han de tancar.** La llei de comerç (Llei 18/2017, article 36) fixa el diumenge i el dilluns de Pasqua com a dies de tancament, igual que l'1 i el 6 de gener, l'1 de maig, el 24 de juny, l'11 de setembre i el 25 i el 26 de desembre.`,
         `**El Divendres Sant, en general, tampoc.** No és cap dels vuit festius d'obertura del calendari general del 2027 (Ordre EMT/89/2026), que són ${general}. Cada ajuntament n'hi afegeix dos i el podria triar, igual que les empreses de botigues d'alimentació i compra diària, que poden canviar fins a tres dates del calendari general. Els ajuntaments els havien de comunicar abans de l'1 de novembre de 2026 i la llista encara no s'ha publicat; si un ajuntament no en tria cap, s'hi apliquen els dies ${municipalDefault}. El mateix val per al Diumenge de Rams.`,
         `Les botigues que la llei deixa fora d'aquests límits (article 37), com les pastisseries i fleques, les de conveniència, les farmàcies o les d'alimentació de fins a 300 m², poden obrir qualsevol dia: per això les pastisseries poden obrir el Dilluns de Pasqua, el dia de la mona. A Barcelona, l'excepció de la zona turística només val del 15 de maig al 15 de setembre. El detall és a ${b2link("shops", "ca", "quins diumenges i festius obren les botigues a Catalunya")}.`,
       ),
       ...h2(
-        "Metro i transport per Setmana Santa",
+        METRO_HEADING.ca,
         "El Divendres Sant i el Dilluns de Pasqua són festius, i el transport públic hi fa l'horari de festius de cada operador. Al metro de Barcelona, l'horari general de TMB deixa aquests dies així:",
       ),
       metroTable("ca"),
@@ -1159,6 +1288,7 @@ export function buildEasterBody(locale: Locale): Block[] {
         `No. El ${d(E.holyThursday, "es")} es laborable en Cataluña. Según la relación de fiestas de 2027 publicada en el BOE el 13 de octubre de 2026, es festivo en todas las comunidades autónomas y en Ceuta y Melilla, **salvo en Cataluña y en la Comunitat Valenciana**. Cataluña tiene fiesta, en cambio, el Lunes de Pascua, que también es festivo en ${regions}, y en ningún otro sitio.`,
         "Si viajas o tienes familia en otra comunidad, cuenta con su calendario: en Madrid o en Andalucía el Jueves Santo es festivo y el Lunes de Pascua, no.",
       ),
+      ...barcelonaBlocks("es"),
       ...regionBlocks("es"),
       ...h2(
         "El Lunes de Pascua de 2027",
@@ -1193,13 +1323,13 @@ export function buildEasterBody(locale: Locale): Block[] {
         `Los demás puentes del año, con los días que hay que pedir en cada uno y los de las fiestas locales de las grandes ciudades, están en ${b2link("bridges2027", "es", "puentes 2027 en Cataluña")}.`,
       ),
       ...h2(
-        "¿Abren las tiendas el Viernes Santo y el Lunes de Pascua?",
+        SHOPS_HEADING.es,
         `**El ${d(E.easterSunday, "es")} y el ${d(E.easterMonday, "es")}, las tiendas con horario general deben cerrar.** La ley de comercio catalana (Llei 18/2017, artículo 36) fija el domingo y el lunes de Pascua como días de cierre, igual que el 1 y el 6 de enero, el 1 de mayo, el 24 de junio, el 11 de septiembre y el 25 y el 26 de diciembre.`,
         `**El Viernes Santo, en general, tampoco.** No es ninguno de los ocho festivos de apertura del calendario general de 2027 (Orden EMT/89/2026), que son ${general}. Cada ayuntamiento añade dos y podría elegirlo, igual que las empresas de tiendas de alimentación y compra diaria, que pueden cambiar hasta tres fechas del calendario general. Los ayuntamientos debían comunicarlos antes del 1 de noviembre de 2026 y la lista aún no se ha publicado; si un ayuntamiento no elige ninguno, se aplican los días ${municipalDefault}. Lo mismo vale para el Domingo de Ramos.`,
         `Las tiendas que la ley deja fuera de esos límites (artículo 37), como las pastelerías y panaderías, las de conveniencia, las farmacias o las de alimentación de hasta 300 m², pueden abrir cualquier día: por eso las pastelerías pueden abrir el Lunes de Pascua, el día de la mona. En Barcelona, la excepción de la zona turística solo vale del 15 de mayo al 15 de septiembre. El detalle está en ${b2link("shops", "es", "qué domingos y festivos abren las tiendas en Cataluña")}.`,
       ),
       ...h2(
-        "Metro y transporte en Semana Santa",
+        METRO_HEADING.es,
         "El Viernes Santo y el Lunes de Pascua son festivos, y el transporte público tiene el horario de festivos de cada operador. En el metro de Barcelona, el horario general de TMB deja estos días así:",
       ),
       metroTable("es"),
@@ -1285,6 +1415,7 @@ export function buildEasterBody(locale: Locale): Block[] {
       `No. ${d(E.holyThursday, "en")} is a working day in Catalonia. According to the list of 2027 holidays published in the BOE (Spain's official gazette) on 13 October 2026, it is a holiday in every autonomous community and in Ceuta and Melilla **except Catalonia and the Valencian Community**. Catalonia has Easter Monday off instead, which is also a holiday in ${regions}, and nowhere else.`,
       "If you are travelling or have family elsewhere in Spain, go by their calendar: in Madrid or Andalusia Maundy Thursday is a holiday and Easter Monday is not.",
     ),
+    ...barcelonaBlocks("en"),
     ...regionBlocks("en"),
     ...h2(
       "Easter Monday 2027",
@@ -1319,13 +1450,13 @@ export function buildEasterBody(locale: Locale): Block[] {
       `The year's other long weekends, with the days to book for each and those from the big towns' local holidays, are in ${b2link("bridges2027", "en", "long weekends 2027 in Catalonia")}.`,
     ),
     ...h2(
-      "Are shops open on Good Friday and Easter Monday?",
+      SHOPS_HEADING.en,
       `**On ${d(E.easterSunday, "en")} and ${d(E.easterMonday, "en")}, shops on general hours must close.** Catalonia's retail law (Llei 18/2017, article 36) makes Easter Sunday and Easter Monday closing days, like 1 and 6 January, 1 May, 24 June, 11 September and 25 and 26 December.`,
       `**On Good Friday, as a rule, they do not open either.** It is not one of the eight general opening days in 2027 (Order EMT/89/2026), which are ${general}. Each town council adds two days and could choose it, and so could companies running everyday food shops, which may swap up to three dates of the general calendar. Councils had to report their days before 1 November 2026 and the list is not out yet; a council that chooses none gets ${municipalDefault}. The same goes for Palm Sunday.`,
       `Shops the law exempts from these limits (article 37), such as cake shops and bakeries, convenience stores, pharmacies and food shops of up to 300 m², may open any day: that is why cake shops can open on Easter Monday, the day of the mona. In Barcelona, the tourist-zone exception only applies from 15 May to 15 September. Details in ${b2link("shops", "en", "which Sundays and holidays shops open in Catalonia")}.`,
     ),
     ...h2(
-      "Metro and public transport over Easter",
+      METRO_HEADING.en,
       "Good Friday and Easter Monday are public holidays, so public transport runs each operator's holiday timetable. On the Barcelona metro, TMB's standing rules give these hours:",
     ),
     metroTable("en"),
