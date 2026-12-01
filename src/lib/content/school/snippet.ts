@@ -102,6 +102,45 @@ export function generalSchoolDays(year: SchoolYear): number | null {
   return n;
 }
 
+/**
+ * 1 Dec 2026: the three stretches of class the two breaks leave (start to
+ * Christmas, Christmas to Easter, Easter to the end), each with its first and
+ * last day of class and its general-calendar school days (null when that
+ * year's holiday calendar is not published). Ordre EDF/66/2026 speaks of
+ * "tres trimestres" but gives no dates for them, so the page calls these
+ * stretches, not terms, and says so. The three counts add up to
+ * generalSchoolDays(year).
+ */
+export interface SchoolStretch {
+  first: string;
+  last: string;
+  days: number | null;
+}
+
+export function schoolStretches(year: SchoolYear): SchoolStretch[] {
+  const ranges: [string, string][] = [
+    [year.start, addDays(year.christmas[0], -1)],
+    [addDays(year.christmas[1], 1), addDays(year.easter[0], -1)],
+    [addDays(year.easter[1], 1), year.end],
+  ];
+  return ranges.map(([from, to]) => {
+    const covered = isCovered(from) && isCovered(to);
+    let first = "";
+    let last = "";
+    let n = 0;
+    for (let iso = from; iso <= to; iso = addDays(iso, 1)) {
+      // Without the holiday calendar a weekday counts as a class day: only first/last use it then.
+      const wd = weekdayIndex(iso);
+      const isClass = covered ? schoolDay(iso).kind === "school" : wd !== 0 && wd !== 6 && !holidayOn(iso);
+      if (!isClass) continue;
+      if (!first) first = iso;
+      last = iso;
+      n++;
+    }
+    return { first, last, days: covered ? n : null };
+  });
+}
+
 /* -------------------------------------------------------------------------- */
 /* Words                                                                      */
 /* -------------------------------------------------------------------------- */
