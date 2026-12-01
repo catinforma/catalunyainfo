@@ -179,22 +179,25 @@ export function openTodayLines(today: string, locale: Locale, barcelonaLocal: re
   return [shopsLine(today, locale), metro, ...(school ? [school] : [])];
 }
 
+/** "Ordre EDF/66/2026". */
+const ORDER = SCHOOL_SOURCE.name.split(",")[0] ?? SCHOOL_SOURCE.name;
+
 /** The heading over those lines, and the source note under them. */
 export const OPEN_TODAY_UI: Record<Locale, { title: string; spain: string; note: string }> = {
   ca: {
     title: "Què obre avui a Catalunya",
     spain: "A la resta d'Espanya",
-    note: `Botigues: Llei 18/2017 i el calendari d'obertures de cada municipi; metro: horaris publicats per TMB (poden canviar amb poc avís); escoles: ${SCHOOL_SOURCE.name.split(",")[0]}.`,
+    note: `Botigues: Llei 18/2017 i el calendari d'obertures de cada municipi; metro: horaris publicats per TMB (poden canviar amb poc avís); escoles: ${ORDER}.`,
   },
   es: {
     title: "Qué abre hoy en Cataluña",
     spain: "En el resto de España",
-    note: `Tiendas: Ley 18/2017 y el calendario de aperturas de cada municipio; metro: horarios publicados por TMB (pueden cambiar con poco aviso); escuelas: ${SCHOOL_SOURCE.name.split(",")[0].replace("Ordre", "Orden")}.`,
+    note: `Tiendas: Ley 18/2017 y el calendario de aperturas de cada municipio; metro: horarios publicados por TMB (pueden cambiar con poco aviso); escuelas: ${ORDER.replace("Ordre", "Orden")}.`,
   },
   en: {
     title: "What opens today in Catalonia",
     spain: "In the rest of Spain",
-    note: `Shops: Llei 18/2017 and each town's opening calendar; metro: hours published by TMB (they can change at short notice); schools: ${SCHOOL_SOURCE.name.split(",")[0]}.`,
+    note: `Shops: Llei 18/2017 and each town's opening calendar; metro: hours published by TMB (they can change at short notice); schools: ${ORDER}.`,
   },
 };
 
