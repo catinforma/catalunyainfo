@@ -57,7 +57,7 @@ test("transport: where to buy, the airport by train or bus, Sitges zones, and th
 });
 
 test("tourist tax: re-read 25 Nov, three FAQs in the searchers' words, links to the practical guides", () => {
-  assert.equal(LAST_VERIFIED, "2026-11-25");
+  assert.equal(LAST_VERIFIED, "2026-12-01");
   const q = {
     ca: ["Què és la taxa turística de Barcelona?", "La taxa turística va inclosa en el preu de l'hotel?", "Es paga taxa turística a Sitges, Girona o Tarragona?"],
     es: ["¿Qué es la tasa turística de Barcelona?", "¿La tasa turística está incluida en el precio del hotel?", "¿Se paga tasa turística en Sitges, Girona o Tarragona?"],
