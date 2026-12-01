@@ -10,6 +10,7 @@ import { LOCALES } from "@/lib/i18n/config";
 import { legalPath } from "@/lib/i18n/routes";
 import { CALCULATOR_IDS } from "@/lib/programmatic/calculators/paths";
 import { CALC_SOURCE_METHOD, CALCULATORS_WITHOUT_RULE } from "@/lib/programmatic/calculators/source-method";
+import { IPC_SNAPSHOT } from "@/lib/programmatic/ipc/data";
 import { B2_PATHS } from "@/lib/content/batch02/shared";
 import { electionGuideSourceMethod, electionSourceMethod, isOfficialUrl } from "@/lib/programmatic/elections/source-method";
 
@@ -42,10 +43,13 @@ test("every calculator has a source block with at least one official link, in ea
   }
 });
 
-test("the calculators without a cited rule are the statistics pages, and only they lack a checked date when live", () => {
+test("the calculators without a cited rule are the statistics pages, and every calculator prints a checked date", () => {
   assert.deepEqual([...CALCULATORS_WITHOUT_RULE].sort(), ["average-salary", "ipc"]);
   const undated = CALCULATOR_IDS.filter((id) => !CALC_SOURCE_METHOD[id].checkedOn);
-  assert.deepEqual(undated, ["ipc"], "IPC is read from the INE's API daily; every other calculator prints its read date");
+  assert.deepEqual(undated, [], "every calculator prints its read date");
+  // PLA-10K 6.4 (1 Dec 2026): IPC's is the committed snapshot's read day, and the page swaps in the render day when the INE answered.
+  assert.equal(CALC_SOURCE_METHOD.ipc.checkedOn, IPC_SNAPSHOT.asOf);
+  assert.match(readFileSync("src/components/programmatic/ipc/IpcPage.tsx", "utf8"), /checkedOn: live \? data\.today : data\.snapshotAsOf/);
 });
 
 const walk = (dir: string): string[] =>

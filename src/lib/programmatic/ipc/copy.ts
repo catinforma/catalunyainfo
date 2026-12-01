@@ -1,5 +1,5 @@
 import { calcPath, calculatorSlugs } from "@/lib/programmatic/calculators/paths";
-import { caOfMonth, elDay, monthText, num, pct } from "@/lib/programmatic/rent-update/copy";
+import { caOfMonth, elDay, euros, monthText, num, pct } from "@/lib/programmatic/rent-update/copy";
 import type { DateLocale } from "@/lib/programmatic/holidays/format";
 
 /**
@@ -25,7 +25,7 @@ export function ipcEditions(): Record<IpcLocale, string> {
   return { es: ipcPath("es"), ca: ipcPath("ca"), en: ipcPath("en") };
 }
 
-export { caOfMonth, elDay, monthText, num, pct };
+export { caOfMonth, elDay, euros, monthText, num, pct };
 
 /** "4,9 %", "−0,3 %", one decimal as the INE prints the CPI. */
 export function rate(n: number | null, locale: IpcLocale): string {

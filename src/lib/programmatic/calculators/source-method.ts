@@ -19,6 +19,7 @@ import { MADRID_SOURCES } from "@/lib/programmatic/inheritance-tax/regions/madri
 import { RULES_AS_OF as REGION_ISD_AS_OF } from "@/lib/programmatic/inheritance-tax/regions/state";
 import { VALENCIA_SOURCES } from "@/lib/programmatic/inheritance-tax/regions/valencia";
 import { RULES_AS_OF as ISD_AS_OF, SOURCES as ISD } from "@/lib/programmatic/inheritance-tax/rules";
+import { IPC_SNAPSHOT } from "@/lib/programmatic/ipc/data";
 import { INE_LINKS } from "@/lib/programmatic/ipc/series";
 import { IPREM_RULES_AS_OF, SOURCES as IPREM } from "@/lib/programmatic/iprem/rules";
 import { BOE as ITV_BOE, ITV_RULES_AS_OF } from "@/lib/programmatic/itv/rules";
@@ -251,7 +252,8 @@ export const CALC_SOURCE_METHOD: Record<CalculatorId, SourceMethodSpec> = {
   ipc: data({
     sources: [link({ ca: "INE: IPC, últimes dades", es: "INE: IPC, últimos datos", en: "INE: CPI, latest data" }, INE_LINKS.latest), link({ ca: "INE: calendari de publicacions", es: "INE: calendario de publicaciones", en: "INE: release calendar" }, INE_LINKS.calendar)],
     rules: [],
-    checkedOn: null,
+    // The committed snapshot's read day; IpcPage replaces it with the render day when the INE's API answered.
+    checkedOn: IPC_SNAPSHOT.asOf,
     note: { ca: "Les xifres es llegeixen de l'API de l'INE un cop al dia.", es: "Las cifras se leen de la API del INE una vez al día.", en: "The figures are read from the INE's API once a day." },
   }),
   "treasury-bills": data({
