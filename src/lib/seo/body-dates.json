@@ -157,6 +157,11 @@
    "fingerprint": "v1:eb5e7cdaddf501ac3306097e60dc93e5",
    "files": 8
   },
+  "lloguer": {
+   "date": "2026-12-01T22:03:08.000Z",
+   "fingerprint": "v1:7206a4e600132d39dd556dba326bebd8",
+   "files": 6
+  },
   "lottery-check": {
    "date": "2026-12-01T20:19:45.000Z",
    "fingerprint": "v1:cb8a9aff0980d8f7be5582a17bd37994",
@@ -323,8 +328,8 @@
    "files": 18
   },
   "zona-tensionada": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:8a3105d333e1139f9c727e13fc880b82",
+   "date": "2026-12-01T22:03:08.000Z",
+   "fingerprint": "v1:3cc72ce67b9e3431079d52dba174d446",
    "files": 10
   }
  }
