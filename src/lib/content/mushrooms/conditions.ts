@@ -23,7 +23,7 @@ export interface ZoneReading {
 export const WINDOW_DAYS = 15;
 
 /** ISO date the data was read. This is what the page shows as last verified. */
-export const READ_AT = "2026-11-21";
+export const READ_AT = "2026-12-01";
 
 export const SOURCE = {
   name: "Dades meteorològiques de la XEMA",
@@ -63,90 +63,90 @@ export const LEVEL_RULE = [
 export const ZONE_READINGS: readonly ZoneReading[] = [
   {
     "id": "ripolles",
-    "mm": 38.6,
+    "mm": 11.6,
     "stations": 5,
-    "daysSinceRain": 2,
-    "level": "favourable",
+    "daysSinceRain": 5,
+    "level": "patchy",
     "wettest": {
-      "name": "Núria (1.971 m)",
-      "mm": 49.8
+      "name": "Ulldeter (2.413 m)",
+      "mm": 18.5
     }
   },
   {
     "id": "bergueda",
-    "mm": 63.9,
+    "mm": 16.1,
     "stations": 5,
-    "daysSinceRain": 2,
-    "level": "very",
+    "daysSinceRain": 6,
+    "level": "patchy",
     "wettest": {
-      "name": "Santuari de Queralt",
-      "mm": 82.3
+      "name": "Gisclareny",
+      "mm": 25.7
     }
   },
   {
     "id": "garrotxa",
-    "mm": 26.7,
+    "mm": 9.6,
     "stations": 2,
-    "daysSinceRain": 3,
-    "level": "interesting",
+    "daysSinceRain": 6,
+    "level": "patchy",
     "wettest": {
       "name": "la Vall d'en Bas",
-      "mm": 27.7
+      "mm": 11.6
     }
   },
   {
     "id": "osona",
-    "mm": 38.5,
+    "mm": 10.6,
     "stations": 7,
-    "daysSinceRain": 2,
-    "level": "favourable",
+    "daysSinceRain": 6,
+    "level": "patchy",
     "wettest": {
-      "name": "Montesquiu",
-      "mm": 50.7
+      "name": "Cantonigròs",
+      "mm": 12.8
     }
   },
   {
     "id": "pirineu",
-    "mm": 60.7,
+    "mm": 27.6,
     "stations": 24,
-    "daysSinceRain": 0,
-    "level": "very",
+    "daysSinceRain": 2,
+    "level": "interesting",
     "wettest": {
       "name": "Espot (2.519 m)",
-      "mm": 119
+      "mm": 58.3
     }
   },
   {
     "id": "montseny",
-    "mm": 36.1,
+    "mm": 6.6,
     "stations": 9,
-    "daysSinceRain": 3,
-    "level": "favourable",
+    "daysSinceRain": 6,
+    "level": "low",
     "wettest": {
-      "name": "Puig Sesolles (1.666 m)",
-      "mm": 50.7
+      "name": "Tagamanent - PN del Montseny",
+      "mm": 9.9
     }
   },
   {
     "id": "ports",
-    "mm": 29.2,
+    "mm": 5.3,
     "stations": 19,
-    "daysSinceRain": 2,
-    "level": "interesting",
+    "daysSinceRain": 6,
+    "level": "low",
     "wettest": {
       "name": "Batea",
-      "mm": 61.6
+      "mm": 16.2
     }
   },
   {
     "id": "ponent",
-    "mm": 45.2,
+    "mm": 12.6,
     "stations": 31,
-    "daysSinceRain": 2,
-    "level": "favourable",
+    "daysSinceRain": 6,
+    "level": "patchy",
     "wettest": {
-      "name": "Vilanova de Meià",
-      "mm": 83.4
+      "name": "Os de Balaguer - el Monestir d'Avellanes",
+      "mm": 17.5
     }
   }
 ];
