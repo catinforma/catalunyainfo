@@ -118,3 +118,37 @@ export function summarize(day: PvpcDay, system: TariffSystem = "pcb"): DaySummar
 export function perKwh(eurMwh: number): number {
   return eurMwh / 1000;
 }
+
+/** A run of consecutive hours and the mean of their prices, €/MWh. */
+export interface HourWindow {
+  first: HourView;
+  last: HourView;
+  /** Arithmetic mean of the run's REE prices, €/MWh (nothing rounded). */
+  average: number;
+}
+
+/**
+ * The cheapest run of `length` consecutive hours of the day (a washing
+ * machine, a dishwasher), from `fromIndex` on: the lowest mean of REE's own
+ * hourly prices, ties to the earlier run. Hours follow the day's own order, so
+ * on the 23- and 25-hour days a run crosses the clock change as the hours
+ * really do. Null when fewer than `length` hours are left.
+ */
+export function cheapestWindow(summary: DaySummary, length: number, fromIndex = 0): HourWindow | null {
+  const hours = summary.hours.slice(Math.max(0, fromIndex));
+  if (length < 1 || hours.length < length) return null;
+  let best: HourWindow | null = null;
+  for (let i = 0; i + length <= hours.length; i += 1) {
+    const run = hours.slice(i, i + length);
+    const average = mean(run.map((h) => h.price));
+    if (!best || average < best.average) best = { first: run[0]!, last: run[run.length - 1]!, average };
+  }
+  return best;
+}
+
+/** The cheapest hour from `fromIndex` (the current hour) to the end of the day, ties to the earlier; null when none is left. */
+export function cheapestFrom(summary: DaySummary, fromIndex: number): HourView | null {
+  const rest = summary.hours.slice(Math.max(0, fromIndex));
+  if (rest.length === 0) return null;
+  return rest.reduce((best, h) => (h.price < best.price ? h : best));
+}
