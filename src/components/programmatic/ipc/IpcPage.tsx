@@ -19,6 +19,7 @@ import { hubCrumb } from "@/lib/programmatic/calculators/hub";
 import { calcPath } from "@/lib/programmatic/calculators/paths";
 import { bareDay, elDay, ipcEditions, ipcPath, monthText, rate, signedRate, type IpcLocale } from "@/lib/programmatic/ipc/copy";
 import { CATALONIA_IPC, cataloniaSection } from "@/lib/programmatic/ipc/catalonia";
+import { ipcExample } from "@/lib/programmatic/ipc/example";
 import { IPC_FAQ_TITLE, ipcFaq } from "@/lib/programmatic/ipc/faq";
 import { flashAfter, freshnessText, ipcMeta, leadText } from "@/lib/programmatic/ipc/page";
 import { INE_LINKS, IPC_SERIES, IPC_SERIES_IDS, calendarRows, hasCalendarFor, ipcApiUrl, ipcTableUrl, latestFigures, nextReleases, tableRows } from "@/lib/programmatic/ipc/series";
@@ -71,6 +72,9 @@ export function IpcRoute({ locale, data }: { locale: IpcLocale; data: ServerIpcD
   const catalonia = cataloniaSection(locale, latest, CATALONIA_IPC, new Map(data.series.general.map((p) => [p.month, p.value])));
   // 27 Nov 2026 (batch 8J): questions in the searchers' words, built from the same data as the lead (lib/programmatic/ipc/faq.ts).
   const faq = ipcFaq(locale, data, data.today);
+  // PLA-10K 6.4 (1 Dec 2026): a worked example under the result, from the same figures (lib/programmatic/ipc/example.ts).
+  const example = ipcExample(locale, latest, CATALONIA_IPC);
+  const live = data.live.general && data.liveCalendar;
   const day = (iso: string) => bareDay(iso, locale);
 
   const h = L(locale, {
@@ -196,7 +200,17 @@ export function IpcRoute({ locale, data }: { locale: IpcLocale; data: ServerIpcD
                     ))}
                   </dl>
                   {flashLine ? <p>{flashLine}</p> : null}
-                  <SourceMethod spec={calcSourceMethod("ipc")} locale={locale} />
+                  {example ? (
+                    <>
+                      <h3 id="ejemplo">{example.heading}</h3>
+                      {example.lines.map((line) => (
+                        <p key={line}>{line}</p>
+                      ))}
+                      <p className="text-sm text-[var(--color-muted)]">{example.note}</p>
+                    </>
+                  ) : null}
+                  {/* The date checked is the day of this render when the INE answered, else the snapshot's own day. */}
+                  <SourceMethod spec={{ ...calcSourceMethod("ipc"), checkedOn: live ? data.today : data.snapshotAsOf }} locale={locale} />
                   {catalonia ? (
                     <>
                       <h2 id="catalunya">{catalonia.heading}</h2>

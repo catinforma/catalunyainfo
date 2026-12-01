@@ -5,6 +5,7 @@ import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { B2_TITLES, b2href } from "@/lib/content/batch02/shared";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -381,7 +382,7 @@ export function ExtraPayRoute({ locale }: { locale: EpLocale }) {
               <p>{irpfText[0]}</p>
               <Quote text={QUOTE.rirpf82} cite={L(locale, { es: "Reglamento del IRPF, art. 82, operación 5.ª", ca: "Reglament de l'IRPF, art. 82, operació 5a", en: "IRPF Regulation, art. 82, step 5" })} href={SOURCES.rirpf.url} />
               <p>
-                {irpfText[1]} <Link href={net}>{netLabel}</Link> ·{" "}
+                {irpfText[1]} <Link href={net}>{netLabel}</Link> · <Link href={b2href("incomeTax", locale)}>{B2_TITLES.incomeTax[locale]}</Link> ·{" "}
                 <a href={OFFICIAL_LINKS.aeatSimulator} rel="noopener" target="_blank">
                   {aeatLabel}
                 </a>

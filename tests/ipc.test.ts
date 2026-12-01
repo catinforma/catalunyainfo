@@ -24,6 +24,9 @@ import {
   type IpcData,
 } from "../src/lib/programmatic/ipc/series.ts";
 import { loadIpcData, type Fetcher } from "../src/lib/programmatic/ipc/server.ts";
+import { CATALONIA_IPC } from "../src/lib/programmatic/ipc/catalonia.ts";
+import { EXAMPLE_AMOUNT, ipcExample, updateAmount } from "../src/lib/programmatic/ipc/example.ts";
+import { euros, num } from "../src/lib/programmatic/ipc/copy.ts";
 import { SERIES, calendarUrl } from "../src/lib/programmatic/rent-update/ine.ts";
 
 /**
@@ -219,4 +222,34 @@ test("routes: one static route per language, daily revalidation, never dynamicPa
   assert.match(page, /<MoreCalculators current="ipc" locale=\{locale\} \/>/);
   assert.match(page, /calcPath\("pensions-2027", "es"\)/);
   assert.match(page, /calcPath\("rent-update", "es"\)/);
+});
+
+test("worked example (PLA-10K 6.4): the amount is updated with the page's own newest annual rate, and Catalonia's for that month", () => {
+  // Exact cents from integer tenths: no floating-point drift.
+  assert.deepEqual(updateAmount(1000, 4.9), { updated: 1049, change: 49 });
+  assert.deepEqual(updateAmount(1000, -0.3), { updated: 997, change: -3 });
+  assert.deepEqual(updateAmount(850, 2.8), { updated: 873.8, change: 23.8 });
+  assert.equal(ipcExample("es", null), null);
+
+  const latest = latestFigures(IPC_SNAPSHOT)!;
+  const expected = Math.round(EXAMPLE_AMOUNT * (1000 + Math.round(latest.general * 10))) / 1000;
+  for (const l of IPC_LOCALES) {
+    const ex = ipcExample(l, latest, CATALONIA_IPC)!;
+    assert.ok(ex.heading && ex.note, l);
+    assert.ok(ex.lines[0]!.includes(`(1 + ${num(latest.general, 1, l)} / 100) = ${euros(expected, l)}`), `${l}: ${ex.lines[0]}`);
+    // Catalonia's line only while catalonia.ts holds the page's newest month.
+    if (CATALONIA_IPC.month === latest.month) {
+      assert.equal(ex.lines.length, 2, l);
+      assert.ok(ex.lines[1]!.includes(euros(updateAmount(EXAMPLE_AMOUNT, CATALONIA_IPC.annual).updated, l)), `${l}: ${ex.lines[1]}`);
+    } else assert.equal(ex.lines.length, 1, l);
+    assert.equal(ipcExample(l, latest, { month: "1999-01", annual: 9.9 })!.lines.length, 1, `${l}: no regional line for another month`);
+  }
+  if (IPC_SNAPSHOT.asOf === "2026-11-13") {
+    const es = ipcExample("es", latest, CATALONIA_IPC)!;
+    assert.equal(es.lines[0], "Un importe de 1.000,00 € actualizado con el IPC general anual de octubre de 2026 (4,9 %): 1.000,00 € × (1 + 4,9 / 100) = 1.049,00 €. Sube 49,00 €.");
+    assert.equal(es.lines[1], "Con el IPC de Cataluña del mismo mes (4,8 %): 1.000,00 € × (1 + 4,8 / 100) = 1.048,00 €. Sube 48,00 €.");
+    assert.match(ipcExample("en", latest, CATALONIA_IPC)!.lines[0]!, /= €1,049\.00\. It rises by €49\.00\.$/);
+  }
+  const page = readFileSync(join(ROOT, "src/components/programmatic/ipc/IpcPage.tsx"), "utf8");
+  assert.match(page, /ipcExample\(locale, latest, CATALONIA_IPC\)/);
 });

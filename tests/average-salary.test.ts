@@ -24,6 +24,7 @@ import {
 } from "../src/lib/programmatic/average-salary/copy.ts";
 import { EAES_CALENDAR_RECHECK_BY, SALARY_SNAPSHOT as S } from "../src/lib/programmatic/average-salary/data.ts";
 import { decileOf, find, finderData, percentileBand, regionRanking } from "../src/lib/programmatic/average-salary/engine.ts";
+import { EXAMPLE_REGION, EXAMPLE_SALARY, wageExample, wageExampleFigures } from "../src/lib/programmatic/average-salary/example.ts";
 import {
   AGE_BANDS,
   AGE_BANDS_5,
@@ -286,4 +287,40 @@ test("wiring: hub card in the official group, links from the net salary and SMI 
   for (const dir of ["calculadoras/salario-medio", "calculadores/salari-mitja", "calculators/average-salary-spain"]) {
     assert.match(read(`src/app/(public)/[locale]/${dir}/page.tsx`), /AverageSalaryRoute/);
   }
+});
+
+test("worked example (PLA-10K 6.4): 30.000 € placed in the EPA deciles and against Catalonia's and Spain's EAES median and mean, all from the snapshot", () => {
+  const f = wageExampleFigures(S)!;
+  assert.equal(f.salary, EXAMPLE_SALARY);
+  assert.equal(f.region, EXAMPLE_REGION);
+  // Every figure is the snapshot's own.
+  const cat = S.eaes.dist[EXAMPLE_REGION].both;
+  assert.deepEqual(f.regional, { mean: cat.mean!.v, median: cat.median!.v });
+  assert.deepEqual(f.spain, { mean: S.eaes.dist.es.both.mean!.v, median: S.eaes.dist.es.both.median!.v });
+  assert.equal(f.monthly, EXAMPLE_SALARY / 12);
+  assert.equal(f.decile, decileOf(EXAMPLE_SALARY / 12, S.epa.deciles));
+  assert.equal(f.decileFrom, S.epa.deciles.find((d) => d.decile === f.decile)!.lower);
+  assert.deepEqual(f.band, { from: percentileBand(EXAMPLE_SALARY, cat)!.from, to: percentileBand(EXAMPLE_SALARY, cat)!.to });
+  assert.equal(f.epaYear, S.epa.year);
+  assert.equal(f.eaesYear, S.eaes.year);
+
+  const cents = (n: number) => Math.round(n * 100);
+  for (const l of WAGE_LOCALES) {
+    const ex = wageExample(l, S)!;
+    assert.equal(ex.steps.length, 4, l);
+    const all = ex.steps.join(" ");
+    for (const v of [f.regional.mean, f.regional.median, f.spain.mean, f.spain.median]) assert.ok(all.includes(euros(v, l)), `${l}: ${euros(v, l)}`);
+    assert.ok(all.includes(euros(Math.abs(cents(EXAMPLE_SALARY) - cents(f.regional.mean)) / 100, l)), `${l}: gap to the regional mean`);
+    assert.ok(all.includes(euros(f.monthly, l, 1)), l);
+    if (f.decileFrom !== null) assert.ok(all.includes(euros(f.decileFrom, l, 1)), l);
+    assert.ok(ex.heading.includes(REGION_LABEL[EXAMPLE_REGION][l]), l);
+    assert.equal(ex.netLink.href, netSalaryLink(l, EXAMPLE_SALARY, EXAMPLE_REGION));
+  }
+  if (S.eaes.year === 2024 && S.epa.year === 2024) {
+    const es = wageExample("es", S)!;
+    assert.match(es.steps[1]!, /decil 7, de 2\.265,4 € a menos de 2\.659,8 € al mes\. Gana menos entre el 60 % y el 70 % de los asalariados\.$/);
+    assert.match(es.steps[2]!, /mediana 27\.132,93 € y media 31\.730,05 €\. 30\.000 € queda 2\.867,07 € por encima de la mediana y 1\.730,05 € por debajo de la media: gana menos entre el 50 % y el 75 %/);
+    assert.match(wageExample("en", S)!.steps[3]!, /€459\.74 above the mean\.$/);
+  }
+  assert.match(readFileSync(join(import.meta.dirname, "..", "src/components/programmatic/average-salary/AverageSalaryPage.tsx"), "utf8"), /wageExample\(locale, S\)/);
 });

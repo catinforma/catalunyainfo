@@ -5,6 +5,7 @@ import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { B2_TITLES, b2href } from "@/lib/content/batch02/shared";
 import type { ReactNode } from "react";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
@@ -545,6 +546,9 @@ export function SmiRoute({ locale, data }: { locale: SmiLocale; data: SmiPageDat
               <h2 id="irpf">{h.irpf}</h2>
               <p>{irpf[0]}</p>
               <Quote>{QUOTE.rdl5irpf}</Quote>
+              <p>
+                {L(locale, { es: "Los tramos del IRPF, con la escala estatal y la catalana:", ca: "Els trams de l'IRPF, amb l'escala estatal i la catalana:", en: "The income tax (IRPF) brackets, State and Catalan scales:" })} <Link href={b2href("incomeTax", locale)}>{B2_TITLES.incomeTax[locale]}</Link>.
+              </p>
               <p>{netText[0]}</p>
               <div className="ci-table-scroll mt-4">
                 <table className="ci-local-table">

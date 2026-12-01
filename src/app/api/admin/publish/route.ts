@@ -93,6 +93,7 @@ import { editionHubPath, editionPaths } from "@/lib/programmatic/spain-2027/edit
 import { spainDayPaths, spainHubPath, spainPaths } from "@/lib/programmatic/spain-2027/paths";
 import { widgetEditions } from "@/lib/programmatic/embed-2027/places";
 import { reportEditions } from "@/lib/programmatic/holidays/report-copy";
+import { calcEditions } from "@/lib/programmatic/calculators/paths";
 import { netSalaryEditions } from "@/lib/programmatic/net-salary/copy";
 import { workingDaysEditions } from "@/lib/programmatic/working-days/copy";
 import { gordoPaths } from "@/lib/programmatic/gordo/sitemap";
@@ -574,6 +575,11 @@ export async function POST(request: Request) {
     // (lib/programmatic/embed-calc/): the six pages (dynamicParams = true).
     // Never the /embed/ widgets: noindex, and rebuilt by every deploy.
     if (wants("widgets-calculadores")) codePaths.push(...Object.values(netSalaryEditions()), ...Object.values(workingDaysEditions()));
+    // The INE's CPI release mornings (PLA-10K 6.2, 1 Dec 2026): the pensions 2027, CPI and rent-update
+    // calculators read the INE live (revalidate 86400), so a page regenerated before 09:00 Madrid would keep
+    // the old month until the next day. Run this group after the release (first 15 Dec 2026: final November
+    // CPI, the twelfth month of the 2027 pension revaluation) to regenerate, purge and IndexNow-ping the nine pages.
+    if (wants("ipc-ine")) codePaths.push(...(["pensions-2027", "ipc", "rent-update"] as const).flatMap((id) => Object.values(calcEditions(id))));
     // Regulated street parking city by city (/es/zona-azul/…, /ca/zona-blava/…,
     // /en/blue-zone-parking/…): static code routes (dynamicParams = true) built
     // from lib/programmatic/zona-azul/data.ts, shipped by the deploy; this

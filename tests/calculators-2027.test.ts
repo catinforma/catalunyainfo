@@ -11,7 +11,8 @@ import {
   MEI_2027,
   OFFICIAL,
   PENDING,
-  RDL38_CONVALIDATION_RECHECK_BY,
+  RDL38_CONVALIDATION_BOE,
+  RDL38_STATUS,
   SOLIDARITY_2026,
   SOLIDARITY_2027,
   SUBSIDY_INCOME_LIMIT_2027,
@@ -215,9 +216,9 @@ test("onward links: SMI facts, pending pensions and IPREM link to their calculat
   }
 });
 
-test("RDL 38/2026 (IRPF deduction 2027) convalidation is re-read in the BOE before its 30 days run out", () => {
-  assert.ok(
-    today < RDL38_CONVALIDATION_RECHECK_BY,
-    "Search the BOE for the Congress resolution on Real Decreto-ley 38/2026 (convalidación or derogación). Convalidated: drop OFFICIAL.irpfSmi2027.caveat and this guard. Derogated: remove irpfSmi2027 from CALC_2027 and the doc.",
-  );
+test("RDL 38/2026 (IRPF deduction 2027) is convalidated: no caveat, the Congress resolution is a source", () => {
+  assert.equal(RDL38_STATUS, "convalidated");
+  const f = OFFICIAL.irpfSmi2027;
+  assert.equal(f.caveat, undefined, "no convalidation caveat any more");
+  assert.ok(f.sources.some((x) => x.url.endsWith(RDL38_CONVALIDATION_BOE) && x.published === "2026-11-28"), "links the convalidation (BOE 28 Nov 2026)");
 });

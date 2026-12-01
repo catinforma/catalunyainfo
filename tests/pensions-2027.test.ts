@@ -425,3 +425,10 @@ test("how-to: the page renders the section after the law, once per language, wit
   assert.ok(src.indexOf('id="ley"') < src.indexOf('id="como-se-calcula"') && src.indexOf('id="como-se-calcula"') < src.indexOf('id="paguilla"'));
   assert.match(src, /NORMS\.lgss58\.url/);
 });
+
+test("release morning (PLA-10K 6.2): the `ipc-ine` publish group regenerates the pensions, CPI and rent pages in three languages", () => {
+  const route = readFileSync(new URL("../src/app/api/admin/publish/route.ts", import.meta.url), "utf8");
+  assert.match(route, /wants\("ipc-ine"\)\) codePaths\.push\(\.\.\.\(\["pensions-2027", "ipc", "rent-update"\] as const\)\.flatMap\(\(id\) => Object\.values\(calcEditions\(id\)\)\)\)/);
+  // The final November CPI is due on the INE's calendar day; the page reads it live from that day.
+  assert.equal(INE_FINAL_DAY, "2026-12-15");
+});

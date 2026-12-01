@@ -16979,3 +16979,39 @@ Hub `/es/festivos/2027/` (plan 1.5): already the index the plan asks for (common
 **Review 2026-12-15 and 2026-12-22** (`snapshot.py page festivos/2027/madrid 28`, `page castilla-la-mancha 28`, the query×page pull for "calendario laboral madrid 2027"). The day the BOCM/DOCM list is out: transcribe from the bulletin (tests fail until then), note any day that differs from the council's.
 
 **Tests.** New `spain-2027-laboral-1dec` (3), `spain-2027-year-grid` (7); updated `spain-2027-laboral-20nov`, `-27nov`, `spain-cities-2027`, `holiday-serp-push-13nov` (Junta wording). Report of every pending city and the publication each waits for: `informes/2026-12-01-festius-locals-pendents.md` (owner's folder, not in git).
+
+## 2026-12-01 — IPC and average salary: a worked example under the result, and the IPC "Font i mètode" checked date (worker 22C, plan item 6.4; ca/es/en; group of each calculator page)
+
+**URLs.** `/es/calculadoras/ipc/`, `/ca/calculadores/ipc/`, `/en/calculators/spain-inflation-cpi/`; `/es/calculadoras/salario-medio/`, `/ca/calculadores/salari-mitja/`, `/en/calculators/average-salary-spain/`. Body only: no title, meta description, H1 or lead touched.
+
+**What changed.**
+1. IPC: new h3 "Ejemplo: actualizar un importe con el IPC" (ca/en) under the latest-figure block (`lib/programmatic/ipc/example.ts`): 1.000 € updated with the page's newest all-items annual rate (today October 2026, 4,9 % → 1.049,00 €, +49,00 €) and, while `catalonia.ts` holds that same month, with Catalonia's rate (4,8 % → 1.048,00 €); a note that a contract may set another month, index or cap. Computed in integer tenths from the INE API / committed snapshot, so it moves with each release. Its "Font i mètode" block now prints a checked date: the snapshot's read day (13 Nov 2026), or the render day when the INE's API answered (`IpcPage`).
+2. Average salary: new h3 "Ejemplo: un sueldo de 30.000 € brutos al año en Cataluña" (ca/en) under the "people like you" finder (`lib/programmatic/average-salary/example.ts`, the finder's own engine and default salary): 30.000 € ÷ 12 = 2.500,0 €, EPA 2024 decile 7 (2.265,4 € to under 2.659,8 €; 60-70 % earn less); EAES 2024 Catalonia median 27.132,93 € (+2.867,07 €), mean 31.730,05 € (−1.730,05 €), 50-75 % earn less; Spain median 24.497,17 € (+5.502,83 €), mean 29.540,26 € (+459,74 €); link to the net salary calculator with 30.000 € and Catalonia filled in.
+
+**Baseline (GSC 4 Nov-1 Dec 2026, clicks / impressions / position).** IPC es 1 / 512 / 14.3 ("ipc catalunya 2026" 21 at 7.7), ca 3 / 557 / 6.6 ("ipc catalunya 2026" 39 at 8.8), en 0 / 443 / 7.2 ("inflation rate spain" 15 at 11.5). Salary es 2 / 552 / 14.3 ("sueldo promedio en españa 2026" 6 at 6.2), ca 3 / 289 / 5.4 ("salari mitja catalunya 2026" 20 at 8.4), en 5 / 431 / 22.3 ("average salary in spain" 12 at 45.9).
+
+**Prediction.** CTR up on the IPC ca/es pages for the Catalonia queries (position 7-9 today) and on "salari mitjà catalunya 2026"; no position loss.
+
+**Review 2026-12-29** (`snapshot.py page calculadores/ipc/ 28` and the five others). Note: the IPC page's November figures arrive 15 Dec (the example follows by itself; Catalonia's line drops until `catalonia.ts` is re-read), and the EPA 2025 deciles (released 25 Nov) will change the salary example's decile step when the snapshot is rebuilt.
+
+**Tests.** `tests/ipc.test.ts` (+1), `tests/average-salary.test.ts` (+1), `tests/source-method.test.ts` (every calculator now has a checked date; IPC's is the snapshot's and the page swaps in the render day).
+
+## 2026-12-01 — Calculators 2027 (worker 22C, plan items 6.1, 6.2, 6.4, 6.5): RDL 38/2026 convalidated, working-days deadlines table, topic links between calculators and to the IRPF guide, CPI release-morning publish group (ca/es/en; body, links and code only: no title, meta description, H1 or lead touched; deploy, then group `ipc-ine` on 15 Dec after 09:00)
+
+**URLs.** Every calculator page's "Calculadoras relacionadas" box for: `euribor-hoy`, `hipoteca`, `impuestos-compra-vivienda`, `gastos-compraventa-vivienda`, `plusvalia-municipal`, `subida-pensiones-2027`, `actualizar-alquiler`, `letras-del-tesoro`, `iprem` (and their ca/en editions). Body: `/es/calculadoras/dias-habiles/` (+ `/ca/calculadores/dies-habils/`, `/en/calculators/working-days-spain/`), `salario-minimo-2027`, `paga-extra`, `cuota-autonomos` (+ ca/en); the "Ya oficial para 2027" block on `sueldo-neto` and `paga-extra` (RDL 38/2026 caveat removed).
+
+**What changed.**
+1. `calculators/year-2027.ts`: RDL 38/2026 (IRPF earned-income deduction 2027) was convalidated by the Diputación Permanente on 26 Nov (BOE-A-2026-25021, BOE 28 Nov, read 1 Dec): the "el Congreso tiene que convalidarlo" caveat and its 18 Dec guard are gone; the resolution is a second source.
+2. Working days: h3 "Los plazos más buscados" with a table of 5, 10, 15, 20 and 30 días hábiles notified on 30 Nov 2026: last day in the reader's place and the other one (Madrid / Barcelona) and as calendar days, from the engine (`pageFigures.cases`). Queries: "15 dias habiles" (pos 24.7), "30 dias habiles" (38.2 / 21.7 ca), "10 dies habils" (10.5).
+3. Related calculators (`related.ts` PINNED): Euribor → mortgage; mortgage → Euribor, buying costs, purchase taxes; purchase taxes ↔ buying costs ↔ mortgage; pensions 2027 → IPC; rent update → IPC, rent-control zones; Letras → Euribor; IPREM → PNC, subsidy, bono social; plusvalía → buying costs, inheritance tax by community.
+4. SMI ("¿El SMI paga IRPF?"), extra pay (IRPF section) and self-employed ("Qué no incluye") link the IRPF brackets guide `/es/guias/tramos-irpf-cataluna/`.
+5. Publish group `ipc-ine` (`/api/admin/publish`): regenerates, purges and IndexNow-pings the pensions 2027, IPC and rent-update pages in three languages (they read the INE live but regenerate once a day).
+6. `home-purchase-tax/as-of.ts` COMMUNITIES_REREAD_BY 1 Feb → 2 Jan 2027 (regional ITP/AJD changes apply from 1 January).
+
+**Baseline (GSC 4 Nov-1 Dec 2026, clicks / impressions, three editions).** Working days 19 / 2,717 (es pos 7.9, ca 5.4); SMI 14 / 1,888; pensions 2027 48 / 1,740; extra pay 16 / 927; rent update 868 impr; self-employed es 1 / 414 (pos 13.8); Euribor 68 impr; mortgage 0.
+
+**Prediction.** More pages per session on the calculators (GA4 related_content_click with link_context related_calculators); the working-days page gains on "15/30 dias habiles" (today pos 21-38).
+
+**Review 2026-12-29** (`snapshot.py page calculadoras/dias-habiles/ 28`, `page calcul 28`; GA4 related_content_click by page).
+
+**Tests.** `calculators-2027` (RDL 38 test replaced), `related-calculators` (+2), `working-days` (+1, hand-checked dates), `pensions-2027` (+1), `home-purchase-tax`, `smi-2027`, `extra-pay`, `self-employed`, `calculators-hub`, `calculator-context-links`, `calculators-first-screen`; `npx tsc --noEmit -p .` clean.
