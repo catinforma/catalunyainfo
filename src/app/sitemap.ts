@@ -56,6 +56,7 @@ import { EURIBOR_SNAPSHOT } from "@/lib/programmatic/euribor/data";
 import { mortgageSitemapEntries } from "@/lib/programmatic/mortgage/page";
 import { itvSitemapEntries } from "@/lib/programmatic/itv/page";
 import { weeklyMarketsSitemapEntries } from "@/lib/programmatic/weekly-markets/sitemap";
+import { rentPricesSitemapEntries } from "@/lib/programmatic/rent-prices/sitemap";
 import { zonaAzulSitemapEntries } from "@/lib/programmatic/zona-azul/sitemap";
 import { htSitemapEntries } from "@/lib/programmatic/home-purchase-tax/page";
 import { pcSitemapEntries } from "@/lib/programmatic/purchase-costs/page";
@@ -272,6 +273,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...dated("zona-azul", [...zonaAzulSitemapEntries()]),
     // Weekly street markets of Vic and Mataró (council pages, 25 Nov 2026 pilot), in ca, es and en.
     ...dated("mercats-setmanals", [...weeklyMarketsSitemapEntries()]),
+    // Average rent and tensioned zone for the 50 largest towns (Incasòl deposits, PLA-10K 13.2 pilot, 1 Dec 2026), in ca, es and en.
+    // Dataset pages: lastmod = the snapshot's read day, the Dataset dateModified they print.
+    ...dated("lloguer", [...rentPricesSitemapEntries()], { dataOnly: true }),
     // Taxes on buying a home: ITP or IVA + AJD by community (calculators family, group "housing"), in es, ca and en.
     ...dated("home-purchase-tax", [...htSitemapEntries()]),
     // Home buying costs: notary and Land Registry fees on their official scales plus the taxes above (calculators family, group "housing"), in es, ca and en.
