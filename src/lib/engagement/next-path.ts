@@ -154,7 +154,8 @@ export function previousDatePage(iso: string, locale: Locale, today: string): st
 export function dateNextPath(iso: string, locale: Locale, self: string, today: string, strikes: { asOf?: string; spainAsOf?: string } = {}): NextStep | null {
   const bridgeAhead = today <= DECEMBER_BRIDGE_LAST_DAY;
   const bridge = bridgeAhead && iso.startsWith("2026-12-") ? tagged(b2Step("decemberBridge", locale), "holiday_guide", locale) : null;
-  const next = nextDatePage(iso, locale, today);
+  // Never a past day as the next step (head, 1 Dec 2026): on a page whose date has gone by, the first date page from today on.
+  const next = nextDatePage(iso < today ? addDays(today, -1) : iso, locale, today);
   const nextDay = next ? tagged({ href: datePath(locale, next), label: dateQuestion(next, locale) }, "holiday_day", locale) : null;
   const strike = tagged(strikeAheadStep("catalonia", locale, today, { sameDay: iso, ...strikes }), "strike_day", locale);
   const shops = bridgeAhead && DECEMBER_BRIDGE_DATE_PAGES.includes(iso) ? tagged(b2Step("shops", locale), "shops", locale) : null;

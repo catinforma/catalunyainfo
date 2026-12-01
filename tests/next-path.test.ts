@@ -127,6 +127,26 @@ test("date page: the December bridge and the shops while the bridge is ahead, th
   }
 });
 
+test("no box ever offers a past day: date, town and city links are from today on", () => {
+  for (const today of ["2026-12-01", "2026-12-09", "2027-02-01"]) {
+    for (const locale of LOCALES) {
+      for (const iso of DATE_PAGES) {
+        const step = dateNextPath(iso, locale, datePath(locale, iso), today);
+        for (const link of step?.links ?? []) {
+          const target = DATE_PAGES.find((d) => datePath(locale, d) === link.href);
+          if (target) assert.ok(target >= today, `${iso} ${locale} ${today}: ${link.href}`);
+          // The December bridge guide only while the bridge is ahead.
+          if (link.target === "holiday_guide") assert.ok(today <= "2026-12-08", `${iso} ${today}`);
+        }
+      }
+    }
+  }
+  // A November 2026 page read on 1 Dec: the next date page is 7 Dec, not a November day.
+  const nov = dateNextPath("2026-11-01", "es", datePath("es", "2026-11-01"), TODAY)!;
+  const day = nov.links.find((l) => l.target === "holiday_day");
+  if (day) assert.ok(DATE_PAGES.find((d) => datePath("es", d) === day.href)! >= TODAY);
+});
+
 test("day to day: previous and next date pages, in order, skipping noindex pages", () => {
   const first = DATE_PAGES[0]!;
   const last = DATE_PAGES.at(-1)!;
