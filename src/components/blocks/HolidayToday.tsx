@@ -14,6 +14,7 @@ import Link from "next/link";
 import { LOCAL_SOURCE, loadLocalCalendar, placesWithHolidayOn, type LocalHolidayPlace } from "@/lib/content/holidays/local";
 import { summariseLocalDay, tomorrowLocalPlaces } from "@/lib/content/holidays/local-today";
 import { todayAnswer } from "@/lib/content/holidays/today-answer";
+import { OPEN_TODAY_UI, openTodayLines, spainLine, tomorrowOf } from "@/lib/content/holidays/today-extras";
 import { getMessages } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { dateQuestion } from "@/lib/programmatic/holidays/copy";
@@ -152,6 +153,16 @@ export async function HolidayToday({ locale, now }: { locale: Locale; now?: Date
 
   const weekend = weekdayIndex(today) === 0 || weekdayIndex(today) === 6;
 
+  // Plan 2.2 (1 Dec 2026, today-extras.ts): the rest of Spain today and tomorrow (BOE tables), and what opens
+  // today in Catalonia (shops, Barcelona metro with its two local days, schools).
+  const spain = [spainLine(today, "today", locale), spainLine(tomorrowOf(today), "tomorrow", locale)].filter((l) => l !== null);
+  const barcelonaLocal = [local, localNextYear]
+    .flatMap((calendar) => calendar?.places ?? [])
+    .filter((place) => place.key.startsWith("08019") && !place.isNucleus)
+    .flatMap((place) => place.dates);
+  const open = openTodayLines(today, locale, barcelonaLocal);
+  const openUi = OPEN_TODAY_UI[locale];
+
   const upcoming = allHolidays().filter((holiday) => holiday.date >= today);
   // The next twelve dated questions: with the 2027 pages (2 Nov 2026) the full list runs to 34, and
   // this block is about today; the holiday hubs list them all.
@@ -186,7 +197,26 @@ export async function HolidayToday({ locale, now }: { locale: Locale; now?: Date
             )}
           </dd>
         </div>
+        {spain.length > 0 ? (
+          <div>
+            <dt>{openUi.spain}</dt>
+            <dd>
+              {spain.map((line) => (
+                <span key={line.text} className="block">
+                  {line.text}
+                  {line.link ? (
+                    <>
+                      {" "}
+                      <Link href={line.link.href}>{line.link.label}</Link>.
+                    </>
+                  ) : null}
+                </span>
+              ))}
+            </dd>
+          </div>
+        ) : null}
       </dl>
+
 
       {/* Which question this is: work holidays, not shop opening (the shops guide answers that one). */}
       <p className="ci-today-note ci-today-scope">
@@ -200,6 +230,20 @@ export async function HolidayToday({ locale, now }: { locale: Locale; now?: Date
           {localTomorrow ? <LocalDay places={localTomorrow} iso={tomorrow} locale={locale} t={t} heading={t.localTomorrow} none={t.localTomorrowNone} /> : null}
         </div>
       )}
+
+      {/* Plan 2.2 (1 Dec 2026): what opens today, after the local towns (the 25 Nov first-screen order is kept). */}
+      <h3 className="ci-today-subtitle">{openUi.title}</h3>
+      <dl className="ci-today-facts">
+        {open.map((line) => (
+          <div key={line.label}>
+            <dt>{line.label}</dt>
+            <dd>
+              {line.text} <Link href={line.href}>{line.linkLabel}</Link>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="ci-today-note">{openUi.note}</p>
 
       {/* Local questions go to the town pages (ca/es) or the all-towns guide (en): the next step after "no" or "yes in Catalonia". */}
       <p className="ci-today-find">
