@@ -58,8 +58,8 @@
    "files": 27
   },
   "elections": {
-   "date": "2026-11-29T13:28:32.000Z",
-   "fingerprint": "v1:1000400f6d21f5afe64c5b9bab7243bb",
+   "date": "2026-12-01T12:34:01.000Z",
+   "fingerprint": "v1:67f3cba951ae1e3b974e44ed079da609",
    "files": 36
   },
   "embed-2027": {
@@ -208,8 +208,8 @@
    "files": 9
   },
   "polls": {
-   "date": "2026-11-28T12:27:16.000Z",
-   "fingerprint": "v1:f281828927f046d82a5c3209fbbb88aa",
+   "date": "2026-12-01T12:41:06.000Z",
+   "fingerprint": "v1:d9c208d6723e4d2fd758572645d7ebff",
    "files": 13
   },
   "purchase-costs": {
