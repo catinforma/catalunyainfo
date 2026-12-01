@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/config";
+import type { Region } from "@/lib/programmatic/holidays/boe-2027";
 
 import type { B2Key, B2Source } from "./shared";
 
@@ -17,6 +18,15 @@ import type { B2Key, B2Source } from "./shared";
 export type L = Record<Locale, string>;
 
 export type SpainStrikeSector = "general" | "rail" | "air" | "industry" | "education" | "health" | "services";
+
+/**
+ * 1 Dec 2026 (plan 4.4): where a strike applies, for the hub's "by community"
+ * index (strikes-spain-index.ts): "all" for a Spain-wide call, else the
+ * communities it touches (the BOE's codes: "PV", "MD", "CT"...). Read from
+ * the call or the order, like `scope`. A test requires it on every strike
+ * still to come, on the drafts and on every open airport strike.
+ */
+export type SpainRegions = "all" | Region[];
 
 /**
  * official: a registered call or an official minimum-services order or
@@ -48,6 +58,8 @@ export interface SpainStrike {
   /** Every day of action (ISO, civil date in Madrid), ascending. */
   dates: string[];
   sector: SpainStrikeSector;
+  /** 1 Dec 2026: where it applies (see SpainRegions). */
+  regions?: SpainRegions;
   status: SpainCallStatus;
   /** After the date in the heading, lower case, tense-neutral. */
   title: L;
@@ -111,6 +123,8 @@ export interface SpainOpenStrike {
    * strike is removed.
    */
   msValidUntil: string;
+  /** 1 Dec 2026: the communities of the airports it touches (see SpainRegions). */
+  regions?: SpainRegions;
   /** 25 Nov 2026: short name for the day-by-day answers ("Serveo, limpieza de Barajas"). */
   short: L;
   /** First day the strike is on (ISO), or the first day of the resolution when the call's own start is not on the Ministry's list. */

@@ -984,6 +984,7 @@ const SPAIN_STRIKES_ALL: SpainStrike[] = [
   {
     // 19 Nov 2026 (read that day): the Basque Government's order of 17 Nov, on its list of minimum-services orders.
     id: "huelga-residencias-bizkaia-2026-11-19",
+    regions: ["PV"],
     dates: ["2026-11-19", "2026-12-17", "2027-01-21"],
     sector: "services",
     status: "official",
@@ -1034,6 +1035,7 @@ const SPAIN_STRIKES_ALL: SpainStrike[] = [
   {
     // 19 Nov 2026 (read that day): the Basque Government's order of 17 Nov, on its list of minimum-services orders.
     id: "huelga-residencias-gipuzkoa-2026-11-20",
+    regions: ["PV"],
     dates: ["2026-11-20", "2026-12-22", "2026-12-23"],
     sector: "services",
     status: "official",
@@ -1150,6 +1152,7 @@ const SPAIN_STRIKES_ALL: SpainStrike[] = [
     // 24 Nov 2026 (read that day): the Basque Government's order of 26 Oct, on its list of minimum-services orders. The order also covers 30 Oct
     // (past, never listed here). The callers keep the December days on a condition (LAB 13 Nov, ELA 17 Nov): talks on 2 Dec. Re-read on 3 Dec.
     id: "huelga-osakidetza-2026-12-09",
+    regions: ["PV"],
     dates: ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14"],
     sector: "health",
     status: "official",
@@ -1229,6 +1232,7 @@ const SPAIN_STRIKES_ALL: SpainStrike[] = [
     // organisations called from 14 Oct; their current notices were not read, so it is not listed. BOCM 20-24 Nov: no further order. CSIF's appeal to the TSJ of
     // Madrid (20 Nov, by its own post): no ruling on its site on 25 Nov.
     id: "huelga-madrid-colegios-csif-2026-11-26",
+    regions: ["MD"],
     dates: ["2026-11-26", "2026-11-30", "2026-12-01", "2026-12-10", "2026-12-11", "2026-12-16", "2026-12-18"],
     sector: "education",
     status: "official",
@@ -1291,6 +1295,7 @@ const SPAIN_STRIKES_ALL: SpainStrike[] = [
    */
   {
     id: "huelga-transporte-carretera-2026-12-23",
+    regions: "all",
     draft: true,
     dates: ["2026-12-23", "2026-12-24"],
     sector: "services",
@@ -1352,6 +1357,7 @@ export const SPAIN_STRIKES: SpainStrike[] = SPAIN_STRIKES_ALL.filter((strike) =>
 export const SPAIN_OPEN_STRIKES: SpainOpenStrike[] = [
   {
     id: "huelga-saerco-controladores",
+    regions: ["AN", "GA", "MD", "CN"],
     // 30 Nov 2026: a new resolution (nº 56, signed 30 Nov) is in force from 1 Dec 2026 to 31 Jan 2027; SAERCO left El Hierro's tower on 17 Nov.
     msValidUntil: "2027-01-31",
     inForceFrom: "2026-04-17",
@@ -1380,6 +1386,7 @@ export const SPAIN_OPEN_STRIKES: SpainOpenStrike[] = [
   // as on; if the list publishes a new Groundforce resolution, add the entry back citing it.
   {
     id: "huelga-outsmart-barajas",
+    regions: ["MD"],
     // 29 Nov 2026: a new resolution (nº 57, signed 27 Nov) is in force from 1 Dec 2026 to 31 Jan 2027 (quotes in the 29 Nov note above STRIKES_SPAIN_AS_OF).
     msValidUntil: "2027-01-31",
     // The resolution's effects start on 1 Oct 2026; the Ministry's list gives no start day for the call itself. Mondays, Thursdays to Sundays only.
@@ -1405,6 +1412,7 @@ export const SPAIN_OPEN_STRIKES: SpainOpenStrike[] = [
   {
     // 25 Nov 2026 (read ~10:10 CET): new on the Ministry's air list that morning; the resolution was signed on 24 Nov at 20:45. It starts at 23:00 on the 25th, so 26 Nov is its first full day.
     id: "huelga-serveo-barajas-limpieza",
+    regions: ["MD"],
     msValidUntil: "2027-01-31",
     inForceFrom: "2026-11-25",
     startsAt: "23.00",
