@@ -54,7 +54,9 @@ import { indexCopy, indexLine, indexTableRows, regionRows, sectorOfCatalanScope,
  *    A test fails 4 days after it, and on the Monday after its week (the
  *    "this week" table would be last week's).
  *  - New strike: add an entry to SPAIN_STRIKES in all three languages,
- *    "called" with minimum services "pending" until an official order is out.
+ *    "called" with minimum services "pending" until an official order is out,
+ *    with its `sector` and `regions` (the by-sector and by-community index).
+ *    Where to look each weekday and the 48-hour target: docs/STRIKES_RUNBOOK.md.
  *  - Minimum services out: status "official" / "published", rewrite `basis`,
  *    `minimumServices.short` and `.text` with the order's link.
  *  - A strike also in the Catalan hub (`catalanEntry`): change its days in
