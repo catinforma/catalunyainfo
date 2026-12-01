@@ -1692,6 +1692,56 @@
     line-height: 1.4;
     color: var(--color-muted);
   }
+  /* Day to day on the "is <date> a holiday?" pages (plan 9.2, 1 Dec 2026): the
+     date pages before and after, one per line, each link a 44px target. */
+  .ci-day-to-day ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ci-day-to-day li {
+    margin: 0;
+  }
+  .ci-day-to-day a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .ci-day-to-day .ci-day-to-day-dir {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  /* The rebuilt box (plan 9.1, 1 Dec 2026, lib/engagement/next-path.ts): the step
+     word in a fixed column before each link instead of the arrow, so the path
+     (holidays, strikes, calculator, electricity) reads down the left edge. The
+     link keeps its 44px target; at 360px the word column takes 5.5rem and the
+     link wraps beside it. Server-rendered text only: no layout shift. */
+  .ci-next-step.is-path .ci-next-step-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .ci-next-step.is-path .ci-next-step-kind {
+    flex: none;
+    width: 5.5rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-moss);
+  }
+  .ci-next-step.is-path .ci-next-step-body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ci-next-step.is-path .ci-next-step-list a::before {
+    content: none;
+  }
+  .ci-next-step.is-path .ci-next-step-note {
+    margin-left: 0;
+  }
 
   /* --- Town hub (components/TownHub.tsx) --------------------------------
      The town's other pages, low on each per-town page. Two classes, so it
