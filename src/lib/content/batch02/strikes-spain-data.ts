@@ -1373,26 +1373,11 @@ export const SPAIN_OPEN_STRIKES: SpainOpenStrike[] = [
       SRC.ministryAir,
     ],
   },
-  {
-    id: "huelga-groundforce-el-prat",
-    msValidUntil: "2026-11-30",
-    inForceFrom: "2026-08-04",
-    short: { ca: "Groundforce a El Prat", es: "Groundforce en El Prat", en: "Groundforce at El Prat" },
-    title: {
-      ca: "Groundforce: personal de terra a l'aeroport de Barcelona-El Prat",
-      es: "Groundforce: personal de tierra en el aeropuerto de Barcelona-El Prat",
-      en: "Groundforce: ground staff at Barcelona-El Prat airport",
-    },
-    text: {
-      ca: `Vaga convocada pel sindicat CGT a Groundforce BCN 2023 UTE, a l'aeroport Josep Tarradellas Barcelona-El Prat, indefinida des del 4 d'agost de 2026, 24 hores cada dia. La ${link(U.groundforceResolution, "resolució de serveis mínims")} vigent té efectes de l'1 d'octubre al 30 de novembre de 2026, segons ${link(U.ministryAir, "la llista del Ministeri de Transports")}.`,
-      es: `Huelga convocada por el sindicato CGT en Groundforce BCN 2023 UTE, en el aeropuerto Josep Tarradellas Barcelona-El Prat, indefinida desde el 4 de agosto de 2026, 24 horas cada día. La ${link(U.groundforceResolution, "resolución de servicios mínimos")} vigente tiene efectos del 1 de octubre al 30 de noviembre de 2026, según ${link(U.ministryAir, "la lista del Ministerio de Transportes")}.`,
-      en: `A strike called by the CGT union at Groundforce BCN 2023 UTE, at Josep Tarradellas Barcelona-El Prat airport, indefinite since 4 August 2026, 24 hours every day. The ${link(U.groundforceResolution, "minimum-services resolution")} in force runs from 1 October to 30 November 2026, according to ${link(U.ministryAir, "the Ministry of Transport's list")}.`,
-    },
-    sources: [
-      { name: "Resolución de servicios mínimos de la huelga en Groundforce BCN 2023 UTE (efectos del 1 de octubre al 30 de noviembre de 2026)", url: U.groundforceResolution, publisher: MINISTRY },
-      SRC.ministryAir,
-    ],
-  },
+  // 1 Dec 2026 (worker 20C, ci-fonts; read 13:00-13:30 CET): "huelga-groundforce-el-prat" removed. The Ministry's air list
+  // (U.ministryAir) still ends Groundforce's entry with «los efectos de la resolución serán del 1 de octubre hasta el 30 de noviembre de 2026»
+  // (PDF nº 49) and carries no new resolution for it: the newest items are nº 56 (SAERCO) and nº 57 (Outsmart), both from 1 Dec. CGT
+  // Catalunya's site search for "groundforce": no result. With no minimum-services order in force from 1 Dec, the page does not list the strike
+  // as on; if the list publishes a new Groundforce resolution, add the entry back citing it.
   {
     id: "huelga-outsmart-barajas",
     // 29 Nov 2026: a new resolution (nº 57, signed 27 Nov) is in force from 1 Dec 2026 to 31 Jan 2027 (quotes in the 29 Nov note above STRIKES_SPAIN_AS_OF).

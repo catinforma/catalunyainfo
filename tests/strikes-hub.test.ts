@@ -670,6 +670,9 @@ test("known answers read on the evening of 30 October 2026: Ouigo's resolution, 
     const groundforce = body.split(/\n|(?<=[.!?])\s+(?=[A-ZÀ-Ú])/).find((p) => p.includes("Groundforce")) ?? "";
     assert.match(groundforce, /77%[^.]*55%[^.]*34%/, `${locale}: ${groundforce}`);
     assert.match(groundforce, /30 (de novembre|de noviembre|November) (de )?2026/, locale);
+    // 1 Dec 2026 (20C): the resolution ended on 30 Nov and the Ministry's air list carried no new one: past tense, with the read day.
+    assert.match(groundforce, /va ser vigent fins|estuvo vigente hasta|it ran until/, `${locale}: past tense`);
+    assert.match(body, /(1 de desembre de 2026 la llista del Ministeri no en publicava|1 de diciembre de 2026 la lista del Ministerio no publicaba|1 December 2026 the Ministry's list carried no new)/, locale);
     assert.ok(JSON.stringify(STRIKES_GUIDE.editions[locale].blocks).includes(`](${STRIKE_URLS.groundforce})`), locale);
   }
   assert.ok(!STRIKES.some((s) => /groundforce/i.test(s.id)));
