@@ -42,11 +42,17 @@
  *   gener and 16 de maig): not used here, the 2027 municipal lists are not
  *   in the DOGC.
  *
- * COUNCIL_CALENDARS_REREAD_BY: a test fails from the day after it.
+ * Re-read on 1 Dec 2026 (worker 23B) with curl and a browser User-Agent, 19:40 UTC (20:40 in Catalonia), both HTTP
+ * 200: the Barcelona page still titled "Calendari d'obertura de comerços en diumenges i dies festius 2026" with the
+ * same days quote and "Dies de lliure obertura dins l'horari habitual a la ciutat de Barcelona"; the Badalona page
+ * still titled "Calendari d'obertura d'establiments comercials en diumenges i festius" with the same 2026 sentence
+ * and the same "PER A L'ANY 2027" block. Every quote below is still on the page, word for word.
+ *
+ * COUNCIL_CALENDARS_REREAD_BY: a test fails from the day after it (one more read before 8 Dec).
  */
 
-export const COUNCIL_CALENDARS_READ = { date: "2026-11-25", time: "16:40" } as const;
-export const COUNCIL_CALENDARS_REREAD_BY = "2026-12-03";
+export const COUNCIL_CALENDARS_READ = { date: "2026-12-01", time: "20:40" } as const;
+export const COUNCIL_CALENDARS_REREAD_BY = "2026-12-07";
 
 export interface CouncilCalendar {
   slug: "barcelona" | "badalona";

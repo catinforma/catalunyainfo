@@ -9,7 +9,7 @@ import {
 import { BARCELONA_DOGC_ENTRY, COUNCIL_CALENDARS, COUNCIL_CALENDARS_READ } from "@/lib/content/batch02/shops-council-calendars";
 
 import { isAran } from "./data";
-import { dayMonth, dayMonthYear, weekdayDayMonth, type DateLocale } from "./format";
+import { caDayArticle, dayMonth, dayMonthYear, weekdayDayMonth, type DateLocale } from "./format";
 import { caA, caStart, esName, joinList } from "./names";
 import type { MuniLocale } from "./paths";
 import type { SnapshotMunicipality } from "./types";
@@ -60,7 +60,7 @@ export function councilCopy(slug: string, locale: DateLocale): CouncilCopy | nul
     const [days, note] = c.quotes.map(q) as [string, string];
     const dogc = q(BARCELONA_DOGC_ENTRY);
     const text = {
-      ca: `Barcelona ho diu així a la seva guia (Ajuntament de Barcelona, llegida el ${date} a les ${time}): ${days}, ${note}. El 8 de desembre de 2026 és, doncs, dia d'obertura autoritzada, igual que a la Resolució EMT/4342/2025 (DOGC 9551, 27.11.2025), que per a Barcelona diu: ${dogc} L'horari efectiu depèn de cada establiment.`,
+      ca: `Barcelona ho diu així a la seva guia (Ajuntament de Barcelona, llegida ${caDayArticle(COUNCIL_CALENDARS_READ.date)}${date} a les ${time}): ${days}, ${note}. El 8 de desembre de 2026 és, doncs, dia d'obertura autoritzada, igual que a la Resolució EMT/4342/2025 (DOGC 9551, 27.11.2025), que per a Barcelona diu: ${dogc} L'horari efectiu depèn de cada establiment.`,
       es: `Barcelona lo dice así en su guía (Ayuntamiento de Barcelona, leída el ${date} a las ${time}), en catalán: ${days}, ${note}. El 8 de diciembre de 2026 es, por tanto, día de apertura autorizada, igual que en la Resolución EMT/4342/2025 (DOGC 9551, 27.11.2025), que para Barcelona dice: ${dogc} El horario efectivo depende de cada establecimiento.`,
       en: `Barcelona says so in its city guide (Barcelona City Council, read on ${date} at ${time}), in Catalan: ${days}, ${note}. So 8 December 2026 is a day of authorised opening, as in Resolution EMT/4342/2025 (DOGC 9551, 27 Nov 2025), which says for Barcelona: ${dogc} Actual opening hours depend on each shop.`,
     }[locale];
@@ -68,7 +68,7 @@ export function councilCopy(slug: string, locale: DateLocale): CouncilCopy | nul
   }
   const quote = c.quotes.map(q).join(" ");
   const text = {
-    ca: `L'Ajuntament de Badalona ho diu així al seu calendari (llegit el ${date} a les ${time}): ${quote} El 8 de desembre no hi consta: la Resolució EMT/4342/2025 el va canviar. La pàgina de l'Ajuntament no esmenta cap excepció per tipus de comerç; les que fixa la llei (Llei 18/2017, article 37) s'apliquen igualment. L'horari efectiu depèn de cada establiment.`,
+    ca: `L'Ajuntament de Badalona ho diu així al seu calendari (llegit ${caDayArticle(COUNCIL_CALENDARS_READ.date)}${date} a les ${time}): ${quote} El 8 de desembre no hi consta: la Resolució EMT/4342/2025 el va canviar. La pàgina de l'Ajuntament no esmenta cap excepció per tipus de comerç; les que fixa la llei (Llei 18/2017, article 37) s'apliquen igualment. L'horari efectiu depèn de cada establiment.`,
     es: `El Ayuntamiento de Badalona lo dice así en su calendario (leído el ${date} a las ${time}), en catalán: ${quote} El 8 de diciembre no consta: la Resolución EMT/4342/2025 lo cambió. La página del Ayuntamiento no menciona ninguna excepción por tipo de comercio; las que fija la ley (Ley 18/2017, artículo 37) se aplican igualmente. El horario efectivo depende de cada establecimiento.`,
     en: `Badalona City Council says so in its calendar (read on ${date} at ${time}), in Catalan: ${quote} 8 December is not on it: Resolution EMT/4342/2025 swapped it. The council's page names no exception by type of shop; those set by law (Law 18/2017, article 37) still apply. Actual opening hours depend on each shop.`,
   }[locale];
