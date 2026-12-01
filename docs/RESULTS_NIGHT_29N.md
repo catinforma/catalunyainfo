@@ -163,6 +163,10 @@ ready (section 4) and keeps refusing anything not marked "Datos oficiales" = S.
   `downloads.groups[].links` and the "resultados" disclaimer) and move
   `PROVISIONAL_DOWNLOADS_CHECKED`. Files **and** a real reuse licence = a new
   go/no-go for the head (the format is unknown today; nothing is built for it).
+  Read 1 Dec 12:29 UTC: dossier PDFs (6 languages) and the provisional results
+  app (3 OS) are out; "resultados" (polling-station files) still has no link
+  and a Lorem ipsum disclaimer; the new "notice" only warns the data are
+  provisional. No go. Next read: `PROVISIONAL_RECHECK_BY` = 9 Dec.
 
 **What the pages do instead from Mon 30 Nov** (results-snippets.ts, SEO log
 "29 Nov 2026 — 29N results titles"): titles say where to see the results

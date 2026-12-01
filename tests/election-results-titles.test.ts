@@ -227,7 +227,8 @@ test("final file: look for 02202611_MUNI.zip on each check date until it is impo
 
 test("provisional downloads: re-read the results site's Descargas once after the night", () => {
   // Read 29 Nov 13:06 UTC: groups "dossier", "electron", "resultados" (Provisionales/Definitivos), links: [] everywhere,
-  // disclaimer = Lorem ipsum. One request: https://resultados.29neleccionesgenerales.es/backend-difu/web/getConfig, look at
+  // disclaimer = Lorem ipsum. 1 Dec 12:29 UTC: dossier PDFs (6) and the results app (3) are out; "resultados" still has no
+  // file and a Lorem ipsum disclaimer, so nothing to import; next read from 9 Dec (after the general count). One request: https://resultados.29neleccionesgenerales.es/backend-difu/web/getConfig, look at
   // `downloads.groups[].links` and the "resultados" disclaimer; files AND real reuse terms => a new go/no-go for the head.
   assert.ok(PROVISIONAL_DOWNLOADS_CHECKED.slice(0, 10) <= today);
   if (today >= PROVISIONAL_RECHECK_BY) {
