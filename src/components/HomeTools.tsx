@@ -6,6 +6,7 @@ import { calculatorsHubPath } from "@/lib/programmatic/calculators/paths";
 import { daysBetween, holidayOn, isCovered, nextHolidayAfter, shortDate, todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { READ_AT } from "@/lib/content/mushrooms/conditions";
 import { holidayLiveHref } from "@/lib/content/home-holiday-link";
+import { HOME_TODAY_LABEL, homeTodayLinks } from "@/lib/content/home-today";
 import { HOME_CALCULATORS_COPY, TOP_TOOLS, homeCalculatorLinks, type ToolKey } from "@/lib/content/home-tools";
 import { MENU_LABELS, MENU_PATHS } from "@/lib/nav/menu";
 import { getMessages } from "@/lib/i18n";
@@ -115,6 +116,35 @@ export function HomeTopTools({ locale }: { locale: Locale }) {
             </li>
           );
         })}
+      </ul>
+    </nav>
+  );
+}
+
+/**
+ * "Avui, dimarts 1 de desembre: no és festiu · Demà, dimecres 2: … · Vaga
+ * demà? · Botigues obertes?" under the top tiles (lib/content/home-today.ts,
+ * 1 Dec 2026, PLA-10K 9.3). Server-rendered from the day the page is built
+ * for (the page rebuilds hourly and just after midnight), so nothing is
+ * inserted after load and the hero keeps its height; every sentence names its
+ * date. `data-ci-placement="home_today"`: clicks are `related_content_click`
+ * with that `link_context`.
+ */
+export function HomeToday({ locale }: { locale: Locale }) {
+  const links = homeTodayLinks(locale, todayInCatalonia());
+  if (links.length === 0) return null;
+  return (
+    <nav aria-label={HOME_TODAY_LABEL[locale]} className="ci-home-today" data-ci-placement="home_today">
+      <ul>
+        {links.map((link) => (
+          <li key={link.key}>
+            <IntentLink href={link.href}>
+              {link.lead ? <strong>{link.lead}</strong> : null}
+              {link.lead ? " " : null}
+              {link.text}
+            </IntentLink>
+          </li>
+        ))}
       </ul>
     </nav>
   );
