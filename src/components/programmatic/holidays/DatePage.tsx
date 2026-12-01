@@ -20,6 +20,7 @@ import { hasEnglishPage } from "@/lib/programmatic/holidays/english";
 import { longDate, type DateLocale } from "@/lib/programmatic/holidays/format";
 import { esName } from "@/lib/programmatic/holidays/names";
 import { datePageDataDate, datePath, hubPath, municipalityPath, sameDayIn2026, sameDayIn2027, type DatePage as DatePageIso } from "@/lib/programmatic/holidays/paths";
+import { cataloniaNextAfterPast } from "@/lib/programmatic/holidays/past-day";
 import { restOfSpainLabel } from "@/lib/programmatic/spain-2027/day-copy";
 import { restOfSpainLabelIntl } from "@/lib/programmatic/spain-2027/day-copy-intl";
 import { hasDayPage } from "@/lib/programmatic/spain-2027/days";
@@ -27,6 +28,7 @@ import { spainDayPath } from "@/lib/programmatic/spain-2027/paths";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
 
 import { DateQuestions, GuideLinks, Sources, type SourceKey } from "./parts";
+import { PastDayNotice } from "./PastDayNotice";
 
 /** The question before the link to the Spain-wide day page. */
 const REST_OF_SPAIN: Record<DateLocale, string> = { ca: "I a la resta d'Espanya?", es: "¿Y en el resto de España?", en: "And in the rest of Spain?" };
@@ -74,6 +76,8 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
   // 1 Dec 2026 (plan 9.1, lib/engagement/next-path.ts): the rebuilt box, the December bridge or the next date page, a
   // strike that day or the shops, the working-days calculator, the electricity price.
   const step = dateNextPath(iso, locale, datePath(locale, iso), todayInCatalonia());
+  // Plan 2.4 (1 Dec 2026): once the date has gone by, the next Catalonia-wide holiday, under the answer.
+  const pastNext = cataloniaNextAfterPast(iso, todayInCatalonia(), locale);
   const sources: SourceKey[] = tranche4
     ? ["regional2027", "boe2027", "shopsOrder2027", "retailLaw", "school"]
     : year === "2026"
@@ -111,6 +115,7 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
               <time dateTime={iso}>{longDate(iso, locale)}</time>
             </p>
           </div>
+          <PastDayNotice next={pastNext} />
           <p className="ci-lead">{content.answer}</p>
           {/* A 2027 page whose day also has a 2026 page: readers asking about the coming
               one land here too ("el 7 de diciembre es festivo en cataluña", 16 Nov 2026). */}

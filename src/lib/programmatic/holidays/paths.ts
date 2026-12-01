@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
 
 import { BOE_2027 } from "./boe-2027";
+import { dayReadOn } from "./day-reread";
 import { MONTHS, type DateLocale } from "./format";
 import { NEXT_YEAR, SNAPSHOT, byComarca, regionalDays, unlistedTowns, type UnlistedTown } from "./data";
 import { englishTowns, hasEnglishPage } from "./english";
@@ -212,7 +213,9 @@ export function holidayDataDate(): string {
 
 /** A date page: the 2027 ones also print the BOE's 2027 list (read after the snapshot). */
 export function datePageDataDate(iso: string): string {
-  return TRANCHE_4.includes(iso) ? [SNAPSHOT.readOn, BOE_2027.readOn].sort().at(-1)! : SNAPSHOT.readOn;
+  const data = TRANCHE_4.includes(iso) ? [SNAPSHOT.readOn, BOE_2027.readOn].sort().at(-1)! : SNAPSHOT.readOn;
+  // Plan 2.3 (1 Dec 2026): the date's own re-reading four weeks before it, when later (day-reread.ts).
+  return dayReadOn(iso, data);
 }
 
 /** A town with no 2026 days: the council's act it prints, while the DOGC order is not out. */
