@@ -88,7 +88,7 @@ test("the contact page carries the form, and no other page does", () => {
 });
 
 test("the published contact address is the real inbox, everywhere", () => {
-  assert.equal(SITE.contactEmail, "catalunyatinforma@gmail.com");
+  assert.equal(SITE.contactEmail, "info@catalunyainfo.com");
   assert.equal(OPERATOR.email, SITE.contactEmail);
 
   // And no page may quote a different address than the one that is monitored.

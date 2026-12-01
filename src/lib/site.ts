@@ -24,7 +24,7 @@ export const SITE = {
   productionOrigin: `https://${CANONICAL_HOST}`,
   /** Contact mailbox surfaced on legal/editorial pages, and where the contact
    * form is delivered. This is the real, monitored inbox. */
-  contactEmail: "catalunyatinforma@gmail.com",
+  contactEmail: "info@catalunyainfo.com",
   /** Twitter/X handle, without the @. Empty string = not published yet. */
   twitter: "",
   /**
