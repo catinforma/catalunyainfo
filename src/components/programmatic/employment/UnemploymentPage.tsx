@@ -91,9 +91,10 @@ export function UnemploymentRoute({ locale }: { locale: CalcLocale }) {
         </>
       ),
       durTitle: "Cuánto dura: la tabla oficial",
-      durIntro: "Artículo 269.1 de la LGSS. Cuentan los días cotizados por desempleo en los seis años anteriores que no hayas usado para otra prestación, y también las vacaciones pagadas y no disfrutadas al acabar el contrato.",
-      durCols: ["Días cotizados", "Días de paro", "Meses"],
+      durIntro: "Artículo 269.1 de la LGSS. Cuentan los días cotizados por desempleo en los seis años anteriores que no hayas usado para otra prestación, y también las vacaciones pagadas y no disfrutadas al acabar el contrato. Un mes trabajado a jornada completa son 30 días cotizados: por 18 meses trabajados (540 días) te corresponden 180 días de paro, 6 meses; por 2 años (720 días), 8 meses.",
+      durCols: ["Días cotizados", "Meses trabajados", "Días de paro", "Meses de paro"],
       from: (a: number, b: number | null) => (b === null ? `${n(a)} o más` : `De ${n(a)} a ${n(b)}`),
+      fromMonths: (a: number, b: number | null) => (b === null ? `${a} o más` : `De ${a} a ${b}`),
       amtTitle: "Cuánto se cobra: mínimo y máximo de 2026",
       amtIntro: `La base reguladora es la media de tus bases de cotización por desempleo de los últimos 180 días, sin horas extra (art. 270.1): para seis nóminas mensuales, la base mensual media; al día, entre 30. Se cobra el 70 % los primeros 180 días y el 60 % después (art. 270.2), entre unos límites que dependen de los hijos a cargo y se calculan sobre el IPREM (${iprem} al mes en 2026, el de los Presupuestos de 2023 prorrogados) más una sexta parte: ${iprem7} (art. 270.3). La base nunca pasa de la máxima de cotización de 2026, ${m(MAX_CONTRIBUTION_BASE)} al mes.`,
       amtCols: ["Hijos a cargo", "Mínimo al mes", "Máximo al mes"],
@@ -124,9 +125,10 @@ export function UnemploymentRoute({ locale }: { locale: CalcLocale }) {
         </>
       ),
       durTitle: "Quant dura: la taula oficial",
-      durIntro: "Article 269.1 de la LGSS. Compten els dies cotitzats per desocupació en els sis anys anteriors que no hagis fet servir per a una altra prestació, i també les vacances pagades i no gaudides en acabar el contracte.",
-      durCols: ["Dies cotitzats", "Dies d'atur", "Mesos"],
+      durIntro: "Article 269.1 de la LGSS. Compten els dies cotitzats per desocupació en els sis anys anteriors que no hagis fet servir per a una altra prestació, i també les vacances pagades i no gaudides en acabar el contracte. Un mes treballat a jornada completa són 30 dies cotitzats: per 18 mesos treballats (540 dies) et corresponen 180 dies d'atur, 6 mesos; per 2 anys (720 dies), 8 mesos.",
+      durCols: ["Dies cotitzats", "Mesos treballats", "Dies d'atur", "Mesos d'atur"],
       from: (a: number, b: number | null) => (b === null ? `${n(a)} o més` : `De ${n(a)} a ${n(b)}`),
+      fromMonths: (a: number, b: number | null) => (b === null ? `${a} o més` : `De ${a} a ${b}`),
       amtTitle: "Quant es cobra: mínim i màxim del 2026",
       amtIntro: `La base reguladora és la mitjana de les bases de cotització per desocupació dels últims 180 dies, sense hores extra (art. 270.1): per a sis nòmines mensuals, la base mensual mitjana; al dia, entre 30. Es cobra el 70 % els primers 180 dies i el 60 % després (art. 270.2), entre uns límits que depenen dels fills a càrrec i es calculen sobre l'IPREM (${iprem} al mes el 2026, el dels Pressupostos del 2023 prorrogats) més una sisena part: ${iprem7} (art. 270.3). La base no passa mai de la màxima de cotització del 2026, ${m(MAX_CONTRIBUTION_BASE)} al mes.`,
       amtCols: ["Fills a càrrec", "Mínim al mes", "Màxim al mes"],
@@ -157,9 +159,10 @@ export function UnemploymentRoute({ locale }: { locale: CalcLocale }) {
         </>
       ),
       durTitle: "How long it lasts: the official scale",
-      durIntro: "Article 269.1 of the General Social Security Act (LGSS). It counts days of unemployment contributions in the previous six years not used for an earlier benefit, including unused holiday paid when the contract ended.",
-      durCols: ["Days contributed", "Days of benefit", "Months"],
+      durIntro: "Article 269.1 of the General Social Security Act (LGSS). It counts days of unemployment contributions in the previous six years not used for an earlier benefit, including unused holiday paid when the contract ended. A month of full-time work is 30 days contributed: 18 months of work (540 days) gives 180 days of benefit, 6 months; 2 years (720 days), 8 months.",
+      durCols: ["Days contributed", "Months worked", "Days of benefit", "Months of benefit"],
       from: (a: number, b: number | null) => (b === null ? `${n(a)} or more` : `${n(a)} to ${n(b)}`),
+      fromMonths: (a: number, b: number | null) => (b === null ? `${a} or more` : `${a} to ${b}`),
       amtTitle: "How much: the 2026 minimum and maximum",
       amtIntro: `The base reguladora is the average of your unemployment contribution bases over the last 180 days, without overtime (art. 270.1): for six monthly payslips, the average monthly base; per day, divided by 30. You get 70% for the first 180 days and 60% after (art. 270.2), within limits that depend on children in your care and are set on the IPREM (${iprem} a month in 2026, the 2023 budget figure, still prorogued) plus one sixth: ${iprem7} (art. 270.3). The base never exceeds the 2026 maximum contribution base, ${m(MAX_CONTRIBUTION_BASE)} a month.`,
       amtCols: ["Children in care", "Minimum a month", "Maximum a month"],
@@ -208,6 +211,7 @@ export function UnemploymentRoute({ locale }: { locale: CalcLocale }) {
                   <th scope="row" className="font-normal">
                     {copy.from(from, next ? next[0] - 1 : null)}
                   </th>
+                  <td>{copy.fromMonths(from / 30, next ? next[0] / 30 - 1 : null)}</td>
                   <td>{days}</td>
                   <td>{days / 30}</td>
                 </tr>

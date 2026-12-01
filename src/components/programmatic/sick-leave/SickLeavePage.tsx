@@ -433,6 +433,9 @@ export function SickLeaveRoute({ locale }: { locale: SlLocale }) {
               </div>
               <p className="text-sm text-[var(--color-muted)]">{ex26.note}</p>
 
+              <h3 id="nomina-baja">{ex26.payslipTitle}</h3>
+              <p>{ex26.payslip}</p>
+
               <h2 id="cambios-diciembre-2026">{h.reform}</h2>
               <p>{reformText.intro}</p>
               <ul>
