@@ -13,7 +13,7 @@ of the Portal Jurídic (19 Nov 2026) and on the BOE's republication of Catalan a
 | # | Figure | Code (calculators) | 2026 value in code (source) | Guard | 21 Nov 2026 | Instrument for 2027 · last | Watch |
 |---|---|---|---|---|---|---|---|
 | 1 | SMI | `smi/rules.ts` OFFICIAL_2027; 2026 in `employment/rules.ts` SMI_*, `widow-pension`, `unemployment-subsidy`, `self-employed` SMI_ANNUAL | 1.221 €/month, 17.094 €/yr (RD 126/2026) | OFFICIAL_2027_DUE 15 Jan 2027; modules' RULES_UNTIL 1 Jan | **OFFICIAL** 1.286 €/month, 18.004 €/yr, 42,87 €/day (RD 1013/2026, BOE 19 Nov, BOE-A-2026-24189) | Royal decree · 2026: RD 126/2026, BOE 19 Feb | https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24189 |
-| 2 | IRPF earned-income deduction (DA 61.ª LIRPF) and its withholding (RIRPF 85.3) | `net-salary/rules-2026.ts` SMI_DEDUCTION (net-salary, extra-pay) | 590,89 € up to 17.094 €, 0 from 20.048,45 € | SALARY_RULES_UNTIL 1 Jan 2027 | **OFFICIAL** 1.033,58 € up to 18.004 €, 0 from 23.171,89 € (RDL 38/2026 arts. 5–6, BOE 18 Nov; effects 1 Jan 2027). Convalidation pending: guard 18 Dec | RDL · 2026: RDL 5/2026 (17 Feb), art. 28 | https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24120 |
+| 2 | IRPF earned-income deduction (DA 61.ª LIRPF) and its withholding (RIRPF 85.3) | `net-salary/rules-2026.ts` SMI_DEDUCTION (net-salary, extra-pay) | 590,89 € up to 17.094 €, 0 from 20.048,45 € | SALARY_RULES_UNTIL 1 Jan 2027 | **OFFICIAL** 1.033,58 € up to 18.004 €, 0 from 23.171,89 € (RDL 38/2026 arts. 5–6, BOE 18 Nov; effects 1 Jan 2027). Convalidated by the Diputación Permanente 26 Nov (BOE-A-2026-25021, BOE 28 Nov; read 1 Dec): caveat and 18 Dec guard removed | RDL · 2026: RDL 5/2026 (17 Feb), art. 28 | https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24120 |
 | 3 | IRPF withholding algorithm (state scale, reductions, minimums) | `net-salary/rules-2026.ts` IRPF | 2026 algorithm, version of 10 Sep 2026 | SALARY_RULES_UNTIL 1 Jan 2027 | pending (only the 2026 files on the AEAT page) | AEAT algorithm; no fixed day | https://sede.agenciatributaria.gob.es/Sede/Retenciones.shtml |
 | 4 | State IRPF scale (LIRPF arts. 63, 101) | `net-salary` IRPF.scale | 19–47 % | as row 3 | no change published | Act of Parliament only | https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764 |
 | 5 | Catalan IRPF scale | not used by any calculator (withholding applies one state scale) | n/a | n/a | n/a | Catalan budget or tax-measures act (DOGC) | https://dogc.gencat.cat/ca/ |
@@ -50,7 +50,7 @@ of the Portal Jurídic (19 Nov 2026) and on the BOE's republication of Catalan a
 | 36 | IRAV / CPI for rent | `rent-update` INE series | monthly (Oct 2026: IRAV 2,57) | snapshot tests | monthly data, no yearly figure | INE | https://www.ine.es/ |
 | 37 | Euribor | `euribor` snapshot | monthly (Oct 2026: 3,239) | snapshot ≤ 40 days (~23 Dec) | monthly data | Banco de España / BOE | https://www.bde.es/ |
 | 38 | Mortgage early-repayment fees | `mortgage/rules.ts` EARLY_REPAYMENT | Ley 5/2019 art. 23 | RULES_REREAD_BY 13 May 2027 | no yearly figure | act | https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814 |
-| 39 | ITP / AJD rates and reliefs by region | `home-purchase-tax/communities-data.ts` | 21 territories, read 13 Nov 2026 | COMMUNITIES_REREAD_BY 1 Feb 2027 | pending (budget/tax-measures acts usually apply from 1 Jan) | each region's bulletin | https://www.boe.es/diario_boe/ |
+| 39 | ITP / AJD rates and reliefs by region | `home-purchase-tax/communities-data.ts` | 21 territories, read 13 Nov 2026 | COMMUNITIES_REREAD_BY 2 Jan 2027 (was 1 Feb; moved 1 Dec) | pending (budget/tax-measures acts usually apply from 1 Jan) | each region's bulletin | https://www.boe.es/diario_boe/ |
 | 40 | Notary and Land Registry fees | `purchase-costs/rules.ts`, `home-purchase-tax/rules.ts` | RD 1426/1989, RD 1427/1989 (last change RD 1612/2011) | RULES_UNTIL 1 Jan 2027 | no yearly figure | royal decree | https://www.boe.es/buscar/act.php?id=BOE-A-1989-28111 |
 | 41 | Plusvalía maximum coefficients | `plusvalia/rules.ts` TABLES rdl29-2026 | table from 1 Dec 2026 (RDL 29/2026 art. 10) | RULES_UNTIL 1 Jan 2027 | pending. With no new norm the RDL 29/2026 table keeps applying (the engine uses it for 2027 dates and says so) | norm with rank of law (TRLRHL 107.4) · RDL 29/2026, BOE 7 Oct | https://www.boe.es/diario_boe/ |
 | 42 | Catalan inheritance and gift tax | `inheritance-tax/rules.ts`, `gift-tax/regions/catalonia.ts` | Codi tributari llibre sisè, consolidated 14 Jul 2026 | RULES_UNTIL 1 Jan 2027 | no 2027 change found (BOE republication; DOGC not searchable) | Catalan budget/tax-measures act · Llei 11/2026 (9 Jul) | https://dogc.gencat.cat/ca/ |
@@ -92,6 +92,18 @@ Titles, descriptions and leads are untouched (calculators review 17 Dec, `docs/S
 When a 2027 figure comes out: load it in the module, move its id from `PENDING` to `OFFICIAL` (or the tool to `self`), move the
 module's guard, and update this table. `tests/calculators-2027.test.ts` fails on each pending item's `recheckBy`.
 
+## Re-read 1 Dec 2026 (PLA-10K 6.1)
+
+BOE daily summaries 21 Nov–1 Dec 2026 read (open-data API, every BOE-A title grepped for the calculators' subjects). New and relevant:
+RDL 42/2026 (BOE 25 Nov: ET/EBEP leave; already loaded in `paid-leave` on 26 Nov, its convalidation guard 29 Dec),
+RDL 43/2026 (BOE 25 Nov: IRPF instalment payments 20/19 % for estimación directa from 2027, objective-method limits extended to 2027,
++5 points on hard-to-justify expenses; no calculator applies any of it), the convalidation of RDL 38/2026 (row 2) and RDL 45/2026
+(2027 public-transport fare discounts; no calculator). Nothing yet for rows 3, 6–8, 11–12, 14, 18, 20–23, 25–26, 32–34: the
+Seguridad Social bases page still shows 2026 ("en proceso de actualización", Orden PJC/297/2026) and the AEAT withholding page only
+2026 files (read 1 Dec). INE calendar re-read 1 Dec: final November CPI 15 Dec 2026 08:00 UTC, flash December 30 Dec, final December 14 Jan 2027.
+Pensions: NOVEMBER_FLASH = 4,1 % (INE, 27 Nov), so the page is in its "flash" state; the procedure for 15 Dec is in
+`informes/2026-12-01-calculadores-2027.md`.
+
 ## Watch-list, 21 Nov 2026 – 2 Jan 2027
 
 | Day | What | Where | Then |
@@ -101,7 +113,7 @@ module's guard, and update this table. `tests/calculators-2027.test.ts` fails on
 | ~~28 Nov~~ done 21 Nov | RDL 31/2026 (sick leave, widow) | convalidated: Diputación Permanente 18 Nov, BOE 20 Nov, BOE-A-2026-24292 (no tramitación como proyecto de ley) | done: both pages state it and quote the resolution; `CONVALIDATION_RECHECK_BY` removed, `RDL31_STATUS` = convalidated; dates unchanged (21 Oct 2026, 1 Dec 2026) |
 | 15 Dec | INE final November CPI; Tesoro 2027 calendar due; self-employed 2027 recheck | ine.es, tesoro.es, BOE | pensions-2027 final %; CALENDAR_2027; STATUS_2027 |
 | 16 Dec | rent DF 6.ª and rent-zone rechecks | BOE, DOGC | rent-update, zona-tensionada |
-| by 17–18 Dec | RDL 38/2026 convalidation (IRPF deduction 2027) | BOE (Congress resolution) | drop the caveat, or remove `irpfSmi2027` if derogated |
+| ~~by 17–18 Dec~~ done 1 Dec | RDL 38/2026 convalidation (IRPF deduction 2027) | convalidated: Diputación Permanente 26 Nov, BOE 28 Nov, BOE-A-2026-25021 | done: caveat and `RDL38_CONVALIDATION_RECHECK_BY` removed, `RDL38_STATUS` = convalidated, the resolution is a second source |
 | late Dec | revaluation RDL (pensions, PNC, IMV, maybe IPREM), bono social extension, Catalan/regional budget or tax-measures acts, AEAT 2027 algorithm | BOE daily summary, DOGC/BOCM/BOJA/DOGV, AEAT | load what is out; the 1 Jan block warns about the rest |
 | 31 Dec | bono social 2026 discount and no-cut-off guarantee end | BOE | bono-social RULES_UNTIL |
 | 1 Jan | every RULES_UNTIL guard; the blocks switch | — | deploy after the updates (static pages show the new state server-side only after a build) |
