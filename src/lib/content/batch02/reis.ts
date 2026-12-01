@@ -7,7 +7,7 @@ import { SCHOOL_SOURCE, SCHOOL_YEARS } from "@/lib/content/school/calendar";
 import type { Locale } from "@/lib/i18n/config";
 
 import { calendarLine } from "./christmas-season-links";
-import { DAYS, PAST, dateYear, dayDate } from "./festive";
+import { DAYS, PAST, dateYear, dayDate, elDateYear } from "./festive";
 import { shortDate } from "@/lib/content/holidays/calendar";
 import { REIS_TOWNS, REIS_TOWNS_AS_OF, REIS_TOWNS_LEFT_OUT, type ReisTown } from "./reis-towns";
 import {
@@ -138,6 +138,17 @@ import { OPENING_2027, SHOPS } from "./shops";
  * Sabadell and Granollers unchanged. Title, description, H1 and lead wording
  * untouched (window to 28 Nov); only the check dates move.
  *
+ * 1 Dec 2026 (worker 20C): Barcelona and every council re-read (reis-towns.ts
+ * header). Barcelona: parade page still "Quan: 5 de gener de 2026 ... A les
+ * 16.30 h ... A partir de les 18.00 h", /nadal/ca/els-reis-dorient still "Els
+ * Reis d'Orient 2025", press room tag "reis" newest item 2 Jan 2026, tag
+ * "nadal-2026" newest 27 Nov (lights only). New on the parade page and the
+ * Christmas site: "Divendres 4 de desembre podràs consultar totes les
+ * activitats d'aquest Nadal 2026 a Barcelona" (BARCELONA_PROGRAMME_DUE), now
+ * in the "when is it published" FAQ. Lloret de Mar (arrival 17:45, reception
+ * 19:30) and Calella (camp 2-4 Jan) get 2027 news; no new parade time or
+ * route anywhere. Title, description, H1 and lead untouched; check dates move.
+ *
  * No new photograph: the hero is the shops guide's lead picture (Christmas
  * lights on a Barcelona shopping street), also the Christmas in Barcelona
  * hero, with its exact alt text and caption, because media rows are keyed by
@@ -145,7 +156,15 @@ import { OPENING_2027, SHOPS } from "./shops";
  */
 
 /** The day the page was last brought up to date. Every "checked" line reads this, never the clock. */
-export const REIS_AS_OF = "2026-11-27";
+export const REIS_AS_OF = "2026-12-01";
+
+/**
+ * Read 1 Dec 2026 on REIS_WATCH.barcelonaPage and barcelona.cat/nadal/ca: "Prepara't per a Nadal! Divendres 4 de
+ * desembre podràs consultar totes les activitats d'aquest Nadal 2026 a Barcelona." In 2025 the parade's arrival and
+ * start time came out with the Christmas programme (PAST.programme2025). The FAQ says so while REIS_AS_OF is before
+ * `date`; from the day after it a test fails until the page is re-read (fill ANNOUNCED_2027.barcelona if it is out).
+ */
+export const BARCELONA_PROGRAMME_DUE = { date: "2026-12-04", read: "2026-12-01" } as const;
 
 /* -------------------------------------------------------------------------- */
 /* The days, from the shared modules                                          */
@@ -960,10 +979,21 @@ function routeLine(p: Parade, locale: Locale): string {
 }
 
 const AS_OF: Record<Locale, string> = {
-  ca: `comprovat el ${dateYear(REIS_AS_OF, "ca")}`,
+  ca: `comprovat ${elDateYear(REIS_AS_OF)}`,
   es: `comprobado el ${dateYear(REIS_AS_OF, "es")}`,
   en: `checked on ${dateYear(REIS_AS_OF, "en")}`,
 };
+
+/** ", però anuncia que el divendres 4 de desembre hi publicarà tot el programa de Nadal" while that day is still ahead of REIS_AS_OF. */
+function programmeDue(locale: Locale): string {
+  if (REIS_AS_OF > BARCELONA_PROGRAMME_DUE.date) return "";
+  const day = dayDate(BARCELONA_PROGRAMME_DUE.date, locale);
+  return {
+    ca: `, però anuncia que el ${day} hi publicarà totes les activitats del Nadal 2026`,
+    es: `, pero anuncia que el ${day} publicará en ella todas las actividades de la Navidad 2026`,
+    en: `, but says it will post all of its Christmas 2026 activities on ${day}`,
+  }[locale];
+}
 
 const COUNCIL: Record<Locale, string> = { ca: "Ajuntament", es: "Ayuntamiento", en: "City Council" };
 
@@ -1280,7 +1310,7 @@ export function townRows(locale: Locale, announced: Announced2027 = ANNOUNCED_20
 }
 
 const TOWNS_AS_OF: Record<Locale, string> = {
-  ca: `comprovat el ${dateYear(REIS_TOWNS_AS_OF, "ca")}`,
+  ca: `comprovat ${elDateYear(REIS_TOWNS_AS_OF)}`,
   es: `comprobado el ${dateYear(REIS_TOWNS_AS_OF, "es")}`,
   en: `checked on ${dateYear(REIS_TOWNS_AS_OF, "en")}`,
 };
@@ -1662,9 +1692,9 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
               en: `The City Council has published them: ${dayDate(b.date, "en")} ${at(b.time, "en")}${b.stops?.length ? ", with street-by-street passing times" : ""} ([source](${b.url}), read on ${dateYear(b.read, "en")}).`,
             })
           : LL({
-              ca: `Encara no s'han publicat (${AS_OF.ca}): el [web de Nadal de l'Ajuntament](${REIS_WATCH.barcelonaPage}) encara mostra la cavalcada del 2026. Per a la del 2026, l'Ajuntament va anunciar l'arribada dels Reis i l'hora de sortida el ${dateYear(PAST.programme2025.published, "ca")}, amb el programa de Nadal, i el recorregut complet amb l'horari de pas el ${dateYear(PAST.cavalcada2026.route, "ca")}.`,
-              es: `Aún no se han publicado (${AS_OF.es}): la [web de Navidad del Ayuntamiento](${REIS_WATCH.barcelonaPage}) aún muestra la cabalgata de 2026. Para la de 2026, el Ayuntamiento anunció la llegada de los Reyes y la hora de salida el ${dateYear(PAST.programme2025.published, "es")}, con el programa de Navidad, y el recorrido completo con el horario de paso el ${dateYear(PAST.cavalcada2026.route, "es")}.`,
-              en: `Not yet (${AS_OF.en}): the [City Council's Christmas website](${REIS_WATCH.barcelonaPage}) still shows the 2026 parade. For the 2026 parade, the council announced the Kings' arrival and start time on ${dateYear(PAST.programme2025.published, "en")}, in its Christmas programme, and the full route with passing times on ${dateYear(PAST.cavalcada2026.route, "en")}.`,
+              ca: `Encara no s'han publicat (${AS_OF.ca}): el [web de Nadal de l'Ajuntament](${REIS_WATCH.barcelonaPage}) encara mostra la cavalcada del 2026${programmeDue("ca")}. Per a la del 2026, l'Ajuntament va anunciar l'arribada dels Reis i l'hora de sortida el ${dateYear(PAST.programme2025.published, "ca")}, amb el programa de Nadal, i el recorregut complet amb l'horari de pas el ${dateYear(PAST.cavalcada2026.route, "ca")}.`,
+              es: `Aún no se han publicado (${AS_OF.es}): la [web de Navidad del Ayuntamiento](${REIS_WATCH.barcelonaPage}) aún muestra la cabalgata de 2026${programmeDue("es")}. Para la de 2026, el Ayuntamiento anunció la llegada de los Reyes y la hora de salida el ${dateYear(PAST.programme2025.published, "es")}, con el programa de Navidad, y el recorrido completo con el horario de paso el ${dateYear(PAST.cavalcada2026.route, "es")}.`,
+              en: `Not yet (${AS_OF.en}): the [City Council's Christmas website](${REIS_WATCH.barcelonaPage}) still shows the 2026 parade${programmeDue("en")}. For the 2026 parade, the council announced the Kings' arrival and start time on ${dateYear(PAST.programme2025.published, "en")}, in its Christmas programme, and the full route with passing times on ${dateYear(PAST.cavalcada2026.route, "en")}.`,
             }),
       },
       {

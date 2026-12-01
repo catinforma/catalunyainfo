@@ -13,6 +13,7 @@ import {
   SIGHT_SOURCES,
   WATCH,
   dateYear,
+  elDateYear,
   type Announcements,
 } from "./festive";
 import { seasonLinks } from "./christmas-season-links";
@@ -121,7 +122,7 @@ export function tmbNoticeSentence(locale: Locale): string {
   const nye = dateYear(TMB_NYE_NOTICE_2025, locale);
   const checked = dateYear(NEW_YEAR_CHECKED, locale);
   return {
-    ca: `**Metro el 24 de desembre i la nit de Cap d'Any, el 2026:** segons l'horari general de TMB, el 24 de desembre el metro tanca a les 23:00. TMB encara no ha publicat el servei especial del 2026 (comprovat el ${checked}); l'any passat va publicar els horaris de la vigília de Nadal el ${eve} i el servei de la nit de Cap d'Any el ${nye}.`,
+    ca: `**Metro el 24 de desembre i la nit de Cap d'Any, el 2026:** segons l'horari general de TMB, el 24 de desembre el metro tanca a les 23:00. TMB encara no ha publicat el servei especial del 2026 (comprovat ${elDateYear(NEW_YEAR_CHECKED)}); l'any passat va publicar els horaris de la vigília de Nadal el ${eve} i el servei de la nit de Cap d'Any el ${nye}.`,
     es: `**Metro el 24 de diciembre y en Nochevieja, en 2026:** según el horario general de TMB, el 24 de diciembre el metro cierra a las 23:00. TMB aún no ha publicado el servicio especial de 2026 (comprobado el ${checked}); el año pasado publicó los horarios de Nochebuena el ${eve} y el servicio de Nochevieja el ${nye}.`,
     en: `**Metro on 24 December and on New Year's Eve, 2026:** according to TMB's standing timetable, the metro closes at 23:00 on 24 December. TMB has not published its 2026 special service yet (checked on ${checked}); last year it published the Christmas Eve hours on ${eve} and the New Year's Eve service on ${nye}.`,
   }[locale];
@@ -240,7 +241,7 @@ function plansSentence(locale: Locale, facts: Announcements): string {
     }[locale];
   }
   return {
-    ca: `Per al 2026-27 l'Ajuntament encara no ha publicat res (comprovat el ${dateYear(NEW_YEAR_CHECKED, "ca")}). El 2025 va anunciar la festa de Cap d'Any dins del programa de Nadal, el ${dateYear(PAST.programme2025.published, "ca")}, i el dispositiu d'accessos i transport el ${dateYear(PAST.newYearOps2025.published, "ca")}, com el ${dateYear(PAST.newYearOps2024.published, "ca")}.`,
+    ca: `Per al 2026-27 l'Ajuntament encara no ha publicat res (comprovat ${elDateYear(NEW_YEAR_CHECKED)}). El 2025 va anunciar la festa de Cap d'Any dins del programa de Nadal, el ${dateYear(PAST.programme2025.published, "ca")}, i el dispositiu d'accessos i transport el ${dateYear(PAST.newYearOps2025.published, "ca")}, com el ${dateYear(PAST.newYearOps2024.published, "ca")}.`,
     es: `Para 2026-27 el Ayuntamiento aún no ha publicado nada (comprobado el ${dateYear(NEW_YEAR_CHECKED, "es")}). En 2025 anunció la fiesta de fin de año dentro del programa de Navidad, el ${dateYear(PAST.programme2025.published, "es")}, y el dispositivo de accesos y transporte el ${dateYear(PAST.newYearOps2025.published, "es")}, como el ${dateYear(PAST.newYearOps2024.published, "es")}.`,
     en: `For 2026-27 the City Council has published nothing yet (checked on ${dateYear(NEW_YEAR_CHECKED, "en")}). In 2025 it announced the New Year's Eve show in its Christmas programme on ${dateYear(PAST.programme2025.published, "en")}, and the entry and transport arrangements on ${dateYear(PAST.newYearOps2025.published, "en")}, as it had on ${dateYear(PAST.newYearOps2024.published, "en")}.`,
   }[locale];
@@ -266,7 +267,7 @@ function whereAnswer(locale: Locale, facts: Announcements): string {
 /* -------------------------------------------------------------------------- */
 
 const CHECKED_NYE: Record<Locale, string> = {
-  ca: `comprovat el ${dateYear(NEW_YEAR_CHECKED, "ca")}`,
+  ca: `comprovat ${elDateYear(NEW_YEAR_CHECKED)}`,
   es: `comprobado el ${dateYear(NEW_YEAR_CHECKED, "es")}`,
   en: `checked on ${dateYear(NEW_YEAR_CHECKED, "en")}`,
 };

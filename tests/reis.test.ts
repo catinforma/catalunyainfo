@@ -802,3 +802,25 @@ test("27 Nov 2026: Barcelona's 2027 sign-up draw result (council PDF) is in the 
   const today = new Date().toISOString().slice(0, 10);
   if (today > PARADE_DAY) assert.ok(ANNOUNCED_2027.barcelona, "after the parade, re-read Barcelona and drop or rewrite the draw sentence");
 });
+
+/* -------------------------------------------------------------------------- */
+/* 1 Dec 2026 re-read: Barcelona's Christmas programme is due on 4 Dec         */
+/* -------------------------------------------------------------------------- */
+
+test("1 Dec 2026: the Barcelona FAQ says the Christmas programme is due on Friday 4 December, and a re-read follows it", async () => {
+  const { BARCELONA_PROGRAMME_DUE, REIS: page, REIS_AS_OF: asOf, ANNOUNCED_2027: announced } = await import("../src/lib/content/batch02/reis.ts");
+  assert.equal(BARCELONA_PROGRAMME_DUE.date, "2026-12-04");
+  const words = { ca: "hi publicarà totes les activitats del Nadal 2026", es: "publicará en ella todas las actividades de la Navidad 2026", en: "will post all of its Christmas 2026 activities on" } as const;
+  for (const locale of LOCALES) {
+    const faq = page.editions[locale].blocks.find((b) => b.type === "faq") as unknown as { items: { question: string; answer: string }[] };
+    const all = faq.items.map((i) => i.answer).join(" ");
+    if (!announced.barcelona && asOf <= BARCELONA_PROGRAMME_DUE.date) {
+      assert.ok(all.includes(words[locale]), `${locale}: the 4 December sentence`);
+      assert.ok(all.includes(dayDate(BARCELONA_PROGRAMME_DUE.date, locale)), `${locale}: the day`);
+    } else assert.ok(!all.includes(words[locale]), `${locale}: no future tense once REIS_AS_OF is past 4 Dec`);
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  if (today > BARCELONA_PROGRAMME_DUE.date) {
+    assert.ok(asOf > BARCELONA_PROGRAMME_DUE.date, `On ${today} the FAQ still says Barcelona publishes its programme on 4 Dec: re-read barcelona.cat/nadal and the parade page, fill ANNOUNCED_2027.barcelona if it is out, move REIS_AS_OF / REIS_TOWNS_AS_OF, publish ?only=reis-2027`);
+  }
+});
