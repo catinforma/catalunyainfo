@@ -97,7 +97,7 @@ module's guard, and update this table. `tests/calculators-2027.test.ts` fails on
 BOE daily summaries 21 Nov–1 Dec 2026 read (open-data API, every BOE-A title grepped for the calculators' subjects). New and relevant:
 RDL 42/2026 (BOE 25 Nov: ET/EBEP leave; already loaded in `paid-leave` on 26 Nov, its convalidation guard 29 Dec),
 RDL 43/2026 (BOE 25 Nov: IRPF instalment payments 20/19 % for estimación directa from 2027, objective-method limits extended to 2027,
-+5 points on hard-to-justify expenses; no calculator applies any of it), the convalidation of RDL 38/2026 (row 2) and RDL 45/2026
++5 points on hard-to-justify expenses for 2026; no calculator applies any of it), the convalidation of RDL 38/2026 (row 2) and RDL 45/2026
 (2027 public-transport fare discounts; no calculator). Nothing yet for rows 3, 6–8, 11–12, 14, 18, 20–23, 25–26, 32–34: the
 Seguridad Social bases page still shows 2026 ("en proceso de actualización", Orden PJC/297/2026) and the AEAT withholding page only
 2026 files (read 1 Dec). INE calendar re-read 1 Dec: final November CPI 15 Dec 2026 08:00 UTC, flash December 30 Dec, final December 14 Jan 2027.
