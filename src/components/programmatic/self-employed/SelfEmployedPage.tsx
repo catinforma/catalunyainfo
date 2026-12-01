@@ -5,6 +5,7 @@ import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import { crumbPath } from "@/components/share/ShareBar";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { B2_TITLES, b2href } from "@/lib/content/batch02/shared";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -552,6 +553,9 @@ export function SelfEmployedRoute({ locale }: { locale: SeLocale }) {
                   <li key={l}>{l}</li>
                 ))}
               </ul>
+              <p>
+                {L(locale, { es: "Los tramos del IRPF, con la escala estatal y la catalana:", ca: "Els trams de l'IRPF, amb l'escala estatal i la catalana:", en: "The income tax (IRPF) brackets, State and Catalan scales:" })} <Link href={b2href("incomeTax", locale)}>{B2_TITLES.incomeTax[locale]}</Link>.
+              </p>
 
               <MoreCalculators current="self-employed" locale={locale} />
             </div>

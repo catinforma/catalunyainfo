@@ -201,3 +201,10 @@ test("homepage: five calculators per edition, each with its route, then the hub,
   assert.match(read("src/components/HomeTools.tsx"), /data-ci-placement="home_calculators"/);
   assert.match(read("src/app/(public)/[locale]/page.tsx"), /<SearchBox locale=\{locale\} size="hero" \/>\s*<\/div>\s*\{\/\*[^*]*\*\/\}\s*<HomeCalculators locale=\{locale\} \/>/);
 });
+
+test("salary topic (PLA-10K 6.5): the SMI, extra pay and self-employed pages link the IRPF brackets guide", () => {
+  for (const file of ["smi/SmiPage.tsx", "extra-pay/ExtraPayPage.tsx", "self-employed/SelfEmployedPage.tsx"]) {
+    const src = read(`src/components/programmatic/${file}`);
+    assert.match(src, /<Link href=\{b2href\("incomeTax", locale\)\}>\{B2_TITLES\.incomeTax\[locale\]\}<\/Link>/, file);
+  }
+});
