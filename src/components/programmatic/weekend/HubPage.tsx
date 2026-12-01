@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
-import { MarketsContextLine, marketTownsInZone } from "@/components/programmatic/weekly-markets/ContextLinks";
+import { MarketsContextLine } from "@/components/programmatic/weekly-markets/ContextLinks";
 import { B2_TITLES, b2href } from "@/lib/content/batch02/shared";
 import type { WeekendWindow } from "@/lib/content/weekend/agenda";
 import { EVERGREEN } from "@/lib/content/weekend/evergreen";

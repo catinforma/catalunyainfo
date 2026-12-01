@@ -32,6 +32,8 @@ export function ItvCalculator({ locale }: { locale: ItvLocale }) {
   const [touched, setTouched] = useState(false);
 
   useEffect(() => {
+    // One state update after mount: the server render stays date-free.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setToday(madridToday());
   }, []);
 

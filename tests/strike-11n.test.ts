@@ -25,7 +25,7 @@ import {
   type SectorKey,
   type SectorMinimumServices,
 } from "../src/lib/content/batch02/strike-11n.ts";
-import { STRIKES, STRIKES_GUIDE, madridDate } from "../src/lib/content/batch02/strikes.ts";
+import { madridDate } from "../src/lib/content/batch02/strikes.ts";
 import { ARTICLE_PATHS } from "../src/lib/content/features/shared.ts";
 import { TRAINS } from "../src/lib/content/features/trains.ts";
 import { holidayOn, weekdayIndex } from "../src/lib/content/holidays/calendar.ts";

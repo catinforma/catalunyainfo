@@ -11,7 +11,6 @@ import {
   callout,
   faq,
   h2,
-  h3,
   lead,
   list,
   paras,
