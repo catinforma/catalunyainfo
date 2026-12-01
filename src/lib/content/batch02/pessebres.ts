@@ -18,6 +18,7 @@ import {
   type B2Article,
   type B2Source,
 } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Living nativity scenes ("pessebres vivents") in Catalonia.
@@ -358,7 +359,7 @@ function knownTable(locale: Locale): Block {
     en: ["Living nativity", "Where", "2026-27 season", "Official website"],
   };
   const note: Record<Locale, string> = {
-    ca: `Dates, horaris i preus del web oficial de cada organitzador o ajuntament, comprovats el ${CHECKED_ON.ca}. «2026 no confirmat» vol dir que encara no han publicat la temporada 2026-27: no hi posem les dates de l'any passat. Als Prats de Rei, l'Agenda Cultural de la Generalitat dona el 21 de desembre com a primer dia; posem el 20, que és el que diu el web de l'organització.`,
+    ca: `Dates, horaris i preus del web oficial de cada organitzador o ajuntament, comprovats ${caEl(CHECKED_ON.ca)}. «2026 no confirmat» vol dir que encara no han publicat la temporada 2026-27: no hi posem les dates de l'any passat. Als Prats de Rei, l'Agenda Cultural de la Generalitat dona el 21 de desembre com a primer dia; posem el 20, que és el que diu el web de l'organització.`,
     es: `Fechas, horarios y precios de la web oficial de cada organizador o ayuntamiento, comprobados el ${CHECKED_ON.es}. «2026 no confirmado» significa que aún no han publicado la temporada 2026-27: no ponemos las fechas del año pasado. En els Prats de Rei, la Agenda Cultural de la Generalitat da el 21 de diciembre como primer día; ponemos el 20, que es lo que dice la web de la organización.`,
     en: `Dates, times and prices from each organiser's or town council's official website, checked on ${CHECKED_ON.en}. "2026 not confirmed" means the 2026-27 season is not out yet: we do not repeat last year's dates. For els Prats de Rei, the Generalitat's cultural agenda gives 21 December as the first day; we give 20 December, as the organiser's own website does.`,
   };

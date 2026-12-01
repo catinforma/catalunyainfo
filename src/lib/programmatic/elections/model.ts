@@ -47,6 +47,7 @@ import { RESULTS_SITE_CHECKED, resultsNightLine } from "./results-night";
 import { SNAPSHOT } from "./snapshot";
 import type { DayLines } from "./today";
 import type { ElectionsSnapshot, General2026, Municipality, RegionalVotes } from "./types";
+import { caEl as caElText } from "@/lib/programmatic/holidays/format";
 
 /** Interior's results download area, where the per-municipality files appear. */
 export const INTERIOR_DOWNLOADS: Record<Locale, string> = {
@@ -655,7 +656,7 @@ function buildResults(m: Municipality, locale: Locale, snapshot: ElectionsSnapsh
         ? `Els resultats de les eleccions generals del 29 de novembre de 2026 ${a}, del fitxer oficial del Ministeri de l'Interior, al costat del conjunt de Catalunya. I les municipals del 2023 amb els vots i els regidors de cada llista, les generals del 2023 i les eleccions al Parlament del 2024.`
         : `Les municipals del 2023 amb els vots i els regidors de cada llista, i com es va votar ${a} a les generals del 2023 i a les eleccions al Parlament del 2024, al costat del conjunt de Catalunya. Amb dades oficials i un espai per als resultats del 29 de novembre.`,
       dataDate,
-      readLine: `Dades llegides el ${dates.read}`,
+      readLine: `Dades llegides ${caElText(dates.read)}`,
       facts: [
         { label: "Població", value: `${f.n(m.population)} habitants (1 de gener de ${snapshot.sources.population.period.slice(0, 4)}, Idescat)` },
         { label: "Comarca i província", value: `${m.comarca} · ${m.province}` },
@@ -833,7 +834,7 @@ function buildResults(m: Municipality, locale: Locale, snapshot: ElectionsSnapsh
       related: { title: "Guies sobre les eleccions", links: related },
       sources: {
         title: "Fonts",
-        note: `Dades oficials llegides el ${dates.read}; entre parèntesis, l'última actualització de cada conjunt de dades.`,
+        note: `Dades oficials llegides ${caElText(dates.read)}; entre parèntesis, l'última actualització de cada conjunt de dades.`,
         items: sources,
       },
     };

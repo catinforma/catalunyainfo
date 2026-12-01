@@ -38,6 +38,7 @@ import {
   type B2Key,
   type B2Source,
 } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Dies de lliure disposició 2026-2027": is there school on Monday 7
@@ -320,7 +321,7 @@ export function townRows(locale: Locale, towns: readonly FreeDaysTown[] = FREE_D
   return alphabetical(towns).map((t) => {
     const days = shortDays(t.days, locale);
     const extra = [t.scope?.[locale], t.note?.[locale]].filter(Boolean).join(" ");
-    const checked = t.checked === FREE_DAYS_AS_OF ? "" : { ca: `, consultat el ${readDate(t.checked, "ca")}`, es: `, consultado el ${readDate(t.checked, "es")}`, en: `, checked ${readDate(t.checked, "en")}` }[locale];
+    const checked = t.checked === FREE_DAYS_AS_OF ? "" : { ca: `, consultat ${caEl(readDate(t.checked, "ca"))}`, es: `, consultado el ${readDate(t.checked, "es")}`, en: `, checked ${readDate(t.checked, "en")}` }[locale];
     return [townCell(t, locale), MONDAY_CELL[locale][monday7(t)], extra ? `${days}. ${extra}` : days, `[${t.publisher}](${t.url}) (${KIND[locale][t.kind]}${checked})`];
   });
 }
@@ -334,7 +335,7 @@ function townTable(locale: Locale, towns: readonly FreeDaysTown[]): Block {
   }[locale];
   const checked = readDate(FREE_DAYS_AS_OF, locale);
   const note = {
-    ca: `De la web de cada ajuntament, del seu servei d'educació o del seu consell escolar municipal; comprovades el ${checked}. «Proposta»: el consell escolar municipal els recomana a totes les escoles. «Acord»: el consell escolar municipal els ha acordat. «Calendari municipal»: l'ajuntament els publica com a calendari del municipi. «Festa local»: Ordre EMT/208/2025.`,
+    ca: `De la web de cada ajuntament, del seu servei d'educació o del seu consell escolar municipal; comprovades ${caEl(checked)}. «Proposta»: el consell escolar municipal els recomana a totes les escoles. «Acord»: el consell escolar municipal els ha acordat. «Calendari municipal»: l'ajuntament els publica com a calendari del municipi. «Festa local»: Ordre EMT/208/2025.`,
     es: `De la web de cada ayuntamiento, de su servicio de educación o de su consejo escolar municipal; comprobadas el ${checked}. «Propuesta»: el consejo escolar municipal los recomienda a todos los colegios. «Acuerdo»: el consejo escolar municipal los ha acordado. «Calendario municipal»: el ayuntamiento los publica como calendario del municipio. «Fiesta local»: Ordre EMT/208/2025.`,
     en: `From each town council's website, its education service or its municipal school council; checked on ${checked}. "Proposal": the municipal school council recommends them to every school. "Agreement": the municipal school council agreed them. "Town calendar": the council publishes them as the town's calendar. "Local holiday": Order EMT/208/2025.`,
   }[locale];

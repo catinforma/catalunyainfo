@@ -21,6 +21,7 @@ import { capitalize, fullDate, rangeText, shortRange } from "./format";
 import type { FairsLocale } from "./paths";
 import type { StatusLabels } from "./today";
 import type { Fair } from "./types";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 export const TITLE_LIMIT = 60;
 export const DESCRIPTION_LIMIT = 155;
@@ -309,13 +310,13 @@ export function townLead(subject: TownLike & { comarcaName: string; ine?: string
   const n = town.fairs.length;
   if (!(town.ine && LEAD_HOLDS[town.ine]) && n > 0) {
     const dates = townDatesLine(town, locale);
-    if (locale === "ca") return `${dates} ${where}: revisat el ${fullDate(checked, "ca")} al calendari oficial de fires de la Generalitat i als webs dels organitzadors.`;
+    if (locale === "ca") return `${dates} ${where}: revisat ${caEl(fullDate(checked, "ca"))} al calendari oficial de fires de la Generalitat i als webs dels organitzadors.`;
     if (locale === "es") return `${dates} ${where}: revisado el ${fullDate(checked, "es")} en el calendario oficial de ferias de la Generalitat y en las webs de los organizadores.`;
     return `${dates} ${where}: checked on ${fullDate(checked, "en")} against the Catalan government's official fairs calendar and the organisers' own websites.`;
   }
   if (locale === "ca") {
     const what = n === 1 ? "té una fira de Nadal amb data oficial" : `té ${n} fires de Nadal amb data oficial`;
-    return `${where} ${what} aquesta temporada. Revisat el ${fullDate(checked, "ca")} al calendari oficial de fires de la Generalitat i als webs dels organitzadors.`;
+    return `${where} ${what} aquesta temporada. Revisat ${caEl(fullDate(checked, "ca"))} al calendari oficial de fires de la Generalitat i als webs dels organitzadors.`;
   }
   if (locale === "es") {
     const what = n === 1 ? "tiene una feria de Navidad con fecha oficial" : `tiene ${n} ferias de Navidad con fecha oficial`;
@@ -343,7 +344,7 @@ export function hubMeta(locale: FairsLocale, counts: { fairs: number; towns: num
       title: first([`Fires de Nadal ${y} a Catalunya: dates per municipi`, `Fires de Nadal ${y} a Catalunya`], TITLE_LIMIT),
       description: first(
         [
-          `Les ${counts.fairs} fires i mercats de Nadal del ${y} amb data oficial a ${counts.towns} municipis de Catalunya: dates, lloc i com arribar-hi. Revisat el ${fullDate(checked, "ca")}.`,
+          `Les ${counts.fairs} fires i mercats de Nadal del ${y} amb data oficial a ${counts.towns} municipis de Catalunya: dates, lloc i com arribar-hi. Revisat ${caEl(fullDate(checked, "ca"))}.`,
           `Les ${counts.fairs} fires i mercats de Nadal del ${y} amb data oficial a Catalunya, municipi per municipi.`,
         ],
         DESCRIPTION_LIMIT,
@@ -382,7 +383,7 @@ export function hubMeta(locale: FairsLocale, counts: { fairs: number; towns: num
 
 export function hubLead(locale: FairsLocale, counts: { fairs: number; towns: number }, checked: string): string {
   if (locale === "ca") {
-    return `Les ${counts.fairs} fires i mercats de Nadal que tenen data oficial aquesta temporada, a ${counts.towns} municipis: les del calendari oficial de fires de la Generalitat i les que els ajuntaments han anunciat al seu web. Revisat el ${fullDate(checked, "ca")}; la llista creix al novembre, a mesura que els organitzadors publiquen les dates.`;
+    return `Les ${counts.fairs} fires i mercats de Nadal que tenen data oficial aquesta temporada, a ${counts.towns} municipis: les del calendari oficial de fires de la Generalitat i les que els ajuntaments han anunciat al seu web. Revisat ${caEl(fullDate(checked, "ca"))}; la llista creix al novembre, a mesura que els organitzadors publiquen les dates.`;
   }
   if (locale === "es") {
     return `Las ${counts.fairs} ferias y mercados de Navidad con fecha oficial esta temporada, en ${counts.towns} municipios: las del calendario oficial de ferias de la Generalitat y las que los ayuntamientos han anunciado en su web. Revisado el ${fullDate(checked, "es")}; la lista crece en noviembre, a medida que los organizadores publican las fechas.`;
@@ -467,14 +468,14 @@ export function labels(locale: FairsLocale): Labels {
       councilWebsite: "Web de l'Ajuntament",
       fromCalendar: "Dates del calendari oficial de fires de la Generalitat.",
       fromAgenda: "Dates de l'Agenda Cultural de Catalunya.",
-      fromOrganiser: (publisher, date) => `Dates del web de l'organitzador (${publisher}), llegit el ${date}.`,
-      confirmed: (publisher, date) => `Dates del 2026 confirmades a la pàgina oficial (${publisher}), llegida el ${date}.`,
+      fromOrganiser: (publisher, date) => `Dates del web de l'organitzador (${publisher}), llegit ${caEl(date)}.`,
+      confirmed: (publisher, date) => `Dates del 2026 confirmades a la pàgina oficial (${publisher}), llegida ${caEl(date)}.`,
       notConfirmed: "Edició 2026 encara sense confirmar per l'organitzador:",
-      checkedOn: (date) => `revisat el ${date}. Fins que no la confirmi, les dates d'aquí dalt són les del calendari oficial de fires: torna-ho a mirar abans d'anar-hi.`,
+      checkedOn: (date) => `revisat ${caEl(date)}. Fins que no la confirmi, les dates d'aquí dalt són les del calendari oficial de fires: torna-ho a mirar abans d'anar-hi.`,
       hours: "Horari",
       corrected: (dates) => `El calendari oficial de fires diu ${dates}; donem les dates de l'organitzador, que són més recents.`,
       toConfirm: "Dates pendents de confirmar segons el calendari oficial.",
-      readOn: (date) => `Dades llegides el ${date}.`,
+      readOn: (date) => `Dades llegides ${caEl(date)}.`,
       allFairs: "Totes les fires de Nadal de Catalunya",
       provinces: { "08": "Província de Barcelona", "17": "Província de Girona", "25": "Província de Lleida", "43": "Província de Tarragona" },
       programme: `Programa i horaris ${SEASON_YEAR}`,
@@ -482,7 +483,7 @@ export function labels(locale: FairsLocale): Labels {
       tickets: "Entrades",
       officialLinks: "Programa, plànol i horaris oficials",
       programmeLink: "programa i com arribar-hi",
-      detailsFrom: (publisher, date) => `Programa i informació pràctica dels webs oficials de la fira (${publisher}), llegits el ${date}.`,
+      detailsFrom: (publisher, date) => `Programa i informació pràctica dels webs oficials de la fira (${publisher}), llegits ${caEl(date)}.`,
     };
   }
   if (locale === "es") {
@@ -664,7 +665,7 @@ export function guidanceShort(locale: FairsLocale, hubHref: string): string {
 /** Attribution in the form the Generalitat's open-data licence asks for. */
 export function attribution(locale: FairsLocale, dates: { fairs: string; agenda: string }): string {
   if (locale === "ca") {
-    return `Fonts: Generalitat de Catalunya. Departament d'Empresa i Treball (calendari de fires, actualitzat el ${dates.fairs}) i Generalitat de Catalunya. Departament de Cultura (Agenda Cultural de Catalunya, actualitzada el ${dates.agenda}), i els webs dels organitzadors que s'indiquen. CatalunyaInfo tria les fires de Nadal i no en modifica les dades; la Generalitat no participa en aquesta pàgina.`;
+    return `Fonts: Generalitat de Catalunya. Departament d'Empresa i Treball (calendari de fires, actualitzat ${caEl(dates.fairs)}) i Generalitat de Catalunya. Departament de Cultura (Agenda Cultural de Catalunya, actualitzada ${caEl(dates.agenda)}), i els webs dels organitzadors que s'indiquen. CatalunyaInfo tria les fires de Nadal i no en modifica les dades; la Generalitat no participa en aquesta pàgina.`;
   }
   if (locale === "es") {
     return `Fuentes: Generalitat de Catalunya. Departament d'Empresa i Treball (calendario de ferias, actualizado el ${dates.fairs}) y Generalitat de Catalunya. Departament de Cultura (Agenda Cultural de Catalunya, actualizada el ${dates.agenda}), y las webs de los organizadores que se indican. CatalunyaInfo selecciona las ferias de Navidad y no modifica sus datos; la Generalitat no participa en esta página.`;

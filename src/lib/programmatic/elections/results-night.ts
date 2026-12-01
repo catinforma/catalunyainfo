@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n/config";
 
 import type { ElectionDayPhase } from "./election-day";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Results night, 29 November 2026: the ONE switch for the official results
@@ -228,7 +229,7 @@ export const INFOELECTORAL = "https://infoelectoral.interior.gob.es/";
 export function pendingSiteLine(locale: Locale, tail = "", checked: string = checkedDay(locale, RESULTS_SITE_CHECKED)): string {
   const end = tail ? ` ${tail}` : "";
   if (locale === "ca") {
-    return `**Web oficial de resultats: pendent d'anunci** (comprovat el ${checked}). Mentrestant, la informació oficial és al [web de les eleccions del Ministeri de l'Interior](${OFFICIAL_ELECTION_SITE}) i a [Infoelectoral](${INFOELECTORAL}), el seu portal de dades electorals.${end}`;
+    return `**Web oficial de resultats: pendent d'anunci** (comprovat ${caEl(checked)}). Mentrestant, la informació oficial és al [web de les eleccions del Ministeri de l'Interior](${OFFICIAL_ELECTION_SITE}) i a [Infoelectoral](${INFOELECTORAL}), el seu portal de dades electorals.${end}`;
   }
   if (locale === "es") {
     return `**Web oficial de resultados: pendiente de anuncio** (comprobado el ${checked}). Mientras tanto, la información oficial está en la [web de las elecciones del Ministerio del Interior](${OFFICIAL_ELECTION_SITE}) y en [Infoelectoral](${INFOELECTORAL}), su portal de datos electorales.${end}`;
@@ -282,7 +283,7 @@ export function resultsNightLine(locale: Locale, url: string | null = ELECTION_N
     }
     return url
       ? `**Resultats del 29N:** la votació acaba a les 20:00 (a les Canàries, a les 21:00 hora peninsular) i el Ministeri de l'Interior publica l'escrutini provisional aquella mateixa nit, a mesura que es compten les meses, al seu [web oficial de resultats](${url}) i a l'app mòbil **${RESULTS_APP}**; els primers resultats es comencen a difondre a les 21:00, quan tanquen els col·legis de les Canàries. Són provisionals: els oficials surten de l'escrutini general de les juntes electorals provincials, del 4 al 7 de desembre, i es publiquen al BOE.`
-      : `**Resultats del 29N:** la votació acaba a les 20:00 (a les Canàries, a les 21:00 hora peninsular) i el Ministeri de l'Interior publica l'escrutini provisional aquella mateixa nit, a mesura que es compten les meses. Encara no ha anunciat el web on el publicarà (comprovat el ${checkedDay("ca", RESULTS_SITE_CHECKED)}); hi enllaçarem el web oficial quan ho faci. Els resultats oficials surten de l'escrutini general de les juntes electorals provincials, del 4 al 7 de desembre, i es publiquen al BOE.`;
+      : `**Resultats del 29N:** la votació acaba a les 20:00 (a les Canàries, a les 21:00 hora peninsular) i el Ministeri de l'Interior publica l'escrutini provisional aquella mateixa nit, a mesura que es compten les meses. Encara no ha anunciat el web on el publicarà (comprovat ${caEl(checkedDay("ca", RESULTS_SITE_CHECKED))}); hi enllaçarem el web oficial quan ho faci. Els resultats oficials surten de l'escrutini general de les juntes electorals provincials, del 4 al 7 de desembre, i es publiquen al BOE.`;
   }
   if (locale === "es") {
     if (announcedOnly) {

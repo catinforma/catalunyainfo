@@ -16,7 +16,7 @@ import { getMessages } from "@/lib/i18n";
 import { calcPath } from "@/lib/programmatic/calculators/paths";
 import { hubCrumb } from "@/lib/programmatic/calculators/hub";
 import { PAY_DATES_PATH } from "@/lib/programmatic/employment/paths";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { money, percent, subsidyEditions, subsidyPath, type SubLocale } from "@/lib/programmatic/unemployment-subsidy/copy";
 import { DEFAULT_INPUT, checkSubsidy, type SubsidyResult } from "@/lib/programmatic/unemployment-subsidy/engine";
 import { subsidyCaseRows, subsidyExamplesCopy } from "@/lib/programmatic/unemployment-subsidy/examples";
@@ -608,7 +608,7 @@ export function SubsidyRoute({ locale }: { locale: SubLocale }) {
               ))}
 
               <h2 id="fuentes">{h.sources}</h2>
-              <p>{L(locale, { es: `Todas las cifras salen de estos textos oficiales, leídos el ${asOf}:`, ca: `Totes les xifres surten d'aquests textos oficials, llegits el ${asOf}:`, en: `Every figure comes from these official texts, read on ${asOf}:` })}</p>
+              <p>{L(locale, { es: `Todas las cifras salen de estos textos oficiales, leídos el ${asOf}:`, ca: `Totes les xifres surten d'aquests textos oficials, llegits ${caEl(asOf)}:`, en: `Every figure comes from these official texts, read on ${asOf}:` })}</p>
               <ul>
                 {sourceList.map((s) => (
                   <li key={s.url}>

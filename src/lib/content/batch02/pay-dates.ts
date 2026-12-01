@@ -7,6 +7,7 @@ import { calcEditions, calculatorsHubEditions } from "@/lib/programmatic/calcula
 import { pensionEditions } from "@/lib/programmatic/pensions-2027/copy";
 
 import { B2_PATHS, callout, faq, h2, lead, list, paras, table, type B2Article, type B2Edition, type B2Source } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "¿Cuándo se cobra el paro y la pensión?" — payment dates, Spain-wide (9 Nov 2026).
@@ -376,7 +377,7 @@ const NOV25: Record<Locale, NovCopy> = {
     ],
   },
   ca: {
-    sourceTitle: (readOn) => `SEPE, llegit el ${readOn}`,
+    sourceTitle: (readOn) => `SEPE, llegit ${caEl(readOn)}`,
     sourceText: `El SEPE ho diu així, en castellà: «${SEPE_QUOTE}»`,
     moved: {
       heading: "Quin dia cobro l'atur si el 10 cau en dissabte, diumenge o festiu?",

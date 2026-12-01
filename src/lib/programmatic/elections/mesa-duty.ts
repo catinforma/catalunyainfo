@@ -45,6 +45,7 @@ import { capitalised } from "./names";
 import { inCa, ofCa, placeName } from "./pages";
 import { SNAPSHOT } from "./snapshot";
 import type { Municipality } from "./types";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 export interface JezSource {
   name: string;
@@ -210,7 +211,7 @@ const WORDS: Record<Locale, Words> = {
     credit: "Adreça i telèfon: directori de la Junta Electoral Central.",
     guide: (href, title) => `Les causes d'excusa acceptades, què passa si no hi vas i quan es cobra: [${title}](${href}).`,
     source: (date, l) =>
-      `Fonts: [Ministeri de l'Interior](${l.interior}) (web del 29N), [LOREG](${l.loreg}) (art. 8, 27 i 28), Junta Electoral Central ([junta de cada municipi](${l.jec}) i [directori](${l.directory})) i [registre d'ens locals](${l.towns}) de la Generalitat. Comprovat el ${date}.`,
+      `Fonts: [Ministeri de l'Interior](${l.interior}) (web del 29N), [LOREG](${l.loreg}) (art. 8, 27 i 28), Junta Electoral Central ([junta de cada municipi](${l.jec}) i [directori](${l.directory})) i [registre d'ens locals](${l.towns}) de la Generalitat. Comprovat ${caEl(date)}.`,
     factLabel: "Excuses de mesa (29N)",
     faqQuestion: (place) => `Si m'ha tocat mesa el 29N ${inCa(place)}, on presento l'excusa?`,
     faqAnswer: (board, address) =>

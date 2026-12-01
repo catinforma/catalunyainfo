@@ -3,6 +3,7 @@ import { changesInYear } from "@/lib/content/clock/rule";
 import { LOCALES, type Locale } from "@/lib/i18n/config";
 
 import { B2_PATHS, b2Related, b2link, callout, faq, keyFacts, lead, list, table, verifiedLine, type B2Article, type B2Source } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "When does winter start?" (27 Nov 2026, ci-demanda batch 7B): the start of
@@ -310,7 +311,7 @@ function copy(L: Locale): Copy {
 
   if (L === "ca") {
     return {
-      lead: `**L'hivern 2026-2027 comença el ${start} a les ${W.time}, hora oficial peninsular**, segons ${ign(L)}. Durarà uns ${W.days} dies i ${W.hours} hores, fins al ${dm(W.end, L, true)}, quan comença la primavera. El 21 de desembre és el dia amb menys hores de sol de l'any: a Barcelona el sol surt a les ${hm(BCN.rise)} i es pon a les ${hm(BCN.set)} (${bDay} de llum).`,
+      lead: `**L'hivern 2026-2027 comença ${caEl(start)} a les ${W.time}, hora oficial peninsular**, segons ${ign(L)}. Durarà uns ${W.days} dies i ${W.hours} hores, fins al ${dm(W.end, L, true)}, quan comença la primavera. El 21 de desembre és el dia amb menys hores de sol de l'any: a Barcelona el sol surt a les ${hm(BCN.rise)} i es pon a les ${hm(BCN.set)} (${bDay} de llum).`,
       factsTitle: "L'hivern 2026-2027, d'un cop d'ull",
       facts: [
         { label: "Comença", value: `${start}, a les ${W.time}` },
@@ -362,7 +363,7 @@ function copy(L: Locale): Copy {
       seasonsH: "Quan comencen les estacions del 2026 i el 2027",
       seasonsCaption: "Inici de les estacions (IGN, hora oficial peninsular)",
       seasonsHead: ["Estació", "Dia", "Hora", "Durada"],
-      seasonsAfter: `La primavera del 2027 comença el ${wdm(W.end, L, true)}; l'IGN encara no n'ha publicat l'hora.`,
+      seasonsAfter: `La primavera del 2027 comença ${caEl(wdm(W.end, L, true))}; l'IGN encara no n'ha publicat l'hora.`,
       clockH: "L'hivern no és l'horari d'hivern",
       clock: `L'horari d'hivern va començar el ${wdm(lastChange, L)} de 2026, quan els rellotges van endarrerir una hora, i dura fins al ${wdm(nextChange, L, true)}: ${b2link("clockChange", L, "quan és el canvi d'hora")}. Per això el dia més curt a Barcelona acaba a les ${hm(BCN.set)}: sense el canvi d'octubre, el sol es pondria a les ${BCN.set[0] + 1}:${String(BCN.set[1]).padStart(2, "0")}.`,
       whyH: "Per què l'hivern és l'estació més curta, i per què no sempre comença el mateix dia",

@@ -12,6 +12,7 @@ import {
   table,
   type FeatureArticle,
 } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Article 3 — medieval villages.
@@ -153,7 +154,7 @@ function ca(): Block[] {
     ...h2(
       "4. Montblanc (Conca de Barberà)",
       "La gran singularitat de Montblanc és la **muralla del segle XIV**, que Pere el Cerimoniós va fer aixecar durant la guerra amb Castella: un perímetre d'**uns 1.500 metres amb una trentena de torres** i quatre portals, els de Sant Antoni, Sant Francesc, Sant Jordi i Bové. Una torre és pentagonal, la dels Cinc Cantons.",
-      `**Visita a la muralla:** de dimecres a dissabte de 10 a 14 h i de 16 a 18 h; diumenges i festius de 10 a 14 h. Entrada general 3 €, reduïda 1,5 €, gratuïta per a menors de 14 anys. S'hi entra pel portal de Sant Francesc i tanca **del 9 al 23 de desembre** i amb mal temps (Turisme de Montblanc, comprovat el ${CHECKED.ca}).`,
+      `**Visita a la muralla:** de dimecres a dissabte de 10 a 14 h i de 16 a 18 h; diumenges i festius de 10 a 14 h. Entrada general 3 €, reduïda 1,5 €, gratuïta per a menors de 14 anys. S'hi entra pel portal de Sant Francesc i tanca **del 9 al 23 de desembre** i amb mal temps (Turisme de Montblanc, comprovat ${caEl(CHECKED.ca)}).`,
       `**Com arribar-hi:** és el poble medieval de la llista més fàcil sense cotxe: el **tren R13 i R14** de Rodalies hi para ([línies regionals](${RODALIES})), i també hi arriben autobusos de Plana i Monbus. En cotxe, uns 115 km.`,
     ),
     ...h2(
@@ -183,7 +184,7 @@ function ca(): Block[] {
     ...h2(
       "9. Miravet (Ribera d'Ebre)",
       "El poble viu sota el **castell de Miravet**, que la Generalitat presenta com un dels millors exemples de l'arquitectura de l'orde del Temple a Europa. Els cristians el van prendre el 1153 i Ramon Berenguer IV el va donar als templers, que el van refer. El nucli vell s'enfila pel pendent sota la fortalesa, sobre l'Ebre.",
-      `**Horari del castell:** de dimarts a dissabte, de 10 a 17.30 h de l'1 d'octubre al 30 d'abril i de 10 a 19 h de l'1 de maig al 30 de setembre; diumenges i festius de 10 a 15 h tot l'any. Tanca els dilluns no festius, el 25 i 26 de desembre i l'1 i el 6 de gener. Entrada general 7 €, reduïda 5 €, gratuïta per a menors de 16 anys (Patrimoni Cultural, comprovat el ${CHECKED.ca}).`,
+      `**Horari del castell:** de dimarts a dissabte, de 10 a 17.30 h de l'1 d'octubre al 30 d'abril i de 10 a 19 h de l'1 de maig al 30 de setembre; diumenges i festius de 10 a 15 h tot l'any. Tanca els dilluns no festius, el 25 i 26 de desembre i l'1 i el 6 de gener. Entrada general 7 €, reduïda 5 €, gratuïta per a menors de 16 anys (Patrimoni Cultural, comprovat ${caEl(CHECKED.ca)}).`,
       "**Com arribar-hi:** en cotxe, uns 160 km. No hem trobat cap bus directe des de Barcelona.",
     ),
     ...h2(

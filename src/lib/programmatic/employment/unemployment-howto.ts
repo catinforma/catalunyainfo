@@ -3,6 +3,7 @@ import type { CalcLocale } from "@/lib/programmatic/calculators/paths";
 import { dateWords, money, num, pct } from "./paths";
 import { BENEFIT_SS_RATE, SOURCE } from "./rules";
 import { benefitLimits, unemploymentBenefit, type BenefitPhase, type UnemploymentResult } from "./unemployment";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "How is the paro calculated?": the three steps (base reguladora, 70 % /
@@ -135,7 +136,7 @@ export function unemploymentHowTo(locale: CalcLocale): UnemploymentHowTo {
     }),
     source: L(locale, {
       es: `Fuente: SEPE, «Prestación contributiva» y «Cuantías anuales», leídas el ${dateWords(SEPE_READ, locale)}; LGSS arts. 270 y 273 y Orden PJC/297/2026 art. 8 (BOE), leídos el mismo día. El cálculo es el de la calculadora de arriba.`,
-      ca: `Font: SEPE, «Prestación contributiva» i «Cuantías anuales», llegides el ${dateWords(SEPE_READ, locale)}; LGSS arts. 270 i 273 i Orden PJC/297/2026 art. 8 (BOE), llegits el mateix dia. El càlcul és el de la calculadora de dalt.`,
+      ca: `Font: SEPE, «Prestación contributiva» i «Cuantías anuales», llegides ${caEl(dateWords(SEPE_READ, locale))}; LGSS arts. 270 i 273 i Orden PJC/297/2026 art. 8 (BOE), llegits el mateix dia. El càlcul és el de la calculadora de dalt.`,
       en: `Source: SEPE, "Prestación contributiva" and "Cuantías anuales", read on ${dateWords(SEPE_READ, locale)}; LGSS arts. 270 and 273 and Orden PJC/297/2026 art. 8 (BOE), read the same day. The calculation is the calculator above's.`,
     }),
   };

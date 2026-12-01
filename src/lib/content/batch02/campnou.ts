@@ -12,6 +12,7 @@ import {
   type B2Article,
   type B2Source,
 } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Spotify Camp Nou: the museum visit, match tickets and how to get there.
@@ -274,7 +275,7 @@ const COPY: Record<Locale, T> = {
       "**Si arribes de l'aeroport:** el metro L9 Sud para a Collblanc camí de la ciutat.",
     ],
     faq: [
-      { question: "Quant costa visitar el Camp Nou?", answer: `L'entrada bàsica al museu (Barça Immersive Tour) comença des de 28 € al web del club, comprovat el ${VERIFIED}. Museum Flexible, des de 38 €; la Spotify Camp Nou Experience, des de 69 €, i el Match Day Tour, des de 149 €.` },
+      { question: "Quant costa visitar el Camp Nou?", answer: `L'entrada bàsica al museu (Barça Immersive Tour) comença des de 28 € al web del club, comprovat ${caEl(VERIFIED)}. Museum Flexible, des de 38 €; la Spotify Camp Nou Experience, des de 69 €, i el Match Day Tour, des de 149 €.` },
       { question: "La visita al Camp Nou entra a l'estadi?", answer: "L'entrada bàsica inclou un mirador sobre les obres. La Spotify Camp Nou Experience (des de 69 €) hi afegeix una vista panoràmica guiada de l'estadi, i només el Match Day Tour (des de 149 €) trepitja la gespa." },
       { question: "El Camp Nou és obert?", answer: "Sí, en part: el FC Barcelona hi juga els partits amb un aforament de 62.652 mentre continuen les obres, i el museu obre cada dia excepte el 25 de desembre i l'1 de gener." },
       { question: "Quin horari té el museu del Camp Nou a l'hivern?", answer: "Del 19 d'octubre al 19 de març, de 10:00 a 18:00, amb última entrada 45 minuts abans del tancament. Canvia alguns dies de partit." },

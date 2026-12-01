@@ -24,6 +24,7 @@ import {
   type B2Source,
 } from "./shared";
 import { SHOPS } from "./shops";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * The Spanish Christmas lottery 2026 (Sorteo Extraordinario de Navidad, "la
@@ -921,7 +922,7 @@ const COPY: Record<Locale, Copy> = {
       "Si el dècim premiat està fet malbé, s'ha de portar a un punt de venda amb el formulari de sol·licitud de pagament de premis, i SELAE l'autentica. Si te l'han robat, SELAE recomana denunciar-ho.",
     ],
     taxHeading: "Quants impostos paga la loteria de Nadal?",
-    taxIntro: `Els premis de fins a 40.000 € per dècim no paguen. Del que passa de 40.000 €, Hisenda se'n queda el 20%: és el gravamen especial sobre els premis de loteries de la ${link(U.irpf, "llei de l'IRPF (disposició addicional 33a)")}, i es reté en el moment de cobrar, segons ${link(U.tax, "SELAE")}. El 2026 l'exempció continua sent de 40.000 € per dècim: aquest punt de la llei no ha canviat des del 2018 (text consolidat del BOE consultat el ${TAX_CHECKED_TEXT.ca}). Per dècim de 20 €:`,
+    taxIntro: `Els premis de fins a 40.000 € per dècim no paguen. Del que passa de 40.000 €, Hisenda se'n queda el 20%: és el gravamen especial sobre els premis de loteries de la ${link(U.irpf, "llei de l'IRPF (disposició addicional 33a)")}, i es reté en el moment de cobrar, segons ${link(U.tax, "SELAE")}. El 2026 l'exempció continua sent de 40.000 € per dècim: aquest punt de la llei no ha canviat des del 2018 (text consolidat del BOE consultat ${caEl(TAX_CHECKED_TEXT.ca)}). Per dècim de 20 €:`,
     taxTable: {
       caption: "Gravamen sobre un dècim de 20 € premiat",
       headers: ["Premi del dècim", "Gravamen (20% del que passa de 40.000 €)", "Cobres"],

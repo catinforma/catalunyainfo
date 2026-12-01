@@ -41,6 +41,7 @@ import {
   type B2Source,
 } from "./shared";
 import { SHOPS } from "./shops";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Encesa de llums de Nadal 2026: Barcelona first, then 27 towns of Catalonia,
@@ -226,7 +227,7 @@ export function lightsDescription(locale: Locale, facts: Announcements = ANNOUNC
 /* -------------------------------------------------------------------------- */
 
 const CHECKED: Record<Locale, string> = {
-  ca: `comprovat el ${dateYear(LIGHTS_SWITCH_ON_CHECKED, "ca")}`,
+  ca: `comprovat ${caEl(dateYear(LIGHTS_SWITCH_ON_CHECKED, "ca"))}`,
   es: `comprobado el ${dateYear(LIGHTS_SWITCH_ON_CHECKED, "es")}`,
   en: `checked on ${dateYear(LIGHTS_SWITCH_ON_CHECKED, "en")}`,
 };
@@ -357,7 +358,7 @@ function historyTable(locale: Locale): Block {
   const rows = SWITCH_ON_HISTORY.map((s) => [s.date.slice(0, 4), `${cap(dayDate(s.date, locale))}, ${s.time}`, place(s.stretch), s.who[locale]]);
   const checked = dateYear(SWITCH_ON_HISTORY_CHECKED, locale);
   const note = {
-    ca: `Hora i lloc, de la convocatòria de l'Ajuntament de la setmana de cada encesa; qui va encendre els llums, de la nota del mateix vespre. El primer anunci, a l'octubre, deia 18:30 el 2023 i el 2025. Comprovat el ${checked}.`,
+    ca: `Hora i lloc, de la convocatòria de l'Ajuntament de la setmana de cada encesa; qui va encendre els llums, de la nota del mateix vespre. El primer anunci, a l'octubre, deia 18:30 el 2023 i el 2025. Comprovat ${caEl(checked)}.`,
     es: `Hora y lugar, de la convocatoria del Ayuntamiento de la semana de cada encendido; quién encendió las luces, de la nota de esa misma tarde. El primer anuncio, en octubre, decía 18:30 en 2023 y en 2025. Comprobado el ${checked}.`,
     en: `Time and place from the City Council's press call in the week of each switch-on; who switched them on from its note that evening. The first announcement, in October, said 18:30 in 2023 and 2025. Checked on ${checked}.`,
   }[locale];
@@ -532,7 +533,7 @@ function townTable(locale: Locale, towns: readonly LightsTown[], facts: Announce
       }[locale]
     : "";
   const note = {
-    ca: `De la web de cada ajuntament (notícies, sala de premsa o agenda municipal), comprovades el ${checked}.${exceptions} «Per confirmar»: l'ajuntament encara no ha publicat l'encesa del 2026. L'hora és la que dona l'ajuntament per a l'acte d'encesa.`,
+    ca: `De la web de cada ajuntament (notícies, sala de premsa o agenda municipal), comprovades ${caEl(checked)}.${exceptions} «Per confirmar»: l'ajuntament encara no ha publicat l'encesa del 2026. L'hora és la que dona l'ajuntament per a l'acte d'encesa.`,
     es: `De la web de cada ayuntamiento (noticias, sala de prensa o agenda municipal), comprobadas el ${checked}.${exceptions} «Por confirmar»: el ayuntamiento aún no ha publicado el encendido de 2026. La hora es la que da el ayuntamiento para el acto de encendido.`,
     en: `From each town council's website (news, press room or municipal events listing), checked on ${checked}.${exceptions} "To be confirmed": the council has not published its 2026 switch-on yet. Times are the ones the council gives for the switch-on event.`,
   }[locale];
@@ -714,7 +715,7 @@ function faqItems(locale: Locale, facts: Announcements, towns: readonly LightsTo
       ? { ca: ` L'any anterior va ser el ${slotPhrase(before)}.`, es: ` El año anterior fue el ${slotPhrase(before)}.`, en: ` The year before, it was on ${slotPhrase(before)}.` }[locale]
       : "";
     return {
-      ca: `L'Ajuntament ${of(shown(t), "ca")} encara no l'ha publicada (comprovat el ${dateYear(LIGHTS_TOWNS_AS_OF, "ca")}).${last}`,
+      ca: `L'Ajuntament ${of(shown(t), "ca")} encara no l'ha publicada (comprovat ${caEl(dateYear(LIGHTS_TOWNS_AS_OF, "ca"))}).${last}`,
       es: `El Ayuntamiento ${of(shown(t), "es")} aún no lo ha publicado (comprobado el ${dateYear(LIGHTS_TOWNS_AS_OF, "es")}).${last}`,
       en: `${shown(t)} council has not published it yet (checked on ${dateYear(LIGHTS_TOWNS_AS_OF, "en")}).${last}`,
     }[locale];

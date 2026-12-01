@@ -1,6 +1,6 @@
 import type { Plan } from "@/lib/content/holidays/bridges";
 import { REGIONS, type BoeCode, type Region } from "@/lib/programmatic/holidays/boe-2027";
-import { MONTHS, dayMonth, dayMonthYear, weekdayName } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonth, dayMonthYear, MONTHS, weekdayName } from "@/lib/programmatic/holidays/format";
 import { caA, joinList } from "@/lib/programmatic/holidays/names";
 
 import {
@@ -274,7 +274,7 @@ export function communityLeadIntl(c: EditionNames, locale: Edition): string {
       ? `S'hi sumen les seves 2 festes locals (${localDates}): ${n + allLocal.length} en total.`
       : `A més, cada municipi hi afegeix els seus 2 festius locals.`;
     return (
-      `${c.Full} ${has(c, locale)} ${n} festius laborals el ${YEAR}, segons la llista que el BOE va publicar el ${dayMonthYear("2026-10-13", "ca")}: ` +
+      `${c.Full} ${has(c, locale)} ${n} festius laborals el ${YEAR}, segons la llista que el BOE va publicar ${caEl(dayMonthYear("2026-10-13", "ca"))}: ` +
       `els ${COMMON_DATES.length} que són festiu a tot Espanya i ${own.length === 1 ? "1 que depèn" : `${own.length} que depenen`} ${where}: ${ownWords}. ${tail}`
     );
   }
@@ -325,7 +325,7 @@ export function localStatusLineIntl(c: EditionNames, local: LocalStatus, locale:
   if (local.status === "partial") return tr(locale, `Publicats en part: ${prose.note ?? ""}`, `Partly published: ${prose.note ?? ""}`).trim();
   const read = dayMonthYear(SOURCES_READ_ON, locale);
   if (locale === "ca") {
-    const last = local.y2026 ? ` El 2026 es van publicar el ${dayMonthYear(local.y2026.date, "ca")} (${local.y2026.ref}).` : "";
+    const last = local.y2026 ? ` El 2026 es van publicar ${caEl(dayMonthYear(local.y2026.date, "ca"))} (${local.y2026.ref}).` : "";
     if (local.checked) return `Pendents: ${c.in} encara no s'ha publicat la llista del ${YEAR} (consultat fins al ${local.checked.through}).${last}`;
     return `Pendents a ${read}: ${c.in} encara no s'ha publicat la llista del ${YEAR}.${last}`;
   }

@@ -31,6 +31,7 @@ import {
 import { strike11nCityLinks } from "./strike-11n-city-paths";
 import { sourcesCheckedLine } from "./strike-citable";
 import { STRIKES, STRIKE_URLS, checkedOn, isUpcoming } from "./strikes";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Vaga general 11 de novembre": a page of its own for the 11 November 2026
@@ -644,8 +645,8 @@ const COPY: Record<Locale, Copy> = {
           ? `**Avui, ${c.day}, hi ha vaga general de 24 hores a tot l'Estat, també a Catalunya:** ha començat a les 0 h i ${who}.`
           : `**El ${c.day} hi ha vaga general de 24 hores a tot l'Estat, també a Catalunya:** comença a les 0 h i ${who}.`;
       const ms = {
-        pending: ` **Els serveis mínims de Rodalies, metro, autobusos, escoles i sanitat encara no s'han publicat** (consultat el ${c.checked}): la Generalitat els fixa per ordre al DOGC pocs dies abans, i els posarem aquí, sector per sector, tan bon punt surtin.`,
-        partial: ` **Serveis mínims de la Generalitat ja publicats:** Rodalies i regionals, metro, autobusos, FGC i tramvia funcionen al 25% de 6.30 a 9.30 h i de 16.30 a 21 h; escoles i sanitat, a la taula de més avall. Els trens d'alta velocitat i llarga distància i els vols encara no en tenen (consultat el ${c.checked}).`,
+        pending: ` **Els serveis mínims de Rodalies, metro, autobusos, escoles i sanitat encara no s'han publicat** (consultat ${caEl(c.checked)}): la Generalitat els fixa per ordre al DOGC pocs dies abans, i els posarem aquí, sector per sector, tan bon punt surtin.`,
+        partial: ` **Serveis mínims de la Generalitat ja publicats:** Rodalies i regionals, metro, autobusos, FGC i tramvia funcionen al 25% de 6.30 a 9.30 h i de 16.30 a 21 h; escoles i sanitat, a la taula de més avall. Els trens d'alta velocitat i llarga distància i els vols encara no en tenen (consultat ${caEl(c.checked)}).`,
         published: " **Els serveis mínims ja s'han publicat:** Rodalies i regionals, metro, autobusos, FGC i tramvia funcionen al 25% de 6.30 a 9.30 h i de 16.30 a 21 h. Els trens de llarga distància, els vols, les escoles i la sanitat són a la taula de més avall, sector per sector, amb l'enllaç a l'ordre o a l'avís oficial.",
       }[c.state];
       return `${first}${ms}${renfeLeadLine("ca")}`;
@@ -657,8 +658,8 @@ const COPY: Record<Locale, Copy> = {
       {
         label: "Serveis mínims",
         value: {
-          pending: `Encara no publicats per a Rodalies, metro, autobusos, FGC, escoles ni sanitat (consultat el ${c.checked}). Els fixa la Generalitat per ordre al DOGC; els trens de llarga distància, el Govern espanyol`,
-          partial: `Publicats en part (consultat el ${c.checked}): mira la taula per sectors`,
+          pending: `Encara no publicats per a Rodalies, metro, autobusos, FGC, escoles ni sanitat (consultat ${caEl(c.checked)}). Els fixa la Generalitat per ordre al DOGC; els trens de llarga distància, el Govern espanyol`,
+          partial: `Publicats en part (consultat ${caEl(c.checked)}): mira la taula per sectors`,
           published: "Publicats: mira la taula per sectors",
         }[c.state],
       },
@@ -686,7 +687,7 @@ const COPY: Record<Locale, Copy> = {
     tableCaption: "Serveis mínims de l'11 de novembre: qui els fixa i on es consulten",
     tableHeaders: ["Servei", "Qui els fixa", "Serveis mínims", "On es consulten"],
     notPublished: "Encara no publicats",
-    tableNote: (c) => `Consultat el ${c.checked}. Les ordres de la Generalitat també cobreixen la resta d'autobusos urbans i interurbans, inclòs el que va a l'aeroport.`,
+    tableNote: (c) => `Consultat ${caEl(c.checked)}. Les ordres de la Generalitat també cobreixen la resta d'autobusos urbans i interurbans, inclòs el que va a l'aeroport.`,
     refHeading: "Què va fixar l'última vaga general (2024), només com a referència",
     ref: "Per a la vaga general del 27 de setembre de 2024, l'Ordre EMT/201/2024 va fixar el **85% del servei** a Rodalies i regionals, al metro, als autobusos de TMB, a FGC, al tramvia i a la resta del transport urbà i interurbà, inclòs l'autobús entre Barcelona i l'aeroport, i va permetre repartir aquell percentatge de manera irregular al llarg del dia.",
     refWarningTitle: "No és una previsió per a l'11 de novembre",
@@ -739,7 +740,7 @@ const COPY: Record<Locale, Copy> = {
       const s = slot(c.slots, key);
       return s.status === "published" && s.text
         ? `**Serveis mínims:** ${s.text.ca}`
-        : `**Serveis mínims:** encara no publicats (consultat el ${c.checked}). ${COPY.ca.sectors[key].setter}`;
+        : `**Serveis mínims:** encara no publicats (consultat ${caEl(c.checked)}). ${COPY.ca.sectors[key].setter}`;
     },
     transportHeading: "Transport: Rodalies, metro, bus, FGC, trens i avions",
     transportIntro: "Una vaga general pot afectar tots els operadors alhora, i cadascun publica els seus horaris de serveis mínims quan surt l'ordre. Mira'ls el vespre abans i el mateix matí: les ordres permeten repartir el percentatge de manera desigual al llarg del dia, així que no tots els trens o autobusos de la teva hora hi seran.",
@@ -772,7 +773,7 @@ const COPY: Record<Locale, Copy> = {
       return [
         s.status === "published" && s.text
           ? `**Serveis mínims:** ${s.text.ca}`
-          : `**Serveis mínims:** encara no publicats (consultat el ${c.checked}). Els fixarà la mateixa ordre de la Generalitat, que a la vaga general del 2024 cobria tant els centres sanitaris públics com els privats.`,
+          : `**Serveis mínims:** encara no publicats (consultat ${caEl(c.checked)}). Els fixarà la mateixa ordre de la Generalitat, que a la vaga general del 2024 cobria tant els centres sanitaris públics com els privats.`,
         "**Què va fixar l'última vaga general, només com a referència:** per a la del 27 de setembre de 2024, l'Ordre EMT/201/2024 va mantenir el funcionament normal de les urgències dels hospitals i de les unitats especials (cures intensives, diàlisi, parts, radioteràpia i quimioteràpia), l'atenció urgent als centres fora de l'hospital durant el seu horari habitual, el transport sanitari urgent i les farmàcies de guàrdia.",
         ...(c.phase === "past"
           ? []
@@ -813,7 +814,7 @@ const COPY: Record<Locale, Copy> = {
       `**Si l'empresa et designa per als serveis mínims, hi has d'anar,** recorda CCOO de Catalunya. A l'última vaga general, l'article 2 de l'${link(U.emt201, "Ordre EMT/201/2024")} deia que l'empresa designa aquestes persones després d'escoltar el comitè de vaga, preferentment entre les que no fan vaga, i que els ho ha de comunicar de manera formal.`,
     ],
     faq: (c) => {
-      const pendingCheck = `encara no s'han publicat (consultat el ${c.checked})`;
+      const pendingCheck = `encara no s'han publicat (consultat ${caEl(c.checked)})`;
       return [
         {
           question: "Què funciona l'11 de novembre?",

@@ -28,6 +28,7 @@ import type { NinoCheckerData } from "./data";
 import { neighbours } from "./engine";
 import { BOE_2011, DECIMO_PRICE, DECIMOS_PER_BILLETE, DRAW_DATE, FIRST_PER_BILLETE, NINO_YEAR, SOURCES, perDecimo, perEuro, type NinoCategory, type NinoProgramme } from "./programme";
 import { PROGRAMME_2027 } from "./programme-data";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /** The day the page's facts were last checked (the BOE programme read; SELAE re-tested, 403). */
 export const NINO_CHECK_AS_OF = "2026-11-19";
@@ -138,13 +139,13 @@ export function ninoFreshLine(locale: Locale, programme: NinoProgramme | null = 
     const p = dateYear(programme.confirmed.read, locale);
     return L(locale, {
       es: `Premios: programa de SELAE para ${NINO_YEAR}, leído el ${p}. Fecha y primer premio: página de la Lotería Nacional de SELAE, leída el ${read}.`,
-      ca: `Premis: programa de SELAE per al ${NINO_YEAR}, llegit el ${p}. Data i primer premi: pàgina de la Loteria Nacional de SELAE, llegida el ${read}.`,
+      ca: `Premis: programa de SELAE per al ${NINO_YEAR}, llegit ${caEl(p)}. Data i primer premi: pàgina de la Loteria Nacional de SELAE, llegida ${caEl(read)}.`,
       en: `Prizes: SELAE's ${NINO_YEAR} programme, read ${p}. Date and first prize: SELAE's Lotería Nacional page, read ${read}.`,
     });
   }
   return L(locale, {
     es: `Fecha, décimo y primer premio: página de la Lotería Nacional de SELAE, leída el ${read}. El resto del programa de ${NINO_YEAR}, pendiente de leer. Qué números cobran los premios derivados: último programa del Niño publicado en el BOE (2011), leído el ${boeRead}, pendiente de confirmar.`,
-    ca: `Data, dècim i primer premi: pàgina de la Loteria Nacional de SELAE, llegida el ${read}. La resta del programa del ${NINO_YEAR}, pendent de llegir. Quins números cobren els premis derivats: últim programa del Nen publicat al BOE (2011), llegit el ${boeRead}, pendent de confirmar.`,
+    ca: `Data, dècim i primer premi: pàgina de la Loteria Nacional de SELAE, llegida ${caEl(read)}. La resta del programa del ${NINO_YEAR}, pendent de llegir. Quins números cobren els premis derivats: últim programa del Nen publicat al BOE (2011), llegit ${caEl(boeRead)}, pendent de confirmar.`,
     en: `Date, décimo and first prize: SELAE's Lotería Nacional page, read ${read}. The rest of the ${NINO_YEAR} programme: still to be read. Which numbers win the derived prizes: the last El Niño programme published in the BOE (2011), read ${boeRead}, pending confirmation.`,
   });
 }
@@ -239,7 +240,7 @@ export function ninoPrizeTableText(locale: Locale, programme: NinoProgramme | nu
         heading: `Premis del Nen ${NINO_YEAR}: el que ha publicat SELAE`,
         intro: `Cada bitllet de 200 € es divideix en deu dècims de 20 €. SELAE dona el primer premi per sèrie (per bitllet): ${M(FIRST_PER_BILLETE, "ca")}, és a dir, ${M(FIRST_PER_DECIMO, "ca")} per dècim.`,
         cols,
-        caption: `Pàgina de la Loteria Nacional de SELAE, llegida el ${read}.`,
+        caption: `Pàgina de la Loteria Nacional de SELAE, llegida ${caEl(read)}.`,
         after: `La resta de premis del ${NINO_YEAR} (quantes extraccions n'hi ha de cada tipus i quant paga cadascuna) és als ${pdf} de SELAE, que encara no hem pogut llegir: el seu web no respon a les nostres consultes des del 13 de novembre. Els afegirem aquí tan bon punt els llegim, abans del sorteig; no copiem imports d'altres mitjans.`,
       },
       en: {
@@ -255,7 +256,7 @@ export function ninoPrizeTableText(locale: Locale, programme: NinoProgramme | nu
   const p = dateYear(programme.confirmed.read, locale);
   return L(locale, {
     es: { heading: `Cuánto paga cada premio del Niño ${NINO_YEAR}`, intro: `Cada número tiene ${count(programme.series, "es")} billetes, uno por serie, y cada billete de 200 € se divide en diez décimos de 20 €. El ${src} da los importes por billete; un décimo cobra la décima parte.`, cols, caption: `${programme.source.ref}, leído el ${p}. Cada serie reparte ${count(programme.prizesPerSeries, "es")} premios y ${M(programme.eurosPerSeries, "es")}.`, after: "Si un décimo gana varios premios a la vez, se suman y Hacienda cuenta la suma." },
-    ca: { heading: `Quant paga cada premi del Nen ${NINO_YEAR}`, intro: `Cada número té ${count(programme.series, "ca")} bitllets, un per sèrie, i cada bitllet de 200 € es divideix en deu dècims de 20 €. El ${src} dona els imports per bitllet; un dècim en cobra la desena part.`, cols, caption: `${programme.source.ref}, llegit el ${p}. Cada sèrie reparteix ${count(programme.prizesPerSeries, "ca")} premis i ${M(programme.eurosPerSeries, "ca")}.`, after: "Si un dècim guanya diversos premis alhora, se sumen i Hisenda compta la suma." },
+    ca: { heading: `Quant paga cada premi del Nen ${NINO_YEAR}`, intro: `Cada número té ${count(programme.series, "ca")} bitllets, un per sèrie, i cada bitllet de 200 € es divideix en deu dècims de 20 €. El ${src} dona els imports per bitllet; un dècim en cobra la desena part.`, cols, caption: `${programme.source.ref}, llegit ${caEl(p)}. Cada sèrie reparteix ${count(programme.prizesPerSeries, "ca")} premis i ${M(programme.eurosPerSeries, "ca")}.`, after: "Si un dècim guanya diversos premis alhora, se sumen i Hisenda compta la suma." },
     en: { heading: `What each El Niño ${NINO_YEAR} prize pays`, intro: `Each number has ${count(programme.series, "en")} billetes, one per series, and each €200 billete is split into ten €20 décimos. ${src} gives the amounts per billete; a décimo wins a tenth.`, cols, caption: `${programme.source.ref}, read ${p}. Each series pays ${count(programme.prizesPerSeries, "en")} prizes and ${M(programme.eurosPerSeries, "en")}.`, after: "When one décimo wins several prizes, they add up and the tax is worked out on the sum." },
   });
 }

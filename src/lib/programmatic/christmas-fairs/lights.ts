@@ -21,6 +21,7 @@ import { fold } from "./classify";
 import { townName } from "./copy";
 import { capitalize, fullDate, rangeText } from "./format";
 import type { FairsLocale } from "./paths";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 export interface TownLights {
   town: LightsTown;
@@ -62,7 +63,7 @@ const NO_TIME: Record<FairsLocale, string> = {
 };
 
 const SOURCE: Record<FairsLocale, (who: string, read: string) => string> = {
-  ca: (who, read) => `Font: ${who}, llegit el ${read}.`,
+  ca: (who, read) => `Font: ${who}, llegit ${caEl(read)}.`,
   es: (who, read) => `Fuente: ${who}, leído el ${read}.`,
   en: (who, read) => `Source: ${who}, read on ${read}.`,
 };

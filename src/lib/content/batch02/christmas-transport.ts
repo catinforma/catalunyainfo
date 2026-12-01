@@ -22,6 +22,7 @@ import {
   type B2Key,
   type B2Source,
 } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Transport in Barcelona over Christmas, New Year and Reis 2026-27: metro,
@@ -666,7 +667,7 @@ export function needsReread(today: string, asOf: string = TRANSPORT_NADAL_AS_OF)
 const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 const AS_OF: Record<Locale, string> = {
-  ca: `comprovat el ${dateYear(TRANSPORT_NADAL_AS_OF, "ca")}`,
+  ca: `comprovat ${caEl(dateYear(TRANSPORT_NADAL_AS_OF, "ca"))}`,
   es: `comprobado el ${dateYear(TRANSPORT_NADAL_AS_OF, "es")}`,
   en: `checked on ${dateYear(TRANSPORT_NADAL_AS_OF, "en")}`,
 };
@@ -980,7 +981,7 @@ export function buildTransportBody(locale: Locale, announced: Record<OperatorKey
   });
 
   const metroNote = L({
-    ca: `Horari general de TMB (comprovat el ${dateYear(TRANSPORT_NADAL_AS_OF, "ca")}), aplicat als dies d'aquest any: mitjanit; les 2:00 els divendres i les vigílies de festiu; tota la nit els dissabtes i el 31 de desembre; les 23:00 el 24 de desembre. TMB confirma l'horari de Nadal al desembre (el 2025, el dia 23).`,
+    ca: `Horari general de TMB (comprovat ${caEl(dateYear(TRANSPORT_NADAL_AS_OF, "ca"))}), aplicat als dies d'aquest any: mitjanit; les 2:00 els divendres i les vigílies de festiu; tota la nit els dissabtes i el 31 de desembre; les 23:00 el 24 de desembre. TMB confirma l'horari de Nadal al desembre (el 2025, el dia 23).`,
     es: `Horario general de TMB (comprobado el ${dateYear(TRANSPORT_NADAL_AS_OF, "es")}), aplicado a los días de este año: medianoche; las 2:00 los viernes y las vísperas de festivo; toda la noche los sábados y el 31 de diciembre; las 23:00 el 24 de diciembre. TMB confirma el horario de Navidad en diciembre (en 2025, el día 23).`,
     en: `TMB's standing timetable (checked ${dateYear(TRANSPORT_NADAL_AS_OF, "en")}) applied to this year's days: midnight; 2:00 on Fridays and nights before holidays; all night on Saturdays and 31 December; 23:00 on 24 December. TMB confirms its Christmas hours in December (on the 23rd in 2025).`,
   });
@@ -1011,7 +1012,7 @@ export function buildTransportBody(locale: Locale, announced: Record<OperatorKey
     L({ ca: "Quan van publicar els horaris de Nadal el 2025 i on sortiran els del 2026-27", es: "Cuándo publicaron los horarios de Navidad en 2025 y dónde saldrán los de 2026-27", en: "When the operators published their Christmas hours in 2025, and where 2026-27's will appear" }),
     L({ ca: ["Operador", "Avís del 2025", "On es publica", "2026-27"], es: ["Operador", "Aviso de 2025", "Dónde se publica", "2026-27"], en: ["Operator", "2025 notice", "Where it appears", "2026-27"] }),
     noticeRows(locale),
-    L({ ca: `Comprovat el ${dateYear(TRANSPORT_NADAL_AS_OF, "ca")}.`, es: `Comprobado el ${dateYear(TRANSPORT_NADAL_AS_OF, "es")}.`, en: `Checked on ${dateYear(TRANSPORT_NADAL_AS_OF, "en")}.` }),
+    L({ ca: `Comprovat ${caEl(dateYear(TRANSPORT_NADAL_AS_OF, "ca"))}.`, es: `Comprobado el ${dateYear(TRANSPORT_NADAL_AS_OF, "es")}.`, en: `Checked on ${dateYear(TRANSPORT_NADAL_AS_OF, "en")}.` }),
   );
 
   return [

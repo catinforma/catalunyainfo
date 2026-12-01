@@ -15,6 +15,7 @@ import { STRIKES, STRIKES_AS_OF, STRIKE_DAY_PAGES, STRIKE_URLS, isOnDay, type St
 import { SPAIN_OPEN_STRIKES, SPAIN_STRIKES, SPAIN_URLS, STRIKES_SPAIN_AS_OF } from "./strikes-spain-data";
 import type { L, SpainStrike } from "./strikes-spain-model";
 import { fillChecked, spainDays, strikesOn } from "./strikes-spain";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "¿Hay huelga el lunes 23 / el jueves 26 de noviembre?" (19 Nov 2026), two
@@ -392,7 +393,7 @@ const COPY: Record<Locale, Copy> = {
     days: {
       strike23n: {
         lead: (phase, checked) => {
-          const rest = `SEMAF la va desconvocar el 20 de novembre després d'arribar a un acord, de manera que Rodalies, Cercanías, Mitja Distància, AVE i Llarga Distància circulen amb l'horari habitual, llevat que Renfe avisi del contrari; cap altre sindicat no té vaga de trens convocada aquell dia a les fonts revisades el ${checked}. El que sí hi ha: comença la vaga de Correus a la Comunitat de Madrid (fins al 27) i a Cadis, Còrdova, Huelva, Màlaga i Sevilla (fins al 25), amb les oficines obertes per al vot per correu, i continua la de metges del Sindicato Médicos Unidos. No és una vaga general.`;
+          const rest = `SEMAF la va desconvocar el 20 de novembre després d'arribar a un acord, de manera que Rodalies, Cercanías, Mitja Distància, AVE i Llarga Distància circulen amb l'horari habitual, llevat que Renfe avisi del contrari; cap altre sindicat no té vaga de trens convocada aquell dia a les fonts revisades ${caEl(checked)}. El que sí hi ha: comença la vaga de Correus a la Comunitat de Madrid (fins al 27) i a Cadis, Còrdova, Huelva, Màlaga i Sevilla (fins al 25), amb les oficines obertes per al vot per correu, i continua la de metges del Sindicato Médicos Unidos. No és una vaga general.`;
           if (phase === "after") return "**El dilluns 23 de novembre de 2026 no hi va haver vaga de Renfe:** el sindicat de maquinistes SEMAF la va desconvocar el 20 de novembre després d'arribar a un acord. Va començar la vaga de Correus a Madrid i a cinc províncies andaluses i va continuar la de metges. No va ser una vaga general. Més avall, qui va convocar cadascuna i els seus serveis mínims.";
           if (phase === "today") return `**Avui, dilluns 23 de novembre, no hi ha vaga de Renfe ni de Rodalies.** ${rest}`;
           if (phase === "eve") return `**Demà, dilluns 23 de novembre, no hi ha vaga de Renfe ni de Rodalies.** ${rest}`;
@@ -425,7 +426,7 @@ const COPY: Record<Locale, Copy> = {
               ["Iryo i Ouigo", "Sense vaga convocada a les fonts revisades", "—"],
               ["Metro, autobusos, tramvies i FGC", "No formen part de cap vaga aquell dia", "—"],
             ],
-            `Revisat el ${checked}.`,
+            `Revisat ${caEl(checked)}.`,
           ),
           ...paras(
             `**Cap altra vaga de trens aquell dia:** el ${checked}, el Ministeri de Transports no tenia cap resolució de serveis mínims per al 23 a ${link(U.ministryRail, "la seva llista de resolucions ferroviàries")}, que acaba amb la del 12 de novembre per al 17, i l'ordre de la Generalitat per a Rodalies del 16 de novembre, a ${link(U.treballMs, "la llista del Departament d'Empresa i Treball")}, era per a la vaga de SEMAF.`,
@@ -480,7 +481,7 @@ const COPY: Record<Locale, Copy> = {
               ["Sanitat pública", "Vagues de metges (Sindicato Médicos Unidos i Metges de Catalunya)", "Publicats: urgències i unitats especials amb normalitat"],
               ["Rodalies, metro, autobusos i FGC", "Sense vaga convocada aquell dia a les fonts revisades", "—"],
             ],
-            `Revisat el ${checked}.`,
+            `Revisat ${caEl(checked)}.`,
           ),
           ...paras(`Amb les novetats de la vaga a l'educació, els seus serveis mínims i què han de saber les famílies: ${b2link("strikeEducation", "ca", "Vaga a l'educació del 26 de novembre a Catalunya: hi ha escola?")}.`),
         ],
@@ -840,7 +841,7 @@ const PAST_SECTIONS: Record<Locale, Record<StrikeDay2326Key, PastSection>> = {
             ["Iryo i Ouigo", "Sense vaga convocada a les fonts revisades", "—"],
             ["Metro, autobusos, tramvies i FGC", "No formaven part de cap vaga aquell dia", "—"],
           ],
-          `Revisat el ${checked}.`,
+          `Revisat ${caEl(checked)}.`,
         ),
         ...paras(
           `**Cap altra vaga de trens aquell dia:** el Ministeri de Transports no tenia cap resolució de serveis mínims per al 23 a ${link(U.ministryRail, "la seva llista de resolucions ferroviàries")}, que acabava amb la del 12 de novembre per al 17, i l'ordre de la Generalitat per a Rodalies del 16 de novembre, a ${link(U.treballMs, "la llista del Departament d'Empresa i Treball")}, era per a la vaga de SEMAF.`,
@@ -867,7 +868,7 @@ const PAST_SECTIONS: Record<Locale, Record<StrikeDay2326Key, PastSection>> = {
             ["Sanitat pública", "Vagues de metges (Sindicato Médicos Unidos i Metges de Catalunya)", "Publicats: urgències i unitats especials amb normalitat"],
             ["Rodalies, metro, autobusos i FGC", "Sense vaga convocada aquell dia a les fonts revisades", "—"],
           ],
-          `Revisat el ${checked}.`,
+          `Revisat ${caEl(checked)}.`,
         ),
         ...paras(`La convocatòria, els serveis mínims i el que es va anunciar per a les famílies: ${b2link("strikeEducation", "ca", "la vaga a l'educació del 26 de novembre a Catalunya")}.`),
       ],

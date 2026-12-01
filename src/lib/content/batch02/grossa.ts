@@ -26,6 +26,7 @@ import {
   type B2Source,
 } from "./shared";
 import { SHOPS } from "./shops";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * La Grossa de Cap d'Any 2026: the Generalitat's New Year's Eve lottery draw
@@ -1230,7 +1231,7 @@ const EXTRA: Record<Locale, Extra> = {
       perTicket: ["per bitllet", "per dècim (el Gordo)"],
       tax: ["El 20% del que passa de 40.000 € per bitllet", "El 20% del que passa de 40.000 € per dècim"],
       deadline: ["90 dies naturals des del sorteig", "Tres mesos"],
-      note: `Fonts: acord de Loteries de Catalunya publicat al DOGC el 8 d'abril de 2026; programa de premis de SELAE del 2026 (llegit el ${dateYear(SELAE_READ, "ca")}); Llei 35/2006 de l'IRPF, disposició addicional 33a; Reial decret 1136/1979.`,
+      note: `Fonts: acord de Loteries de Catalunya publicat al DOGC el 8 d'abril de 2026; programa de premis de SELAE del 2026 (llegit ${caEl(dateYear(SELAE_READ, "ca"))}); Llei 35/2006 de l'IRPF, disposició addicional 33a; Reial decret 1136/1979.`,
     },
     compareAfter: `Per cada euro jugat, el primer premi paga el mateix a les dues loteries, ${eur(gEuro.gross, "ca")}. Els bitllets d'una no serveixen per a l'altra, i cadascuna té la seva llista oficial. La llei de l'IRPF aplica el mateix gravamen a les loteries de SELAE i a les de les comunitats autònomes, i el termini de tres mesos de la loteria de Nadal el fixa el ${link(U.nadalExpiry, "Reial decret 1136/1979")}.`,
     perEuroTable: {

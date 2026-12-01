@@ -28,6 +28,7 @@ import {
   type B2Source,
 } from "./shared";
 import { OPENING_2027, SHOPS } from "./shops";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Cavalcada de Reis 2027: the Three Kings parade in Barcelona and in the
@@ -1112,7 +1113,7 @@ export function reisLead(locale: Locale, barcelona: Parade | null = ANNOUNCED_20
         ? { ca: " El recorregut és a sota.", es: " El recorrido está abajo.", en: " The route is below." }[locale]
         : { ca: " L'Ajuntament encara no n'ha publicat el recorregut complet.", es: " El Ayuntamiento aún no ha publicado el recorrido completo.", en: " The City Council has not published the full route yet." }[locale];
     return {
-      ca: `**La Cavalcada de Reis 2027 de Barcelona és el ${dayDate(barcelona.date, "ca")} ${at(barcelona.time, "ca")}${where ? ` (${where})` : ""}.**${arrival} ${holidayLine}${more} Font: [Ajuntament de Barcelona](${barcelona.url}), consultada el ${dateYear(barcelona.read, "ca")}.`,
+      ca: `**La Cavalcada de Reis 2027 de Barcelona és el ${dayDate(barcelona.date, "ca")} ${at(barcelona.time, "ca")}${where ? ` (${where})` : ""}.**${arrival} ${holidayLine}${more} Font: [Ajuntament de Barcelona](${barcelona.url}), consultada ${caEl(dateYear(barcelona.read, "ca"))}.`,
       es: `**La Cabalgata de Reyes 2027 de Barcelona es el ${dayDate(barcelona.date, "es")} ${at(barcelona.time, "es")}${where ? ` (${where})` : ""}.**${arrival} ${holidayLine}${more} Fuente: [Ayuntamiento de Barcelona](${barcelona.url}), consultada el ${dateYear(barcelona.read, "es")}.`,
       en: `**Barcelona's 2027 Three Kings parade is on ${dayDate(barcelona.date, "en")} ${at(barcelona.time, "en")}${where ? ` (${where})` : ""}.**${arrival} ${holidayLine}${more} Source: [Barcelona City Council](${barcelona.url}), read on ${dateYear(barcelona.read, "en")}.`,
     }[locale];
@@ -1138,7 +1139,7 @@ export function stopsTable(locale: Locale, barcelona: Parade | null = ANNOUNCED_
   const startLabel = { ca: "sortida", es: "salida", en: "start" }[locale];
   const rows = (p.stops ?? []).map((stop, i) => [stop.time, i === 0 ? `${localPlace(stop.place, locale)} (${startLabel})` : localPlace(stop.place, locale)]);
   const source = current
-    ? { ca: `Font: [Ajuntament de Barcelona](${current.url}), consultada el ${dateYear(current.read, "ca")}.`, es: `Fuente: [Ayuntamiento de Barcelona](${current.url}), consultada el ${dateYear(current.read, "es")}.`, en: `Source: [Barcelona City Council](${current.url}), read on ${dateYear(current.read, "en")}.` }[locale]
+    ? { ca: `Font: [Ajuntament de Barcelona](${current.url}), consultada ${caEl(dateYear(current.read, "ca"))}.`, es: `Fuente: [Ayuntamiento de Barcelona](${current.url}), consultada el ${dateYear(current.read, "es")}.`, en: `Source: [Barcelona City Council](${current.url}), read on ${dateYear(current.read, "en")}.` }[locale]
     : {
         ca: `Horari del 2026, publicat per l'Ajuntament el ${dateYear(PAST.cavalcada2026.route, "ca")}; el del 2027 encara no s'ha publicat. Les hores són previstes: la cavalcada pot anar més lenta.`,
         es: `Horario de 2026, publicado por el Ayuntamiento el ${dateYear(PAST.cavalcada2026.route, "es")}; el de 2027 aún no se ha publicado. Las horas son previstas: la cabalgata puede ir más lenta.`,
@@ -1209,7 +1210,7 @@ function townStatus(town: TownView, locale: Locale): string {
     const notes = slot.notes ? ` ${slot.notes[locale]}` : "";
     const arrival = slot.arrival ? { ca: `Arribada dels Reis: ${slot.arrival.place}${slot.arrival.time ? ` (${slot.arrival.time})` : ""}. `, es: `Llegada de los Reyes: ${slot.arrival.place}${slot.arrival.time ? ` (${slot.arrival.time})` : ""}. `, en: `The Kings arrive: ${slot.arrival.place}${slot.arrival.time ? ` (${slot.arrival.time})` : ""}. ` }[locale] : "";
     return {
-      ca: `**2027:** ${dayDate(slot.date, "ca")}, ${at(slot.time, "ca")}. ${arrival}${routeLine(slot, "ca")}${notes} Font: [${COUNCIL.ca}](${slot.url}), consultada el ${dateYear(slot.read, "ca")}.`,
+      ca: `**2027:** ${dayDate(slot.date, "ca")}, ${at(slot.time, "ca")}. ${arrival}${routeLine(slot, "ca")}${notes} Font: [${COUNCIL.ca}](${slot.url}), consultada ${caEl(dateYear(slot.read, "ca"))}.`,
       es: `**2027:** ${dayDate(slot.date, "es")}, ${at(slot.time, "es")}. ${arrival}${routeLine(slot, "es")}${notes} Fuente: [${COUNCIL.es}](${slot.url}), consultada el ${dateYear(slot.read, "es")}.`,
       en: `**2027:** ${dayDate(slot.date, "en")}, ${at(slot.time, "en")}. ${arrival}${routeLine(slot, "en")}${notes} Source: [${COUNCIL.en}](${slot.url}), read on ${dateYear(slot.read, "en")}.`,
     }[locale];
@@ -1254,7 +1255,7 @@ const SOURCE_LINK: Record<Locale, (url: string) => string> = {
 
 /** A 2026 page the council has since removed: named with the day it was read, not linked. */
 const GONE_SOURCE: Record<Locale, (read: string) => string> = {
-  ca: (read) => `Font: web de l'Ajuntament, consultada el ${dateYear(read, "ca")}; l'Ajuntament ja l'ha retirada.`,
+  ca: (read) => `Font: web de l'Ajuntament, consultada ${caEl(dateYear(read, "ca"))}; l'Ajuntament ja l'ha retirada.`,
   es: (read) => `Fuente: web del Ayuntamiento, consultada el ${dateYear(read, "es")}; el Ayuntamiento ya la ha retirado.`,
   en: (read) => `Source: council website, read on ${dateYear(read, "en")}; the council has since taken the page down.`,
 };
@@ -1510,7 +1511,7 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
   const whenParas: string[] = bcn
     ? [
         L({
-          ca: `L'Ajuntament ha publicat la cavalcada del 2027: ${dayDate(bcn.date, "ca")}, sortida ${at(bcn.time, "ca")}.${bcn.arrival ? ` Arribada dels Reis: ${bcn.arrival.place}${bcn.arrival.time ? `, ${at(bcn.arrival.time, "ca")}` : ""}.` : ""} ${routeLine(bcn, "ca")} ([font](${bcn.url}), consultada el ${dateYear(bcn.read, "ca")}).`,
+          ca: `L'Ajuntament ha publicat la cavalcada del 2027: ${dayDate(bcn.date, "ca")}, sortida ${at(bcn.time, "ca")}.${bcn.arrival ? ` Arribada dels Reis: ${bcn.arrival.place}${bcn.arrival.time ? `, ${at(bcn.arrival.time, "ca")}` : ""}.` : ""} ${routeLine(bcn, "ca")} ([font](${bcn.url}), consultada ${caEl(dateYear(bcn.read, "ca"))}).`,
           es: `El Ayuntamiento ha publicado la cabalgata de 2027: ${dayDate(bcn.date, "es")}, salida ${at(bcn.time, "es")}.${bcn.arrival ? ` Llegada de los Reyes: ${bcn.arrival.place}${bcn.arrival.time ? `, ${at(bcn.arrival.time, "es")}` : ""}.` : ""} ${routeLine(bcn, "es")} ([fuente](${bcn.url}), consultada el ${dateYear(bcn.read, "es")}).`,
           en: `The City Council has published the 2027 parade: ${dayDate(bcn.date, "en")}, starting ${at(bcn.time, "en")}.${bcn.arrival ? ` The Kings arrive: ${bcn.arrival.place}${bcn.arrival.time ? `, ${at(bcn.arrival.time, "en")}` : ""}.` : ""} ${routeLine(bcn, "en")} ([source](${bcn.url}), read on ${dateYear(bcn.read, "en")}).`,
         }),
@@ -1687,7 +1688,7 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
         question: LL({ ca: "Quan es publica l'horari i el recorregut de la Cavalcada de Barcelona 2027?", es: "¿Cuándo se publica el horario y el recorrido de la Cabalgata de Barcelona 2027?", en: "When are the times and route of Barcelona's 2027 parade published?" }),
         answer: b
           ? LL({
-              ca: `L'Ajuntament ja els ha publicat: ${dayDate(b.date, "ca")}, ${at(b.time, "ca")}${b.stops?.length ? ", amb l'horari de pas carrer a carrer" : ""} ([font](${b.url}), consultada el ${dateYear(b.read, "ca")}).`,
+              ca: `L'Ajuntament ja els ha publicat: ${dayDate(b.date, "ca")}, ${at(b.time, "ca")}${b.stops?.length ? ", amb l'horari de pas carrer a carrer" : ""} ([font](${b.url}), consultada ${caEl(dateYear(b.read, "ca"))}).`,
               es: `El Ayuntamiento ya los ha publicado: ${dayDate(b.date, "es")}, ${at(b.time, "es")}${b.stops?.length ? ", con el horario de paso calle a calle" : ""} ([fuente](${b.url}), consultada el ${dateYear(b.read, "es")}).`,
               en: `The City Council has published them: ${dayDate(b.date, "en")} ${at(b.time, "en")}${b.stops?.length ? ", with street-by-street passing times" : ""} ([source](${b.url}), read on ${dateYear(b.read, "en")}).`,
             })

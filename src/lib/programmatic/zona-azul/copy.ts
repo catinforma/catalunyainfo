@@ -1,4 +1,4 @@
-import { capitalize, dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, capitalize, dayMonthYear } from "@/lib/programmatic/holidays/format";
 
 import { BARCELONA_ROW, CITIES } from "./data";
 import { caDe, duration, eur, hoursCell, hoursText, listText, lowerFirst, sameRanges, shortDuration, theTime } from "./format";
@@ -587,7 +587,7 @@ export function cityView(city: City, locale: ZaLocale): CityView {
     operator: city.operator?.[locale] ?? null,
     checked: {
       es: `Textos leídos el ${dayMonthYear(city.verified, locale)}.`,
-      ca: `Textos llegits el ${dayMonthYear(city.verified, locale)}.`,
+      ca: `Textos llegits ${caEl(dayMonthYear(city.verified, locale))}.`,
       en: `Texts read on ${dayMonthYear(city.verified, locale)}.`,
     }[locale],
     signNote: {
@@ -775,7 +775,7 @@ export function hubView(locale: ZaLocale): HubView {
     },
     barcelonaNote: {
       es: `Barcelona tiene su propia guía, con las cuatro tarifas, la zona verde y los barrios (cifras de AREA leídas el ${dayMonthYear(BARCELONA_ROW.verified, locale)}).`,
-      ca: `Barcelona té la seva pròpia guia, amb les quatre tarifes, la zona verda i els barris (xifres d'AREA llegides el ${dayMonthYear(BARCELONA_ROW.verified, locale)}).`,
+      ca: `Barcelona té la seva pròpia guia, amb les quatre tarifes, la zona verda i els barris (xifres d'AREA llegides ${caEl(dayMonthYear(BARCELONA_ROW.verified, locale))}).`,
       en: `Barcelona has its own guide, with the four tariffs, the green zone and the neighbourhoods (AREA figures read on ${dayMonthYear(BARCELONA_ROW.verified, locale)}).`,
     }[locale],
     tableNote: {

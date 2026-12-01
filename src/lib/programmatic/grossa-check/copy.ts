@@ -25,6 +25,7 @@ import { PRIZE_LABEL, barcelonaTime } from "./client-copy";
 import type { GrossaCheckerData } from "./data";
 import { neighbours, prizesOf, type GrossaDraw } from "./engine";
 import { DRAWN, DRAW_DATE, GROSSA_YEAR, PRIZE_ORDER, PRIZE_SHARE, QUOTE, SERIES, SOURCES, TICKET_PRICE, TIER_COUNT, eurosPerSeries, extractionOf, type PrizeKey, type Tier } from "./programme";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /** The day the page's facts were last checked (the DOGC annex and ECO/425/2022 read; Loteries de Catalunya's .cat site re-tested, 403). */
 export const GROSSA_CHECK_AS_OF = "2026-11-19";
@@ -166,7 +167,7 @@ export function grossaLead(locale: Locale, data: GrossaCheckerData): string {
 export function grossaFreshLine(locale: Locale): string {
   const read = dateYear(SOURCES.dogc.read, locale);
   return L(locale, {
-    ca: `Premis i regles: acord de Loteries de Catalunya publicat al DOGC el 8 d'abril de 2026 (annex 3), llegit el ${read}.`,
+    ca: `Premis i regles: acord de Loteries de Catalunya publicat al DOGC el 8 d'abril de 2026 (annex 3), llegit ${caEl(read)}.`,
     es: `Premios y reglas: acuerdo de Loteries de Catalunya publicado en el DOGC el 8 de abril de 2026 (anexo 3), leído el ${read}.`,
     en: `Prizes and rules: Loteries de Catalunya's agreement published in the DOGC (Catalan official gazette) on 8 April 2026, annex 3, read ${read}.`,
   });
@@ -250,7 +251,7 @@ export function grossaPrizeTableText(locale: Locale): { heading: string; intro: 
       heading: `Quant paga cada premi de La Grossa de Cap d'Any ${GROSSA_YEAR}`,
       intro: `Cada número té ${SERIES} bitllets (sèries) de 10 €, i els premis són per bitllet. L'${dogc} dona, per a cada una de les vuit extraccions, el que cobren les cinc xifres, les quatre, tres i dues últimes, l'última (només el primer premi) i els números anterior i posterior.`,
       cols: ["Premi", "Números", "Les 5 xifres", "Anterior i posterior", "4 últimes", "3 últimes", "2 últimes", "Última xifra", "Cobres de les 5 xifres, net"],
-      caption: `DOGC núm. 9640, 8.4.2026, annex 3, punt 7, llegit el ${read}. Premis per bitllet de 10 €.`,
+      caption: `DOGC núm. 9640, 8.4.2026, annex 3, punt 7, llegit ${caEl(read)}. Premis per bitllet de 10 €.`,
       after: `Amb aquestes regles, de cada número premiat cobren 1 bitllet amb les cinc xifres, ${TIER_COUNT.neighbour} veïns, ${TIER_COUNT.last4} més amb les quatre últimes, ${TIER_COUNT.last3} amb les tres, ${count(TIER_COUNT.last2, "ca")} amb les dues i, del primer premi, ${count(TIER_COUNT.last1, "ca")} amb l'última: cada sèrie de 100.000 bitllets reparteix ${M(perSeries, "ca")}, el ${share} % que fixa el DOGC. Només el primer i el segon premi paguen a Hisenda.`,
     },
     es: {

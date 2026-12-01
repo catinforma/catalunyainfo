@@ -20,6 +20,7 @@ import {
   type B2Article,
   type B2Source,
 } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Catalan Christmas traditions: the tió, the caganer, the pessebre, the Missa
@@ -196,7 +197,7 @@ function cap(text: string): string {
 export { range };
 
 const CHECKED: Record<Locale, string> = {
-  ca: `comprovat el ${dateYear(TRADITIONS_VERIFIED, "ca")}`,
+  ca: `comprovat ${caEl(dateYear(TRADITIONS_VERIFIED, "ca"))}`,
   es: `comprobado el ${dateYear(TRADITIONS_VERIFIED, "es")}`,
   en: `checked on ${dateYear(TRADITIONS_VERIFIED, "en")}`,
 };
@@ -207,7 +208,7 @@ const CHECKED: Record<Locale, string> = {
  */
 export function santaLluciaSource(a: SeasonSpan, locale: Locale): string {
   if (a.via === "agenda") {
-    const read = a.read ? { ca: `, consultada el ${dateYear(a.read, "ca")}`, es: `, consultada el ${dateYear(a.read, "es")}`, en: `, read on ${dateYear(a.read, "en")}` }[locale] : "";
+    const read = a.read ? { ca: `, consultada ${caEl(dateYear(a.read, "ca"))}`, es: `, consultada el ${dateYear(a.read, "es")}`, en: `, read on ${dateYear(a.read, "en")}` }[locale] : "";
     return {
       ca: `l'[Agenda Cultural de la Generalitat](${a.url})${read}, que en dona com a organitzadora l'Associació Fira de Santa Llúcia`,
       es: `la [Agenda Cultural de la Generalitat](${a.url})${read}, que da como organizadora a la Associació Fira de Santa Llúcia`,

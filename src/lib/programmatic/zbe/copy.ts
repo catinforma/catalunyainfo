@@ -1,4 +1,4 @@
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { CITIES as ZA_CITIES } from "@/lib/programmatic/zona-azul/data";
 import { BARCELONA_GUIDE, zaCityPath, zaHubPath } from "@/lib/programmatic/zona-azul/paths";
 
@@ -255,7 +255,7 @@ export function cityCopy(city: ZbeCity, locale: ZbeLocale): CityCopy {
     checkedLine: pick(
       locale,
       `Regla leída en la web ${authorityAs(city, locale, "of")} y comprobada el ${checked}.`,
-      `Regla llegida al web ${authorityAs(city, locale, "of")} i comprovada el ${checked}.`,
+      `Regla llegida al web ${authorityAs(city, locale, "of")} i comprovada ${caEl(checked)}.`,
       `Rule read on the website of ${city.authority} and checked on ${checked}.`,
     ),
     whenTitle: pick(locale, `Días y horas: ¿se aplica hoy la ZBE ${of}?`, `Dies i hores: s'aplica avui la ZBE ${of}?`, `Days and hours: does the ${name} ZBE apply today?`),
@@ -302,7 +302,7 @@ export function cityCopy(city: ZbeCity, locale: ZbeLocale): CityCopy {
       "Only what was read on an official page is published. Left out:",
     ),
     faqTitle: pick(locale, `Preguntas frecuentes sobre la ZBE ${of}`, `Preguntes freqüents sobre la ZBE ${of}`, `${name} ZBE: frequent questions`),
-    sourcesTitle: pick(locale, `Fuentes oficiales, comprobadas el ${checked}`, `Fonts oficials, comprovades el ${checked}`, `Official sources, checked on ${checked}`),
+    sourcesTitle: pick(locale, `Fuentes oficiales, comprobadas el ${checked}`, `Fonts oficials, comprovades ${caEl(checked)}`, `Official sources, checked on ${checked}`),
     source: pick(locale, "Fuente", "Font", "Source"),
     officialSite: pick(locale, "Web oficial de la zona", "Web oficial de la zona", "Official website of the zone"),
     moreTitle: pick(locale, "Otras zonas de bajas emisiones", "Altres zones de baixes emissions", "Other low-emission zones"),

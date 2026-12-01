@@ -11,6 +11,7 @@ import { resultsNightLine } from "./results-night";
 import { caOfComarca, hubPath, latestDataDate, PAGES_PER_LOCALE } from "./pages";
 import { councilSystem } from "./results";
 import { SNAPSHOT } from "./snapshot";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /** Where the English set's resorts come from (see `EN_RESORTS` in `english.ts`). */
 export { TOURISM_REGISTER };
@@ -61,7 +62,7 @@ export function hubCopy(locale: Locale, phase: ElectionDayPhase = "before"): Hub
       lead: g
         ? `Els resultats de les eleccions generals del 29 de novembre de 2026, de les municipals del 2023, les generals del 2023 i les eleccions al Parlament del 2024 als ${n} municipis de Catalunya.`
         : `Els resultats de les municipals del 2023, les generals del 2023 i les eleccions al Parlament del 2024 als ${n} municipis de Catalunya, amb un espai per als del 29 de novembre de 2026.`,
-      readLine: `Dades llegides el ${read}`,
+      readLine: `Dades llegides ${caEl(read)}`,
       intro: [
         `Cada pàgina té els vots i els regidors de cada llista a les municipals del 2023, com es van elegir els regidors, i el vot del municipi a les generals i al Parlament al costat del de Catalunya. Cada comarca té també la seva pàgina, amb el resultat de les municipals de tots els seus municipis en una taula.`,
         `Per a totes les municipals des del 1979, fes servir el [cercador de resultats municipals](${b2href("municipalResults", "ca")}).`,

@@ -3,6 +3,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { addDays, holidayOn, isCovered, longDate, weekdayIndex } from "@/lib/content/holidays/calendar";
 
 import { SCHOOL_YEARS, schoolStatusOn, type SchoolYear } from "./calendar";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * The school calendar's answers that change with the date: what kind of day
@@ -262,7 +263,7 @@ export function liveSchoolTitle(locale: Locale, today: string): string {
   if (today < year.start) {
     tails = L(
       locale,
-      [`comença el ${dayMonth(year.start, "ca")}`, `comença el ${dm(year.start)}`],
+      [`comença ${caEl(dayMonth(year.start, "ca"))}`, `comença ${caEl(dm(year.start))}`],
       [`empieza el ${dayMonth(year.start, "es")}`, `empieza el ${dm(year.start)}`],
       [`starts ${dayMonth(year.start, "en")}`, `starts ${enShort(year.start)}`],
     );
@@ -336,7 +337,7 @@ export function liveSchoolDescription(locale: Locale, today: string): string {
     parts.push(
       L(
         locale,
-        `Curs ${year.label}: comença el ${weekdayDay(year.start, locale)}.`,
+        `Curs ${year.label}: comença ${caEl(weekdayDay(year.start, locale))}.`,
         `Curso ${year.label}: empieza el ${weekdayDay(year.start, locale)}.`,
         `${year.label} school year: starts ${weekdayDay(year.start, locale)}.`,
       ),

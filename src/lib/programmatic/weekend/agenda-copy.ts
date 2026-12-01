@@ -3,6 +3,7 @@ import { weekendRange } from "@/lib/content/live-title";
 import type { Locale } from "@/lib/i18n/config";
 
 import type { AgendaSourceId, ItemType } from "./agenda-list";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * The words around the server-rendered weekend lists, in the three editions.
@@ -53,13 +54,13 @@ export const LIST_COPY: Record<Locale, ListCopy> = {
     languageNote: null,
     unavailable: "Ara no podem llegir l'agenda oficial d'aquest cap de setmana, i no en mostrarem la d'un altre. Consulta-la directament a",
     empty: "L'agenda oficial no publica cap activitat per als dies que queden d'aquest cap de setmana. Consulta-la directament a",
-    held: (stamp) => `L'agenda oficial no respon ara: aquesta llista és la que en vam llegir el ${stamp}, per a aquest mateix cap de setmana.`,
+    held: (stamp) => `L'agenda oficial no respon ara: aquesta llista és la que en vam llegir ${caEl(stamp)}, per a aquest mateix cap de setmana.`,
     readAt: (stamp) => `Llegit de la font oficial el ${stamp}; s'actualitza cada hora.`,
     allAgenda: "Tota l'agenda",
     sourceName: { gencat: "l'Agenda Cultural de Catalunya", bcn: "la Guia Barcelona" },
     attribution: {
       gencat: (updated) =>
-        `Font: Generalitat de Catalunya. Departament de Cultura (Agenda Cultural de Catalunya, dades obertes \`rhpv-yr4f\`, Llicència oberta d'ús d'informació - Catalunya), darrera actualització el ${updated}.`,
+        `Font: Generalitat de Catalunya. Departament de Cultura (Agenda Cultural de Catalunya, dades obertes \`rhpv-yr4f\`, Llicència oberta d'ús d'informació - Catalunya), darrera actualització ${caEl(updated)}.`,
       bcn: (updated) =>
         `Font de les dades: Ajuntament de Barcelona (Open Data BCN, agenda d'esdeveniments i activitats de la ciutat, CC BY 4.0), darrera modificació de les activitats llistades el ${updated}.`,
     },

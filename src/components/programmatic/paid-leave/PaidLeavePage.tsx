@@ -16,7 +16,7 @@ import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 import { getMessages } from "@/lib/i18n";
 import { calcPath } from "@/lib/programmatic/calculators/paths";
 import { hubCrumb } from "@/lib/programmatic/calculators/hub";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { leavePath } from "@/lib/programmatic/leave-2027/copy";
 import { DEFAULT_PLACE, DISCLAIMER, calendarOf, fullDate, paidLeaveEditions, paidLeavePath, type PlLocale, type PlPlace } from "@/lib/programmatic/paid-leave/copy";
 import { DEFAULT_INPUT, birthPlan, shortLeave, type BirthPlan, type PaidLeaveInput, type ShortLeaveResult } from "@/lib/programmatic/paid-leave/engine";
@@ -270,7 +270,7 @@ export function PaidLeaveRoute({ locale }: { locale: PlLocale }) {
   });
   const fresh = L(locale, {
     es: `Normas revisadas el ${asOf} en el BOE (Estatuto de los Trabajadores, actualización del 25 de noviembre de 2026, con el Real Decreto-ley 42/2026 en vigor desde el 26 de noviembre; Ley General de la Seguridad Social) y en la Seguridad Social.`,
-    ca: `Normes revisades el ${asOf} al BOE (Estatut dels treballadors, actualització del 25 de novembre de 2026, amb el Reial decret llei 42/2026 en vigor des del 26 de novembre; Llei general de la Seguretat Social) i a la Seguretat Social.`,
+    ca: `Normes revisades ${caEl(asOf)} al BOE (Estatut dels treballadors, actualització del 25 de novembre de 2026, amb el Reial decret llei 42/2026 en vigor des del 26 de novembre; Llei general de la Seguretat Social) i a la Seguretat Social.`,
     en: `Rules checked on ${asOf} in the BOE (Workers' Statute, consolidated 25 November 2026, with Royal Decree-law 42/2026 in force since 26 November; General Social Security Act) and with Social Security.`,
   });
 
@@ -437,7 +437,7 @@ export function PaidLeaveRoute({ locale }: { locale: PlLocale }) {
   const sourceList = [SOURCES.et, SOURCES.rdl42, SOURCES.ce, SOURCES.rdl5, SOURCES.rdl9, SOURCES.rdl9convalidation, SOURCES.lgss, SOURCES.ssBirth, SOURCES.cc];
   const sourcesLead = L(locale, {
     es: `Leído el ${asOf} en los textos consolidados del BOE y en la web de la Seguridad Social. Las citas son literales, en castellano.`,
-    ca: `Llegit el ${asOf} als textos consolidats del BOE i al web de la Seguretat Social. Les cites són literals, en castellà.`,
+    ca: `Llegit ${caEl(asOf)} als textos consolidats del BOE i al web de la Seguretat Social. Les cites són literals, en castellà.`,
     en: `Read on ${asOf} in the BOE consolidated texts and on the Social Security website. Quotes are verbatim, in Spanish.`,
   });
   const limits = L(locale, {

@@ -1,4 +1,4 @@
-import { caDayArticle, dayMonth, dayMonthYear, dayPair, weekdayName } from "@/lib/programmatic/holidays/format";
+import { caDayArticle, caEl, dayMonth, dayMonthYear, dayPair, weekdayName } from "@/lib/programmatic/holidays/format";
 import { joinList } from "@/lib/programmatic/holidays/names";
 
 import { YEAR, dayCount } from "./calendar";
@@ -427,7 +427,7 @@ export function cityAnswerIntl(c: City, locale: Edition): { strong: string; rest
     strong: tr(locale, `Festes locals ${caOf(name)} el ${YEAR}: encara sense publicar.`, `${Name} local holidays ${YEAR}: not published yet.`),
     rest: `${status}${known}${last}${tr(
       locale,
-      ` Butlletins consultats el ${dayMonthYear(read, "ca")}${check ? ` (fins al ${check.through})` : ""}.`,
+      ` Butlletins consultats ${caEl(dayMonthYear(read, "ca"))}${check ? ` (fins al ${check.through})` : ""}.`,
       ` Bulletins read on ${dayMonthYear(read, "en")}${check ? ` (up to ${check.through})` : ""}.`,
     )}`,
   };
@@ -504,7 +504,7 @@ export function cityLayerLinesIntl(c: City, locale: Edition): LayerLine[] {
     });
     return lines;
   }
-  const searched = l.pending ? tr(locale, `consultat fins al ${l.pending.through}`, `read up to ${l.pending.through}`) : tr(locale, `butlletins consultats el ${dayMonthYear(cityReadOn(c), "ca")}`, `bulletins read on ${dayMonthYear(cityReadOn(c), "en")}`);
+  const searched = l.pending ? tr(locale, `consultat fins al ${l.pending.through}`, `read up to ${l.pending.through}`) : tr(locale, `butlletins consultats ${caEl(dayMonthYear(cityReadOn(c), "ca"))}`, `bulletins read on ${dayMonthYear(cityReadOn(c), "en")}`);
   if (l.local.length) {
     lines.push({
       id: "local",
@@ -770,5 +770,5 @@ export function populationSourceLineIntl(c: City, locale: Edition): string {
 }
 
 export function asOfLineIntl(locale: Edition): string {
-  return tr(locale, `Festes locals consultades el ${dayMonthYear(CITIES_AS_OF, "ca")} als butlletins oficials.`, `Local holidays read on ${dayMonthYear(CITIES_AS_OF, "en")} in the official bulletins.`);
+  return tr(locale, `Festes locals consultades ${caEl(dayMonthYear(CITIES_AS_OF, "ca"))} als butlletins oficials.`, `Local holidays read on ${dayMonthYear(CITIES_AS_OF, "en")} in the official bulletins.`);
 }

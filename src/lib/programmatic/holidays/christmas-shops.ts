@@ -9,7 +9,7 @@ import {
 import { BARCELONA_DOGC_ENTRY, COUNCIL_CALENDARS, COUNCIL_CALENDARS_READ } from "@/lib/content/batch02/shops-council-calendars";
 
 import { isAran } from "./data";
-import { caDayArticle, dayMonth, dayMonthYear, weekdayDayMonth, type DateLocale } from "./format";
+import { caDayArticle, caEl, type DateLocale, dayMonth, dayMonthYear, weekdayDayMonth } from "./format";
 import { caA, caStart, esName, joinList } from "./names";
 import type { MuniLocale } from "./paths";
 import type { SnapshotMunicipality } from "./types";
@@ -172,7 +172,7 @@ export function christmasShopsCopy(
       caption: `Diumenges i festius de Nadal ${caA(m.name)}: poden obrir les botigues?`,
       rows,
       after: `${workingLine}Fleques, pastisseries, floristeries, botigues de conveniència, farmàcies i botigues d'alimentació o de pimes de fins a 300 m², entre d'altres, poden obrir qualsevol dia, també els de tancament (Llei 18/2017, article 37). ${tourist}`,
-      source: `${caStart(name)} ${listed ? "consta a la Resolució EMT/4342/2025 amb els seus dies" : "no consta a la Resolució EMT/4342/2025, que per als municipis que no hi consten fixa els dies per defecte"}; Ordre EMT/89/2026 per al 2027 i Llei 18/2017, articles 36 i 37. Consultat el ${checked}.`,
+      source: `${caStart(name)} ${listed ? "consta a la Resolució EMT/4342/2025 amb els seus dies" : "no consta a la Resolució EMT/4342/2025, que per als municipis que no hi consten fixa els dies per defecte"}; Ordre EMT/89/2026 per al 2027 i Llei 18/2017, articles 36 i 37. Consultat ${caEl(checked)}.`,
       guide: "Botigues obertes per Nadal a tots els municipis de Catalunya",
     };
   }

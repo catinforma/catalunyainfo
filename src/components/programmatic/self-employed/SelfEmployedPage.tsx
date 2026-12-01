@@ -16,7 +16,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 import { getMessages } from "@/lib/i18n";
 import { hubCrumb } from "@/lib/programmatic/calculators/hub";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { netSalaryPath } from "@/lib/programmatic/net-salary/copy";
 import { bandName, bandRangeText, money, percent, selfEmployedEditions, selfEmployedPath, type SeLocale } from "@/lib/programmatic/self-employed/copy";
 import { earningsCopy, earningsRows } from "@/lib/programmatic/self-employed/examples";
@@ -114,7 +114,7 @@ export function SelfEmployedRoute({ locale }: { locale: SeLocale }) {
   });
   const fresh = L(locale, {
     es: `Normas revisadas el ${asOf} en el BOE (Orden PJC/297/2026 y Real Decreto-ley 3/2026) y en la Seguridad Social.`,
-    ca: `Normes revisades el ${asOf} al BOE (Ordre PJC/297/2026 i Reial decret llei 3/2026) i a la Seguretat Social.`,
+    ca: `Normes revisades ${caEl(asOf)} al BOE (Ordre PJC/297/2026 i Reial decret llei 3/2026) i a la Seguretat Social.`,
     en: `Rules checked on ${asOf} in the BOE (Orden PJC/297/2026 and Royal Decree-law 3/2026) and with Social Security.`,
   });
 
@@ -273,7 +273,7 @@ export function SelfEmployedRoute({ locale }: { locale: SeLocale }) {
   const sourceList = [SOURCES.order, SOURCES.rdl3, SOURCES.rdl13, SOURCES.lgss, SOURCES.leta, SOURCES.tgssGuide, SOURCES.ssSystem];
   const sourcesLead = L(locale, {
     es: `Solo fuentes oficiales, leídas el ${asOf}. Las citas son del BOE y de la Tesorería General de la Seguridad Social.`,
-    ca: `Només fonts oficials, llegides el ${asOf}. Les cites són del BOE i de la Tresoreria General de la Seguretat Social.`,
+    ca: `Només fonts oficials, llegides ${caEl(asOf)}. Les cites són del BOE i de la Tresoreria General de la Seguretat Social.`,
     en: `Official sources only, read on ${asOf}. Quotes are from the BOE and the Social Security Treasury (in Spanish).`,
   });
   const officialTools = L(locale, {

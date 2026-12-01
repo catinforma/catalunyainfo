@@ -16,7 +16,7 @@ import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 import { getMessages } from "@/lib/i18n";
 import { calcPath } from "@/lib/programmatic/calculators/paths";
 import { hubCrumb } from "@/lib/programmatic/calculators/hub";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { CALC_COPY, bandDays, money, monthYear, ofMonthYear, payerText, percent, sickLeaveEditions, sickLeavePath, type SlLocale } from "@/lib/programmatic/sick-leave/copy";
 import { DEFAULT_INPUT, calculateSickLeave, referenceMonth, type Band, type Contingency, type SickLeaveResult, type SpecialKind } from "@/lib/programmatic/sick-leave/engine";
 import { DAYS, MAX_BASE_2026, OFFICIAL_LINKS, PCT, QUOTE, RDL31_CHECKED, RDL31_CONVALIDATED, REFORM_FROM, RULES_AS_OF, SOURCES } from "@/lib/programmatic/sick-leave/rules";
@@ -142,7 +142,7 @@ export function SickLeaveRoute({ locale }: { locale: SlLocale }) {
   });
   const fresh = L(locale, {
     es: `Normas revisadas el ${asOf} en el BOE (Ley General de la Seguridad Social, Real Decreto-ley 31/2026) y en la Seguridad Social.`,
-    ca: `Normes revisades el ${asOf} al BOE (Llei general de la Seguretat Social, Reial decret llei 31/2026) i a la Seguretat Social.`,
+    ca: `Normes revisades ${caEl(asOf)} al BOE (Llei general de la Seguretat Social, Reial decret llei 31/2026) i a la Seguretat Social.`,
     en: `Rules checked on ${asOf} in the BOE (General Social Security Act, Royal Decree-law 31/2026) and with Social Security.`,
   });
 
@@ -317,7 +317,7 @@ export function SickLeaveRoute({ locale }: { locale: SlLocale }) {
   const sourceList = [SOURCES.lgss, SOURCES.rdl31, SOURCES.rdl31Convalidation, SOURCES.d3158, SOURCES.rd53, SOURCES.d1646, SOURCES.orden1967, SOURCES.orden2026, SOURCES.irpf, SOURCES.ssInfo, SOURCES.ssAmount];
   const sourcesLead = L(locale, {
     es: `Solo fuentes oficiales, leídas el ${asOf}; la convalidación del Real Decreto-ley 31/2026, el ${dayMonthYear(RDL31_CHECKED, locale)}. Las citas son del BOE y de la Seguridad Social. Las páginas de la Seguridad Social aún no recogen los cambios del ${reform}.`,
-    ca: `Només fonts oficials, llegides el ${asOf}; la convalidació del Reial decret llei 31/2026, el ${dayMonthYear(RDL31_CHECKED, locale)}. Les cites són del BOE i de la Seguretat Social. Les pàgines de la Seguretat Social encara no recullen els canvis de l'${reform}.`,
+    ca: `Només fonts oficials, llegides ${caEl(asOf)}; la convalidació del Reial decret llei 31/2026, el ${dayMonthYear(RDL31_CHECKED, locale)}. Les cites són del BOE i de la Seguretat Social. Les pàgines de la Seguretat Social encara no recullen els canvis de l'${reform}.`,
     en: `Official sources only, read on ${asOf}; the ratification of Royal Decree-law 31/2026, on ${dayMonthYear(RDL31_CHECKED, locale)}. Quotes are from the BOE and Social Security (in Spanish). Social Security's pages do not show the ${reform} changes yet.`,
   });
   const limits = L(locale, {

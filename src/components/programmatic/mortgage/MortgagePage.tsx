@@ -28,6 +28,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 
 import { MortgageCalculator } from "./MortgageCalculator";
 import { RevisionCalculator } from "./RevisionCalculator";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Calculadora de hipoteca" (and its ca/en editions): the instalment of a
@@ -81,7 +82,7 @@ export function MortgageRoute({ locale, data }: { locale: MortgageLocale; data: 
   const freshness = e
     ? L(locale, {
         es: `Euríbor oficial de ${monthText(e.month, "es")} (BOE del ${bareDay(e.boe, "es")}), leído del Banco de España el ${bareDay(data.live ? data.today : data.snapshotAsOf, "es")}. Normas revisadas el ${bareDay(RULES_AS_OF, "es")}.`,
-        ca: `Euríbor oficial de ${monthText(e.month, "ca")} (BOE del ${bareDay(e.boe, "ca")}), llegit del Banc d'Espanya el ${bareDay(data.live ? data.today : data.snapshotAsOf, "ca")}. Normes revisades el ${bareDay(RULES_AS_OF, "ca")}.`,
+        ca: `Euríbor oficial de ${monthText(e.month, "ca")} (BOE del ${bareDay(e.boe, "ca")}), llegit del Banc d'Espanya el ${bareDay(data.live ? data.today : data.snapshotAsOf, "ca")}. Normes revisades ${caEl(bareDay(RULES_AS_OF, "ca"))}.`,
         en: `Official Euribor for ${monthText(e.month, "en")} (BOE of ${bareDay(e.boe, "en")}), read from the Banco de España on ${bareDay(data.live ? data.today : data.snapshotAsOf, "en")}. Rules checked on ${bareDay(RULES_AS_OF, "en")}.`,
       })
     : "";

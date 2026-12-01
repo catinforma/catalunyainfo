@@ -48,6 +48,7 @@ import {
   type B2Article,
   type B2Source,
 } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Barcelona in December 2026: the dated hub for the month, over the pages
@@ -294,7 +295,7 @@ export function dayLabel(from: string, to: string | undefined, locale: Locale): 
 }
 
 const AS_OF: Record<Locale, string> = {
-  ca: `comprovat el ${dateYear(BARCELONA_DECEMBER_AS_OF, "ca")}`,
+  ca: `comprovat ${caEl(dateYear(BARCELONA_DECEMBER_AS_OF, "ca"))}`,
   es: `comprobado el ${dateYear(BARCELONA_DECEMBER_AS_OF, "es")}`,
   en: `checked on ${dateYear(BARCELONA_DECEMBER_AS_OF, "en")}`,
 };
@@ -776,7 +777,7 @@ function sightTable(locale: Locale): Block {
   const headers = { ca: ["Lloc", "El que diu la seva web oficial"], es: ["Lugar", "Lo que dice su web oficial"], en: ["Sight", "What its official page says"] }[locale];
   const checked = dateYear(FESTIVE_VERIFIED, locale);
   const note = {
-    ca: `De la pàgina d'horaris de cada lloc, comprovada el ${checked}. Poden canviar per actes especials: mira-ho el dia abans.`,
+    ca: `De la pàgina d'horaris de cada lloc, comprovada ${caEl(checked)}. Poden canviar per actes especials: mira-ho el dia abans.`,
     es: `De la página de horarios de cada lugar, comprobada el ${checked}. Pueden cambiar por actos especiales: compruébalo el día antes.`,
     en: `From each sight's own opening-hours page, checked ${checked}. Hours can change for special events, so check the day before.`,
   }[locale];
@@ -832,7 +833,7 @@ function weatherParas(locale: Locale): string[] {
     return [
       `**Al desembre, Barcelona té màximes mitjanes de ${num(W.high, "ca")} °C i mínimes de ${num(W.low, "ca")} °C** a l'aeroport (AEMET, 1981-2010), amb una mitjana de ${num(W.mean, "ca")} °C. Al centre fa una mica més de calor: l'estació del Meteocat al Raval dona ${num(W.cityHigh, "ca")} i ${num(W.cityLow, "ca")} °C (2010-2025).`,
       `Hi cauen ${W.rain} mm de pluja en ${num(W.rainDays, "ca")} dies de mitjana, la humitat relativa és del ${W.humidity} % i hi ha ${W.sun} hores de sol: és el mes amb menys sol de l'any. Rècords del mes a l'aeroport: ${num(W.recordHigh, "ca")} °C ${onDay("ca", W.recordHighDay)} i ${num(W.recordLow, "ca")} °C ${onDay("ca", W.recordLowDay)}.`,
-      `L'hivern astronòmic comença el ${winter}, hora oficial peninsular, segons l'Institut Geogràfic Nacional. Totes les mitjanes, mes a mes, són a ${b2link("climate", "ca", "el temps a Barcelona mes a mes")}; per als pròxims dies, la [predicció del Meteocat per a Barcelona](https://www.meteo.cat/prediccio/municipal/080193).`,
+      `L'hivern astronòmic comença ${caEl(winter)}, hora oficial peninsular, segons l'Institut Geogràfic Nacional. Totes les mitjanes, mes a mes, són a ${b2link("climate", "ca", "el temps a Barcelona mes a mes")}; per als pròxims dies, la [predicció del Meteocat per a Barcelona](https://www.meteo.cat/prediccio/municipal/080193).`,
     ];
   }
   if (locale === "es") {

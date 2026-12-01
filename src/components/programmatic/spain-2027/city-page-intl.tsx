@@ -10,7 +10,7 @@ import { WorkingDaysPlaceLink } from "@/components/programmatic/working-days/Wor
 import { CalendarSubscribe } from "@/components/programmatic/ics/CalendarSubscribe";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { cityNextPath } from "@/lib/engagement/next-path";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
 import { YEAR } from "@/lib/programmatic/spain-2027/calendar";
 import { INE_POPULATION, ineTableUrl, type LocalDay } from "@/lib/programmatic/spain-2027/cities-data";
@@ -378,7 +378,7 @@ export function CityPageIntl({ c, locale }: { c: City; locale: Edition }) {
                 {s.local.checked && c.status2027 === "pending"
                   ? tr(
                       locale,
-                      ` La del ${YEAR} no és a cap número publicat fins al ${s.local.checked.through} (consultats el ${dayMonthYear(s.local.checked.date, "ca")}).`,
+                      ` La del ${YEAR} no és a cap número publicat fins al ${s.local.checked.through} (consultats ${caEl(dayMonthYear(s.local.checked.date, "ca"))}).`,
                       ` The ${YEAR} list is in no issue published up to ${s.local.checked.through} (read on ${dayMonthYear(s.local.checked.date, "en")}).`,
                     )
                   : ""}
@@ -499,7 +499,7 @@ export function CityPageIntl({ c, locale }: { c: City; locale: Edition }) {
         />
         <p className="ci-measure mt-2 text-xs text-[var(--color-muted)]">
           <time dateTime={cityReadOn(c)}>
-            {tr(locale, `Festes locals consultades el ${dayMonthYear(cityReadOn(c), "ca")}.`, `Local holidays read on ${dayMonthYear(cityReadOn(c), "en")}.`)}
+            {tr(locale, `Festes locals consultades ${caEl(dayMonthYear(cityReadOn(c), "ca"))}.`, `Local holidays read on ${dayMonthYear(cityReadOn(c), "en")}.`)}
           </time>
         </p>
         <ShareBar locale={locale} path={crumbPath(cityCrumbsIntl(c, locale))} title={cityH1Intl(c, locale)} contentType="holidays_2027" variant="full" />

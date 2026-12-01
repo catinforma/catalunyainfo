@@ -17,6 +17,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { inCa, placeName } from "./pages";
 import RAW from "./polling-places.json" with { type: "json" };
 import type { Municipality } from "./types";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 export interface PollingTable {
   district: string;
@@ -149,7 +150,7 @@ const WORDS: Record<Locale, Words> = {
     legendCompact: "Cada local amb el districte, les seccions que hi voten (intervals) i el nombre de meses. Les lletres de cada mesa són a la targeta censal i a la consulta de l'INE.",
     pending: (place, province) =>
       `La relació oficial de locals electorals de la província de ${province} encara no es pot oferir aquí de manera fiable, i no volem publicar-hi dades que podrien ser errònies. Consulta el local ${inCa(place)} a la targeta censal i a la [consulta oficial de l'INE](${INE_MESA_URL}).`,
-    source: (s, date, read) => `Font: [${s.title}](${s.url}), ${s.publisher}, ${s.ref}, data ${date}. Llegida el ${read}. Els noms i les adreces són els que escriu el butlletí.`,
+    source: (s, date, read) => `Font: [${s.title}](${s.url}), ${s.publisher}, ${s.ref}, data ${date}. Llegida ${caEl(read)}. Els noms i les adreces són els que escriu el butlletí.`,
     replaces: (date) => `Aquesta edició substitueix la relació publicada el ${date} al mateix butlletí.`,
     faqQuestion: (place) => `On puc votar el 29N ${inCa(place)}?`,
     faqAnswer: (place, n) =>

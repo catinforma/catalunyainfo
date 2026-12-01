@@ -5,6 +5,7 @@ import { absoluteUrl } from "@/lib/site";
 import { EURIBOR_LOCALES, bareDay, euriborEditions, monthText, ofMonth, points, rate3, type EuriborLocale } from "./copy";
 import { RULES_AS_OF } from "./rules";
 import { REF_IDS, boeDayRange, change, latestPoint, monthAfter, nextMonthOf, pointOf, yearBefore, type RefPoint, type RefSeries } from "./series";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * The words of the Euribor page that depend on the figures: title,
@@ -143,7 +144,7 @@ export function freshnessText(locale: EuriborLocale, live: boolean, today: strin
   return live
     ? L(locale, {
         es: `Datos del Banco de España (tabla 19.1 del Boletín Estadístico) leídos el ${bareDay(today, "es")}, una vez al día; solo meses ya publicados en el BOE. Fuentes revisadas el ${bareDay(RULES_AS_OF, "es")}.`,
-        ca: `Dades del Banc d'Espanya (taula 19.1 del Butlletí Estadístic) llegides el ${bareDay(today, "ca")}, un cop al dia; només mesos ja publicats al BOE. Fonts revisades el ${bareDay(RULES_AS_OF, "ca")}.`,
+        ca: `Dades del Banc d'Espanya (taula 19.1 del Butlletí Estadístic) llegides ${caEl(bareDay(today, "ca"))}, un cop al dia; només mesos ja publicats al BOE. Fonts revisades ${caEl(bareDay(RULES_AS_OF, "ca"))}.`,
         en: `Banco de España data (Statistical Bulletin table 19.1) read on ${bareDay(today, "en")}, once a day; only months already published in the BOE. Sources checked on ${bareDay(RULES_AS_OF, "en")}.`,
       })
     : L(locale, {

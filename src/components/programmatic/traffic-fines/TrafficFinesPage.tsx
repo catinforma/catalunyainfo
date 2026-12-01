@@ -48,6 +48,7 @@ import { ORGANIZATION_ID, breadcrumbSchema, graph } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 import { TrafficFinesCalculator } from "./TrafficFinesCalculator";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Multas de tráfico: plazos, descuento del 50 % y recursos" / "Multes de
@@ -143,7 +144,7 @@ export function TrafficFinesRoute({ locale }: { locale: TfLocale }) {
   });
   const fresh = L(locale, {
     es: `Normas revisadas el ${on(RULES_AS_OF)} en el BOE (Ley de Tráfico consolidada a ${on("2026-06-26")}, Ley 39/2015, Ley General Tributaria, Orden INT/914/2024), la DGT y el Servei Català de Trànsit.`,
-    ca: `Normes revisades el ${on(RULES_AS_OF)} al BOE (Llei de trànsit consolidada a ${on("2026-06-26")}, Llei 39/2015, Llei general tributària, Ordre INT/914/2024), la DGT i el Servei Català de Trànsit.`,
+    ca: `Normes revisades ${caEl(on(RULES_AS_OF))} al BOE (Llei de trànsit consolidada a ${on("2026-06-26")}, Llei 39/2015, Llei general tributària, Ordre INT/914/2024), la DGT i el Servei Català de Trànsit.`,
     en: `Rules checked on ${on(RULES_AS_OF)} in the BOE (Traffic Act consolidated to ${on("2026-06-26")}, Ley 39/2015, General Tax Act, Orden INT/914/2024), with the DGT and the Servei Català de Trànsit.`,
   });
   const disclaimer = L(locale, {
@@ -377,7 +378,7 @@ export function TrafficFinesRoute({ locale }: { locale: TfLocale }) {
   /* Sources and limits ------------------------------------------------------- */
   const sourcesLead = L(locale, {
     es: `Todo leído el ${on(RULES_AS_OF)}; las citas son literales (en castellano, y en catalán las del Servei Català de Trànsit y la Agència Tributària de Catalunya). La sede electrónica de la DGT (sede.dgt.gob.es) no responde desde nuestro servidor: enlazamos sus servicios con los enlaces de dgt.es.`,
-    ca: `Tot llegit el ${on(RULES_AS_OF)}; les cites són literals (en castellà, i en català les del Servei Català de Trànsit i l'Agència Tributària de Catalunya). La seu electrònica de la DGT (sede.dgt.gob.es) no respon des del nostre servidor: n'enllacem els serveis amb els enllaços de dgt.es.`,
+    ca: `Tot llegit ${caEl(on(RULES_AS_OF))}; les cites són literals (en castellà, i en català les del Servei Català de Trànsit i l'Agència Tributària de Catalunya). La seu electrònica de la DGT (sede.dgt.gob.es) no respon des del nostre servidor: n'enllacem els serveis amb els enllaços de dgt.es.`,
     en: `All read on ${on(RULES_AS_OF)}; quotes are verbatim (in Spanish, and in Catalan for the Servei Català de Trànsit and the Catalan Tax Agency). The DGT's e-office (sede.dgt.gob.es) does not answer from our server: we link its services through dgt.es's own links.`,
   });
   const limits = L(locale, {

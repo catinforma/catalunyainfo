@@ -150,7 +150,7 @@ export function words(l: Locale): PageWords {
   if (l === "ca") {
     return {
       kicker: "Embassaments de Catalunya",
-      readLine: `Dades de l'ACA llegides el ${read}; la lectura del dia es carrega al navegador`,
+      readLine: `Dades de l'ACA llegides ${caEl(read)}; la lectura del dia es carrega al navegador`,
       today: "Nivell avui",
       facts: "Fitxa de l'embassament",
       year: "L'últim any",
@@ -165,7 +165,7 @@ export function words(l: Locale): PageWords {
       hub: "Tots els embassaments, un per un",
       related: "També et pot interessar",
       sources: "Fonts",
-      sourcesNote: `Fonts oficials, consultades el ${date(OFFICIAL_VERIFIED, l)}.`,
+      sourcesNote: `Fonts oficials, consultades ${caEl(date(OFFICIAL_VERIFIED, l))}.`,
       monthCols: ["Lectura", "Ple", "Volum (hm³)"],
       thresholdCols: ["Estat", "Llindar (hm³)"],
       officialDam: "Fitxa de l'embassament al web de l'ACA",
@@ -575,10 +575,10 @@ export function sources(l: Locale): SourceItem[] {
   const history = SNAPSHOT.sources.history;
   const t = {
     ca: {
-      daily: `dades diàries; llegides el ${date(SNAPSHOT.readOn, l)}`,
+      daily: `dades diàries; llegides ${caEl(date(SNAPSHOT.readOn, l))}`,
       history: "codi d'estació i conca",
       bulletin: `capacitats, ${SOURCES.bulletin.dated}`,
-      dams: `municipis i usos, actualitzat el ${SOURCES.damsPage.dated}`,
+      dams: `municipis i usos, actualitzat ${caEl(SOURCES.damsPage.dated)}`,
       guide: `riu, presa i finalitat, ${SOURCES.guide.dated}`,
       plan: "sistemes Ter, Siurana i Riudecanyes",
       pes: "unitats i llindars de sequera",

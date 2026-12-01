@@ -27,6 +27,7 @@ import { breadcrumbSchema, calculatorAppSchema, graph } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 import { HomeTaxCalculator } from "./HomeTaxCalculator";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Impuestos al comprar una vivienda" / "Impostos en comprar un habitatge" /
@@ -126,7 +127,7 @@ export function HomeTaxRoute({ locale }: { locale: HtLocale }) {
   });
   const freshness = L(locale, {
     es: `Leyes leídas ${day(COMMUNITIES_AS_OF)} (BOE y boletines autonómicos): ${sourced.length} territorios con tipos verificados${unverified.length ? `, ${unverified.length} sin verificar` : ""}. Normas estatales leídas en el BOE ${day(STATE_RULES_AS_OF)}.`,
-    ca: `Lleis llegides el ${day(COMMUNITIES_AS_OF)} (BOE i butlletins autonòmics): ${sourced.length} territoris amb tipus verificats${unverified.length ? `, ${unverified.length} sense verificar` : ""}. Normes estatals llegides al BOE el ${day(STATE_RULES_AS_OF)}.`,
+    ca: `Lleis llegides ${caEl(day(COMMUNITIES_AS_OF))} (BOE i butlletins autonòmics): ${sourced.length} territoris amb tipus verificats${unverified.length ? `, ${unverified.length} sense verificar` : ""}. Normes estatals llegides al BOE el ${day(STATE_RULES_AS_OF)}.`,
     en: `Laws read on ${day(COMMUNITIES_AS_OF)} (BOE and regional bulletins): ${sourced.length} territories with verified rates${unverified.length ? `, ${unverified.length} not verified` : ""}. State rules read in the BOE on ${day(STATE_RULES_AS_OF)}.`,
   });
   const disclaimer = L(locale, {
@@ -499,7 +500,7 @@ export function HomeTaxRoute({ locale }: { locale: HtLocale }) {
                     {c.law ? (
                       <>
                         <A href={c.law.url}>{c.law.title}</A>
-                        {L(locale, { es: `, leída el ${day(c.law.readOn)}`, ca: `, llegida el ${day(c.law.readOn)}`, en: `, read on ${day(c.law.readOn)}` })}
+                        {L(locale, { es: `, leída el ${day(c.law.readOn)}`, ca: `, llegida ${caEl(day(c.law.readOn))}`, en: `, read on ${day(c.law.readOn)}` })}
                         {c.amendments.map((a) => (
                           <span key={a.url}>
                             {"; "}
