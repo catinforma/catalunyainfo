@@ -374,7 +374,7 @@ function councilCity(
   base: Base,
   days: LocalDay[],
   source: OfficialText,
-  { kind = "pleno", readOn = COUNCIL_READ_ON }: { kind?: CouncilAct["kind"]; readOn?: string } = {},
+  { kind = "pleno", readOn = COUNCIL_READ_ON, days2026 }: { kind?: CouncilAct["kind"]; readOn?: string; days2026?: LocalDay[] } = {},
 ): CityRow {
   return {
     ...base,
@@ -382,7 +382,8 @@ function councilCity(
     province,
     status2027: "council",
     local2027: { year: 2027, days, source, act: { kind, date: source.date } },
-    local2026: null,
+    // The 2026 days stay where the row had them (1 Dec 2026): the working-days calculator still counts 2026.
+    local2026: days2026 ? y26(list2026(region), days2026) : null,
     readOn,
   };
 }
@@ -449,7 +450,7 @@ const CASTILLA_LA_MANCHA: CityRow[] = [
       date: "2026-07-15",
       url: "https://www.toledo.es/wp-content/uploads/2026/07/20260715.pdf",
     },
-    { kind: "junta", readOn: COUNCIL_1DEC_READ_ON },
+    { kind: "junta", readOn: COUNCIL_1DEC_READ_ON, days2026: [d("2026-01-23", null), d("2026-11-26", null)] },
   ),
   // «… proponiendo el Equipo de Gobierno, los días 8 -Festividad de la Virgen de la Antigua, Patrona de la ciudad de Guadalajara- y 17 de
   // septiembre -viernes de Ferias-. … la Corporación por 24 votos a favor …, 1 abstención … y ningún voto en contra, acuerda: Aprobar como
@@ -465,7 +466,7 @@ const CASTILLA_LA_MANCHA: CityRow[] = [
       date: "2026-10-30",
       url: "https://www.guadalajara.es/recursos/doc/portal/2026/03/20/acta-del-pleno-de-2026-10-30.pdf",
     },
-    { readOn: COUNCIL_1DEC_READ_ON },
+    { readOn: COUNCIL_1DEC_READ_ON, days2026: [d("2026-09-08", null), d("2026-09-18", null)] },
   ),
   pending("CM", "Toledo", { ine: "45165", slug: "talavera-de-la-reina", name: "Talavera de la Reina", short: "Talavera", ineName: "Talavera de la Reina", population: 83803, ineTable: 2902, capital: false }, [d("2026-05-15", null), d("2026-09-08", null)]),
   // «PRIMERO.- Declarar Fiestas Locales: - El día 17 de mayo, Lunes (Romería de Santa María de Alarcos). - El día 31 de julio, Sábado (Día
@@ -481,7 +482,7 @@ const CASTILLA_LA_MANCHA: CityRow[] = [
       date: "2026-07-29",
       url: "https://www.ciudadreal.es/documentos/actasyplenos/2026/ACTA_PLENO_DE_29_DE_JULIO_DE_2026.pdf",
     },
-    { readOn: COUNCIL_1DEC_READ_ON },
+    { readOn: COUNCIL_1DEC_READ_ON, days2026: [d("2026-05-25", null), d("2026-08-22", null)] },
   ),
   pending("CM", "Cuenca", { ine: "16078", slug: "cuenca", name: "Cuenca", ineName: "Cuenca", population: 53600, ineTable: 2869, capital: true }, [d("2026-06-01", null), d("2026-09-21", null)]),
 ];
@@ -501,7 +502,7 @@ const MADRID: CityRow[] = [
       date: "2026-09-29",
       url: "https://transparencia.madrid.es/UnidadesDescentralizadas/UDCPleno/Actividad/Pleno/2026/2026-09-29/AC_PO_29_09_26.pdf",
     },
-    { readOn: COUNCIL_1DEC_READ_ON },
+    { readOn: COUNCIL_1DEC_READ_ON, days2026: [d("2026-05-15", null), d("2026-11-09", null)] },
   ),
   pending("MD", "Madrid", { ine: "28092", slug: "mostoles", name: "Móstoles", ineName: "Móstoles", population: 214817, ineTable: 2881, capital: false }, [d("2026-05-15", null), d("2026-09-12", null)]),
   pending("MD", "Madrid", { ine: "28005", slug: "alcala-de-henares", name: "Alcalá de Henares", ineName: "Alcalá de Henares", population: 203208, ineTable: 2881, capital: false }, [d("2026-08-06", null), d("2026-10-09", null)]),

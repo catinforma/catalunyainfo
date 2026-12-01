@@ -2771,9 +2771,9 @@ export const THIN_AUDIT_REVIEW_BY = "2027-01-11";
 export type ThinAuditRule = "spain-2027-pending" | "fuel-spain-province";
 
 export const THIN_AUDIT_PATHS: Readonly<Record<ThinAuditRule, readonly string[]>> = {
+  // 1 Dec 2026 (worker 21A): Toledo left the list, as the test asks, the day its 2027 days came out (Junta de Gobierno 15.7.2026, status "council").
   "spain-2027-pending": [
     "/es/festivos/2027/castilla-la-mancha/talavera-de-la-reina/",
-    "/es/festivos/2027/castilla-la-mancha/toledo/",
     "/es/festivos/2027/castilla-y-leon/burgos/",
     "/es/festivos/2027/madrid/arganda-del-rey/",
     "/es/festivos/2027/madrid/torrejon-de-ardoz/",

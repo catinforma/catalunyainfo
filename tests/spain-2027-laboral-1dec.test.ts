@@ -51,7 +51,8 @@ test("Madrid, Toledo, Guadalajara and Ciudad Real: the council's own act, read o
   ] as const) {
     const c = cityBySlug(region, slug)!;
     assert.equal(c.status2027, "council", slug);
-    assert.equal(c.local2026, null, slug);
+    // The 2026 days stay for the working-days calculator's 2026.
+    assert.equal(c.local2026?.year, 2026, slug);
     assert.equal(cityReadOn(c), COUNCIL_1DEC_READ_ON, slug);
     const list = local2027(c)!;
     assert.deepEqual(list.days.map((d) => [d.date, d.name]), days.map((d) => [...d]), slug);

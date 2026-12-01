@@ -39,10 +39,11 @@ const ALL = Object.values(THIN_AUDIT_PATHS).flat();
 const ORIGIN = "https://www.catalunyainfo.com";
 
 test("thin audit: the counts per rule and per language", () => {
-  assert.equal(THIN_AUDIT_PATHS["spain-2027-pending"].length, 5);
+  // Toledo left on 1 Dec 2026: its council fixed its 2027 days (status "council").
+  assert.equal(THIN_AUDIT_PATHS["spain-2027-pending"].length, 4);
   // 1 Dec 2026, head review: the fuel province pages have their own data and stay indexed (bet 11.2).
   assert.equal(THIN_AUDIT_PATHS["fuel-spain-province"].length, 0);
-  assert.equal(ALL.length, 5);
+  assert.equal(ALL.length, 4);
   assert.equal(new Set(ALL).size, ALL.length, "a path listed twice");
 });
 
@@ -55,7 +56,9 @@ test("thin audit: no page with a click, 20 impressions or a referral landing (da
     const [clicks, impressions, referral] = reading;
     assert.ok(clicks === 0 && impressions < 20 && referral === 0, `${p}: ${reading}`);
   }
-  assert.deepEqual(Object.keys(SNAPSHOT.listed).sort(), [...ALL].sort(), "snapshot and list disagree");
+  // Pages that left the list since the snapshot because their own data came out (the dated snapshot stays as read).
+  const LEFT = ["/es/festivos/2027/castilla-la-mancha/toledo/"];
+  assert.deepEqual(Object.keys(SNAPSHOT.listed).sort(), [...ALL, ...LEFT].sort(), "snapshot and list disagree");
   // The whitelist holds the pages the audit protected, e.g. Madrid's fuel page and the Spain city pages with clicks.
   assert.ok(SNAPSHOT.protected["/es/gasolineras/provincia/madrid/"]);
   assert.ok(SNAPSHOT.protected["/es/festivos/2027/madrid/alcobendas/"]);
