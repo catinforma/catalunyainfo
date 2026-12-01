@@ -96,6 +96,13 @@ export const CALCULATOR_TOPICS: Record<CalculatorId, readonly [CalcTopic, CalcTo
  * calculator, the two other tools whose deadlines run in working days (a
  * fine, a dismissal); for paid leave, the net salary it keeps paying; for the
  * two vehicle tools, today's fuel prices and the working-days calculator.
+ *
+ * 1 Dec 2026 (PLA-10K 6.5, links between calculators of one topic): the
+ * Euribor page linked rent tools but not the mortgage it moves; buying a home
+ * (taxes, costs, mortgage) now links its own three steps before rent tools;
+ * the CPI that sets the 2027 pension rise and the rent update is pinned on
+ * both pages; the IPREM links the three aids measured in it (PNC, subsidy,
+ * bono social); the Letras link the Euribor (the other official rate) first.
  */
 export const PINNED: Partial<Record<CalculatorId, readonly RelatedKey[]>> = {
   "inheritance-tax": ["inheritance-tax-by-region"],
@@ -110,9 +117,18 @@ export const PINNED: Partial<Record<CalculatorId, readonly RelatedKey[]>> = {
   "working-days": ["traffic-fines", "dismissal"],
   "paid-leave": ["net-salary"],
   unemployment: ["iprem", "bono-social"],
-  iprem: ["non-contributory-pension"],
+  iprem: ["non-contributory-pension", "unemployment-subsidy", "bono-social"],
   "widow-pension": ["inheritance-tax-by-region"],
   "bono-social": ["non-contributory-pension", "unemployment-subsidy", "iprem"],
+  euribor: ["mortgage"],
+  mortgage: ["euribor", "home-purchase-costs", "home-purchase-tax"],
+  "home-purchase-tax": ["home-purchase-costs", "mortgage"],
+  "home-purchase-costs": ["home-purchase-tax", "mortgage"],
+  "pensions-2027": ["ipc"],
+  "rent-update": ["ipc", "zona-tensionada"],
+  "treasury-bills": ["euribor"],
+  // The plusvalía is due on a sale and on an inheritance: the buying costs and the inheritance tax by community.
+  plusvalia: ["home-purchase-costs", "inheritance-tax-by-region"],
   itv: ["fuel", "working-days"],
   "traffic-fines": ["fuel", "working-days"],
 };

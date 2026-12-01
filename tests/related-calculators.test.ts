@@ -93,6 +93,14 @@ test("related: topic picks that matter (same region first, pins first, the dole 
   assert.deepEqual(relatedKeys("gift-tax-catalonia", "ca", nextKeys("gift-tax-catalonia")).slice(0, 2), ["inheritance-tax-by-region", "inheritance-tax"]);
   assert.ok(relatedKeys("unemployment", "es", nextKeys("unemployment")).includes("dismissal"));
   assert.deepEqual(relatedKeys("lottery-tax", "es").slice(0, 2), ["extra-pay", "treasury-bills"]);
+  // 1 Dec 2026 (PLA-10K 6.5): one topic, linked both ways.
+  assert.equal(relatedKeys("euribor", "es")[0], "mortgage");
+  assert.deepEqual(relatedKeys("mortgage", "ca").slice(0, 3), ["euribor", "home-purchase-costs", "home-purchase-tax"]);
+  assert.ok(relatedKeys("home-purchase-tax", "en").includes("mortgage") && relatedKeys("home-purchase-costs", "en").includes("home-purchase-tax"));
+  assert.equal(relatedKeys("pensions-2027", "es")[0], "ipc");
+  assert.equal(relatedKeys("rent-update", "es")[0], "ipc");
+  for (const aid of ["non-contributory-pension", "unemployment-subsidy", "bono-social"] as const) assert.ok(relatedKeys("iprem", "es").includes(aid), `iprem -> ${aid}`);
+  assert.ok(relatedKeys("plusvalia", "es").includes("inheritance-tax-by-region"));
   assert.ok(relatedKeys("itv", "en", nextKeys("itv")).includes("working-days"));
   for (const [id, pins] of Object.entries(PINNED)) for (const pin of pins) assert.ok(hubCards().some((c) => c.key === pin), `${id}: pin ${pin} has no hub card`);
 });
