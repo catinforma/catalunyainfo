@@ -120,7 +120,8 @@ test("date page: the December bridge and the shops while the bridge is ahead, th
     // After 8 Dec: the next date page, the working-days calculator, electricity.
     const after = assertSane(dateNextPath("2026-12-07", locale, self, "2026-12-09"), self, `7 Dec ${locale} later`, "2026-12-09");
     assert.deepEqual(after.links.map((l) => l.target), ["holiday_day", "calculator", "electricity_price"]);
-    assert.equal(after.links[0]!.href, datePath(locale, "2026-12-08"));
+    // Seen on 9 Dec, 8 Dec has gone by: the first date page from today on (24 Dec), never a past day.
+    assert.equal(after.links[0]!.href, datePath(locale, DATE_PAGES.find((d) => d >= "2026-12-09")!));
     // A 2027 page never gets the 2026 bridge.
     const y2027 = assertSane(dateNextPath("2027-04-23", locale, datePath(locale, "2027-04-23"), TODAY), "/x/", `23 Apr ${locale}`);
     assert.equal(y2027.links[0]!.href, datePath(locale, "2027-05-01"));
