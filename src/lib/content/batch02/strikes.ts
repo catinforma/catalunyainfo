@@ -29,6 +29,7 @@ import {
 } from "./shared";
 import { sourcesCheckedLine } from "./strike-citable";
 import { STRIKE_TOMORROW_ANCHOR, STRIKE_TOMORROW_ID } from "./strike-tomorrow-link";
+import { strikeNewsItem } from "./strike-news";
 
 /**
  * "Vaga avui a Catalunya: què funciona" — one evergreen URL per language, one
@@ -2446,7 +2447,8 @@ export function buildStrikesBody(locale: Locale, asOf: string = STRIKES_AS_OF, s
   for (const strike of upcoming) {
     const days = strikeDays(strike, locale);
     blocks.push(heading(2, `${cap(days)}: ${strike.title[locale]}`, strike.id));
-    blocks.push(list(...strike.facts[locale], ...guideItem(strike)));
+    // 1 Dec 2026 (plan 4.6): the dated news piece of a big strike, when there is one (strike-news.ts).
+    blocks.push(list(...strike.facts[locale], ...guideItem(strike), ...strikeNewsItem(strike.id, "catalonia", locale, asOf)));
     blocks.push(...h3(t.msHeading(strikeRef(strike, locale)), strike.minimumServices.text[locale]));
     if (strike.advice[locale].length > 0) {
       blocks.push(heading(3, t.adviceHeading(strikeWhen(strike, locale))));

@@ -21,6 +21,7 @@ import {
 } from "./strikes-spain-data";
 import type { L, SpainCallStatus, SpainNotHappening, SpainOpenStrike, SpainStrike } from "./strikes-spain-model";
 import { STRIKE_TOMORROW_ANCHOR } from "./strike-tomorrow-link";
+import { STRIKE_NEWS, madridDayOf, strikeNewsHref, strikeNewsItem, type StrikeNewsPiece } from "./strike-news";
 import { indexCopy, indexLine, indexTableRows, regionRows, sectorOfCatalanScope, sectorRows, type IndexItem } from "./strikes-spain-index";
 
 /**
@@ -741,6 +742,8 @@ export interface StrikesSpainInput {
   catalan?: Strike[];
   /** The day the sources were last re-read (default STRIKES_SPAIN_VERIFIED): what every "Fuentes revisadas" line prints. */
   verified?: string;
+  /** 1 Dec 2026: the strike news pieces (default STRIKE_NEWS), for tests. */
+  news?: StrikeNewsPiece[];
 }
 
 /** One row per day and strike, Monday to Sunday; a day without strikes says so. */
@@ -1030,7 +1033,12 @@ export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPA
       table(
         t.calendarCaption,
         t.calendarHeaders,
-        listed.map((strike) => [cap(spainDays(strike.dates, locale)), cap(strike.title[locale]), STATUS_LABEL[strike.status][locale], strike.minimumServices.short[locale]]),
+        listed.map((strike) => {
+          // 1 Dec 2026 (plan 4.6): a strike with a news piece links it from its calendar row.
+          const piece = (input.news ?? STRIKE_NEWS).find((item) => item.hub === "spain" && item.strikeId === strike.id && madridDayOf(item.publishedAt) <= asOf);
+          const name = cap(strike.title[locale]);
+          return [cap(spainDays(strike.dates, locale)), piece ? `[${name}](${strikeNewsHref(piece, locale)})` : name, STATUS_LABEL[strike.status][locale], strike.minimumServices.short[locale]];
+        }),
       ),
     );
 
@@ -1061,6 +1069,8 @@ export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPA
           `**${t.status}:** ${lower(STATUS_LABEL[strike.status][locale])}. ${text(strike.basis)}`,
           `**${t.ms}:** ${text(strike.minimumServices.text)}`,
           ...(guides.length > 0 ? [`**${t.more}:** ${guides.join(" · ")}`] : []),
+          // 1 Dec 2026 (plan 4.6): the dated news piece of a big strike, when there is one (strike-news.ts).
+          ...strikeNewsItem(strike.id, "spain", locale, asOf, input.news),
         ),
       );
     }
