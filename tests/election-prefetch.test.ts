@@ -37,6 +37,6 @@ test("the town page's comarca, hub and guide links, the comarca page's links and
 
   const box = read("NextStep.tsx");
   assert.doesNotMatch(box, /from "next\/link"/);
-  assert.match(box, /<IntentLink href=\{link\.href\}>/);
+  assert.match(box, /<IntentLink href=\{link\.href\}[ >]/);
   assert.match(read("nav/IntentLink.tsx"), /prefetch=\{intent \? null : false\}/);
 });

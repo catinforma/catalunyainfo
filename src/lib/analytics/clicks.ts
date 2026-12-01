@@ -1,4 +1,5 @@
 import {
+  NEXT_STEP_PLACEMENT,
   RELATED_LINK_CONTEXTS,
   RETURN_FAMILIES,
   RETURN_POSITIONS,
@@ -117,13 +118,15 @@ export interface ReturnStepClick {
 }
 
 /**
- * The extra event a click in the "keep it" block sends (components/ReturnStep.tsx):
+ * The extra event a click in the "keep it" block sends (components/ReturnStep.tsx),
+ * and since 1 Dec 2026 a click in the rebuilt next-step box (components/NextStep.tsx with a `measure`):
  * `next_step_click` with the block position and the link's target type, all
  * checked against closed lists (a value outside them sends nothing).
  * `classifyLinkClick` still reports the WhatsApp link as whatsapp_channel_click.
  */
 export function classifyReturnStepClick(click: ReturnStepClick): AnalyticsEvent | null {
-  if (click.placement !== RETURN_STEP_PLACEMENT) return null;
+  // 1 Dec 2026: the rebuilt next-step box too (plan 9.1); the old box has no `data-ci-position`, so it sends nothing here.
+  if (click.placement !== RETURN_STEP_PLACEMENT && click.placement !== NEXT_STEP_PLACEMENT) return null;
   const block_position = RETURN_POSITIONS.find((p) => p === click.position);
   const step_family = RETURN_FAMILIES.find((f) => f === click.family);
   const target_type = RETURN_TARGETS.find((t) => t === click.target);

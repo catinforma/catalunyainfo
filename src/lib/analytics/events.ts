@@ -31,7 +31,9 @@ export type AnalyticsEvent =
   // page it was clicked on is GA4's own page path.
   | { name: "related_content_click"; params: { link_context: RelatedLinkContext; link_url: string; locale: string } }
   // 25 Nov 2026: a click in the "keep it" block of the strike and election
-  // pages (components/ReturnStep.tsx): the WhatsApp alert, the town's
+  // pages (components/ReturnStep.tsx), and since 1 Dec 2026 in the rebuilt
+  // "next useful step" box of the town, date and 2027 city holiday pages
+  // (components/NextStep.tsx with a `measure`; plan 9.1): the WhatsApp alert, the town's
   // calendar, "is today a holiday?", the strikes hub. `block_position` is
   // where the block sits, `target_type` what the link is, `step_family` the
   // page family. `link_url` is the target path, only for our own pages (the
@@ -95,18 +97,48 @@ export type TownSelectTool = (typeof TOWN_SELECT_TOOLS)[number];
 export type OfficialLinkContext = "sources" | "calculator" | "content";
 /** The end-of-article box, the "every morning" box of daily pages, the footer line. */
 export type ChannelLinkContext = "article_box" | "daily_box" | "footer" | "return_step" | "other";
-/** The box an internal onward link sits in (`data-ci-placement`): the "next useful step" box, a town's list of its other pages (TownHub.tsx), the strike pages' "useful now" list (UsefulNow.tsx), the 29N election line (ElectionLine.tsx, 26 Nov to 7 Dec 2026), and since 26 Nov 2026 the calculators' "related calculators" block (MoreCalculators.tsx), the one-line calculator link on guides and date pages (CalculatorLine.tsx) and the homepage's most-used calculators line (HomeCalculators.tsx); since 27 Nov 2026 the content pages' "Continua llegint" box and its stored rest (`continue_reading`) and that box's seasonal link (`seasonal_next`), components/ContinueReading.tsx. */
-export type RelatedLinkContext = "next_step" | "town_hub" | "useful_now" | "election_line" | "related_calculators" | "calculator_line" | "home_calculators" | "continue_reading" | "seasonal_next";
-export const RELATED_LINK_CONTEXTS: readonly RelatedLinkContext[] = ["next_step", "town_hub", "useful_now", "election_line", "related_calculators", "calculator_line", "home_calculators", "continue_reading", "seasonal_next"];
+/** The box an internal onward link sits in (`data-ci-placement`): the "next useful step" box, a town's list of its other pages (TownHub.tsx), the strike pages' "useful now" list (UsefulNow.tsx), the 29N election line (ElectionLine.tsx, 26 Nov to 7 Dec 2026), and since 26 Nov 2026 the calculators' "related calculators" block (MoreCalculators.tsx), the one-line calculator link on guides and date pages (CalculatorLine.tsx) and the homepage's most-used calculators line (HomeCalculators.tsx); since 27 Nov 2026 the content pages' "Continua llegint" box and its stored rest (`continue_reading`) and that box's seasonal link (`seasonal_next`), components/ContinueReading.tsx; since 1 Dec 2026 the homepage's "today / tomorrow" row under the top tiles (`home_today`, HomeTools.tsx HomeToday). */
+export type RelatedLinkContext = "next_step" | "town_hub" | "useful_now" | "election_line" | "related_calculators" | "calculator_line" | "home_calculators" | "continue_reading" | "seasonal_next" | "home_today";
+export const RELATED_LINK_CONTEXTS: readonly RelatedLinkContext[] = ["next_step", "town_hub", "useful_now", "election_line", "related_calculators", "calculator_line", "home_calculators", "continue_reading", "seasonal_next", "home_today"];
 /** `data-ci-placement` of the strike and election pages' "keep it" block (components/ReturnStep.tsx). */
 export const RETURN_STEP_PLACEMENT = "return_step";
 /** Where the block sits: right after the page's answer, or after the intro of a hub page. */
 export const RETURN_POSITIONS = ["after_answer", "after_intro"] as const;
 export type ReturnPosition = (typeof RETURN_POSITIONS)[number];
-/** What a link in the block is. */
-export const RETURN_TARGETS = ["whatsapp_channel", "town_calendar", "holiday_today", "strikes_hub", "strikes_spain_hub", "spain_holidays"] as const;
+/**
+ * `data-ci-placement` of the "next useful step" box (components/NextStep.tsx). Since 1 Dec 2026 (plan 9.1, the 14-day
+ * test) the rebuilt box on three templates also carries `data-ci-position`, `data-ci-family` (one of the `holidays_*`
+ * families below) and a `data-ci-target` per link, so it sends `next_step_view` and `next_step_click` like the
+ * "keep it" block. The old box elsewhere has no position and sends only `related_content_click`.
+ */
+export const NEXT_STEP_PLACEMENT = "next_step";
+/**
+ * What a link in the block is. The first six are the "keep it" block's (25 Nov 2026); since 1 Dec 2026 the rebuilt
+ * next-step box adds: a holiday date page (`holiday_day`), a holiday guide (`holiday_guide`, the December bridge), a
+ * dated strike page (`strike_day`), the shops guide (`shops`), a calculator (`calculator`: the leave planner or the
+ * working-days tool), the electricity price page (`electricity_price`) and another town or city (`neighbour_town`).
+ */
+export const RETURN_TARGETS = [
+  "whatsapp_channel",
+  "town_calendar",
+  "holiday_today",
+  "strikes_hub",
+  "strikes_spain_hub",
+  "spain_holidays",
+  "holiday_day",
+  "holiday_guide",
+  "strike_day",
+  "shops",
+  "calculator",
+  "electricity_price",
+  "neighbour_town",
+] as const;
 export type ReturnTarget = (typeof RETURN_TARGETS)[number];
-export const RETURN_FAMILIES = ["strikes", "elections"] as const;
+/**
+ * The page family of the block: the "keep it" block's two, and since 1 Dec 2026 the three templates of the rebuilt
+ * next-step box: the Catalan town holiday page (ca/es/en), the "is <date> a holiday?" page and the Spain 2027 city page.
+ */
+export const RETURN_FAMILIES = ["strikes", "elections", "holidays_town", "holidays_day", "holidays_city"] as const;
 export type ReturnFamily = (typeof RETURN_FAMILIES)[number];
 /** webcal:// subscription, Google Calendar's add-by-URL, or the plain .ics download. */
 export type IcsMethod = "apple" | "google" | "download";

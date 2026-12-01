@@ -237,9 +237,9 @@ test("templates render the block server-side, low on the page: after the answer,
   assert.match(box, /data-ci-placement="town_hub"/);
   assert.match(box, /prefetch=\{false\}/);
   for (const [file, re] of [
-    ["src/components/programmatic/holidays/MunicipalityPage.tsx", /<NextStep step=\{townNextStep\([^]*?<h2 id="preguntes">[^]*?<TownHub hub=\{townHub\(m\.slug, locale, "holidays"/],
+    ["src/components/programmatic/holidays/MunicipalityPage.tsx", /<NextStep step=\{step\}[^]*?<h2 id="preguntes">[^]*?<TownHub hub=\{townHub\(m\.slug, locale, "holidays"/],
     ["src/components/programmatic/holidays/UnlistedTownPage.tsx", /<h2 id="preguntes">[^]*?<TownHub hub=\{townHub\(u\.slug, locale, "holidays"/],
-    ["src/components/programmatic/holidays/EnglishTownPage.tsx", /<NextStep step=\{townNextStep\([^]*?<h2 id="faq">[^]*?<TownHub hub=\{townHub\(m\.slug, "en", "holidays"/],
+    ["src/components/programmatic/holidays/EnglishTownPage.tsx", /<NextStep step=\{step\}[^]*?<h2 id="faq">[^]*?<TownHub hub=\{townHub\(m\.slug, "en", "holidays"/],
     ["src/components/programmatic/christmas-fairs/TownPage.tsx", /<NextStep\s+step=\{christmasNextStep\([^]*?<GuidanceShort locale=\{locale\} \/>\s*\{\/\*[^*]*\*\/\}\s*<TownHub hub=\{townHub\(town\.slug, locale, "fair", checked\)\} \/>/],
     ["src/components/programmatic/ElectionResultsPage.tsx", /<NextStep step=\{electionTownNextStep\([^]*?\{model\.faqTitle\}[^]*?<TownHub hub=\{townHub\(municipality\.slug, locale, "elections"[^]*?ci-elections-siblings/],
   ] as const) {

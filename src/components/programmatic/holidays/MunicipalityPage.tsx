@@ -18,7 +18,7 @@ import { CalendarSubscribe } from "@/components/programmatic/ics/CalendarSubscri
 import { getMessages } from "@/lib/i18n";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { townGuideKeys, townOnward } from "@/lib/engagement/continue-templates";
-import { townNextStep } from "@/lib/engagement/next-step-towns";
+import { townNextPath } from "@/lib/engagement/next-path";
 import { townHub } from "@/lib/engagement/town-hub";
 import { SCHOOL_YEARS } from "@/lib/content/school/calendar";
 import { SchoolFreeDays } from "@/components/programmatic/holidays/SchoolFreeDays";
@@ -121,6 +121,9 @@ export function MunicipalityPage({ m, locale }: { m: SnapshotMunicipality; local
   // Indexable comarca-mates the neighbours-in-size list left out (data.ts keptComarcaSiblings), so the towns people search for are linked from their comarca.
   const sameComarca = [...listedComarca, ...keptComarcaSiblings(m, listedComarca, (o) => !isLowDemandPath(municipalityPath(locale, o.slug)))].sort((a, b) => a.rank - b.rank);
   const crumbs = municipalityCrumbs(m, locale);
+  // The rebuilt next-step box (plan 9.1, 14-day test from 1 Dec 2026; lib/engagement/next-path.ts): the town's next
+  // holiday date page, a strike coming up, the 2027 leave planner for the town, the electricity price.
+  const step = townNextPath(m, name, locale, crumbPath(crumbs), todayInCatalonia());
   const shared = municipalityDatePages(m);
   // Static page: "today" is the build date; each question names its date.
   const faq = municipalityFaq(m, locale, next, todayInCatalonia());
@@ -141,7 +144,7 @@ export function MunicipalityPage({ m, locale }: { m: SnapshotMunicipality; local
   const onward = townOnward({
     slug: m.slug,
     locale,
-    step: townNextStep(m.slug, name, locale, crumbPath(crumbs), todayInCatalonia()),
+    step,
     hub: townHub(m.slug, locale, "holidays", todayInCatalonia()),
     guides: townGuideKeys(m.slug),
     faqLinks: faq.map((item) => item.link?.href),
@@ -215,8 +218,8 @@ export function MunicipalityPage({ m, locale }: { m: SnapshotMunicipality; local
           )}
 
           <TownQuickLinks place={name} locale={locale} />
-          {/* The next useful step (lib/engagement/next-step-towns.ts): the 2027 planner for this town, then its Christmas fair. */}
-          <NextStep step={townNextStep(m.slug, name, locale, crumbPath(crumbs), todayInCatalonia())} locale={locale} />
+          {/* The next useful step, rebuilt (lib/engagement/next-path.ts, 1 Dec 2026): next holiday, strike, leave planner, electricity. */}
+          <NextStep step={step} locale={locale} />
 
           <h2 id="avui">{t.statusTitle}</h2>
           <HolidayStatus

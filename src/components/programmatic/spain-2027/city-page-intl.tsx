@@ -1,12 +1,15 @@
 import { AdSlot } from "@/components/AdSlot";
 import Link from "next/link";
 
+import { NextStep } from "@/components/NextStep";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import type { Crumb } from "@/components/Breadcrumbs";
 import { WidgetPlaceLink } from "@/components/programmatic/embed-2027/WidgetLink";
 import { LeavePlaceLink } from "@/components/programmatic/leave-2027/LeaveLink";
 import { WorkingDaysPlaceLink } from "@/components/programmatic/working-days/WorkingDaysLink";
 import { CalendarSubscribe } from "@/components/programmatic/ics/CalendarSubscribe";
+import { todayInCatalonia } from "@/lib/content/holidays/calendar";
+import { cityNextPath } from "@/lib/engagement/next-path";
 import { dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
 import { YEAR } from "@/lib/programmatic/spain-2027/calendar";
@@ -248,6 +251,10 @@ export function CityPageIntl({ c, locale }: { c: City; locale: Edition }) {
               {populationIntl(c, locale)} <small>(INE, {dayMonthYear(INE_POPULATION.asOf, locale)})</small>
             </dd>
           </dl>
+
+          {/* 1 Dec 2026 (plan 9.1, 14-day test; lib/engagement/next-path.ts): the next 2027 holiday's day page, a strike
+              coming up, another city of the community, the electricity price. After the facts, far from the top ad. */}
+          <NextStep step={cityNextPath(c, locale, editionCityPath(locale, c), todayInCatalonia())} locale={locale} />
 
           {list ? (
             <>

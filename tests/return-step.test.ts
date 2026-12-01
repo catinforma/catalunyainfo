@@ -168,7 +168,10 @@ test("values outside the closed lists, or another placement, send nothing", () =
   assert.equal(click({ target: "<script>" }), null);
   assert.equal(click({ position: "top" }), null);
   assert.equal(click({ family: "calculators" }), null);
-  assert.equal(click({ placement: "next_step" }), null);
+  // 1 Dec 2026 (plan 9.1): the rebuilt next-step box sends it too, from its own data attributes; the old box has no position.
+  assert.equal(click({ placement: "next_step", position: null }), null);
+  assert.equal(click({ placement: "next_step" })?.name, "next_step_click");
+  assert.equal(click({ placement: "town_hub" }), null);
   assert.equal(click({ placement: null }), null);
   assert.equal(click({ href: "not a url" }), null);
   for (const list of [RETURN_POSITIONS, RETURN_TARGETS, RETURN_FAMILIES]) for (const v of list) assert.match(v, /^[a-z][a-z_]*$/);

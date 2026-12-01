@@ -17,7 +17,7 @@ import { CalendarSubscribe } from "@/components/programmatic/ics/CalendarSubscri
 import { getMessages } from "@/lib/i18n";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { townOnward } from "@/lib/engagement/continue-templates";
-import { townNextStep } from "@/lib/engagement/next-step-towns";
+import { townNextPath } from "@/lib/engagement/next-path";
 import { townHub } from "@/lib/engagement/town-hub";
 import { familyLastChecked } from "@/lib/programmatic/christmas-fairs/data";
 import { NEXT, YEAR, councilApproved2027, localThrough, nextYearFor, regionalThrough, statusDays, yearRows } from "@/lib/programmatic/holidays/data";
@@ -101,10 +101,14 @@ export function EnglishTownPage({ m }: { m: SnapshotMunicipality }) {
   // the town hub or the guides list. The page's one clock (27 Nov 2026, batch 9B): the link is for the days ahead, so it
   // reads the Madrid day, and the nightly cron rebuilds this page on the nights the link changes
   // (lib/engagement/seasonal-refresh.ts). Everything else stays dated by the day the fairs were last read.
+  // The rebuilt next-step box (plan 9.1, 1 Dec 2026; lib/engagement/next-path.ts). Clock-free like the rest of the page:
+  // "today" is the day the fairs were last read (as the old box), so its first link (the town's next holiday date page)
+  // moves with each deploy and each seasonal rebuild night, and between them can only lag, never name a wrong date.
+  const step = townNextPath(m, name, "en", crumbPath(englishTownCrumbs(m)), familyLastChecked());
   const onward = townOnward({
     slug: m.slug,
     locale: "en",
-    step: townNextStep(m.slug, name, "en", crumbPath(englishTownCrumbs(m))),
+    step,
     hub: townHub(m.slug, "en", "holidays", familyLastChecked()),
     guides,
     today: todayInCatalonia(),
@@ -136,9 +140,8 @@ export function EnglishTownPage({ m }: { m: SnapshotMunicipality }) {
             {t.lead} {t.source}
           </p>
           <TownQuickLinks place={name} locale="en" />
-          {/* The next useful step (lib/engagement/next-step-towns.ts): the 2027 planner for this town, then its Christmas fair
-              (no date passed: the fair counts by the day the fairs were last read, so this page stays clock-free). */}
-          <NextStep step={townNextStep(m.slug, name, "en", crumbPath(englishTownCrumbs(m)))} locale="en" />
+          {/* The next useful step, rebuilt (lib/engagement/next-path.ts, 1 Dec 2026): next holiday, strike, leave planner, electricity. */}
+          <NextStep step={step} locale="en" />
           {/* The 2027 days that sat here (t.nextLead) are on the first screen now (Town2027FirstLine). */}
           {t.nucleiLead ? <p>{t.nucleiLead}</p> : null}
           {t.correction ? <p className="ci-callout ci-callout-official">{t.correction}</p> : null}

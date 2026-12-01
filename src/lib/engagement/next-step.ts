@@ -90,7 +90,7 @@ export const STRIKE_11N_SPAIN_KEY_PREFIX = "guide-general-strike-11-november-202
 /** Catalonia's dated guides that follow their strike entry in strikes.ts. */
 const CATALONIA_DATED_GUIDES: readonly B2Key[] = ["strikeRenfe"];
 
-interface DatedStrikePage {
+export interface DatedStrikePage {
   key: B2Key;
   date: string;
 }
@@ -120,7 +120,7 @@ export function nextStrikePages(scope: "catalonia" | "spain", asOf: string = STR
 }
 
 /** A strike page link; its day under it when the title does not say it ("Huelga de Renfe en noviembre"). */
-function strikePageStep(page: DatedStrikePage, locale: Locale): NextStepLink {
+export function strikePageStep(page: DatedStrikePage, locale: Locale): NextStepLink {
   const link = b2Step(page.key, locale);
   const day = String(Number(page.date.slice(8, 10)));
   if (new RegExp(`(^|\\D)${day}(\\D|$)`).test(link.label)) return link;

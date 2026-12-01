@@ -281,9 +281,11 @@ test("templates render the box server-side, after the answer, with the placement
   assert.match(article, /<BlockRenderer body=\{body\} context=\{context\} insert=\{\[bodyInsert, onwardInsert, adInsert\]\} \/>/);
   for (const [file, re] of [
     // Right after the first screen (answer, table, lead: holidays/first-screen.ts, 19 Nov 2026), before #avui.
-    ["src/components/programmatic/holidays/MunicipalityPage.tsx", /\{firstScreenOrder\(locale\)\.map\([^]*?\{t\.lead\} \{t\.source\}\s*<\/p>\s*\),\s*\)\}\s*(?:<TownQuickLinks[^>]*\/>\s*)?\{\/\*[^*]*\*\/\}\s*<NextStep step=\{townNextStep\([^]*?<h2 id="avui">/],
-    ["src/components/programmatic/holidays/EnglishTownPage.tsx", /<NextStep step=\{townNextStep\(/],
-    ["src/components/programmatic/holidays/DatePage.tsx", /<NextStep step=\{holidayDateNextStep\([^]*?<h2 id="local">/],
+    ["src/components/programmatic/holidays/MunicipalityPage.tsx", /\{firstScreenOrder\(locale\)\.map\([^]*?\{t\.lead\} \{t\.source\}\s*<\/p>\s*\),\s*\)\}\s*(?:<TownQuickLinks[^>]*\/>\s*)?\{\/\*[^*]*\*\/\}\s*<NextStep step=\{step\}[^]*?<h2 id="avui">/],
+    // 1 Dec 2026 (plan 9.1): the town and date pages render the rebuilt box (next-path.ts), built once as `step`.
+    ["src/components/programmatic/holidays/MunicipalityPage.tsx", /const step = townNextPath\(/],
+    ["src/components/programmatic/holidays/EnglishTownPage.tsx", /const step = townNextPath\([^]*?<NextStep step=\{step\}/],
+    ["src/components/programmatic/holidays/DatePage.tsx", /const step = dateNextPath\([^]*?<NextStep step=\{step\}[^]*?<h2 id="local">/],
     ["src/components/programmatic/ElectionResultsPage.tsx", /<NextStep step=\{electionTownNextStep\(/],
     ["src/components/programmatic/christmas-fairs/TownPage.tsx", /<NextStep\s+step=\{christmasNextStep\([^]*?<h2 id="com-arribar">/],
     ["src/components/programmatic/christmas-fairs/HubPage.tsx", /<FairStatus[^>]*\/>\s*\{\/\*[^*]*\*\/\}\s*<NextStep step=\{christmasNextStep\(/],

@@ -121,8 +121,8 @@ test("Castelldefels on the eve (6 Dec) names Monday 7 Dec as the next holiday; o
 test("town pages: one line under the first screen jumps to the exact today/tomorrow box and to the .ics, before the next-step box", () => {
   const ca = read("src/components/programmatic/holidays/MunicipalityPage.tsx");
   const en = read("src/components/programmatic/holidays/EnglishTownPage.tsx");
-  assert.ok(ca.indexOf("<TownQuickLinks") > ca.indexOf("firstScreenOrder(locale).map(") && ca.indexOf("<TownQuickLinks") < ca.indexOf("<NextStep step={townNextStep("));
-  assert.ok(en.indexOf("<TownQuickLinks") < en.indexOf("<NextStep step={townNextStep(") && en.indexOf("<TownQuickLinks") > en.indexOf('<p className="ci-lead">'));
+  assert.ok(ca.indexOf("<TownQuickLinks") > ca.indexOf("firstScreenOrder(locale).map(") && ca.indexOf("<TownQuickLinks") < ca.indexOf("<NextStep step={step}"));
+  assert.ok(en.indexOf("<TownQuickLinks") < en.indexOf("<NextStep step={step}") && en.indexOf("<TownQuickLinks") > en.indexOf('<p className="ci-lead">'));
   // The targets exist on the same pages.
   assert.match(ca, /<h2 id="avui">/);
   assert.match(en, /<h2 id="today">/);
