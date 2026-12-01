@@ -31,7 +31,7 @@ test("ski opening table: five columns, ten resorts, first table of the page, nev
     }
     const baq = rows.find((x) => x[0] === "Baqueira Beret")!;
     assert.match(baq[1] ?? "", /Ajornada|Aplazada|Postponed/);
-    assert.match(baq[2] ?? "", /24\/11/);
+    assert.match(baq[2] ?? "", /30\/11/);
     const molina = rows.find((x) => x[0] === "La Molina")!;
     assert.match(molina[1] ?? "", /4 (de )?(desembre|diciembre|December)|December 2026/);
   }

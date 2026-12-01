@@ -20,6 +20,7 @@ import {
   type B2Article,
   type B2Source,
 } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * La Marató de 3Cat 2026: when it is, what it is for, how to watch it and
@@ -372,11 +373,11 @@ export function buildMaratoBody(locale: Locale): Block[] {
       callout(
         "info",
         "Com tractem les dades",
-        `Tot el que hi ha en aquesta pàgina surt de 3Cat i de la Fundació La Marató de 3Cat. L'horari, els escenaris i el telèfon de donatius són els que 3Cat va anunciar el 10 de novembre de 2026 (consultat el ${PROGRAMME_CHECKED_TEXT.ca}). No hi posem xifres de cap altra edició com si fossin d'aquesta.`,
+        `Tot el que hi ha en aquesta pàgina surt de 3Cat i de la Fundació La Marató de 3Cat. L'horari, els escenaris i el telèfon de donatius són els que 3Cat va anunciar el 10 de novembre de 2026 (consultat ${caEl(PROGRAMME_CHECKED_TEXT.ca)}). No hi posem xifres de cap altra edició com si fossin d'aquesta.`,
       ),
       ...h2(
         MARATO_WHEN_TITLE.ca,
-        `El **${day}**. Segons ${link(PROGRAMME.news, "3Cat")}, el programa de televisió començarà a les **${PROGRAMME.tv[0].from}** des de la Torre de Collserola, on s'allargarà fins a les ${PROGRAMME.tv[0].to}, i es reprendrà a les **${PROGRAMME.tv[1].from}** des del Parc Audiovisual de Catalunya, a Terrassa, fins a la ${PROGRAMME.tv[1].to} de la matinada. A Catalunya Ràdio, Roger Escapa presentarà una edició especial d'«El suplement» des de la Universitat de Lleida a partir de les ${PROGRAMME.radioFrom} (consultat el ${PROGRAMME_CHECKED_TEXT.ca}).`,
+        `El **${day}**. Segons ${link(PROGRAMME.news, "3Cat")}, el programa de televisió començarà a les **${PROGRAMME.tv[0].from}** des de la Torre de Collserola, on s'allargarà fins a les ${PROGRAMME.tv[0].to}, i es reprendrà a les **${PROGRAMME.tv[1].from}** des del Parc Audiovisual de Catalunya, a Terrassa, fins a la ${PROGRAMME.tv[1].to} de la matinada. A Catalunya Ràdio, Roger Escapa presentarà una edició especial d'«El suplement» des de la Universitat de Lleida a partir de les ${PROGRAMME.radioFrom} (consultat ${caEl(PROGRAMME_CHECKED_TEXT.ca)}).`,
         "La Torre de Collserola es va inaugurar el 1992, el mateix any que La Marató, i segons 3Cat simbolitza la connexió: com les neurones transmeten informació, la torre fa arribar els senyals de ràdio i televisió al territori.",
         `És el diumenge després del ${b2link("decemberBridge", "ca", "pont de desembre")}. Aquell dia les botigues de Barcelona poden obrir, perquè el 13 de desembre és un dels diumenges d'obertura del calendari comercial del 2026: ho detallem a ${b2link("shops", "ca", "botigues obertes en diumenge a Barcelona")}.`,
       ),
@@ -395,12 +396,12 @@ export function buildMaratoBody(locale: Locale): Block[] {
       ),
       ...h2(
         "Activitats de La Marató a prop teu",
-        `La Fundació té un **mapa de Catalunya per comarques** amb les activitats populars inscrites per a La Marató 2026 (concerts, caminades, competicions esportives, dinars...): obre la ${link(MARATO.activities, "pàgina d'activitats populars")}, clica la teva comarca i en veuràs la llista. La pàgina és en català (consultada el ${FIGURES_CHECKED_TEXT.ca}).`,
+        `La Fundació té un **mapa de Catalunya per comarques** amb les activitats populars inscrites per a La Marató 2026 (concerts, caminades, competicions esportives, dinars...): obre la ${link(MARATO.activities, "pàgina d'activitats populars")}, clica la teva comarca i en veuràs la llista. La pàgina és en català (consultada ${caEl(FIGURES_CHECKED_TEXT.ca)}).`,
         "Segons la Fundació, cada any s'organitzen més de 3.500 activitats. Les entitats que en vulguin fer una la poden inscriure des de la mateixa pàgina, i n'han d'ingressar la recaptació al compte que la pàgina de donatius reserva a les activitats populars, que no és el dels donatius particulars.",
       ),
       ...h2(
         "Quant va recaptar La Marató l'any passat i quan se sap el marcador final?",
-        `**La Marató del 2025, dedicada al càncer, va tancar amb ${TOTAL_LAST.ca} euros.** És la xifra final que ${link(LAST_FINAL, "3Cat")} va publicar el 20 de maig de 2026, i que qualifica de «marcador excepcional»: el marcador provisional del final del programa era de 9,7 milions d'euros, i hi van sumar prop de 4,7 milions les aportacions de la ciutadania fins al 31 de març, quan va acabar el període de donatius (consultat el ${FIGURES_CHECKED_TEXT.ca}).`,
+        `**La Marató del 2025, dedicada al càncer, va tancar amb ${TOTAL_LAST.ca} euros.** És la xifra final que ${link(LAST_FINAL, "3Cat")} va publicar el 20 de maig de 2026, i que qualifica de «marcador excepcional»: el marcador provisional del final del programa era de 9,7 milions d'euros, i hi van sumar prop de 4,7 milions les aportacions de la ciutadania fins al 31 de març, quan va acabar el període de donatius (consultat ${caEl(FIGURES_CHECKED_TEXT.ca)}).`,
         `**Què passarà el 13 de desembre:** durant el programa el marcador s'actualitza i la xifra de la nit és provisional. L'edició del càncer en va fer la vuitena i última actualització a les dues de la matinada, amb 9,7 milions d'euros, la xifra més alta a aquella hora de les últimes cinc edicions, i 3Cat va avisar que podia créixer fins al 31 de març (${link(LAST_NIGHT, "3Cat, desembre del 2025")}). Per al 2026 no hem trobat publicada la data en què es tanca el període de donatius, així que el marcador definitiu encara no té data: la xifra final de l'edició passada es va fer pública el 20 de maig.`,
       ),
       ...h2(
@@ -418,7 +419,7 @@ export function buildMaratoBody(locale: Locale): Block[] {
         "Segons 3Cat, la jornada donarà veu a més de 40 testimonis de persones afectades i posarà el focus en les persones cuidadores. Hi haurà divulgació científica amb especialistes i connexions amb les activitats solidàries de tot el territori, amb Helena Garcia Melero, Toni Cruanyes, Marc Ribas i Elisenda Carod fent de reporters, actuacions de The Txandals i una «travessa» especial de Raquel Sans i Miki Núñez.",
         "**El partit de futbol de La Marató** es jugarà a l'estadi Nou Sardenya i es podrà seguir per Esport3, amb connexions dels personatges del «Crackòvia».",
         `**Abans del dia:** el ${dayDate(PROGRAMME.infoKDate, "ca", false)}, l'«InfoK» emetrà un especial sobre aquestes malalties; la sèrie «Com si fos ahir» inclourà una trama sobre l'Alzheimer, i Catalunya Ràdio hi dedicarà continguts tota la setmana.`,
-        `**Anar-hi com a públic:** la tarda del 13 de desembre, La Marató convidava el públic al Parc Audiovisual de Catalunya, però les places ja són completes, segons la ${link(PROGRAMME.audience, "pàgina de públic")} (consultada el ${PROGRAMME_CHECKED_TEXT.ca}).`,
+        `**Anar-hi com a públic:** la tarda del 13 de desembre, La Marató convidava el públic al Parc Audiovisual de Catalunya, però les places ja són completes, segons la ${link(PROGRAMME.audience, "pàgina de públic")} (consultada ${caEl(PROGRAMME_CHECKED_TEXT.ca)}).`,
       ),
       ...h2(
         "Voluntariat a La Marató 2026",
@@ -428,7 +429,7 @@ export function buildMaratoBody(locale: Locale): Block[] {
       ),
       ...h2(
         "El disc de La Marató 2026",
-        `És la 22a edició del disc, i la dirigeix per primera vegada Marc Mateu: onze cançons i un poema d'artistes catalans de diverses generacions. Surt a la venda **un sol dia, el ${dayDate(PROGRAMME.discDate, "ca", false)}**, en CD per ${PROGRAMME.discPrice} € amb aquests diaris i revistes: ${DISC_PAPERS.ca}. També es podrà comprar a la botiga de 3Cat, en CD i en una edició especial en USB, i en digital a Apple Music, segons la ${link(PROGRAMME.disc, "pàgina del disc")} (consultada el ${PROGRAMME_CHECKED_TEXT.ca}).`,
+        `És la 22a edició del disc, i la dirigeix per primera vegada Marc Mateu: onze cançons i un poema d'artistes catalans de diverses generacions. Surt a la venda **un sol dia, el ${dayDate(PROGRAMME.discDate, "ca", false)}**, en CD per ${PROGRAMME.discPrice} € amb aquests diaris i revistes: ${DISC_PAPERS.ca}. També es podrà comprar a la botiga de 3Cat, en CD i en una edició especial en USB, i en digital a Apple Music, segons la ${link(PROGRAMME.disc, "pàgina del disc")} (consultada ${caEl(PROGRAMME_CHECKED_TEXT.ca)}).`,
       ),
       list(...DISC_TRACKS.ca),
       ...h2(

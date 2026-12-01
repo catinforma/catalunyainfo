@@ -25,6 +25,7 @@ import { CATEGORY_LABEL, madridTime } from "./client-copy";
 import type { CheckerData } from "./data";
 import { drawComplete, neighbours } from "./engine";
 import { CATEGORIES, DECIMO_PRICE, DRAWN, DRAWN_TOTAL, DRAW_DATE, EUROS_PER_SERIES, PRIZES_PER_SERIES, PROGRAMME_CONFIRMED, PROGRAMME_YEAR, SOURCES, perDecimo, perEuro, type CategoryId } from "./programme";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /** The day the page's facts were last checked (the BOE search and quotes; SELAE re-tested, 403). */
 export const CHECK_AS_OF = "2026-11-18";
@@ -154,7 +155,7 @@ export function freshLine(locale: Locale): string {
   const pending = confirmed === null;
   return L(locale, {
     es: `Premios: programa de SELAE para ${PROGRAMME_YEAR}, leído el ${read}. Qué números cobran aproximación, centena, terminación y reintegro: último programa publicado en el BOE (2010), leído el ${boe}${pending ? ", pendiente de confirmar con el texto de ${PROGRAMME_YEAR}" : `, confirmado con el programa de ${PROGRAMME_YEAR} el ${dateYear(confirmed?.read ?? "", "es")}`}.`,
-    ca: `Premis: programa de SELAE per al ${PROGRAMME_YEAR}, llegit el ${read}. Quins números cobren aproximació, centena, terminació i reintegrament: últim programa publicat al BOE (2010), llegit el ${boe}${pending ? ", pendent de confirmar amb el text del ${PROGRAMME_YEAR}" : `, confirmat amb el programa del ${PROGRAMME_YEAR} el ${dateYear(confirmed?.read ?? "", "ca")}`}.`,
+    ca: `Premis: programa de SELAE per al ${PROGRAMME_YEAR}, llegit ${caEl(read)}. Quins números cobren aproximació, centena, terminació i reintegrament: últim programa publicat al BOE (2010), llegit ${caEl(boe)}${pending ? ", pendent de confirmar amb el text del ${PROGRAMME_YEAR}" : `, confirmat amb el programa del ${PROGRAMME_YEAR} el ${dateYear(confirmed?.read ?? "", "ca")}`}.`,
     en: `Prizes: SELAE's ${PROGRAMME_YEAR} programme, read ${read}. Which numbers win aproximaciones, centenas, last digits and reintegro: the last programme published in the BOE (2010), read ${boe}${pending ? ", pending confirmation against the ${PROGRAMME_YEAR} text" : `, confirmed against the ${PROGRAMME_YEAR} programme on ${dateYear(confirmed?.read ?? "", "en")}`}.`,
   });
 }
@@ -241,7 +242,7 @@ export function prizeTableText(locale: Locale): { heading: string; intro: string
       heading: `Quant paga cada premi de la Loteria de Nadal ${PROGRAMME_YEAR}`,
       intro: `Cada número té 205 bitllets, un per sèrie, i cada bitllet de 200 € es divideix en deu dècims de 20 €. El ${programme} dona els imports per bitllet; un dècim en cobra la desena part, i cada euro jugat, la dues-centena.`,
       cols: ["Premi", "Quants n'hi ha a cada sèrie", "Per dècim (20 €)", "Per euro jugat", "Cobres d'un dècim, després d'Hisenda"],
-      caption: `Programa de premis de SELAE del 26 de gener de ${PROGRAMME_YEAR}, llegit el ${read}. Cada sèrie reparteix ${count(PRIZES_PER_SERIES, "ca")} premis i ${count(EUROS_PER_SERIES / 1e6, "ca")} milions d'euros.`,
+      caption: `Programa de premis de SELAE del 26 de gener de ${PROGRAMME_YEAR}, llegit ${caEl(read)}. Cada sèrie reparteix ${count(PRIZES_PER_SERIES, "ca")} premis i ${count(EUROS_PER_SERIES / 1e6, "ca")} milions d'euros.`,
       after: `Només el Gordo, el segon i el tercer premi paguen a Hisenda: la resta no passen de ${M(EXEMPT_PER_TICKET, "ca")} per dècim. Si un dècim guanya diversos premis alhora, se sumen i Hisenda compta la suma.`,
     },
     en: {

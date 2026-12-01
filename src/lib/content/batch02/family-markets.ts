@@ -46,7 +46,16 @@ import {
 // and the IMMB page (hours "De dilluns a dissabte, 6 desembre, 21 desembre,
 // 28 desembre i 4 gener 08:00-20:30", no year: the 2025-26 list). The
 // "2026-27 not published" sentence is guarded by BOQUERIA_CHRISTMAS_REREAD_BY.
-export const BOQUERIA_CHRISTMAS_REREAD_BY = "2026-12-04";
+// Re-read 1 Dec 2026 (worker 23B; the site answers 202 with a cookie page first,
+// then 200 with the cookie): contact still "Market opening hours Monday to
+// Saturday: 8:00am - 8:30pm", "Information Point telephone 93 318 20 17",
+// "Rambla, 91"; the news list has no 2026-27 Christmas post (its "Special market
+// opening days for Christmas", n-161, is the 2020 one: "December 8th and Sunday
+// 13, 20 and 27 December"; n-352 of 9 Dec 2025 is still the latest Christmas
+// post); the IMMB page still "De dilluns a dissabte, 6 desembre, 21 desembre, 28
+// desembre i 4 gener de 08:00 h a 20:30 h" (no year). Next look on 5 Dec, the eve
+// of the first Sunday the city allows shops to open (6 Dec).
+export const BOQUERIA_CHRISTMAS_REREAD_BY = "2026-12-05";
 const VERIFIED = "2026-10-28";
 // The Zoo page alone was re-checked on 26 Oct 2026 (winter hours); the
 // markets page keeps VERIFIED.
@@ -433,7 +442,7 @@ const MARKETS_COPY: Record<Locale, MKT> = {
     boqTitle: "La Boqueria opening hours, Sundays and holidays",
     boq: [
       "The Mercat de Sant Josep, La Boqueria, is at La Rambla 91 and opens Monday to Saturday from 8:00 to 20:30; the nearest metro is Liceu (L3). Phone: 93 413 23 03. The market's information point is open Monday to Saturday 9:00–15:00 (phone 93 318 20 17).",
-      "**Sundays and public holidays:** the market opens only on the days it announces. Over Christmas 2025-26 it opened on Saturday 6 December and on Sundays 21 and 28 December and 4 January; the 2026-27 dates had not been published on the market's website by 25 November 2026.",
+      "**Sundays and public holidays:** the market opens only on the days it announces. Over Christmas 2025-26 it opened on Saturday 6 December and on Sundays 21 and 28 December and 4 January; the 2026-27 dates had not been published on the market's website by 1 December 2026.",
       "A renovation is under way: smaller works start after the summer of 2026, the central fish stalls are expected to move temporarily to Plaça de la Gardunya, and the main works on the roof and structure run from 2027 to 2029, with trading continuing where possible.",
     ],
     rulesTitle: "Rules for visitors",
@@ -475,7 +484,7 @@ const MARKETS_COPY: Record<Locale, MKT> = {
     boqTitle: "Horario de la Boqueria: domingos y festivos",
     boq: [
       "El Mercat de Sant Josep, la Boqueria, está en La Rambla, 91, y abre de lunes a sábado de 8:00 a 20:30; el metro más cercano es Liceu (L3). Teléfono: 93 413 23 03. El punto de información del mercado abre de lunes a sábado de 9:00 a 15:00 (teléfono 93 318 20 17).",
-      "**Domingos y festivos:** el mercado solo abre los días que anuncia. En la Navidad de 2025-26 abrió el sábado 6 de diciembre y los domingos 21 y 28 de diciembre y 4 de enero; las fechas de 2026-27 no estaban publicadas en la web del mercado el 25 de noviembre de 2026.",
+      "**Domingos y festivos:** el mercado solo abre los días que anuncia. En la Navidad de 2025-26 abrió el sábado 6 de diciembre y los domingos 21 y 28 de diciembre y 4 de enero; las fechas de 2026-27 no estaban publicadas en la web del mercado el 1 de diciembre de 2026.",
       "Hay una reforma en marcha: las obras menores empiezan después del verano de 2026, está previsto que las paradas centrales de pescado se trasladen temporalmente a la plaza de la Gardunya, y las obras grandes de cubierta y estructura van de 2027 a 2029, manteniendo la actividad donde sea posible.",
     ],
     rulesTitle: "Normas para los visitantes",
@@ -517,7 +526,7 @@ const MARKETS_COPY: Record<Locale, MKT> = {
     boqTitle: "Horari de la Boqueria: diumenges i festius",
     boq: [
       "El Mercat de Sant Josep, la Boqueria, és a la Rambla, 91, i obre de dilluns a dissabte de 8:00 a 20:30; el metro més proper és Liceu (L3). Telèfon: 93 413 23 03. El punt d'informació del mercat obre de dilluns a dissabte de 9:00 a 15:00 (telèfon 93 318 20 17).",
-      "**Diumenges i festius:** el mercat només obre els dies que anuncia. El Nadal de 2025-26 va obrir el dissabte 6 de desembre i els diumenges 21 i 28 de desembre i 4 de gener; les dates del 2026-27 no estaven publicades al web del mercat el 25 de novembre de 2026.",
+      "**Diumenges i festius:** el mercat només obre els dies que anuncia. El Nadal de 2025-26 va obrir el dissabte 6 de desembre i els diumenges 21 i 28 de desembre i 4 de gener; les dates del 2026-27 no estaven publicades al web del mercat l'1 de desembre de 2026.",
       "Hi ha una reforma en marxa: les obres menors comencen després de l'estiu del 2026, està previst que les parades centrals de peix es traslladin temporalment a la plaça de la Gardunya, i les obres grans de coberta i estructura van del 2027 al 2029, mantenint l'activitat on sigui possible.",
     ],
     rulesTitle: "Normes per als visitants",

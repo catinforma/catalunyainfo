@@ -38,10 +38,8 @@ export function liveStamp(instant: string, locale: "ca" | "es" | "en"): LiveStam
 /** Day 1 or 11 ("01/11/2026", "11 de novembre"): the Catalan article elides. */
 const ELIDES = /^(0?1|11)(\D|$)/;
 
-/** Catalan "el 13/11/2026" / "l'11/11/2026". */
-export function caEl(date: string): string {
-  return ELIDES.test(date) ? `l'${date}` : `el ${date}`;
-}
+/** Catalan "el 13/11/2026" / "l'11/11/2026": the shared helper (holidays/format), kept exported here for the live pages. */
+export { caEl } from "@/lib/programmatic/holidays/format";
 
 /** Catalan "del 13/11/2026" / "de l'11/11/2026". */
 export function caDel(date: string): string {

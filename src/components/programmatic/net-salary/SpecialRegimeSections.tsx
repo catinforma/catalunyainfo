@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { B2_TITLES, b2href } from "@/lib/content/batch02/shared";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { COMPARE_SALARIES, type NetLocale } from "@/lib/programmatic/net-salary/copy";
 import { DEFAULT_INPUT, compareRegimes, specialRegimeTax } from "@/lib/programmatic/net-salary/engine";
 import { SALARY_RULES_YEAR } from "@/lib/programmatic/net-salary/rules-2026";
@@ -416,7 +416,7 @@ export function SpecialRegimeSources({ locale }: { locale: NetLocale }) {
   const [big, small] = AEAT_EXAMPLES;
   const lead = L(locale, {
     es: `Régimen especial de trabajadores desplazados, residencia y no residentes: fuentes oficiales leídas el ${asOf}. Comprobación: el cálculo reproduce los ejemplos de las instrucciones del modelo 151 de la Agencia Tributaria (base de ${m(big.base, 0)}: ${m(specialRegimeTax(big.base).annual, 0)}; ${m(small.base, 0)}: ${m(specialRegimeTax(small.base).annual, 0)}).`,
-    ca: `Règim especial de treballadors desplaçats, residència i no residents: fonts oficials llegides el ${asOf}. Comprovació: el càlcul reprodueix els exemples de les instruccions del model 151 de l'Agència Tributària (base de ${m(big.base, 0)}: ${m(specialRegimeTax(big.base).annual, 0)}; ${m(small.base, 0)}: ${m(specialRegimeTax(small.base).annual, 0)}).`,
+    ca: `Règim especial de treballadors desplaçats, residència i no residents: fonts oficials llegides ${caEl(asOf)}. Comprovació: el càlcul reprodueix els exemples de les instruccions del model 151 de l'Agència Tributària (base de ${m(big.base, 0)}: ${m(specialRegimeTax(big.base).annual, 0)}; ${m(small.base, 0)}: ${m(specialRegimeTax(small.base).annual, 0)}).`,
     en: `Special regime for posted workers, residence and non-residents: official sources read on ${asOf}. Check: the calculation reproduces the examples in the Tax Agency's modelo 151 instructions (a base of ${m(big.base, 0)}: ${m(specialRegimeTax(big.base).annual, 0)}; ${m(small.base, 0)}: ${m(specialRegimeTax(small.base).annual, 0)}).`,
   });
   return (

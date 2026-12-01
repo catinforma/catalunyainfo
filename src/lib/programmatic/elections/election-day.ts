@@ -5,6 +5,7 @@ import { HANDIN_URL } from "@/lib/content/batch02/postal-handin";
 
 import { INE_MESA_URL } from "./polling";
 import { ELECTION_NIGHT_RESULTS_URL, INFOELECTORAL, OFFICIAL_ELECTION_SITE, RESULTS_APP, RESULTS_SITE_CHECKED, checkedDay, pendingSiteLine } from "./results-night";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * The election-day layer of 29 November 2026 (18 Nov 2026, logged in
@@ -280,7 +281,7 @@ const COPY: Record<Locale, Copy> = {
         : `**On votes:** la [consulta oficial de l'INE](${INE_MESA_URL}) et diu la mesa i el local amb la província, el municipi i la inicial del primer cognom, sense identificar-te; també ho diu la targeta censal, enviada per correu del 2 al 10 de novembre.`;
       const results = url
         ? `**Resultats:** el Ministeri de l'Interior publica l'escrutini provisional quan acaba la votació, a les 20:00 (a les Canàries, a les 21:00 hora peninsular), al seu [web oficial de resultats](${url}) i a l'app mòbil **${RESULTS_APP}**; els primers resultats es comencen a difondre a les 21:00, quan tanquen els col·legis de les Canàries.`
-        : `**Resultats:** el Ministeri de l'Interior publica l'escrutini provisional quan acaba la votació, a les 20:00 (a les Canàries, a les 21:00 hora peninsular); el 2023 les primeres dades van sortir a les 21:00. Encara no ha anunciat el web on el publicarà (comprovat el ${checked}). [Com és la nit electoral](${b2href("electionNight", "ca")}).`;
+        : `**Resultats:** el Ministeri de l'Interior publica l'escrutini provisional quan acaba la votació, a les 20:00 (a les Canàries, a les 21:00 hora peninsular); el 2023 les primeres dades van sortir a les 21:00. Encara no ha anunciat el web on el publicarà (comprovat ${caEl(checked)}). [Com és la nit electoral](${b2href("electionNight", "ca")}).`;
       if (phase === "eve" || phase === "polling") {
         return [
           `**Horari:** de 9:00 a 20:00. Si a les 20:00 ets dins del local o a l'entrada, encara pots votar ([LOREG, articles 84 i 88](${LOREG})).`,

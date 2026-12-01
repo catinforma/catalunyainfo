@@ -29,6 +29,16 @@ class DateGuards(unittest.TestCase):
         self.assertIn(("2026-12-31", "(data literal al test)"), found)
         self.assertNotIn("FAIRS_READ", {n for _, n in found})
 
+    def test_own_fixtures_are_not_guards(self):
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, "scripts", "tests"))
+            line = "'export const FAIRS_REREAD_BY = \"2026-12-03\";'\n"
+            for name in ("test_date_guards.py", "test_other.py"):
+                with open(os.path.join(root, "scripts", "tests", name), "w", encoding="utf-8") as f:
+                    f.write(line)
+            where = [g[2] for g in G.scan(root) if g[1] == "FAIRS_REREAD_BY"]
+            self.assertEqual([os.path.join("scripts", "tests", "test_other.py") + ":1"], where)
+
 
 if __name__ == "__main__":
     unittest.main()

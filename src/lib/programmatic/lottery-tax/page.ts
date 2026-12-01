@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { absoluteUrl } from "@/lib/site";
 
 import { LT_LOCALES, lotteryTaxEditions, money, type LtLocale } from "./copy";
@@ -174,7 +174,7 @@ export function lotteryTaxFaq(locale: LtLocale): { q: string; a: string }[] {
   const s10 = st.get(10)!;
   const perTicket = {
     es: `En el sorteo del ${draw}, por décimo de 20 € y con lo que cobras entre paréntesis: el Gordo, ${pair("gordo")}; el segundo, ${pair("segundo")}; el tercero, ${pair("tercero")}; el cuarto, ${pair("cuarto")}; el quinto, ${pair("quinto")}; la pedrea, ${pair("pedrea")}, y el reintegro, ${pair("reintegro")}. Hasta ${ex} no hay retención. Premios del programa de SELAE, leído el ${read}.`,
-    ca: `Al sorteig del ${draw}, per dècim de 20 € i amb el que cobres entre parèntesis: el Gordo, ${pair("gordo")}; el segon, ${pair("segundo")}; el tercer, ${pair("tercero")}; el quart, ${pair("cuarto")}; el cinquè, ${pair("quinto")}; la pedrea, ${pair("pedrea")}, i el reintegrament, ${pair("reintegro")}. Fins a ${ex} no hi ha retenció. Premis del programa de SELAE, llegit el ${read}.`,
+    ca: `Al sorteig del ${draw}, per dècim de 20 € i amb el que cobres entre parèntesis: el Gordo, ${pair("gordo")}; el segon, ${pair("segundo")}; el tercer, ${pair("tercero")}; el quart, ${pair("cuarto")}; el cinquè, ${pair("quinto")}; la pedrea, ${pair("pedrea")}, i el reintegrament, ${pair("reintegro")}. Fins a ${ex} no hi ha retenció. Premis del programa de SELAE, llegit ${caEl(read)}.`,
     en: `In the draw on ${draw}, per €20 décimo, with what you collect in brackets: El Gordo ${pair("gordo")}; second prize ${pair("segundo")}; third ${pair("tercero")}; fourth ${pair("cuarto")}; fifth ${pair("quinto")}; the pedrea ${pair("pedrea")} and the reintegro ${pair("reintegro")}. Nothing is withheld up to ${ex}. Prizes from SELAE's programme, read on ${read}.`,
   }[locale];
   return {

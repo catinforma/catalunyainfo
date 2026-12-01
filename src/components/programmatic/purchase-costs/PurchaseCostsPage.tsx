@@ -46,6 +46,7 @@ import { ORGANIZATION_ID, breadcrumbSchema, graph } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 import { PurchaseCostsCalculator } from "./PurchaseCostsCalculator";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Gastos de compraventa de vivienda" / "Despeses de compravenda d'habitatge"
@@ -597,7 +598,7 @@ export function PurchaseCostsRoute({ locale }: { locale: PcLocale }) {
                   <li key={s.id}>
                     <A href={s.url}>{s.name}</A> ({s.id}
                     {s.consolidated ? L(locale, { es: `, texto consolidado al ${day(s.consolidated)}`, ca: `, text consolidat a ${day(s.consolidated)}`, en: `, consolidated text of ${day(s.consolidated)}` }) : ""}
-                    {L(locale, { es: `; leído el ${day(s.read)}`, ca: `; llegit el ${day(s.read)}`, en: `; read on ${day(s.read)}` })})
+                    {L(locale, { es: `; leído el ${day(s.read)}`, ca: `; llegit ${caEl(day(s.read))}`, en: `; read on ${day(s.read)}` })})
                   </li>
                 ))}
               </ul>

@@ -71,7 +71,7 @@ test("La Boqueria: information point and 'where is it' in ca/es/en, hours unchan
     const faq = faqOf(MARKETS.editions[locale].blocks as unknown as Block[]);
     assert.ok(faq.some((f) => /Liceu/.test(f.answer)), `${locale}: where-is question`);
   }
-  assert.match(bodyToPlainText(MARKETS.editions.en.blocks), /by 25 November 2026/);
+  assert.match(bodyToPlainText(MARKETS.editions.en.blocks), /by 1 December 2026/);
 });
 
 test("the Barcelona Card guide links the Tibidabo guide in all three languages", () => {

@@ -7,7 +7,7 @@ import { SCHOOL_YEARS, schoolStatusOn } from "@/lib/content/school/calendar";
 import { BOE_2027, regionList, spainScope, type SpainScope } from "./boe-2027";
 import { NEXT_YEAR, SNAPSHOT, aranSwap, nextYearPlacesOn, regionalDays, type NextYearPlaces } from "./data";
 import type { DateContent, DateSection } from "./dates";
-import { addDays, caDayArticle, capitalize, dayMonth, dayMonthYear, weekdayDayMonth, weekdayName, type DateLocale } from "./format";
+import { addDays, caDayArticle, caEl, capitalize, type DateLocale, dayMonth, dayMonthYear, weekdayDayMonth, weekdayName } from "./format";
 import { GUIDES, OFFICIAL, type GuideKey } from "./links";
 import { esName, joinList } from "./names";
 import { LOCAL_2027, TRANCHE_4, sameDayIn2026 } from "./paths";
@@ -655,7 +655,7 @@ function schoolParagraph(iso: string, kind: DayKind2027, places: readonly DatePl
     const before = [...SCHOOL_YEARS].reverse().find((y) => y.end < iso);
     const after = status.nextStart;
     return L(
-      `No hi ha classe: és estiu. El curs ${before?.label ?? ""} acaba el ${dayMonthYear(before?.end ?? iso, "ca")} i el ${after.label} comença el ${dayMonthYear(after.start, "ca")} (${order}).`,
+      `No hi ha classe: és estiu. El curs ${before?.label ?? ""} acaba el ${dayMonthYear(before?.end ?? iso, "ca")} i el ${after.label} comença ${caEl(dayMonthYear(after.start, "ca"))} (${order}).`,
       `No hay clase: es verano. El curso ${before?.label ?? ""} acaba el ${dayMonthYear(before?.end ?? iso, "es")} y el ${after.label} empieza el ${dayMonthYear(after.start, "es")} (${order}).`,
       `There is no school: it is the summer break. The ${before?.label ?? ""} school year ends on ${dayMonthYear(before?.end ?? iso, "en")} and ${after.label} starts on ${dayMonthYear(after.start, "en")} (${order}).`,
     );

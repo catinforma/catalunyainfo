@@ -11,6 +11,7 @@ import type { SnapshotMunicipality } from "@/lib/programmatic/holidays/types";
 import { FREE_DAYS_AS_OF, FREE_DAYS_TOWNS, joinNames, nameIn, type FreeDaysTown } from "./school-free-days-towns";
 import { runWords, type Run } from "./december-bridge";
 import { B2_PATHS, b2Related, b2link, callout, faq, h2, h3, keyFacts, lead, list, paras, table, verifiedLine, type B2Article, type B2Source } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Carnival 2027 in Catalonia (13 Nov 2026): the dates, whether it is a holiday,
@@ -321,10 +322,10 @@ function paradesRows(L: Locale): string[][] {
   const t = {
     ca: {
       sitges: `Rua de la Disbauxa, diumenge 7 de febrer; Rua de l'Extermini, dimarts 9 (${a(CARNIVAL_URLS.sitges2027, "VisitSitges")})`,
-      vilanova: `Programa del 2027 no anunciat (llegit el ${read}): la web de la Federació diu «Ens veiem el 2027». El dilluns 8 és festa local. ${a(CARNIVAL_URLS.vilanova, "Federació")}`,
-      solsona: `Carnaval del 4 al 10 de febrer; programa del 2027 no publicat: «Encara no hi ha cap acte publicat al programa» (llegit el ${read}). ${a("https://carnavalsolsona.com/programa/", "Associació de Festes")}`,
-      platja: `Programa del 2027 no anunciat (llegit el ${read}): l'Ajuntament només té la pàgina del 2026. El dijous 4 és festa local. ${a(CARNIVAL_URLS.platjaDaro, "Ajuntament")}`,
-      bcn: `Normalment, rues als barris el dissabte a la tarda, segons l'Ajuntament; dates del 2027 no anunciades (llegit el ${read}). ${a(CARNIVAL_URLS.bcnCa, "Cultura Popular")}`,
+      vilanova: `Programa del 2027 no anunciat (llegit ${caEl(read)}): la web de la Federació diu «Ens veiem el 2027». El dilluns 8 és festa local. ${a(CARNIVAL_URLS.vilanova, "Federació")}`,
+      solsona: `Carnaval del 4 al 10 de febrer; programa del 2027 no publicat: «Encara no hi ha cap acte publicat al programa» (llegit ${caEl(read)}). ${a("https://carnavalsolsona.com/programa/", "Associació de Festes")}`,
+      platja: `Programa del 2027 no anunciat (llegit ${caEl(read)}): l'Ajuntament només té la pàgina del 2026. El dijous 4 és festa local. ${a(CARNIVAL_URLS.platjaDaro, "Ajuntament")}`,
+      bcn: `Normalment, rues als barris el dissabte a la tarda, segons l'Ajuntament; dates del 2027 no anunciades (llegit ${caEl(read)}). ${a(CARNIVAL_URLS.bcnCa, "Cultura Popular")}`,
     },
     es: {
       sitges: `Rua de la Disbauxa, domingo 7 de febrero; Rua de l'Extermini, martes 9 (${a(CARNIVAL_URLS.sitges2027, "VisitSitges")})`,
@@ -433,7 +434,7 @@ function planBlocks(L: Locale, school: ReturnType<typeof schoolCounts>, localTow
   const readOn = carnivalLocalDays().map((x) => x.council?.readOn).filter((x): x is string => Boolean(x)).sort().at(-1);
   const readDate = readOn ? `${shortDate(readOn, L)}${L === "en" ? " " : " de "}${readOn.slice(0, 4)}` : "";
   const countsWords = {
-    ca: readOn ? `dels municipis que ja han aprovat les seves festes locals (dades llegides el ${readDate}), ${localTowns} en tenen una la setmana de Carnaval i ${mondayTowns.length} el dilluns, com ${mondayNames}` : `${localTowns} municipis tenen una festa local la setmana de Carnaval, i el dilluns la tenen ${mondayTowns.length}, com ${mondayNames}`,
+    ca: readOn ? `dels municipis que ja han aprovat les seves festes locals (dades llegides ${caEl(readDate)}), ${localTowns} en tenen una la setmana de Carnaval i ${mondayTowns.length} el dilluns, com ${mondayNames}` : `${localTowns} municipis tenen una festa local la setmana de Carnaval, i el dilluns la tenen ${mondayTowns.length}, com ${mondayNames}`,
     es: readOn ? `de los municipios cuyo ayuntamiento ya ha aprobado sus fiestas locales (datos leídos el ${readDate}), ${localTowns} tienen una la semana de Carnaval y ${mondayTowns.length} el lunes, como ${mondayNames}` : `${localTowns} municipios tienen una fiesta local la semana de Carnaval, y el lunes la tienen ${mondayTowns.length}, como ${mondayNames}`,
     en: readOn ? `of the towns whose councils have approved their local days (data read ${readDate}), ${localTowns} have one in Carnival week and ${mondayTowns.length} on the Monday, among them ${mondayNames}` : `${localTowns} towns have a local holiday in Carnival week, and ${mondayTowns.length} have it on the Monday, among them ${mondayNames}`,
   }[L];

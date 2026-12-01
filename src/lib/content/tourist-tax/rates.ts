@@ -114,7 +114,7 @@ export const RATE_PERIODS: RatePeriod[] = [
     regional: BARCELONA_REGIONAL,
     surcharge,
     sourceUrl: surcharge === 5.0 ? ATC_RATES : BCN_ORDINANCE,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-01",
   })),
   {
     scope: "rest-of-catalonia",
@@ -133,7 +133,7 @@ export const RATE_PERIODS: RatePeriod[] = [
     // (seven municipalities have one since 1 Oct 2026; the page names them).
     surcharge: null,
     sourceUrl: ATC_RATES,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-01",
   },
   {
     scope: "rest-of-catalonia",
@@ -150,7 +150,7 @@ export const RATE_PERIODS: RatePeriod[] = [
     },
     surcharge: null,
     sourceUrl: ATC_RATES,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-01",
   },
 ];
 
@@ -454,8 +454,20 @@ export const SPECIAL_RATE = { "hotel-5": 10.0, "hotel-4": 7.0, other: 5.0 } as c
 // page. Barcelona's ordinance index (ajuntament.barcelona.cat/hisenda/ca/ordenances-fiscals)
 // lists years 2026 back, 2.2 "Ordenança reguladora del recàrrec municipal en
 // relació amb l'impost sobre les estades en establiments turístics", no 2027.
-export const LAST_VERIFIED = "2026-11-25";
-// New municipal surcharges approved this autumn; then again before 1 Apr 2027.
-export const NEXT_REVIEW = "2026-12-01";
+// 1 Dec 2026 (worker 23B, NEXT_REVIEW due): ATC tariff page re-read
+// (https://atc.gencat.cat/ca/tributs/ieet/quota-tributaria, HTTP 200): "Hotel de 4
+// estrelles i 4 estrelles superior ... (EB2) 3,40 € 5,00 € 6,00 € 7,00 €",
+// "Habitatge d’ús turístic (EB4) 4,50 € 5,00 € 6,00 € 7,00 €", rest of Catalonia
+// "Tarifes a partir de l' 01.04.2027 ... (ET1) 6,00 € ... (ET2) 2,40 € ... (ET4)
+// 2,50 € ... (ET5) 1,00 €", and the same seven municipalities "han aprovat
+// recàrrecs municipals sobre l’impost que s’aplicaran a partir de l’1 d’octubre
+// de 2026": all unchanged; no "01.01.2027" or "1 de gener de 2027" on the page.
+// Barcelona's ordinance index still opens "Aquest any 2026 s’han modificat ... el
+// recàrrec municipal en relació amb l’impost sobre les estades en establiments
+// turístics" and lists 2026 back (no 2027 tab).
+export const LAST_VERIFIED = "2026-12-01";
+// New municipal surcharges approved this autumn and Barcelona's 2027 ordinances (final approval
+// usually late December); then again before 1 Apr 2027.
+export const NEXT_REVIEW = "2026-12-22";
 /** By this date the 1 April 2027 figures are re-read on the ATC page (date-guard test). */
 export const RECHECK_BEFORE_APRIL_2027 = "2027-03-01";

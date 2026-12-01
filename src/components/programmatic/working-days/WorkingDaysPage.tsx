@@ -20,7 +20,7 @@ import { hubCrumb } from "@/lib/programmatic/calculators/hub";
 import { BOE_2026 } from "@/lib/programmatic/holidays/boe-2026";
 import { BOE_2027 } from "@/lib/programmatic/holidays/boe-2027";
 import { SNAPSHOT, councilApprovedTowns, nextYearPublished } from "@/lib/programmatic/holidays/data";
-import { caDayArticle, dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caDayArticle, caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { GUIDES } from "@/lib/programmatic/holidays/links";
 import { leavePath } from "@/lib/programmatic/leave-2027/copy";
 import { CITIES } from "@/lib/programmatic/spain-2027/cities";
@@ -175,7 +175,7 @@ export function WorkingDaysRoute({ locale }: { locale: WdLocale }) {
       `Cinco días hábiles notificados el ${d("2026-12-22")} en ${f.placeLabel}: si el plazo es administrativo, acaba el ${long(f.christmasAdmin.last)}; si es judicial, del 24 de diciembre al 6 de enero no cuenta nada y acaba el ${long(f.christmasJudicial.last)}.`,
     ],
     ca: [
-      `Deu dies hàbils notificats el dilluns ${d(ex.notified)}: el termini comença el ${d(f.example.first)} i acaba el ${long(f.example.last)} a ${f.placeLabel}, i el ${long(f.other.result.last)} a ${f.other.label}. La diferència és el 7 de desembre: festiu a la Comunitat de Madrid i laborable a Catalunya.`,
+      `Deu dies hàbils notificats el dilluns ${d(ex.notified)}: el termini comença ${caEl(d(f.example.first))} i acaba el ${long(f.example.last)} a ${f.placeLabel}, i el ${long(f.other.result.last)} a ${f.other.label}. La diferència és el 7 de desembre: festiu a la Comunitat de Madrid i laborable a Catalunya.`,
       `Quinze dies hàbils notificats el mateix ${d(ex.notified)}: acaben el ${long(f.fifteen.last)} a ${f.placeLabel} i el ${long(f.fifteenOther.last)} a ${f.other.label}. Si fossin quinze dies naturals, el termini acabaria el ${long(f.fifteenCalendar.last)}.`,
       `Trenta dies hàbils notificats el mateix ${d(ex.notified)}: acaben el ${long(f.thirty.last)} a ${f.placeLabel} i el ${long(f.thirtyOther.last)} a ${f.other.label}.`,
       `Dies hàbils entre el ${d(SPAN_FROM)} i el ${d(SPAN_TO)}, tots dos inclosos, amb regles administratives: ${f.span.place.working} a ${f.placeLabel} (no compten ${holidayList(f.span.place.skipped)}) i ${f.span.other.working} a ${f.other.label} (no compten ${holidayList(f.span.other.skipped)}).`,

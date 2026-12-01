@@ -11,6 +11,7 @@ import { SUN_SOURCES, SUN_VERIFIED, daylightText, sunMonth } from "./climate-mon
 import { ANNOUNCED_2027 } from "./reis";
 import { OPENING_2027 } from "./shops";
 import { B2_PATHS, b2Related, b2link, b2href, callout, faq, keyFacts, lead, list, table, verifiedLine, type B2Article, type B2Source } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Barcelona in January and February 2027" (25 Nov 2026), ticket O9 of the
@@ -148,7 +149,7 @@ export const WINTER_HOLIDAYS: readonly string[] = CATALONIA_HOLIDAYS.filter((h) 
 const weatherLink = (L: Locale, i: 0 | 1, label: string) => `[${label}](${b2href("climate", L)}#${monthAnchor(L, i)})`;
 
 const AS_OF: Record<Locale, string> = {
-  ca: `llegit el ${shortDate(W.asOf, "ca")} del 2026`,
+  ca: `llegit ${caEl(shortDate(W.asOf, "ca"))} del 2026`,
   es: `leído el ${shortDate(W.asOf, "es")} de 2026`,
   en: `read on ${shortDate(W.asOf, "en")} 2026`,
 };
@@ -285,7 +286,7 @@ function copy(L: Locale): Copy {
       ],
       weatherTitle: "El temps a Barcelona al gener i al febrer",
       weatherHead: ["Mes", "Màxima °C", "Mínima °C", "Pluja (mm)", "Dies de pluja", "Hores de sol", "Sol el dia 15 (sortida - posta)"],
-      weatherNote: `AEMET, Barcelona Aeroport, valors normals 1981-2010; sortida i posta del sol: Instituto Geográfico Nacional, Barcelona 2027, hora oficial (llegit el ${shortDate(SUN_VERIFIED, L)} del 2026).`,
+      weatherNote: `AEMET, Barcelona Aeroport, valors normals 1981-2010; sortida i posta del sol: Instituto Geográfico Nacional, Barcelona 2027, hora oficial (llegit ${caEl(shortDate(SUN_VERIFIED, L))} del 2026).`,
       shopsH: "Botigues, diumenges i rebaixes",
       shops: [
         `El calendari general del 2027 (Ordre EMT/89/2026) deixa obrir el ${dd(first, L)} i, als municipis que no han triat dies propis, el ${dd(second, L)}. La llista de dies de cada municipi, Barcelona inclosa, no és publicada: l'any passat va sortir el 27 de novembre. Poden obrir, no han d'obrir. Tots els dies, a ${link("shops", "botigues obertes en diumenges i festius")}.`,

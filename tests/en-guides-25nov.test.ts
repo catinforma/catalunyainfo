@@ -84,9 +84,9 @@ test("tourist tax: the per-night table is on the first screen, before the calcul
     assert.equal(hotel4[2], money(next.regional["hotel-4"] + (next.surcharge ?? 0)), `${locale}: four-star from 1 April 2027`);
     assert.match(table.headers!.join(" "), /2027/, `${locale}: dated headers`);
     assert.match(table.note ?? "", /1 (de )?(gener|enero|January)( de)? 2027/, `${locale}: 1 January 2027 statement`);
-    assert.match(table.note ?? "", /25 (de )?(novembre|noviembre|November)/, `${locale}: read date`);
+    assert.match(table.note ?? "", /1 (de )?(desembre|diciembre|December)/, `${locale}: read date`);
   }
-  assert.equal(LAST_VERIFIED, "2026-11-25");
+  assert.equal(LAST_VERIFIED, "2026-12-01");
 });
 
 test("Christmas in Barcelona: the plan section reconciles 130 km (July plan) with the 9 November announcement (about 140 km)", () => {

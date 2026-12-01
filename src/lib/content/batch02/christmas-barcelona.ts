@@ -45,6 +45,7 @@ import {
   type B2Article,
   type B2Source,
 } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Christmas in Barcelona 2026: the hub over the lights, the nativity scene,
@@ -258,7 +259,7 @@ function planKmNote(locale: Locale): string {
 }
 
 export const CHECKED: Record<Locale, string> = {
-  ca: `comprovat el ${dateYear(ANNOUNCEMENTS_CHECKED, "ca")}`,
+  ca: `comprovat ${caEl(dateYear(ANNOUNCEMENTS_CHECKED, "ca"))}`,
   es: `comprobado el ${dateYear(ANNOUNCEMENTS_CHECKED, "es")}`,
   en: `checked on ${dateYear(ANNOUNCEMENTS_CHECKED, "en")}`,
 };
@@ -432,7 +433,7 @@ function historyTable(locale: Locale) {
   });
   const checked = dateYear(SWITCH_ON_HISTORY_CHECKED, locale);
   const note = {
-    ca: `Hora i lloc, de la convocatòria de l'Ajuntament de la setmana de cada encesa; qui va encendre els llums, de la nota del mateix vespre. El primer anunci, a l'octubre, deia 18:30 el 2023 i el 2025. Comprovat el ${checked}.`,
+    ca: `Hora i lloc, de la convocatòria de l'Ajuntament de la setmana de cada encesa; qui va encendre els llums, de la nota del mateix vespre. El primer anunci, a l'octubre, deia 18:30 el 2023 i el 2025. Comprovat ${caEl(checked)}.`,
     es: `Hora y lugar, de la convocatoria del Ayuntamiento de la semana de cada encendido; quién encendió las luces, de la nota de esa misma tarde. El primer anuncio, en octubre, decía 18:30 en 2023 y en 2025. Comprobado el ${checked}.`,
     en: `Time and place from the City Council's press call in the week of each switch-on; who switched them on from its note that evening. The first announcement, in October, said 18:30 in 2023 and 2025. Checked on ${checked}.`,
   }[locale];
@@ -577,7 +578,7 @@ export function metroTable(locale: Locale, days?: readonly string[]) {
   const caption = { ca: "El metro de Barcelona per Nadal i Cap d'Any (2026-27)", es: "El metro de Barcelona en Navidad y Año Nuevo (2026-27)", en: "Barcelona metro over Christmas and New Year (2026-27)" }[locale];
   const headers = { ca: ["Dia", "Tipus de dia", "Metro"], es: ["Día", "Tipo de día", "Metro"], en: ["Day", "Type of day", "Metro"] }[locale];
   const note = {
-    ca: `Segons l'horari general de TMB (comprovat el ${VERIFIED_DAY.ca}): mitjanit; les 2:00 els divendres i vigílies de festiu; tota la nit els dissabtes i el 31 de desembre; les 23:00 el 24 de desembre. TMB confirma l'horari de Nadal al desembre (el 2025, el dia 23).`,
+    ca: `Segons l'horari general de TMB (comprovat ${caEl(VERIFIED_DAY.ca)}): mitjanit; les 2:00 els divendres i vigílies de festiu; tota la nit els dissabtes i el 31 de desembre; les 23:00 el 24 de desembre. TMB confirma l'horari de Nadal al desembre (el 2025, el dia 23).`,
     es: `Según el horario general de TMB (comprobado el ${VERIFIED_DAY.es}): medianoche; las 2:00 los viernes y vísperas de festivo; toda la noche los sábados y el 31 de diciembre; las 23:00 el 24 de diciembre. TMB confirma el horario de Navidad en diciembre (en 2025, el día 23).`,
     en: `From TMB's standing timetable (checked ${VERIFIED_DAY.en}): midnight; 2:00 on Fridays and nights before holidays; all night on Saturdays and 31 December; 23:00 on 24 December. TMB confirms its Christmas hours in December (on the 23rd in 2025).`,
   }[locale];
@@ -588,7 +589,7 @@ function sightTable(locale: Locale) {
   const caption = { ca: "Grans visites durant les festes", es: "Grandes visitas durante las fiestas", en: "Big sights over the holidays" }[locale];
   const headers = { ca: ["Lloc", "El que diu la seva web oficial"], es: ["Lugar", "Lo que dice su web oficial"], en: ["Sight", "What its official page says"] }[locale];
   const note = {
-    ca: `De la pàgina d'horaris de cada lloc, comprovada el ${VERIFIED_DAY.ca}. Poden canviar per actes especials: mira-ho el dia abans.`,
+    ca: `De la pàgina d'horaris de cada lloc, comprovada ${caEl(VERIFIED_DAY.ca)}. Poden canviar per actes especials: mira-ho el dia abans.`,
     es: `De la página de horarios de cada lugar, comprobada el ${VERIFIED_DAY.es}. Pueden cambiar por actos especiales: compruébalo el día antes.`,
     en: `From each sight's own opening-hours page, checked ${VERIFIED_DAY.en}. Hours can change for special events, so check the day before.`,
   }[locale];

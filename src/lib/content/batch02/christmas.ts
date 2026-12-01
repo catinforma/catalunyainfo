@@ -24,6 +24,7 @@ import {
   type B2Article,
   type B2Source,
 } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Christmas markets in Catalonia (roadmap P08, backlog #21).
@@ -355,7 +356,7 @@ function marketTable(locale: Locale) {
     en: "The main Christmas markets in Catalonia and their dates",
   };
   const note: Record<Locale, string> = {
-    ca: `«Pendent» vol dir que l'organitzador encara no ha publicat les dates del 2026; les del 2025 surten de la seva pàgina oficial i poden canviar. «On» només quan una pàgina oficial ho diu. Comprovat el ${dateYear(VERIFIED, "ca")}; Santa Llúcia, a l'Agenda Cultural de la Generalitat (el web de la fira encara mostra el 2025); la Sagrada Família, a la Guia BCN de l'Ajuntament de Barcelona; Girona, a l'agenda de l'Ajuntament. Manresa i Granollers, a les pàgines dels seus ajuntaments, llegides el ${dateYear(MANRESA_GRANOLLERS_READ, "ca")}.`,
+    ca: `«Pendent» vol dir que l'organitzador encara no ha publicat les dates del 2026; les del 2025 surten de la seva pàgina oficial i poden canviar. «On» només quan una pàgina oficial ho diu. Comprovat ${caEl(dateYear(VERIFIED, "ca"))}; Santa Llúcia, a l'Agenda Cultural de la Generalitat (el web de la fira encara mostra el 2025); la Sagrada Família, a la Guia BCN de l'Ajuntament de Barcelona; Girona, a l'agenda de l'Ajuntament. Manresa i Granollers, a les pàgines dels seus ajuntaments, llegides ${caEl(dateYear(MANRESA_GRANOLLERS_READ, "ca"))}.`,
     es: `«Pendiente» significa que el organizador aún no ha publicado las fechas de 2026; las de 2025 salen de su página oficial y pueden cambiar. «Dónde» solo cuando una página oficial lo dice. Comprobado el ${dateYear(VERIFIED, "es")}; Santa Llúcia, en la Agenda Cultural de la Generalitat (la web de la feria aún muestra 2025); la Sagrada Família, en la Guia BCN del Ayuntamiento de Barcelona; Girona, en la agenda del Ayuntamiento. Manresa y Granollers, en las páginas de sus ayuntamientos, leídas el ${dateYear(MANRESA_GRANOLLERS_READ, "es")}.`,
     en: `"Not yet published" means the organiser has not announced its 2026 dates; the 2025 dates come from its official page and may change. "Where" only when an official page says so. Checked on ${dateYear(VERIFIED, "en")}; Santa Llúcia in the Catalan government's cultural agenda (the fair's own website still shows 2025), the Sagrada Família in Barcelona City Council's Guia BCN, and Girona in the City Council's events listing. Manresa and Granollers on their councils' own pages, read on ${dateYear(MANRESA_GRANOLLERS_READ, "en")}.`,
   };
@@ -405,7 +406,7 @@ const CONFIRMED: Record<Locale, string[]> = {
 function countSentence(locale: Locale): string {
   const checked = dateYear(FAMILY.checked, locale);
   return {
-    ca: `**${FAMILY.fairs} fires i mercats de Nadal de Catalunya ja tenen data oficial per al 2026**, a ${FAMILY.towns} municipis, segons el calendari oficial de fires de la Generalitat i els ajuntaments (revisat el ${checked}); són totes, poble a poble, a [fires de Nadal per municipi](${fairsHubPath("ca")}).`,
+    ca: `**${FAMILY.fairs} fires i mercats de Nadal de Catalunya ja tenen data oficial per al 2026**, a ${FAMILY.towns} municipis, segons el calendari oficial de fires de la Generalitat i els ajuntaments (revisat ${caEl(checked)}); són totes, poble a poble, a [fires de Nadal per municipi](${fairsHubPath("ca")}).`,
     es: `**${FAMILY.fairs} ferias y mercados de Navidad de Cataluña ya tienen fecha oficial para 2026**, en ${FAMILY.towns} municipios, según el calendario oficial de ferias de la Generalitat y los ayuntamientos (revisado el ${checked}); están todas, pueblo a pueblo, en [ferias de Navidad por municipio](${fairsHubPath("es")}).`,
     en: `**${FAMILY.fairs} Christmas markets and fairs in Catalonia already have an official 2026 date**, in ${FAMILY.towns} towns, according to the Catalan government's official fairs calendar and the town councils (checked on ${checked}); they are all, town by town, in [Christmas markets by town](${fairsHubPath("en")}).`,
   }[locale];
@@ -466,7 +467,7 @@ function body(locale: Locale) {
       ...h2(
         "Fira de Nadal de la Sagrada Família",
         "Es fa a la plaça de la Sagrada Família des del 1962 i té un centenar de parades en quatre sectors: arbres i plantes, pessebres i decoració (caganers i tions inclosos), alimentació i regals. L'organitza l'Associació d'Artesans i Firaires Nadalencs de la Sagrada Família.",
-        `**El 2026 es fa ${sfRange("ca")}, cada dia de 10 a 21 h**, segons ${SF_SOURCE.ca} (comprovat el ${dateYear(VERIFIED, "ca")}). Barcelona té una tercera fira aquest Nadal, la de **Nadal al Port**, al moll de la Fusta; totes tres, amb com arribar-hi, són a ${bcnFairsLink("ca", "fires de Nadal a Barcelona")}.`,
+        `**El 2026 es fa ${sfRange("ca")}, cada dia de 10 a 21 h**, segons ${SF_SOURCE.ca} (comprovat ${caEl(dateYear(VERIFIED, "ca"))}). Barcelona té una tercera fira aquest Nadal, la de **Nadal al Port**, al moll de la Fusta; totes tres, amb com arribar-hi, són a ${bcnFairsLink("ca", "fires de Nadal a Barcelona")}.`,
       ),
       ...h2(
         "Mercats de Nadal de Girona, Figueres i Lleida",

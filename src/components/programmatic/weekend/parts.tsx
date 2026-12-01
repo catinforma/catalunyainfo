@@ -14,6 +14,7 @@ import type { SnapshotFair } from "@/lib/programmatic/weekend/types";
 import type { WeekendLocale, ZoneDef } from "@/lib/programmatic/weekend/zones";
 import type { ProvinceCode } from "@/lib/programmatic/weekend/types";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /** Shared, server-rendered pieces of the weekend pages. Nothing here reads the clock. */
 
@@ -228,7 +229,7 @@ export function Sources({ locale }: { locale: WeekendLocale }) {
               <span className="text-[var(--color-muted)]">
                 {" "}
                 — {source.publisher}
-                {source.updated ? (locale === "es" ? `, actualizado el ${date(source.updated)}` : `, actualitzat el ${date(source.updated)}`) : ""}
+                {source.updated ? (locale === "es" ? `, actualizado el ${date(source.updated)}` : `, actualitzat ${caEl(date(source.updated))}`) : ""}
               </span>
             </span>
           </li>
@@ -236,7 +237,7 @@ export function Sources({ locale }: { locale: WeekendLocale }) {
       </ol>
       <SourcesPolicyLink locale={locale} />
       <p className="mt-2 text-xs text-[var(--color-muted)]">
-        {locale === "es" ? `Datos leídos el ${date(SNAPSHOT.readOn)}.` : `Dades llegides el ${date(SNAPSHOT.readOn)}.`}
+        {locale === "es" ? `Datos leídos el ${date(SNAPSHOT.readOn)}.` : `Dades llegides ${caEl(date(SNAPSHOT.readOn))}.`}
       </p>
     </section>
   );

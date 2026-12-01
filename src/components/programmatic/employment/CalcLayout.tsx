@@ -17,6 +17,7 @@ import { hubCrumb } from "@/lib/programmatic/calculators/hub";
 import { RULES_AS_OF, SOURCE, type SourceKey } from "@/lib/programmatic/employment/rules";
 import { breadcrumbSchema, calculatorAppSchema, graph } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * The frame the three employment calculators share: header, breadcrumbs, H1
@@ -53,7 +54,7 @@ const T = {
     disclaimer: (asOf: string) =>
       `Calculem amb l'Estatut dels Treballadors i la Llei general de la Seguretat Social tal com estan el ${asOf}. El teu conveni col·lectiu o el teu contracte poden millorar aquestes quantitats, i una sentència, una conciliació o el SEPE en poden fixar unes altres. No és assessorament jurídic: abans de signar res, consulta-ho amb la representació sindical, un graduat social o un advocat laboralista.`,
     sources: "Fonts oficials",
-    read: (d: string) => `consultades el ${d}`,
+    read: (d: string) => `consultades ${caEl(d)}`,
     payDates: "Quan es cobra l'atur i la pensió (dies de pagament)",
   },
   es: {

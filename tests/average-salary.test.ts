@@ -61,8 +61,12 @@ const today = () => madridDay(new Date());
  * refuses to build while the two disagree (it will not mix years). Re-read the
  * API on this day: when 66237 shows 2025, run the build; if it is still on 2024,
  * move this date again and say so in docs/SEO_EXPERIMENTS.md.
+ * 1 Dec 2026 (worker 23B): `npm run salary:snapshot -- check` says "table 66237: newest year 2024"; the API
+ * (wstempus DATOS_TABLA/66237, date=20250101:20251231) returns empty Data for every series, and the INE's CSV
+ * (jaxiT3/files/t/es/csv_bdsc/66237.csv) has the 2025 rows blank: "Total;Total;2025;""" next to
+ * "Total;Total;2024;2.385,6". Build still held; re-read in a week.
  */
-const EPA_TABLE_66237_REREAD_BY = "2026-12-02";
+const EPA_TABLE_66237_REREAD_BY = "2026-12-09";
 
 test("freshness: the EPA wage deciles are refreshed the day after the INE's scheduled release", () => {
   const next = S.epa.next;

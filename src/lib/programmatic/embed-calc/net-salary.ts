@@ -2,7 +2,7 @@ import { calculateNetSalary, DEFAULT_INPUT, type SalaryInput, type SalaryResult 
 import { CALC_COPY, fillFigures, money, netSalaryPath, parseAmount, percent, readHash, smiDeductionNote, writeHash } from "@/lib/programmatic/net-salary/copy";
 import { REGIONS, regionById } from "@/lib/programmatic/net-salary/regions";
 import { FORAL_LINKS, SALARY_RULES_AS_OF, SALARY_RULES_YEAR, SOURCES } from "@/lib/programmatic/net-salary/rules-2026";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { embedDocument, esc } from "@/lib/programmatic/embed-2027/shell";
 import { absoluteUrl } from "@/lib/site";
 
@@ -28,7 +28,7 @@ const W: Record<CalcEmbedLocale, { title: string; submit: string; full: string; 
     submit: "Calcula",
     full: "Obre-ho a la calculadora completa (discapacitat, mobilitat, hipoteca i el detall de cada pas)",
     official: "Servei oficial de càlcul de retencions de l'Agència Tributària",
-    rules: (d) => `Regles del ${SALARY_RULES_YEAR}: algoritme de retenció de l'AEAT i Ordre PJC/297/2026 de cotització, revisats el ${d}.`,
+    rules: (d) => `Regles del ${SALARY_RULES_YEAR}: algoritme de retenció de l'AEAT i Ordre PJC/297/2026 de cotització, revisats ${caEl(d)}.`,
     notCovered: "Navarra i el País Basc no hi són: tenen taules de retenció pròpies.",
   },
   es: {

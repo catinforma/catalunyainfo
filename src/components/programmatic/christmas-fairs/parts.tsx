@@ -10,6 +10,7 @@ import { agendaActivityUrl, fairsHubPath, townPath, type FairsLocale } from "@/l
 import type { DatedFair } from "@/lib/programmatic/christmas-fairs/today";
 import type { Fair, PendingMarket } from "@/lib/programmatic/christmas-fairs/types";
 import { municipality } from "@/lib/programmatic/weekend/data";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /** Shared, server-rendered pieces of the Christmas fair pages. Nothing here reads the clock. */
 
@@ -215,7 +216,7 @@ export function PendingList({ markets, locale }: { markets: readonly PendingMark
           <a href={p.url} rel="noopener nofollow" target="_blank">
             {p.publisher}
           </a>
-          {locale === "en" ? `, checked ${fullDate(p.readOn, locale)}.` : locale === "es" ? `, revisado el ${fullDate(p.readOn, locale)}.` : `, revisat el ${fullDate(p.readOn, locale)}.`}
+          {locale === "en" ? `, checked ${fullDate(p.readOn, locale)}.` : locale === "es" ? `, revisado el ${fullDate(p.readOn, locale)}.` : `, revisat ${caEl(fullDate(p.readOn, locale))}.`}
         </li>
       ))}
     </ul>

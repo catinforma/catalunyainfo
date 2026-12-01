@@ -19,6 +19,7 @@ import type { WeekendWindow } from "@/lib/content/weekend/agenda";
 import { WEEKDAY_NAMES, holidayOn, addDays, shortDate } from "@/lib/content/holidays/calendar";
 import { weekendRange } from "@/lib/content/live-title";
 import { MIN_EVENTS, type WeekendLocale, type ZoneDef } from "./zones";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 export const TITLE_LIMIT = 60;
 export const DESCRIPTION_LIMIT = 155;
@@ -245,7 +246,7 @@ export function correctionNote(fair: { corrected?: { start: string; end: string;
 export function attribution(locale: WeekendLocale, dates: { agenda: string; fairs: string }): string {
   return locale === "es"
     ? `Fuentes: Generalitat de Catalunya. Departament de Cultura (Agenda Cultural de Catalunya, leída cada hora; su fecha de actualización figura arriba, junto a la agenda) y Generalitat de Catalunya. Departament d'Empresa i Treball (calendario de ferias, actualizado el ${dates.fairs}). CatalunyaInfo filtra los datos por zona y no los modifica, salvo cuando la web oficial del organizador da otras fechas para una feria: entonces mostramos las del organizador y lo indicamos en esa feria. La Generalitat no participa en esta página.`
-    : `Fonts: Generalitat de Catalunya. Departament de Cultura (Agenda Cultural de Catalunya, llegida cada hora; la seva data d'actualització figura més amunt, amb l'agenda) i Generalitat de Catalunya. Departament d'Empresa i Treball (calendari de fires, actualitzat el ${dates.fairs}). CatalunyaInfo filtra les dades per zona i no les modifica, tret de quan el web oficial de l'organitzador dona unes altres dates per a una fira: aleshores mostrem les de l'organitzador i ho indiquem en aquella fira. La Generalitat no participa en aquesta pàgina.`;
+    : `Fonts: Generalitat de Catalunya. Departament de Cultura (Agenda Cultural de Catalunya, llegida cada hora; la seva data d'actualització figura més amunt, amb l'agenda) i Generalitat de Catalunya. Departament d'Empresa i Treball (calendari de fires, actualitzat ${caEl(dates.fairs)}). CatalunyaInfo filtra les dades per zona i no les modifica, tret de quan el web oficial de l'organitzador dona unes altres dates per a una fira: aleshores mostrem les de l'organitzador i ho indiquem en aquella fira. La Generalitat no participa en aquesta pàgina.`;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -318,7 +319,7 @@ export function sectionTitles(locale: WeekendLocale): SectionTitles {
         cataloniaPage: "Què fer aquest cap de setmana a tot Catalunya",
         hubZones: "Què fer aquest cap de setmana, per zones",
         noFairs: "Cap fira del calendari oficial no coincideix amb aquest cap de setmana aquí.",
-        noFairsAfter: (readOn) => `El calendari de fires que vam llegir el ${readOn} no té més fires després d'aquesta data. La Generalitat publica el de l'any següent al seu portal de dades obertes.`,
+        noFairsAfter: (readOn) => `El calendari de fires que vam llegir ${caEl(readOn)} no té més fires després d'aquesta data. La Generalitat publica el de l'any següent al seu portal de dades obertes.`,
         fairsNote: "Hi ha fires per a professionals i fires mercat per a tothom: comprova al web de l'organitzador si és oberta al públic.",
         stationsIn: "estacions aquí",
         noStations: "La llista oficial de línies de Rodalies de Catalunya no té cap estació en aquesta zona.",

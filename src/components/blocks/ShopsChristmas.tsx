@@ -2,7 +2,7 @@ import { CHRISTMAS_SHOPS_CHECKED, compactDays } from "@/lib/content/batch02/shop
 import { RESOLUTION_COUNCILS, christmasTownRows, townLabel } from "@/lib/content/batch02/shops-christmas-towns";
 import { LabelList, type ShopRow } from "@/lib/content/packed-rows";
 import type { Locale } from "@/lib/i18n/config";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 
 import { LocalHolidaysFilter } from "./LocalHolidaysFilter";
 import { ShopRows } from "./PlaceRows";
@@ -44,7 +44,7 @@ const COPY: Record<
     colDays: "Poden obrir (29 nov. – 31 des.)",
     notOn: "no:",
     note: (listed, checked) =>
-      `Resolució EMT/4342/2025 (DOGC 27.11.2025): els ${listed} ajuntaments que hi consten amb els seus dies i, per a la resta, els dies per defecte que fixa la mateixa resolució. Consultada el ${checked}.`,
+      `Resolució EMT/4342/2025 (DOGC 27.11.2025): els ${listed} ajuntaments que hi consten amb els seus dies i, per a la resta, els dies per defecte que fixa la mateixa resolució. Consultada ${caEl(checked)}.`,
   },
   es: {
     summary: (n) => `Los ${n} municipios de Cataluña, con los domingos y festivos del 29 de noviembre al 31 de diciembre de 2026 en que pueden abrir las tiendas con horario general. El 25 y el 26 de diciembre no puede abrir ninguna.`,

@@ -19,6 +19,7 @@ import {
   type B2Key,
   type B2Source,
 } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Gran Recapte d'Aliments 2026: Catalonia's food-bank collection, on
@@ -353,7 +354,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
       callout(
         "info",
         "Com tractem les dades",
-        `Tot el que hi ha en aquesta pàgina surt de la web del Gran Recapte (granrecapte.org), de l'Associació Catalana de Bancs dels Aliments i de les webs dels quatre Bancs dels Aliments, consultades el ${firstRead} i de nou el ${asOf}, després de la campanya. L'organització no ha publicat cap data límit per inscriure's al voluntariat ni cap horari de recollida comú a totes les botigues, i per això no n'hi posem. Quan publiqui els resultats del 2026, els afegirem.`,
+        `Tot el que hi ha en aquesta pàgina surt de la web del Gran Recapte (granrecapte.org), de l'Associació Catalana de Bancs dels Aliments i de les webs dels quatre Bancs dels Aliments, consultades ${caEl(firstRead)} i de nou el ${asOf}, després de la campanya. L'organització no ha publicat cap data límit per inscriure's al voluntariat ni cap horari de recollida comú a totes les botigues, i per això no n'hi posem. Quan publiqui els resultats del 2026, els afegirem.`,
       ),
       ...h2(
         "Quan és el Gran Recapte 2026?",
@@ -407,7 +408,7 @@ export function buildGranRecapteBody(locale: Locale): Block[] {
       ),
       ...h2(
         "Resultats del Gran Recapte 2025",
-        `Segons ${link(GR_URLS.transparency.ca, "la pàgina de transparència del Gran Recapte")}, consultada el ${asOf}, l'edició del 2025 va recollir l'equivalent a més de 5,2 milions d'euros, entre aliments i donatius en diners, i hi van participar 17.500 persones voluntàries. Els resultats del 2026 encara no s'han publicat: el ${asOf}, ni la pàgina de transparència ni la de l'Associació Catalana de Bancs dels Aliments en donaven cap xifra. Els afegirem aquí quan l'organització els publiqui.`,
+        `Segons ${link(GR_URLS.transparency.ca, "la pàgina de transparència del Gran Recapte")}, consultada ${caEl(asOf)}, l'edició del 2025 va recollir l'equivalent a més de 5,2 milions d'euros, entre aliments i donatius en diners, i hi van participar 17.500 persones voluntàries. Els resultats del 2026 encara no s'han publicat: el ${asOf}, ni la pàgina de transparència ni la de l'Associació Catalana de Bancs dels Aliments en donaven cap xifra. Els afegirem aquí quan l'organització els publiqui.`,
       ),
       faq([
         { question: "Quan és el Gran Recapte 2026?", answer: `${daysYear.charAt(0).toUpperCase() + daysYear.slice(1)}, als supermercats col·laboradors de tot Catalunya.` },

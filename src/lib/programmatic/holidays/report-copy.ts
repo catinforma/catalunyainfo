@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
 
 import type { DateLocale } from "./format";
-import { caDayArticle, capitalize, dayMonth, weekdayDayMonth } from "./format";
+import { caDayArticle, caEl, capitalize, dayMonth, weekdayDayMonth } from "./format";
 import { ROUTE } from "./paths";
 import { cataloniaPopulation, whitMonday, type NextYearReport, type ThisYearReport } from "./report";
 
@@ -196,7 +196,7 @@ export const REPORT_COPY: Record<DateLocale, ReportCopy> = {
       "Les xifres es recalculen soles a cada actualització de les dades; res no està escrit a mà.",
     ],
     etQuote: "Estatut dels Treballadors, art. 37.2: «Las fiestas laborales, que tendrán carácter retribuido y no recuperable, no podrán exceder de catorce al año, de las cuales dos serán locales.»",
-    readOn: (d) => `Dades llegides el ${d}.`,
+    readOn: (d) => `Dades llegides ${caEl(d)}.`,
     hubLink: "Les dades: quins festius locals es repeteixen més i on (amb CSV)",
   },
   es: {

@@ -14,6 +14,7 @@ import type { StrikeDay2326Key } from "./strike-days-2326n";
 import { SPAIN_NOT_HAPPENING, SPAIN_OPEN_STRIKES, SPAIN_STRIKES, SPAIN_URLS, STRIKES_SPAIN_AS_OF, STRIKES_SPAIN_VERIFIED } from "./strikes-spain-data";
 import type { L, SpainStrike } from "./strikes-spain-model";
 import { fillChecked, spainDays, strikesOn } from "./strikes-spain";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "¿Hay huelga el jueves 19 / el viernes 20 de noviembre?" (17 Nov 2026), two
@@ -407,7 +408,7 @@ const COPY: Record<Locale, Copy> = {
             "continua la vaga de metges del Sindicato Médicos Unidos a la sanitat pública de tot Espanya, amb les urgències garantides i manifestacions a les 18.00 h en una vintena de ciutats, també Barcelona, i continua la de la neteja a Biscaia (ELA). A Biscaia també hi ha vaga a les residències i els centres de dia per a gent gran (LAB i ELA). A Madrid continua la vaga indefinida de l'ensenyament públic. No hi ha vaga de trens: el sindicat SCF va desconvocar la d'Adif, i Renfe no hi estava convocada. No és una vaga general.";
           if (phase === "after") return "**El dijous 19 de novembre de 2026 hi va haver vaga a la sanitat pública (metges de l'SMU, amb manifestacions a les 18.00 h) i, a Biscaia, a la neteja i a les residències de gent gran;** no va ser una vaga general ni de trens: l'SCF va desconvocar la d'Adif. Més avall, qui va convocar cadascuna i els seus serveis mínims.";
           if (phase === "today") return `**Avui, dijous 19 de novembre, hi ha vaga, però no general:** ${what}`;
-          if (phase === "eve") return `**Demà, dijous 19 de novembre, hi ha vaga, però no general:** ${what} Fonts revisades el ${checked}.`;
+          if (phase === "eve") return `**Demà, dijous 19 de novembre, hi ha vaga, però no general:** ${what} Fonts revisades ${caEl(checked)}.`;
           return `**Sí: el dijous 19 de novembre de 2026 hi ha vaga, però no general:** ${what}`;
         },
         firstQuestion: { eve: "Hi ha vaga demà, dijous 19 de novembre de 2026?", today: "Hi ha vaga avui, dijous 19 de novembre de 2026?" },
@@ -441,7 +442,7 @@ const COPY: Record<Locale, Copy> = {
             "vaga d'estudiants a tot Espanya (Sindicato de Estudiantes, tota la jornada lectiva, des de 3r d'ESO, amb mobilitzacions a les 12 h; no és una vaga laboral), i continuen la vaga de metges del Sindicato Médicos Unidos a la sanitat pública, amb les urgències garantides, i la de la neteja a Biscaia (ELA). A Guipúscoa hi ha vaga a les residències privades de gent gran (ELA). A Madrid, l'ensenyament públic continua en vaga indefinida i CSIF hi convoca aturades de 9.00 a 11.00 i de 17.00 a 19.00 h. No hi ha vaga general ni de trens.";
           if (phase === "after") return "**El divendres 20 de novembre de 2026 hi va haver vaga d'estudiants a tot Espanya,** va continuar la de metges del Sindicato Médicos Unidos i la de la neteja a Biscaia, hi va haver vaga a les residències privades de gent gran de Guipúscoa, i a Madrid hi va haver aturades a l'ensenyament públic. No va ser una vaga general.";
           if (phase === "today") return `**Avui, divendres 20 de novembre, hi ha** ${what}`;
-          if (phase === "eve") return `**Demà, divendres 20 de novembre, hi ha** ${what} Fonts revisades el ${checked}.`;
+          if (phase === "eve") return `**Demà, divendres 20 de novembre, hi ha** ${what} Fonts revisades ${caEl(checked)}.`;
           return `**Sí: el divendres 20 de novembre de 2026 hi ha** ${what}`;
         },
         firstQuestion: { eve: "Hi ha vaga demà, divendres 20 de novembre de 2026?", today: "Hi ha vaga avui, divendres 20 de novembre de 2026?" },

@@ -19,6 +19,7 @@ import { fairShortName, townName } from "./copy";
 import { capitalize, fullDate, rangeText, untilDate, onDate } from "./format";
 import type { FairsLocale } from "./paths";
 import type { Fair } from "./types";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /** Same stripping as the JSON-LD's: links to their text, no emphasis marks. */
 export function plain(text: string): string {
@@ -73,7 +74,7 @@ const COPY = {
     sourceLead: "Font i data de lectura",
     calendar: "calendari oficial de fires de la Generalitat (Departament d'Empresa i Treball)",
     agenda: "Agenda Cultural de Catalunya",
-    readOn: (d: string) => `llegit el ${d}`,
+    readOn: (d: string) => `llegit ${caEl(d)}`,
     faqHeading: "Preguntes freqüents",
     hubHeading: "Les principals fires de Nadal, d'un cop d'ull",
     hubCols: { fair: "Fira", dates: "Dates", hours: "Horari", place: "Lloc" },
@@ -406,7 +407,7 @@ export function hubFaq(
     if (locale === "ca") {
       out.push({
         question: `Quantes fires de Nadal hi ha a Catalunya el ${SEASON_YEAR}?`,
-        answer: `Hi ha ${n} fires i mercats de Nadal a ${townCount} municipis de Catalunya, segons el calendari oficial de fires de la Generalitat i els webs dels ajuntaments (revisat el ${fullDate(checked, "ca")}).${k > 0 ? ` En ${k} d'aquestes l'organitzador encara no ha confirmat l'edició del 2026: les dates són les del calendari oficial.` : ""} La primera en començar és ${listName(first, "ca")} (${fairTown(first)}, ${onDate(first.start, "ca")}); la que acaba més tard és ${listName(last, "ca")} (${fairTown(last)}, fins ${untilDate(last.end, "ca")}).`,
+        answer: `Hi ha ${n} fires i mercats de Nadal a ${townCount} municipis de Catalunya, segons el calendari oficial de fires de la Generalitat i els webs dels ajuntaments (revisat ${caEl(fullDate(checked, "ca"))}).${k > 0 ? ` En ${k} d'aquestes l'organitzador encara no ha confirmat l'edició del 2026: les dates són les del calendari oficial.` : ""} La primera en començar és ${listName(first, "ca")} (${fairTown(first)}, ${onDate(first.start, "ca")}); la que acaba més tard és ${listName(last, "ca")} (${fairTown(last)}, fins ${untilDate(last.end, "ca")}).`,
       });
     } else if (locale === "es") {
       out.push({

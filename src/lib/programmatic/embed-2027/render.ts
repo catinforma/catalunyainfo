@@ -1,6 +1,6 @@
 import { councilApproved2027, isAran, NEXT, NEXT_YEAR, nextYearFor, SNAPSHOT, YEAR, yearRows, type HolidayRow } from "@/lib/programmatic/holidays/data";
 import { councilLabel, councilSource } from "@/lib/programmatic/holidays/copy";
-import { dayMonth, dayMonthYear, weekdayName } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonth, dayMonthYear, weekdayName } from "@/lib/programmatic/holidays/format";
 import { caDe, joinList } from "@/lib/programmatic/holidays/names";
 import { bulletinLocal2027, cityReadOn, commonLocalDays, officialCalendar, type CityDayKind } from "@/lib/programmatic/spain-2027/cities";
 import { areaNameIntl, caOf, localNameIntl, localNoteIntl } from "@/lib/programmatic/spain-2027/city-copy-intl";
@@ -66,7 +66,7 @@ interface Model {
 }
 
 const W: Record<EmbedLocale, { date: string; holiday: string; scope: string; read: (d: string) => string }> = {
-  ca: { date: "Dia", holiday: "Festa", scope: "Àmbit", read: (d) => `Dades llegides el ${d} de les fonts oficials.` },
+  ca: { date: "Dia", holiday: "Festa", scope: "Àmbit", read: (d) => `Dades llegides ${caEl(d)} de les fonts oficials.` },
   es: { date: "Día", holiday: "Fiesta", scope: "Ámbito", read: (d) => `Datos leídos el ${d} de las fuentes oficiales.` },
   en: { date: "Day", holiday: "Holiday", scope: "Where", read: (d) => `Data read on ${d} from the official sources.` },
 };

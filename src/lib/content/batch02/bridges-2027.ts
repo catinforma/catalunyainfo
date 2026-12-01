@@ -11,7 +11,7 @@ import { NEXT_YEAR, SNAPSHOT, aranSwap, councilApproved2027, nextYearFor, region
 import { hasEnglishPage } from "@/lib/programmatic/holidays/english";
 import { leavePath } from "@/lib/programmatic/leave-2027/copy";
 import { enName } from "@/lib/programmatic/holidays/english-copy";
-import { caDayArticle, dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caDayArticle, caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { joinList } from "@/lib/programmatic/holidays/names";
 import { datePath, hubPath, isDatePage, municipalityPath } from "@/lib/programmatic/holidays/paths";
 import type { SnapshotMunicipality, SourceRef } from "@/lib/programmatic/holidays/types";
@@ -518,7 +518,7 @@ function townTable(locale: Locale): Block {
   const read = reads.length ? dayMonthYear(reads.at(-1)!, locale) : "";
   const note = council
     ? L(locale, {
-        ca: `Font: el web, la seu electrònica o l'acta de cada ajuntament, consultats el ${read}. Ponts calculats per a una setmana de dilluns a divendres, amb els festius de tot Catalunya.`,
+        ca: `Font: el web, la seu electrònica o l'acta de cada ajuntament, consultats ${caEl(read)}. Ponts calculats per a una setmana de dilluns a divendres, amb els festius de tot Catalunya.`,
         es: `Fuente: la web, la sede electrónica o el acta de cada ayuntamiento, consultados el ${read}. Puentes calculados para una semana de lunes a viernes, con los festivos de toda Cataluña.`,
         en: `Source: each council's website, e-office or minutes, read on ${read}. Long weekends calculated for a Monday-to-Friday week, with the Catalonia-wide holidays.`,
       })
@@ -718,7 +718,7 @@ export function buildBridgesBody(locale: Locale): Block[] {
     const termDays = x.inTerm.length > 0 ? dayList(x.inTerm.map((t) => t.iso), locale, true) : "";
     schoolParas.push(
       L(locale, {
-        ca: `El curs ${x.next.label} comença el ${dayDate(x.next.start, "ca", false)} i les vacances de Nadal, el ${dayDate(x.next.christmas[0], "ca", false)}.${termDays ? ` Si hi ha classe els dies de pont que cauen en període lectiu, ${termDays}, depèn de cada escola` : " Els dies sense classe dins del curs depenen de cada escola"}: cada centre fixa quatre dies de lliure disposició per curs, i el consell escolar municipal proposa quins convindria que fessin totes les escoles del municipi. Varien d'una escola i d'un municipi a l'altre, així que cal preguntar-ho a l'escola o a l'ajuntament. Tot el curs, al ${school}.`,
+        ca: `El curs ${x.next.label} comença ${caEl(dayDate(x.next.start, "ca", false))} i les vacances de Nadal, el ${dayDate(x.next.christmas[0], "ca", false)}.${termDays ? ` Si hi ha classe els dies de pont que cauen en període lectiu, ${termDays}, depèn de cada escola` : " Els dies sense classe dins del curs depenen de cada escola"}: cada centre fixa quatre dies de lliure disposició per curs, i el consell escolar municipal proposa quins convindria que fessin totes les escoles del municipi. Varien d'una escola i d'un municipi a l'altre, així que cal preguntar-ho a l'escola o a l'ajuntament. Tot el curs, al ${school}.`,
         es: `El curso ${x.next.label} empieza el ${dayDate(x.next.start, "es", false)} y las vacaciones de Navidad, el ${dayDate(x.next.christmas[0], "es", false)}.${termDays ? ` Si hay clase los días de puente que caen en periodo lectivo, ${termDays}, depende de cada colegio` : " Los días sin clase dentro del curso dependen de cada colegio"}: cada centro fija cuatro días de libre disposición por curso, y el consejo escolar municipal propone cuáles convendría que hicieran todos los colegios del municipio. Varían de un colegio y de un municipio a otro, así que hay que preguntarlo en el colegio o en el ayuntamiento. Todo el curso, en el ${school}.`,
         en: `The ${x.next.label} school year starts on ${dayDate(x.next.start, "en", false)} and its Christmas holidays on ${dayDate(x.next.christmas[0], "en", false)}.${termDays ? ` Whether there is school on the bridge days that fall in term, ${termDays}, depends on each school` : " Days off within the year depend on each school"}: every school sets four free-choice days a year, and the town's school council suggests days all its schools should share. They vary from school to school and town to town, so ask the school or the town council. The whole year is in the ${school}.`,
       }),

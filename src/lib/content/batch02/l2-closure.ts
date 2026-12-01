@@ -19,6 +19,7 @@ import {
   type B2Source,
 } from "./shared";
 import { STRIKE_11N_DATE } from "./strike-11n";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Metro L2 closed between La Pau and Gorg for works: a utility page for the
@@ -450,7 +451,7 @@ function stopsTable(locale: Locale): Block {
     }[locale],
     rows,
     {
-      ca: `Parades i números de l'avís de TMB, llegit el ${dateYear(L2_CLOSURE_AS_OF, "ca")}. En cada sentit el bus para en una parada diferent.`,
+      ca: `Parades i números de l'avís de TMB, llegit ${caEl(dateYear(L2_CLOSURE_AS_OF, "ca"))}. En cada sentit el bus para en una parada diferent.`,
       es: `Paradas y números del aviso de TMB, leído el ${dateYear(L2_CLOSURE_AS_OF, "es")}. En cada sentido el bus para en una parada distinta.`,
       en: `Stops and numbers from TMB's notice, read on ${dateYear(L2_CLOSURE_AS_OF, "en")}. The bus uses a different stop in each direction.`,
     }[locale],

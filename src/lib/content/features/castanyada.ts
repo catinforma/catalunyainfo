@@ -11,6 +11,7 @@ import {
   table,
   type FeatureArticle,
 } from "./shared";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Article 6 — the Castanyada.
@@ -71,7 +72,7 @@ function ca(): Block[] {
     ]),
     ...h2(
       "Castanyada 2026: què hi va haver, dia a dia",
-      `Aquests van ser els actes del 2026 amb la data publicada per l'organitzador o a l'agenda cultural oficial de la Generalitat, comprovats el ${CHECKED.ca}. Per al 2027 no hi posem cap acte fins que l'organitzador en publiqui la data.`,
+      `Aquests van ser els actes del 2026 amb la data publicada per l'organitzador o a l'agenda cultural oficial de la Generalitat, comprovats ${caEl(CHECKED.ca)}. Per al 2027 no hi posem cap acte fins que l'organitzador en publiqui la data.`,
     ),
     table(
       "Actes de la Castanyada i de tardor del 2026 (ja fets)",

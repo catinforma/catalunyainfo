@@ -6,7 +6,7 @@
  */
 
 import type { Locale } from "@/lib/i18n/config";
-import { dayMonth, dayMonthYear, weekdayName } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonth, dayMonthYear, weekdayName } from "@/lib/programmatic/holidays/format";
 
 import { officialUrl } from "./official";
 import { linePath } from "./paths";
@@ -293,7 +293,7 @@ export function attribution(locale: Locale): string {
   const dataset = link("Horarios cercanías", s.dataset);
   const licence = link(s.licence, s.licenceUrl);
   if (locale === "ca")
-    return `Origen de les dades: Renfe Operadora (${dataset}, GTFS, llicència ${licence}; fitxer actualitzat el ${updatedText(locale)}). Resum calculat per CatalunyaInfo; Renfe no participa en aquesta pàgina ni la patrocina.`;
+    return `Origen de les dades: Renfe Operadora (${dataset}, GTFS, llicència ${licence}; fitxer actualitzat ${caEl(updatedText(locale))}). Resum calculat per CatalunyaInfo; Renfe no participa en aquesta pàgina ni la patrocina.`;
   if (locale === "es")
     return `Origen de los datos: Renfe Operadora (${dataset}, GTFS, licencia ${licence}; fichero actualizado el ${updatedText(locale)}). Resumen calculado por CatalunyaInfo; Renfe no participa en esta página ni la patrocina.`;
   return `Data origin: Renfe Operadora (${dataset}, GTFS, licence ${licence}; file updated ${updatedText(locale)}). Summary worked out by CatalunyaInfo; Renfe does not take part in or sponsor this page.`;

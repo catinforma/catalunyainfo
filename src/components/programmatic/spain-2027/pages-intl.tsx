@@ -13,7 +13,7 @@ import { REGIONS } from "@/lib/programmatic/holidays/boe-2027";
 import { municipalities } from "@/lib/programmatic/holidays/data";
 import { englishTownBySlug } from "@/lib/programmatic/holidays/english";
 import { enName } from "@/lib/programmatic/holidays/english-copy";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { GUIDES } from "@/lib/programmatic/holidays/links";
 import { caStart } from "@/lib/programmatic/holidays/names";
 import { hubPath, municipalityPath } from "@/lib/programmatic/holidays/paths";
@@ -130,7 +130,7 @@ export function SourceList({ items, locale, title }: { items: (OfficialText | nu
       </h2>
       <p className="mt-1 text-xs text-[var(--color-muted)]">
         <time dateTime={SOURCES_READ_ON}>
-          {tr(locale, `Consultades el ${dayMonthYear(SOURCES_READ_ON, "ca")} als butlletins oficials.`, `Read in the official bulletins on ${dayMonthYear(SOURCES_READ_ON, "en")}.`)}
+          {tr(locale, `Consultades ${caEl(dayMonthYear(SOURCES_READ_ON, "ca"))} als butlletins oficials.`, `Read in the official bulletins on ${dayMonthYear(SOURCES_READ_ON, "en")}.`)}
         </time>
       </p>
       <ol className="ci-sources mt-3">

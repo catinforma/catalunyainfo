@@ -16,7 +16,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 import { getMessages } from "@/lib/i18n";
 import { hubCrumb } from "@/lib/programmatic/calculators/hub";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { TABLE_SALARIES, money, netSalaryEditions, netSalaryPath, percent, type NetLocale } from "@/lib/programmatic/net-salary/copy";
 import { DEFAULT_INPUT, calculateNetSalary, scale, type SalaryResult } from "@/lib/programmatic/net-salary/engine";
 import { REGIONS, regionById } from "@/lib/programmatic/net-salary/regions";
@@ -308,13 +308,13 @@ export function NetSalaryRoute({ locale }: { locale: NetLocale }) {
 
   const sourcesLead = L(locale, {
     es: `Fuentes oficiales, leídas el ${asOf}. Comprobación: el ${validated} enviamos ${AEAT_VALIDATION.cases} casos distintos (sueldos de 12.000 a 350.000 €, las tres situaciones familiares, hijos, edad, discapacidad, contratos temporales, Ceuta, Melilla y La Palma, movilidad, hipoteca) al servicio de cálculo de retenciones de la Agencia Tributaria: el tipo y el importe de la retención coinciden en todos.`,
-    ca: `Fonts oficials, llegides el ${asOf}. Comprovació: el ${validated} vam enviar ${AEAT_VALIDATION.cases} casos diferents (sous de 12.000 a 350.000 €, les tres situacions familiars, fills, edat, discapacitat, contractes temporals, Ceuta, Melilla i La Palma, mobilitat, hipoteca) al servei de càlcul de retencions de l'Agència Tributària: el tipus i l'import de la retenció coincideixen en tots.`,
+    ca: `Fonts oficials, llegides ${caEl(asOf)}. Comprovació: el ${validated} vam enviar ${AEAT_VALIDATION.cases} casos diferents (sous de 12.000 a 350.000 €, les tres situacions familiars, fills, edat, discapacitat, contractes temporals, Ceuta, Melilla i La Palma, mobilitat, hipoteca) al servei de càlcul de retencions de l'Agència Tributària: el tipus i l'import de la retenció coincideixen en tots.`,
     en: `Official sources, read on ${asOf}. Check: on ${validated} we sent ${AEAT_VALIDATION.cases} different cases (salaries from €12,000 to €350,000, all three family situations, children, age, disability, fixed-term contracts, Ceuta, Melilla and La Palma, mobility, mortgage) to the Tax Agency's withholding calculation service: the rate and the amount withheld match in every one.`,
   });
   const sourceList = [SOURCES.algorithm, SOURCES.algorithmJanuary, SOURCES.contributions, SOURCES.laPalma, SOURCES.lirpfDa61, SOURCES.rdl5, REGIONAL_SOURCES.catalonia, REGIONAL_SOURCES.madrid];
   const sourceNote = L(locale, {
     es: `La Agencia Tributaria publicó en ${Y} dos versiones del algoritmo: la del 10 de septiembre solo añade la isla de La Palma (Real Decreto-ley 23/2026). Para el resto de España las cifras son las mismas todo el año.`,
-    ca: `L'Agència Tributària va publicar el ${Y} dues versions de l'algoritme: la del 10 de setembre només hi afegeix l'illa de La Palma (Reial decret llei 23/2026). Per a la resta d'Espanya les xifres són les mateixes tot l'any.`,
+    ca: `L'Agència Tributària va publicar ${caEl(Y)} dues versions de l'algoritme: la del 10 de setembre només hi afegeix l'illa de La Palma (Reial decret llei 23/2026). Per a la resta d'Espanya les xifres són les mateixes tot l'any.`,
     en: `The Tax Agency published two versions of the ${Y} algorithm: the 10 September one only adds the island of La Palma (Royal Decree-law 23/2026). For the rest of Spain the figures are the same all year.`,
   });
   const limits = L(locale, {

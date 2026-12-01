@@ -74,6 +74,17 @@ export function caDayArticle(iso: string): string {
   return day === 1 || day === 11 ? "l'" : "el ";
 }
 
+/**
+ * The Catalan article before a date (or number) already written out: "el 8 de desembre de 2026",
+ * "l'1 de desembre de 2026", "l'01/12/2026", "l'11/12/2026". Only a leading 1, 01 or 11 elides (not "1.500"); any other text gets "el "
+ * unchanged ("el dilluns 1 de juny", "el BOCM"). For Catalan copy only: Spanish keeps "el 1 de".
+ */
+export function caEl(text: string | number): string {
+  const s = String(text);
+  // "1.500" is "mil cinc-cents" (no elision); "11.000" is "onze mil" (elides).
+  return /^(0?1|11)(?!\d)/.test(s) && !/^1\.\d{3}/.test(s) ? `l'${s}` : `el ${s}`;
+}
+
 export function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

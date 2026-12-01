@@ -43,7 +43,8 @@ def scan(root):
                 if not name.endswith(EXT):
                     continue
                 path = os.path.join(base, name)
-                if os.path.abspath(path) == SELF or name == "date_guards.py":
+                # Its own unit test holds fixture guards (FAIRS_REREAD_BY...) that are not real.
+                if os.path.abspath(path) == SELF or name in ("date_guards.py", "test_date_guards.py"):
                     continue
                 rel = os.path.relpath(path, root)
                 try:

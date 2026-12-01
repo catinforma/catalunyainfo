@@ -15,7 +15,7 @@ import { getMessages } from "@/lib/i18n";
 import { BOE_2026 } from "@/lib/programmatic/holidays/boe-2026";
 import { REGIONS, type Region } from "@/lib/programmatic/holidays/boe-2027";
 import { GUIDES } from "@/lib/programmatic/holidays/links";
-import { dayMonth, dayMonthYear, longDate, type DateLocale } from "@/lib/programmatic/holidays/format";
+import { caEl, type DateLocale, dayMonth, dayMonthYear, longDate } from "@/lib/programmatic/holidays/format";
 import { datePath, hubPath, isDatePage } from "@/lib/programmatic/holidays/paths";
 import { dateQuestion } from "@/lib/programmatic/holidays/question";
 import { names } from "@/lib/programmatic/spain-2027/communities";
@@ -161,7 +161,7 @@ const UI = {
     towns: "Festius a Catalunya, municipi per municipi",
     bridges: `${BRIDGES_INTL.ca.breadcrumb} a Espanya`,
     sources: "Fonts oficials",
-    read: (date: string) => `Llegides el ${date} als butlletins oficials.`,
+    read: (date: string) => `Llegides ${caEl(date)} als butlletins oficials.`,
     spain: "Espanya",
   },
   es: {

@@ -19,7 +19,7 @@ import {
 } from "./data";
 import { LOCAL_DATE_PAGES } from "./dates";
 import { GUIDES } from "./links";
-import { caDayArticle, dayMonth, dayMonthYear, dayPair, weekdayDayMonth, weekdayName, type DateLocale } from "./format";
+import { caDayArticle, caEl, type DateLocale, dayMonth, dayMonthYear, dayPair, weekdayDayMonth, weekdayName } from "./format";
 import { caA, caComarca, caDe, caStart, esName, joinList } from "./names";
 import { datePath, type MuniLocale } from "./paths";
 import { dateQuestion } from "./question";
@@ -122,7 +122,7 @@ export interface CouncilSource {
 export function councilSource(c: CouncilApproved, locale: DateLocale): CouncilSource {
   const read = dayMonthYear(c.readOn, locale);
   const words = {
-    ca: { lead: "Font:", read: `Consultada el ${read}.` },
+    ca: { lead: "Font:", read: `Consultada ${caEl(read)}.` },
     es: { lead: "Fuente:", read: `Consultada el ${read}.` },
     en: { lead: "Source:", read: `Read on ${read}.` },
   }[locale];

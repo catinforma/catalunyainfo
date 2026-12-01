@@ -11,7 +11,7 @@ import type { Town2027Line } from "@/lib/programmatic/holidays/first-screen";
 import { DATE_PAGES, datePath, holidayDataDate } from "@/lib/programmatic/holidays/paths";
 import { dateQuestion } from "@/lib/programmatic/holidays/question";
 import { SNAPSHOT, type HolidayRow } from "@/lib/programmatic/holidays/data";
-import { dayMonth, dayMonthYear, weekdayName, type DateLocale } from "@/lib/programmatic/holidays/format";
+import { caEl, type DateLocale, dayMonth, dayMonthYear, weekdayName } from "@/lib/programmatic/holidays/format";
 import { HUB_FAQ_TITLE, hubFaq } from "@/lib/programmatic/holidays/hub-faq";
 import { GUIDES, OFFICIAL, withHolidayHub, type GuideKey } from "@/lib/programmatic/holidays/links";
 import { caA, caDe } from "@/lib/programmatic/holidays/names";
@@ -309,7 +309,7 @@ export function Sources({
   readOn?: string;
 }) {
   const read = dayMonthYear(readOn, locale);
-  const readLine = { ca: `Dades llegides el ${read} de les fonts oficials.`, es: `Datos leídos el ${read} de las fuentes oficiales.`, en: `Data read on ${read} from the official sources.` }[locale];
+  const readLine = { ca: `Dades llegides ${caEl(read)} de les fonts oficials.`, es: `Datos leídos el ${read} de las fuentes oficiales.`, en: `Data read on ${read} from the official sources.` }[locale];
   return (
     <section className="ci-measure mt-12" aria-labelledby="ci-hol-sources">
       <h2 id="ci-hol-sources" className="font-sans text-base font-semibold">

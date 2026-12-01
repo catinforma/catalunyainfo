@@ -8,6 +8,7 @@ import { christmasFairsThisWeekend } from "./christmas-weekend";
 import { SNAPSHOT, listedFairs } from "./data";
 import type { SnapshotFair } from "./types";
 import { zoneFilter, type ZoneDef } from "./zones";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * The "key facts" block and the short FAQ of the weekend pages (25 Nov 2026):
@@ -112,13 +113,13 @@ const COPY: Record<Locale, Copy> = {
     },
     a: {
       activities: (c, dates, at) =>
-        `L'agenda oficial llista ${c.all} activitats ${dates}: ${c.free} gratuïtes, ${c.family} amb nens, ${c.music} de música i ${c.exhibitions} exposicions. Les trobaràs dia a dia en aquesta pàgina, cadascuna amb el seu enllaç oficial. Llegit el ${at}.`,
+        `L'agenda oficial llista ${c.all} activitats ${dates}: ${c.free} gratuïtes, ${c.family} amb nens, ${c.music} de música i ${c.exhibitions} exposicions. Les trobaràs dia a dia en aquesta pàgina, cadascuna amb el seu enllaç oficial. Llegit ${caEl(at)}.`,
       fairs: (n, list, christmas, fairsRead) =>
-        `Sí: el calendari oficial de fires de la Generalitat (llegit el ${fairsRead}) n'hi té ${n}${list ? `: ${list}` : ""}.${christmas > 0 ? ` A més, hi ha fires de Nadal obertes a ${christmas} ${christmas === 1 ? "municipi" : "municipis"}.` : ""}`,
+        `Sí: el calendari oficial de fires de la Generalitat (llegit ${caEl(fairsRead)}) n'hi té ${n}${list ? `: ${list}` : ""}.${christmas > 0 ? ` A més, hi ha fires de Nadal obertes a ${christmas} ${christmas === 1 ? "municipi" : "municipis"}.` : ""}`,
       fairsNone: (christmas, fairsRead) =>
-        `El calendari oficial de fires de la Generalitat (llegit el ${fairsRead}) no en té cap per a aquestes dates.${christmas > 0 ? ` Sí que hi ha fires de Nadal obertes a ${christmas} ${christmas === 1 ? "municipi" : "municipis"}, llistades en aquesta pàgina.` : ""}`,
+        `El calendari oficial de fires de la Generalitat (llegit ${caEl(fairsRead)}) no en té cap per a aquestes dates.${christmas > 0 ? ` Sí que hi ha fires de Nadal obertes a ${christmas} ${christmas === 1 ? "municipi" : "municipis"}, llistades en aquesta pàgina.` : ""}`,
       sources: (sources, agendaRead, fairsRead, held) =>
-        `Activitats: ${sources}. Fires: calendari de fires de la Generalitat (Departament d'Empresa i Treball), llegit el ${fairsRead}. ${agendaRead ? (held ? `La darrera lectura de l'agenda és del ${agendaRead}: la font no respon ara i la pàgina en manté aquesta lectura, d'aquest mateix cap de setmana, mentre torna a provar-ho cada hora` : `L'agenda es va llegir el ${agendaRead} i la pàgina l'actualitza cada hora`) : "Ara no hem pogut llegir l'agenda oficial d'aquest cap de setmana"}; mai no mostrem la d'un altre cap de setmana. Els noms, els horaris i els preus són els de l'organisme que els publica.`,
+        `Activitats: ${sources}. Fires: calendari de fires de la Generalitat (Departament d'Empresa i Treball), llegit ${caEl(fairsRead)}. ${agendaRead ? (held ? `La darrera lectura de l'agenda és del ${agendaRead}: la font no respon ara i la pàgina en manté aquesta lectura, d'aquest mateix cap de setmana, mentre torna a provar-ho cada hora` : `L'agenda es va llegir ${caEl(agendaRead)} i la pàgina l'actualitza cada hora`) : "Ara no hem pogut llegir l'agenda oficial d'aquest cap de setmana"}; mai no mostrem la d'un altre cap de setmana. Els noms, els horaris i els preus són els de l'organisme que els publica.`,
     },
   },
   es: {

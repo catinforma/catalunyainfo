@@ -27,6 +27,7 @@ import { spainChristmasLine } from "@/lib/content/school-spain/body";
 import { SPAIN_SCHOOL_YEAR } from "@/lib/content/school-spain/logic";
 import { SCHOOL_SOURCE, SCHOOL_VERIFIED_AT, SCHOOL_YEARS, type SchoolYear } from "./calendar";
 import { bridgeDays, generalSchoolDays, schoolStretches, weekdayDay } from "./snippet";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "School calendar in Catalonia."
@@ -406,7 +407,7 @@ function christmasCallout(year: SchoolYear, locale: Locale): Block {
     // Navidad 2026") lands on community pages; this one hands it to the table.
     text: `${L(
       locale,
-      `Les vacances de Nadal comencen el **${day(from, locale)}** (l'últim dia de classe és el ${last}) i duren fins al **${day(to, locale)}**, tots dos inclosos. Es torna a classe el **${back}**. Font: [Ordre EDF/66/2026](${SCHOOL_SOURCE.url}), DOGC del 27 d'abril de 2026; llegida el ${read}.`,
+      `Les vacances de Nadal comencen el **${day(from, locale)}** (l'últim dia de classe és el ${last}) i duren fins al **${day(to, locale)}**, tots dos inclosos. Es torna a classe el **${back}**. Font: [Ordre EDF/66/2026](${SCHOOL_SOURCE.url}), DOGC del 27 d'abril de 2026; llegida ${caEl(read)}.`,
       `Las vacaciones de Navidad empiezan el **${day(from, locale)}** (el último día de clase es el ${last}) y duran hasta el **${day(to, locale)}**, ambos incluidos. Se vuelve a clase el **${back}**. Fuente: [Ordre EDF/66/2026](${SCHOOL_SOURCE.url}), DOGC del 27 de abril de 2026; leída el ${read}.`,
       `The Christmas holidays start on **${day(from, locale)}** (the last day of class is ${last}) and last until **${day(to, locale)}**, both included. Classes restart on **${back}**. Source: [Order EDF/66/2026](${SCHOOL_SOURCE.url}), DOGC of 27 April 2026; read on ${read}.`,
     )}${year.label === SPAIN_SCHOOL_YEAR ? ` ${spainChristmasLine(locale)}` : ""}`,

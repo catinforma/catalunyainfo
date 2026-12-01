@@ -33,7 +33,7 @@
  */
 
 import { PATHS as TOOL_PATHS, SEASONAL, type ToolKey } from "@/lib/content/home-tools";
-import { addDays, capitalize, dayMonth, daysBetween, weekdayDayMonth } from "@/lib/programmatic/holidays/format";
+import { addDays, caEl, capitalize, dayMonth, daysBetween, weekdayDayMonth } from "@/lib/programmatic/holidays/format";
 import {
   formatRange,
   holidayDay,
@@ -275,7 +275,7 @@ export function buildChannelMessage(input: ChannelInput): ChannelMessage {
       }
     }
     if (date > input.strikesAsOf) {
-      warnings.push(`Vagues: llista revisada el ${dayMonth(input.strikesAsOf, "ca")}. Si saps d'algun canvi, no publiquis la línia de vagues.`);
+      warnings.push(`Vagues: llista revisada ${caEl(dayMonth(input.strikesAsOf, "ca"))}. Si saps d'algun canvi, no publiquis la línia de vagues.`);
     }
   }
 

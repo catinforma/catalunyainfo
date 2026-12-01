@@ -30,6 +30,7 @@ import {
 import { sourcesCheckedLine } from "./strike-citable";
 import { STRIKE_TOMORROW_ANCHOR, STRIKE_TOMORROW_ID } from "./strike-tomorrow-link";
 import { strikeNewsItem } from "./strike-news";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Vaga avui a Catalunya: què funciona" — one evergreen URL per language, one
@@ -1881,10 +1882,10 @@ type Copy = {
 const COPY: Record<Locale, Copy> = {
   ca: {
     leadNow: (items, date) => `**Vagues en curs a Catalunya el ${date}, segons les fonts oficials:** ${items}.`,
-    leadTomorrow: (day, items, checked) => `**Demà, ${day}, hi ha vaga** (fonts oficials revisades el ${checked}): ${items}.`,
+    leadTomorrow: (day, items, checked) => `**Demà, ${day}, hi ha vaga** (fonts oficials revisades ${caEl(checked)}): ${items}.`,
     leadNoneNow: (date) => `**El ${date} no hi havia cap vaga en curs a Catalunya a les fonts oficials.**`,
     leadNext: (items) => `**Properes vagues:** ${items}.`,
-    leadNone: (date) => `**No hi ha cap vaga anunciada que afecti Catalunya a les fonts oficials consultades el ${date}.** Quan se'n convoqui una, l'afegirem aquí amb els serveis mínims oficials.`,
+    leadNone: (date) => `**No hi ha cap vaga anunciada que afecti Catalunya a les fonts oficials consultades ${caEl(date)}.** Quan se'n convoqui una, l'afegirem aquí amb els serveis mínims oficials.`,
     pending: (refs) => `Els serveis mínims ${refs} encara no s'han publicat: es fixen per ordre o resolució pocs dies abans.`,
     cityTransport: (refs) =>
       refs.length === 0
@@ -1902,7 +1903,7 @@ const COPY: Record<Locale, Copy> = {
       schools: "Escoles i llars d'infants",
     },
     noStrike: "Cap vaga anunciada",
-    runsNote: (date) => `Consultat el ${date}. Els serveis mínims de cada vaga són a la seva secció, més avall.`,
+    runsNote: (date) => `Consultat ${caEl(date)}. Els serveis mínims de cada vaga són a la seva secció, més avall.`,
     keyFactsTitle: "Les vagues, d'un cop d'ull",
     today: `Si només vols saber què passa avui, [${TODAY_NAME.ca}](${todayPath("ca")}) diu en una sola pàgina si hi ha vaga, si és festiu i quins avisos té Rodalies.`,
     dataTitle: verifiedLine("ca", STRIKES_VERIFIED),
@@ -1961,7 +1962,7 @@ const COPY: Record<Locale, Copy> = {
     faqTodayNone: (date) => `Aquesta pàgina es va actualitzar el ${date} i en aquell moment no hi havia cap vaga anunciada que afectés Catalunya a les fonts oficials que seguim.`,
     faqMsQ: (when) => `Quins serveis mínims hi ha ${when}?`,
     daysHeading: (from, to) => `Dia a dia: hi ha vaga del ${from} al ${to}?`,
-    daysIntro: (checked) => `El que consta a les fonts oficials revisades el ${checked}, dia per dia. Si canvia res, ho actualitzem aquí.`,
+    daysIntro: (checked) => `El que consta a les fonts oficials revisades ${caEl(checked)}, dia per dia. Si canvia res, ho actualitzem aquí.`,
     dayToday: (day) => `Avui, ${day}`,
     dayTomorrow: (day) => `Demà, ${day}`,
     dayNoTransport: "no hi ha cap vaga general ni de transport convocada a Catalunya (ni a Rodalies i Renfe, ni al metro, als autobusos de TMB o a FGC)",
@@ -1969,7 +1970,7 @@ const COPY: Record<Locale, Copy> = {
     dayYes: (items) => `Sí que hi ha: ${items}.`,
     dayStrike: (items) => `hi ha vaga: ${items}.`,
     faqDayQ: (day) => `Hi ha vaga el ${day} a Catalunya?`,
-    faqDayChecked: (checked) => `Fonts oficials revisades el ${checked}.`,
+    faqDayChecked: (checked) => `Fonts oficials revisades ${caEl(checked)}.`,
     tomorrowHeading: STRIKE_TOMORROW_ANCHOR.ca,
     tomorrowId: STRIKE_TOMORROW_ID.ca,
     faqStatic: [

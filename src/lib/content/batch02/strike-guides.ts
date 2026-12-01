@@ -56,6 +56,7 @@ import {
   type Strike,
 } from "./strikes";
 import { addDays } from "@/lib/content/holidays/calendar";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * One guide per called strike that people search by name ("vaga renfe 10
@@ -287,10 +288,10 @@ const COMMON: Record<Locale, Common> = {
       const items = parts.map((p) => `${who[p.authority]} (${p.names})`);
       return items.length === 1 ? `els fixa ${items[0]}` : `els fixen ${andList(items, "ca")}`;
     },
-    msPending: (msShort, checked, sets) => `**${msShort}** (consultat el ${checked}): ${sets}, pocs dies abans de la vaga.`,
-    checkedNote: (checked) => `consultat el ${checked}`,
+    msPending: (msShort, checked, sets) => `**${msShort}** (consultat ${caEl(checked)}): ${sets}, pocs dies abans de la vaga.`,
+    checkedNote: (checked) => `consultat ${caEl(checked)}`,
     today: (day, note) => (note ? `**Avui, ${day}, és dia de vaga:** ${note}.` : `**Avui, ${day}, és dia de vaga.**`),
-    tomorrow: (day, checked, note) => `**Demà, ${day}, és dia de vaga** (fonts revisades el ${checked})${note ? `: ${note}` : ""}.`,
+    tomorrow: (day, checked, note) => `**Demà, ${day}, és dia de vaga** (fonts revisades ${caEl(checked)})${note ? `: ${note}` : ""}.`,
     past: (hub) => `Aquesta vaga ja ha passat: aquí tens què s'havia anunciat i els serveis mínims, tal com eren a les fonts oficials. Les vagues que vénen, a ${hub}.`,
     hubLabel: "la guia de vagues a Catalunya",
     data: (hub) =>

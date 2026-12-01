@@ -15,6 +15,7 @@ import { SOC_SOURCE, socCopy } from "@/lib/programmatic/employment/catalonia-soc
 import { CalcLayout, calcMetadata, type CalcMeta } from "./CalcLayout";
 import { UnemploymentCalculator, type UnemploymentInitial } from "./UnemploymentCalculator";
 import { CalculatorNextStep } from "@/components/programmatic/calculators/MoreCalculators";
+import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Calculadora del paro" (es primary, ca, en): duration (LGSS art. 269),
@@ -132,7 +133,7 @@ export function UnemploymentRoute({ locale }: { locale: CalcLocale }) {
       kids: ["Cap", "Un", "Dos o més"],
       amtNote: "Les mateixes xifres publica el SEPE a «Cuantías anuales». A temps parcial, el mínim i el màxim es redueixen en proporció a la jornada.",
       reformTitle: "Va canviar el percentatge amb la reforma del 2024?",
-      reform: `No. El Reial decret llei 2/2024 va reformar els subsidis (ara el 95 %, el 90 % i el 80 % de l'IPREM: ${m(SUBSIDY_MONTHLY[0])}, ${m(SUBSIDY_MONTHLY[1])} i ${m(SUBSIDY_MONTHLY[2])} al mes) i la compatibilitat amb una feina, però no la prestació contributiva: l'article 270.2 de la LGSS continua dient el 70 % durant els primers 180 dies i el 60 % a partir del dia 181 (text consolidat del BOE, actualitzat el ${lgssDate}). El 60 % des del dia 181 regeix des de l'1 de gener de 2023; abans era el 50 %.`,
+      reform: `No. El Reial decret llei 2/2024 va reformar els subsidis (ara el 95 %, el 90 % i el 80 % de l'IPREM: ${m(SUBSIDY_MONTHLY[0])}, ${m(SUBSIDY_MONTHLY[1])} i ${m(SUBSIDY_MONTHLY[2])} al mes) i la compatibilitat amb una feina, però no la prestació contributiva: l'article 270.2 de la LGSS continua dient el 70 % durant els primers 180 dies i el 60 % a partir del dia 181 (text consolidat del BOE, actualitzat ${caEl(lgssDate)}). El 60 % des del dia 181 regeix des de l'1 de gener de 2023; abans era el 50 %.`,
       dedTitle: "Descomptes: Seguretat Social i IRPF",
       ded: `Mentre cobres l'atur continues cotitzant: el SEPE paga la part de l'empresa i et descompta la teva, que el 2026 és el ${ss} de la base reguladora (a l'exemple, ${m(r.ssMonthly)} al mes), encara que la prestació sigui al màxim o al mínim. També et reté IRPF si correspon, segons el que cobraràs durant l'any i la teva situació familiar; pots demanar més retenció amb el model 145.`,
       whoTitle: "Qui hi té dret",

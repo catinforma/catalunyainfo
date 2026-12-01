@@ -17,7 +17,7 @@ import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 import { getMessages } from "@/lib/i18n";
 import { hubCrumb } from "@/lib/programmatic/calculators/hub";
 import { calcPath } from "@/lib/programmatic/calculators/paths";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { COMMUNITY_LABEL, GRAN_LABEL, displayName, ztEditions, ztPath, type ZtLocale } from "@/lib/programmatic/zona-tensionada/copy";
 import { DATA, ZT_DATA_PATH, boeUrl, checkerContext, checkerTown, granTable, latestList, listByCommunity, type ListGroup } from "@/lib/programmatic/zona-tensionada/data";
 import { headline, ztFaq, ztMeta } from "@/lib/programmatic/zona-tensionada/page";
@@ -118,7 +118,7 @@ export function ZonaTensionadaRoute({ locale }: { locale: ZtLocale }) {
   });
   const fresh = L(locale, {
     es: `Datos revisados el ${d(RULES_AS_OF)}: las ${DATA.boeIds.length} listas trimestrales del Ministerio en el BOE (la última, ${latest.boe}, del ${d(latest.published)}), la página de zonas del Ministerio y el DOGC del ${d(DATA.extension.published)}; normas en los textos consolidados del BOE.`,
-    ca: `Dades revisades el ${d(RULES_AS_OF)}: les ${DATA.boeIds.length} llistes trimestrals del Ministeri al BOE (l'última, ${latest.boe}, del ${d(latest.published)}), la pàgina de zones del Ministeri i el DOGC del ${d(DATA.extension.published)}; normes als textos consolidats del BOE.`,
+    ca: `Dades revisades ${caEl(d(RULES_AS_OF))}: les ${DATA.boeIds.length} llistes trimestrals del Ministeri al BOE (l'última, ${latest.boe}, del ${d(latest.published)}), la pàgina de zones del Ministeri i el DOGC del ${d(DATA.extension.published)}; normes als textos consolidats del BOE.`,
     en: `Data checked on ${d(RULES_AS_OF)}: the Ministry's ${DATA.boeIds.length} quarterly lists in the BOE (the latest, ${latest.boe}, of ${d(latest.published)}), the Ministry's page of zones and the DOGC of ${d(DATA.extension.published)}; rules from the BOE's consolidated texts.`,
   });
   const disclaimer = L(locale, {
