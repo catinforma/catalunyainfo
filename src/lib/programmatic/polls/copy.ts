@@ -13,7 +13,7 @@ import { b2href } from "@/lib/content/batch02/shared";
 import { PROVINCE_NAMES, PROVINCES, SEATS, type ProvinceKey } from "@/lib/content/candidates/boe";
 import type { Locale } from "@/lib/i18n/config";
 import { hubPath } from "@/lib/programmatic/elections/paths";
-import { announcedSiteSentence } from "@/lib/programmatic/elections/results-night";
+import { RESULTS_APP, announcementLink, siteAddress } from "@/lib/programmatic/elections/results-night";
 
 import type { PollOrg } from "./types";
 
@@ -155,14 +155,14 @@ export function pollsCopy(locale: Locale): PollsCopy {
       lead: "Les enquestes de les dues institucions públiques que en fan: el Centre d'Investigacions Sociològiques (CIS), del Govern d'Espanya, i el Centre d'Estudis d'Opinió (CEO), de la Generalitat. Aquí hi ha les seves estimacions de vot i d'escons al Congrés per a Catalunya i, quan les donen, per províncies, amb la fitxa tècnica de cada enquesta. Cap enquesta privada ni de mitjans.",
       verified: (iso) => `Fonts consultades ${elLabel(iso)}`,
       ruleTitle: "Del 24 al 29 de novembre, sense xifres",
-      rule: "La llei electoral prohibeix publicar, difondre o reproduir enquestes electorals els cinc dies anteriors a la votació. Del **dimarts 24 de novembre a les 00.00** al **diumenge 29 de novembre a les 21.00** (hora peninsular), quan tanquen els últims col·legis, els de les Canàries, aquesta pàgina no mostra cap xifra d'enquesta.",
+      rule: "La llei electoral prohibeix publicar, difondre o reproduir enquestes electorals els cinc dies anteriors a la votació. Del **dimarts 24 de novembre a les 00.00** al **diumenge 29 de novembre a les 21.00** (hora peninsular), quan van tancar els últims col·legis, els de les Canàries, aquesta pàgina no va mostrar cap xifra d'enquesta. Les xifres d'aquí sota són les estimacions publicades abans de la votació; el resultat és l'escrutini oficial.",
       blackoutTitle: "Les enquestes tornen diumenge 29 de novembre a les 21.00",
       blackout: [
         `Del 24 al 28 de novembre la llei electoral prohibeix publicar, difondre o reproduir enquestes electorals per qualsevol mitjà ([LOREG, article 69.7](${LOREG_ART69_URL})). El dia de la votació, segons la Junta Electoral Central, no es poden difondre estimacions de resultats abans que tanquin els col·legis, a les 20.00, ni a les Canàries abans de les 21.00, hora peninsular ([acord 458/1999](${JEC_CANARIES})). Per això ara aquesta pàgina no mostra cap estimació de vot ni d'escons, ni enllaça els informes.`,
         "Les xifres tornen a aquesta pàgina el **diumenge 29 de novembre a les 21.00** (hora peninsular), quan tanquen els col·legis de les Canàries. Des d'aquell moment, el que compta són els resultats oficials del Ministeri de l'Interior (enllaços més avall).",
       ],
       pollsTitle: "Les enquestes del CIS i del CEO",
-      noPollYet: "Ni el CIS ni el CEO no han publicat encara cap estimació de vot per a Catalunya per a aquestes eleccions. Quan ho facin, la xifra i la fitxa tècnica sortiran aquí.",
+      noPollYet: "Ni el CIS ni el CEO no van publicar cap estimació de vot per a Catalunya abans d'aquestes eleccions.",
       published: "Publicada el",
       study: "Estudi",
       scope: "Què estima",
@@ -198,18 +198,18 @@ export function pollsCopy(locale: Locale): PollsCopy {
       lawTitle: "Què diu la llei electoral",
       law: [
         `L'article 69 de la [LOREG](${LOREG_ART69_URL}) regula les enquestes electorals. Segons l'apartat 1, qui en publica una ha d'indicar-ne la fitxa tècnica: el nom i el domicili de qui l'ha feta i de qui l'ha encarregada, el sistema de mostreig, la mida de la mostra, el marge d'error, el nivell de representativitat, el procediment de selecció de les persones entrevistades, les dates del treball de camp, i el text íntegre de les preguntes amb el nombre de persones que no n'han contestat cadascuna. Per això cada enquesta d'aquesta pàgina porta la seva fitxa i l'enllaç al qüestionari oficial.`,
-        "Durant els cinc dies anteriors a la votació, del 24 al 28 de novembre, la llei prohibeix publicar, difondre o reproduir enquestes electorals per qualsevol mitjà (apartat 7), i la Junta Electoral Central vetlla perquè es compleixi (apartat 2). Aquesta pàgina tampoc no en mostra cap el dia de la votació fins que tanquen els últims col·legis, els de les Canàries, a les 21.00 hora peninsular.",
+        "Durant els cinc dies anteriors a la votació la llei prohibeix publicar, difondre o reproduir enquestes electorals per qualsevol mitjà (apartat 7), i la Junta Electoral Central vetlla perquè es compleixi (apartat 2). Per al 29N, la prohibició va anar del 24 al 28 de novembre, i aquesta pàgina tampoc no en va mostrar cap el dia de la votació fins que van tancar els últims col·legis, els de les Canàries, a les 21.00 hora peninsular.",
       ],
       resultsTitle: "Els resultats oficials del 29N",
       results: [
-        `La nit del 29 de novembre, el Ministeri de l'Interior publica l'escrutini provisional a mesura que es compten les meses. ${announcedSiteSentence("ca")} Les altres referències oficials són la [web oficial de les eleccions](${ELECTION_SITE}) i la pàgina del 29N a [Infoelectoral](${INTERIOR_29N}). La Generalitat té una [pàgina informativa del 29N](${GENCAT_29N}).`,
+        `La nit del 29 de novembre, el Ministeri de l'Interior va publicar l'escrutini provisional a mesura que es comptaven les meses, al web **${siteAddress()}** i a l'app mòbil **${RESULTS_APP}** ${announcementLink("ca")}. Els resultats de Catalunya, per províncies: [resultats de les eleccions generals a Catalunya](${b2href("congressResults", "ca")}). Les altres referències oficials són la [web oficial de les eleccions](${ELECTION_SITE}) i la pàgina del 29N a [Infoelectoral](${INTERIOR_29N}). La Generalitat té una [pàgina informativa del 29N](${GENCAT_29N}).`,
         `Com funciona la nit i quan són oficials els resultats: [nit electoral del 29N](${b2href("electionNight", "ca")}). Qui es presenta a cada província: [candidats al Congrés i al Senat](${b2href("candidates", "ca")}). Com i on votar: [com votar a Catalunya](${b2href("voting", "ca")}). Resultats anteriors de cada municipi: [resultats electorals per municipi](${hubPath("ca")}).`,
       ],
       faqTitle: "Preguntes freqüents",
       faq: [
         {
-          question: "Quan no es poden publicar enquestes de les eleccions del 29N?",
-          answer: "Del dimarts 24 al dissabte 28 de novembre, els cinc dies anteriors a la votació (article 69.7 de la LOREG). Aquesta pàgina retira les xifres des del 24 de novembre a les 00.00 fins al diumenge 29 a les 21.00 (hora peninsular), quan tanquen els col·legis de les Canàries.",
+          question: "Quan no es podien publicar enquestes de les eleccions del 29N?",
+          answer: "Del dimarts 24 al dissabte 28 de novembre, els cinc dies anteriors a la votació (article 69.7 de la LOREG). Aquesta pàgina va retirar les xifres des del 24 de novembre a les 00.00 fins al diumenge 29 a les 21.00 (hora peninsular), quan van tancar els col·legis de les Canàries.",
         },
         {
           question: "Quines enquestes són oficials?",
@@ -240,14 +240,14 @@ export function pollsCopy(locale: Locale): PollsCopy {
       lead: "Las encuestas de las dos instituciones públicas que las hacen: el Centro de Investigaciones Sociológicas (CIS), del Gobierno de España, y el Centre d'Estudis d'Opinió (CEO), de la Generalitat. Aquí están sus estimaciones de voto y de escaños al Congreso para Cataluña y, cuando las dan, por provincias, con la ficha técnica de cada encuesta. Ninguna encuesta privada ni de medios.",
       verified: (iso) => `Fuentes consultadas el ${dateLabel(iso, "es")}`,
       ruleTitle: "Del 24 al 29 de noviembre, sin cifras",
-      rule: "La ley electoral prohíbe publicar, difundir o reproducir encuestas electorales los cinco días anteriores a la votación. Del **martes 24 de noviembre a las 00:00** al **domingo 29 de noviembre a las 21:00** (hora peninsular), cuando cierran los últimos colegios, los de Canarias, esta página no muestra ninguna cifra de encuesta.",
+      rule: "La ley electoral prohíbe publicar, difundir o reproducir encuestas electorales los cinco días anteriores a la votación. Del **martes 24 de noviembre a las 00:00** al **domingo 29 de noviembre a las 21:00** (hora peninsular), cuando cerraron los últimos colegios, los de Canarias, esta página no mostró ninguna cifra de encuesta. Las cifras de aquí abajo son las estimaciones publicadas antes de la votación; el resultado es el escrutinio oficial.",
       blackoutTitle: "Las encuestas vuelven el domingo 29 de noviembre a las 21:00",
       blackout: [
         `Del 24 al 28 de noviembre la ley electoral prohíbe publicar, difundir o reproducir sondeos electorales por cualquier medio ([LOREG, artículo 69.7](${LOREG_ART69_URL})). El día de la votación, según la Junta Electoral Central, no se pueden difundir estimaciones de resultados antes de que cierren los colegios, a las 20:00, ni en Canarias antes de las 21:00, hora peninsular ([acuerdo 458/1999](${JEC_CANARIES})). Por eso ahora esta página no muestra ninguna estimación de voto ni de escaños, ni enlaza los informes.`,
         "Las cifras vuelven a esta página el **domingo 29 de noviembre a las 21:00** (hora peninsular), cuando cierran los colegios de Canarias. Desde ese momento, lo que cuenta son los resultados oficiales del Ministerio del Interior (enlaces más abajo).",
       ],
       pollsTitle: "Las encuestas del CIS y del CEO",
-      noPollYet: "Ni el CIS ni el CEO han publicado todavía ninguna estimación de voto para Cataluña para estas elecciones. Cuando lo hagan, la cifra y la ficha técnica saldrán aquí.",
+      noPollYet: "Ni el CIS ni el CEO publicaron ninguna estimación de voto para Cataluña antes de estas elecciones.",
       published: "Publicada el",
       study: "Estudio",
       scope: "Qué estima",
@@ -283,18 +283,18 @@ export function pollsCopy(locale: Locale): PollsCopy {
       lawTitle: "Qué dice la ley electoral",
       law: [
         `El artículo 69 de la [LOREG](${LOREG_ART69_URL}) regula los sondeos electorales. Según su apartado 1, quien publica uno debe indicar su ficha técnica: el nombre y el domicilio de quien lo ha hecho y de quien lo ha encargado, el sistema de muestreo, el tamaño de la muestra, el margen de error, el nivel de representatividad, el procedimiento de selección de los encuestados, las fechas del trabajo de campo, y el texto íntegro de las preguntas con el número de personas que no han contestado a cada una. Por eso cada encuesta de esta página lleva su ficha y el enlace al cuestionario oficial.`,
-        "Durante los cinco días anteriores a la votación, del 24 al 28 de noviembre, la ley prohíbe publicar, difundir o reproducir sondeos electorales por cualquier medio (apartado 7), y la Junta Electoral Central vela por que se cumpla (apartado 2). Esta página tampoco muestra ninguno el día de la votación hasta que cierran los últimos colegios, los de Canarias, a las 21:00 hora peninsular.",
+        "Durante los cinco días anteriores a la votación la ley prohíbe publicar, difundir o reproducir sondeos electorales por cualquier medio (apartado 7), y la Junta Electoral Central vela por que se cumpla (apartado 2). Para el 29N, la prohibición fue del 24 al 28 de noviembre, y esta página tampoco mostró ninguno el día de la votación hasta que cerraron los últimos colegios, los de Canarias, a las 21:00 hora peninsular.",
       ],
       resultsTitle: "Los resultados oficiales del 29N",
       results: [
-        `La noche del 29 de noviembre, el Ministerio del Interior publica el escrutinio provisional a medida que se cuentan las mesas. ${announcedSiteSentence("es")} Las otras referencias oficiales son la [web oficial de las elecciones](${ELECTION_SITE}) y la página del 29N en [Infoelectoral](${INTERIOR_29N}). La Generalitat tiene una [página informativa del 29N](${GENCAT_29N}).`,
+        `La noche del 29 de noviembre, el Ministerio del Interior publicó el escrutinio provisional a medida que se contaban las mesas, en la web **${siteAddress()}** y en la app móvil **${RESULTS_APP}** ${announcementLink("es")}. Los resultados de Cataluña, por provincias: [resultados de las elecciones generales en Cataluña](${b2href("congressResults", "es")}). Las otras referencias oficiales son la [web oficial de las elecciones](${ELECTION_SITE}) y la página del 29N en [Infoelectoral](${INTERIOR_29N}). La Generalitat tiene una [página informativa del 29N](${GENCAT_29N}).`,
         `Cómo funciona la noche y cuándo son oficiales los resultados: [noche electoral del 29N](${b2href("electionNight", "es")}). Quién se presenta en cada provincia: [candidatos al Congreso y al Senado](${b2href("candidates", "es")}). Cómo y dónde votar: [cómo votar en Cataluña](${b2href("voting", "es")}). Resultados anteriores de cada municipio: [resultados electorales por municipio](${hubPath("es")}).`,
       ],
       faqTitle: "Preguntas frecuentes",
       faq: [
         {
-          question: "¿Cuándo no se pueden publicar encuestas de las elecciones del 29N?",
-          answer: "Del martes 24 al sábado 28 de noviembre, los cinco días anteriores a la votación (artículo 69.7 de la LOREG). Esta página retira las cifras desde el 24 de noviembre a las 00:00 hasta el domingo 29 a las 21:00 (hora peninsular), cuando cierran los colegios de Canarias.",
+          question: "¿Cuándo no se podían publicar encuestas de las elecciones del 29N?",
+          answer: "Del martes 24 al sábado 28 de noviembre, los cinco días anteriores a la votación (artículo 69.7 de la LOREG). Esta página retiró las cifras desde el 24 de noviembre a las 00:00 hasta el domingo 29 a las 21:00 (hora peninsular), cuando cerraron los colegios de Canarias.",
         },
         {
           question: "¿Qué encuestas son oficiales?",
@@ -324,14 +324,14 @@ export function pollsCopy(locale: Locale): PollsCopy {
     lead: "Polls from the two public bodies that run them: the Centro de Investigaciones Sociológicas (CIS), part of the Spanish government, and the Centre d'Estudis d'Opinió (CEO), part of the Catalan government. Their vote and Congress seat estimates for Catalonia and, where they give them, for each province, with each poll's technical sheet. No private or media polls.",
     verified: (iso) => `Sources checked on ${dateLabel(iso, "en")}`,
     ruleTitle: "No figures from 24 to 29 November",
-    rule: "Spanish electoral law bans publishing, broadcasting or reproducing election polls in the five days before the vote. From **Tuesday 24 November at 00:00** to **Sunday 29 November at 21:00** (Madrid time), when the last polling stations close in the Canary Islands, this page shows no poll figures.",
+    rule: "Spanish electoral law bans publishing, broadcasting or reproducing election polls in the five days before the vote. From **Tuesday 24 November at 00:00** to **Sunday 29 November at 21:00** (Madrid time), when the last polling stations closed in the Canary Islands, this page showed no poll figures. The figures below are the estimates published before the vote; the result is the official count.",
     blackoutTitle: "The polls return on Sunday 29 November at 21:00 (Madrid time)",
     blackout: [
       `From 24 to 28 November Spanish electoral law bans publishing, broadcasting or reproducing election polls in any medium ([LOREG, article 69.7](${LOREG_ART69_URL})). On polling day, according to the Junta Electoral Central, estimates of results may not be released before the polls close at 20:00, nor in the Canary Islands before 21:00 Madrid time ([agreement 458/1999](${JEC_CANARIES})). That is why this page shows no vote or seat estimate right now, and does not link the reports.`,
       "The figures return to this page on **Sunday 29 November at 21:00** (Madrid time), when polling stations close in the Canary Islands. From then on, what counts are the official results from Spain's Ministry of the Interior (links below).",
     ],
     pollsTitle: "The CIS and CEO polls",
-    noPollYet: "Neither the CIS nor the CEO has yet published a vote estimate for Catalonia for this election. When they do, the figures and the technical sheet will appear here.",
+    noPollYet: "Neither the CIS nor the CEO published a vote estimate for Catalonia before this election.",
     published: "Published on",
     study: "Study",
     scope: "What it estimates",
@@ -367,18 +367,18 @@ export function pollsCopy(locale: Locale): PollsCopy {
     lawTitle: "What the electoral law says",
     law: [
       `Article 69 of the electoral law ([LOREG](${LOREG_ART69_URL})) governs election polls. Under its first paragraph, anyone publishing one must give its technical sheet: the name and address of who ran it and who commissioned it, the sampling system, sample size, margin of error, level of representativeness, how respondents were selected, the fieldwork dates, and the full text of the questions with the number of people who did not answer each one. That is why every poll on this page carries its sheet and a link to the official questionnaire.`,
-      "In the five days before the vote, 24 to 28 November, the law bans publishing, broadcasting or reproducing election polls in any medium (paragraph 7), and the Junta Electoral Central enforces it (paragraph 2). This page also shows none on polling day until the last polling stations close, in the Canary Islands, at 21:00 Madrid time.",
+      "In the five days before a vote the law bans publishing, broadcasting or reproducing election polls in any medium (paragraph 7), and the Junta Electoral Central enforces it (paragraph 2). For 29 November the ban ran from 24 to 28 November, and this page also showed none on polling day until the last polling stations closed, in the Canary Islands, at 21:00 Madrid time.",
     ],
     resultsTitle: "Official results on 29 November",
     results: [
-      `On the night of 29 November, Spain's Ministry of the Interior publishes the provisional count as polling stations report. ${announcedSiteSentence("en")} The other official references are the [official election website](${ELECTION_SITE}) and the 29N page on [Infoelectoral](${INTERIOR_29N}). The Catalan government has a [29N information page](${GENCAT_29N}).`,
+      `On the night of 29 November, Spain's Ministry of the Interior published the provisional count as polling stations reported, on the website **${siteAddress()}** and in the mobile app **${RESULTS_APP}** ${announcementLink("en")}. Catalonia's results, by province: [general election results in Catalonia](${b2href("congressResults", "en")}). The other official references are the [official election website](${ELECTION_SITE}) and the 29N page on [Infoelectoral](${INTERIOR_29N}). The Catalan government has a [29N information page](${GENCAT_29N}).`,
       `How the night works and when results become official: [election night on 29 November](${b2href("electionNight", "en")}). Who is standing in each province: [Congress and Senate candidates](${b2href("candidates", "en")}). How and where to vote: [how to vote in Catalonia](${b2href("voting", "en")}). Past results by town: [election results by town](${hubPath("en")}).`,
     ],
     faqTitle: "Frequently asked questions",
     faq: [
       {
-        question: "When can polls not be published before the 29 November election?",
-        answer: "From Tuesday 24 to Saturday 28 November, the five days before the vote (article 69.7 of the LOREG). This page removes the figures from 24 November at 00:00 until Sunday 29 November at 21:00 Madrid time, when polling stations close in the Canary Islands.",
+        question: "When could polls not be published before the 29 November election?",
+        answer: "From Tuesday 24 to Saturday 28 November, the five days before the vote (article 69.7 of the LOREG). This page removed the figures from 24 November at 00:00 until Sunday 29 November at 21:00 Madrid time, when polling stations closed in the Canary Islands.",
       },
       {
         question: "Which polls are official?",
