@@ -41,6 +41,7 @@ const COMPONENTS: Record<string, NeighbourKind> = {
   NoPrices: "clickable", // one sentence that is a link to the official map
   SiteFooter: "clickable",
   EntryCard: "clickable", // a card is one big link (home grids)
+  PreferredSource: "clickable", // Google's "Add to favorites" link line (share/PreferredSource.tsx, 1 Dec 2026)
   // Quiet: text, data tables, figures.
   Quote: "quiet",
   Paragraphs: "quiet",

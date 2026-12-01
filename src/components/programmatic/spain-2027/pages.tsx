@@ -8,6 +8,7 @@ import { LeaveHubLink } from "@/components/programmatic/leave-2027/LeaveLink";
 import { WorkingDaysCommunityLink, WorkingDaysHubLink } from "@/components/programmatic/working-days/WorkingDaysLink";
 import { CalculatorsHubLink } from "@/components/programmatic/calculators/MoreCalculators";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
+import { PreferredSource } from "@/components/share/PreferredSource";
 import { getMessages } from "@/lib/i18n";
 import { municipalities } from "@/lib/programmatic/holidays/data";
 import { GUIDES } from "@/lib/programmatic/holidays/links";
@@ -607,6 +608,9 @@ export function SpainHubPage() {
             . En esta página: <a href="#meses">mes a mes</a>, <a href="#comunidades">por comunidad</a>, <a href="#puentes">puentes</a>,{" "}
             <a href="#ciudades">festivos locales por ciudad</a> y <a href="#preguntas">preguntas frecuentes</a>.
           </p>
+
+          {/* Google's "Add to favorites" line after the answer and its source (plan 14.1); the lead stands between it and the ad box. */}
+          <PreferredSource locale="es" />
 
           <p className="ci-lead">{hubLead()}</p>
 

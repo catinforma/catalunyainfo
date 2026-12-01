@@ -4,6 +4,7 @@ import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { PageByline } from "@/components/PageByline";
 import { PlacePhoto } from "@/components/PlacePhoto";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
+import { PreferredSource } from "@/components/share/PreferredSource";
 import { renderInline } from "@/lib/content/inline";
 import { purisimaLine } from "@/lib/content/batch02/purisima-link";
 import { hubPhoto } from "@/lib/content/place-photos";
@@ -73,6 +74,8 @@ export function HubPage({ locale }: { locale: MuniLocale }) {
               puentes de cada una.
             </p>
           ) : null}
+          {/* Google's "Add to favorites" line after the answer (plan 14.1, share/PreferredSource.tsx); no ad box on this page. */}
+          <PreferredSource locale={locale} />
         </div>
 
         {/* The dated questions first: with every town below, they would sit a long scroll away. */}
