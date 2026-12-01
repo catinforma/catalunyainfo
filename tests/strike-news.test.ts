@@ -10,7 +10,6 @@ import {
   STRIKE_NEWS,
   isBigCatalanStrike,
   isBigSpainStrike,
-  madridDayOf,
   strikeNewsArticle,
   strikeNewsHref,
   strikeNewsItem,
