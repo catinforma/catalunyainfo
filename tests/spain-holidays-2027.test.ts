@@ -206,7 +206,7 @@ const HOSTS: Record<Region, RegExp> = {
   CB: /(^|\.)cantabria\.es$/,
   CM: /(^|\.)jccm\.es$/,
   // The Junta's copies of the nine provincial bulletins, and Ávila's own.
-  CL: /(^|\.)(jcyl\.es|diputacionavila\.es)$/,
+  CL: /(^|\.)(jcyl\.es|diputacionavila\.es|diputaciondevalladolid\.es)$/,
   CT: /(^|\.)(gencat\.cat|transparenciacatalunya\.cat)$/,
   EX: /(^|\.)juntaex\.es$/,
   GA: /(^|\.)xunta\.gal$/,
@@ -305,8 +305,9 @@ test("local statuses as read on 5-6 Nov 2026 (Cantabria's and the Comunitat Vale
   assert.deepEqual(REGIONS.filter((r) => SOURCES[r].local.status === "pending"), ["CM", "CT", "MD", "NC"]);
   // The Comunitat Valenciana: three provincial bulletins, the Generalitat's copies.
   assert.deepEqual(SOURCES.VC.local.parts!.map((p) => p.text.ref), ["BOP de Alicante núm. 210, de 4.11.2026", "BOP de Castellón núm. 136, de 10.11.2026", "BOP de Valencia núm. 224, de 20.11.2026"]);
-  // Castilla y León: nine provincial bulletins; País Vasco: three.
-  assert.equal(SOURCES.CL.local.parts!.length, 9);
+  // Castilla y León: nine provincial bulletins plus Valladolid's complementary list of 16 Oct 2026 (BOPVA-A-2026-03085, read 1 Dec 2026); País Vasco: three.
+  assert.equal(SOURCES.CL.local.parts!.length, 10);
+  assert.equal(SOURCES.CL.local.parts!.filter((p) => p.place.startsWith("Valladolid")).length, 2);
   assert.deepEqual(SOURCES.PV.local.parts!.map((p) => p.place), ["Álava", "Bizkaia", "Gipuzkoa"]);
   // Ceuta and Melilla are one municipality each: their two local days, not in their BOE column.
   assert.deepEqual(SOURCES.CE.local.days!.map((d) => d.date), ["2027-03-10", "2027-09-02"]);
