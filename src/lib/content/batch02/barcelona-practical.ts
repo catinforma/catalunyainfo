@@ -1922,11 +1922,33 @@ export const PARKING: B2Article = {
     es: {
       path: "guias/aparcar-barcelona-zona-azul-verde",
       title: "Cómo funciona la zona verde y la zona azul en Barcelona: horario y precio 2026",
-      seoTitle: "Horario zona azul y verde Barcelona: cuándo se paga y precio",
+      // PLA-10K 5.3/5.7/5.8, 1 Dec 2026 (3 Nov window closed): 28 d to 1 Dec
+      // 69 clicks / 19,994 impressions / 0.35 % / 7.5; "horario zona azul
+      // barcelona" 204 at 10.5, "zona verde trinitat vella" 126 at 9.6, ~20
+      // "se paga la zona verde los sábados" variants at 8-14, all 0 clicks.
+      // The bare hours (9-20 h) are AREA's own answer on the results page, so
+      // the title keeps the query words and promises what only this page
+      // gives: the day-by-day table and the date-driven "se paga hoy" block
+      // (parking-today.ts). The description follows the 25 Nov queued idea
+      // (sell the detail, not the figure); the figures moved to the excerpt,
+      // the one text line on a phone's first screen (H1, excerpt, byline,
+      // photo; the table of contents is collapsed). Previous: "Horario zona
+      // azul y verde Barcelona: cuándo se paga y precio" / "Zona azul: lun-vie
+      // 9-20 h (y sábado en el centro), 1,15-3,75 €/h. Zona verde: 8-20 u
+      // 8-22 h, no residentes 1,40-4,25 €/h. Domingo gratis fuera de la
+      // playa." / "Las tarifas del aparcamiento regulado dependen de la zona y
+      // del distintivo ambiental. Tabla completa de 2026." Hours re-read on
+      // areaverda.cat (ES "tipos de plazas" azul and verde) 1 Dec 2026 14:56
+      // CET: "De lunes a viernes, de 9:00 a 20:00 h, de manera
+      // ininterrumpida", "En el centro de la ciudad, también los sábados",
+      // "No residentes: de lunes a viernes o de lunes a sábado, de 8:00 a
+      // 20:00 h o de 8:00 a 22:00 h, según la zona"; prices from the rate
+      // tables below (tested against parkingPriceRanges()).
+      seoTitle: "Horario zona azul y verde Barcelona por días: ¿se paga hoy?",
       seoDescription:
-        "Zona azul: lun-vie 9-20 h (y sábado en el centro), 1,15-3,75 €/h. Zona verde: 8-20 u 8-22 h, no residentes 1,40-4,25 €/h. Domingo gratis fuera de la playa.",
+        "Horario de cada día (sábado, domingo y festivos), precio por distintivo y tarifa A o B, tiempo máximo y zona 36 de Trinitat Vella. Datos de AREA.",
       excerpt:
-        "Las tarifas del aparcamiento regulado dependen de la zona y del distintivo ambiental. Tabla completa de 2026.",
+        "La zona azul se paga de lunes a viernes de 9:00 a 20:00 (el sábado, solo en el centro); la verde, de 8:00 a 20:00 o 22:00. El domingo, fuera de la playa, no se paga ninguna. De 1,15 a 4,25 € la hora.",
       blocks: parkingBody("es"),
     },
 
@@ -1936,8 +1958,14 @@ export const PARKING: B2Article = {
       seoTitle: "Barcelona blue and green zone parking: hours, prices, rules",
       seoDescription:
         "Blue: Mon–Fri 9:00–20:00, €1.15–3.75/h. Green: visitors may park 1–2 h at €1.40–4.25/h. Sundays free away from the beach. Pay at the meter or SMOU.",
+      // 1 Dec 2026 (30 Oct window closed): the excerpt is the only text line
+      // on a phone's first screen, so it now answers (same AREA hours as the
+      // ES edition, re-read 1 Dec 2026). Title and description kept: 432
+      // impressions in 28 d, too few to measure a snippet change.
+      // Previous: "Regulated parking is priced by zone and by your car's
+      // environmental label. The full 2026 table."
       excerpt:
-        "Regulated parking is priced by zone and by your car's environmental label. The full 2026 table.",
+        "Blue spaces are charged Monday to Friday, 9:00 to 20:00 (Saturdays too in the centre); green ones, 8:00 to 20:00 or 22:00. Sundays are free away from the beach. €1.15 to €4.25 an hour.",
       blocks: parkingBody("en"),
     },
   },
