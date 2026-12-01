@@ -72,7 +72,8 @@ test("Zaragoza: the answer gives San Valero and Cincomarzada from the BOA (es, c
 });
 
 test("still waiting on 27 Nov 2026: the DOCM, BOCM and BON read again, Burgos and Valladolid on the Junta's page", () => {
-  assert.equal(PENDING_READ_ON, "2026-11-27");
+  // Read again on 1 Dec 2026 (spain-2027-laboral-1dec.test.ts): the date only moves forward.
+  assert.ok(PENDING_READ_ON >= "2026-11-27");
   assert.equal(CITIES_STATUS_READ_ON, PENDING_READ_ON);
   assert.deepEqual(Object.keys(PENDING_CHECKS).sort(), ["CM", "MD", "NC"]);
   for (const r of ["CM", "MD", "NC"] as const) assert.equal(SOURCES[r].local.status, "pending", r);

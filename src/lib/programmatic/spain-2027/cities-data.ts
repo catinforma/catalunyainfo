@@ -44,15 +44,15 @@ import { SOURCES, type OfficialText } from "./sources";
 /** The day the rows without a `readOn` of their own were transcribed from their bulletins. */
 export const CITIES_AS_OF = "2026-11-06";
 /**
- * The last day every "pending" and "missing" row was read again (27 Nov
- * 2026): the pending communities' bulletins (`PENDING_CHECKS`, sources.ts;
- * Aragón's list came out that day, BOA núm. 230), and, for Burgos and
+ * The last day every "pending" and "missing" row was read again (1 Dec
+ * 2026; before, 27 Nov, when Aragón's list came out, BOA núm. 230): the
+ * pending communities' bulletins (`PENDING_CHECKS`, sources.ts), and, for Burgos and
  * Valladolid, the Junta de Castilla y León's "Calendario laboral" page, which
  * still links the same nine provincial lists (BOP de Burgos núm. 145 and BOP
  * de Valladolid núm. 129) and no later one. Moving it does not move the
  * day a published row was read.
  */
-export const CITIES_STATUS_READ_ON = "2026-11-27";
+export const CITIES_STATUS_READ_ON = "2026-12-01";
 export const CITIES_RECHECK_DAYS = 21;
 
 /** The official population figures every row's `population` comes from. */

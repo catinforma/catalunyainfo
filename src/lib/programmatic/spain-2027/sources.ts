@@ -19,10 +19,16 @@ import { NEXT_YEAR, SNAPSHOT, regionalDays } from "@/lib/programmatic/holidays/d
 
 export const SOURCES_READ_ON = "2026-11-06";
 /** A test fails after this date until every `local` status is read again. */
-export const STATUS_RECHECK_BY = "2026-12-02";
+export const STATUS_RECHECK_BY = "2026-12-04";
 
 /**
- * The lists still pending, read again on 27 Nov 2026 (the issues of 26 and
+ * The lists still pending, read again on 1 Dec 2026 (every issue since the
+ * 27 Nov reading through that day's: BOCM 285-288, of 27, 28 and 30 Nov and
+ * 1 Dec, by the summary XML; DOCM 229-230, of 30 Nov and 1 Dec, by
+ * `cambiarBoletin.do`; BON 238 (extraordinary, 27 Nov), 239 (30 Nov), 240
+ * and 241 (extraordinary), both of 1 Dec, by `/boletin/-/sumario/2026/<n>`;
+ * none with the 2027 list; the same BON search finds the 2026 one in BON
+ * 241 of 2.12.2025), after the 27 Nov reading (the issues of 26 and
  * 27 Nov: DOCM 227-228, BOCM 284 and BON 236-237, none with the 2027 list;
  * the BOCM of 27 Nov was not online yet when read (still 404 at 02:20), so the Madrid
  * line stops at the 26th; the DOGC, núm. 9804 of 27 Nov, has no 2027 local
@@ -47,12 +53,12 @@ export const STATUS_RECHECK_BY = "2026-12-02";
  * that day) but in the three provincial bulletins, 4, 10 and 20 Nov 2026
  * (`VALENCIANA.local.parts`).
  */
-export const PENDING_READ_ON = "2026-11-27";
+export const PENDING_READ_ON = "2026-12-01";
 
 export const PENDING_CHECKS = {
-  CM: { through: "DOCM núm. 228, de 27.11.2026", date: PENDING_READ_ON },
-  MD: { through: "BOCM núm. 284, de 26.11.2026", date: PENDING_READ_ON },
-  NC: { through: "BON núm. 237, de 27.11.2026", date: PENDING_READ_ON },
+  CM: { through: "DOCM núm. 230, de 1.12.2026", date: PENDING_READ_ON },
+  MD: { through: "BOCM núm. 288, de 1.12.2026", date: PENDING_READ_ON },
+  NC: { through: "BON núm. 241, de 1.12.2026", date: PENDING_READ_ON },
 } as const satisfies Record<string, PendingCheck>;
 
 /** The last issue of a bulletin read without the 2027 list, and the day it was read. */
