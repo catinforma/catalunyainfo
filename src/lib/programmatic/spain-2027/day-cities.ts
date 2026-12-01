@@ -1,7 +1,10 @@
 import type { DateLocale } from "@/lib/programmatic/holidays/format";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
 
-import { CITIES, localDays, type City } from "./cities";
+import { CITIES, councilAct, local2027, localDays, type City } from "./cities";
+import { councilShort } from "./city-copy";
+import { councilShortIntl } from "./city-copy-intl";
+import { dayPlaceLabel } from "./day-faq";
 import { editionCityName, editionCityPath } from "./editions";
 import { cityPath } from "./paths";
 
@@ -38,6 +41,48 @@ export function dayCityLinks(iso: string, locale: DateLocale, today?: string): D
     return { city, name: locale === "es" ? city.name : editionCityName(city, locale), href: isLowDemandPath(path, today) ? null : path };
   });
 }
+
+/**
+ * Plan 2.1 (1 Dec 2026): the same cities as a table, with what the reader of
+ * "¿es festivo el 19 de marzo en Toledo?" needs on the row: the community,
+ * the local day's name as its text gives it, and that text (the bulletin, or
+ * the council's act while the bulletin has not published the days, labelled
+ * as pending). Nothing typed: every cell comes from cities-data.ts.
+ */
+export interface DayCityRow extends DayCity {
+  community: string;
+  holiday: string;
+  /** The bulletin's reference, or the council's act "pending publication in …". */
+  source: string;
+  /** Status "council": approved by the council, not yet in the bulletin. */
+  pending: boolean;
+}
+
+const LOCAL_NAME: Record<DateLocale, string> = { ca: "Festa local", es: "Fiesta local", en: "Local holiday" };
+
+export function dayCityRows(iso: string, locale: DateLocale, today?: string): DayCityRow[] {
+  return dayCityLinks(iso, locale, today).map((row) => {
+    const c = row.city;
+    const list = local2027(c);
+    const day = localDays(c).find((d) => d.date === iso);
+    const area = list?.mainArea ? ` (${list.mainArea})` : "";
+    const council = councilAct(c) ? (locale === "es" ? councilShort(c) : councilShortIntl(c, locale)) : null;
+    return {
+      ...row,
+      community: dayPlaceLabel(c.region, locale),
+      holiday: `${day?.name ?? LOCAL_NAME[locale]}${area}`,
+      source: council ?? list?.source.ref ?? "",
+      pending: council !== null,
+    };
+  });
+}
+
+/** The city table's column headers. */
+export const DAY_CITIES_HEAD: Record<DateLocale, { city: string; community: string; holiday: string; source: string }> = {
+  ca: { city: "Ciutat", community: "Comunitat", holiday: "Festa local", source: "Font" },
+  es: { city: "Ciudad", community: "Comunidad", holiday: "Fiesta local", source: "Fuente" },
+  en: { city: "City", community: "Region", holiday: "Local holiday", source: "Source" },
+};
 
 /** The heading and the one line above the list, per language. */
 export const DAY_CITIES_UI: Record<DateLocale, { heading: (day: string, n: number) => string; intro: string }> = {

@@ -75,13 +75,6 @@ export function dayComputedNote(locale: DateLocale): string {
   return locale === "es" ? COMPUTED_NOTE : computedNote(locale);
 }
 
-/** The holiday's label after a territory in the "where" list: "(fiesta local de la ciudad: San José)", or the name when names differ. */
-export function dayHolderNote(h: SpainDay["holders"][number], several: boolean, locale: DateLocale): string {
-  const ui = DAY_LIST_UI[locale];
-  if (h.basis === "local") return ` (${isCity(h.region) ? ui.cityLocal : ui.allLocal}: ${dayHolidayLabel(h.name, locale)})`;
-  return several ? ` (${dayHolidayLabel(h.name, locale)})` : "";
-}
-
 /** The "where" section's lists, one line per heading and item, as WhereLists prints them. */
 export function dayWhereLines(day: SpainDay, locale: DateLocale): string[] {
   const ui = DAY_LIST_UI[locale];
@@ -96,15 +89,57 @@ export function dayWhereLines(day: SpainDay, locale: DateLocale): string[] {
     ];
   }
   if (day.national) return [`${dayPlaceList(REGIONS, locale)}.`];
+  return dayWhereTableLines(day, locale);
+}
+
+/** One row of the "where" table: a territory, holiday or working day, and the holiday's name. */
+export interface DayWhereRow {
+  region: Region;
+  on: boolean;
+  /** The holiday's name (BOE row, or the local day with its scope); "" on a working day. */
+  holiday: string;
+}
+
+/**
+ * Plan 2.1 (1 Dec 2026): the "where" block of a day that is not the same
+ * everywhere, as a table of the nineteen columns of the BOE: first where it
+ * is a holiday (in the BOE's order), then where it is a working day.
+ */
+export function dayWhereRows(day: SpainDay, locale: DateLocale): DayWhereRow[] {
+  const ui = DAY_LIST_UI[locale];
   const working = locale === "es" ? workingIn(day) : workingInIntl(day);
-  const several = new Set(day.holders.map((h) => h.name)).size > 1;
   return [
-    `${ui.on} (${day.regions.length})`,
-    ...day.holders.map((h) => `${dayPlaceLabel(h.region, locale)}${dayHolderNote(h, several, locale)}`),
-    `${ui.off} (${working.length})`,
-    ...working.map((r) => dayPlaceLabel(r, locale)),
+    ...day.holders.map((h) => ({
+      region: h.region,
+      on: true,
+      holiday: h.basis === "local" ? `${dayHolidayLabel(h.name, locale)} (${isCity(h.region) ? ui.cityLocal : ui.allLocal})` : dayHolidayLabel(h.name, locale),
+    })),
+    ...working.map((r) => ({ region: r, on: false, holiday: "" })),
   ];
 }
+
+/** The table's caption: "Festivo: 5 · Laborable: 14". */
+export function dayWhereCaption(day: SpainDay, locale: DateLocale): string {
+  const ui = DAY_LIST_UI[locale];
+  const rows = dayWhereRows(day, locale);
+  return `${ui.on}: ${rows.filter((r) => r.on).length} · ${ui.off}: ${rows.filter((r) => !r.on).length}`;
+}
+
+/** The table as text, one line per row after the caption, as the FAQ answer carries it. */
+function dayWhereTableLines(day: SpainDay, locale: DateLocale): string[] {
+  const ui = DAY_LIST_UI[locale];
+  return [
+    dayWhereCaption(day, locale),
+    ...dayWhereRows(day, locale).map((r) => `${dayPlaceLabel(r.region, locale)}: ${r.on ? ui.on : ui.off}${r.holiday ? ` (${r.holiday})` : ""}`),
+  ];
+}
+
+/** The table's column headers. */
+export const DAY_WHERE_HEAD: Record<DateLocale, { place: string; holiday: string }> = {
+  ca: { place: "Comunitat o ciutat autònoma", holiday: "Festa" },
+  es: { place: "Comunidad o ciudad autónoma", holiday: "Fiesta" },
+  en: { place: "Region or autonomous city", holiday: "Holiday" },
+};
 
 /** The bridge section's list and note, as BridgeList prints them; nothing when there is no long weekend. */
 export function dayBridgeLines(day: SpainDay, locale: DateLocale): string[] {

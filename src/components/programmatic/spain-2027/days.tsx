@@ -52,8 +52,8 @@ import {
   type IntlLocale,
 } from "@/lib/programmatic/spain-2027/day-copy-intl";
 import { BRIDGES_INTL, HUB_INTL } from "@/lib/programmatic/spain-2027/copy-intl";
-import { DAY_CITIES_UI, dayCityLinks } from "@/lib/programmatic/spain-2027/day-cities";
-import { DAY_LIST_UI, dayHolderNote, dayHolidayLabel, dayPlaceLabel, printedDayFaq } from "@/lib/programmatic/spain-2027/day-faq";
+import { DAY_CITIES_HEAD, DAY_CITIES_UI, dayCityRows } from "@/lib/programmatic/spain-2027/day-cities";
+import { DAY_LIST_UI, DAY_WHERE_HEAD, dayHolidayLabel, dayPlaceLabel, dayWhereCaption, dayWhereRows, printedDayFaq } from "@/lib/programmatic/spain-2027/day-faq";
 import { DAY_PAGES, SPAIN_DAYS, change2026, dayRuns, hasDayPage, isWeekend, neighbours, spainDay, type SpainDay } from "@/lib/programmatic/spain-2027/days";
 import { editionBridgesPath, editionCommunityPath } from "@/lib/programmatic/spain-2027/editions";
 import { SPAIN_MAIN } from "@/lib/programmatic/spain-2027/main-urls";
@@ -330,53 +330,68 @@ function WhereLists({ day, locale }: { day: SpainDay; locale: DateLocale }) {
       </p>
     );
   }
-  const working = w.working(day);
-  const several = new Set(day.holders.map((h) => h.name)).size > 1;
+  // Plan 2.1 (1 Dec 2026): a table of the nineteen BOE columns, holiday first, then working day (day-faq.ts).
+  const head = DAY_WHERE_HEAD[locale];
   return (
-    <>
-      <h3>
-        {ui.on} ({day.regions.length})
-      </h3>
-      <ul>
-        {day.holders.map((h) => (
-          <li key={h.region}>
-            <Place r={h.region} locale={locale} />
-            {h.basis === "local" ? (
-              <span className="text-[var(--color-muted)]">{dayHolderNote(h, several, locale)}</span>
-            ) : several ? (
-              <span className="text-[var(--color-muted)]">{dayHolderNote(h, several, locale)}</span>
-            ) : null}
-          </li>
-        ))}
-      </ul>
-      <h3>
-        {ui.off} ({working.length})
-      </h3>
-      <ul className="columns-1 sm:columns-2 lg:columns-3">
-        {working.map((r) => (
-          <li key={r}>
-            <Place r={r} locale={locale} />
-          </li>
-        ))}
-      </ul>
-    </>
+    <div className="ci-table-scroll mt-4">
+      <table className="ci-local-table">
+        <caption className="pb-2 text-left text-sm text-[var(--color-muted)]">{dayWhereCaption(day, locale)}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{head.place}</th>
+            <th scope="col">{dayMonth(day.date, locale)}</th>
+            <th scope="col">{head.holiday}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {dayWhereRows(day, locale).map((r) => (
+            <tr key={r.region}>
+              <th scope="row" className="font-normal">
+                <Place r={r.region} locale={locale} />
+              </th>
+              <td>{r.on ? <strong>{ui.on}</strong> : ui.off}</td>
+              <td>{r.holiday || "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
 /** The cities whose 2027 local days fall on this date (day-cities.ts): every one named, the indexable pages linked. */
 export function DayCities({ iso, locale }: { iso: string; locale: DateLocale }) {
-  const cities = dayCityLinks(iso, locale);
+  const cities = dayCityRows(iso, locale);
   if (cities.length === 0) return null;
   const ui = DAY_CITIES_UI[locale];
+  const head = DAY_CITIES_HEAD[locale];
+  // Plan 2.1 (1 Dec 2026): a table (city, community, the day's name, its text), cards on a phone.
   return (
     <>
       <h3 id="ci-dia-ciudades">{ui.heading(dayMonth(iso, locale), cities.length)}</h3>
       <p>{ui.intro}</p>
-      <ul className="columns-1 sm:columns-2 lg:columns-3">
-        {cities.map((c) => (
-          <li key={`${c.city.region}-${c.city.slug}`}>{c.href ? <Link href={c.href}>{c.name}</Link> : c.name}</li>
-        ))}
-      </ul>
+      <div className="ci-table-scroll mt-4">
+        <table className="ci-local-table ci-stack-table">
+          <thead>
+            <tr>
+              <th scope="col">{head.city}</th>
+              <th scope="col">{head.community}</th>
+              <th scope="col">{head.holiday}</th>
+              <th scope="col">{head.source}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cities.map((c) => (
+              <tr key={`${c.city.region}-${c.city.slug}`}>
+                <th scope="row">{c.href ? <Link href={c.href}>{c.name}</Link> : c.name}</th>
+                <td data-label={head.community}>{c.community}</td>
+                <td data-label={head.holiday}>{c.holiday}</td>
+                <td data-label={head.source}>{c.pending ? <small>{c.source}</small> : c.source}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }
