@@ -744,6 +744,17 @@ const CASTILLA_Y_LEON: CommunitySources = {
         },
       },
       {
+        // Complementary list: the capital's two days, «No comunicada» in July. Annex read 1 Dec 2026 from the PDF the
+        // owner downloaded in a browser (the Diputación's server does not answer the VPS): «VALLADOLID 13 de mayo 8 de septiembre».
+        place: "Valladolid (ampliación)",
+        text: {
+          title: "Resolución de 16 de octubre de 2026, de la Oficina Territorial de Trabajo de Valladolid, para la determinación de las fiestas locales, a efectos laborales, en los municipios de la provincia de Valladolid",
+          ref: "BOP de Valladolid núm. 2026/204, de 23.10.2026 (BOPVA-A-2026-03085)",
+          date: "2026-10-23",
+          url: "https://bop.sede.diputaciondevalladolid.es/boletines/2026/octubre/23/BOPVA-A-2026-03085.pdf",
+        },
+      },
+      {
         place: "Zamora",
         text: {
           title: "Calendario de fiestas locales para el año 2027 (Oficina Territorial de Trabajo de Zamora), corrección de errores con publicación íntegra",

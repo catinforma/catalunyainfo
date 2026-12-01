@@ -284,22 +284,11 @@ const CASTILLA_Y_LEON: CityRow[] = [
   published("CL", "Salamanca", { ine: "37274", slug: "salamanca", name: "Salamanca", ineName: "Salamanca", population: 146110, ineTable: 2891, capital: true }, y27(part("CL", "Salamanca"), [d("2027-06-12", null), d("2027-09-08", null)])),
   published("CL", "Segovia", { ine: "40194", slug: "segovia", name: "Segovia", ineName: "Segovia", population: 52375, ineTable: 2894, capital: true }, y27(part("CL", "Segovia"), [d("2027-06-29", "San Pedro"), d("2027-10-25", "San Frutos")])),
   published("CL", "Soria", { ine: "42173", slug: "soria", name: "Soria", ineName: "Soria", population: 41025, ineTable: 2896, capital: true }, y27(part("CL", "Soria"), [d("2027-06-24", null), d("2027-10-02", null)])),
-  {
-    ine: "47186",
-    slug: "valladolid",
-    name: "Valladolid",
-    ineName: "Valladolid",
-    region: "CL",
-    province: "Valladolid",
-    capital: true,
-    population: 302614,
-    ineTable: 2904,
-    status2027: "missing",
-    local2027: null,
-    local2026: y26(JCYL_OPEN_DATA, [d("2026-05-13", "San Pedro Regalado"), d("2026-09-08", "Nuestra Señora de San Lorenzo")]),
-    note: "La lista de 2027 de la provincia de Valladolid (BOP de Valladolid núm. 129, de 9.7.2026) da los dos días de la capital como «No comunicada».",
-    readOn: CITIES_STATUS_READ_ON,
-  },
+  // BOP de Valladolid núm. 2026/204, de 23.10.2026 (BOPVA-A-2026-03085), Resolución de 16 de octubre de 2026 que
+  // amplía la de 6 de julio (núm. 129, where the capital was «No comunicada»); annex read 1 Dec 2026 from the PDF
+  // (bop.sede.diputaciondevalladolid.es does not answer the VPS; the owner downloaded it in a browser):
+  // «VALLADOLID 13 de mayo 8 de septiembre». The annex prints no names.
+  published("CL", "Valladolid", { ine: "47186", slug: "valladolid", name: "Valladolid", ineName: "Valladolid", population: 302614, ineTable: 2904, capital: true }, y27(part("CL", "Valladolid (ampliación)"), [d("2027-05-13", null), d("2027-09-08", null)]), { readOn: "2026-12-01" }),
   published("CL", "Zamora", { ine: "49275", slug: "zamora", name: "Zamora", ineName: "Zamora", population: 59815, ineTable: 2906, capital: true }, y27(part("CL", "Zamora"), [d("2027-05-17", "La Hiniesta"), d("2027-06-29", "San Pedro")])),
 ];
 

@@ -77,7 +77,8 @@ test("still waiting on 27 Nov 2026: the DOCM, BOCM and BON read again, Burgos an
   assert.equal(CITIES_STATUS_READ_ON, PENDING_READ_ON);
   assert.deepEqual(Object.keys(PENDING_CHECKS).sort(), ["CM", "MD", "NC"]);
   for (const r of ["CM", "MD", "NC"] as const) assert.equal(SOURCES[r].local.status, "pending", r);
-  for (const slug of ["burgos", "valladolid"]) {
+  // Valladolid came out in the complementary list of 16 Oct 2026 (BOPVA-A-2026-03085, read 1 Dec 2026): spain-cities-2027.test.ts.
+  for (const slug of ["burgos"]) {
     const c = cityBySlug("CL", slug)!;
     assert.equal(c.status2027, "missing", slug);
     assert.equal(cityReadOn(c), CITIES_STATUS_READ_ON, slug);

@@ -194,12 +194,17 @@ test("rows: a sample transcribed by hand from each bulletin", () => {
   const pamplona = CITIES.find((c) => c.slug === "pamplona")!;
   assert.deepEqual(commonLocalDays(pamplona).map((d) => d.date), ["2027-12-03"]);
   assert.equal(holidayCount(pamplona), 13);
-  // Burgos and Valladolid: the 2027 provincial lists leave the capital out.
-  for (const slug of ["burgos", "valladolid"]) {
+  // Burgos: the 2027 provincial list leaves the capital out.
+  for (const slug of ["burgos"]) {
     const c = CITIES.find((x) => x.slug === slug)!;
     assert.equal(c.status2027, "missing");
     assert.ok(c.local2026!.days.every((d) => d.date.startsWith("2026-")));
   }
+  // Valladolid: the complementary list of 16 Oct 2026 (BOPVA-A-2026-03085, read 1 Dec 2026): «VALLADOLID 13 de mayo 8 de septiembre».
+  const valladolid = CITIES.find((x) => x.slug === "valladolid")!;
+  assert.equal(valladolid.status2027, "published");
+  assert.deepEqual(valladolid.local2027!.days.map((d) => d.date), ["2027-05-13", "2027-09-08"]);
+  assert.match(valladolid.local2027!.source.ref, /BOPVA-A-2026-03085/);
 });
 
 test("calendar: local days add to the BOE days, never fall on one, and Canarias adds the island's day", () => {
@@ -269,7 +274,7 @@ test("intros: each city's own facts, no two alike; pending cities say so plainly
       assert.ok(pendingLine(c).includes("En 2026 fueron"), c.slug);
     }
   }
-  assert.match(cityLead(CITIES.find((c) => c.slug === "valladolid")!), /«No comunicada»/);
+  assert.match(cityLead(CITIES.find((c) => c.slug === "valladolid")!), /BOPVA-A-2026-03085/);
 });
 
 test("FAQ: '¿es festivo…?' for each local day, with the answer and its effect on the week", () => {

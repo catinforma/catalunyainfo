@@ -299,10 +299,6 @@ export const CITY_NOTE: Record<string, Record<IntlLocale, string>> = {
     ca: "La llista del 2027 de la província de Burgos (BOP de Burgos núm. 145, de 4.8.2026) no hi inclou la capital.",
     en: "The 2027 list for the province of Burgos (BOP de Burgos núm. 145, de 4.8.2026) leaves the capital out.",
   },
-  valladolid: {
-    ca: "La llista del 2027 de la província de Valladolid (BOP de Valladolid núm. 129, de 9.7.2026) dona els dos dies de la capital com a «No comunicada».",
-    en: "The 2027 list for the province of Valladolid (BOP de Valladolid núm. 129, de 9.7.2026) gives both of the capital's days as «No comunicada» (not reported).",
-  },
 };
 
 /** LocalDay.note strings, by the exact Spanish text. */
@@ -335,6 +331,7 @@ export const PLACE_NAME: Record<string, Record<IntlLocale, string>> = {
   Palencia: { ca: "Palència", en: "Palencia" },
   León: { ca: "Lleó", en: "León" },
   Zamora: { ca: "Zamora", en: "Zamora" },
+  "Valladolid (ampliación)": { ca: "Valladolid (ampliació)", en: "Valladolid (supplement)" },
   // The Comunitat Valenciana's three provinces (2027 lists in each BOP).
   Alicante: { ca: "Alacant", en: "Alicante" },
   Castellón: { ca: "Castelló", en: "Castellón" },

@@ -17049,3 +17049,13 @@ Hub `/es/festivos/2027/` (plan 1.5): already the index the plan asks for (common
 **Tests.** New `day-pages-reread` (8), `spain-days-2027-tables` (4), `holiday-today-spain` (5); updated `faq-schema-mirrors-page` (table instead of lists). Passing: those, `internal-link-round3`, `spain-days-2027-catalonia`, `holiday-hub-25nov`.
 
 **Go-live.** Deploy (code: day templates, box, cron), then `publish.sh calendario-2027-espana holidays holiday-today`. IndexNow: `/es/festivos/2027/dia/ /ca/festius/2027/dia/ /en/holidays/2027/day/ /es/festivos/dia/ /ca/festius/dia/ /en/holidays/day/ /es/guias/es-festivo-hoy-cataluna/ /ca/guies/es-festiu-avui-catalunya/ /en/guides/is-today-a-holiday-in-catalonia/`.
+
+## 2026-12-01 — Valladolid 2027 local holidays loaded from the complementary list (head; ca/es/en; body only; group `calendario-2027-espana`)
+
+**Source.** BOP de Valladolid núm. 2026/204, de 23.10.2026 (BOPVA-A-2026-03085), Resolución de 16 de octubre de 2026 de la Oficina Territorial de Trabajo, which extends the July list (núm. 129, where the capital was «No comunicada»). The Diputación's server does not answer the VPS; the owner downloaded the PDF in a browser and the annex was read on 1 Dec 2026: «VALLADOLID 13 de mayo 8 de septiembre». Added as a Castilla y León source part "Valladolid (ampliación)".
+
+**Changed.** `/es/festivos/2027/castilla-y-leon/valladolid/` (+ca/en) from "missing" to "published" (13 May, 8 Sep). No title, H1 or description edited by hand; the city title template switches by itself when the days are known.
+
+**Not loaded.** Burgos: the PDF the owner sent comes from calendarios.ideal.es (a newspaper's calendar generator), not an official act; it says 4 and 29 June like the press. Stays "missing" until the BOP de Burgos or the council's act is read.
+
+**Review** with the Spain 2027 family (29 Dec).
