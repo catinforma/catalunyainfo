@@ -5,6 +5,7 @@ import { absoluteUrl } from "@/lib/site";
 
 import { MONTHS, type DateLocale } from "@/lib/programmatic/holidays/format";
 import { DATE_LOCALES, ROUTE } from "@/lib/programmatic/holidays/paths";
+import { dayReadOn } from "@/lib/programmatic/holidays/day-reread";
 
 import { CITIES, cityBySlug, type City } from "./cities";
 import { CITIES_AS_OF } from "./cities-data";
@@ -114,13 +115,13 @@ export function spainDayPaths(): string[] {
 
 /** Sitemap entries for the day pages: each lists its three editions, `x-default` the English one (the site's rule). */
 export function spainDaySitemapEntries(): MetadataRoute.Sitemap {
-  const lastModified = new Date(`${SOURCES_READ_ON}T00:00:00Z`);
   return DATE_LOCALES.flatMap((locale) =>
     DAY_PAGES.map((iso) => {
       const t = spainDayTranslations(iso);
       return {
         url: absoluteUrl(t[locale]),
-        lastModified,
+        // Plan 2.3: the date's own re-reading four weeks before it, when later than the family's reading.
+        lastModified: new Date(`${dayReadOn(iso, SOURCES_READ_ON)}T00:00:00Z`),
         changeFrequency: "weekly" as const,
         priority: 0.6,
         alternates: { languages: { ca: absoluteUrl(t.ca), es: absoluteUrl(t.es), en: absoluteUrl(t.en), "x-default": absoluteUrl(t.en) } },

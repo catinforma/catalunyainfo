@@ -9,6 +9,7 @@ import { REVALIDATE_NIGHTLY_PATTERN } from "@/lib/content/day-dependent";
 import { seasonalRefreshPaths } from "@/lib/engagement/seasonal-refresh";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { holidayRefreshPaths } from "@/lib/programmatic/holidays/routing";
+import { pastDayRefreshPaths } from "@/lib/programmatic/holidays/past-day";
 import { snippetRefreshPaths } from "@/lib/programmatic/christmas-fairs/snippet-refresh";
 import { weekendRefreshPaths } from "@/lib/programmatic/weekend/routing";
 import { weeklyMarketsRefreshPaths } from "@/lib/programmatic/weekly-markets/routing";
@@ -56,6 +57,10 @@ export async function GET(request: Request) {
   // name their next holiday: rebuilt the night after each of their holidays.
   const holidayPaths = holidayRefreshPaths(todayInCatalonia());
   for (const path of holidayPaths) revalidate(path);
+  // The past day pages (Catalonia date pages, Spain 2027 day pages) name the next holiday under their
+  // answer (plan 2.4, past-day.ts): rebuilt on the night after a date that moves it on.
+  const pastDayPaths = pastDayRefreshPaths(todayInCatalonia());
+  for (const path of pastDayPaths) revalidate(path);
   // The weekly market pages (/ca/mercats-setmanals/, /es/mercados-semanales/,
   // /en/weekly-markets/ and the town pages) print the next session of the
   // Madrid day: rebuilt every night, ahead of the first visitors of the day.

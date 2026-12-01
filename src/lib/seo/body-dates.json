@@ -23,9 +23,9 @@
    "files": 3
   },
   "block:shopsChristmas": {
-   "date": "2026-11-29T00:10:14.000Z",
-   "fingerprint": "v1:69e2e0471e448d039e5ed9046dd894bc",
-   "files": 23
+   "date": "2026-12-01T18:05:42.763Z",
+   "fingerprint": "v1:a96e55c4081023b5db8ee9b8aedf46aa",
+   "files": 24
   },
   "block:touristTax": {
    "date": "2026-11-25T14:49:33.729Z",
@@ -98,8 +98,8 @@
    "files": 31
   },
   "gordo": {
-   "date": "2026-11-28T14:46:50.000Z",
-   "fingerprint": "v1:372b51cdeb253f3db488d37b31465798",
+   "date": "2026-12-01T18:05:42.763Z",
+   "fingerprint": "v1:a9135531443f6008576451deb4743628",
    "files": 40
   },
   "grossa-check": {
@@ -108,14 +108,14 @@
    "files": 13
   },
   "holidays": {
-   "date": "2026-12-01T17:57:22.000Z",
-   "fingerprint": "v1:e66578170099ec85a1ec0962cb8444be",
-   "files": 54
+   "date": "2026-12-01T18:05:42.763Z",
+   "fingerprint": "v1:3b49e071e7ba8b83a1f7c95c6f2a10bc",
+   "files": 57
   },
   "holidays-report": {
-   "date": "2026-11-29T00:10:14.000Z",
-   "fingerprint": "v1:f9ac3c33d9003ba237479df6de69f0ed",
-   "files": 16
+   "date": "2026-12-01T18:05:42.763Z",
+   "fingerprint": "v1:0da6d5fd085038807a0477e6095276fe",
+   "files": 17
   },
   "home-purchase-tax": {
    "date": "2026-12-01T17:53:25.000Z",
@@ -258,18 +258,18 @@
    "files": 12
   },
   "spain-2027": {
-   "date": "2026-12-01T14:34:48.238Z",
-   "fingerprint": "v1:27e74c6801bb96135740d419d93611e5",
+   "date": "2026-12-01T18:05:42.763Z",
+   "fingerprint": "v1:4a6d318fe6185682214a424bb39aae89",
    "files": 37
   },
   "spain-2027-days": {
-   "date": "2026-12-01T14:34:48.238Z",
-   "fingerprint": "v1:203b4b8338305530f77d29cab99fd5db",
-   "files": 24
+   "date": "2026-12-01T18:05:42.763Z",
+   "fingerprint": "v1:f5061b841cfaa65e69159a182275f459",
+   "files": 26
   },
   "spain-2027-editions": {
-   "date": "2026-12-01T14:34:48.238Z",
-   "fingerprint": "v1:fee44f38c71d4e07f0c2c58c795a037f",
+   "date": "2026-12-01T18:05:42.763Z",
+   "fingerprint": "v1:e449b6cd9c5eea7326d5ba224a4bbd33",
    "files": 44
   },
   "today": {

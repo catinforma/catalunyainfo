@@ -72,11 +72,12 @@ test("Spain day pages: the component prints the lists from the same helpers the 
   for (const loc of LOCALES) assert.match(DAYS_TSX, new RegExp(`\\.\\.\\.DAY_LIST_UI\\.${loc},`));
   assert.match(DAYS_TSX, /place: \(r\) => dayPlaceLabel\(r, "es"\)/);
   assert.match(DAYS_TSX, /place: \(r\) => dayPlaceLabel\(r, L\)/);
-  assert.equal((DAYS_TSX.match(/\{dayHolderNote\(h, several, locale\)\}/g) ?? []).length, 2);
-  // BridgeList: "<run> — <in> <places>." then the note; WhereLists: headings "On (n)", "Off (n)".
+  // BridgeList: "<run> — <in> <places>." then the note; WhereLists (plan 2.1, 1 Dec 2026): a table whose caption and
+  // rows come from dayWhereCaption / dayWhereRows, the helpers dayWhereLines prints into the FAQ.
   assert.match(DAYS_TSX, /\{w\.run\(g\.run\)\} — \{UI\[locale\]\.in\} \{g\.regions\.length >= 10 \? w\.where\(g\.regions\) : <RegionLinks regions=\{g\.regions\} locale=\{locale\} \/>\}\./);
-  assert.match(DAYS_TSX, /\{ui\.on\} \(\{day\.regions\.length\}\)/);
-  assert.match(DAYS_TSX, /\{ui\.off\} \(\{working\.length\}\)/);
+  assert.match(DAYS_TSX, /\{dayWhereCaption\(day, locale\)\}<\/caption>/);
+  assert.match(DAYS_TSX, /\{dayWhereRows\(day, locale\)\.map\(\(r\) =>/);
+  assert.match(DAYS_TSX, /<td>\{r\.on \? <strong>\{ui\.on\}<\/strong> : ui\.off\}<\/td>\s*<td>\{r\.holiday \|\| "—"\}<\/td>/);
   assert.match(DAYS_TSX, /\{ui\.movedTo\}\{" "\}/);
   assert.match(DAYS_TSX, /\{i === 0 \? "" : i === regions\.length - 1 \? and : ", "\}/);
 });

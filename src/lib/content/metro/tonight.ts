@@ -102,6 +102,16 @@ function sentence(day: MetroDay, locale: Locale): string {
   return (day.opensAtFive ? t.opens : t.continues).replace("{close}", t.close[day.close]);
 }
 
+/**
+ * One day's hours as a sentence of its own ("El metro abre a las 5:00 y cierra
+ * a medianoche."), for the "what opens today" lines of the holiday box (plan
+ * 2.2, 1 Dec 2026). TMB's rules re-read that day on the same page.
+ */
+export function metroDaySentence(iso: string, locale: Locale, localHolidays: readonly string[] = []): string {
+  const s = sentence(metroDay(iso, localHolidays), locale);
+  return `${s.charAt(0).toUpperCase()}${s.slice(1)}.`;
+}
+
 /** The two lines the guide prints: today's hours, then tomorrow's, then the caveat. */
 export function metroLines(today: string, locale: Locale, localHolidays: readonly string[] = []) {
   const t = COPY[locale];
