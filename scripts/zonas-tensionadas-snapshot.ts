@@ -284,7 +284,8 @@ const isoOf = (d: string, m: string, y: string) => `${y}-${MONTHS[m]}-${d.padSta
 function parseMivau(html: string): Map<string, Set<string>> {
   const text = decode(html);
   const out = new Map<string, Set<string>>();
-  const sections = text.split(/Zonas de mercado residencial tensionado según Resolución de /).slice(1);
+  // Headings: "… tensionado según Resolución de 14 de marzo de 2024" until Nov 2026, "… tensionado 1T 2024. Resolución de 14 de marzo de 2024" on 1 Dec 2026.
+  const sections = text.split(/Zonas de mercado residencial tensionado (?:según |\dT \d{4}\. )Resolución de /).slice(1);
   for (const s of sections) {
     const head = s.match(/^(\d{1,2}) de (\w+) de (\d{4})/)!;
     const key = isoOf(head[1]!, head[2]!, head[3]!);
