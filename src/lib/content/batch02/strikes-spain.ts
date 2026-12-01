@@ -21,6 +21,8 @@ import {
 } from "./strikes-spain-data";
 import type { L, SpainCallStatus, SpainNotHappening, SpainOpenStrike, SpainStrike } from "./strikes-spain-model";
 import { STRIKE_TOMORROW_ANCHOR } from "./strike-tomorrow-link";
+import { STRIKE_NEWS, madridDayOf, strikeNewsHref, strikeNewsItem, type StrikeNewsPiece } from "./strike-news";
+import { indexCopy, indexLine, indexTableRows, regionRows, sectorOfCatalanScope, sectorRows, type IndexItem } from "./strikes-spain-index";
 
 /**
  * "Huelgas en España": the Spain-wide strikes calendar, one evergreen URL in
@@ -52,7 +54,9 @@ import { STRIKE_TOMORROW_ANCHOR } from "./strike-tomorrow-link";
  *    A test fails 4 days after it, and on the Monday after its week (the
  *    "this week" table would be last week's).
  *  - New strike: add an entry to SPAIN_STRIKES in all three languages,
- *    "called" with minimum services "pending" until an official order is out.
+ *    "called" with minimum services "pending" until an official order is out,
+ *    with its `sector` and `regions` (the by-sector and by-community index).
+ *    Where to look each weekday and the 48-hour target: docs/STRIKES_RUNBOOK.md.
  *  - Minimum services out: status "official" / "published", rewrite `basis`,
  *    `minimumServices.short` and `.text` with the order's link.
  *  - A strike also in the Catalan hub (`catalanEntry`): change its days in
@@ -740,6 +744,8 @@ export interface StrikesSpainInput {
   catalan?: Strike[];
   /** The day the sources were last re-read (default STRIKES_SPAIN_VERIFIED): what every "Fuentes revisadas" line prints. */
   verified?: string;
+  /** 1 Dec 2026: the strike news pieces (default STRIKE_NEWS), for tests. */
+  news?: StrikeNewsPiece[];
 }
 
 /** One row per day and strike, Monday to Sunday; a day without strikes says so. */
@@ -933,6 +939,36 @@ export function pastStrikesBlocks(locale: Locale, asOf: string = STRIKES_SPAIN_A
   ];
 }
 
+/**
+ * 1 Dec 2026 (plan 4.4): what the "by sector / by community" indexes list (strikes-spain-index.ts): the dated strikes still
+ * to come (each to its own section), the open airport strikes (to the airports list) and the Catalonia-only strikes (to
+ * that list). An entry without `regions` is left out of the community index only (a test requires it on every listed one).
+ */
+export function spainIndexItems(locale: Locale, asOf: string = STRIKES_SPAIN_AS_OF, input: StrikesSpainInput = {}): IndexItem[] {
+  const t = T[locale];
+  const strikes = input.strikes ?? SPAIN_STRIKES;
+  const open = input.open ?? SPAIN_OPEN_STRIKES;
+  const ongoing = { ca: "indefinida", es: "indefinida", en: "open-ended" }[locale];
+  return [
+    ...listedSpainStrikes(asOf, strikes).map((strike) => ({
+      anchor: strike.id,
+      label: cap(strike.label[locale]),
+      // The days still to come only: the index answers "is there a strike in my sector / community", not its history.
+      when: spainDays(strike.dates.filter((day) => day >= asOf), locale, false),
+      sector: strike.sector,
+      regions: strike.regions ?? [],
+    })),
+    ...open.map((strike) => ({ anchor: t.airportsId, label: cap(strike.short[locale]), when: ongoing, sector: "air" as const, regions: strike.regions ?? [] })),
+    ...catalanOnlyStrikes(asOf, strikes, input.catalan ?? STRIKES).map((strike) => ({
+      anchor: t.catalanId,
+      label: cap(strike.label[locale]),
+      when: strike.indefinite ? ongoing : catalanDays(strike, locale),
+      sector: sectorOfCatalanScope(strike.scope),
+      regions: ["CT" as const],
+    })),
+  ];
+}
+
 export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPAIN_AS_OF, input: StrikesSpainInput = {}): Block[] {
   const strikes = input.strikes ?? SPAIN_STRIKES;
   const open = input.open ?? SPAIN_OPEN_STRIKES;
@@ -970,6 +1006,10 @@ export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPA
   // 24 Nov 2026: the rail strikes of this calendar have a standing page ("huelga renfe" 1,803 impressions at 3.7, 9 clicks, on a dated page).
   const railPrefix = { ca: "Trens (Renfe, Adif i Rodalies)", es: "Trenes (Renfe, Adif y Rodalies)", en: "Trains (Renfe, Adif and Rodalies)" }[locale];
   blocks.push(...paras(`**${railPrefix}:** ${b2link("strikeRenfe", locale, RENFE_STANDING_ANCHOR[locale])}.`));
+  // 1 Dec 2026 (plan 4.4): one line of anchor links with counts, by sector and by community, to the two index tables below.
+  const indexItems = spainIndexItems(locale, asOf, input);
+  const jump = indexLine(indexItems, locale);
+  if (jump) blocks.push(...paras(jump));
   // 25 Nov 2026: the day-by-day answers moved up, right under the week line and the rail link ("el 25 de noviembre hay huelga" 323 impressions at 9.3,
   // "huelga miercoles 25 noviembre" 180, "huelga 24 noviembre 2026" 175): the first screen now answers the as-of day and the next three.
   const dayAnswers = spainDayAnswers(locale, asOf, input);
@@ -995,10 +1035,29 @@ export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPA
       table(
         t.calendarCaption,
         t.calendarHeaders,
-        listed.map((strike) => [cap(spainDays(strike.dates, locale)), cap(strike.title[locale]), STATUS_LABEL[strike.status][locale], strike.minimumServices.short[locale]]),
+        listed.map((strike) => {
+          // 1 Dec 2026 (plan 4.6): a strike with a news piece links it from its calendar row.
+          const piece = (input.news ?? STRIKE_NEWS).find((item) => item.hub === "spain" && item.strikeId === strike.id && madridDayOf(item.publishedAt) <= asOf);
+          const name = cap(strike.title[locale]);
+          return [cap(spainDays(strike.dates, locale)), piece ? `[${name}](${strikeNewsHref(piece, locale)})` : name, STATUS_LABEL[strike.status][locale], strike.minimumServices.short[locale]];
+        }),
       ),
     );
 
+  }
+
+  /* 1 Dec 2026 (plan 4.4): the same strikes by sector and by community; the rows are the targets of the line at the top. */
+  if (indexItems.length > 0) {
+    const c = indexCopy(locale);
+    const sectors = sectorRows(indexItems, locale);
+    const regions = regionRows(indexItems, locale);
+    blocks.push(heading(2, c.heading, c.id));
+    blocks.push(...paras(c.intro(checked)));
+    blocks.push({ ...table(c.sectorCaption, c.sectorHeaders, indexTableRows(sectors)), rowIds: sectors.map((row) => row.id), tapLinks: true } as Block);
+    blocks.push({ ...table(c.regionCaption, c.regionHeaders, indexTableRows(regions)), rowIds: regions.map((row) => row.id), tapLinks: true } as Block);
+  }
+
+  if (listed.length > 0) {
     /* One section per strike. */
     blocks.push(heading(2, t.detailHeading, t.detailId));
     for (const strike of listed) {
@@ -1012,6 +1071,8 @@ export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPA
           `**${t.status}:** ${lower(STATUS_LABEL[strike.status][locale])}. ${text(strike.basis)}`,
           `**${t.ms}:** ${text(strike.minimumServices.text)}`,
           ...(guides.length > 0 ? [`**${t.more}:** ${guides.join(" · ")}`] : []),
+          // 1 Dec 2026 (plan 4.6): the dated news piece of a big strike, when there is one (strike-news.ts).
+          ...strikeNewsItem(strike.id, "spain", locale, asOf, input.news),
         ),
       );
     }

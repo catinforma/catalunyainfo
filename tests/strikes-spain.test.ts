@@ -52,6 +52,7 @@ import { IMAGE_BY_KEY } from "../src/lib/content/images.ts";
 import { LOCALES, type Locale } from "../src/lib/i18n/config.ts";
 import { NEWS_CYCLE_ENTRY_KEYS } from "../src/lib/seo/news-cycle.ts";
 import { STRIKE_TOMORROW_ANCHOR } from "../src/lib/content/batch02/strike-tomorrow-link.ts";
+import { STRIKE_NEWS, strikeNewsHref } from "../src/lib/content/batch02/strike-news.ts";
 
 /**
  * "Huelgas en España" (10 Nov 2026): the Spain-wide strikes calendar, one
@@ -86,6 +87,8 @@ const PUBLISHED = new Set([
     LOCALES.map((locale) => `/${locale}/${paths[locale]}/`),
   ),
   SPANISH_ONLY,
+  // 1 Dec 2026 (plan 4.6): the strike news pieces the hub's rows link (strike-news.ts).
+  ...STRIKE_NEWS.flatMap((piece) => LOCALES.map((locale) => strikeNewsHref(piece, locale))),
 ]);
 
 /** News sites: facts are read on the organisers' and the official pages, never on these. */

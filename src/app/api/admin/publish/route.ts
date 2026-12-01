@@ -14,7 +14,7 @@ import { publishFeatures } from "@/lib/content/features/publish";
 import { publishHolidayGuide } from "@/lib/content/holidays/publish";
 import { publishTouristTaxGuide } from "@/lib/content/tourist-tax/publish";
 import { publishMushroomZones } from "@/lib/content/mushroom-zones/publish";
-import { publishB2Article, publishBatch02 } from "@/lib/content/batch02/publish";
+import { publishB2Article, publishB2UnkeyedArticle, publishBatch02 } from "@/lib/content/batch02/publish";
 import { AIRPORT } from "@/lib/content/batch02/airport";
 import { MONUMENTS } from "@/lib/content/batch02/monuments";
 import { SKI } from "@/lib/content/batch02/ski";
@@ -56,6 +56,7 @@ import { MARATO_GUIDE } from "@/lib/content/batch02/marato";
 import { STRIKES_GUIDE } from "@/lib/content/batch02/strikes";
 import { STRIKE_RENFE_GUIDE } from "@/lib/content/batch02/strike-guides";
 import { STRIKES_SPAIN_GUIDE } from "@/lib/content/batch02/strikes-spain";
+import { STRIKE_NEWS, strikeNewsArticle } from "@/lib/content/batch02/strike-news";
 import { MERGED_STRIKE_PATHS, mergedHref, mergedHubHref } from "@/lib/content/batch02/strikes-merged";
 import { archiveTranslations } from "@/lib/content/archive-paths";
 import { PAY_DATES } from "@/lib/content/batch02/pay-dates";
@@ -292,6 +293,13 @@ export async function POST(request: Request) {
     // `huelgas-espana-links`.
     if (wants("huelgas-espana")) published.push(await publishB2Article(STRIKES_SPAIN_GUIDE));
     if (wants("huelgas-espana-links")) published.push(await publishB2Article(STRIKES_GUIDE));
+    // 1 Dec 2026 (plan 4.6): the news piece of a big strike (strike-news.ts), type `news`, in the news sitemap for 48 hours
+    // from its publishedAt. Every piece and both hubs, whose rows link the pieces. Not in `all`: run by name, the day a piece
+    // is added or corrected (docs/STRIKES_RUNBOOK.md).
+    if (only === "strike-news") {
+      for (const piece of STRIKE_NEWS) published.push(await publishB2UnkeyedArticle(strikeNewsArticle(piece)));
+      published.push(await publishB2Article(STRIKES_SPAIN_GUIDE), await publishB2Article(STRIKES_GUIDE));
+    }
     // 28 Nov 2026: after the deploy that ships their redirects (migration/redirects.csv),
     // archive the merged strike pages' rows so no sitemap, feed, listing or hreflang
     // names them, purge them and their hubs from the CDN and tell IndexNow. Not in

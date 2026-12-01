@@ -1278,6 +1278,8 @@ export interface B2Edition {
 export interface B2Article {
   key: B2Key;
   entryKey: string;
+  /** 1 Dec 2026: the entry type the publisher writes; "guide" when absent. "news" only for a strike news piece (strike-news.ts). */
+  entryType?: "guide" | "news";
   categoryKey: string;
   /** Image key in the manifest, when the file exists. */
   heroKey?: string;

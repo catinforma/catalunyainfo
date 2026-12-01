@@ -114,7 +114,7 @@ async function publishEditions(article: B2ArticleBase, editions: [Locale, B2Edit
 
   const spec: ArticleSpec = {
     entryKey: article.entryKey,
-    type: "guide",
+    type: article.entryType ?? "guide",
     categoryKey: article.categoryKey,
     isFeatured: false,
     heroKey: images.length > 0 ? article.heroKey : undefined,
