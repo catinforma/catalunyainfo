@@ -330,15 +330,39 @@ import type { SpainNotHappening, SpainOpenStrike, SpainStrike } from "./strikes-
  * rail, USCA (newest 3 Nov), the Ministry's rail list (newest the 12 Nov resolution for 17 Nov): no new call. Treball's list: newest 23/11/2026. FSC-CCOO
  * road (26 Nov: «CCOO mantiene la huelga en el transporte profesional el 23 y 24 de diciembre»): the draft entry stays a draft (outside 30 Nov-14 Dec).
  * BOE núm. 297 (30 Nov, 266 items) and 296 (28 Nov, 328 items): no strike or minimum-services item. No new strike found for 30 Nov-14 Dec.
+ *
+ * 1 Dec 2026 (20:37-20:48 CET, Tuesday): every source of every strike still to come re-read (worker 23A, ci-fonts; fact pack
+ * research_notes/strikes-1dec-factpack.md; log docs/SEO_EXPERIMENTS.md, "2026-12-01 — Strikes: intake runbook, Spain hub by sector and
+ * community, news-piece mechanism"). No entry changed. Air list: SAERCO nº 56, Outsmart nº 57, Serveo nº 55 at the top; the three PDFs
+ * re-fetched («estará vigente hasta el día 31 de enero de 2027» in each; Outsmart «entrará en vigor el 1 de diciembre de 2026»); Groundforce
+ * BCN still «hasta el 30 de noviembre de 2026» with no new resolution (already removed on 1 Dec, 20C). Rail list: newest still the 12 Nov
+ * Grupo Renfe resolution. Basque list: newest the two care-home orders of 17 Nov (Bizkaia «19 de noviembre de 2026, 17 de diciembre de 2026
+ * y 21 de enero de 2027, de 00.00 a 23:59 horas»; Gipuzkoa «20 de noviembre y 22 y 23 de diciembre de 2026, a jornada completa»), PDFs
+ * re-read; Osakidetza order of 26 Oct unchanged («22.00 horas del 13 de diciembre a las 22.00 horas del 14 de diciembre de 2026»). LAB: the
+ * 13 and 17 Nov notes keep «si en la siguiente Mesa Sectorial del 2 de diciembre no se producen avances, mantendremos las jornadas de huelga
+ * convocadas para el 9 de diciembre en Araba, el 10 en Bizkaia, el 11 en Gipuzkoa y el 14 en el conjunto de Osakidetza»; its new item of 1
+ * Dec (Basque Parliament's health committee) says nothing about the strike. ELA: Anubis bot check again (curl and WebFetch), NOT READ; the
+ * entry's basis already says ELA was last read on 24 Nov. SATSE and UGT Euskadi did not load. CSIF Madrid: call page 97107 unchanged («30 de
+ * noviembre de 2026 y 1, 10, 11, 16 y 18 de diciembre de 2026», 9:00-11:00 and 17:00-19:00); new item 101111 (1 Dec): «ha convocado una
+ * huelga indefinida de paros parciales», «iba a continuar con la convocatoria de paros parciales»; Órdenes 4252/2026 and 4977/2026 and the
+ * 30 Nov summons (Procedimiento 1675/2026) re-fetched from the BOCM; BOCM núm. 288 (1 Dec, 91 items): no strike item. SMU (documentation
+ * page: every notice «Presentado el 4 de noviembre»; huelgamedica.es newest 26 Nov), CESM (newest 27 Nov), SEMAF (newest nº 2026-56, 26
+ * Nov), SCF (newest 30 Nov, a letter on Adif's job pool), SFF-CGT, ALFERRO (83/2026), CCOO rail, USCA (newest 3 Nov): no new call. SEMAF's
+ * Ouigo note still «quedan desconvocados los paros previstos para los días 6 y 9 de noviembre, y 4 y 8 de diciembre». FSC-CCOO road (newest 26
+ * Nov, «CCOO mantiene la huelga en el transporte profesional»): the 23-24 Dec draft stays a draft (no hours, regions or minimum services).
+ * Correos' press room (newest 1 Dec): no strike. BOE núm. 297 (30 Nov) and 298 (1 Dec): no strike or minimum-services item. Aragón's SALUD
+ * list: newest 19 Nov. Not readable today: the BOJA, DOG, BON and GVA lists (404/500), Aena's and Adif's press rooms (404/403), Renfe's (a
+ * script page). No new strike for 1-31 Dec 2026 that a traveller, patient or family would notice; press leads for December (Renfe, postal,
+ * handling, Valencia schools, CESM) were all from earlier years and dropped.
  */
-export const STRIKES_SPAIN_AS_OF: string = "2026-11-30";
+export const STRIKES_SPAIN_AS_OF: string = "2026-12-01";
 
 /**
  * Printed as the page's "last verified" date and in every "checked on" line.
  * Typed as string (not the literal) so a test comparing it with the as-of
  * day never narrows it to `never` when the two differ.
  */
-export const STRIKES_SPAIN_VERIFIED: string = "2026-11-30";
+export const STRIKES_SPAIN_VERIFIED: string = "2026-12-01";
 
 const CDN = "https://cdn.transportes.gob.es/portal-web-transportes";
 const FICA = "https://ugt-fica.org/component/content/article";

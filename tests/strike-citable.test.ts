@@ -46,7 +46,8 @@ const PAGES: Page[] = [
   { name: "Spain hub", key: "strikesSpain", article: STRIKES_SPAIN_GUIDE, verified: STRIKES_SPAIN_VERIFIED },
 ];
 
-const LINE = /^\*\*((?:Fonts revisades (?:el|l')|Fuentes revisadas el|Sources checked on) [^:]+):\*\* (.+)\.$/;
+// 1 Dec 2026: "Fonts revisades l'1 de desembre" has no space after the elided article.
+const LINE = /^\*\*((?:Fonts revisades (?:el |l')|Fuentes revisadas el |Sources checked on )[^:]+):\*\* (.+)\.$/;
 const sourcesLineOf = (blocks: Block[]) =>
   blocks.slice(0, 3).find((b) => b.type === "paragraph" && LINE.test((b as { text: string }).text)) as { text: string } | undefined;
 const faqBlocks = (blocks: Block[]) => blocks.filter((b) => b.type === "faq") as unknown as { items: { question: string; answer: string }[] }[];

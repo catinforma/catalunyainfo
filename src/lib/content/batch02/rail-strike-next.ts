@@ -175,17 +175,26 @@ interface Copy {
   where: { rodalies: string; renfe: string; ministry: string; treball: string; live: string; source: string };
 }
 
+/**
+ * 1 Dec 2026: Catalan elides the article before 1 and 11 ("a l'1 de desembre", "llegides l'11 de novembre", "des de l'1"):
+ * the stamp read "A 1 de desembre" on the first re-read of a month. A grammar correction, logged in docs/SEO_EXPERIMENTS.md.
+ */
+const elides = (date: string) => /^1?1 /.test(date);
+const caA = (date: string) => (elides(date) ? `A l'${date}` : `A ${date}`);
+const caEl = (date: string) => (elides(date) ? `l'${date}` : `el ${date}`);
+const caDesDe = (date: string) => (elides(date) ? `des de l'${date}` : `des del ${date}`);
+
 const COPY: Record<Locale, Copy> = {
   ca: {
     heading: "Hi ha vaga de Renfe o Rodalies ara? La propera vaga de trens",
     noneToday: "Avui, cap vaga de Renfe ni de Rodalies amb data",
     strikeToday: "Avui hi ha vaga de trens",
     nextStrike: (days) => `Propera vaga de trens: ${days}`,
-    asOfNone: (date) => `A ${date}: cap vaga de Renfe ni de Rodalies amb data`,
-    asOfStrike: (date) => `A ${date}: hi havia vaga de trens aquell dia`,
-    asOfNext: (date, days) => `A ${date}: propera vaga de trens, ${days}`,
-    staleNote: (today, date) => `Avui, ${today}, encara no hem rellegit les fonts des del ${date}: aquesta és la lectura més recent. Abans de viatjar, mira els enllaços de sota.`,
-    fresh: (today, verified) => `${cap(today)}. Fonts oficials llegides el ${verified}.`,
+    asOfNone: (date) => `${caA(date)}: cap vaga de Renfe ni de Rodalies amb data`,
+    asOfStrike: (date) => `${caA(date)}: hi havia vaga de trens aquell dia`,
+    asOfNext: (date, days) => `${caA(date)}: propera vaga de trens, ${days}`,
+    staleNote: (today, date) => `Avui, ${today}, encara no hem rellegit les fonts ${caDesDe(date)}: aquesta és la lectura més recent. Abans de viatjar, mira els enllaços de sota.`,
+    fresh: (today, verified) => `${cap(today)}. Fonts oficials llegides ${caEl(verified)}.`,
     noneDetail: (last) => `No hi ha cap vaga ferroviària amb data a les fonts oficials que seguim.${last ? ` ${last}` : ""}`,
     lastIs: (days, title) => `L'última va ser ${days}, ${title}.`,
     nextDetail: (days, title, scope, ms) => `${cap(days)}: ${title}. ${scope} ${ms}.`,
@@ -195,7 +204,7 @@ const COPY: Record<Locale, Copy> = {
     msWho:
       "Rodalies i regionals: els fixa la Generalitat per ordre al DOGC. Alta velocitat i llarga distància: el Ministeri de Transports, per resolució.",
     note: (verified) =>
-      `Calculat per a la data d'avui amb les vagues ferroviàries del nostre calendari i les fonts oficials de cadascuna (ordres de serveis mínims, resolucions del Ministeri, comunicats dels sindicats), llegides el ${verified}. «Cap vaga amb data» vol dir que no n'hem trobat cap a aquestes fonts, no que el servei sigui normal: els avisos del dia els publiquen Rodalies i Renfe.`,
+      `Calculat per a la data d'avui amb les vagues ferroviàries del nostre calendari i les fonts oficials de cadascuna (ordres de serveis mínims, resolucions del Ministeri, comunicats dels sindicats), llegides ${caEl(verified)}. «Cap vaga amb data» vol dir que no n'hem trobat cap a aquestes fonts, no que el servei sigui normal: els avisos del dia els publiquen Rodalies i Renfe.`,
     where: {
       rodalies: "Alteracions del servei (Rodalies de Catalunya)",
       renfe: "renfe.com",
@@ -360,9 +369,9 @@ export function railStandingAnswer(asOf: string, locale: Locale, list: RailStrik
   const last = state.last;
   const copy = {
     ca: {
-      none: `A ${checked} no hi havia cap vaga de Renfe, Adif ni Rodalies amb data a les fonts oficials que seguim.${last ? ` L'última va ser ${last.days.ca}.` : ""}`,
-      now: `A ${checked} hi havia vaga de trens: ${items(state.now, "ca")}.`,
-      next: `A ${checked}, la propera vaga de trens amb data era ${first?.days.ca}: ${first?.title.ca}.`,
+      none: `${caA(checked)} no hi havia cap vaga de Renfe, Adif ni Rodalies amb data a les fonts oficials que seguim.${last ? ` L'última va ser ${last.days.ca}.` : ""}`,
+      now: `${caA(checked)} hi havia vaga de trens: ${items(state.now, "ca")}.`,
+      next: `${caA(checked)}, la propera vaga de trens amb data era ${first?.days.ca}: ${first?.title.ca}.`,
     },
     es: {
       none: `A ${checked} no había ninguna huelga de Renfe, Adif ni Rodalies con fecha en las fuentes oficiales que seguimos.${last ? ` La última fue ${last.days.es}.` : ""}`,
@@ -391,9 +400,9 @@ export function railStandingBrief(asOf: string, locale: Locale, list: RailStrike
   const last = state.last;
   const copy = {
     ca: {
-      none: `A ${checked}: cap vaga de Renfe ni de Rodalies amb data.${last ? ` L'última, ${last.days.ca}.` : ""}`,
-      now: `A ${checked}: hi havia vaga de trens (${items(state.now, "ca")}).`,
-      next: `A ${checked}: propera vaga de trens, ${first?.days.ca}.`,
+      none: `${caA(checked)}: cap vaga de Renfe ni de Rodalies amb data.${last ? ` L'última, ${last.days.ca}.` : ""}`,
+      now: `${caA(checked)}: hi havia vaga de trens (${items(state.now, "ca")}).`,
+      next: `${caA(checked)}: propera vaga de trens, ${first?.days.ca}.`,
     },
     es: {
       none: `A ${checked}: ninguna huelga de Renfe ni de Rodalies con fecha.${last ? ` La última, ${last.days.es}.` : ""}`,

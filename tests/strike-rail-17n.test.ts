@@ -87,7 +87,8 @@ test("single source of truth: who calls it, the scope and both minimum-services 
     assert.ok(has(spain().scope[locale]), `${locale}: scope`);
     assert.ok(has(catalan().minimumServices.text[locale]), `${locale}: Rodalies text`);
     // The Spain entry's text with {checked} filled in.
-    const head = spain().minimumServices.text[locale].split("{checked}")[0] ?? "";
+    // 1 Dec 2026: Catalan "El {checked}" is filled as "L'1 de desembre" on the 1st and 11th, so the article is left out of the comparison.
+    const head = (spain().minimumServices.text[locale].split("{checked}")[0] ?? "").replace(/\b[Ee]l $/, "");
     assert.ok(head.length > 5 && has(head), `${locale}: Ministry text`);
   }
 });

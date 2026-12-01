@@ -212,7 +212,7 @@ test("titles and descriptions stay in sync with the entry's dates and status in 
       const past = strikeGuideDescription(key, locale, "2026-12-31", withEntry(strikeId, (s) => ({ ...s, minimumServices: { ...PUBLISHED_MS, status: "none" } })));
       assert.ok(past.length > 30 && past.length <= 155, `${key}/${locale}: ${past}`);
       // 24 Nov 2026: from 18 Dec the Renfe guide's description is the standing page's, stamped with the last re-read.
-      if (key === "strikeRenfe") assert.match(past, /^(A|As of) \d{1,2} (de )?(novembre|noviembre|November) (de )?2026/, `${key}/${locale}: ${past}`);
+      if (key === "strikeRenfe") assert.match(past, /^(A|A l'|As of) ?\d{1,2} (de )?(novembre|noviembre|November|desembre|diciembre|December) (de )?2026/, `${key}/${locale}: ${past}`);
       else assert.match(past, /es va|se fijaron|se anunció|were set|was announced/, `${key}/${locale}: ${past}`);
     }
   }
@@ -615,7 +615,7 @@ test("on a strike day the lead says so; after it, the page speaks of the past an
       // 24 Nov 2026: the Renfe guide after its last strike is the standing page (its lead is dated to the last re-read, from 18 Dec).
       // 27 Nov 2026: dated to the earlier of the two hubs' re-reads (rail-strike-next.ts), which may differ for a day.
       const railChecked = STRIKES_VERIFIED < STRIKES_SPAIN_VERIFIED ? STRIKES_VERIFIED : STRIKES_SPAIN_VERIFIED;
-      if (key === "strikeRenfe") assert.match(text(after.slice(0, 1)), new RegExp(`^(A|As of) ${Number(railChecked.slice(8))} (de )?(novembre|noviembre|November) (de )?2026`), `${key}/${locale}`);
+      if (key === "strikeRenfe") assert.match(text(after.slice(0, 1)), new RegExp(`^(A|A l'|As of) ?${Number(railChecked.slice(8))} (de )?(novembre|noviembre|November|desembre|diciembre|December) (de )?2026`), `${key}/${locale}`);
       else assert.match(text(after.slice(0, 1)), /ja ha passat|ya ha pasado|is over/, `${key}/${locale}`);
       assert.ok(!after.some((b) => b.type === "heading" && (b as { id?: string }).id === "que-fer"), `${key}/${locale}: advice after the strike`);
     }
