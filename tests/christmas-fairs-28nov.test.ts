@@ -107,9 +107,11 @@ test("lights line and FAQ: every fair page whose town has a 2026 switch-on, clea
 /**
  * Date guards. Sabadell's council pages still disagree on the square (one paragraph says Sant Roc): re-read by
  * 8 Dec (the fair runs to 22 Dec), then move REREAD_BY. FEATURED_FAIRS must go when Santa Llúcia ends (23 Dec).
+ * 1 Dec 2026 (worker 23B): re-read, both mentions unchanged (Dr. Robert first sentence, Sant Roc third paragraph);
+ * next look a week later, still before the fair ends.
  */
-const SABADELL_REREAD_BY = "2026-12-08";
-test("date guard: Sabadell's place re-read by 8 Dec; Santa Llúcia featured only while it runs", () => {
+const SABADELL_REREAD_BY = "2026-12-15";
+test("date guard: Sabadell's place re-read by 15 Dec; Santa Llúcia featured only while it runs", () => {
   assert.ok(today() <= SABADELL_REREAD_BY, "re-read web.sabadell.cat/nadal/fira-de-santa-llucia (Sant Roc vs Doctor Robert), then move SABADELL_REREAD_BY");
   for (const [ine, id] of Object.entries(FEATURED_FAIRS)) {
     const town = towns().find((t) => t.ine === ine)!;

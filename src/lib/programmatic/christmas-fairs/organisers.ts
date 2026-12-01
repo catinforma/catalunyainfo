@@ -921,9 +921,14 @@ const PORT_DETAILS: FairDetails = {
  * 22 de desembre"; the Nadal home page still says "a la Plaça del Doctor Robert". Two of the council's three
  * mentions, the newer one on the fair's own page among them, now give Doctor Robert: the entry gives that
  * square and the programme says the other mention is still on the page. Dates, hours and workshops unchanged.
+ *
+ * Re-read on 1 Dec 2026, 20:50 CET (worker 23B, same method, both HTTP 200): no change. The fair's page still
+ * opens "Una vintena de parades s’instal·laran aquests dies a la plaça del Dr. Robert" and its third paragraph
+ * still says "romandrà a la plaça de Sant Roc fins el 22 de desembre"; the Nadal home page still "FIRA DE SANTA
+ * LLÚCIA Del 27 de novembre al 22 de desembre a la Plaça del Doctor Robert"; the five workshops unchanged.
  */
 const SABADELL_DETAILS: FairDetails = {
-  readOn: "2026-11-28",
+  readOn: "2026-12-01",
   organizer: { name: "Ajuntament de Sabadell", url: "https://web.sabadell.cat/nadal/fira-de-santa-llucia" },
   programme: [
     {
@@ -932,9 +937,9 @@ const SABADELL_DETAILS: FairDetails = {
       en: "**Opens on Friday 27 November at 17:00 and closes on 22 December:** Monday to Friday, 10:00 to 14:00 and 17:00 to 20:00; weekends and holidays, 10:00 to 14:00 and 17:00 to 21:00. About twenty stalls with what you need to decorate the home: trees, tions and nativity figures. The fair is 75 years old.",
     },
     {
-      ca: "**On és:** a la plaça del Doctor Robert, segons la pàgina de Nadal de l'Ajuntament i la primera frase de la pàgina de la fira (llegides el 28 de novembre). Un altre paràgraf d'aquesta pàgina encara diu la plaça de Sant Roc, on la situava el 25 de novembre.",
-      es: "**Dónde es:** en la plaza del Doctor Robert, según la página de Navidad del Ayuntamiento y la primera frase de la página de la feria (leídas el 28 de noviembre). Otro párrafo de esa página aún dice la plaza de Sant Roc, donde la situaba el 25 de noviembre.",
-      en: "**Where it is:** Plaça del Doctor Robert, according to the council's Christmas page and the first sentence of the fair's page (both read on 28 November). Another paragraph of that page still says Plaça de Sant Roc, where it placed the fair on 25 November.",
+      ca: "**On és:** a la plaça del Doctor Robert, segons la pàgina de Nadal de l'Ajuntament i la primera frase de la pàgina de la fira (llegides l'1 de desembre). Un altre paràgraf d'aquesta pàgina encara diu la plaça de Sant Roc, on la situava el 25 de novembre.",
+      es: "**Dónde es:** en la plaza del Doctor Robert, según la página de Navidad del Ayuntamiento y la primera frase de la página de la feria (leídas el 1 de diciembre). Otro párrafo de esa página aún dice la plaza de Sant Roc, donde la situaba el 25 de noviembre.",
+      en: "**Where it is:** Plaça del Doctor Robert, according to the council's Christmas page and the first sentence of the fair's page (both read on 1 December). Another paragraph of that page still says Plaça de Sant Roc, where it placed the fair on 25 November.",
     },
     {
       ca: "**Tallers gratuïts a la fira:** 28 de novembre, d'11 a 14 h, muntatge del pessebre de la fira; 6 de desembre, d'11 a 13 h, pinta-cares; 8 de desembre, d'11 a 13 h, taller de fer un segell; 13 de desembre, de 12 a 13 h, cantada de nadales (escola de música Praeludium); 20 de desembre, d'11 a 13 h, Caga Tió de la fira.",
@@ -1402,7 +1407,7 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     place: "Plaça del Doctor Robert",
     url: "https://web.sabadell.cat/nadal/fira-de-santa-llucia",
     publisher: "Ajuntament de Sabadell",
-    readOn: "2026-11-28",
+    readOn: "2026-12-01",
     quote:
       "Una vintena de parades s’instal·laran aquests dies a la plaça del Dr. Robert per donar la benvinguda al Nadal. La tradicional fira obrirà portes el proper divendres, 27 de novembre, a les 5 de la tarda. … romandrà a la plaça de Sant Roc fins el 22 de desembre de 10 del matí a les 2 del migdia i de 5 de la tarda a 8 del vespre (fins a les 9 de la nit els caps de setmana i festius).",
     hours: {
