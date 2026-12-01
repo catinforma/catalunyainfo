@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { SITE, absoluteUrl, indexingAllowed, siteOrigin } from "@/lib/site";
 import { photoMetaImage } from "@/lib/content/place-photos";
 import { feedPath, feedTitle } from "@/lib/seo/feed-paths";
-import { isLowDemandPath } from "@/lib/seo/low-demand";
+import { isNoindexPath } from "@/lib/seo/low-demand";
 import { isRedirectSource } from "@/lib/seo/redirected";
 import { SHARE_CARD } from "@/lib/seo/share-card";
 import { topicPhoto } from "@/lib/seo/topic-photos";
@@ -92,12 +92,12 @@ export function indexableCluster(
   path: string,
   translations: Partial<Record<Locale, string>>,
 ): Partial<Record<Locale, string>> {
-  if (isLowDemandPath(path) || isRedirectSource(path)) return {};
+  if (isNoindexPath(path) || isRedirectSource(path)) return {};
   const out: Partial<Record<Locale, string>> = {};
   for (const locale of LOCALES) {
     const href = translations[locale];
     // 28 Nov 2026: nor a URL that now redirects (lib/seo/redirected.ts).
-    if (href && !isLowDemandPath(href) && !isRedirectSource(href)) out[locale] = href;
+    if (href && !isNoindexPath(href) && !isRedirectSource(href)) out[locale] = href;
   }
   return out;
 }
@@ -116,12 +116,12 @@ export function indexableSitemapLanguages(
   if (!languages) return languages;
   const kept: Record<string, string> = {};
   for (const [code, href] of Object.entries(languages)) {
-    if (code !== "x-default" && !isLowDemandPath(href) && !isRedirectSource(href)) kept[code] = href;
+    if (code !== "x-default" && !isNoindexPath(href) && !isRedirectSource(href)) kept[code] = href;
   }
   if (Object.keys(kept).length === 0) return undefined;
   const xDefault = languages["x-default"];
   if (xDefault !== undefined) {
-    kept["x-default"] = !isLowDemandPath(xDefault) && !isRedirectSource(xDefault)
+    kept["x-default"] = !isNoindexPath(xDefault) && !isRedirectSource(xDefault)
       ? xDefault
       : (kept[HTML_LANG[X_DEFAULT_LOCALE]] ?? kept[HTML_LANG.ca] ?? url);
   }
@@ -228,9 +228,10 @@ export function buildMetadata(input: PageMetadataInput): Metadata {
   // switcher reads the page's translations, not these alternates.
   const effectiveTranslations = noindex ? {} : (translations ?? { [locale]: path });
   const desc = clampDescription(description);
-  // Templated pages with almost no search demand stay out of the index but
-  // keep their links followed (lib/seo/low-demand.ts).
-  const lowDemand = isLowDemandPath(path);
+  // Templated pages with almost no search demand, and the thin ones of the
+  // 1 Dec 2026 audit, stay out of the index but keep their links followed
+  // (lib/seo/low-demand.ts).
+  const lowDemand = isNoindexPath(path);
   const robotsIndexable = indexingAllowed() && !noindex && !lowDemand;
 
   // The page's own image; else its topic photograph (home, news hub,

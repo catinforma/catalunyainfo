@@ -1,0 +1,11417 @@
+{
+ "readOn": "2026-12-01",
+ "about": "Thin-template audit of 1 Dec 2026 (src/lib/seo/low-demand.ts, THIN_AUDIT_*): the per-place template pages that were in the live sitemap on 1 Dec 2026 and that no audit rule may take out of the index, because in the last 28 days they had at least 1 click or 20 impressions in Search Console, or GA4 recorded a referral / social / unassigned landing on them in 90 days (a sign of an external link). Each value is [clicks, impressions, referral]: the higher of the two 28-day windows.",
+ "windows": {
+  "gsc": [
+   "2026-10-30..2026-11-26 (informes/dades/2026-11-29-gsc-pagines-actual.csv, dataState final)",
+   "2026-11-03..2026-11-30 (Search Console API, dimension page, dataState all, read 2026-12-01)"
+  ],
+  "ga4Referral": "90 days to 2026-11-30, channels Referral, Organic Social, Unassigned"
+ },
+ "sitemapReadOn": "2026-12-01",
+ "listedAbout": "The pages the audit took out of the index (THIN_AUDIT_PATHS), with the same [clicks, impressions, referral] read: all under the bar. (1 Dec 2026 head review: fuel province pages removed from the list; only the 5 pending Spain cities remain.)",
+ "listed": {
+  "/es/festivos/2027/castilla-la-mancha/talavera-de-la-reina/": [
+   0,
+   0,
+   0
+  ],
+  "/es/festivos/2027/castilla-la-mancha/toledo/": [
+   0,
+   14,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/burgos/": [
+   0,
+   10,
+   0
+  ],
+  "/es/festivos/2027/madrid/arganda-del-rey/": [
+   0,
+   0,
+   0
+  ],
+  "/es/festivos/2027/madrid/torrejon-de-ardoz/": [
+   0,
+   15,
+   0
+  ]
+ },
+ "protected": {
+  "/ca/eleccions/abrera/": [
+   3,
+   441,
+   0
+  ],
+  "/ca/eleccions/ager/": [
+   4,
+   43,
+   0
+  ],
+  "/ca/eleccions/agramunt/": [
+   6,
+   96,
+   0
+  ],
+  "/ca/eleccions/aiguafreda/": [
+   6,
+   62,
+   0
+  ],
+  "/ca/eleccions/aiguamurcia/": [
+   3,
+   28,
+   0
+  ],
+  "/ca/eleccions/aiguaviva/": [
+   1,
+   34,
+   0
+  ],
+  "/ca/eleccions/aitona/": [
+   5,
+   30,
+   0
+  ],
+  "/ca/eleccions/albatarrec/": [
+   3,
+   46,
+   0
+  ],
+  "/ca/eleccions/albinyana/": [
+   2,
+   28,
+   0
+  ],
+  "/ca/eleccions/alcanar/": [
+   8,
+   167,
+   0
+  ],
+  "/ca/eleccions/alcarras/": [
+   2,
+   113,
+   0
+  ],
+  "/ca/eleccions/alcoletge/": [
+   3,
+   79,
+   0
+  ],
+  "/ca/eleccions/alcover/": [
+   4,
+   55,
+   0
+  ],
+  "/ca/eleccions/alfarras/": [
+   2,
+   47,
+   0
+  ],
+  "/ca/eleccions/alguaire/": [
+   0,
+   34,
+   0
+  ],
+  "/ca/eleccions/almenar/": [
+   5,
+   61,
+   0
+  ],
+  "/ca/eleccions/almoster/": [
+   0,
+   43,
+   0
+  ],
+  "/ca/eleccions/alos-de-balaguer/": [
+   0,
+   36,
+   0
+  ],
+  "/ca/eleccions/alp/": [
+   9,
+   69,
+   0
+  ],
+  "/ca/eleccions/alpicat/": [
+   4,
+   195,
+   0
+  ],
+  "/ca/eleccions/altafulla/": [
+   3,
+   83,
+   0
+  ],
+  "/ca/eleccions/amer/": [
+   7,
+   70,
+   0
+  ],
+  "/ca/eleccions/amposta/": [
+   4,
+   240,
+   0
+  ],
+  "/ca/eleccions/angles/": [
+   5,
+   114,
+   0
+  ],
+  "/ca/eleccions/anglesola/": [
+   3,
+   26,
+   0
+  ],
+  "/ca/eleccions/arbeca/": [
+   2,
+   66,
+   0
+  ],
+  "/ca/eleccions/arbucies/": [
+   4,
+   122,
+   0
+  ],
+  "/ca/eleccions/arenys-de-munt/": [
+   11,
+   240,
+   0
+  ],
+  "/ca/eleccions/argentona/": [
+   22,
+   279,
+   0
+  ],
+  "/ca/eleccions/artes/": [
+   4,
+   143,
+   0
+  ],
+  "/ca/eleccions/artesa-de-lleida/": [
+   3,
+   40,
+   0
+  ],
+  "/ca/eleccions/artesa-de-segre/": [
+   5,
+   57,
+   0
+  ],
+  "/ca/eleccions/asco/": [
+   2,
+   34,
+   0
+  ],
+  "/ca/eleccions/avia/": [
+   6,
+   82,
+   0
+  ],
+  "/ca/eleccions/avinyo/": [
+   5,
+   57,
+   0
+  ],
+  "/ca/eleccions/avinyonet-de-puigventos/": [
+   5,
+   36,
+   0
+  ],
+  "/ca/eleccions/badalona/": [
+   7,
+   468,
+   0
+  ],
+  "/ca/eleccions/badia-del-valles/": [
+   9,
+   221,
+   0
+  ],
+  "/ca/eleccions/baga/": [
+   4,
+   96,
+   0
+  ],
+  "/ca/eleccions/balaguer/": [
+   10,
+   309,
+   0
+  ],
+  "/ca/eleccions/balenya/": [
+   12,
+   96,
+   0
+  ],
+  "/ca/eleccions/balsareny/": [
+   10,
+   92,
+   0
+  ],
+  "/ca/eleccions/banyeres-del-penedes/": [
+   4,
+   57,
+   0
+  ],
+  "/ca/eleccions/banyoles/": [
+   13,
+   257,
+   0
+  ],
+  "/ca/eleccions/barbera-del-valles/": [
+   1,
+   262,
+   0
+  ],
+  "/ca/eleccions/barcelona/": [
+   35,
+   1074,
+   0
+  ],
+  "/ca/eleccions/begues/": [
+   6,
+   136,
+   0
+  ],
+  "/ca/eleccions/begur/": [
+   7,
+   77,
+   0
+  ],
+  "/ca/eleccions/belianes/": [
+   0,
+   21,
+   0
+  ],
+  "/ca/eleccions/bell-lloc-d-urgell/": [
+   3,
+   51,
+   0
+  ],
+  "/ca/eleccions/bellcaire-d-urgell/": [
+   2,
+   28,
+   0
+  ],
+  "/ca/eleccions/bellvei/": [
+   2,
+   24,
+   0
+  ],
+  "/ca/eleccions/bellver-de-cerdanya/": [
+   4,
+   44,
+   0
+  ],
+  "/ca/eleccions/bellvis/": [
+   2,
+   32,
+   0
+  ],
+  "/ca/eleccions/benavent-de-segria/": [
+   2,
+   38,
+   0
+  ],
+  "/ca/eleccions/benissanet/": [
+   1,
+   21,
+   0
+  ],
+  "/ca/eleccions/berga/": [
+   2,
+   259,
+   0
+  ],
+  "/ca/eleccions/besalu/": [
+   2,
+   52,
+   0
+  ],
+  "/ca/eleccions/bescano/": [
+   16,
+   122,
+   0
+  ],
+  "/ca/eleccions/bigues-i-riells-del-fai/": [
+   14,
+   308,
+   0
+  ],
+  "/ca/eleccions/biosca/": [
+   2,
+   43,
+   0
+  ],
+  "/ca/eleccions/blanes/": [
+   5,
+   287,
+   0
+  ],
+  "/ca/eleccions/bordils/": [
+   6,
+   63,
+   0
+  ],
+  "/ca/eleccions/cabanes/": [
+   1,
+   25,
+   0
+  ],
+  "/ca/eleccions/cabrera-d-anoia/": [
+   3,
+   57,
+   0
+  ],
+  "/ca/eleccions/cabrera-de-mar/": [
+   6,
+   89,
+   0
+  ],
+  "/ca/eleccions/cabrils/": [
+   4,
+   91,
+   0
+  ],
+  "/ca/eleccions/cadaques/": [
+   2,
+   74,
+   0
+  ],
+  "/ca/eleccions/calaf/": [
+   4,
+   74,
+   0
+  ],
+  "/ca/eleccions/calafell/": [
+   29,
+   533,
+   0
+  ],
+  "/ca/eleccions/calders/": [
+   2,
+   54,
+   0
+  ],
+  "/ca/eleccions/caldes-d-estrac/": [
+   2,
+   72,
+   0
+  ],
+  "/ca/eleccions/caldes-de-montbui/": [
+   8,
+   244,
+   0
+  ],
+  "/ca/eleccions/calella/": [
+   6,
+   224,
+   0
+  ],
+  "/ca/eleccions/calldetenes/": [
+   6,
+   94,
+   0
+  ],
+  "/ca/eleccions/callus/": [
+   1,
+   57,
+   0
+  ],
+  "/ca/eleccions/calonge-i-sant-antoni/": [
+   20,
+   193,
+   0
+  ],
+  "/ca/eleccions/campdevanol/": [
+   5,
+   96,
+   0
+  ],
+  "/ca/eleccions/campins/": [
+   1,
+   23,
+   0
+  ],
+  "/ca/eleccions/camprodon/": [
+   4,
+   76,
+   0
+  ],
+  "/ca/eleccions/canovelles/": [
+   1,
+   50,
+   0
+  ],
+  "/ca/eleccions/canoves-i-samalus/": [
+   4,
+   42,
+   0
+  ],
+  "/ca/eleccions/canyelles/": [
+   3,
+   39,
+   0
+  ],
+  "/ca/eleccions/capcanes/": [
+   1,
+   17,
+   0
+  ],
+  "/ca/eleccions/capellades/": [
+   0,
+   86,
+   0
+  ],
+  "/ca/eleccions/capolat/": [
+   0,
+   26,
+   0
+  ],
+  "/ca/eleccions/cardedeu/": [
+   13,
+   406,
+   0
+  ],
+  "/ca/eleccions/cardona/": [
+   7,
+   167,
+   0
+  ],
+  "/ca/eleccions/casserres/": [
+   2,
+   26,
+   0
+  ],
+  "/ca/eleccions/castell-d-aro-platja-d-aro-i-s-agaro/": [
+   26,
+   205,
+   0
+  ],
+  "/ca/eleccions/castellar-del-valles/": [
+   5,
+   302,
+   0
+  ],
+  "/ca/eleccions/castellbell-i-el-vilar/": [
+   5,
+   103,
+   0
+  ],
+  "/ca/eleccions/castellbisbal/": [
+   6,
+   113,
+   0
+  ],
+  "/ca/eleccions/castellcir/": [
+   2,
+   25,
+   0
+  ],
+  "/ca/eleccions/castelldefels/": [
+   2,
+   168,
+   0
+  ],
+  "/ca/eleccions/castellet-i-la-gornal/": [
+   1,
+   37,
+   0
+  ],
+  "/ca/eleccions/castellfollit-de-la-roca/": [
+   4,
+   36,
+   0
+  ],
+  "/ca/eleccions/castellfollit-del-boix/": [
+   3,
+   17,
+   0
+  ],
+  "/ca/eleccions/castellgali/": [
+   9,
+   142,
+   0
+  ],
+  "/ca/eleccions/castellnou-de-bages/": [
+   3,
+   80,
+   0
+  ],
+  "/ca/eleccions/castello-d-empuries/": [
+   17,
+   161,
+   0
+  ],
+  "/ca/eleccions/castelltercol/": [
+   5,
+   83,
+   0
+  ],
+  "/ca/eleccions/castellvell-del-camp/": [
+   8,
+   50,
+   0
+  ],
+  "/ca/eleccions/castellvi-de-la-marca/": [
+   0,
+   34,
+   0
+  ],
+  "/ca/eleccions/castellvi-de-rosanes/": [
+   3,
+   22,
+   0
+  ],
+  "/ca/eleccions/celra/": [
+   8,
+   136,
+   0
+  ],
+  "/ca/eleccions/centelles/": [
+   5,
+   177,
+   0
+  ],
+  "/ca/eleccions/cerdanyola-del-valles/": [
+   1,
+   667,
+   0
+  ],
+  "/ca/eleccions/cervello/": [
+   1,
+   63,
+   0
+  ],
+  "/ca/eleccions/cervera/": [
+   7,
+   217,
+   0
+  ],
+  "/ca/eleccions/cervia-de-ter/": [
+   1,
+   31,
+   0
+  ],
+  "/ca/eleccions/colera/": [
+   3,
+   20,
+   0
+  ],
+  "/ca/eleccions/collbato/": [
+   10,
+   117,
+   0
+  ],
+  "/ca/eleccions/comarca/bages/": [
+   0,
+   44,
+   0
+  ],
+  "/ca/eleccions/comarca/baix-llobregat/": [
+   4,
+   53,
+   0
+  ],
+  "/ca/eleccions/comarca/cerdanya/": [
+   3,
+   61,
+   0
+  ],
+  "/ca/eleccions/comarca/ripolles/": [
+   2,
+   40,
+   0
+  ],
+  "/ca/eleccions/comarca/solsones/": [
+   2,
+   31,
+   0
+  ],
+  "/ca/eleccions/conca-de-dalt/": [
+   1,
+   15,
+   0
+  ],
+  "/ca/eleccions/constanti/": [
+   2,
+   33,
+   0
+  ],
+  "/ca/eleccions/corbera-de-llobregat/": [
+   5,
+   97,
+   0
+  ],
+  "/ca/eleccions/cornella-de-llobregat/": [
+   7,
+   205,
+   0
+  ],
+  "/ca/eleccions/cornella-del-terri/": [
+   4,
+   48,
+   0
+  ],
+  "/ca/eleccions/cornudella-de-montsant/": [
+   4,
+   40,
+   0
+  ],
+  "/ca/eleccions/creixell/": [
+   4,
+   100,
+   0
+  ],
+  "/ca/eleccions/cruilles-monells-i-sant-sadurni-de-l-heura/": [
+   1,
+   37,
+   0
+  ],
+  "/ca/eleccions/cubelles/": [
+   5,
+   137,
+   0
+  ],
+  "/ca/eleccions/cunit/": [
+   3,
+   207,
+   0
+  ],
+  "/ca/eleccions/darnius/": [
+   2,
+   21,
+   0
+  ],
+  "/ca/eleccions/deltebre/": [
+   2,
+   74,
+   0
+  ],
+  "/ca/eleccions/dosrius/": [
+   4,
+   95,
+   0
+  ],
+  "/ca/eleccions/el-bruc/": [
+   6,
+   87,
+   0
+  ],
+  "/ca/eleccions/el-catllar/": [
+   12,
+   87,
+   0
+  ],
+  "/ca/eleccions/el-far-d-emporda/": [
+   0,
+   23,
+   0
+  ],
+  "/ca/eleccions/el-masnou/": [
+   8,
+   325,
+   0
+  ],
+  "/ca/eleccions/el-morell/": [
+   4,
+   63,
+   0
+  ],
+  "/ca/eleccions/el-palau-d-anglesola/": [
+   7,
+   70,
+   0
+  ],
+  "/ca/eleccions/el-papiol/": [
+   3,
+   110,
+   0
+  ],
+  "/ca/eleccions/el-pinell-de-brai/": [
+   2,
+   31,
+   0
+  ],
+  "/ca/eleccions/el-pla-del-penedes/": [
+   0,
+   38,
+   0
+  ],
+  "/ca/eleccions/el-pont-de-suert/": [
+   4,
+   50,
+   0
+  ],
+  "/ca/eleccions/el-pont-de-vilomara-i-rocafort/": [
+   2,
+   94,
+   0
+  ],
+  "/ca/eleccions/el-port-de-la-selva/": [
+   5,
+   105,
+   0
+  ],
+  "/ca/eleccions/el-prat-de-llobregat/": [
+   14,
+   499,
+   0
+  ],
+  "/ca/eleccions/el-vendrell/": [
+   2,
+   230,
+   0
+  ],
+  "/ca/eleccions/els-hostalets-de-pierola/": [
+   1,
+   52,
+   0
+  ],
+  "/ca/eleccions/els-pallaresos/": [
+   7,
+   86,
+   0
+  ],
+  "/ca/eleccions/esparreguera/": [
+   9,
+   415,
+   0
+  ],
+  "/ca/eleccions/espinelves/": [
+   0,
+   21,
+   0
+  ],
+  "/ca/eleccions/esplugues-de-llobregat/": [
+   2,
+   66,
+   0
+  ],
+  "/ca/eleccions/espot/": [
+   0,
+   41,
+   0
+  ],
+  "/ca/eleccions/estamariu/": [
+   0,
+   32,
+   0
+  ],
+  "/ca/eleccions/esterri-d-aneu/": [
+   1,
+   41,
+   0
+  ],
+  "/ca/eleccions/falset/": [
+   3,
+   53,
+   0
+  ],
+  "/ca/eleccions/figaro-montmany/": [
+   5,
+   56,
+   0
+  ],
+  "/ca/eleccions/figols-i-alinya/": [
+   0,
+   22,
+   0
+  ],
+  "/ca/eleccions/figols/": [
+   0,
+   51,
+   0
+  ],
+  "/ca/eleccions/figueres/": [
+   26,
+   560,
+   0
+  ],
+  "/ca/eleccions/folgueroles/": [
+   9,
+   80,
+   0
+  ],
+  "/ca/eleccions/fonollosa/": [
+   10,
+   79,
+   0
+  ],
+  "/ca/eleccions/forallac/": [
+   1,
+   21,
+   0
+  ],
+  "/ca/eleccions/fornells-de-la-selva/": [
+   3,
+   45,
+   0
+  ],
+  "/ca/eleccions/freginals/": [
+   1,
+   21,
+   0
+  ],
+  "/ca/eleccions/gandesa/": [
+   3,
+   41,
+   0
+  ],
+  "/ca/eleccions/gava/": [
+   2,
+   120,
+   0
+  ],
+  "/ca/eleccions/gelida/": [
+   5,
+   115,
+   0
+  ],
+  "/ca/eleccions/girona/": [
+   16,
+   889,
+   0
+  ],
+  "/ca/eleccions/gironella/": [
+   4,
+   108,
+   0
+  ],
+  "/ca/eleccions/golmes/": [
+   5,
+   69,
+   0
+  ],
+  "/ca/eleccions/granollers/": [
+   7,
+   368,
+   0
+  ],
+  "/ca/eleccions/guissona/": [
+   10,
+   105,
+   0
+  ],
+  "/ca/eleccions/gurb/": [
+   5,
+   95,
+   0
+  ],
+  "/ca/eleccions/horta-de-sant-joan/": [
+   3,
+   28,
+   0
+  ],
+  "/ca/eleccions/hostalric/": [
+   4,
+   83,
+   0
+  ],
+  "/ca/eleccions/igualada/": [
+   29,
+   495,
+   0
+  ],
+  "/ca/eleccions/jorba/": [
+   7,
+   33,
+   0
+  ],
+  "/ca/eleccions/juneda/": [
+   2,
+   44,
+   0
+  ],
+  "/ca/eleccions/l-albiol/": [
+   2,
+   43,
+   0
+  ],
+  "/ca/eleccions/l-aldea/": [
+   2,
+   58,
+   0
+  ],
+  "/ca/eleccions/l-aleixar/": [
+   2,
+   25,
+   0
+  ],
+  "/ca/eleccions/l-ametlla-de-mar/": [
+   6,
+   64,
+   0
+  ],
+  "/ca/eleccions/l-arboc/": [
+   3,
+   46,
+   0
+  ],
+  "/ca/eleccions/l-escala/": [
+   12,
+   264,
+   0
+  ],
+  "/ca/eleccions/l-esquirol/": [
+   4,
+   72,
+   0
+  ],
+  "/ca/eleccions/l-hospitalet-de-llobregat/": [
+   10,
+   299,
+   0
+  ],
+  "/ca/eleccions/la-bisbal-d-emporda/": [
+   11,
+   211,
+   0
+  ],
+  "/ca/eleccions/la-bisbal-del-penedes/": [
+   1,
+   39,
+   0
+  ],
+  "/ca/eleccions/la-canonja/": [
+   1,
+   50,
+   0
+  ],
+  "/ca/eleccions/la-cellera-de-ter/": [
+   5,
+   59,
+   0
+  ],
+  "/ca/eleccions/la-fuliola/": [
+   3,
+   54,
+   0
+  ],
+  "/ca/eleccions/la-garriga/": [
+   14,
+   327,
+   0
+  ],
+  "/ca/eleccions/la-granada/": [
+   0,
+   29,
+   0
+  ],
+  "/ca/eleccions/la-jonquera/": [
+   3,
+   58,
+   0
+  ],
+  "/ca/eleccions/la-llacuna/": [
+   1,
+   42,
+   0
+  ],
+  "/ca/eleccions/la-llagosta/": [
+   5,
+   171,
+   0
+  ],
+  "/ca/eleccions/la-nou-de-bergueda/": [
+   0,
+   21,
+   0
+  ],
+  "/ca/eleccions/la-palma-de-cervello/": [
+   2,
+   44,
+   0
+  ],
+  "/ca/eleccions/la-pobla-de-cervoles/": [
+   1,
+   29,
+   0
+  ],
+  "/ca/eleccions/la-pobla-de-claramunt/": [
+   3,
+   26,
+   0
+  ],
+  "/ca/eleccions/la-pobla-de-mafumet/": [
+   4,
+   79,
+   0
+  ],
+  "/ca/eleccions/la-pobla-de-segur/": [
+   6,
+   60,
+   0
+  ],
+  "/ca/eleccions/la-rapita/": [
+   2,
+   217,
+   0
+  ],
+  "/ca/eleccions/la-riera-de-gaia/": [
+   5,
+   43,
+   0
+  ],
+  "/ca/eleccions/la-roca-del-valles/": [
+   11,
+   159,
+   0
+  ],
+  "/ca/eleccions/la-selva-del-camp/": [
+   11,
+   150,
+   0
+  ],
+  "/ca/eleccions/la-senia/": [
+   2,
+   36,
+   0
+  ],
+  "/ca/eleccions/la-seu-d-urgell/": [
+   20,
+   241,
+   0
+  ],
+  "/ca/eleccions/la-tallada-d-emporda/": [
+   1,
+   23,
+   0
+  ],
+  "/ca/eleccions/la-torre-de-claramunt/": [
+   5,
+   50,
+   0
+  ],
+  "/ca/eleccions/la-vall-d-en-bas/": [
+   10,
+   91,
+   0
+  ],
+  "/ca/eleccions/la-vall-de-bianya/": [
+   3,
+   36,
+   0
+  ],
+  "/ca/eleccions/la-vall-de-boi/": [
+   4,
+   59,
+   0
+  ],
+  "/ca/eleccions/les-borges-blanques/": [
+   5,
+   105,
+   0
+  ],
+  "/ca/eleccions/les-franqueses-del-valles/": [
+   10,
+   238,
+   0
+  ],
+  "/ca/eleccions/les-llosses/": [
+   0,
+   29,
+   0
+  ],
+  "/ca/eleccions/les-masies-de-voltrega/": [
+   4,
+   56,
+   0
+  ],
+  "/ca/eleccions/les-planes-d-hostoles/": [
+   1,
+   25,
+   0
+  ],
+  "/ca/eleccions/les-preses/": [
+   1,
+   30,
+   0
+  ],
+  "/ca/eleccions/les/": [
+   1,
+   56,
+   0
+  ],
+  "/ca/eleccions/linyola/": [
+   3,
+   63,
+   0
+  ],
+  "/ca/eleccions/lladurs/": [
+   1,
+   16,
+   0
+  ],
+  "/ca/eleccions/llagostera/": [
+   6,
+   125,
+   0
+  ],
+  "/ca/eleccions/llanca/": [
+   15,
+   163,
+   0
+  ],
+  "/ca/eleccions/llardecans/": [
+   0,
+   26,
+   0
+  ],
+  "/ca/eleccions/lleida/": [
+   7,
+   661,
+   0
+  ],
+  "/ca/eleccions/llers/": [
+   6,
+   47,
+   0
+  ],
+  "/ca/eleccions/llica-d-amunt/": [
+   4,
+   233,
+   0
+  ],
+  "/ca/eleccions/llica-de-vall/": [
+   5,
+   126,
+   0
+  ],
+  "/ca/eleccions/llinars-del-valles/": [
+   5,
+   138,
+   0
+  ],
+  "/ca/eleccions/llivia/": [
+   5,
+   40,
+   0
+  ],
+  "/ca/eleccions/llorenc-del-penedes/": [
+   1,
+   37,
+   0
+  ],
+  "/ca/eleccions/lloret-de-mar/": [
+   2,
+   165,
+   0
+  ],
+  "/ca/eleccions/macanet-de-la-selva/": [
+   3,
+   78,
+   0
+  ],
+  "/ca/eleccions/malgrat-de-mar/": [
+   5,
+   197,
+   0
+  ],
+  "/ca/eleccions/malla/": [
+   1,
+   41,
+   0
+  ],
+  "/ca/eleccions/manlleu/": [
+   14,
+   386,
+   0
+  ],
+  "/ca/eleccions/manresa/": [
+   14,
+   643,
+   0
+  ],
+  "/ca/eleccions/marganell/": [
+   1,
+   28,
+   0
+  ],
+  "/ca/eleccions/martorell/": [
+   18,
+   483,
+   0
+  ],
+  "/ca/eleccions/martorelles/": [
+   2,
+   60,
+   0
+  ],
+  "/ca/eleccions/masquefa/": [
+   3,
+   105,
+   0
+  ],
+  "/ca/eleccions/matadepera/": [
+   37,
+   1241,
+   0
+  ],
+  "/ca/eleccions/mediona/": [
+   1,
+   46,
+   0
+  ],
+  "/ca/eleccions/mieres/": [
+   0,
+   28,
+   0
+  ],
+  "/ca/eleccions/moia/": [
+   7,
+   146,
+   0
+  ],
+  "/ca/eleccions/molins-de-rei/": [
+   7,
+   251,
+   0
+  ],
+  "/ca/eleccions/mollerussa/": [
+   18,
+   244,
+   0
+  ],
+  "/ca/eleccions/mollet-del-valles/": [
+   5,
+   345,
+   0
+  ],
+  "/ca/eleccions/monistrol-de-montserrat/": [
+   9,
+   91,
+   0
+  ],
+  "/ca/eleccions/mont-ras/": [
+   2,
+   57,
+   0
+  ],
+  "/ca/eleccions/montblanc/": [
+   5,
+   120,
+   0
+  ],
+  "/ca/eleccions/montcada-i-reixac/": [
+   3,
+   159,
+   0
+  ],
+  "/ca/eleccions/montella-i-martinet/": [
+   3,
+   35,
+   0
+  ],
+  "/ca/eleccions/montesquiu/": [
+   2,
+   29,
+   0
+  ],
+  "/ca/eleccions/montferrer-i-castellbo/": [
+   3,
+   41,
+   0
+  ],
+  "/ca/eleccions/montgai/": [
+   0,
+   21,
+   0
+  ],
+  "/ca/eleccions/montgat/": [
+   2,
+   72,
+   0
+  ],
+  "/ca/eleccions/montmajor/": [
+   0,
+   48,
+   0
+  ],
+  "/ca/eleccions/montmelo/": [
+   6,
+   125,
+   0
+  ],
+  "/ca/eleccions/montornes-de-segarra/": [
+   0,
+   26,
+   0
+  ],
+  "/ca/eleccions/montornes-del-valles/": [
+   6,
+   105,
+   0
+  ],
+  "/ca/eleccions/montseny/": [
+   2,
+   29,
+   0
+  ],
+  "/ca/eleccions/mora-d-ebre/": [
+   4,
+   85,
+   0
+  ],
+  "/ca/eleccions/mora-la-nova/": [
+   2,
+   40,
+   0
+  ],
+  "/ca/eleccions/naut-aran/": [
+   0,
+   25,
+   0
+  ],
+  "/ca/eleccions/navarcles/": [
+   8,
+   163,
+   0
+  ],
+  "/ca/eleccions/navas/": [
+   2,
+   122,
+   0
+  ],
+  "/ca/eleccions/navata/": [
+   6,
+   32,
+   0
+  ],
+  "/ca/eleccions/nulles/": [
+   1,
+   25,
+   0
+  ],
+  "/ca/eleccions/odena/": [
+   2,
+   59,
+   0
+  ],
+  "/ca/eleccions/olesa-de-bonesvalls/": [
+   4,
+   54,
+   0
+  ],
+  "/ca/eleccions/oliana/": [
+   1,
+   53,
+   0
+  ],
+  "/ca/eleccions/olius/": [
+   2,
+   52,
+   0
+  ],
+  "/ca/eleccions/olivella/": [
+   2,
+   75,
+   0
+  ],
+  "/ca/eleccions/olost/": [
+   4,
+   55,
+   0
+  ],
+  "/ca/eleccions/olot/": [
+   9,
+   486,
+   0
+  ],
+  "/ca/eleccions/olvan/": [
+   1,
+   28,
+   0
+  ],
+  "/ca/eleccions/orpi/": [
+   0,
+   27,
+   0
+  ],
+  "/ca/eleccions/orrius/": [
+   0,
+   56,
+   0
+  ],
+  "/ca/eleccions/os-de-balaguer/": [
+   3,
+   135,
+   0
+  ],
+  "/ca/eleccions/pacs-del-penedes/": [
+   1,
+   34,
+   0
+  ],
+  "/ca/eleccions/palafolls/": [
+   2,
+   146,
+   0
+  ],
+  "/ca/eleccions/palafrugell/": [
+   7,
+   209,
+   0
+  ],
+  "/ca/eleccions/palamos-i-sant-joan/": [
+   10,
+   295,
+   0
+  ],
+  "/ca/eleccions/palau-saverdera/": [
+   2,
+   37,
+   0
+  ],
+  "/ca/eleccions/palau-solita-i-plegamans/": [
+   14,
+   308,
+   0
+  ],
+  "/ca/eleccions/palleja/": [
+   4,
+   76,
+   0
+  ],
+  "/ca/eleccions/pals/": [
+   2,
+   52,
+   0
+  ],
+  "/ca/eleccions/peralada/": [
+   2,
+   41,
+   0
+  ],
+  "/ca/eleccions/piera/": [
+   8,
+   322,
+   0
+  ],
+  "/ca/eleccions/pineda-de-mar/": [
+   3,
+   295,
+   0
+  ],
+  "/ca/eleccions/pinell-de-solsones/": [
+   2,
+   13,
+   0
+  ],
+  "/ca/eleccions/polinya/": [
+   10,
+   151,
+   0
+  ],
+  "/ca/eleccions/pont-de-molins/": [
+   1,
+   38,
+   0
+  ],
+  "/ca/eleccions/pontons/": [
+   1,
+   28,
+   0
+  ],
+  "/ca/eleccions/ponts/": [
+   3,
+   42,
+   0
+  ],
+  "/ca/eleccions/porqueres/": [
+   6,
+   93,
+   0
+  ],
+  "/ca/eleccions/portbou/": [
+   1,
+   33,
+   0
+  ],
+  "/ca/eleccions/prats-de-llucanes/": [
+   1,
+   107,
+   0
+  ],
+  "/ca/eleccions/premia-de-dalt/": [
+   12,
+   149,
+   0
+  ],
+  "/ca/eleccions/premia-de-mar/": [
+   4,
+   340,
+   0
+  ],
+  "/ca/eleccions/puig-reig/": [
+   6,
+   107,
+   0
+  ],
+  "/ca/eleccions/puigcerda/": [
+   14,
+   234,
+   1
+  ],
+  "/ca/eleccions/puigverd-de-lleida/": [
+   1,
+   19,
+   0
+  ],
+  "/ca/eleccions/quart/": [
+   4,
+   115,
+   0
+  ],
+  "/ca/eleccions/rajadell/": [
+   4,
+   37,
+   0
+  ],
+  "/ca/eleccions/rellinars/": [
+   1,
+   35,
+   0
+  ],
+  "/ca/eleccions/renau/": [
+   1,
+   17,
+   0
+  ],
+  "/ca/eleccions/reus/": [
+   4,
+   416,
+   0
+  ],
+  "/ca/eleccions/rialp/": [
+   4,
+   23,
+   0
+  ],
+  "/ca/eleccions/ribera-d-ondara/": [
+   5,
+   80,
+   0
+  ],
+  "/ca/eleccions/ribes-de-freser/": [
+   5,
+   71,
+   0
+  ],
+  "/ca/eleccions/riells-i-viabrea/": [
+   7,
+   77,
+   0
+  ],
+  "/ca/eleccions/ripoll/": [
+   12,
+   158,
+   0
+  ],
+  "/ca/eleccions/ripollet/": [
+   4,
+   222,
+   0
+  ],
+  "/ca/eleccions/riudarenes/": [
+   0,
+   70,
+   0
+  ],
+  "/ca/eleccions/riudecanyes/": [
+   4,
+   43,
+   0
+  ],
+  "/ca/eleccions/riudecols/": [
+   4,
+   32,
+   0
+  ],
+  "/ca/eleccions/riudellots-de-la-selva/": [
+   1,
+   33,
+   0
+  ],
+  "/ca/eleccions/riudoms/": [
+   18,
+   146,
+   0
+  ],
+  "/ca/eleccions/roda-de-bera/": [
+   13,
+   102,
+   0
+  ],
+  "/ca/eleccions/roda-de-ter/": [
+   13,
+   149,
+   0
+  ],
+  "/ca/eleccions/roquetes/": [
+   5,
+   133,
+   0
+  ],
+  "/ca/eleccions/roses/": [
+   16,
+   282,
+   0
+  ],
+  "/ca/eleccions/rossello/": [
+   3,
+   43,
+   0
+  ],
+  "/ca/eleccions/rubi/": [
+   4,
+   672,
+   0
+  ],
+  "/ca/eleccions/sabadell/": [
+   4,
+   320,
+   0
+  ],
+  "/ca/eleccions/salas-de-pallars/": [
+   2,
+   29,
+   0
+  ],
+  "/ca/eleccions/salou/": [
+   8,
+   102,
+   0
+  ],
+  "/ca/eleccions/salt/": [
+   3,
+   199,
+   0
+  ],
+  "/ca/eleccions/sant-adria-de-besos/": [
+   2,
+   147,
+   0
+  ],
+  "/ca/eleccions/sant-andreu-de-la-barca/": [
+   4,
+   85,
+   0
+  ],
+  "/ca/eleccions/sant-antoni-de-vilamajor/": [
+   2,
+   127,
+   0
+  ],
+  "/ca/eleccions/sant-boi-de-llobregat/": [
+   8,
+   1157,
+   0
+  ],
+  "/ca/eleccions/sant-cebria-de-vallalta/": [
+   6,
+   84,
+   0
+  ],
+  "/ca/eleccions/sant-celoni/": [
+   9,
+   286,
+   0
+  ],
+  "/ca/eleccions/sant-climent-de-llobregat/": [
+   5,
+   76,
+   0
+  ],
+  "/ca/eleccions/sant-climent-sescebes/": [
+   1,
+   25,
+   0
+  ],
+  "/ca/eleccions/sant-cugat-del-valles/": [
+   6,
+   568,
+   0
+  ],
+  "/ca/eleccions/sant-cugat-sesgarrigues/": [
+   2,
+   18,
+   0
+  ],
+  "/ca/eleccions/sant-esteve-de-palautordera/": [
+   2,
+   55,
+   0
+  ],
+  "/ca/eleccions/sant-esteve-sesrovires/": [
+   4,
+   97,
+   0
+  ],
+  "/ca/eleccions/sant-feliu-de-buixalleu/": [
+   2,
+   33,
+   0
+  ],
+  "/ca/eleccions/sant-feliu-de-codines/": [
+   14,
+   145,
+   0
+  ],
+  "/ca/eleccions/sant-feliu-de-llobregat/": [
+   10,
+   222,
+   0
+  ],
+  "/ca/eleccions/sant-fost-de-campsentelles/": [
+   3,
+   79,
+   0
+  ],
+  "/ca/eleccions/sant-fruitos-de-bages/": [
+   31,
+   351,
+   0
+  ],
+  "/ca/eleccions/sant-gregori/": [
+   5,
+   82,
+   0
+  ],
+  "/ca/eleccions/sant-hilari-sacalm/": [
+   8,
+   120,
+   1
+  ],
+  "/ca/eleccions/sant-hipolit-de-voltrega/": [
+   9,
+   46,
+   0
+  ],
+  "/ca/eleccions/sant-iscle-de-vallalta/": [
+   3,
+   58,
+   0
+  ],
+  "/ca/eleccions/sant-jaume-d-enveja/": [
+   3,
+   48,
+   0
+  ],
+  "/ca/eleccions/sant-jaume-de-frontanya/": [
+   1,
+   48,
+   0
+  ],
+  "/ca/eleccions/sant-jaume-dels-domenys/": [
+   1,
+   47,
+   0
+  ],
+  "/ca/eleccions/sant-joan-de-les-abadesses/": [
+   13,
+   78,
+   0
+  ],
+  "/ca/eleccions/sant-joan-de-mollet/": [
+   3,
+   28,
+   0
+  ],
+  "/ca/eleccions/sant-joan-de-vilatorrada/": [
+   17,
+   229,
+   0
+  ],
+  "/ca/eleccions/sant-joan-despi/": [
+   6,
+   323,
+   0
+  ],
+  "/ca/eleccions/sant-joan-les-fonts/": [
+   6,
+   41,
+   0
+  ],
+  "/ca/eleccions/sant-julia-de-ramis/": [
+   7,
+   63,
+   0
+  ],
+  "/ca/eleccions/sant-julia-de-vilatorta/": [
+   5,
+   58,
+   0
+  ],
+  "/ca/eleccions/sant-just-desvern/": [
+   3,
+   120,
+   0
+  ],
+  "/ca/eleccions/sant-llorenc-d-hortons/": [
+   1,
+   60,
+   0
+  ],
+  "/ca/eleccions/sant-llorenc-de-morunys/": [
+   1,
+   25,
+   0
+  ],
+  "/ca/eleccions/sant-llorenc-savall/": [
+   2,
+   74,
+   0
+  ],
+  "/ca/eleccions/sant-marti-de-centelles/": [
+   0,
+   39,
+   0
+  ],
+  "/ca/eleccions/sant-marti-de-tous/": [
+   2,
+   43,
+   0
+  ],
+  "/ca/eleccions/sant-marti-sarroca/": [
+   0,
+   20,
+   0
+  ],
+  "/ca/eleccions/sant-mateu-de-bages/": [
+   0,
+   27,
+   0
+  ],
+  "/ca/eleccions/sant-pere-de-ribes/": [
+   10,
+   341,
+   0
+  ],
+  "/ca/eleccions/sant-pere-de-riudebitlles/": [
+   2,
+   43,
+   0
+  ],
+  "/ca/eleccions/sant-pere-de-vilamajor/": [
+   2,
+   72,
+   0
+  ],
+  "/ca/eleccions/sant-pere-pescador/": [
+   5,
+   37,
+   0
+  ],
+  "/ca/eleccions/sant-pere-sallavinera/": [
+   0,
+   41,
+   0
+  ],
+  "/ca/eleccions/sant-pol-de-mar/": [
+   15,
+   198,
+   0
+  ],
+  "/ca/eleccions/sant-quinti-de-mediona/": [
+   3,
+   47,
+   0
+  ],
+  "/ca/eleccions/sant-quirze-de-besora/": [
+   0,
+   47,
+   0
+  ],
+  "/ca/eleccions/sant-quirze-del-valles/": [
+   1,
+   238,
+   0
+  ],
+  "/ca/eleccions/sant-sadurni-d-anoia/": [
+   14,
+   249,
+   0
+  ],
+  "/ca/eleccions/sant-sadurni-d-osormort/": [
+   1,
+   34,
+   0
+  ],
+  "/ca/eleccions/sant-salvador-de-guardiola/": [
+   8,
+   127,
+   0
+  ],
+  "/ca/eleccions/sant-vicenc-de-castellet/": [
+   8,
+   214,
+   0
+  ],
+  "/ca/eleccions/sant-vicenc-de-montalt/": [
+   9,
+   154,
+   0
+  ],
+  "/ca/eleccions/sant-vicenc-de-torello/": [
+   4,
+   60,
+   0
+  ],
+  "/ca/eleccions/sant-vicenc-dels-horts/": [
+   2,
+   129,
+   0
+  ],
+  "/ca/eleccions/santa-barbara/": [
+   2,
+   29,
+   0
+  ],
+  "/ca/eleccions/santa-coloma-de-cervello/": [
+   6,
+   91,
+   0
+  ],
+  "/ca/eleccions/santa-coloma-de-farners/": [
+   29,
+   266,
+   0
+  ],
+  "/ca/eleccions/santa-coloma-de-gramenet/": [
+   4,
+   256,
+   0
+  ],
+  "/ca/eleccions/santa-coloma-de-queralt/": [
+   1,
+   56,
+   0
+  ],
+  "/ca/eleccions/santa-cristina-d-aro/": [
+   14,
+   177,
+   0
+  ],
+  "/ca/eleccions/santa-eugenia-de-berga/": [
+   9,
+   74,
+   0
+  ],
+  "/ca/eleccions/santa-eulalia-de-riuprimer/": [
+   6,
+   48,
+   0
+  ],
+  "/ca/eleccions/santa-eulalia-de-roncana/": [
+   1,
+   107,
+   0
+  ],
+  "/ca/eleccions/santa-fe-del-penedes/": [
+   1,
+   30,
+   0
+  ],
+  "/ca/eleccions/santa-margarida-de-montbui/": [
+   14,
+   164,
+   0
+  ],
+  "/ca/eleccions/santa-margarida-i-els-monjos/": [
+   6,
+   96,
+   0
+  ],
+  "/ca/eleccions/santa-maria-de-martorelles/": [
+   3,
+   52,
+   0
+  ],
+  "/ca/eleccions/santa-maria-de-palautordera/": [
+   9,
+   116,
+   0
+  ],
+  "/ca/eleccions/santa-oliva/": [
+   2,
+   45,
+   0
+  ],
+  "/ca/eleccions/santa-pau/": [
+   3,
+   41,
+   0
+  ],
+  "/ca/eleccions/santa-perpetua-de-mogoda/": [
+   14,
+   335,
+   0
+  ],
+  "/ca/eleccions/santa-susanna/": [
+   5,
+   92,
+   0
+  ],
+  "/ca/eleccions/santpedor/": [
+   21,
+   357,
+   1
+  ],
+  "/ca/eleccions/sarria-de-ter/": [
+   7,
+   88,
+   0
+  ],
+  "/ca/eleccions/sentmenat/": [
+   9,
+   169,
+   0
+  ],
+  "/ca/eleccions/seva/": [
+   4,
+   54,
+   0
+  ],
+  "/ca/eleccions/sils/": [
+   8,
+   163,
+   0
+  ],
+  "/ca/eleccions/sitges/": [
+   3,
+   278,
+   0
+  ],
+  "/ca/eleccions/solsona/": [
+   2,
+   207,
+   0
+  ],
+  "/ca/eleccions/sort/": [
+   5,
+   52,
+   0
+  ],
+  "/ca/eleccions/soses/": [
+   1,
+   31,
+   0
+  ],
+  "/ca/eleccions/subirats/": [
+   6,
+   97,
+   0
+  ],
+  "/ca/eleccions/suria/": [
+   2,
+   127,
+   0
+  ],
+  "/ca/eleccions/talarn/": [
+   0,
+   21,
+   0
+  ],
+  "/ca/eleccions/taradell/": [
+   5,
+   291,
+   0
+  ],
+  "/ca/eleccions/tarragona/": [
+   1,
+   217,
+   0
+  ],
+  "/ca/eleccions/tarrega/": [
+   2,
+   169,
+   0
+  ],
+  "/ca/eleccions/tavernoles/": [
+   1,
+   22,
+   0
+  ],
+  "/ca/eleccions/teia/": [
+   7,
+   117,
+   0
+  ],
+  "/ca/eleccions/terrades/": [
+   0,
+   22,
+   0
+  ],
+  "/ca/eleccions/terrassa/": [
+   10,
+   1192,
+   0
+  ],
+  "/ca/eleccions/tiana/": [
+   8,
+   191,
+   0
+  ],
+  "/ca/eleccions/tivissa/": [
+   2,
+   40,
+   0
+  ],
+  "/ca/eleccions/tona/": [
+   16,
+   250,
+   0
+  ],
+  "/ca/eleccions/tora/": [
+   1,
+   37,
+   0
+  ],
+  "/ca/eleccions/tordera/": [
+   8,
+   186,
+   0
+  ],
+  "/ca/eleccions/torello/": [
+   7,
+   245,
+   0
+  ],
+  "/ca/eleccions/torredembarra/": [
+   7,
+   195,
+   0
+  ],
+  "/ca/eleccions/torregrossa/": [
+   2,
+   52,
+   0
+  ],
+  "/ca/eleccions/torrelavit/": [
+   4,
+   30,
+   0
+  ],
+  "/ca/eleccions/torrelles-de-foix/": [
+   4,
+   37,
+   0
+  ],
+  "/ca/eleccions/torrelles-de-llobregat/": [
+   2,
+   57,
+   0
+  ],
+  "/ca/eleccions/torres-de-segre/": [
+   1,
+   73,
+   0
+  ],
+  "/ca/eleccions/torroella-de-fluvia/": [
+   1,
+   23,
+   0
+  ],
+  "/ca/eleccions/torroella-de-montgri/": [
+   10,
+   186,
+   0
+  ],
+  "/ca/eleccions/tortosa/": [
+   9,
+   182,
+   1
+  ],
+  "/ca/eleccions/tossa-de-mar/": [
+   2,
+   107,
+   0
+  ],
+  "/ca/eleccions/tremp/": [
+   6,
+   143,
+   0
+  ],
+  "/ca/eleccions/ullastrell/": [
+   10,
+   218,
+   0
+  ],
+  "/ca/eleccions/ulldecona/": [
+   1,
+   127,
+   0
+  ],
+  "/ca/eleccions/vacarisses/": [
+   33,
+   486,
+   0
+  ],
+  "/ca/eleccions/vallbona-d-anoia/": [
+   1,
+   39,
+   0
+  ],
+  "/ca/eleccions/vallfogona-de-balaguer/": [
+   2,
+   52,
+   0
+  ],
+  "/ca/eleccions/vallgorguina/": [
+   3,
+   53,
+   0
+  ],
+  "/ca/eleccions/vallirana/": [
+   3,
+   81,
+   0
+  ],
+  "/ca/eleccions/vallromanes/": [
+   1,
+   39,
+   0
+  ],
+  "/ca/eleccions/valls/": [
+   8,
+   276,
+   0
+  ],
+  "/ca/eleccions/vandellos-i-l-hospitalet-de-l-infant/": [
+   3,
+   53,
+   0
+  ],
+  "/ca/eleccions/verdu/": [
+   4,
+   42,
+   0
+  ],
+  "/ca/eleccions/vic/": [
+   7,
+   618,
+   0
+  ],
+  "/ca/eleccions/vidreres/": [
+   14,
+   240,
+   0
+  ],
+  "/ca/eleccions/vielha-e-mijaran/": [
+   4,
+   58,
+   0
+  ],
+  "/ca/eleccions/vila-rodona/": [
+   2,
+   33,
+   0
+  ],
+  "/ca/eleccions/vila-seca/": [
+   2,
+   165,
+   0
+  ],
+  "/ca/eleccions/vilabertran/": [
+   4,
+   27,
+   0
+  ],
+  "/ca/eleccions/vilablareix/": [
+   8,
+   121,
+   0
+  ],
+  "/ca/eleccions/vilada/": [
+   2,
+   59,
+   0
+  ],
+  "/ca/eleccions/viladamat/": [
+   4,
+   33,
+   0
+  ],
+  "/ca/eleccions/viladecans/": [
+   3,
+   167,
+   0
+  ],
+  "/ca/eleccions/viladecavalls/": [
+   8,
+   476,
+   0
+  ],
+  "/ca/eleccions/viladrau/": [
+   6,
+   50,
+   0
+  ],
+  "/ca/eleccions/vilafant/": [
+   9,
+   98,
+   0
+  ],
+  "/ca/eleccions/vilafranca-del-penedes/": [
+   7,
+   431,
+   0
+  ],
+  "/ca/eleccions/vilagrassa/": [
+   1,
+   30,
+   0
+  ],
+  "/ca/eleccions/vilajuiga/": [
+   0,
+   46,
+   0
+  ],
+  "/ca/eleccions/vilallonga-de-ter/": [
+   2,
+   30,
+   0
+  ],
+  "/ca/eleccions/vilallonga-del-camp/": [
+   2,
+   36,
+   0
+  ],
+  "/ca/eleccions/vilanova-de-bellpuig/": [
+   3,
+   35,
+   0
+  ],
+  "/ca/eleccions/vilanova-de-meia/": [
+   0,
+   29,
+   0
+  ],
+  "/ca/eleccions/vilanova-del-cami/": [
+   5,
+   113,
+   0
+  ],
+  "/ca/eleccions/vilanova-del-valles/": [
+   7,
+   104,
+   0
+  ],
+  "/ca/eleccions/vilanova-i-la-geltru/": [
+   9,
+   457,
+   0
+  ],
+  "/ca/eleccions/vilassar-de-dalt/": [
+   4,
+   123,
+   0
+  ],
+  "/ca/eleccions/vilobi-d-onyar/": [
+   6,
+   68,
+   0
+  ],
+  "/ca/eleccions/vilobi-del-penedes/": [
+   2,
+   38,
+   0
+  ],
+  "/ca/eleccions/vimbodi-i-poblet/": [
+   1,
+   19,
+   0
+  ],
+  "/ca/eleccions/vinyols-i-els-arcs/": [
+   7,
+   58,
+   0
+  ],
+  "/ca/eleccions/xerta/": [
+   1,
+   19,
+   0
+  ],
+  "/ca/embassaments/": [
+   5,
+   637,
+   0
+  ],
+  "/ca/embassaments/darnius-boadella/": [
+   1,
+   75,
+   0
+  ],
+  "/ca/embassaments/foix/": [
+   1,
+   49,
+   0
+  ],
+  "/ca/embassaments/la-baells/": [
+   1,
+   253,
+   0
+  ],
+  "/ca/embassaments/la-llosa-del-cavall/": [
+   0,
+   39,
+   0
+  ],
+  "/ca/embassaments/riudecanyes/": [
+   0,
+   192,
+   0
+  ],
+  "/ca/embassaments/sant-ponc/": [
+   1,
+   47,
+   0
+  ],
+  "/ca/embassaments/sau/": [
+   1,
+   218,
+   0
+  ],
+  "/ca/embassaments/susqueda/": [
+   0,
+   142,
+   0
+  ],
+  "/ca/festius/2027/": [
+   1,
+   93,
+   0
+  ],
+  "/ca/festius/2027/catalunya/": [
+   3,
+   264,
+   0
+  ],
+  "/ca/festius/2027/comunitat-valenciana/gandia/": [
+   4,
+   56,
+   0
+  ],
+  "/ca/festius/2027/dia/29-marc/": [
+   0,
+   276,
+   0
+  ],
+  "/ca/festius/2027/illes-balears/": [
+   1,
+   55,
+   0
+  ],
+  "/ca/festius/2027/illes-balears/ciutadella-de-menorca/": [
+   1,
+   90,
+   0
+  ],
+  "/ca/festius/2027/illes-balears/sant-antoni-de-portmany/": [
+   2,
+   21,
+   0
+  ],
+  "/ca/festius/abrera/": [
+   4,
+   68,
+   0
+  ],
+  "/ca/festius/agramunt/": [
+   4,
+   76,
+   0
+  ],
+  "/ca/festius/aiguaviva/": [
+   1,
+   33,
+   0
+  ],
+  "/ca/festius/alcanar/": [
+   6,
+   102,
+   0
+  ],
+  "/ca/festius/alcarras/": [
+   1,
+   46,
+   0
+  ],
+  "/ca/festius/alella/": [
+   2,
+   61,
+   0
+  ],
+  "/ca/festius/alforja/": [
+   0,
+   38,
+   0
+  ],
+  "/ca/festius/almacelles/": [
+   0,
+   33,
+   0
+  ],
+  "/ca/festius/alp/": [
+   0,
+   67,
+   0
+  ],
+  "/ca/festius/alpicat/": [
+   0,
+   49,
+   0
+  ],
+  "/ca/festius/altafulla/": [
+   5,
+   59,
+   0
+  ],
+  "/ca/festius/amer/": [
+   3,
+   65,
+   0
+  ],
+  "/ca/festius/amposta/": [
+   8,
+   535,
+   0
+  ],
+  "/ca/festius/angles/": [
+   3,
+   104,
+   0
+  ],
+  "/ca/festius/arbucies/": [
+   0,
+   69,
+   0
+  ],
+  "/ca/festius/arenys-de-mar/": [
+   10,
+   131,
+   0
+  ],
+  "/ca/festius/arenys-de-munt/": [
+   6,
+   185,
+   0
+  ],
+  "/ca/festius/artes/": [
+   1,
+   79,
+   0
+  ],
+  "/ca/festius/avinyo/": [
+   1,
+   45,
+   0
+  ],
+  "/ca/festius/avinyonet-del-penedes/": [
+   3,
+   21,
+   1
+  ],
+  "/ca/festius/badalona/": [
+   2,
+   534,
+   0
+  ],
+  "/ca/festius/badia-del-valles/": [
+   2,
+   49,
+   0
+  ],
+  "/ca/festius/baga/": [
+   6,
+   222,
+   0
+  ],
+  "/ca/festius/balaguer/": [
+   2,
+   371,
+   0
+  ],
+  "/ca/festius/balenya/": [
+   0,
+   26,
+   0
+  ],
+  "/ca/festius/balsareny/": [
+   0,
+   42,
+   0
+  ],
+  "/ca/festius/banyoles/": [
+   4,
+   422,
+   0
+  ],
+  "/ca/festius/barcelona/": [
+   6,
+   1472,
+   1
+  ],
+  "/ca/festius/bascara/": [
+   0,
+   36,
+   0
+  ],
+  "/ca/festius/begues/": [
+   2,
+   55,
+   0
+  ],
+  "/ca/festius/begur/": [
+   4,
+   70,
+   0
+  ],
+  "/ca/festius/bellpuig/": [
+   3,
+   33,
+   0
+  ],
+  "/ca/festius/bellver-de-cerdanya/": [
+   2,
+   40,
+   0
+  ],
+  "/ca/festius/berga/": [
+   13,
+   291,
+   0
+  ],
+  "/ca/festius/besalu/": [
+   1,
+   85,
+   0
+  ],
+  "/ca/festius/bescano/": [
+   1,
+   85,
+   0
+  ],
+  "/ca/festius/bigues-i-riells-del-fai/": [
+   1,
+   33,
+   0
+  ],
+  "/ca/festius/blanes/": [
+   11,
+   535,
+   1
+  ],
+  "/ca/festius/boadella-i-les-escaules/": [
+   0,
+   25,
+   0
+  ],
+  "/ca/festius/bot/": [
+   0,
+   29,
+   0
+  ],
+  "/ca/festius/breda/": [
+   3,
+   65,
+   0
+  ],
+  "/ca/festius/brunyola-i-sant-marti-sapresa/": [
+   1,
+   17,
+   0
+  ],
+  "/ca/festius/cabrera-de-mar/": [
+   3,
+   78,
+   0
+  ],
+  "/ca/festius/cabrils/": [
+   5,
+   91,
+   0
+  ],
+  "/ca/festius/cadaques/": [
+   2,
+   71,
+   0
+  ],
+  "/ca/festius/calafell/": [
+   3,
+   135,
+   0
+  ],
+  "/ca/festius/caldes-d-estrac/": [
+   2,
+   59,
+   0
+  ],
+  "/ca/festius/caldes-de-malavella/": [
+   5,
+   109,
+   0
+  ],
+  "/ca/festius/caldes-de-montbui/": [
+   8,
+   217,
+   0
+  ],
+  "/ca/festius/calella/": [
+   10,
+   193,
+   0
+  ],
+  "/ca/festius/calldetenes/": [
+   1,
+   32,
+   0
+  ],
+  "/ca/festius/calonge-i-sant-antoni/": [
+   6,
+   304,
+   0
+  ],
+  "/ca/festius/camarles/": [
+   2,
+   63,
+   0
+  ],
+  "/ca/festius/cambrils/": [
+   5,
+   200,
+   0
+  ],
+  "/ca/festius/campdevanol/": [
+   0,
+   65,
+   0
+  ],
+  "/ca/festius/camprodon/": [
+   2,
+   121,
+   0
+  ],
+  "/ca/festius/canet-de-mar/": [
+   5,
+   103,
+   0
+  ],
+  "/ca/festius/canovelles/": [
+   1,
+   130,
+   0
+  ],
+  "/ca/festius/capellades/": [
+   1,
+   71,
+   0
+  ],
+  "/ca/festius/capolat/": [
+   1,
+   30,
+   0
+  ],
+  "/ca/festius/cardedeu/": [
+   11,
+   287,
+   0
+  ],
+  "/ca/festius/cardona/": [
+   2,
+   55,
+   0
+  ],
+  "/ca/festius/carme/": [
+   0,
+   41,
+   0
+  ],
+  "/ca/festius/cassa-de-la-selva/": [
+   3,
+   147,
+   0
+  ],
+  "/ca/festius/castell-d-aro-platja-d-aro-i-s-agaro/": [
+   6,
+   164,
+   0
+  ],
+  "/ca/festius/castellar-del-valles/": [
+   2,
+   121,
+   0
+  ],
+  "/ca/festius/castellbell-i-el-vilar/": [
+   1,
+   31,
+   0
+  ],
+  "/ca/festius/castellbisbal/": [
+   2,
+   224,
+   0
+  ],
+  "/ca/festius/castelldefels/": [
+   5,
+   141,
+   0
+  ],
+  "/ca/festius/castellgali/": [
+   1,
+   25,
+   0
+  ],
+  "/ca/festius/castello-d-empuries/": [
+   2,
+   51,
+   0
+  ],
+  "/ca/festius/celra/": [
+   0,
+   60,
+   0
+  ],
+  "/ca/festius/centelles/": [
+   5,
+   108,
+   0
+  ],
+  "/ca/festius/cervera/": [
+   5,
+   105,
+   0
+  ],
+  "/ca/festius/collbato/": [
+   0,
+   33,
+   0
+  ],
+  "/ca/festius/comarca/bages/": [
+   0,
+   33,
+   0
+  ],
+  "/ca/festius/comarca/garrotxa/": [
+   1,
+   20,
+   0
+  ],
+  "/ca/festius/comarca/maresme/": [
+   3,
+   88,
+   0
+  ],
+  "/ca/festius/comarca/osona/": [
+   1,
+   45,
+   0
+  ],
+  "/ca/festius/comarca/tarragones/": [
+   2,
+   56,
+   0
+  ],
+  "/ca/festius/comarca/valles-occidental/": [
+   0,
+   43,
+   0
+  ],
+  "/ca/festius/comarca/valles-oriental/": [
+   0,
+   61,
+   0
+  ],
+  "/ca/festius/constanti/": [
+   5,
+   74,
+   0
+  ],
+  "/ca/festius/corbera-de-llobregat/": [
+   3,
+   78,
+   0
+  ],
+  "/ca/festius/corca/": [
+   4,
+   39,
+   0
+  ],
+  "/ca/festius/cornella-de-llobregat/": [
+   3,
+   358,
+   0
+  ],
+  "/ca/festius/cornella-del-terri/": [
+   1,
+   48,
+   0
+  ],
+  "/ca/festius/cubelles/": [
+   3,
+   85,
+   0
+  ],
+  "/ca/festius/cunit/": [
+   0,
+   44,
+   0
+  ],
+  "/ca/festius/das/": [
+   1,
+   39,
+   0
+  ],
+  "/ca/festius/deltebre/": [
+   2,
+   135,
+   0
+  ],
+  "/ca/festius/dia/1-gener-2027/": [
+   0,
+   55,
+   0
+  ],
+  "/ca/festius/dia/1-maig-2027/": [
+   0,
+   57,
+   0
+  ],
+  "/ca/festius/dia/11-setembre-2027/": [
+   1,
+   94,
+   0
+  ],
+  "/ca/festius/dia/12-octubre-2027/": [
+   2,
+   23,
+   0
+  ],
+  "/ca/festius/dia/15-agost-2027/": [
+   2,
+   127,
+   0
+  ],
+  "/ca/festius/dia/17-maig-2027/": [
+   13,
+   668,
+   0
+  ],
+  "/ca/festius/dia/19-marc-2027/": [
+   0,
+   49,
+   0
+  ],
+  "/ca/festius/dia/23-abril-2027/": [
+   1,
+   20,
+   0
+  ],
+  "/ca/festius/dia/24-desembre-2026/": [
+   0,
+   41,
+   0
+  ],
+  "/ca/festius/dia/24-desembre-2027/": [
+   0,
+   26,
+   0
+  ],
+  "/ca/festius/dia/24-juny-2027/": [
+   0,
+   51,
+   0
+  ],
+  "/ca/festius/dia/24-setembre-2027/": [
+   0,
+   69,
+   0
+  ],
+  "/ca/festius/dia/25-desembre-2026/": [
+   1,
+   44,
+   0
+  ],
+  "/ca/festius/dia/25-desembre-2027/": [
+   0,
+   22,
+   0
+  ],
+  "/ca/festius/dia/25-marc-2027/": [
+   0,
+   26,
+   0
+  ],
+  "/ca/festius/dia/26-desembre-2026/": [
+   1,
+   73,
+   0
+  ],
+  "/ca/festius/dia/26-desembre-2027/": [
+   4,
+   96,
+   0
+  ],
+  "/ca/festius/dia/26-marc-2027/": [
+   0,
+   126,
+   0
+  ],
+  "/ca/festius/dia/29-juny-2027/": [
+   1,
+   74,
+   0
+  ],
+  "/ca/festius/dia/29-marc-2027/": [
+   1,
+   871,
+   0
+  ],
+  "/ca/festius/dia/30-novembre-2026/": [
+   5,
+   203,
+   0
+  ],
+  "/ca/festius/dia/31-desembre-2026/": [
+   0,
+   22,
+   0
+  ],
+  "/ca/festius/dia/31-desembre-2027/": [
+   1,
+   53,
+   0
+  ],
+  "/ca/festius/dia/5-gener-2027/": [
+   1,
+   62,
+   0
+  ],
+  "/ca/festius/dia/6-desembre-2027/": [
+   2,
+   134,
+   0
+  ],
+  "/ca/festius/dia/6-gener-2027/": [
+   0,
+   83,
+   0
+  ],
+  "/ca/festius/dia/7-desembre-2026/": [
+   9,
+   332,
+   0
+  ],
+  "/ca/festius/dia/7-desembre-2027/": [
+   1,
+   310,
+   0
+  ],
+  "/ca/festius/dia/8-desembre-2026/": [
+   3,
+   252,
+   0
+  ],
+  "/ca/festius/dia/8-desembre-2027/": [
+   0,
+   30,
+   0
+  ],
+  "/ca/festius/dosrius/": [
+   2,
+   76,
+   0
+  ],
+  "/ca/festius/el-catllar/": [
+   6,
+   53,
+   0
+  ],
+  "/ca/festius/el-far-d-emporda/": [
+   2,
+   76,
+   0
+  ],
+  "/ca/festius/el-masnou/": [
+   0,
+   151,
+   0
+  ],
+  "/ca/festius/el-morell/": [
+   1,
+   93,
+   0
+  ],
+  "/ca/festius/el-palau-d-anglesola/": [
+   0,
+   29,
+   0
+  ],
+  "/ca/festius/el-papiol/": [
+   1,
+   50,
+   0
+  ],
+  "/ca/festius/el-perello/": [
+   3,
+   78,
+   0
+  ],
+  "/ca/festius/el-pla-de-santa-maria/": [
+   2,
+   33,
+   0
+  ],
+  "/ca/festius/el-pont-de-suert/": [
+   0,
+   52,
+   0
+  ],
+  "/ca/festius/el-prat-de-llobregat/": [
+   9,
+   248,
+   0
+  ],
+  "/ca/festius/el-vendrell/": [
+   11,
+   303,
+   0
+  ],
+  "/ca/festius/els-alamus/": [
+   1,
+   44,
+   0
+  ],
+  "/ca/festius/els-pallaresos/": [
+   0,
+   34,
+   0
+  ],
+  "/ca/festius/esparreguera/": [
+   3,
+   123,
+   0
+  ],
+  "/ca/festius/esplugues-de-llobregat/": [
+   3,
+   135,
+   0
+  ],
+  "/ca/festius/falset/": [
+   3,
+   73,
+   0
+  ],
+  "/ca/festius/figueres/": [
+   11,
+   463,
+   0
+  ],
+  "/ca/festius/flix/": [
+   0,
+   39,
+   0
+  ],
+  "/ca/festius/font-rubi/": [
+   1,
+   13,
+   0
+  ],
+  "/ca/festius/forallac/": [
+   2,
+   22,
+   0
+  ],
+  "/ca/festius/fornells-de-la-selva/": [
+   2,
+   52,
+   0
+  ],
+  "/ca/festius/fortia/": [
+   0,
+   32,
+   0
+  ],
+  "/ca/festius/gaia/": [
+   0,
+   41,
+   0
+  ],
+  "/ca/festius/gava/": [
+   9,
+   265,
+   0
+  ],
+  "/ca/festius/gelida/": [
+   1,
+   79,
+   0
+  ],
+  "/ca/festius/ger/": [
+   1,
+   84,
+   0
+  ],
+  "/ca/festius/ginestar/": [
+   2,
+   50,
+   0
+  ],
+  "/ca/festius/girona/": [
+   2,
+   682,
+   0
+  ],
+  "/ca/festius/granollers/": [
+   6,
+   861,
+   0
+  ],
+  "/ca/festius/guissona/": [
+   3,
+   111,
+   0
+  ],
+  "/ca/festius/gurb/": [
+   3,
+   117,
+   0
+  ],
+  "/ca/festius/horta-de-sant-joan/": [
+   0,
+   42,
+   0
+  ],
+  "/ca/festius/hostalric/": [
+   2,
+   47,
+   0
+  ],
+  "/ca/festius/igualada/": [
+   10,
+   348,
+   0
+  ],
+  "/ca/festius/isona-i-conca-della/": [
+   0,
+   39,
+   0
+  ],
+  "/ca/festius/jafre/": [
+   1,
+   29,
+   0
+  ],
+  "/ca/festius/l-aldea/": [
+   1,
+   41,
+   0
+  ],
+  "/ca/festius/l-ametlla-de-mar/": [
+   3,
+   110,
+   0
+  ],
+  "/ca/festius/l-ametlla-del-valles/": [
+   3,
+   89,
+   0
+  ],
+  "/ca/festius/l-ampolla/": [
+   12,
+   102,
+   0
+  ],
+  "/ca/festius/l-arboc/": [
+   2,
+   53,
+   0
+  ],
+  "/ca/festius/l-armentera/": [
+   0,
+   33,
+   0
+  ],
+  "/ca/festius/l-escala/": [
+   7,
+   114,
+   0
+  ],
+  "/ca/festius/l-espluga-de-francoli/": [
+   0,
+   52,
+   0
+  ],
+  "/ca/festius/l-hospitalet-de-llobregat/": [
+   3,
+   158,
+   0
+  ],
+  "/ca/festius/la-bisbal-d-emporda/": [
+   7,
+   164,
+   0
+  ],
+  "/ca/festius/la-bisbal-del-penedes/": [
+   1,
+   31,
+   0
+  ],
+  "/ca/festius/la-fatarella/": [
+   1,
+   35,
+   0
+  ],
+  "/ca/festius/la-galera/": [
+   0,
+   66,
+   0
+  ],
+  "/ca/festius/la-garriga/": [
+   4,
+   176,
+   0
+  ],
+  "/ca/festius/la-granada/": [
+   1,
+   22,
+   0
+  ],
+  "/ca/festius/la-llacuna/": [
+   1,
+   31,
+   0
+  ],
+  "/ca/festius/la-llagosta/": [
+   2,
+   54,
+   0
+  ],
+  "/ca/festius/la-palma-de-cervello/": [
+   0,
+   27,
+   0
+  ],
+  "/ca/festius/la-pobla-de-mafumet/": [
+   5,
+   82,
+   0
+  ],
+  "/ca/festius/la-pobla-de-segur/": [
+   3,
+   45,
+   0
+  ],
+  "/ca/festius/la-rapita/": [
+   3,
+   137,
+   0
+  ],
+  "/ca/festius/la-riba/": [
+   3,
+   62,
+   0
+  ],
+  "/ca/festius/la-roca-del-valles/": [
+   0,
+   125,
+   0
+  ],
+  "/ca/festius/la-selva-del-camp/": [
+   4,
+   127,
+   0
+  ],
+  "/ca/festius/la-seu-d-urgell/": [
+   9,
+   154,
+   0
+  ],
+  "/ca/festius/la-vall-de-boi/": [
+   1,
+   72,
+   0
+  ],
+  "/ca/festius/les-franqueses-del-valles/": [
+   10,
+   175,
+   0
+  ],
+  "/ca/festius/les/": [
+   1,
+   165,
+   0
+  ],
+  "/ca/festius/llagostera/": [
+   1,
+   128,
+   0
+  ],
+  "/ca/festius/llanca/": [
+   1,
+   115,
+   0
+  ],
+  "/ca/festius/lleida/": [
+   1,
+   649,
+   0
+  ],
+  "/ca/festius/llica-d-amunt/": [
+   13,
+   141,
+   0
+  ],
+  "/ca/festius/llica-de-vall/": [
+   0,
+   49,
+   0
+  ],
+  "/ca/festius/llinars-del-valles/": [
+   4,
+   92,
+   0
+  ],
+  "/ca/festius/llivia/": [
+   3,
+   49,
+   0
+  ],
+  "/ca/festius/lloret-de-mar/": [
+   3,
+   230,
+   0
+  ],
+  "/ca/festius/macanet-de-la-selva/": [
+   4,
+   82,
+   0
+  ],
+  "/ca/festius/malda/": [
+   1,
+   24,
+   0
+  ],
+  "/ca/festius/manlleu/": [
+   7,
+   247,
+   0
+  ],
+  "/ca/festius/manresa/": [
+   9,
+   740,
+   0
+  ],
+  "/ca/festius/martorell/": [
+   5,
+   238,
+   0
+  ],
+  "/ca/festius/martorelles/": [
+   0,
+   54,
+   0
+  ],
+  "/ca/festius/masquefa/": [
+   3,
+   71,
+   0
+  ],
+  "/ca/festius/matadepera/": [
+   8,
+   199,
+   0
+  ],
+  "/ca/festius/mataro/": [
+   43,
+   866,
+   0
+  ],
+  "/ca/festius/moia/": [
+   4,
+   66,
+   0
+  ],
+  "/ca/festius/molins-de-rei/": [
+   1,
+   166,
+   0
+  ],
+  "/ca/festius/mollerussa/": [
+   12,
+   235,
+   0
+  ],
+  "/ca/festius/mollet-del-valles/": [
+   9,
+   299,
+   0
+  ],
+  "/ca/festius/montcada-i-reixac/": [
+   7,
+   352,
+   0
+  ],
+  "/ca/festius/montella-i-martinet/": [
+   4,
+   37,
+   0
+  ],
+  "/ca/festius/montgat/": [
+   1,
+   44,
+   0
+  ],
+  "/ca/festius/montmelo/": [
+   1,
+   57,
+   0
+  ],
+  "/ca/festius/montornes-del-valles/": [
+   12,
+   227,
+   0
+  ],
+  "/ca/festius/mora-d-ebre/": [
+   6,
+   101,
+   0
+  ],
+  "/ca/festius/mora-la-nova/": [
+   3,
+   64,
+   0
+  ],
+  "/ca/festius/muntanyola/": [
+   0,
+   40,
+   0
+  ],
+  "/ca/festius/naut-aran/": [
+   1,
+   25,
+   0
+  ],
+  "/ca/festius/navarcles/": [
+   2,
+   88,
+   0
+  ],
+  "/ca/festius/navas/": [
+   4,
+   60,
+   0
+  ],
+  "/ca/festius/olesa-de-montserrat/": [
+   5,
+   105,
+   0
+  ],
+  "/ca/festius/olot/": [
+   12,
+   472,
+   0
+  ],
+  "/ca/festius/olvan/": [
+   0,
+   32,
+   0
+  ],
+  "/ca/festius/ordis/": [
+   0,
+   67,
+   0
+  ],
+  "/ca/festius/orista/": [
+   3,
+   82,
+   0
+  ],
+  "/ca/festius/os-de-balaguer/": [
+   0,
+   36,
+   0
+  ],
+  "/ca/festius/pacs-del-penedes/": [
+   0,
+   30,
+   0
+  ],
+  "/ca/festius/palafolls/": [
+   2,
+   77,
+   0
+  ],
+  "/ca/festius/palafrugell/": [
+   3,
+   246,
+   0
+  ],
+  "/ca/festius/palamos-i-sant-joan/": [
+   14,
+   188,
+   0
+  ],
+  "/ca/festius/palau-saverdera/": [
+   1,
+   28,
+   0
+  ],
+  "/ca/festius/palau-solita-i-plegamans/": [
+   14,
+   208,
+   0
+  ],
+  "/ca/festius/palleja/": [
+   3,
+   173,
+   0
+  ],
+  "/ca/festius/parets-del-valles/": [
+   9,
+   131,
+   0
+  ],
+  "/ca/festius/perafita/": [
+   0,
+   20,
+   0
+  ],
+  "/ca/festius/peralada/": [
+   1,
+   48,
+   0
+  ],
+  "/ca/festius/piera/": [
+   4,
+   94,
+   0
+  ],
+  "/ca/festius/pineda-de-mar/": [
+   6,
+   101,
+   0
+  ],
+  "/ca/festius/polinya/": [
+   11,
+   141,
+   0
+  ],
+  "/ca/festius/ponts/": [
+   3,
+   175,
+   0
+  ],
+  "/ca/festius/porrera/": [
+   1,
+   128,
+   0
+  ],
+  "/ca/festius/prades/": [
+   3,
+   55,
+   0
+  ],
+  "/ca/festius/prats-i-sansor/": [
+   1,
+   29,
+   0
+  ],
+  "/ca/festius/premia-de-dalt/": [
+   2,
+   118,
+   0
+  ],
+  "/ca/festius/premia-de-mar/": [
+   3,
+   234,
+   0
+  ],
+  "/ca/festius/puig-reig/": [
+   14,
+   116,
+   0
+  ],
+  "/ca/festius/puigcerda/": [
+   7,
+   172,
+   0
+  ],
+  "/ca/festius/quart/": [
+   0,
+   34,
+   0
+  ],
+  "/ca/festius/reus/": [
+   38,
+   830,
+   0
+  ],
+  "/ca/festius/ribes-de-freser/": [
+   2,
+   72,
+   0
+  ],
+  "/ca/festius/ripoll/": [
+   15,
+   249,
+   0
+  ],
+  "/ca/festius/ripollet/": [
+   4,
+   276,
+   0
+  ],
+  "/ca/festius/riudarenes/": [
+   1,
+   75,
+   0
+  ],
+  "/ca/festius/riudellots-de-la-selva/": [
+   2,
+   50,
+   0
+  ],
+  "/ca/festius/riudoms/": [
+   3,
+   248,
+   0
+  ],
+  "/ca/festius/rocafort-de-queralt/": [
+   1,
+   17,
+   0
+  ],
+  "/ca/festius/roda-de-bera/": [
+   1,
+   71,
+   0
+  ],
+  "/ca/festius/roda-de-ter/": [
+   4,
+   54,
+   0
+  ],
+  "/ca/festius/roquetes/": [
+   3,
+   64,
+   0
+  ],
+  "/ca/festius/roses/": [
+   1,
+   170,
+   0
+  ],
+  "/ca/festius/rubi/": [
+   7,
+   493,
+   0
+  ],
+  "/ca/festius/sabadell/": [
+   1,
+   337,
+   0
+  ],
+  "/ca/festius/sagas/": [
+   3,
+   89,
+   0
+  ],
+  "/ca/festius/sales-de-llierca/": [
+   4,
+   22,
+   0
+  ],
+  "/ca/festius/sallent/": [
+   4,
+   154,
+   0
+  ],
+  "/ca/festius/salomo/": [
+   2,
+   62,
+   0
+  ],
+  "/ca/festius/salou/": [
+   8,
+   139,
+   0
+  ],
+  "/ca/festius/salt/": [
+   7,
+   116,
+   0
+  ],
+  "/ca/festius/sant-adria-de-besos/": [
+   6,
+   83,
+   0
+  ],
+  "/ca/festius/sant-andreu-de-llavaneres/": [
+   0,
+   144,
+   0
+  ],
+  "/ca/festius/sant-aniol-de-finestres/": [
+   1,
+   56,
+   0
+  ],
+  "/ca/festius/sant-antoni-de-vilamajor/": [
+   1,
+   72,
+   0
+  ],
+  "/ca/festius/sant-boi-de-llobregat/": [
+   4,
+   533,
+   0
+  ],
+  "/ca/festius/sant-boi-de-llucanes/": [
+   1,
+   21,
+   0
+  ],
+  "/ca/festius/sant-celoni/": [
+   12,
+   419,
+   0
+  ],
+  "/ca/festius/sant-climent-de-llobregat/": [
+   0,
+   64,
+   0
+  ],
+  "/ca/festius/sant-climent-sescebes/": [
+   0,
+   49,
+   0
+  ],
+  "/ca/festius/sant-cugat-del-valles/": [
+   0,
+   480,
+   0
+  ],
+  "/ca/festius/sant-esteve-de-palautordera/": [
+   3,
+   40,
+   0
+  ],
+  "/ca/festius/sant-esteve-sesrovires/": [
+   4,
+   87,
+   0
+  ],
+  "/ca/festius/sant-feliu-de-codines/": [
+   4,
+   77,
+   0
+  ],
+  "/ca/festius/sant-feliu-de-guixols/": [
+   5,
+   227,
+   0
+  ],
+  "/ca/festius/sant-feliu-de-llobregat/": [
+   29,
+   356,
+   0
+  ],
+  "/ca/festius/sant-feliu-de-pallerols/": [
+   1,
+   31,
+   0
+  ],
+  "/ca/festius/sant-fost-de-campsentelles/": [
+   2,
+   54,
+   0
+  ],
+  "/ca/festius/sant-fruitos-de-bages/": [
+   2,
+   122,
+   0
+  ],
+  "/ca/festius/sant-gregori/": [
+   1,
+   72,
+   0
+  ],
+  "/ca/festius/sant-guim-de-la-plana/": [
+   0,
+   20,
+   0
+  ],
+  "/ca/festius/sant-hilari-sacalm/": [
+   5,
+   101,
+   0
+  ],
+  "/ca/festius/sant-hipolit-de-voltrega/": [
+   2,
+   39,
+   0
+  ],
+  "/ca/festius/sant-joan-de-les-abadesses/": [
+   0,
+   56,
+   0
+  ],
+  "/ca/festius/sant-joan-de-vilatorrada/": [
+   3,
+   68,
+   0
+  ],
+  "/ca/festius/sant-joan-despi/": [
+   3,
+   157,
+   0
+  ],
+  "/ca/festius/sant-joan-les-fonts/": [
+   1,
+   39,
+   0
+  ],
+  "/ca/festius/sant-julia-del-llor-i-bonmati/": [
+   0,
+   46,
+   0
+  ],
+  "/ca/festius/sant-just-desvern/": [
+   3,
+   164,
+   0
+  ],
+  "/ca/festius/sant-llorenc-de-morunys/": [
+   1,
+   46,
+   0
+  ],
+  "/ca/festius/sant-marti-de-centelles/": [
+   4,
+   52,
+   0
+  ],
+  "/ca/festius/sant-marti-de-riucorb/": [
+   1,
+   61,
+   0
+  ],
+  "/ca/festius/sant-marti-de-tous/": [
+   2,
+   129,
+   0
+  ],
+  "/ca/festius/sant-marti-sarroca/": [
+   2,
+   40,
+   0
+  ],
+  "/ca/festius/sant-marti-vell/": [
+   1,
+   27,
+   0
+  ],
+  "/ca/festius/sant-pere-de-ribes/": [
+   9,
+   161,
+   0
+  ],
+  "/ca/festius/sant-pere-de-torello/": [
+   6,
+   144,
+   0
+  ],
+  "/ca/festius/sant-pol-de-mar/": [
+   2,
+   111,
+   0
+  ],
+  "/ca/festius/sant-quinti-de-mediona/": [
+   0,
+   34,
+   0
+  ],
+  "/ca/festius/sant-quirze-de-besora/": [
+   1,
+   19,
+   0
+  ],
+  "/ca/festius/sant-quirze-del-valles/": [
+   10,
+   208,
+   0
+  ],
+  "/ca/festius/sant-sadurni-d-anoia/": [
+   10,
+   330,
+   0
+  ],
+  "/ca/festius/sant-sadurni-d-osormort/": [
+   0,
+   23,
+   0
+  ],
+  "/ca/festius/sant-vicenc-de-castellet/": [
+   5,
+   122,
+   0
+  ],
+  "/ca/festius/sant-vicenc-de-montalt/": [
+   0,
+   74,
+   0
+  ],
+  "/ca/festius/sant-vicenc-de-torello/": [
+   0,
+   51,
+   0
+  ],
+  "/ca/festius/sant-vicenc-dels-horts/": [
+   7,
+   233,
+   0
+  ],
+  "/ca/festius/santa-barbara/": [
+   1,
+   83,
+   0
+  ],
+  "/ca/festius/santa-coloma-de-cervello/": [
+   0,
+   45,
+   0
+  ],
+  "/ca/festius/santa-coloma-de-farners/": [
+   16,
+   172,
+   0
+  ],
+  "/ca/festius/santa-coloma-de-gramenet/": [
+   5,
+   122,
+   0
+  ],
+  "/ca/festius/santa-coloma-de-queralt/": [
+   2,
+   32,
+   0
+  ],
+  "/ca/festius/santa-cristina-d-aro/": [
+   1,
+   40,
+   0
+  ],
+  "/ca/festius/santa-eugenia-de-berga/": [
+   1,
+   39,
+   0
+  ],
+  "/ca/festius/santa-margarida-i-els-monjos/": [
+   12,
+   81,
+   0
+  ],
+  "/ca/festius/santa-maria-de-palautordera/": [
+   4,
+   116,
+   0
+  ],
+  "/ca/festius/santa-oliva/": [
+   0,
+   24,
+   0
+  ],
+  "/ca/festius/santa-pau/": [
+   0,
+   29,
+   0
+  ],
+  "/ca/festius/santa-perpetua-de-mogoda/": [
+   1,
+   141,
+   0
+  ],
+  "/ca/festius/santa-susanna/": [
+   1,
+   64,
+   0
+  ],
+  "/ca/festius/santpedor/": [
+   2,
+   128,
+   0
+  ],
+  "/ca/festius/sentmenat/": [
+   5,
+   107,
+   0
+  ],
+  "/ca/festius/seros/": [
+   1,
+   19,
+   0
+  ],
+  "/ca/festius/seva/": [
+   0,
+   75,
+   0
+  ],
+  "/ca/festius/sils/": [
+   0,
+   61,
+   0
+  ],
+  "/ca/festius/sitges/": [
+   3,
+   140,
+   0
+  ],
+  "/ca/festius/solsona/": [
+   0,
+   110,
+   0
+  ],
+  "/ca/festius/sort/": [
+   2,
+   73,
+   0
+  ],
+  "/ca/festius/suria/": [
+   5,
+   89,
+   0
+  ],
+  "/ca/festius/taradell/": [
+   5,
+   71,
+   0
+  ],
+  "/ca/festius/tarragona/": [
+   0,
+   267,
+   0
+  ],
+  "/ca/festius/tarrega/": [
+   5,
+   198,
+   0
+  ],
+  "/ca/festius/teia/": [
+   5,
+   110,
+   0
+  ],
+  "/ca/festius/termens/": [
+   0,
+   26,
+   0
+  ],
+  "/ca/festius/terrassa/": [
+   1,
+   320,
+   0
+  ],
+  "/ca/festius/tiana/": [
+   1,
+   56,
+   0
+  ],
+  "/ca/festius/tordera/": [
+   5,
+   78,
+   0
+  ],
+  "/ca/festius/torredembarra/": [
+   4,
+   140,
+   0
+  ],
+  "/ca/festius/torrefarrera/": [
+   1,
+   57,
+   0
+  ],
+  "/ca/festius/torregrossa/": [
+   1,
+   47,
+   0
+  ],
+  "/ca/festius/torrelles-de-llobregat/": [
+   4,
+   48,
+   0
+  ],
+  "/ca/festius/torres-de-segre/": [
+   6,
+   94,
+   0
+  ],
+  "/ca/festius/torroella-de-montgri/": [
+   2,
+   307,
+   0
+  ],
+  "/ca/festius/tortosa/": [
+   5,
+   374,
+   0
+  ],
+  "/ca/festius/tossa-de-mar/": [
+   2,
+   91,
+   0
+  ],
+  "/ca/festius/tremp/": [
+   8,
+   119,
+   0
+  ],
+  "/ca/festius/ulldecona/": [
+   0,
+   83,
+   0
+  ],
+  "/ca/festius/vacarisses/": [
+   7,
+   63,
+   0
+  ],
+  "/ca/festius/vallgorguina/": [
+   5,
+   60,
+   0
+  ],
+  "/ca/festius/vallirana/": [
+   3,
+   57,
+   0
+  ],
+  "/ca/festius/valls/": [
+   9,
+   264,
+   0
+  ],
+  "/ca/festius/vandellos-i-l-hospitalet-de-l-infant/": [
+   2,
+   71,
+   0
+  ],
+  "/ca/festius/vic/": [
+   19,
+   1638,
+   0
+  ],
+  "/ca/festius/vidreres/": [
+   2,
+   92,
+   0
+  ],
+  "/ca/festius/vielha-e-mijaran/": [
+   3,
+   90,
+   0
+  ],
+  "/ca/festius/vila-rodona/": [
+   1,
+   73,
+   0
+  ],
+  "/ca/festius/vila-seca/": [
+   0,
+   73,
+   0
+  ],
+  "/ca/festius/vilablareix/": [
+   0,
+   61,
+   0
+  ],
+  "/ca/festius/viladecavalls/": [
+   7,
+   131,
+   0
+  ],
+  "/ca/festius/viladrau/": [
+   1,
+   41,
+   0
+  ],
+  "/ca/festius/vilafant/": [
+   0,
+   24,
+   0
+  ],
+  "/ca/festius/vilallonga-de-ter/": [
+   1,
+   20,
+   0
+  ],
+  "/ca/festius/vilallonga-del-camp/": [
+   1,
+   27,
+   0
+  ],
+  "/ca/festius/vilanova-del-cami/": [
+   1,
+   57,
+   0
+  ],
+  "/ca/festius/vilanova-i-la-geltru/": [
+   8,
+   453,
+   0
+  ],
+  "/ca/festius/vilassar-de-dalt/": [
+   10,
+   141,
+   0
+  ],
+  "/ca/festius/vilassar-de-mar/": [
+   25,
+   606,
+   0
+  ],
+  "/ca/festius/vilaverd/": [
+   3,
+   64,
+   0
+  ],
+  "/ca/festius/vinyols-i-els-arcs/": [
+   1,
+   74,
+   0
+  ],
+  "/ca/festius/xerta/": [
+   2,
+   62,
+   0
+  ],
+  "/ca/fires-de-nadal/aiguafreda/": [
+   3,
+   92,
+   0
+  ],
+  "/ca/fires-de-nadal/altafulla/": [
+   1,
+   159,
+   0
+  ],
+  "/ca/fires-de-nadal/arbucies/": [
+   0,
+   101,
+   0
+  ],
+  "/ca/fires-de-nadal/asco/": [
+   5,
+   130,
+   0
+  ],
+  "/ca/fires-de-nadal/badalona/": [
+   3,
+   67,
+   0
+  ],
+  "/ca/fires-de-nadal/balaguer/": [
+   4,
+   202,
+   0
+  ],
+  "/ca/fires-de-nadal/balsareny/": [
+   9,
+   164,
+   0
+  ],
+  "/ca/fires-de-nadal/banyoles/": [
+   28,
+   618,
+   0
+  ],
+  "/ca/fires-de-nadal/barcelona/": [
+   6,
+   1187,
+   0
+  ],
+  "/ca/fires-de-nadal/berga/": [
+   3,
+   93,
+   0
+  ],
+  "/ca/fires-de-nadal/caldes-de-montbui/": [
+   50,
+   1203,
+   0
+  ],
+  "/ca/fires-de-nadal/canyelles/": [
+   15,
+   1265,
+   0
+  ],
+  "/ca/fires-de-nadal/cardedeu/": [
+   3,
+   842,
+   0
+  ],
+  "/ca/fires-de-nadal/cubelles/": [
+   1,
+   176,
+   0
+  ],
+  "/ca/fires-de-nadal/espinelves/": [
+   12,
+   2612,
+   0
+  ],
+  "/ca/fires-de-nadal/figueres/": [
+   9,
+   188,
+   0
+  ],
+  "/ca/fires-de-nadal/garriguella/": [
+   4,
+   36,
+   0
+  ],
+  "/ca/fires-de-nadal/girona/": [
+   36,
+   1560,
+   0
+  ],
+  "/ca/fires-de-nadal/granollers/": [
+   5,
+   138,
+   0
+  ],
+  "/ca/fires-de-nadal/l-arboc/": [
+   14,
+   233,
+   0
+  ],
+  "/ca/fires-de-nadal/la-pobla-de-segur/": [
+   8,
+   80,
+   0
+  ],
+  "/ca/fires-de-nadal/les-masies-de-voltrega/": [
+   5,
+   76,
+   0
+  ],
+  "/ca/fires-de-nadal/macanet-de-la-selva/": [
+   6,
+   195,
+   0
+  ],
+  "/ca/fires-de-nadal/manresa/": [
+   10,
+   429,
+   0
+  ],
+  "/ca/fires-de-nadal/martorell/": [
+   12,
+   307,
+   0
+  ],
+  "/ca/fires-de-nadal/mataro/": [
+   1,
+   88,
+   0
+  ],
+  "/ca/fires-de-nadal/montgat/": [
+   4,
+   84,
+   0
+  ],
+  "/ca/fires-de-nadal/mora-d-ebre/": [
+   3,
+   45,
+   0
+  ],
+  "/ca/fires-de-nadal/naves/": [
+   3,
+   87,
+   0
+  ],
+  "/ca/fires-de-nadal/olot/": [
+   21,
+   990,
+   0
+  ],
+  "/ca/fires-de-nadal/prats-de-llucanes/": [
+   4,
+   109,
+   0
+  ],
+  "/ca/fires-de-nadal/ripoll/": [
+   3,
+   153,
+   0
+  ],
+  "/ca/fires-de-nadal/roquetes/": [
+   8,
+   82,
+   0
+  ],
+  "/ca/fires-de-nadal/sabadell/": [
+   1,
+   279,
+   0
+  ],
+  "/ca/fires-de-nadal/sant-antoni-de-vilamajor/": [
+   5,
+   147,
+   0
+  ],
+  "/ca/fires-de-nadal/sant-celoni/": [
+   8,
+   336,
+   0
+  ],
+  "/ca/fires-de-nadal/sant-feliu-de-guixols/": [
+   31,
+   333,
+   0
+  ],
+  "/ca/fires-de-nadal/sant-feliu-de-pallerols/": [
+   7,
+   99,
+   0
+  ],
+  "/ca/fires-de-nadal/sant-pere-de-vilamajor/": [
+   6,
+   216,
+   0
+  ],
+  "/ca/fires-de-nadal/sant-vicenc-de-torello/": [
+   0,
+   36,
+   0
+  ],
+  "/ca/fires-de-nadal/solsona/": [
+   2,
+   130,
+   0
+  ],
+  "/ca/fires-de-nadal/tarragona/": [
+   4,
+   70,
+   0
+  ],
+  "/ca/fires-de-nadal/tarrega/": [
+   2,
+   134,
+   0
+  ],
+  "/ca/fires-de-nadal/tivissa/": [
+   2,
+   84,
+   0
+  ],
+  "/ca/fires-de-nadal/tremp/": [
+   5,
+   134,
+   0
+  ],
+  "/ca/fires-de-nadal/ulldecona/": [
+   2,
+   61,
+   0
+  ],
+  "/ca/fires-de-nadal/vallirana/": [
+   7,
+   229,
+   0
+  ],
+  "/ca/fires-de-nadal/valls/": [
+   8,
+   248,
+   0
+  ],
+  "/ca/fires-de-nadal/vic/": [
+   8,
+   1090,
+   0
+  ],
+  "/ca/mercats-setmanals/mataro/": [
+   0,
+   21,
+   0
+  ],
+  "/ca/mercats-setmanals/vic/": [
+   0,
+   48,
+   0
+  ],
+  "/ca/rodalies/": [
+   1,
+   203,
+   0
+  ],
+  "/ca/rodalies/r1/": [
+   3,
+   288,
+   0
+  ],
+  "/ca/rodalies/r11/": [
+   2,
+   101,
+   0
+  ],
+  "/ca/rodalies/r13/": [
+   0,
+   34,
+   0
+  ],
+  "/ca/rodalies/r15/": [
+   0,
+   48,
+   0
+  ],
+  "/ca/rodalies/r16/": [
+   0,
+   28,
+   0
+  ],
+  "/ca/rodalies/r17/": [
+   0,
+   24,
+   0
+  ],
+  "/ca/rodalies/r2-nord/": [
+   1,
+   237,
+   0
+  ],
+  "/ca/rodalies/r2-sud/": [
+   4,
+   260,
+   0
+  ],
+  "/ca/rodalies/r2/": [
+   0,
+   205,
+   0
+  ],
+  "/ca/rodalies/r3/": [
+   1,
+   82,
+   0
+  ],
+  "/ca/rodalies/r4/": [
+   2,
+   191,
+   0
+  ],
+  "/ca/rodalies/r7/": [
+   0,
+   32,
+   0
+  ],
+  "/ca/rodalies/r8/": [
+   1,
+   76,
+   0
+  ],
+  "/ca/rodalies/rg1/": [
+   0,
+   40,
+   0
+  ],
+  "/ca/rodalies/rl3/": [
+   1,
+   28,
+   0
+  ],
+  "/ca/rodalies/rl4/": [
+   0,
+   45,
+   0
+  ],
+  "/ca/rodalies/rt2/": [
+   1,
+   26,
+   0
+  ],
+  "/ca/zbe/barcelona/": [
+   3,
+   134,
+   0
+  ],
+  "/ca/zbe/girona/": [
+   2,
+   190,
+   0
+  ],
+  "/ca/zbe/reus/": [
+   0,
+   90,
+   0
+  ],
+  "/ca/zbe/tarragona/": [
+   1,
+   83,
+   0
+  ],
+  "/ca/zona-blava/": [
+   0,
+   80,
+   0
+  ],
+  "/ca/zona-blava/girona/": [
+   0,
+   270,
+   0
+  ],
+  "/ca/zona-blava/valencia/": [
+   0,
+   28,
+   0
+  ],
+  "/en/blue-zone-parking/": [
+   0,
+   38,
+   0
+  ],
+  "/en/blue-zone-parking/girona/": [
+   1,
+   77,
+   0
+  ],
+  "/en/blue-zone-parking/madrid/": [
+   0,
+   41,
+   0
+  ],
+  "/en/blue-zone-parking/sevilla/": [
+   0,
+   39,
+   0
+  ],
+  "/en/blue-zone-parking/valencia/": [
+   1,
+   74,
+   0
+  ],
+  "/en/christmas-markets/barcelona/": [
+   7,
+   769,
+   0
+  ],
+  "/en/christmas-markets/figueres/": [
+   12,
+   191,
+   0
+  ],
+  "/en/christmas-markets/girona/": [
+   11,
+   325,
+   0
+  ],
+  "/en/christmas-markets/tarragona/": [
+   0,
+   131,
+   0
+  ],
+  "/en/christmas-markets/vic/": [
+   11,
+   279,
+   0
+  ],
+  "/en/elections/badalona/": [
+   3,
+   46,
+   0
+  ],
+  "/en/elections/barcelona/": [
+   50,
+   722,
+   0
+  ],
+  "/en/elections/blanes/": [
+   3,
+   31,
+   0
+  ],
+  "/en/elections/calonge-i-sant-antoni/": [
+   1,
+   22,
+   0
+  ],
+  "/en/elections/cambrils/": [
+   3,
+   22,
+   0
+  ],
+  "/en/elections/castell-d-aro-platja-d-aro-i-s-agaro/": [
+   0,
+   21,
+   0
+  ],
+  "/en/elections/castello-d-empuries/": [
+   3,
+   46,
+   0
+  ],
+  "/en/elections/girona/": [
+   8,
+   83,
+   0
+  ],
+  "/en/elections/l-ametlla-de-mar/": [
+   1,
+   8,
+   0
+  ],
+  "/en/elections/l-escala/": [
+   3,
+   20,
+   0
+  ],
+  "/en/elections/l-hospitalet-de-llobregat/": [
+   6,
+   54,
+   0
+  ],
+  "/en/elections/lleida/": [
+   2,
+   53,
+   0
+  ],
+  "/en/elections/lloret-de-mar/": [
+   4,
+   37,
+   0
+  ],
+  "/en/elections/malgrat-de-mar/": [
+   1,
+   5,
+   0
+  ],
+  "/en/elections/mataro/": [
+   0,
+   32,
+   0
+  ],
+  "/en/elections/roses/": [
+   6,
+   56,
+   0
+  ],
+  "/en/elections/sabadell/": [
+   1,
+   8,
+   0
+  ],
+  "/en/elections/salou/": [
+   4,
+   40,
+   0
+  ],
+  "/en/elections/santa-coloma-de-gramenet/": [
+   0,
+   47,
+   0
+  ],
+  "/en/elections/sitges/": [
+   13,
+   105,
+   0
+  ],
+  "/en/elections/tarragona/": [
+   2,
+   79,
+   0
+  ],
+  "/en/elections/terrassa/": [
+   1,
+   67,
+   0
+  ],
+  "/en/elections/torroella-de-montgri/": [
+   1,
+   32,
+   0
+  ],
+  "/en/elections/tossa-de-mar/": [
+   2,
+   20,
+   0
+  ],
+  "/en/fuel-prices-spain/alicante/": [
+   0,
+   50,
+   0
+  ],
+  "/en/fuel-prices-spain/almeria/": [
+   0,
+   28,
+   0
+  ],
+  "/en/fuel-prices-spain/gipuzkoa/": [
+   0,
+   45,
+   0
+  ],
+  "/en/fuel-prices-spain/las-palmas/": [
+   0,
+   51,
+   0
+  ],
+  "/en/fuel-prices-spain/madrid/": [
+   0,
+   50,
+   0
+  ],
+  "/en/fuel-prices-spain/malaga/": [
+   0,
+   69,
+   1
+  ],
+  "/en/fuel-prices-spain/murcia/": [
+   0,
+   55,
+   0
+  ],
+  "/en/fuel-prices-spain/santa-cruz-de-tenerife/": [
+   0,
+   29,
+   0
+  ],
+  "/en/fuel-prices-spain/sevilla/": [
+   0,
+   33,
+   0
+  ],
+  "/en/fuel-prices-spain/valencia/": [
+   1,
+   53,
+   0
+  ],
+  "/en/holidays/2027/": [
+   2,
+   431,
+   0
+  ],
+  "/en/holidays/2027/andalusia/barbate/": [
+   1,
+   13,
+   0
+  ],
+  "/en/holidays/2027/andalusia/cadiz/": [
+   1,
+   24,
+   0
+  ],
+  "/en/holidays/2027/andalusia/marbella/": [
+   0,
+   316,
+   0
+  ],
+  "/en/holidays/2027/andalusia/sevilla/": [
+   3,
+   161,
+   0
+  ],
+  "/en/holidays/2027/andalusia/torremolinos/": [
+   0,
+   62,
+   0
+  ],
+  "/en/holidays/2027/aragon/zaragoza/": [
+   0,
+   36,
+   0
+  ],
+  "/en/holidays/2027/balearic-islands/ibiza/": [
+   0,
+   70,
+   0
+  ],
+  "/en/holidays/2027/balearic-islands/palma/": [
+   3,
+   49,
+   0
+  ],
+  "/en/holidays/2027/basque-country/bilbao/": [
+   2,
+   199,
+   0
+  ],
+  "/en/holidays/2027/basque-country/san-sebastian/": [
+   1,
+   55,
+   0
+  ],
+  "/en/holidays/2027/canary-islands/las-palmas-de-gran-canaria/": [
+   3,
+   68,
+   0
+  ],
+  "/en/holidays/2027/castile-and-leon/salamanca/": [
+   0,
+   60,
+   0
+  ],
+  "/en/holidays/2027/catalonia/": [
+   5,
+   320,
+   0
+  ],
+  "/en/holidays/2027/day/8-september/": [
+   1,
+   17,
+   0
+  ],
+  "/en/holidays/2027/extremadura/merida/": [
+   1,
+   15,
+   0
+  ],
+  "/en/holidays/2027/melilla/": [
+   1,
+   2,
+   0
+  ],
+  "/en/holidays/2027/murcia/mazarron/": [
+   5,
+   144,
+   0
+  ],
+  "/en/holidays/2027/valencian-community/alicante/": [
+   5,
+   137,
+   0
+  ],
+  "/en/holidays/2027/valencian-community/benidorm/": [
+   1,
+   42,
+   0
+  ],
+  "/en/holidays/2027/valencian-community/torrevieja/": [
+   0,
+   47,
+   0
+  ],
+  "/en/holidays/badalona/": [
+   1,
+   54,
+   0
+  ],
+  "/en/holidays/barcelona/": [
+   0,
+   614,
+   0
+  ],
+  "/en/holidays/blanes/": [
+   1,
+   14,
+   0
+  ],
+  "/en/holidays/calonge-i-sant-antoni/": [
+   1,
+   7,
+   0
+  ],
+  "/en/holidays/day/1-may-2027/": [
+   0,
+   35,
+   0
+  ],
+  "/en/holidays/day/1-november-2027/": [
+   1,
+   14,
+   0
+  ],
+  "/en/holidays/day/11-september-2027/": [
+   0,
+   22,
+   0
+  ],
+  "/en/holidays/day/17-may-2027/": [
+   0,
+   26,
+   0
+  ],
+  "/en/holidays/day/24-december-2026/": [
+   0,
+   21,
+   0
+  ],
+  "/en/holidays/day/24-september-2027/": [
+   0,
+   27,
+   0
+  ],
+  "/en/holidays/day/25-december-2026/": [
+   0,
+   26,
+   0
+  ],
+  "/en/holidays/day/26-december-2027/": [
+   0,
+   20,
+   0
+  ],
+  "/en/holidays/day/26-march-2027/": [
+   0,
+   32,
+   0
+  ],
+  "/en/holidays/day/29-march-2027/": [
+   0,
+   47,
+   0
+  ],
+  "/en/holidays/day/30-november-2026/": [
+   2,
+   135,
+   0
+  ],
+  "/en/holidays/day/31-december-2026/": [
+   0,
+   29,
+   0
+  ],
+  "/en/holidays/day/5-january-2027/": [
+   0,
+   24,
+   0
+  ],
+  "/en/holidays/day/6-december-2027/": [
+   0,
+   65,
+   0
+  ],
+  "/en/holidays/day/6-january-2027/": [
+   0,
+   59,
+   0
+  ],
+  "/en/holidays/day/7-december-2026/": [
+   3,
+   300,
+   0
+  ],
+  "/en/holidays/day/7-december-2027/": [
+   0,
+   54,
+   0
+  ],
+  "/en/holidays/day/8-december-2026/": [
+   0,
+   78,
+   0
+  ],
+  "/en/holidays/day/8-december-2027/": [
+   0,
+   52,
+   0
+  ],
+  "/en/holidays/lleida/": [
+   0,
+   39,
+   0
+  ],
+  "/en/holidays/lloret-de-mar/": [
+   1,
+   41,
+   0
+  ],
+  "/en/holidays/mataro/": [
+   2,
+   38,
+   0
+  ],
+  "/en/holidays/pineda-de-mar/": [
+   0,
+   26,
+   0
+  ],
+  "/en/holidays/reus/": [
+   1,
+   71,
+   0
+  ],
+  "/en/holidays/sabadell/": [
+   1,
+   30,
+   0
+  ],
+  "/en/holidays/salou/": [
+   1,
+   31,
+   0
+  ],
+  "/en/holidays/sitges/": [
+   1,
+   63,
+   0
+  ],
+  "/en/holidays/tarragona/": [
+   4,
+   82,
+   0
+  ],
+  "/en/low-emission-zones/": [
+   0,
+   51,
+   0
+  ],
+  "/en/low-emission-zones/barcelona/": [
+   2,
+   153,
+   0
+  ],
+  "/en/low-emission-zones/girona/": [
+   0,
+   38,
+   0
+  ],
+  "/en/low-emission-zones/tarragona/": [
+   2,
+   62,
+   0
+  ],
+  "/en/reservoirs/": [
+   14,
+   260,
+   0
+  ],
+  "/en/reservoirs/la-baells/": [
+   1,
+   19,
+   0
+  ],
+  "/en/reservoirs/la-llosa-del-cavall/": [
+   2,
+   6,
+   0
+  ],
+  "/en/reservoirs/sau/": [
+   4,
+   124,
+   0
+  ],
+  "/en/reservoirs/susqueda/": [
+   0,
+   25,
+   0
+  ],
+  "/en/rodalies/": [
+   5,
+   242,
+   0
+  ],
+  "/en/rodalies/r1/": [
+   1,
+   97,
+   0
+  ],
+  "/en/rodalies/r13/": [
+   1,
+   17,
+   0
+  ],
+  "/en/rodalies/r15/": [
+   1,
+   79,
+   0
+  ],
+  "/en/rodalies/r16/": [
+   0,
+   58,
+   0
+  ],
+  "/en/rodalies/r17/": [
+   3,
+   86,
+   0
+  ],
+  "/en/rodalies/r2-nord/": [
+   0,
+   112,
+   0
+  ],
+  "/en/rodalies/r2-sud/": [
+   2,
+   152,
+   0
+  ],
+  "/en/rodalies/r3/": [
+   7,
+   133,
+   0
+  ],
+  "/en/rodalies/r4/": [
+   3,
+   89,
+   0
+  ],
+  "/en/rodalies/rg1/": [
+   1,
+   33,
+   0
+  ],
+  "/en/rodalies/rt2/": [
+   0,
+   23,
+   0
+  ],
+  "/en/weekly-markets/vic/": [
+   1,
+   10,
+   0
+  ],
+  "/es/elecciones/abrera/": [
+   39,
+   647,
+   0
+  ],
+  "/es/elecciones/agramunt/": [
+   1,
+   62,
+   0
+  ],
+  "/es/elecciones/aiguafreda/": [
+   8,
+   58,
+   0
+  ],
+  "/es/elecciones/aitona/": [
+   2,
+   34,
+   0
+  ],
+  "/es/elecciones/albinyana/": [
+   6,
+   67,
+   0
+  ],
+  "/es/elecciones/alcanar/": [
+   14,
+   173,
+   0
+  ],
+  "/es/elecciones/alcarras/": [
+   5,
+   107,
+   0
+  ],
+  "/es/elecciones/alcover/": [
+   15,
+   108,
+   0
+  ],
+  "/es/elecciones/alella/": [
+   31,
+   244,
+   0
+  ],
+  "/es/elecciones/alforja/": [
+   9,
+   40,
+   0
+  ],
+  "/es/elecciones/algerri/": [
+   2,
+   27,
+   0
+  ],
+  "/es/elecciones/almacelles/": [
+   9,
+   81,
+   0
+  ],
+  "/es/elecciones/almenar/": [
+   6,
+   27,
+   0
+  ],
+  "/es/elecciones/alp/": [
+   2,
+   24,
+   0
+  ],
+  "/es/elecciones/altafulla/": [
+   8,
+   80,
+   0
+  ],
+  "/es/elecciones/amer/": [
+   3,
+   61,
+   0
+  ],
+  "/es/elecciones/amposta/": [
+   8,
+   250,
+   0
+  ],
+  "/es/elecciones/angles/": [
+   12,
+   75,
+   0
+  ],
+  "/es/elecciones/arbucies/": [
+   10,
+   175,
+   0
+  ],
+  "/es/elecciones/arenys-de-mar/": [
+   12,
+   255,
+   0
+  ],
+  "/es/elecciones/arenys-de-munt/": [
+   30,
+   306,
+   0
+  ],
+  "/es/elecciones/argentona/": [
+   40,
+   356,
+   0
+  ],
+  "/es/elecciones/artes/": [
+   3,
+   62,
+   0
+  ],
+  "/es/elecciones/artesa-de-lleida/": [
+   4,
+   53,
+   0
+  ],
+  "/es/elecciones/asco/": [
+   2,
+   37,
+   0
+  ],
+  "/es/elecciones/avia/": [
+   3,
+   25,
+   0
+  ],
+  "/es/elecciones/avinyo/": [
+   3,
+   22,
+   0
+  ],
+  "/es/elecciones/badalona/": [
+   68,
+   1736,
+   1
+  ],
+  "/es/elecciones/badia-del-valles/": [
+   33,
+   493,
+   0
+  ],
+  "/es/elecciones/balaguer/": [
+   10,
+   160,
+   0
+  ],
+  "/es/elecciones/balenya/": [
+   6,
+   96,
+   0
+  ],
+  "/es/elecciones/balsareny/": [
+   22,
+   88,
+   0
+  ],
+  "/es/elecciones/banyeres-del-penedes/": [
+   13,
+   154,
+   0
+  ],
+  "/es/elecciones/banyoles/": [
+   7,
+   121,
+   0
+  ],
+  "/es/elecciones/barbera-de-la-conca/": [
+   1,
+   22,
+   0
+  ],
+  "/es/elecciones/barbera-del-valles/": [
+   30,
+   522,
+   0
+  ],
+  "/es/elecciones/barcelona/": [
+   4,
+   376,
+   0
+  ],
+  "/es/elecciones/batea/": [
+   2,
+   18,
+   0
+  ],
+  "/es/elecciones/begues/": [
+   18,
+   178,
+   0
+  ],
+  "/es/elecciones/begur/": [
+   14,
+   104,
+   0
+  ],
+  "/es/elecciones/bell-lloc-d-urgell/": [
+   6,
+   37,
+   0
+  ],
+  "/es/elecciones/bellvei/": [
+   15,
+   99,
+   0
+  ],
+  "/es/elecciones/bellver-de-cerdanya/": [
+   7,
+   47,
+   0
+  ],
+  "/es/elecciones/bellvis/": [
+   3,
+   25,
+   0
+  ],
+  "/es/elecciones/benavent-de-segria/": [
+   7,
+   80,
+   0
+  ],
+  "/es/elecciones/berga/": [
+   11,
+   239,
+   0
+  ],
+  "/es/elecciones/bescano/": [
+   38,
+   132,
+   0
+  ],
+  "/es/elecciones/blanes/": [
+   82,
+   1104,
+   0
+  ],
+  "/es/elecciones/bonastre/": [
+   8,
+   42,
+   0
+  ],
+  "/es/elecciones/bossost/": [
+   0,
+   29,
+   0
+  ],
+  "/es/elecciones/botarell/": [
+   6,
+   72,
+   0
+  ],
+  "/es/elecciones/breda/": [
+   17,
+   85,
+   0
+  ],
+  "/es/elecciones/brunyola-i-sant-marti-sapresa/": [
+   1,
+   31,
+   0
+  ],
+  "/es/elecciones/cabra-del-camp/": [
+   13,
+   52,
+   0
+  ],
+  "/es/elecciones/cabrera-d-anoia/": [
+   12,
+   89,
+   0
+  ],
+  "/es/elecciones/cabrera-de-mar/": [
+   22,
+   240,
+   0
+  ],
+  "/es/elecciones/cabrils/": [
+   15,
+   134,
+   0
+  ],
+  "/es/elecciones/cadaques/": [
+   0,
+   48,
+   0
+  ],
+  "/es/elecciones/calaf/": [
+   2,
+   40,
+   0
+  ],
+  "/es/elecciones/calafell/": [
+   73,
+   1033,
+   0
+  ],
+  "/es/elecciones/calders/": [
+   0,
+   28,
+   0
+  ],
+  "/es/elecciones/caldes-de-montbui/": [
+   5,
+   161,
+   0
+  ],
+  "/es/elecciones/calella/": [
+   53,
+   508,
+   0
+  ],
+  "/es/elecciones/callus/": [
+   6,
+   36,
+   0
+  ],
+  "/es/elecciones/calonge-de-segarra/": [
+   0,
+   27,
+   0
+  ],
+  "/es/elecciones/calonge-i-sant-antoni/": [
+   65,
+   470,
+   0
+  ],
+  "/es/elecciones/cambrils/": [
+   21,
+   411,
+   0
+  ],
+  "/es/elecciones/camprodon/": [
+   1,
+   32,
+   0
+  ],
+  "/es/elecciones/canet-de-mar/": [
+   24,
+   381,
+   0
+  ],
+  "/es/elecciones/canovelles/": [
+   9,
+   215,
+   0
+  ],
+  "/es/elecciones/canoves-i-samalus/": [
+   18,
+   61,
+   0
+  ],
+  "/es/elecciones/canyelles/": [
+   18,
+   209,
+   0
+  ],
+  "/es/elecciones/capcanes/": [
+   0,
+   24,
+   0
+  ],
+  "/es/elecciones/capellades/": [
+   6,
+   103,
+   0
+  ],
+  "/es/elecciones/cardedeu/": [
+   40,
+   314,
+   0
+  ],
+  "/es/elecciones/cassa-de-la-selva/": [
+   32,
+   298,
+   0
+  ],
+  "/es/elecciones/castell-d-aro-platja-d-aro-i-s-agaro/": [
+   59,
+   531,
+   0
+  ],
+  "/es/elecciones/castellar-del-valles/": [
+   10,
+   138,
+   0
+  ],
+  "/es/elecciones/castellbell-i-el-vilar/": [
+   29,
+   196,
+   0
+  ],
+  "/es/elecciones/castellbisbal/": [
+   7,
+   127,
+   0
+  ],
+  "/es/elecciones/castellcir/": [
+   4,
+   19,
+   0
+  ],
+  "/es/elecciones/castelldefels/": [
+   26,
+   741,
+   0
+  ],
+  "/es/elecciones/castellet-i-la-gornal/": [
+   19,
+   152,
+   0
+  ],
+  "/es/elecciones/castellgali/": [
+   7,
+   38,
+   0
+  ],
+  "/es/elecciones/castellnou-de-bages/": [
+   3,
+   34,
+   0
+  ],
+  "/es/elecciones/castello-d-empuries/": [
+   48,
+   344,
+   0
+  ],
+  "/es/elecciones/castelltercol/": [
+   7,
+   36,
+   0
+  ],
+  "/es/elecciones/castellvell-del-camp/": [
+   9,
+   49,
+   0
+  ],
+  "/es/elecciones/castellvi-de-rosanes/": [
+   7,
+   53,
+   0
+  ],
+  "/es/elecciones/celra/": [
+   6,
+   63,
+   0
+  ],
+  "/es/elecciones/centelles/": [
+   12,
+   152,
+   0
+  ],
+  "/es/elecciones/cercs/": [
+   3,
+   45,
+   0
+  ],
+  "/es/elecciones/cerdanyola-del-valles/": [
+   15,
+   713,
+   0
+  ],
+  "/es/elecciones/cervello/": [
+   32,
+   326,
+   0
+  ],
+  "/es/elecciones/cervera/": [
+   9,
+   119,
+   0
+  ],
+  "/es/elecciones/collbato/": [
+   7,
+   144,
+   0
+  ],
+  "/es/elecciones/comarca/baix-llobregat/": [
+   8,
+   176,
+   0
+  ],
+  "/es/elecciones/comarca/maresme/": [
+   3,
+   111,
+   0
+  ],
+  "/es/elecciones/comarca/valles-occidental/": [
+   2,
+   87,
+   0
+  ],
+  "/es/elecciones/comarca/valles-oriental/": [
+   2,
+   84,
+   0
+  ],
+  "/es/elecciones/corbera-de-llobregat/": [
+   5,
+   136,
+   0
+  ],
+  "/es/elecciones/cornella-de-llobregat/": [
+   33,
+   1057,
+   0
+  ],
+  "/es/elecciones/cornella-del-terri/": [
+   9,
+   73,
+   0
+  ],
+  "/es/elecciones/cubelles/": [
+   23,
+   376,
+   0
+  ],
+  "/es/elecciones/cunit/": [
+   30,
+   589,
+   0
+  ],
+  "/es/elecciones/deltebre/": [
+   20,
+   159,
+   0
+  ],
+  "/es/elecciones/dosrius/": [
+   41,
+   238,
+   0
+  ],
+  "/es/elecciones/el-bruc/": [
+   6,
+   73,
+   0
+  ],
+  "/es/elecciones/el-catllar/": [
+   51,
+   205,
+   0
+  ],
+  "/es/elecciones/el-lloar/": [
+   0,
+   63,
+   0
+  ],
+  "/es/elecciones/el-masnou/": [
+   57,
+   625,
+   0
+  ],
+  "/es/elecciones/el-molar/": [
+   0,
+   41,
+   0
+  ],
+  "/es/elecciones/el-morell/": [
+   18,
+   127,
+   0
+  ],
+  "/es/elecciones/el-papiol/": [
+   21,
+   198,
+   0
+  ],
+  "/es/elecciones/el-pla-del-penedes/": [
+   1,
+   90,
+   0
+  ],
+  "/es/elecciones/el-pont-de-suert/": [
+   2,
+   36,
+   0
+  ],
+  "/es/elecciones/el-pont-de-vilomara-i-rocafort/": [
+   16,
+   152,
+   0
+  ],
+  "/es/elecciones/el-prat-de-llobregat/": [
+   90,
+   1433,
+   0
+  ],
+  "/es/elecciones/el-vendrell/": [
+   72,
+   1184,
+   0
+  ],
+  "/es/elecciones/els-hostalets-de-pierola/": [
+   9,
+   94,
+   0
+  ],
+  "/es/elecciones/els-pallaresos/": [
+   32,
+   147,
+   0
+  ],
+  "/es/elecciones/esparreguera/": [
+   5,
+   179,
+   0
+  ],
+  "/es/elecciones/esplugues-de-llobregat/": [
+   25,
+   438,
+   0
+  ],
+  "/es/elecciones/figueres/": [
+   9,
+   315,
+   0
+  ],
+  "/es/elecciones/flaca/": [
+   6,
+   22,
+   0
+  ],
+  "/es/elecciones/flix/": [
+   1,
+   25,
+   0
+  ],
+  "/es/elecciones/fogars-de-la-selva/": [
+   2,
+   44,
+   0
+  ],
+  "/es/elecciones/folgueroles/": [
+   2,
+   30,
+   0
+  ],
+  "/es/elecciones/fonollosa/": [
+   3,
+   30,
+   0
+  ],
+  "/es/elecciones/fornells-de-la-selva/": [
+   12,
+   90,
+   0
+  ],
+  "/es/elecciones/gava/": [
+   4,
+   235,
+   0
+  ],
+  "/es/elecciones/ginestar/": [
+   2,
+   27,
+   0
+  ],
+  "/es/elecciones/girona/": [
+   19,
+   448,
+   0
+  ],
+  "/es/elecciones/gironella/": [
+   16,
+   96,
+   0
+  ],
+  "/es/elecciones/golmes/": [
+   1,
+   14,
+   0
+  ],
+  "/es/elecciones/granollers/": [
+   4,
+   144,
+   0
+  ],
+  "/es/elecciones/gualba/": [
+   10,
+   48,
+   0
+  ],
+  "/es/elecciones/guardiola-de-bergueda/": [
+   6,
+   38,
+   0
+  ],
+  "/es/elecciones/guils-de-cerdanya/": [
+   1,
+   19,
+   0
+  ],
+  "/es/elecciones/guissona/": [
+   13,
+   100,
+   0
+  ],
+  "/es/elecciones/hostalric/": [
+   14,
+   65,
+   0
+  ],
+  "/es/elecciones/igualada/": [
+   112,
+   873,
+   0
+  ],
+  "/es/elecciones/isona-i-conca-della/": [
+   5,
+   29,
+   0
+  ],
+  "/es/elecciones/juneda/": [
+   5,
+   43,
+   0
+  ],
+  "/es/elecciones/l-albiol/": [
+   31,
+   280,
+   0
+  ],
+  "/es/elecciones/l-aldea/": [
+   2,
+   43,
+   0
+  ],
+  "/es/elecciones/l-ametlla-de-mar/": [
+   20,
+   193,
+   0
+  ],
+  "/es/elecciones/l-ampolla/": [
+   14,
+   94,
+   0
+  ],
+  "/es/elecciones/l-arboc/": [
+   6,
+   82,
+   0
+  ],
+  "/es/elecciones/l-escala/": [
+   24,
+   252,
+   0
+  ],
+  "/es/elecciones/l-espluga-de-francoli/": [
+   2,
+   21,
+   0
+  ],
+  "/es/elecciones/l-hospitalet-de-llobregat/": [
+   49,
+   1865,
+   0
+  ],
+  "/es/elecciones/la-bisbal-d-emporda/": [
+   23,
+   220,
+   1
+  ],
+  "/es/elecciones/la-canonja/": [
+   3,
+   64,
+   0
+  ],
+  "/es/elecciones/la-floresta/": [
+   15,
+   85,
+   0
+  ],
+  "/es/elecciones/la-garriga/": [
+   54,
+   275,
+   0
+  ],
+  "/es/elecciones/la-llagosta/": [
+   33,
+   201,
+   0
+  ],
+  "/es/elecciones/la-palma-de-cervello/": [
+   16,
+   82,
+   0
+  ],
+  "/es/elecciones/la-pobla-de-claramunt/": [
+   8,
+   62,
+   0
+  ],
+  "/es/elecciones/la-pobla-de-lillet/": [
+   5,
+   22,
+   0
+  ],
+  "/es/elecciones/la-pobla-de-mafumet/": [
+   20,
+   145,
+   0
+  ],
+  "/es/elecciones/la-pobla-de-montornes/": [
+   7,
+   56,
+   0
+  ],
+  "/es/elecciones/la-pobla-de-segur/": [
+   5,
+   43,
+   0
+  ],
+  "/es/elecciones/la-rapita/": [
+   2,
+   43,
+   0
+  ],
+  "/es/elecciones/la-riera-de-gaia/": [
+   11,
+   53,
+   0
+  ],
+  "/es/elecciones/la-roca-del-valles/": [
+   60,
+   419,
+   1
+  ],
+  "/es/elecciones/la-senia/": [
+   5,
+   63,
+   0
+  ],
+  "/es/elecciones/la-seu-d-urgell/": [
+   80,
+   341,
+   0
+  ],
+  "/es/elecciones/la-torre-de-claramunt/": [
+   29,
+   151,
+   0
+  ],
+  "/es/elecciones/la-vall-d-en-bas/": [
+   5,
+   49,
+   0
+  ],
+  "/es/elecciones/la-vall-de-bianya/": [
+   8,
+   52,
+   0
+  ],
+  "/es/elecciones/la-vall-de-boi/": [
+   4,
+   37,
+   0
+  ],
+  "/es/elecciones/les-borges-blanques/": [
+   7,
+   113,
+   0
+  ],
+  "/es/elecciones/les-borges-del-camp/": [
+   10,
+   47,
+   0
+  ],
+  "/es/elecciones/les-franqueses-del-valles/": [
+   44,
+   574,
+   0
+  ],
+  "/es/elecciones/les-masies-de-voltrega/": [
+   2,
+   48,
+   0
+  ],
+  "/es/elecciones/les-planes-d-hostoles/": [
+   3,
+   57,
+   0
+  ],
+  "/es/elecciones/llagostera/": [
+   32,
+   153,
+   0
+  ],
+  "/es/elecciones/llanca/": [
+   16,
+   117,
+   0
+  ],
+  "/es/elecciones/llavorsi/": [
+   2,
+   29,
+   0
+  ],
+  "/es/elecciones/lleida/": [
+   8,
+   473,
+   0
+  ],
+  "/es/elecciones/llica-d-amunt/": [
+   3,
+   158,
+   0
+  ],
+  "/es/elecciones/llica-de-vall/": [
+   14,
+   139,
+   0
+  ],
+  "/es/elecciones/llinars-del-valles/": [
+   41,
+   322,
+   0
+  ],
+  "/es/elecciones/llivia/": [
+   12,
+   88,
+   0
+  ],
+  "/es/elecciones/llorenc-del-penedes/": [
+   4,
+   92,
+   0
+  ],
+  "/es/elecciones/lloret-de-mar/": [
+   69,
+   1133,
+   0
+  ],
+  "/es/elecciones/macanet-de-la-selva/": [
+   11,
+   174,
+   0
+  ],
+  "/es/elecciones/malgrat-de-mar/": [
+   79,
+   381,
+   0
+  ],
+  "/es/elecciones/manlleu/": [
+   3,
+   83,
+   0
+  ],
+  "/es/elecciones/manresa/": [
+   29,
+   751,
+   0
+  ],
+  "/es/elecciones/martorell/": [
+   84,
+   873,
+   0
+  ],
+  "/es/elecciones/martorelles/": [
+   23,
+   238,
+   0
+  ],
+  "/es/elecciones/masarac-i-vilarnadal/": [
+   1,
+   86,
+   0
+  ],
+  "/es/elecciones/masquefa/": [
+   42,
+   276,
+   0
+  ],
+  "/es/elecciones/matadepera/": [
+   19,
+   656,
+   0
+  ],
+  "/es/elecciones/mataro/": [
+   46,
+   1450,
+   0
+  ],
+  "/es/elecciones/mediona/": [
+   3,
+   41,
+   0
+  ],
+  "/es/elecciones/mieres/": [
+   0,
+   89,
+   0
+  ],
+  "/es/elecciones/miralcamp/": [
+   0,
+   22,
+   0
+  ],
+  "/es/elecciones/moia/": [
+   8,
+   80,
+   0
+  ],
+  "/es/elecciones/molins-de-rei/": [
+   5,
+   253,
+   0
+  ],
+  "/es/elecciones/mollerussa/": [
+   20,
+   180,
+   0
+  ],
+  "/es/elecciones/mollet-del-valles/": [
+   45,
+   912,
+   0
+  ],
+  "/es/elecciones/mont-roig-del-camp/": [
+   10,
+   129,
+   0
+  ],
+  "/es/elecciones/montblanc/": [
+   9,
+   96,
+   0
+  ],
+  "/es/elecciones/montbrio-del-camp/": [
+   23,
+   106,
+   0
+  ],
+  "/es/elecciones/montcada-i-reixac/": [
+   16,
+   536,
+   0
+  ],
+  "/es/elecciones/montgat/": [
+   22,
+   370,
+   0
+  ],
+  "/es/elecciones/montmelo/": [
+   18,
+   182,
+   0
+  ],
+  "/es/elecciones/montornes-de-segarra/": [
+   1,
+   27,
+   0
+  ],
+  "/es/elecciones/montornes-del-valles/": [
+   23,
+   302,
+   0
+  ],
+  "/es/elecciones/mora-d-ebre/": [
+   11,
+   131,
+   0
+  ],
+  "/es/elecciones/mora-la-nova/": [
+   4,
+   43,
+   0
+  ],
+  "/es/elecciones/naut-aran/": [
+   7,
+   67,
+   0
+  ],
+  "/es/elecciones/navarcles/": [
+   29,
+   252,
+   0
+  ],
+  "/es/elecciones/navas/": [
+   6,
+   80,
+   0
+  ],
+  "/es/elecciones/navata/": [
+   10,
+   36,
+   0
+  ],
+  "/es/elecciones/odena/": [
+   7,
+   100,
+   0
+  ],
+  "/es/elecciones/olesa-de-bonesvalls/": [
+   17,
+   83,
+   0
+  ],
+  "/es/elecciones/olesa-de-montserrat/": [
+   11,
+   219,
+   0
+  ],
+  "/es/elecciones/olivella/": [
+   23,
+   173,
+   0
+  ],
+  "/es/elecciones/olot/": [
+   6,
+   231,
+   0
+  ],
+  "/es/elecciones/ordis/": [
+   2,
+   18,
+   0
+  ],
+  "/es/elecciones/orista/": [
+   4,
+   22,
+   0
+  ],
+  "/es/elecciones/orrius/": [
+   0,
+   31,
+   0
+  ],
+  "/es/elecciones/os-de-balaguer/": [
+   5,
+   149,
+   0
+  ],
+  "/es/elecciones/pacs-del-penedes/": [
+   0,
+   60,
+   0
+  ],
+  "/es/elecciones/palafolls/": [
+   21,
+   267,
+   0
+  ],
+  "/es/elecciones/palafrugell/": [
+   38,
+   414,
+   0
+  ],
+  "/es/elecciones/palamos-i-sant-joan/": [
+   6,
+   54,
+   0
+  ],
+  "/es/elecciones/palau-saverdera/": [
+   0,
+   36,
+   0
+  ],
+  "/es/elecciones/palau-solita-i-plegamans/": [
+   23,
+   529,
+   0
+  ],
+  "/es/elecciones/palleja/": [
+   25,
+   271,
+   0
+  ],
+  "/es/elecciones/parets-del-valles/": [
+   10,
+   395,
+   0
+  ],
+  "/es/elecciones/perafort/": [
+   10,
+   67,
+   0
+  ],
+  "/es/elecciones/peralada/": [
+   5,
+   45,
+   0
+  ],
+  "/es/elecciones/piera/": [
+   48,
+   555,
+   0
+  ],
+  "/es/elecciones/polinya/": [
+   34,
+   216,
+   0
+  ],
+  "/es/elecciones/pontons/": [
+   0,
+   44,
+   0
+  ],
+  "/es/elecciones/porqueres/": [
+   12,
+   71,
+   0
+  ],
+  "/es/elecciones/portbou/": [
+   5,
+   29,
+   0
+  ],
+  "/es/elecciones/prat-de-comte/": [
+   1,
+   21,
+   0
+  ],
+  "/es/elecciones/premia-de-dalt/": [
+   24,
+   295,
+   0
+  ],
+  "/es/elecciones/premia-de-mar/": [
+   26,
+   365,
+   0
+  ],
+  "/es/elecciones/puig-reig/": [
+   4,
+   58,
+   0
+  ],
+  "/es/elecciones/puigcerda/": [
+   36,
+   216,
+   0
+  ],
+  "/es/elecciones/puigverd-de-lleida/": [
+   1,
+   15,
+   0
+  ],
+  "/es/elecciones/regencos/": [
+   1,
+   21,
+   0
+  ],
+  "/es/elecciones/rellinars/": [
+   12,
+   71,
+   0
+  ],
+  "/es/elecciones/renau/": [
+   2,
+   23,
+   0
+  ],
+  "/es/elecciones/reus/": [
+   13,
+   348,
+   0
+  ],
+  "/es/elecciones/riba-roja-d-ebre/": [
+   2,
+   34,
+   0
+  ],
+  "/es/elecciones/ribera-d-ondara/": [
+   1,
+   42,
+   0
+  ],
+  "/es/elecciones/riells-i-viabrea/": [
+   21,
+   120,
+   0
+  ],
+  "/es/elecciones/ripoll/": [
+   23,
+   367,
+   0
+  ],
+  "/es/elecciones/ripollet/": [
+   9,
+   608,
+   1
+  ],
+  "/es/elecciones/riudarenes/": [
+   1,
+   23,
+   0
+  ],
+  "/es/elecciones/riudoms/": [
+   5,
+   89,
+   0
+  ],
+  "/es/elecciones/riumors/": [
+   2,
+   75,
+   0
+  ],
+  "/es/elecciones/roda-de-bera/": [
+   26,
+   373,
+   0
+  ],
+  "/es/elecciones/roda-de-ter/": [
+   2,
+   59,
+   0
+  ],
+  "/es/elecciones/roquetes/": [
+   15,
+   130,
+   0
+  ],
+  "/es/elecciones/roses/": [
+   23,
+   265,
+   0
+  ],
+  "/es/elecciones/rossello/": [
+   2,
+   35,
+   0
+  ],
+  "/es/elecciones/rubi/": [
+   21,
+   1439,
+   0
+  ],
+  "/es/elecciones/sabadell/": [
+   10,
+   466,
+   0
+  ],
+  "/es/elecciones/sallent/": [
+   22,
+   332,
+   0
+  ],
+  "/es/elecciones/salomo/": [
+   1,
+   22,
+   0
+  ],
+  "/es/elecciones/salou/": [
+   51,
+   721,
+   0
+  ],
+  "/es/elecciones/salt/": [
+   41,
+   462,
+   0
+  ],
+  "/es/elecciones/sant-adria-de-besos/": [
+   44,
+   767,
+   0
+  ],
+  "/es/elecciones/sant-andreu-de-la-barca/": [
+   14,
+   240,
+   0
+  ],
+  "/es/elecciones/sant-andreu-de-llavaneres/": [
+   15,
+   318,
+   0
+  ],
+  "/es/elecciones/sant-antoni-de-vilamajor/": [
+   5,
+   142,
+   0
+  ],
+  "/es/elecciones/sant-boi-de-llobregat/": [
+   59,
+   1550,
+   0
+  ],
+  "/es/elecciones/sant-boi-de-llucanes/": [
+   2,
+   111,
+   0
+  ],
+  "/es/elecciones/sant-cebria-de-vallalta/": [
+   61,
+   184,
+   0
+  ],
+  "/es/elecciones/sant-celoni/": [
+   15,
+   401,
+   0
+  ],
+  "/es/elecciones/sant-climent-de-llobregat/": [
+   8,
+   97,
+   0
+  ],
+  "/es/elecciones/sant-cugat-del-valles/": [
+   57,
+   984,
+   0
+  ],
+  "/es/elecciones/sant-cugat-sesgarrigues/": [
+   1,
+   31,
+   0
+  ],
+  "/es/elecciones/sant-esteve-de-palautordera/": [
+   2,
+   44,
+   0
+  ],
+  "/es/elecciones/sant-esteve-sesrovires/": [
+   22,
+   231,
+   0
+  ],
+  "/es/elecciones/sant-feliu-de-buixalleu/": [
+   1,
+   40,
+   0
+  ],
+  "/es/elecciones/sant-feliu-de-codines/": [
+   4,
+   125,
+   0
+  ],
+  "/es/elecciones/sant-feliu-de-guixols/": [
+   4,
+   134,
+   0
+  ],
+  "/es/elecciones/sant-feliu-de-llobregat/": [
+   61,
+   488,
+   0
+  ],
+  "/es/elecciones/sant-feliu-sasserra/": [
+   6,
+   31,
+   0
+  ],
+  "/es/elecciones/sant-fost-de-campsentelles/": [
+   3,
+   236,
+   0
+  ],
+  "/es/elecciones/sant-fruitos-de-bages/": [
+   29,
+   346,
+   0
+  ],
+  "/es/elecciones/sant-gregori/": [
+   5,
+   49,
+   0
+  ],
+  "/es/elecciones/sant-guim-de-freixenet/": [
+   4,
+   40,
+   0
+  ],
+  "/es/elecciones/sant-hilari-sacalm/": [
+   16,
+   84,
+   0
+  ],
+  "/es/elecciones/sant-hipolit-de-voltrega/": [
+   12,
+   45,
+   0
+  ],
+  "/es/elecciones/sant-jaume-d-enveja/": [
+   13,
+   67,
+   0
+  ],
+  "/es/elecciones/sant-jaume-dels-domenys/": [
+   3,
+   72,
+   0
+  ],
+  "/es/elecciones/sant-joan-de-mollet/": [
+   0,
+   49,
+   0
+  ],
+  "/es/elecciones/sant-joan-de-vilatorrada/": [
+   34,
+   314,
+   0
+  ],
+  "/es/elecciones/sant-joan-despi/": [
+   6,
+   285,
+   0
+  ],
+  "/es/elecciones/sant-joan-les-fonts/": [
+   9,
+   56,
+   0
+  ],
+  "/es/elecciones/sant-julia-de-ramis/": [
+   18,
+   84,
+   0
+  ],
+  "/es/elecciones/sant-julia-de-vilatorta/": [
+   9,
+   39,
+   0
+  ],
+  "/es/elecciones/sant-just-desvern/": [
+   39,
+   466,
+   0
+  ],
+  "/es/elecciones/sant-llorenc-d-hortons/": [
+   8,
+   51,
+   0
+  ],
+  "/es/elecciones/sant-llorenc-savall/": [
+   6,
+   47,
+   0
+  ],
+  "/es/elecciones/sant-marti-de-centelles/": [
+   6,
+   77,
+   0
+  ],
+  "/es/elecciones/sant-marti-sarroca/": [
+   16,
+   116,
+   0
+  ],
+  "/es/elecciones/sant-mateu-de-bages/": [
+   1,
+   24,
+   0
+  ],
+  "/es/elecciones/sant-pere-de-ribes/": [
+   150,
+   942,
+   0
+  ],
+  "/es/elecciones/sant-pere-de-torello/": [
+   4,
+   64,
+   0
+  ],
+  "/es/elecciones/sant-pere-de-vilamajor/": [
+   0,
+   64,
+   0
+  ],
+  "/es/elecciones/sant-pere-pescador/": [
+   10,
+   60,
+   0
+  ],
+  "/es/elecciones/sant-quirze-de-besora/": [
+   3,
+   23,
+   0
+  ],
+  "/es/elecciones/sant-quirze-del-valles/": [
+   9,
+   231,
+   0
+  ],
+  "/es/elecciones/sant-quirze-safaja/": [
+   3,
+   35,
+   0
+  ],
+  "/es/elecciones/sant-sadurni-d-anoia/": [
+   15,
+   192,
+   0
+  ],
+  "/es/elecciones/sant-salvador-de-guardiola/": [
+   7,
+   118,
+   0
+  ],
+  "/es/elecciones/sant-vicenc-de-castellet/": [
+   25,
+   255,
+   0
+  ],
+  "/es/elecciones/sant-vicenc-de-montalt/": [
+   4,
+   119,
+   0
+  ],
+  "/es/elecciones/sant-vicenc-de-torello/": [
+   4,
+   54,
+   0
+  ],
+  "/es/elecciones/sant-vicenc-dels-horts/": [
+   14,
+   311,
+   0
+  ],
+  "/es/elecciones/santa-barbara/": [
+   6,
+   48,
+   1
+  ],
+  "/es/elecciones/santa-coloma-de-cervello/": [
+   31,
+   373,
+   0
+  ],
+  "/es/elecciones/santa-coloma-de-farners/": [
+   79,
+   314,
+   0
+  ],
+  "/es/elecciones/santa-coloma-de-gramenet/": [
+   76,
+   1460,
+   0
+  ],
+  "/es/elecciones/santa-coloma-de-queralt/": [
+   0,
+   22,
+   0
+  ],
+  "/es/elecciones/santa-eugenia-de-berga/": [
+   6,
+   58,
+   0
+  ],
+  "/es/elecciones/santa-eulalia-de-riuprimer/": [
+   2,
+   40,
+   0
+  ],
+  "/es/elecciones/santa-eulalia-de-roncana/": [
+   6,
+   159,
+   0
+  ],
+  "/es/elecciones/santa-margarida-i-els-monjos/": [
+   8,
+   104,
+   0
+  ],
+  "/es/elecciones/santa-maria-de-martorelles/": [
+   4,
+   49,
+   0
+  ],
+  "/es/elecciones/santa-maria-de-palautordera/": [
+   7,
+   153,
+   0
+  ],
+  "/es/elecciones/santa-oliva/": [
+   5,
+   40,
+   0
+  ],
+  "/es/elecciones/santa-perpetua-de-mogoda/": [
+   58,
+   696,
+   0
+  ],
+  "/es/elecciones/santa-susanna/": [
+   31,
+   187,
+   0
+  ],
+  "/es/elecciones/santpedor/": [
+   19,
+   116,
+   0
+  ],
+  "/es/elecciones/sarria-de-ter/": [
+   21,
+   135,
+   0
+  ],
+  "/es/elecciones/sentmenat/": [
+   16,
+   231,
+   0
+  ],
+  "/es/elecciones/seva/": [
+   10,
+   65,
+   0
+  ],
+  "/es/elecciones/sils/": [
+   8,
+   184,
+   0
+  ],
+  "/es/elecciones/sitges/": [
+   26,
+   717,
+   0
+  ],
+  "/es/elecciones/solsona/": [
+   4,
+   104,
+   0
+  ],
+  "/es/elecciones/subirats/": [
+   3,
+   23,
+   0
+  ],
+  "/es/elecciones/sudanell/": [
+   1,
+   12,
+   0
+  ],
+  "/es/elecciones/suria/": [
+   10,
+   94,
+   0
+  ],
+  "/es/elecciones/tagamanent/": [
+   2,
+   11,
+   0
+  ],
+  "/es/elecciones/talamanca/": [
+   1,
+   27,
+   0
+  ],
+  "/es/elecciones/talavera/": [
+   2,
+   60,
+   0
+  ],
+  "/es/elecciones/tarragona/": [
+   41,
+   1276,
+   0
+  ],
+  "/es/elecciones/tarrega/": [
+   12,
+   309,
+   0
+  ],
+  "/es/elecciones/teia/": [
+   15,
+   140,
+   0
+  ],
+  "/es/elecciones/terrades/": [
+   2,
+   63,
+   0
+  ],
+  "/es/elecciones/terrassa/": [
+   28,
+   743,
+   0
+  ],
+  "/es/elecciones/tiana/": [
+   17,
+   238,
+   0
+  ],
+  "/es/elecciones/tordera/": [
+   8,
+   221,
+   0
+  ],
+  "/es/elecciones/torello/": [
+   6,
+   78,
+   0
+  ],
+  "/es/elecciones/torrefarrera/": [
+   12,
+   103,
+   0
+  ],
+  "/es/elecciones/torregrossa/": [
+   3,
+   33,
+   0
+  ],
+  "/es/elecciones/torrelavit/": [
+   3,
+   17,
+   0
+  ],
+  "/es/elecciones/torrelles-de-foix/": [
+   25,
+   104,
+   0
+  ],
+  "/es/elecciones/torrelles-de-llobregat/": [
+   23,
+   166,
+   0
+  ],
+  "/es/elecciones/torroella-de-montgri/": [
+   35,
+   206,
+   0
+  ],
+  "/es/elecciones/tortosa/": [
+   62,
+   614,
+   0
+  ],
+  "/es/elecciones/tossa-de-mar/": [
+   7,
+   202,
+   0
+  ],
+  "/es/elecciones/tremp/": [
+   14,
+   130,
+   0
+  ],
+  "/es/elecciones/ullastrell/": [
+   12,
+   158,
+   0
+  ],
+  "/es/elecciones/ulldecona/": [
+   6,
+   96,
+   0
+  ],
+  "/es/elecciones/vall-llobrega/": [
+   1,
+   21,
+   0
+  ],
+  "/es/elecciones/vallclara/": [
+   2,
+   20,
+   0
+  ],
+  "/es/elecciones/vallfogona-de-balaguer/": [
+   3,
+   81,
+   0
+  ],
+  "/es/elecciones/vallgorguina/": [
+   9,
+   69,
+   0
+  ],
+  "/es/elecciones/vallirana/": [
+   17,
+   224,
+   0
+  ],
+  "/es/elecciones/vallmoll/": [
+   22,
+   99,
+   0
+  ],
+  "/es/elecciones/vallromanes/": [
+   12,
+   58,
+   0
+  ],
+  "/es/elecciones/valls/": [
+   9,
+   183,
+   0
+  ],
+  "/es/elecciones/vandellos-i-l-hospitalet-de-l-infant/": [
+   11,
+   116,
+   0
+  ],
+  "/es/elecciones/ventallo/": [
+   1,
+   21,
+   0
+  ],
+  "/es/elecciones/verges/": [
+   5,
+   29,
+   0
+  ],
+  "/es/elecciones/vic/": [
+   6,
+   303,
+   0
+  ],
+  "/es/elecciones/vidreres/": [
+   1,
+   56,
+   0
+  ],
+  "/es/elecciones/vielha-e-mijaran/": [
+   10,
+   167,
+   0
+  ],
+  "/es/elecciones/vila-seca/": [
+   77,
+   691,
+   0
+  ],
+  "/es/elecciones/vilablareix/": [
+   13,
+   52,
+   0
+  ],
+  "/es/elecciones/viladecans/": [
+   60,
+   1291,
+   0
+  ],
+  "/es/elecciones/viladrau/": [
+   1,
+   25,
+   0
+  ],
+  "/es/elecciones/vilafant/": [
+   4,
+   83,
+   0
+  ],
+  "/es/elecciones/vilafranca-del-penedes/": [
+   9,
+   262,
+   0
+  ],
+  "/es/elecciones/vilamacolum/": [
+   2,
+   24,
+   0
+  ],
+  "/es/elecciones/vilanova-de-bellpuig/": [
+   1,
+   20,
+   0
+  ],
+  "/es/elecciones/vilanova-del-cami/": [
+   54,
+   503,
+   0
+  ],
+  "/es/elecciones/vilanova-i-la-geltru/": [
+   37,
+   1133,
+   0
+  ],
+  "/es/elecciones/vilassar-de-dalt/": [
+   2,
+   138,
+   0
+  ],
+  "/es/elecciones/vilassar-de-mar/": [
+   9,
+   353,
+   0
+  ],
+  "/es/elecciones/vilobi-d-onyar/": [
+   6,
+   50,
+   0
+  ],
+  "/es/elecciones/vinyols-i-els-arcs/": [
+   13,
+   59,
+   0
+  ],
+  "/es/embalses/": [
+   3,
+   398,
+   0
+  ],
+  "/es/embalses/darnius-boadella/": [
+   1,
+   157,
+   0
+  ],
+  "/es/embalses/foix/": [
+   0,
+   116,
+   0
+  ],
+  "/es/embalses/la-baells/": [
+   0,
+   175,
+   0
+  ],
+  "/es/embalses/la-llosa-del-cavall/": [
+   0,
+   35,
+   0
+  ],
+  "/es/embalses/riudecanyes/": [
+   0,
+   117,
+   0
+  ],
+  "/es/embalses/sant-ponc/": [
+   0,
+   59,
+   0
+  ],
+  "/es/embalses/sau/": [
+   1,
+   726,
+   0
+  ],
+  "/es/embalses/susqueda/": [
+   0,
+   321,
+   0
+  ],
+  "/es/festivos/2027/": [
+   2,
+   257,
+   0
+  ],
+  "/es/festivos/2027/andalucia/": [
+   1,
+   61,
+   0
+  ],
+  "/es/festivos/2027/andalucia/adra/": [
+   0,
+   33,
+   0
+  ],
+  "/es/festivos/2027/andalucia/alcala-de-guadaira/": [
+   2,
+   269,
+   0
+  ],
+  "/es/festivos/2027/andalucia/alcala-la-real/": [
+   0,
+   115,
+   0
+  ],
+  "/es/festivos/2027/andalucia/alhaurin-de-la-torre/": [
+   0,
+   80,
+   0
+  ],
+  "/es/festivos/2027/andalucia/alhaurin-el-grande/": [
+   0,
+   44,
+   0
+  ],
+  "/es/festivos/2027/andalucia/aljaraque/": [
+   0,
+   24,
+   0
+  ],
+  "/es/festivos/2027/andalucia/almeria/": [
+   0,
+   149,
+   0
+  ],
+  "/es/festivos/2027/andalucia/almonte/": [
+   0,
+   29,
+   0
+  ],
+  "/es/festivos/2027/andalucia/almunecar/": [
+   0,
+   59,
+   0
+  ],
+  "/es/festivos/2027/andalucia/andujar/": [
+   0,
+   77,
+   0
+  ],
+  "/es/festivos/2027/andalucia/antequera/": [
+   0,
+   155,
+   0
+  ],
+  "/es/festivos/2027/andalucia/armilla/": [
+   0,
+   64,
+   0
+  ],
+  "/es/festivos/2027/andalucia/atarfe/": [
+   2,
+   32,
+   0
+  ],
+  "/es/festivos/2027/andalucia/ayamonte/": [
+   2,
+   52,
+   0
+  ],
+  "/es/festivos/2027/andalucia/baena/": [
+   1,
+   13,
+   0
+  ],
+  "/es/festivos/2027/andalucia/barbate/": [
+   1,
+   44,
+   0
+  ],
+  "/es/festivos/2027/andalucia/baza/": [
+   0,
+   94,
+   0
+  ],
+  "/es/festivos/2027/andalucia/benalmadena/": [
+   3,
+   213,
+   0
+  ],
+  "/es/festivos/2027/andalucia/bormujos/": [
+   2,
+   53,
+   0
+  ],
+  "/es/festivos/2027/andalucia/cadiz/": [
+   0,
+   82,
+   0
+  ],
+  "/es/festivos/2027/andalucia/camas/": [
+   1,
+   63,
+   0
+  ],
+  "/es/festivos/2027/andalucia/carmona/": [
+   1,
+   57,
+   0
+  ],
+  "/es/festivos/2027/andalucia/cartama/": [
+   0,
+   61,
+   0
+  ],
+  "/es/festivos/2027/andalucia/castilleja-de-la-cuesta/": [
+   0,
+   40,
+   0
+  ],
+  "/es/festivos/2027/andalucia/chiclana-de-la-frontera/": [
+   0,
+   265,
+   0
+  ],
+  "/es/festivos/2027/andalucia/chipiona/": [
+   1,
+   61,
+   0
+  ],
+  "/es/festivos/2027/andalucia/coin/": [
+   1,
+   67,
+   0
+  ],
+  "/es/festivos/2027/andalucia/conil-de-la-frontera/": [
+   0,
+   53,
+   0
+  ],
+  "/es/festivos/2027/andalucia/cordoba/": [
+   1,
+   27,
+   0
+  ],
+  "/es/festivos/2027/andalucia/dos-hermanas/": [
+   0,
+   345,
+   0
+  ],
+  "/es/festivos/2027/andalucia/ecija/": [
+   0,
+   91,
+   0
+  ],
+  "/es/festivos/2027/andalucia/el-ejido/": [
+   0,
+   320,
+   0
+  ],
+  "/es/festivos/2027/andalucia/el-puerto-de-santa-maria/": [
+   1,
+   413,
+   0
+  ],
+  "/es/festivos/2027/andalucia/estepona/": [
+   3,
+   327,
+   0
+  ],
+  "/es/festivos/2027/andalucia/fuengirola/": [
+   0,
+   358,
+   0
+  ],
+  "/es/festivos/2027/andalucia/granada/": [
+   0,
+   179,
+   0
+  ],
+  "/es/festivos/2027/andalucia/huelva/": [
+   0,
+   58,
+   0
+  ],
+  "/es/festivos/2027/andalucia/huercal-overa/": [
+   2,
+   64,
+   0
+  ],
+  "/es/festivos/2027/andalucia/isla-cristina/": [
+   0,
+   32,
+   0
+  ],
+  "/es/festivos/2027/andalucia/jaen/": [
+   0,
+   83,
+   0
+  ],
+  "/es/festivos/2027/andalucia/jerez-de-la-frontera/": [
+   0,
+   390,
+   0
+  ],
+  "/es/festivos/2027/andalucia/la-linea-de-la-concepcion/": [
+   2,
+   341,
+   0
+  ],
+  "/es/festivos/2027/andalucia/la-rinconada/": [
+   1,
+   59,
+   0
+  ],
+  "/es/festivos/2027/andalucia/la-zubia/": [
+   1,
+   37,
+   0
+  ],
+  "/es/festivos/2027/andalucia/lebrija/": [
+   0,
+   26,
+   0
+  ],
+  "/es/festivos/2027/andalucia/lepe/": [
+   0,
+   39,
+   0
+  ],
+  "/es/festivos/2027/andalucia/linares/": [
+   1,
+   143,
+   0
+  ],
+  "/es/festivos/2027/andalucia/loja/": [
+   0,
+   44,
+   0
+  ],
+  "/es/festivos/2027/andalucia/los-barrios/": [
+   2,
+   72,
+   0
+  ],
+  "/es/festivos/2027/andalucia/los-palacios-y-villafranca/": [
+   0,
+   24,
+   0
+  ],
+  "/es/festivos/2027/andalucia/lucena/": [
+   0,
+   157,
+   0
+  ],
+  "/es/festivos/2027/andalucia/mairena-del-alcor/": [
+   0,
+   43,
+   0
+  ],
+  "/es/festivos/2027/andalucia/mairena-del-aljarafe/": [
+   0,
+   103,
+   0
+  ],
+  "/es/festivos/2027/andalucia/malaga/": [
+   0,
+   113,
+   0
+  ],
+  "/es/festivos/2027/andalucia/marbella/": [
+   2,
+   849,
+   0
+  ],
+  "/es/festivos/2027/andalucia/martos/": [
+   0,
+   96,
+   0
+  ],
+  "/es/festivos/2027/andalucia/mijas/": [
+   2,
+   209,
+   0
+  ],
+  "/es/festivos/2027/andalucia/montilla/": [
+   0,
+   64,
+   0
+  ],
+  "/es/festivos/2027/andalucia/moron-de-la-frontera/": [
+   0,
+   36,
+   0
+  ],
+  "/es/festivos/2027/andalucia/motril/": [
+   0,
+   197,
+   0
+  ],
+  "/es/festivos/2027/andalucia/nerja/": [
+   1,
+   64,
+   0
+  ],
+  "/es/festivos/2027/andalucia/nijar/": [
+   0,
+   37,
+   0
+  ],
+  "/es/festivos/2027/andalucia/palma-del-rio/": [
+   0,
+   57,
+   0
+  ],
+  "/es/festivos/2027/andalucia/priego-de-cordoba/": [
+   0,
+   47,
+   0
+  ],
+  "/es/festivos/2027/andalucia/puente-genil/": [
+   1,
+   59,
+   0
+  ],
+  "/es/festivos/2027/andalucia/puerto-real/": [
+   4,
+   255,
+   0
+  ],
+  "/es/festivos/2027/andalucia/rincon-de-la-victoria/": [
+   0,
+   154,
+   0
+  ],
+  "/es/festivos/2027/andalucia/ronda/": [
+   0,
+   138,
+   0
+  ],
+  "/es/festivos/2027/andalucia/roquetas-de-mar/": [
+   3,
+   194,
+   0
+  ],
+  "/es/festivos/2027/andalucia/rota/": [
+   2,
+   134,
+   0
+  ],
+  "/es/festivos/2027/andalucia/san-fernando/": [
+   1,
+   237,
+   0
+  ],
+  "/es/festivos/2027/andalucia/san-juan-de-aznalfarache/": [
+   0,
+   32,
+   0
+  ],
+  "/es/festivos/2027/andalucia/san-roque/": [
+   1,
+   228,
+   0
+  ],
+  "/es/festivos/2027/andalucia/sanlucar-de-barrameda/": [
+   1,
+   217,
+   0
+  ],
+  "/es/festivos/2027/andalucia/sevilla/": [
+   3,
+   218,
+   0
+  ],
+  "/es/festivos/2027/andalucia/tomares/": [
+   1,
+   58,
+   0
+  ],
+  "/es/festivos/2027/andalucia/torremolinos/": [
+   1,
+   164,
+   0
+  ],
+  "/es/festivos/2027/andalucia/ubeda/": [
+   0,
+   92,
+   0
+  ],
+  "/es/festivos/2027/andalucia/utrera/": [
+   1,
+   169,
+   0
+  ],
+  "/es/festivos/2027/andalucia/velez-malaga/": [
+   1,
+   312,
+   0
+  ],
+  "/es/festivos/2027/andalucia/vera/": [
+   0,
+   60,
+   0
+  ],
+  "/es/festivos/2027/andalucia/vicar/": [
+   0,
+   62,
+   0
+  ],
+  "/es/festivos/2027/aragon/huesca/": [
+   2,
+   130,
+   0
+  ],
+  "/es/festivos/2027/aragon/jaca/": [
+   0,
+   24,
+   0
+  ],
+  "/es/festivos/2027/aragon/teruel/": [
+   5,
+   205,
+   0
+  ],
+  "/es/festivos/2027/aragon/zaragoza/": [
+   0,
+   215,
+   0
+  ],
+  "/es/festivos/2027/asturias/": [
+   0,
+   47,
+   0
+  ],
+  "/es/festivos/2027/asturias/aviles/": [
+   1,
+   398,
+   0
+  ],
+  "/es/festivos/2027/asturias/cangas-del-narcea/": [
+   1,
+   16,
+   0
+  ],
+  "/es/festivos/2027/asturias/castrillon/": [
+   0,
+   33,
+   0
+  ],
+  "/es/festivos/2027/asturias/gijon/": [
+   1,
+   702,
+   0
+  ],
+  "/es/festivos/2027/asturias/langreo/": [
+   2,
+   145,
+   0
+  ],
+  "/es/festivos/2027/asturias/llanera/": [
+   0,
+   28,
+   0
+  ],
+  "/es/festivos/2027/asturias/mieres/": [
+   1,
+   113,
+   0
+  ],
+  "/es/festivos/2027/asturias/oviedo/": [
+   0,
+   135,
+   0
+  ],
+  "/es/festivos/2027/asturias/siero/": [
+   0,
+   197,
+   0
+  ],
+  "/es/festivos/2027/baleares/": [
+   0,
+   41,
+   0
+  ],
+  "/es/festivos/2027/baleares/alcudia/": [
+   1,
+   86,
+   0
+  ],
+  "/es/festivos/2027/baleares/ciutadella-de-menorca/": [
+   1,
+   118,
+   0
+  ],
+  "/es/festivos/2027/baleares/ibiza/": [
+   5,
+   160,
+   0
+  ],
+  "/es/festivos/2027/baleares/inca/": [
+   0,
+   32,
+   0
+  ],
+  "/es/festivos/2027/baleares/llucmajor/": [
+   0,
+   41,
+   0
+  ],
+  "/es/festivos/2027/baleares/mahon/": [
+   0,
+   39,
+   0
+  ],
+  "/es/festivos/2027/baleares/manacor/": [
+   0,
+   72,
+   0
+  ],
+  "/es/festivos/2027/baleares/marratxi/": [
+   0,
+   51,
+   0
+  ],
+  "/es/festivos/2027/baleares/palma/": [
+   0,
+   145,
+   0
+  ],
+  "/es/festivos/2027/baleares/pollenca/": [
+   0,
+   26,
+   0
+  ],
+  "/es/festivos/2027/baleares/sant-antoni-de-portmany/": [
+   1,
+   55,
+   0
+  ],
+  "/es/festivos/2027/baleares/sant-josep-de-sa-talaia/": [
+   0,
+   21,
+   0
+  ],
+  "/es/festivos/2027/baleares/santa-eularia-des-riu/": [
+   0,
+   59,
+   0
+  ],
+  "/es/festivos/2027/canarias/": [
+   0,
+   77,
+   0
+  ],
+  "/es/festivos/2027/canarias/adeje/": [
+   1,
+   122,
+   0
+  ],
+  "/es/festivos/2027/canarias/aguimes/": [
+   1,
+   201,
+   0
+  ],
+  "/es/festivos/2027/canarias/arona/": [
+   2,
+   361,
+   0
+  ],
+  "/es/festivos/2027/canarias/arrecife/": [
+   0,
+   24,
+   0
+  ],
+  "/es/festivos/2027/canarias/arucas/": [
+   0,
+   48,
+   0
+  ],
+  "/es/festivos/2027/canarias/candelaria/": [
+   1,
+   99,
+   0
+  ],
+  "/es/festivos/2027/canarias/galdar/": [
+   0,
+   40,
+   0
+  ],
+  "/es/festivos/2027/canarias/granadilla-de-abona/": [
+   2,
+   116,
+   0
+  ],
+  "/es/festivos/2027/canarias/guia-de-isora/": [
+   0,
+   40,
+   0
+  ],
+  "/es/festivos/2027/canarias/guimar/": [
+   0,
+   48,
+   0
+  ],
+  "/es/festivos/2027/canarias/icod-de-los-vinos/": [
+   1,
+   113,
+   0
+  ],
+  "/es/festivos/2027/canarias/ingenio/": [
+   0,
+   55,
+   0
+  ],
+  "/es/festivos/2027/canarias/la-laguna/": [
+   3,
+   231,
+   0
+  ],
+  "/es/festivos/2027/canarias/la-oliva/": [
+   0,
+   70,
+   0
+  ],
+  "/es/festivos/2027/canarias/la-orotava/": [
+   1,
+   307,
+   0
+  ],
+  "/es/festivos/2027/canarias/las-palmas-de-gran-canaria/": [
+   0,
+   130,
+   0
+  ],
+  "/es/festivos/2027/canarias/los-realejos/": [
+   0,
+   99,
+   0
+  ],
+  "/es/festivos/2027/canarias/mogan/": [
+   4,
+   95,
+   0
+  ],
+  "/es/festivos/2027/canarias/pajara/": [
+   0,
+   36,
+   0
+  ],
+  "/es/festivos/2027/canarias/puerto-de-la-cruz/": [
+   0,
+   117,
+   0
+  ],
+  "/es/festivos/2027/canarias/puerto-del-rosario/": [
+   1,
+   195,
+   0
+  ],
+  "/es/festivos/2027/canarias/san-bartolome-de-tirajana/": [
+   0,
+   168,
+   0
+  ],
+  "/es/festivos/2027/canarias/san-miguel-de-abona/": [
+   2,
+   111,
+   0
+  ],
+  "/es/festivos/2027/canarias/santa-cruz-de-tenerife/": [
+   2,
+   71,
+   0
+  ],
+  "/es/festivos/2027/canarias/santa-lucia-de-tirajana/": [
+   2,
+   215,
+   0
+  ],
+  "/es/festivos/2027/canarias/tacoronte/": [
+   0,
+   79,
+   0
+  ],
+  "/es/festivos/2027/canarias/teguise/": [
+   2,
+   26,
+   0
+  ],
+  "/es/festivos/2027/canarias/telde/": [
+   1,
+   807,
+   0
+  ],
+  "/es/festivos/2027/canarias/tias/": [
+   1,
+   34,
+   0
+  ],
+  "/es/festivos/2027/cantabria/camargo/": [
+   2,
+   41,
+   0
+  ],
+  "/es/festivos/2027/cantabria/castro-urdiales/": [
+   4,
+   235,
+   0
+  ],
+  "/es/festivos/2027/cantabria/santander/": [
+   3,
+   101,
+   0
+  ],
+  "/es/festivos/2027/cantabria/torrelavega/": [
+   2,
+   383,
+   0
+  ],
+  "/es/festivos/2027/castilla-la-mancha/": [
+   0,
+   39,
+   0
+  ],
+  "/es/festivos/2027/castilla-la-mancha/albacete/": [
+   2,
+   99,
+   0
+  ],
+  "/es/festivos/2027/castilla-la-mancha/ciudad-real/": [
+   0,
+   30,
+   0
+  ],
+  "/es/festivos/2027/castilla-la-mancha/cuenca/": [
+   1,
+   42,
+   0
+  ],
+  "/es/festivos/2027/castilla-la-mancha/guadalajara/": [
+   2,
+   78,
+   0
+  ],
+  "/es/festivos/2027/castilla-la-mancha/puertollano/": [
+   1,
+   134,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/": [
+   0,
+   33,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/aranda-de-duero/": [
+   1,
+   174,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/arroyo-de-la-encomienda/": [
+   1,
+   27,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/avila/": [
+   0,
+   102,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/bejar/": [
+   1,
+   18,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/laguna-de-duero/": [
+   0,
+   25,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/leon/": [
+   0,
+   45,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/medina-del-campo/": [
+   0,
+   67,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/miranda-de-ebro/": [
+   1,
+   250,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/palencia/": [
+   2,
+   105,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/ponferrada/": [
+   1,
+   295,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/salamanca/": [
+   0,
+   98,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/segovia/": [
+   1,
+   150,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/soria/": [
+   0,
+   69,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/valladolid/": [
+   3,
+   99,
+   0
+  ],
+  "/es/festivos/2027/castilla-y-leon/zamora/": [
+   0,
+   191,
+   0
+  ],
+  "/es/festivos/2027/cataluna/": [
+   7,
+   352,
+   0
+  ],
+  "/es/festivos/2027/ceuta/": [
+   0,
+   35,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/": [
+   0,
+   77,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/alaquas/": [
+   0,
+   47,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/alboraya/": [
+   2,
+   44,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/alcoy/": [
+   0,
+   189,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/aldaia/": [
+   2,
+   63,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/alfafar/": [
+   0,
+   29,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/algemesi/": [
+   2,
+   56,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/alginet/": [
+   1,
+   10,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/alicante/": [
+   1,
+   242,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/almassora/": [
+   0,
+   52,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/almoradi/": [
+   0,
+   113,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/altea/": [
+   0,
+   41,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/alzira/": [
+   0,
+   58,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/aspe/": [
+   0,
+   42,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/benicarlo/": [
+   1,
+   101,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/benicasim/": [
+   1,
+   100,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/benidorm/": [
+   6,
+   474,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/burjassot/": [
+   4,
+   50,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/burriana/": [
+   0,
+   51,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/calp/": [
+   0,
+   66,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/carcaixent/": [
+   2,
+   22,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/castalla/": [
+   1,
+   11,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/castellon-de-la-plana/": [
+   3,
+   83,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/catarroja/": [
+   0,
+   42,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/chiva/": [
+   1,
+   16,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/cocentaina/": [
+   1,
+   11,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/crevillent/": [
+   0,
+   45,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/cullera/": [
+   2,
+   35,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/denia/": [
+   0,
+   186,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/el-campello/": [
+   0,
+   40,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/elche/": [
+   1,
+   156,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/elda/": [
+   3,
+   268,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/gandia/": [
+   19,
+   538,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/ibi/": [
+   1,
+   44,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/javea/": [
+   0,
+   100,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/l-alcora/": [
+   3,
+   20,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/l-alfas-del-pi/": [
+   0,
+   37,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/la-pobla-de-vallbona/": [
+   1,
+   69,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/la-vall-d-uixo/": [
+   2,
+   100,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/lliria/": [
+   4,
+   47,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/manises/": [
+   0,
+   69,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/massanassa/": [
+   0,
+   22,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/mislata/": [
+   1,
+   57,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/moncada/": [
+   0,
+   44,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/mutxamel/": [
+   0,
+   45,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/novelda/": [
+   0,
+   48,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/oliva/": [
+   2,
+   85,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/onda/": [
+   3,
+   98,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/ontinyent/": [
+   4,
+   143,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/orihuela/": [
+   7,
+   421,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/paiporta/": [
+   0,
+   21,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/paterna/": [
+   10,
+   604,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/petrer/": [
+   1,
+   44,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/picassent/": [
+   1,
+   26,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/pilar-de-la-horadada/": [
+   0,
+   70,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/quart-de-poblet/": [
+   6,
+   96,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/requena/": [
+   10,
+   122,
+   1
+  ],
+  "/es/festivos/2027/comunidad-valenciana/riba-roja-de-turia/": [
+   2,
+   63,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/rojales/": [
+   1,
+   12,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/sagunto/": [
+   8,
+   524,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/san-vicente-del-raspeig/": [
+   5,
+   491,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/sant-joan-d-alacant/": [
+   0,
+   35,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/santa-pola/": [
+   1,
+   45,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/sax/": [
+   1,
+   10,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/silla/": [
+   0,
+   26,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/sueca/": [
+   3,
+   44,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/torrent/": [
+   4,
+   307,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/torrevieja/": [
+   1,
+   153,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/valencia/": [
+   2,
+   136,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/vila-real/": [
+   15,
+   545,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/villajoyosa/": [
+   1,
+   57,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/villena/": [
+   0,
+   75,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/vinaros/": [
+   7,
+   150,
+   0
+  ],
+  "/es/festivos/2027/comunidad-valenciana/xativa/": [
+   3,
+   71,
+   0
+  ],
+  "/es/festivos/2027/dia/1-enero/": [
+   0,
+   294,
+   0
+  ],
+  "/es/festivos/2027/dia/1-marzo/": [
+   0,
+   619,
+   0
+  ],
+  "/es/festivos/2027/dia/1-mayo/": [
+   5,
+   1003,
+   0
+  ],
+  "/es/festivos/2027/dia/1-noviembre/": [
+   0,
+   75,
+   0
+  ],
+  "/es/festivos/2027/dia/11-octubre/": [
+   2,
+   92,
+   0
+  ],
+  "/es/festivos/2027/dia/12-octubre/": [
+   0,
+   64,
+   0
+  ],
+  "/es/festivos/2027/dia/15-agosto/": [
+   13,
+   865,
+   0
+  ],
+  "/es/festivos/2027/dia/16-agosto/": [
+   3,
+   492,
+   0
+  ],
+  "/es/festivos/2027/dia/17-mayo/": [
+   5,
+   406,
+   0
+  ],
+  "/es/festivos/2027/dia/19-marzo/": [
+   2,
+   592,
+   0
+  ],
+  "/es/festivos/2027/dia/23-abril/": [
+   1,
+   119,
+   0
+  ],
+  "/es/festivos/2027/dia/24-junio/": [
+   1,
+   109,
+   0
+  ],
+  "/es/festivos/2027/dia/25-diciembre/": [
+   0,
+   77,
+   0
+  ],
+  "/es/festivos/2027/dia/26-marzo/": [
+   0,
+   226,
+   0
+  ],
+  "/es/festivos/2027/dia/27-mayo/": [
+   0,
+   817,
+   0
+  ],
+  "/es/festivos/2027/dia/29-marzo/": [
+   2,
+   437,
+   0
+  ],
+  "/es/festivos/2027/dia/3-diciembre/": [
+   0,
+   452,
+   0
+  ],
+  "/es/festivos/2027/dia/31-mayo/": [
+   0,
+   74,
+   0
+  ],
+  "/es/festivos/2027/dia/6-diciembre/": [
+   3,
+   442,
+   0
+  ],
+  "/es/festivos/2027/dia/6-enero/": [
+   0,
+   777,
+   0
+  ],
+  "/es/festivos/2027/dia/8-diciembre/": [
+   0,
+   125,
+   0
+  ],
+  "/es/festivos/2027/dia/8-septiembre/": [
+   0,
+   43,
+   0
+  ],
+  "/es/festivos/2027/dia/9-junio/": [
+   0,
+   69,
+   0
+  ],
+  "/es/festivos/2027/extremadura/": [
+   0,
+   35,
+   0
+  ],
+  "/es/festivos/2027/extremadura/almendralejo/": [
+   0,
+   46,
+   0
+  ],
+  "/es/festivos/2027/extremadura/badajoz/": [
+   0,
+   68,
+   0
+  ],
+  "/es/festivos/2027/extremadura/don-benito/": [
+   0,
+   59,
+   0
+  ],
+  "/es/festivos/2027/extremadura/merida/": [
+   0,
+   127,
+   0
+  ],
+  "/es/festivos/2027/extremadura/plasencia/": [
+   0,
+   96,
+   0
+  ],
+  "/es/festivos/2027/extremadura/villanueva-de-la-serena/": [
+   1,
+   54,
+   0
+  ],
+  "/es/festivos/2027/galicia/": [
+   0,
+   39,
+   0
+  ],
+  "/es/festivos/2027/galicia/a-coruna/": [
+   0,
+   171,
+   0
+  ],
+  "/es/festivos/2027/galicia/a-estrada/": [
+   0,
+   48,
+   0
+  ],
+  "/es/festivos/2027/galicia/a-laracha/": [
+   1,
+   16,
+   0
+  ],
+  "/es/festivos/2027/galicia/ames/": [
+   1,
+   155,
+   0
+  ],
+  "/es/festivos/2027/galicia/arteixo/": [
+   0,
+   51,
+   0
+  ],
+  "/es/festivos/2027/galicia/boiro/": [
+   0,
+   25,
+   0
+  ],
+  "/es/festivos/2027/galicia/bueu/": [
+   1,
+   20,
+   0
+  ],
+  "/es/festivos/2027/galicia/cambre/": [
+   0,
+   52,
+   0
+  ],
+  "/es/festivos/2027/galicia/carballo/": [
+   0,
+   34,
+   0
+  ],
+  "/es/festivos/2027/galicia/culleredo/": [
+   0,
+   110,
+   0
+  ],
+  "/es/festivos/2027/galicia/fene/": [
+   0,
+   23,
+   0
+  ],
+  "/es/festivos/2027/galicia/ferrol/": [
+   0,
+   82,
+   0
+  ],
+  "/es/festivos/2027/galicia/lalin/": [
+   0,
+   87,
+   0
+  ],
+  "/es/festivos/2027/galicia/lugo/": [
+   1,
+   52,
+   0
+  ],
+  "/es/festivos/2027/galicia/marin/": [
+   0,
+   69,
+   0
+  ],
+  "/es/festivos/2027/galicia/monforte-de-lemos/": [
+   0,
+   54,
+   0
+  ],
+  "/es/festivos/2027/galicia/naron/": [
+   1,
+   299,
+   0
+  ],
+  "/es/festivos/2027/galicia/o-barco-de-valdeorras/": [
+   0,
+   23,
+   0
+  ],
+  "/es/festivos/2027/galicia/o-grove/": [
+   1,
+   5,
+   0
+  ],
+  "/es/festivos/2027/galicia/o-porrino/": [
+   0,
+   200,
+   0
+  ],
+  "/es/festivos/2027/galicia/oleiros/": [
+   0,
+   139,
+   0
+  ],
+  "/es/festivos/2027/galicia/ourense/": [
+   1,
+   317,
+   0
+  ],
+  "/es/festivos/2027/galicia/ponteareas/": [
+   1,
+   97,
+   0
+  ],
+  "/es/festivos/2027/galicia/pontevedra/": [
+   0,
+   80,
+   0
+  ],
+  "/es/festivos/2027/galicia/redondela/": [
+   0,
+   100,
+   0
+  ],
+  "/es/festivos/2027/galicia/ribeira/": [
+   1,
+   157,
+   0
+  ],
+  "/es/festivos/2027/galicia/santiago-de-compostela/": [
+   0,
+   144,
+   0
+  ],
+  "/es/festivos/2027/galicia/tui/": [
+   0,
+   44,
+   0
+  ],
+  "/es/festivos/2027/galicia/verin/": [
+   1,
+   13,
+   0
+  ],
+  "/es/festivos/2027/galicia/vigo/": [
+   1,
+   406,
+   0
+  ],
+  "/es/festivos/2027/galicia/vilagarcia-de-arousa/": [
+   0,
+   97,
+   0
+  ],
+  "/es/festivos/2027/la-rioja/": [
+   0,
+   20,
+   0
+  ],
+  "/es/festivos/2027/la-rioja/arnedo/": [
+   1,
+   48,
+   0
+  ],
+  "/es/festivos/2027/la-rioja/logrono/": [
+   0,
+   237,
+   0
+  ],
+  "/es/festivos/2027/madrid/": [
+   0,
+   138,
+   0
+  ],
+  "/es/festivos/2027/madrid/alcala-de-henares/": [
+   0,
+   41,
+   0
+  ],
+  "/es/festivos/2027/madrid/alcobendas/": [
+   6,
+   947,
+   0
+  ],
+  "/es/festivos/2027/madrid/alcorcon/": [
+   3,
+   709,
+   0
+  ],
+  "/es/festivos/2027/madrid/aranjuez/": [
+   2,
+   125,
+   0
+  ],
+  "/es/festivos/2027/madrid/boadilla-del-monte/": [
+   10,
+   356,
+   0
+  ],
+  "/es/festivos/2027/madrid/collado-villalba/": [
+   0,
+   393,
+   0
+  ],
+  "/es/festivos/2027/madrid/colmenar-viejo/": [
+   5,
+   223,
+   0
+  ],
+  "/es/festivos/2027/madrid/coslada/": [
+   2,
+   326,
+   0
+  ],
+  "/es/festivos/2027/madrid/fuenlabrada/": [
+   1,
+   164,
+   0
+  ],
+  "/es/festivos/2027/madrid/getafe/": [
+   1,
+   40,
+   0
+  ],
+  "/es/festivos/2027/madrid/las-rozas/": [
+   17,
+   472,
+   0
+  ],
+  "/es/festivos/2027/madrid/leganes/": [
+   1,
+   53,
+   0
+  ],
+  "/es/festivos/2027/madrid/madrid/": [
+   1,
+   177,
+   0
+  ],
+  "/es/festivos/2027/madrid/majadahonda/": [
+   0,
+   205,
+   0
+  ],
+  "/es/festivos/2027/madrid/mostoles/": [
+   0,
+   64,
+   0
+  ],
+  "/es/festivos/2027/madrid/parla/": [
+   2,
+   539,
+   0
+  ],
+  "/es/festivos/2027/madrid/pinto/": [
+   8,
+   596,
+   0
+  ],
+  "/es/festivos/2027/madrid/pozuelo-de-alarcon/": [
+   7,
+   331,
+   0
+  ],
+  "/es/festivos/2027/madrid/rivas-vaciamadrid/": [
+   2,
+   359,
+   0
+  ],
+  "/es/festivos/2027/madrid/san-sebastian-de-los-reyes/": [
+   1,
+   349,
+   0
+  ],
+  "/es/festivos/2027/madrid/tres-cantos/": [
+   12,
+   409,
+   0
+  ],
+  "/es/festivos/2027/madrid/valdemoro/": [
+   5,
+   640,
+   0
+  ],
+  "/es/festivos/2027/murcia/": [
+   0,
+   40,
+   0
+  ],
+  "/es/festivos/2027/murcia/aguilas/": [
+   2,
+   124,
+   0
+  ],
+  "/es/festivos/2027/murcia/alcantarilla/": [
+   2,
+   167,
+   0
+  ],
+  "/es/festivos/2027/murcia/alhama-de-murcia/": [
+   0,
+   45,
+   0
+  ],
+  "/es/festivos/2027/murcia/archena/": [
+   1,
+   36,
+   0
+  ],
+  "/es/festivos/2027/murcia/caravaca-de-la-cruz/": [
+   0,
+   43,
+   0
+  ],
+  "/es/festivos/2027/murcia/cartagena/": [
+   2,
+   329,
+   0
+  ],
+  "/es/festivos/2027/murcia/ceuti/": [
+   2,
+   6,
+   0
+  ],
+  "/es/festivos/2027/murcia/cieza/": [
+   1,
+   97,
+   0
+  ],
+  "/es/festivos/2027/murcia/jumilla/": [
+   0,
+   167,
+   0
+  ],
+  "/es/festivos/2027/murcia/la-union/": [
+   1,
+   56,
+   0
+  ],
+  "/es/festivos/2027/murcia/las-torres-de-cotillas/": [
+   1,
+   47,
+   0
+  ],
+  "/es/festivos/2027/murcia/lorca/": [
+   1,
+   364,
+   0
+  ],
+  "/es/festivos/2027/murcia/los-alcazares/": [
+   2,
+   34,
+   0
+  ],
+  "/es/festivos/2027/murcia/mazarron/": [
+   0,
+   74,
+   0
+  ],
+  "/es/festivos/2027/murcia/molina-de-segura/": [
+   3,
+   254,
+   0
+  ],
+  "/es/festivos/2027/murcia/murcia/": [
+   0,
+   72,
+   0
+  ],
+  "/es/festivos/2027/murcia/san-javier/": [
+   1,
+   129,
+   0
+  ],
+  "/es/festivos/2027/murcia/san-pedro-del-pinatar/": [
+   0,
+   69,
+   0
+  ],
+  "/es/festivos/2027/murcia/torre-pacheco/": [
+   0,
+   126,
+   0
+  ],
+  "/es/festivos/2027/murcia/totana/": [
+   0,
+   63,
+   0
+  ],
+  "/es/festivos/2027/murcia/yecla/": [
+   0,
+   134,
+   0
+  ],
+  "/es/festivos/2027/navarra/": [
+   0,
+   21,
+   0
+  ],
+  "/es/festivos/2027/navarra/pamplona/": [
+   3,
+   148,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/": [
+   0,
+   88,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/amurrio/": [
+   2,
+   17,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/azkoitia/": [
+   0,
+   38,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/barakaldo/": [
+   3,
+   176,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/basauri/": [
+   0,
+   74,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/beasain/": [
+   1,
+   19,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/bilbao/": [
+   2,
+   285,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/durango/": [
+   0,
+   108,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/erandio/": [
+   0,
+   66,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/errenteria/": [
+   0,
+   53,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/galdakao/": [
+   0,
+   33,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/getxo/": [
+   2,
+   330,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/hernani/": [
+   0,
+   53,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/irun/": [
+   1,
+   116,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/leioa/": [
+   1,
+   78,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/mondragon/": [
+   0,
+   42,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/portugalete/": [
+   1,
+   110,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/san-sebastian/": [
+   2,
+   155,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/santurtzi/": [
+   3,
+   144,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/sestao/": [
+   1,
+   51,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/tolosa/": [
+   2,
+   73,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/vitoria/": [
+   1,
+   225,
+   0
+  ],
+  "/es/festivos/2027/pais-vasco/zarautz/": [
+   1,
+   66,
+   0
+  ],
+  "/es/festivos/abrera/": [
+   9,
+   235,
+   0
+  ],
+  "/es/festivos/aitona/": [
+   1,
+   20,
+   0
+  ],
+  "/es/festivos/alcanar/": [
+   2,
+   57,
+   0
+  ],
+  "/es/festivos/alcarras/": [
+   1,
+   75,
+   0
+  ],
+  "/es/festivos/alcover/": [
+   0,
+   29,
+   0
+  ],
+  "/es/festivos/alella/": [
+   2,
+   123,
+   0
+  ],
+  "/es/festivos/alfarras/": [
+   0,
+   23,
+   0
+  ],
+  "/es/festivos/almacelles/": [
+   4,
+   21,
+   0
+  ],
+  "/es/festivos/alos-de-balaguer/": [
+   0,
+   32,
+   0
+  ],
+  "/es/festivos/altafulla/": [
+   10,
+   164,
+   1
+  ],
+  "/es/festivos/amposta/": [
+   10,
+   357,
+   0
+  ],
+  "/es/festivos/angles/": [
+   2,
+   43,
+   0
+  ],
+  "/es/festivos/arbucies/": [
+   2,
+   38,
+   0
+  ],
+  "/es/festivos/arenys-de-mar/": [
+   11,
+   172,
+   0
+  ],
+  "/es/festivos/arenys-de-munt/": [
+   7,
+   197,
+   0
+  ],
+  "/es/festivos/artes/": [
+   1,
+   41,
+   0
+  ],
+  "/es/festivos/asco/": [
+   0,
+   26,
+   0
+  ],
+  "/es/festivos/badalona/": [
+   20,
+   2403,
+   0
+  ],
+  "/es/festivos/badia-del-valles/": [
+   3,
+   156,
+   0
+  ],
+  "/es/festivos/baga/": [
+   2,
+   268,
+   0
+  ],
+  "/es/festivos/balaguer/": [
+   9,
+   639,
+   0
+  ],
+  "/es/festivos/banyoles/": [
+   2,
+   220,
+   0
+  ],
+  "/es/festivos/barbera-de-la-conca/": [
+   1,
+   70,
+   0
+  ],
+  "/es/festivos/barcelona/": [
+   36,
+   9991,
+   0
+  ],
+  "/es/festivos/begues/": [
+   3,
+   66,
+   0
+  ],
+  "/es/festivos/begur/": [
+   1,
+   37,
+   0
+  ],
+  "/es/festivos/bellpuig/": [
+   2,
+   25,
+   0
+  ],
+  "/es/festivos/berga/": [
+   1,
+   70,
+   0
+  ],
+  "/es/festivos/besalu/": [
+   0,
+   48,
+   0
+  ],
+  "/es/festivos/bigues-i-riells-del-fai/": [
+   2,
+   32,
+   0
+  ],
+  "/es/festivos/blanes/": [
+   5,
+   328,
+   0
+  ],
+  "/es/festivos/bossost/": [
+   0,
+   27,
+   0
+  ],
+  "/es/festivos/bot/": [
+   0,
+   25,
+   0
+  ],
+  "/es/festivos/breda/": [
+   2,
+   62,
+   0
+  ],
+  "/es/festivos/cabrera-de-mar/": [
+   14,
+   167,
+   0
+  ],
+  "/es/festivos/cabrils/": [
+   5,
+   89,
+   0
+  ],
+  "/es/festivos/cadaques/": [
+   1,
+   34,
+   0
+  ],
+  "/es/festivos/calafell/": [
+   4,
+   117,
+   0
+  ],
+  "/es/festivos/caldes-d-estrac/": [
+   0,
+   41,
+   0
+  ],
+  "/es/festivos/caldes-de-montbui/": [
+   4,
+   256,
+   0
+  ],
+  "/es/festivos/calella/": [
+   2,
+   110,
+   0
+  ],
+  "/es/festivos/calonge-i-sant-antoni/": [
+   9,
+   221,
+   0
+  ],
+  "/es/festivos/camarles/": [
+   4,
+   57,
+   0
+  ],
+  "/es/festivos/cambrils/": [
+   11,
+   526,
+   0
+  ],
+  "/es/festivos/camos/": [
+   1,
+   20,
+   0
+  ],
+  "/es/festivos/campdevanol/": [
+   1,
+   20,
+   0
+  ],
+  "/es/festivos/camprodon/": [
+   3,
+   32,
+   0
+  ],
+  "/es/festivos/canet-de-mar/": [
+   8,
+   133,
+   0
+  ],
+  "/es/festivos/canovelles/": [
+   4,
+   80,
+   0
+  ],
+  "/es/festivos/capellades/": [
+   1,
+   46,
+   0
+  ],
+  "/es/festivos/cardedeu/": [
+   5,
+   106,
+   0
+  ],
+  "/es/festivos/cardona/": [
+   1,
+   67,
+   0
+  ],
+  "/es/festivos/cassa-de-la-selva/": [
+   1,
+   51,
+   0
+  ],
+  "/es/festivos/castell-d-aro-platja-d-aro-i-s-agaro/": [
+   6,
+   354,
+   0
+  ],
+  "/es/festivos/castellar-del-valles/": [
+   11,
+   213,
+   0
+  ],
+  "/es/festivos/castellbisbal/": [
+   1,
+   75,
+   0
+  ],
+  "/es/festivos/castelldefels/": [
+   63,
+   1256,
+   0
+  ],
+  "/es/festivos/castellgali/": [
+   3,
+   25,
+   0
+  ],
+  "/es/festivos/castello-d-empuries/": [
+   4,
+   68,
+   0
+  ],
+  "/es/festivos/celra/": [
+   0,
+   56,
+   0
+  ],
+  "/es/festivos/centelles/": [
+   8,
+   61,
+   0
+  ],
+  "/es/festivos/cervello/": [
+   4,
+   150,
+   0
+  ],
+  "/es/festivos/cervera/": [
+   4,
+   135,
+   0
+  ],
+  "/es/festivos/collbato/": [
+   4,
+   44,
+   0
+  ],
+  "/es/festivos/comarca/alt-emporda/": [
+   0,
+   48,
+   0
+  ],
+  "/es/festivos/comarca/alt-penedes/": [
+   1,
+   35,
+   0
+  ],
+  "/es/festivos/comarca/aran/": [
+   2,
+   28,
+   0
+  ],
+  "/es/festivos/comarca/bages/": [
+   1,
+   27,
+   0
+  ],
+  "/es/festivos/comarca/barcelones/": [
+   2,
+   78,
+   0
+  ],
+  "/es/festivos/comarca/girones/": [
+   0,
+   58,
+   0
+  ],
+  "/es/festivos/comarca/valles-occidental/": [
+   1,
+   240,
+   0
+  ],
+  "/es/festivos/constanti/": [
+   10,
+   111,
+   0
+  ],
+  "/es/festivos/corbera-de-llobregat/": [
+   6,
+   102,
+   0
+  ],
+  "/es/festivos/cornella-de-llobregat/": [
+   8,
+   661,
+   0
+  ],
+  "/es/festivos/cornella-del-terri/": [
+   1,
+   76,
+   0
+  ],
+  "/es/festivos/creixell/": [
+   3,
+   37,
+   0
+  ],
+  "/es/festivos/cubelles/": [
+   10,
+   145,
+   0
+  ],
+  "/es/festivos/cunit/": [
+   4,
+   179,
+   0
+  ],
+  "/es/festivos/das/": [
+   0,
+   41,
+   0
+  ],
+  "/es/festivos/deltebre/": [
+   2,
+   100,
+   0
+  ],
+  "/es/festivos/dia/1-enero-2027/": [
+   1,
+   135,
+   0
+  ],
+  "/es/festivos/dia/1-mayo-2027/": [
+   2,
+   321,
+   0
+  ],
+  "/es/festivos/dia/1-noviembre-2027/": [
+   0,
+   43,
+   0
+  ],
+  "/es/festivos/dia/11-septiembre-2027/": [
+   4,
+   73,
+   0
+  ],
+  "/es/festivos/dia/12-octubre-2027/": [
+   2,
+   44,
+   0
+  ],
+  "/es/festivos/dia/15-agosto-2027/": [
+   4,
+   153,
+   0
+  ],
+  "/es/festivos/dia/17-mayo-2027/": [
+   9,
+   1314,
+   0
+  ],
+  "/es/festivos/dia/19-marzo-2027/": [
+   0,
+   129,
+   0
+  ],
+  "/es/festivos/dia/2-noviembre-2027/": [
+   1,
+   160,
+   0
+  ],
+  "/es/festivos/dia/23-abril-2027/": [
+   1,
+   115,
+   0
+  ],
+  "/es/festivos/dia/24-diciembre-2026/": [
+   5,
+   494,
+   0
+  ],
+  "/es/festivos/dia/24-diciembre-2027/": [
+   0,
+   129,
+   0
+  ],
+  "/es/festivos/dia/24-junio-2027/": [
+   1,
+   210,
+   0
+  ],
+  "/es/festivos/dia/24-septiembre-2027/": [
+   1,
+   85,
+   0
+  ],
+  "/es/festivos/dia/25-diciembre-2026/": [
+   1,
+   218,
+   0
+  ],
+  "/es/festivos/dia/25-diciembre-2027/": [
+   2,
+   195,
+   0
+  ],
+  "/es/festivos/dia/25-marzo-2027/": [
+   1,
+   155,
+   0
+  ],
+  "/es/festivos/dia/26-diciembre-2026/": [
+   1,
+   355,
+   0
+  ],
+  "/es/festivos/dia/26-diciembre-2027/": [
+   8,
+   289,
+   0
+  ],
+  "/es/festivos/dia/26-marzo-2027/": [
+   0,
+   435,
+   0
+  ],
+  "/es/festivos/dia/29-junio-2027/": [
+   0,
+   55,
+   0
+  ],
+  "/es/festivos/dia/29-marzo-2027/": [
+   2,
+   590,
+   0
+  ],
+  "/es/festivos/dia/30-noviembre-2026/": [
+   62,
+   1919,
+   0
+  ],
+  "/es/festivos/dia/31-diciembre-2026/": [
+   4,
+   564,
+   0
+  ],
+  "/es/festivos/dia/31-diciembre-2027/": [
+   0,
+   94,
+   0
+  ],
+  "/es/festivos/dia/5-enero-2027/": [
+   0,
+   166,
+   0
+  ],
+  "/es/festivos/dia/6-diciembre-2027/": [
+   5,
+   536,
+   0
+  ],
+  "/es/festivos/dia/6-enero-2027/": [
+   1,
+   350,
+   0
+  ],
+  "/es/festivos/dia/7-diciembre-2026/": [
+   353,
+   9923,
+   0
+  ],
+  "/es/festivos/dia/7-diciembre-2027/": [
+   12,
+   1283,
+   0
+  ],
+  "/es/festivos/dia/8-diciembre-2026/": [
+   18,
+   3436,
+   0
+  ],
+  "/es/festivos/dia/8-diciembre-2027/": [
+   1,
+   322,
+   0
+  ],
+  "/es/festivos/dosrius/": [
+   4,
+   59,
+   0
+  ],
+  "/es/festivos/el-catllar/": [
+   4,
+   44,
+   0
+  ],
+  "/es/festivos/el-far-d-emporda/": [
+   4,
+   41,
+   0
+  ],
+  "/es/festivos/el-masnou/": [
+   5,
+   292,
+   0
+  ],
+  "/es/festivos/el-molar/": [
+   0,
+   52,
+   0
+  ],
+  "/es/festivos/el-morell/": [
+   5,
+   99,
+   0
+  ],
+  "/es/festivos/el-papiol/": [
+   5,
+   110,
+   0
+  ],
+  "/es/festivos/el-perello/": [
+   1,
+   66,
+   0
+  ],
+  "/es/festivos/el-pla-de-santa-maria/": [
+   1,
+   29,
+   0
+  ],
+  "/es/festivos/el-pont-de-suert/": [
+   3,
+   45,
+   0
+  ],
+  "/es/festivos/el-pont-de-vilomara-i-rocafort/": [
+   0,
+   38,
+   0
+  ],
+  "/es/festivos/el-prat-de-llobregat/": [
+   23,
+   1234,
+   0
+  ],
+  "/es/festivos/el-vendrell/": [
+   11,
+   283,
+   0
+  ],
+  "/es/festivos/els-pallaresos/": [
+   3,
+   43,
+   0
+  ],
+  "/es/festivos/esparreguera/": [
+   8,
+   210,
+   0
+  ],
+  "/es/festivos/espinelves/": [
+   0,
+   44,
+   0
+  ],
+  "/es/festivos/esplugues-de-llobregat/": [
+   8,
+   589,
+   0
+  ],
+  "/es/festivos/falset/": [
+   4,
+   40,
+   1
+  ],
+  "/es/festivos/figueres/": [
+   21,
+   1016,
+   0
+  ],
+  "/es/festivos/flix/": [
+   1,
+   47,
+   0
+  ],
+  "/es/festivos/folgueroles/": [
+   1,
+   21,
+   0
+  ],
+  "/es/festivos/gava/": [
+   9,
+   435,
+   0
+  ],
+  "/es/festivos/ginestar/": [
+   1,
+   19,
+   0
+  ],
+  "/es/festivos/girona/": [
+   11,
+   1649,
+   0
+  ],
+  "/es/festivos/golmes/": [
+   2,
+   58,
+   0
+  ],
+  "/es/festivos/granollers/": [
+   5,
+   750,
+   0
+  ],
+  "/es/festivos/gualba/": [
+   2,
+   26,
+   0
+  ],
+  "/es/festivos/gurb/": [
+   2,
+   100,
+   0
+  ],
+  "/es/festivos/hostalric/": [
+   1,
+   48,
+   0
+  ],
+  "/es/festivos/igualada/": [
+   5,
+   387,
+   0
+  ],
+  "/es/festivos/l-aldea/": [
+   1,
+   45,
+   0
+  ],
+  "/es/festivos/l-ametlla-de-mar/": [
+   4,
+   62,
+   0
+  ],
+  "/es/festivos/l-ametlla-del-valles/": [
+   0,
+   75,
+   0
+  ],
+  "/es/festivos/l-ampolla/": [
+   15,
+   185,
+   0
+  ],
+  "/es/festivos/l-arboc/": [
+   3,
+   63,
+   0
+  ],
+  "/es/festivos/l-escala/": [
+   5,
+   93,
+   0
+  ],
+  "/es/festivos/l-hospitalet-de-llobregat/": [
+   6,
+   1117,
+   0
+  ],
+  "/es/festivos/la-bisbal-d-emporda/": [
+   6,
+   119,
+   0
+  ],
+  "/es/festivos/la-bisbal-del-penedes/": [
+   2,
+   36,
+   0
+  ],
+  "/es/festivos/la-canonja/": [
+   2,
+   77,
+   0
+  ],
+  "/es/festivos/la-galera/": [
+   1,
+   35,
+   0
+  ],
+  "/es/festivos/la-garriga/": [
+   4,
+   176,
+   0
+  ],
+  "/es/festivos/la-granada/": [
+   0,
+   28,
+   0
+  ],
+  "/es/festivos/la-granja-d-escarp/": [
+   2,
+   17,
+   0
+  ],
+  "/es/festivos/la-jonquera/": [
+   5,
+   99,
+   0
+  ],
+  "/es/festivos/la-llagosta/": [
+   6,
+   174,
+   0
+  ],
+  "/es/festivos/la-palma-de-cervello/": [
+   1,
+   41,
+   0
+  ],
+  "/es/festivos/la-pobla-de-mafumet/": [
+   3,
+   74,
+   0
+  ],
+  "/es/festivos/la-rapita/": [
+   8,
+   238,
+   0
+  ],
+  "/es/festivos/la-roca-del-valles/": [
+   1,
+   400,
+   0
+  ],
+  "/es/festivos/la-selva-del-camp/": [
+   3,
+   167,
+   0
+  ],
+  "/es/festivos/la-senia/": [
+   4,
+   63,
+   0
+  ],
+  "/es/festivos/la-seu-d-urgell/": [
+   9,
+   188,
+   0
+  ],
+  "/es/festivos/la-torre-de-claramunt/": [
+   0,
+   31,
+   0
+  ],
+  "/es/festivos/la-vall-de-boi/": [
+   3,
+   34,
+   0
+  ],
+  "/es/festivos/les-borges-blanques/": [
+   5,
+   51,
+   0
+  ],
+  "/es/festivos/les-franqueses-del-valles/": [
+   5,
+   91,
+   0
+  ],
+  "/es/festivos/les/": [
+   2,
+   417,
+   0
+  ],
+  "/es/festivos/llagostera/": [
+   0,
+   36,
+   0
+  ],
+  "/es/festivos/llanca/": [
+   4,
+   54,
+   0
+  ],
+  "/es/festivos/lleida/": [
+   13,
+   3622,
+   0
+  ],
+  "/es/festivos/llica-d-amunt/": [
+   7,
+   144,
+   0
+  ],
+  "/es/festivos/llica-de-vall/": [
+   2,
+   46,
+   0
+  ],
+  "/es/festivos/llinars-del-valles/": [
+   11,
+   132,
+   0
+  ],
+  "/es/festivos/lloret-de-mar/": [
+   13,
+   1193,
+   0
+  ],
+  "/es/festivos/macanet-de-la-selva/": [
+   3,
+   79,
+   0
+  ],
+  "/es/festivos/malla/": [
+   0,
+   25,
+   0
+  ],
+  "/es/festivos/manresa/": [
+   8,
+   1224,
+   0
+  ],
+  "/es/festivos/marca/": [
+   0,
+   45,
+   0
+  ],
+  "/es/festivos/martorell/": [
+   15,
+   643,
+   0
+  ],
+  "/es/festivos/martorelles/": [
+   1,
+   57,
+   0
+  ],
+  "/es/festivos/matadepera/": [
+   7,
+   81,
+   0
+  ],
+  "/es/festivos/mataro/": [
+   65,
+   2346,
+   0
+  ],
+  "/es/festivos/mieres/": [
+   0,
+   83,
+   0
+  ],
+  "/es/festivos/moia/": [
+   2,
+   42,
+   0
+  ],
+  "/es/festivos/molins-de-rei/": [
+   1,
+   449,
+   0
+  ],
+  "/es/festivos/mollerussa/": [
+   11,
+   235,
+   0
+  ],
+  "/es/festivos/mollet-del-valles/": [
+   2,
+   246,
+   0
+  ],
+  "/es/festivos/mont-roig-del-camp/": [
+   3,
+   56,
+   0
+  ],
+  "/es/festivos/montblanc/": [
+   4,
+   137,
+   0
+  ],
+  "/es/festivos/montbrio-del-camp/": [
+   1,
+   22,
+   0
+  ],
+  "/es/festivos/montcada-i-reixac/": [
+   4,
+   252,
+   0
+  ],
+  "/es/festivos/montgat/": [
+   2,
+   61,
+   0
+  ],
+  "/es/festivos/montmelo/": [
+   4,
+   138,
+   0
+  ],
+  "/es/festivos/montornes-del-valles/": [
+   20,
+   686,
+   0
+  ],
+  "/es/festivos/mora-la-nova/": [
+   6,
+   54,
+   0
+  ],
+  "/es/festivos/naut-aran/": [
+   5,
+   37,
+   0
+  ],
+  "/es/festivos/navarcles/": [
+   1,
+   40,
+   0
+  ],
+  "/es/festivos/olerdola/": [
+   10,
+   39,
+   0
+  ],
+  "/es/festivos/olesa-de-bonesvalls/": [
+   0,
+   25,
+   0
+  ],
+  "/es/festivos/olesa-de-montserrat/": [
+   8,
+   258,
+   0
+  ],
+  "/es/festivos/olost/": [
+   1,
+   19,
+   0
+  ],
+  "/es/festivos/olot/": [
+   2,
+   179,
+   0
+  ],
+  "/es/festivos/oris/": [
+   1,
+   18,
+   0
+  ],
+  "/es/festivos/os-de-balaguer/": [
+   0,
+   43,
+   0
+  ],
+  "/es/festivos/palafolls/": [
+   1,
+   46,
+   0
+  ],
+  "/es/festivos/palafrugell/": [
+   1,
+   253,
+   0
+  ],
+  "/es/festivos/palamos-i-sant-joan/": [
+   12,
+   251,
+   0
+  ],
+  "/es/festivos/palau-solita-i-plegamans/": [
+   3,
+   127,
+   0
+  ],
+  "/es/festivos/parets-del-valles/": [
+   15,
+   239,
+   0
+  ],
+  "/es/festivos/pau/": [
+   1,
+   25,
+   0
+  ],
+  "/es/festivos/peralada/": [
+   1,
+   36,
+   0
+  ],
+  "/es/festivos/piera/": [
+   3,
+   78,
+   0
+  ],
+  "/es/festivos/pineda-de-mar/": [
+   5,
+   221,
+   0
+  ],
+  "/es/festivos/polinya/": [
+   9,
+   103,
+   0
+  ],
+  "/es/festivos/porqueres/": [
+   5,
+   29,
+   0
+  ],
+  "/es/festivos/porrera/": [
+   1,
+   15,
+   0
+  ],
+  "/es/festivos/premia-de-dalt/": [
+   1,
+   117,
+   0
+  ],
+  "/es/festivos/puig-reig/": [
+   1,
+   73,
+   0
+  ],
+  "/es/festivos/puigcerda/": [
+   3,
+   206,
+   0
+  ],
+  "/es/festivos/quart/": [
+   1,
+   18,
+   0
+  ],
+  "/es/festivos/rellinars/": [
+   0,
+   39,
+   0
+  ],
+  "/es/festivos/reus/": [
+   52,
+   2247,
+   0
+  ],
+  "/es/festivos/ribera-d-ondara/": [
+   2,
+   54,
+   0
+  ],
+  "/es/festivos/ribes-de-freser/": [
+   0,
+   30,
+   0
+  ],
+  "/es/festivos/riells-i-viabrea/": [
+   10,
+   111,
+   0
+  ],
+  "/es/festivos/ripoll/": [
+   4,
+   105,
+   0
+  ],
+  "/es/festivos/ripollet/": [
+   4,
+   251,
+   0
+  ],
+  "/es/festivos/riudellots-de-la-selva/": [
+   1,
+   31,
+   0
+  ],
+  "/es/festivos/riudoms/": [
+   2,
+   230,
+   0
+  ],
+  "/es/festivos/roda-de-bera/": [
+   4,
+   121,
+   0
+  ],
+  "/es/festivos/roquetes/": [
+   4,
+   57,
+   0
+  ],
+  "/es/festivos/roses/": [
+   1,
+   200,
+   0
+  ],
+  "/es/festivos/rubi/": [
+   8,
+   550,
+   0
+  ],
+  "/es/festivos/sabadell/": [
+   0,
+   140,
+   0
+  ],
+  "/es/festivos/sallent/": [
+   2,
+   25,
+   0
+  ],
+  "/es/festivos/salou/": [
+   29,
+   1116,
+   0
+  ],
+  "/es/festivos/salt/": [
+   5,
+   188,
+   0
+  ],
+  "/es/festivos/sant-adria-de-besos/": [
+   11,
+   342,
+   0
+  ],
+  "/es/festivos/sant-andreu-de-la-barca/": [
+   14,
+   993,
+   0
+  ],
+  "/es/festivos/sant-andreu-de-llavaneres/": [
+   5,
+   249,
+   0
+  ],
+  "/es/festivos/sant-andreu-salou/": [
+   0,
+   56,
+   0
+  ],
+  "/es/festivos/sant-antoni-de-vilamajor/": [
+   0,
+   40,
+   0
+  ],
+  "/es/festivos/sant-boi-de-llobregat/": [
+   2,
+   675,
+   0
+  ],
+  "/es/festivos/sant-boi-de-llucanes/": [
+   3,
+   273,
+   0
+  ],
+  "/es/festivos/sant-cebria-de-vallalta/": [
+   3,
+   44,
+   0
+  ],
+  "/es/festivos/sant-celoni/": [
+   13,
+   929,
+   0
+  ],
+  "/es/festivos/sant-climent-de-llobregat/": [
+   0,
+   54,
+   0
+  ],
+  "/es/festivos/sant-cugat-del-valles/": [
+   4,
+   533,
+   0
+  ],
+  "/es/festivos/sant-cugat-sesgarrigues/": [
+   0,
+   48,
+   0
+  ],
+  "/es/festivos/sant-esteve-de-palautordera/": [
+   0,
+   29,
+   0
+  ],
+  "/es/festivos/sant-esteve-sesrovires/": [
+   7,
+   194,
+   0
+  ],
+  "/es/festivos/sant-feliu-de-buixalleu/": [
+   1,
+   20,
+   0
+  ],
+  "/es/festivos/sant-feliu-de-codines/": [
+   7,
+   49,
+   0
+  ],
+  "/es/festivos/sant-feliu-de-guixols/": [
+   3,
+   131,
+   0
+  ],
+  "/es/festivos/sant-feliu-de-llobregat/": [
+   28,
+   711,
+   0
+  ],
+  "/es/festivos/sant-fost-de-campsentelles/": [
+   2,
+   82,
+   0
+  ],
+  "/es/festivos/sant-fruitos-de-bages/": [
+   0,
+   111,
+   0
+  ],
+  "/es/festivos/sant-hilari-sacalm/": [
+   4,
+   35,
+   0
+  ],
+  "/es/festivos/sant-jaume-d-enveja/": [
+   1,
+   23,
+   0
+  ],
+  "/es/festivos/sant-joan-de-vilatorrada/": [
+   8,
+   86,
+   0
+  ],
+  "/es/festivos/sant-joan-despi/": [
+   21,
+   421,
+   0
+  ],
+  "/es/festivos/sant-just-desvern/": [
+   3,
+   297,
+   0
+  ],
+  "/es/festivos/sant-marti-de-tous/": [
+   1,
+   129,
+   0
+  ],
+  "/es/festivos/sant-marti-sarroca/": [
+   5,
+   82,
+   0
+  ],
+  "/es/festivos/sant-marti-vell/": [
+   0,
+   20,
+   0
+  ],
+  "/es/festivos/sant-pere-de-ribes/": [
+   6,
+   233,
+   0
+  ],
+  "/es/festivos/sant-pere-de-torello/": [
+   1,
+   54,
+   0
+  ],
+  "/es/festivos/sant-pere-pescador/": [
+   2,
+   20,
+   0
+  ],
+  "/es/festivos/sant-pol-de-mar/": [
+   4,
+   149,
+   0
+  ],
+  "/es/festivos/sant-quirze-del-valles/": [
+   3,
+   96,
+   0
+  ],
+  "/es/festivos/sant-quirze-safaja/": [
+   0,
+   26,
+   0
+  ],
+  "/es/festivos/sant-sadurni-d-anoia/": [
+   12,
+   522,
+   0
+  ],
+  "/es/festivos/sant-vicenc-de-castellet/": [
+   2,
+   101,
+   0
+  ],
+  "/es/festivos/sant-vicenc-de-montalt/": [
+   2,
+   71,
+   0
+  ],
+  "/es/festivos/sant-vicenc-dels-horts/": [
+   16,
+   300,
+   0
+  ],
+  "/es/festivos/santa-barbara/": [
+   4,
+   68,
+   0
+  ],
+  "/es/festivos/santa-coloma-de-cervello/": [
+   3,
+   92,
+   0
+  ],
+  "/es/festivos/santa-coloma-de-farners/": [
+   5,
+   130,
+   0
+  ],
+  "/es/festivos/santa-coloma-de-gramenet/": [
+   1,
+   294,
+   0
+  ],
+  "/es/festivos/santa-coloma-de-queralt/": [
+   2,
+   31,
+   0
+  ],
+  "/es/festivos/santa-cristina-d-aro/": [
+   1,
+   54,
+   0
+  ],
+  "/es/festivos/santa-margarida-de-montbui/": [
+   0,
+   43,
+   0
+  ],
+  "/es/festivos/santa-margarida-i-els-monjos/": [
+   4,
+   48,
+   0
+  ],
+  "/es/festivos/santa-maria-de-palautordera/": [
+   2,
+   124,
+   0
+  ],
+  "/es/festivos/santa-oliva/": [
+   1,
+   63,
+   0
+  ],
+  "/es/festivos/santa-perpetua-de-mogoda/": [
+   1,
+   188,
+   0
+  ],
+  "/es/festivos/santa-susanna/": [
+   1,
+   65,
+   0
+  ],
+  "/es/festivos/santpedor/": [
+   1,
+   75,
+   0
+  ],
+  "/es/festivos/sarria-de-ter/": [
+   1,
+   41,
+   0
+  ],
+  "/es/festivos/sentmenat/": [
+   12,
+   243,
+   0
+  ],
+  "/es/festivos/sils/": [
+   0,
+   66,
+   0
+  ],
+  "/es/festivos/sitges/": [
+   4,
+   431,
+   0
+  ],
+  "/es/festivos/solsona/": [
+   3,
+   69,
+   0
+  ],
+  "/es/festivos/suria/": [
+   3,
+   56,
+   0
+  ],
+  "/es/festivos/talarn/": [
+   2,
+   26,
+   0
+  ],
+  "/es/festivos/talavera/": [
+   0,
+   34,
+   0
+  ],
+  "/es/festivos/tarragona/": [
+   31,
+   3302,
+   0
+  ],
+  "/es/festivos/tarrega/": [
+   8,
+   233,
+   0
+  ],
+  "/es/festivos/teia/": [
+   4,
+   150,
+   0
+  ],
+  "/es/festivos/terrassa/": [
+   10,
+   2101,
+   0
+  ],
+  "/es/festivos/tiana/": [
+   4,
+   61,
+   0
+  ],
+  "/es/festivos/tona/": [
+   9,
+   275,
+   0
+  ],
+  "/es/festivos/tordera/": [
+   5,
+   201,
+   0
+  ],
+  "/es/festivos/torredembarra/": [
+   12,
+   124,
+   0
+  ],
+  "/es/festivos/torrelles-de-foix/": [
+   0,
+   29,
+   0
+  ],
+  "/es/festivos/torrelles-de-llobregat/": [
+   8,
+   82,
+   0
+  ],
+  "/es/festivos/torrent/": [
+   3,
+   57,
+   0
+  ],
+  "/es/festivos/torroella-de-montgri/": [
+   1,
+   219,
+   0
+  ],
+  "/es/festivos/tortosa/": [
+   17,
+   653,
+   0
+  ],
+  "/es/festivos/tossa-de-mar/": [
+   3,
+   93,
+   0
+  ],
+  "/es/festivos/tremp/": [
+   5,
+   103,
+   0
+  ],
+  "/es/festivos/ulldecona/": [
+   5,
+   63,
+   0
+  ],
+  "/es/festivos/vacarisses/": [
+   5,
+   65,
+   0
+  ],
+  "/es/festivos/vallgorguina/": [
+   3,
+   45,
+   0
+  ],
+  "/es/festivos/vallirana/": [
+   5,
+   157,
+   0
+  ],
+  "/es/festivos/valls/": [
+   9,
+   426,
+   0
+  ],
+  "/es/festivos/vandellos-i-l-hospitalet-de-l-infant/": [
+   3,
+   75,
+   0
+  ],
+  "/es/festivos/vic/": [
+   9,
+   453,
+   0
+  ],
+  "/es/festivos/vidreres/": [
+   0,
+   72,
+   0
+  ],
+  "/es/festivos/vielha-e-mijaran/": [
+   13,
+   173,
+   0
+  ],
+  "/es/festivos/vila-seca/": [
+   1,
+   279,
+   0
+  ],
+  "/es/festivos/viladecans/": [
+   38,
+   1045,
+   0
+  ],
+  "/es/festivos/viladecavalls/": [
+   5,
+   171,
+   0
+  ],
+  "/es/festivos/vilafant/": [
+   1,
+   17,
+   0
+  ],
+  "/es/festivos/vilafranca-del-penedes/": [
+   8,
+   737,
+   0
+  ],
+  "/es/festivos/vilallonga-del-camp/": [
+   1,
+   22,
+   0
+  ],
+  "/es/festivos/vilamalla/": [
+   2,
+   32,
+   0
+  ],
+  "/es/festivos/vilanova-del-valles/": [
+   1,
+   50,
+   0
+  ],
+  "/es/festivos/vilanova-i-la-geltru/": [
+   10,
+   1155,
+   0
+  ],
+  "/es/festivos/vilassar-de-dalt/": [
+   10,
+   318,
+   0
+  ],
+  "/es/festivos/vilassar-de-mar/": [
+   10,
+   1124,
+   0
+  ],
+  "/es/festivos/vinyols-i-els-arcs/": [
+   5,
+   53,
+   0
+  ],
+  "/es/festivos/xerta/": [
+   0,
+   63,
+   0
+  ],
+  "/es/gasolineras/provincia/albacete/": [
+   0,
+   76,
+   0
+  ],
+  "/es/gasolineras/provincia/alicante/": [
+   0,
+   30,
+   0
+  ],
+  "/es/gasolineras/provincia/badajoz/": [
+   0,
+   28,
+   0
+  ],
+  "/es/gasolineras/provincia/cadiz/": [
+   0,
+   153,
+   0
+  ],
+  "/es/gasolineras/provincia/cordoba/": [
+   0,
+   142,
+   0
+  ],
+  "/es/gasolineras/provincia/las-palmas/": [
+   0,
+   52,
+   0
+  ],
+  "/es/gasolineras/provincia/madrid/": [
+   0,
+   55,
+   0
+  ],
+  "/es/gasolineras/provincia/malaga/": [
+   0,
+   67,
+   0
+  ],
+  "/es/gasolineras/provincia/murcia/": [
+   0,
+   20,
+   0
+  ],
+  "/es/gasolineras/provincia/ourense/": [
+   0,
+   30,
+   0
+  ],
+  "/es/gasolineras/provincia/santa-cruz-de-tenerife/": [
+   0,
+   21,
+   0
+  ],
+  "/es/gasolineras/provincia/sevilla/": [
+   0,
+   28,
+   0
+  ],
+  "/es/gasolineras/provincia/teruel/": [
+   0,
+   22,
+   0
+  ],
+  "/es/mercados-navidad/aiguafreda/": [
+   16,
+   170,
+   0
+  ],
+  "/es/mercados-navidad/arbucies/": [
+   8,
+   472,
+   0
+  ],
+  "/es/mercados-navidad/asco/": [
+   9,
+   146,
+   0
+  ],
+  "/es/mercados-navidad/badalona/": [
+   5,
+   241,
+   0
+  ],
+  "/es/mercados-navidad/balaguer/": [
+   4,
+   261,
+   0
+  ],
+  "/es/mercados-navidad/balsareny/": [
+   7,
+   91,
+   0
+  ],
+  "/es/mercados-navidad/banyoles/": [
+   5,
+   302,
+   0
+  ],
+  "/es/mercados-navidad/barcelona/": [
+   6,
+   1656,
+   0
+  ],
+  "/es/mercados-navidad/berga/": [
+   6,
+   229,
+   0
+  ],
+  "/es/mercados-navidad/caldes-de-montbui/": [
+   71,
+   2226,
+   0
+  ],
+  "/es/mercados-navidad/canyelles/": [
+   82,
+   5158,
+   0
+  ],
+  "/es/mercados-navidad/cardedeu/": [
+   8,
+   557,
+   0
+  ],
+  "/es/mercados-navidad/cubelles/": [
+   20,
+   272,
+   0
+  ],
+  "/es/mercados-navidad/espinelves/": [
+   25,
+   4403,
+   0
+  ],
+  "/es/mercados-navidad/figueres/": [
+   25,
+   672,
+   0
+  ],
+  "/es/mercados-navidad/garriguella/": [
+   5,
+   42,
+   0
+  ],
+  "/es/mercados-navidad/girona/": [
+   21,
+   891,
+   0
+  ],
+  "/es/mercados-navidad/granollers/": [
+   7,
+   317,
+   0
+  ],
+  "/es/mercados-navidad/l-arboc/": [
+   10,
+   166,
+   0
+  ],
+  "/es/mercados-navidad/la-pobla-de-segur/": [
+   7,
+   101,
+   0
+  ],
+  "/es/mercados-navidad/les-masies-de-voltrega/": [
+   6,
+   42,
+   0
+  ],
+  "/es/mercados-navidad/macanet-de-la-selva/": [
+   14,
+   158,
+   0
+  ],
+  "/es/mercados-navidad/manresa/": [
+   22,
+   863,
+   0
+  ],
+  "/es/mercados-navidad/mataro/": [
+   6,
+   250,
+   0
+  ],
+  "/es/mercados-navidad/montgat/": [
+   6,
+   183,
+   0
+  ],
+  "/es/mercados-navidad/mora-d-ebre/": [
+   5,
+   107,
+   0
+  ],
+  "/es/mercados-navidad/naves/": [
+   2,
+   67,
+   0
+  ],
+  "/es/mercados-navidad/olot/": [
+   9,
+   376,
+   0
+  ],
+  "/es/mercados-navidad/prats-de-llucanes/": [
+   1,
+   29,
+   0
+  ],
+  "/es/mercados-navidad/ripoll/": [
+   25,
+   337,
+   0
+  ],
+  "/es/mercados-navidad/sabadell/": [
+   18,
+   1279,
+   0
+  ],
+  "/es/mercados-navidad/sant-antoni-de-vilamajor/": [
+   16,
+   412,
+   0
+  ],
+  "/es/mercados-navidad/sant-celoni/": [
+   5,
+   269,
+   0
+  ],
+  "/es/mercados-navidad/sant-feliu-de-guixols/": [
+   28,
+   407,
+   0
+  ],
+  "/es/mercados-navidad/sant-pere-de-vilamajor/": [
+   15,
+   273,
+   0
+  ],
+  "/es/mercados-navidad/sant-vicenc-de-torello/": [
+   0,
+   76,
+   0
+  ],
+  "/es/mercados-navidad/solsona/": [
+   1,
+   170,
+   0
+  ],
+  "/es/mercados-navidad/tarragona/": [
+   21,
+   437,
+   0
+  ],
+  "/es/mercados-navidad/tarrega/": [
+   5,
+   192,
+   0
+  ],
+  "/es/mercados-navidad/tivissa/": [
+   5,
+   203,
+   0
+  ],
+  "/es/mercados-navidad/tremp/": [
+   4,
+   64,
+   0
+  ],
+  "/es/mercados-navidad/ulldecona/": [
+   2,
+   45,
+   0
+  ],
+  "/es/mercados-navidad/vallirana/": [
+   43,
+   525,
+   0
+  ],
+  "/es/mercados-navidad/valls/": [
+   18,
+   291,
+   0
+  ],
+  "/es/mercados-navidad/vic/": [
+   12,
+   1069,
+   0
+  ],
+  "/es/mercados-semanales/mataro/": [
+   0,
+   35,
+   0
+  ],
+  "/es/mercados-semanales/vic/": [
+   1,
+   116,
+   0
+  ],
+  "/es/rodalies/": [
+   4,
+   326,
+   0
+  ],
+  "/es/rodalies/r1/": [
+   4,
+   608,
+   0
+  ],
+  "/es/rodalies/r11/": [
+   2,
+   265,
+   0
+  ],
+  "/es/rodalies/r13/": [
+   0,
+   89,
+   0
+  ],
+  "/es/rodalies/r14/": [
+   1,
+   71,
+   0
+  ],
+  "/es/rodalies/r15/": [
+   0,
+   60,
+   0
+  ],
+  "/es/rodalies/r16/": [
+   1,
+   138,
+   0
+  ],
+  "/es/rodalies/r17/": [
+   1,
+   46,
+   0
+  ],
+  "/es/rodalies/r2-nord/": [
+   8,
+   764,
+   0
+  ],
+  "/es/rodalies/r2-sud/": [
+   3,
+   660,
+   0
+  ],
+  "/es/rodalies/r2/": [
+   2,
+   565,
+   0
+  ],
+  "/es/rodalies/r3/": [
+   1,
+   254,
+   0
+  ],
+  "/es/rodalies/r4/": [
+   3,
+   561,
+   0
+  ],
+  "/es/rodalies/r7/": [
+   1,
+   111,
+   0
+  ],
+  "/es/rodalies/r8/": [
+   3,
+   271,
+   0
+  ],
+  "/es/rodalies/rg1/": [
+   1,
+   65,
+   0
+  ],
+  "/es/rodalies/rl3/": [
+   1,
+   58,
+   1
+  ],
+  "/es/rodalies/rl4/": [
+   2,
+   32,
+   0
+  ],
+  "/es/rodalies/rt1/": [
+   0,
+   26,
+   0
+  ],
+  "/es/rodalies/rt2/": [
+   0,
+   24,
+   0
+  ],
+  "/es/zbe/": [
+   0,
+   28,
+   0
+  ],
+  "/es/zbe/barcelona/": [
+   5,
+   401,
+   0
+  ],
+  "/es/zbe/girona/": [
+   0,
+   133,
+   0
+  ],
+  "/es/zbe/reus/": [
+   0,
+   226,
+   0
+  ],
+  "/es/zbe/tarragona/": [
+   2,
+   320,
+   0
+  ],
+  "/es/zona-azul/": [
+   0,
+   320,
+   0
+  ],
+  "/es/zona-azul/girona/": [
+   1,
+   415,
+   0
+  ],
+  "/es/zona-azul/madrid/": [
+   1,
+   173,
+   0
+  ],
+  "/es/zona-azul/sevilla/": [
+   4,
+   870,
+   0
+  ],
+  "/es/zona-azul/valencia/": [
+   1,
+   708,
+   0
+  ]
+ }
+}

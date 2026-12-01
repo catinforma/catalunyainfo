@@ -166,10 +166,11 @@ test(`date pages leave the index ${DATE_PAGE_GRACE_DAYS} days after their date, 
 });
 
 test("low-demand list is wired into the robots meta and the sitemap", () => {
+  // Through isNoindexPath (low-demand pages + the 1 Dec 2026 thin-template audit's).
   const meta = readFileSync("src/lib/seo/metadata.ts", "utf8");
-  assert.match(meta, /const lowDemand = isLowDemandPath\(path\)/);
+  assert.match(meta, /const lowDemand = isNoindexPath\(path\)/);
   assert.match(meta, /lowDemand && indexingAllowed\(\) && !noindex\s*\? \{ index: false, follow: true \}/);
-  assert.match(readFileSync("src/app/sitemap.ts", "utf8"), /filter\(\(entry\) => !isLowDemandPath\(entry\.url\)\)/);
+  assert.match(readFileSync("src/app/sitemap.ts", "utf8"), /filter\(\(entry\) => !isNoindexPath\(entry\.url\)\)/);
 });
 
 test("low-demand list is re-read before the holidays season (LOW_DEMAND_REVIEW_BY)", () => {

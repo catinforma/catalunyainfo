@@ -2693,20 +2693,109 @@ export const LOW_DEMAND_PATHS: readonly string[] = [
 
 const SET = new Set(LOW_DEMAND_PATHS);
 
-/**
- * True for a path (or absolute URL) kept out of the index: on the list, in a
- * rule's group (and not kept), or a date page past its grace period. The
- * trailing slash is optional; `today` (Madrid ISO date) defaults to now.
- */
-export function isLowDemandPath(pathOrUrl: string, today: string = madridToday()): boolean {
+/** A site path with both slashes, from a path or an absolute URL; null when the URL does not parse. */
+function sitePath(pathOrUrl: string): string | null {
   let path = pathOrUrl;
   if (/^https?:\/\//.test(path)) {
     try {
       path = new URL(path).pathname;
     } catch {
-      return false;
+      return null;
     }
   }
-  if (!path.endsWith("/")) path += "/";
+  return path.endsWith("/") ? path : `${path}/`;
+}
+
+/**
+ * True for a path (or absolute URL) kept out of the index: on the list, in a
+ * rule's group (and not kept), or a date page past its grace period. The
+ * trailing slash is optional; `today` (Madrid ISO date) defaults to now.
+ * The internal-link filters read this one; the robots meta, the sitemap and
+ * the hreflang clusters read `isNoindexPath`, which adds the 1 Dec audit below.
+ */
+export function isLowDemandPath(pathOrUrl: string, today: string = madridToday()): boolean {
+  const path = sitePath(pathOrUrl);
+  if (!path) return false;
   return SET.has(path) || lowDemandRule(path) !== null || expiredDatePage(path, today);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Thin-template audit, 1 Dec 2026                                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Thin-template audit of 1 Dec 2026, before Google's announced December core
+ * update (PLA-10K phase 0, tasks 0.1-0.4; the audit table is
+ * informes/2026-12-01-auditoria-plantilles.md, the log docs/SEO_EXPERIMENTS.md,
+ * entry of that day). A rule set of its own, separate from the lists above:
+ *
+ *  - Its pages are noindex,follow, out of the sitemap and out of every
+ *    hreflang cluster (`isNoindexPath`, read by lib/seo/metadata.ts and
+ *    app/sitemap.ts), and they still render for anyone who reaches them.
+ *  - Every internal link to them stays: the link filters (town hubs, related
+ *    links, city neighbours…) read `isLowDemandPath`, which leaves these out.
+ *  - Never a page that, in either 28-day Search Console window read for the
+ *    audit (30 Oct-26 Nov and 3-30 Nov 2026), had a click or 20 impressions,
+ *    nor one GA4 saw a referral, social or unassigned landing on in 90 days
+ *    (a sign of an external link). That whitelist is the dated snapshot
+ *    tests/fixtures/thin-audit-2026-12-01.json; tests/thin-template-audit.test.ts
+ *    checks every page below against it.
+ *
+ * Every per-place family in the 1 Dec sitemap was measured on its own data
+ * (data rows the page prints for its place, from the repo's sources). Only two
+ * groups qualified:
+ *  - `spain-2027-pending`: "Calendario laboral 2027" city pages whose 2027
+ *    local days are not published (community list pending, or the list leaves
+ *    the city out: Burgos) and that carry no other 2027 day of their own
+ *    (island or community-wide local day): they answer the 2027 query with
+ *    last year's days only. The community page (/es/festivos/2027/<c>/) holds
+ *    the rest of their calendar and keeps linking them. The test fails as
+ *    soon as the bulletin publishes a city's 2027 days (status no longer
+ *    "pending"/"missing" in cities-data.ts): the page then has its own data
+ *    and leaves this list.
+ *  - `fuel-spain-province`: EMPTY since the head review of 1 Dec 2026 (rich data,
+ *    only ten days old; kept indexed for bet 11.2). Original rationale: PLA-10K task 0.4, fuel pages "with no click and
+ *    no useful impressions" stay out of the index until bet 11.2 is tested.
+ *    This is a demand rule, not a data one: each province page prints the
+ *    Ministry's live station list (Catalonia's town pages have been noindex
+ *    since 11 Nov). Shipped 21 Nov (about ten days of data); every page here
+ *    had 0 clicks and fewer than 20 impressions.
+ *
+ * Re-read one week after the December core update finishes (Google Search
+ * Status Dashboard), and by THIN_AUDIT_REVIEW_BY at the latest (a test fails
+ * from that day): a page that cleared the bar leaves the list.
+ */
+export const THIN_AUDIT_AS_OF = "2026-12-01";
+export const THIN_AUDIT_REVIEW_BY = "2027-01-11";
+
+export type ThinAuditRule = "spain-2027-pending" | "fuel-spain-province";
+
+export const THIN_AUDIT_PATHS: Readonly<Record<ThinAuditRule, readonly string[]>> = {
+  "spain-2027-pending": [
+    "/es/festivos/2027/castilla-la-mancha/talavera-de-la-reina/",
+    "/es/festivos/2027/castilla-la-mancha/toledo/",
+    "/es/festivos/2027/castilla-y-leon/burgos/",
+    "/es/festivos/2027/madrid/arganda-del-rey/",
+    "/es/festivos/2027/madrid/torrejon-de-ardoz/",
+  ],
+  // 1 Dec 2026, head review: emptied. These province pages carry the Ministry's live station list (10–894 stations):
+  // the audit targets pages without own data, not low demand after ten days. Bet 11.2 tests fuel first.
+  "fuel-spain-province": [],
+};
+
+const THIN_SET = new Set(Object.values(THIN_AUDIT_PATHS).flat());
+
+/** True for a page the 1 Dec 2026 audit took out of the index (path or absolute URL). */
+export function isThinAuditPath(pathOrUrl: string): boolean {
+  const path = sitePath(pathOrUrl);
+  return path !== null && THIN_SET.has(path);
+}
+
+/**
+ * Everything kept out of the index: the low-demand pages and the 1 Dec 2026
+ * audit's. Read by the robots meta, the sitemap and the hreflang clusters;
+ * never by an internal-link filter (those read `isLowDemandPath`).
+ */
+export function isNoindexPath(pathOrUrl: string, today: string = madridToday()): boolean {
+  return isLowDemandPath(pathOrUrl, today) || isThinAuditPath(pathOrUrl);
 }

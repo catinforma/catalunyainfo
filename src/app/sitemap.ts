@@ -6,7 +6,7 @@ import { HTML_LANG, LOCALES, X_DEFAULT_LOCALE, type Locale } from "@/lib/i18n/co
 import { allSystemPaths, sectionPath } from "@/lib/i18n/routes";
 import { absoluteUrl, indexingAllowed } from "@/lib/site";
 import { indexableSitemapLanguages, isHomeCluster } from "@/lib/seo/metadata";
-import { isLowDemandPath } from "@/lib/seo/low-demand";
+import { isNoindexPath } from "@/lib/seo/low-demand";
 import { isRedirectSource } from "@/lib/seo/redirected";
 import { electionsSitemap } from "@/lib/programmatic/elections/pages";
 import { holidaySitemapEntries } from "@/lib/programmatic/holidays/paths";
@@ -322,13 +322,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // URLs only: no title or snippet, so nothing here can carry a poll figure.
     ...dated("polls", [...pollsSitemapEntries()]),
   ];
-  // The pages kept out of the index (noindex) are left out here too (lib/seo/low-demand.ts),
+  // The pages kept out of the index (noindex) are left out here too (lib/seo/low-demand.ts:
+  // low-demand pages and, from 1 Dec 2026, the thin-template audit's),
   // as <loc> and as anyone's hreflang alternate: the HTML leaves them out the same way
   // (indexableCluster in lib/seo/metadata.ts).
   // 28 Nov 2026: and no URL that next.config.ts redirects (migration/redirects.csv: the strike event
   // pages merged into their hubs), whose database rows may still be published (lib/seo/redirected.ts).
   return all
-    .filter((entry) => !isLowDemandPath(entry.url))
+    .filter((entry) => !isNoindexPath(entry.url))
     .filter((entry) => !isRedirectSource(entry.url))
     .map((entry) => {
       const languages = entry.alternates?.languages as Record<string, string> | undefined;
