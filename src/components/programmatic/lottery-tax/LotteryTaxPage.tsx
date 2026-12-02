@@ -334,6 +334,12 @@ export function LotteryTaxRoute({ locale }: { locale: LtLocale }) {
               </div>
               <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <p className="text-sm">{ninoNote}</p>
+              {/* 2 Dec 2026: the readers of this table hold a décimo; send them to the checker (one main page per intent: "comprobar"). */}
+              <p>
+                {L(locale, { es: "¿Ya tienes el número? El 22 de diciembre, compruébalo en el ", ca: "Ja tens el número? El 22 de desembre, comprova'l al ", en: "Got your number? On 22 December, check it with the " })}
+                <Link href={checkPath(locale)}>{L(locale, { es: "comprobador de la Lotería de Navidad", ca: "comprovador de la Loteria de Nadal", en: "Spanish Christmas Lottery checker" })}</Link>
+                {L(locale, { es: ": te dice qué premio tiene, también la pedrea y el reintegro, y cuánto cobras tras Hacienda.", ca: ": et diu quin premi té, també la pedrea i el reintegrament, i quant en cobres després d'Hisenda.", en: ": it tells you what it wins, pedrea and reintegro included, and what you keep after tax." })}
+              </p>
 
               <h2 id="por-importe">{hd.amounts}</h2>
               <p>{amountsLead(locale)}</p>

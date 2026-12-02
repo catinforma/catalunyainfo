@@ -18,6 +18,9 @@ import { PEDREA_COUNT, PRIZE_RULES, loadSnapshot, snapshotProblems } from "../sr
 import { CATEGORY_LABEL, CHECKER_COPY } from "../src/lib/programmatic/lottery-check/client-copy.ts";
 import {
   DESCRIPTION_LIMIT,
+  RTVE_CHECKER,
+  RTVE_READ,
+  RTVE_REREAD_BY,
   TITLE_LIMIT,
   checkFaq,
   checkLead,
@@ -369,6 +372,7 @@ function pageText(locale: Locale, data = checkerData(null)): string {
     ...payText(locale).items,
     payText(locale).after,
     ...officialText(locale).items,
+    officialText(locale).after,
     ...checkFaq(locale).flatMap((f) => [f.q, f.a]),
   ];
   return parts.join("\n");
@@ -427,9 +431,45 @@ test("the FAQ's figures come from the programme and the tax engine", () => {
   // 20 Nov 2026: "¿Hasta cuándo se puede cobrar un décimo premiado?" (the 2025 rule and last day, no 2026 date).
   assert.match(es, /Tres meses, contados desde el día siguiente al sorteo, según SELAE\. Para el sorteo de 2025, el último día fue el 23 de marzo de 2026\./);
   for (const locale of ["es", "ca", "en"] as const) assert.doesNotMatch(checkFaq(locale).map((f) => f.a).join(" "), /2027/, locale);
-  assert.equal(checkFaq("es").length, 7);
-  assert.equal(checkFaq("ca").length, 7);
-  assert.equal(checkFaq("en").length, 7);
+  // 2 Dec 2026: "cómo saber si me ha tocado", "cuántos premios faltan por salir", "dónde ver el sorteo" (ca/es/en).
+  assert.equal(checkFaq("es").length, 10);
+  assert.equal(checkFaq("ca").length, 10);
+  assert.equal(checkFaq("en").length, 10);
+  assert.match(es, /Salen 1\.807: el Gordo, el segundo, el tercero, los dos cuartos, los 8 quintos y los 1\.794 de la pedrea\./);
+  assert.equal(DRAWN_TOTAL, 1 + 1 + 1 + 2 + 8 + 1_794);
+});
+
+test("2 Dec 2026: how to check sits right under the checker, in the searchers' words, with SELAE, RTVE, the Lista Oficial and the prize table", () => {
+  const page = readFileSync(join(ROOT, "src/components/programmatic/lottery-check/LotteryCheckPage.tsx"), "utf8");
+  const order = ["<LotteryChecker ", 'id="comprobar-selae"', 'id="que-hace"', 'id="premios"', 'id="preguntas"'].map((m) => page.indexOf(m));
+  assert.ok(order.every((i) => i > 0), String(order));
+  assert.deepEqual([...order].sort((a, b) => a - b), order, "checker, how to check, what it does, prizes, FAQ");
+  const heads = { es: /^Cómo comprobar la Lotería de Navidad 2026: aquí, en SELAE o en RTVE$/, ca: /^Com comprovar la Loteria de Nadal 2026: aquí, a SELAE o a RTVE$/, en: /^How to check the 2026 Spanish Christmas Lottery: here, with SELAE or RTVE$/ };
+  for (const locale of LOCALES) {
+    const o = officialText(locale);
+    assert.match(o.heading, heads[locale]);
+    const text = [...o.items, o.after].join("\n");
+    assert.ok(text.includes(`](${NADAL_URLS.lnac})`), `${locale}: SELAE checker`);
+    assert.ok(text.includes(`](${RTVE_CHECKER})`), `${locale}: RTVE checker`);
+    assert.ok(text.includes(`](${NADAL_URLS.list2025})`), `${locale}: Lista Oficial`);
+    assert.ok(text.includes(`](${checkPath(locale)}#premios)`), `${locale}: prize table`);
+    assert.ok(text.includes(`](${gordoHubTranslations()[locale]})`), `${locale}: gordo hub`);
+    assert.match(text, /provisional/, `${locale}: RTVE's own warning`);
+    assert.match(o.items[3]!, /única que vale para cobrar|l'única que val per cobrar|only list valid for payment/);
+    assert.ok(checkSources(checkerData(null)).some((s) => s.url === RTVE_CHECKER && s.publisher === "RTVE"));
+  }
+});
+
+test(`date guard: from ${RTVE_REREAD_BY} RTVE (and SELAE, if readable) are re-read for the 2026 broadcast`, () => {
+  const today = new Date().toISOString().slice(0, 10);
+  assert.ok(
+    today < RTVE_REREAD_BY || RTVE_READ >= RTVE_REREAD_BY,
+    `From ${RTVE_REREAD_BY}: re-read https://www.rtve.es/loterias/loteria-navidad/ (and its checker ${RTVE_CHECKER}) for the 2026 broadcast and time; if announced, write it into the "where to watch" FAQ of lottery-check/copy.ts and fill DRAW_TIME_2026 in loteria-nadal.ts from the official page; then move RTVE_READ.`,
+  );
+  for (const locale of LOCALES) {
+    const watch = checkFaq(locale).find((f) => /directo|directe|live/.test(f.q))!;
+    assert.match(watch.a, /2025.*8:00.*La 1, TVE Internacional (y|i|and) RTVE Play/, locale);
+  }
 });
 
 test("routes: one static page per language, a 404 in the others; the JSON is static, noindex and cacheable", () => {
@@ -477,5 +517,10 @@ test("linked both ways: gordo hub, prize tax calculator, lottery guide and the c
     const links = relatedLinks(locale).map((l) => l.href);
     for (const target of [gordoHubTranslations()[locale], calcPath("lottery-tax", locale), `/${locale}/${B2_PATHS.loteriaNadal[locale]}/`]) assert.ok(links.includes(target), `${locale}: ${target}`);
   }
-  assert.match(readFileSync(join(ROOT, "src/components/programmatic/lottery-tax/LotteryTaxPage.tsx"), "utf8"), /checkPath\(locale\)/);
+  const taxPage = readFileSync(join(ROOT, "src/components/programmatic/lottery-tax/LotteryTaxPage.tsx"), "utf8");
+  assert.match(taxPage, /checkPath\(locale\)/);
+  // 2 Dec 2026: a line under the Christmas prize table too, before the amounts section.
+  const table = taxPage.indexOf('id="tabla"');
+  const line = taxPage.indexOf("comprobador de la Lotería de Navidad", table);
+  assert.ok(table > 0 && line > table && line < taxPage.indexOf('id="por-importe"'), "the calculator's prize table is followed by the checker line");
 });

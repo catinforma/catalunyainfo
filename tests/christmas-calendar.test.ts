@@ -27,6 +27,8 @@ import { NADAL_DRAW_DATE } from "../src/lib/content/batch02/loteria-nadal.ts";
 import { MARATO, MARATO_GUIDE } from "../src/lib/content/batch02/marato.ts";
 import { PARADE_DAY, REIS, REIS_DAY } from "../src/lib/content/batch02/reis.ts";
 import { B2_PATHS, b2href, type B2Article } from "../src/lib/content/batch02/shared.ts";
+import { grossaCheckPath } from "../src/lib/programmatic/grossa-check/paths.ts";
+import { checkPath } from "../src/lib/programmatic/lottery-check/paths.ts";
 import { DEFAULT_DECEMBER_2026, LAW_CLOSING, WORKING_ASKED } from "../src/lib/content/batch02/shops-christmas.ts";
 import { madridDate } from "../src/lib/content/batch02/strikes.ts";
 import { WINTER_SALES, WINTER_SALES_GUIDE } from "../src/lib/content/batch02/winter-sales.ts";
@@ -53,6 +55,8 @@ const day = (iso: string, locale: Locale) => dayDate(iso, locale, false);
 const PUBLISHED = new Set([
   ...[...Object.values(B2_PATHS), ...Object.values(SIBLING_PATHS)].flatMap((paths) => LOCALES.map((locale) => `/${locale}/${paths[locale]}/`)),
   ...christmasFairsPaths().map((p) => p.path),
+  // 2 Dec 2026: the 22 and 31 Dec rows link the Christmas and La Grossa checkers (code routes).
+  ...LOCALES.flatMap((locale) => [checkPath(locale), grossaCheckPath(locale)]),
 ]);
 
 test("the calendar's dates are the source modules' dates", () => {
@@ -211,4 +215,14 @@ test("date guard: the calendar is rewritten for the next season or removed once 
     today < CALENDAR_ROLL_BY,
     `On ${today} the Christmas calendar (src/lib/content/batch02/christmas-calendar.ts) still describes 1 Dec 2026 - 7 Jan 2027. Roll it to the next season from each source module (holidays, shop days, school order, draws, parade) or take christmasCalendar/calendarFaq out of christmas.ts and christmas-barcelona.ts, drop the calendarLine paragraphs (december-bridge, marato, reis, winter-sales, grossa, school/publish), then republish groups christmas and christmas-bcn.`,
   );
+});
+
+test("2 Dec 2026: the 22 Dec row links the Christmas lottery checker and the 31 Dec row the La Grossa checker, once each", () => {
+  for (const scope of SCOPES) {
+    for (const locale of LOCALES) {
+      const text = json(christmasCalendar(locale, scope, fairsFor(scope)));
+      assert.equal(text.split(`](${checkPath(locale)})`).length - 1, 1, `${scope}/${locale}: Christmas checker`);
+      assert.equal(text.split(`](${grossaCheckPath(locale)})`).length - 1, 1, `${scope}/${locale}: La Grossa checker`);
+    }
+  }
 });
