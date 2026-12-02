@@ -1,5 +1,6 @@
 import { regionById, type Regime } from "./regions";
-import { IRPF, SMI_DEDUCTION, SOCIAL_SECURITY } from "./rules-2026";
+import { IRPF } from "./rules-2026";
+import { SALARY_RULES_2026, type DeductionRule, type SalaryRules, type SocialSecurityRules } from "./rules-2027";
 import { SPECIAL_REGIME } from "./special-regime";
 
 /**
@@ -18,6 +19,12 @@ import { SPECIAL_REGIME } from "./special-regime";
  * irregular income (art. 18 LIRPF), maintenance and compensatory payments,
  * regularisation during the year, pensioners and the unemployed, special
  * employment relations, the foral systems of Navarra and the Basque Country.
+ *
+ * Every function takes the rules to apply (rules-2027.ts): 2026's by default
+ * (the page's worked examples and tables, which say "2026"), and the
+ * calculator passes `salaryRulesOn(today)`, so from 1 January 2027 it applies
+ * the 2027 MEI and the RIRPF art. 85.3 reduction of the withholding, with the
+ * 2026 figures that have no 2027 value yet.
  */
 
 export type FamilySituation = 1 | 2 | 3;
@@ -88,6 +95,8 @@ export interface SalaryResult {
     cuota2: number;
     /** After the 43 % limit, before Ceuta/Melilla and the housing loan. */
     cuota: number;
+    /** RIRPF art. 85.3 (from 2027): what the earned-income deduction took off the cuota, before the 43 % limit. 0 in 2026. */
+    smiReduction: number;
     exempt: boolean;
     limited: boolean;
     reducedByCeuta: boolean;
@@ -117,6 +126,8 @@ export interface SalaryResult {
    * withholding may be more than the final tax.
    */
   smiDeduction: { deduction: number; full: boolean; applies: boolean };
+  /** The year of the rules applied (rules-2027.ts). */
+  rulesYear: SalaryRules["year"];
 }
 
 /** REDONDEAR1: two decimals, 0.005 up. */
@@ -130,16 +141,16 @@ export function trunc2(x: number): number {
 }
 
 /** ESCALA (TABLA 2). */
-export function scale(base: number): number {
+export function scale(base: number, irpf: typeof IRPF = IRPF): number {
   if (base <= 0) return 0;
-  let row: readonly [number, number, number] = IRPF.scale[0];
-  for (const r of IRPF.scale) if (base >= r[0]) row = r;
+  let row: readonly [number, number, number] = irpf.scale[0];
+  for (const r of irpf.scale) if (base >= r[0]) row = r;
   return row[1] + (base - row[0]) * (row[2] / 100);
 }
 
 /** RED20, rounded. */
-export function workReduction(rnt: number): number {
-  const w = IRPF.workReduction;
+export function workReduction(rnt: number, irpf: typeof IRPF = IRPF): number {
+  const w = irpf.workReduction;
   let red: number;
   if (rnt <= w.upTo) red = w.full;
   else if (rnt <= w.secondTo) red = w.full - w.secondSlope * (rnt - w.upTo);
@@ -151,18 +162,18 @@ export function workReduction(rnt: number): number {
 /**
  * DA 61.ª LIRPF (2026 wording): 590.89 € up to 17,094 € of gross pay,
  * then 590.89 − 0.2 × (gross − 17,094), nothing from 20,048.45 €. Before the
- * cap on the state + regional cuota. Rounded to cents.
+ * cap on the state + regional cuota. Rounded to cents. With the 2027 rule
+ * (RDL 38/2026): 1,033.58 € up to 18,004 €, nothing from 23,171.89 €.
  */
-export function smiDeduction(gross: number): number {
-  const d = SMI_DEDUCTION;
+export function smiDeduction(gross: number, d: DeductionRule = SALARY_RULES_2026.smiDeduction): number {
   if (!(gross > 0) || gross >= d.endBelow) return 0;
   if (gross <= d.fullUpTo) return d.full;
   return Math.max(0, round2(d.full - d.slope * (gross - d.fullUpTo)));
 }
 
 /** The TABLA 1 threshold for this family (null: situation 1 with no descendant, not a valid case). */
-export function exemptThreshold(family: FamilySituation, descendants: number): number | null {
-  const row = IRPF.exemptUpTo[family];
+export function exemptThreshold(family: FamilySituation, descendants: number, irpf: typeof IRPF = IRPF): number | null {
+  const row = irpf.exemptUpTo[family];
   return row[Math.min(descendants, 2)] ?? null;
 }
 
@@ -186,9 +197,8 @@ export function normalise(input: SalaryInput): SalaryInput {
   };
 }
 
-/** The worker's contributions (Orden PJC/297/2026): the same under the standard and the special tax regime. */
-export function socialSecurity(gross: number, contract: Contract): SalaryResult["ss"] {
-  const S = SOCIAL_SECURITY;
+/** The worker's contributions (Orden PJC/297/2026; the 2027 MEI from 2027): the same under the standard and the special tax regime. */
+export function socialSecurity(gross: number, contract: Contract, S: SocialSecurityRules = SALARY_RULES_2026.ss): SalaryResult["ss"] {
   const monthlyPay = gross / 12;
   const baseMonthly = round2(Math.min(monthlyPay, S.maxBaseMonthly));
   const unemployment = contract === "open-ended" ? S.rates.unemploymentOpenEnded : S.rates.unemploymentFixedTerm;
@@ -225,8 +235,9 @@ export function socialSecurity(gross: number, contract: Contract): SalaryResult[
   };
 }
 
-/** The AEAT algorithm, from RETRIB and COTIZACIONES to TIPO and IMPORTE. */
-export function withholding(input: SalaryInput, contributions: number, regime: Regime): SalaryResult["irpf"] {
+/** The AEAT algorithm, from RETRIB and COTIZACIONES to TIPO and IMPORTE (with RIRPF art. 85.3 from 2027). */
+export function withholding(input: SalaryInput, contributions: number, regime: Regime, rules: SalaryRules = SALARY_RULES_2026): SalaryResult["irpf"] {
+  const IRPF = rules.irpf;
   const retrib = input.gross;
   const n = input.children;
   const share = input.childrenWhole ? 1 : 0.5;
@@ -242,7 +253,7 @@ export function withholding(input: SalaryInput, contributions: number, regime: R
 
   // Rendimiento neto, reducción art. 20, rendimiento neto reducido (pages 21-22).
   const rnt = Math.max(0, retrib - contributions);
-  const red20 = workReduction(rnt);
+  const red20 = workReduction(rnt, IRPF);
   const rntredu = Math.max(0, rnt - other - red20);
   const redu = n > 2 ? IRPF.moreThanTwoChildren : 0;
   const base = rntredu > redu ? rntredu - redu : 0;
@@ -258,10 +269,10 @@ export function withholding(input: SalaryInput, contributions: number, regime: R
   else if (input.disability === "33") mindisc = IRPF.disabilityMinimum33;
   const minimum = mincon + mindes + mindisc;
 
-  const empty = { netIncome: rnt, workReduction: red20, otherExpenses: other, base, minimum, cuota1: 0, cuota2: 0, cuota: 0, limited: false, reducedByCeuta: false, housingReduction: 0, minimumRateApplied: false };
+  const empty = { netIncome: rnt, workReduction: red20, otherExpenses: other, base, minimum, cuota1: 0, cuota2: 0, cuota: 0, smiReduction: 0, limited: false, reducedByCeuta: false, housingReduction: 0, minimumRateApplied: false };
 
   // Rendimientos exentos (TABLA 1).
-  const threshold = exemptThreshold(input.family, n);
+  const threshold = exemptThreshold(input.family, n, IRPF);
   // "Si EXENTOS = S: CUOTA = 0,00, TIPO = 0,00, Ir a 1" (page 29): label 1 is the rate block, so the
   // minimum rate of short contracts still applies (AEAT service, 13 Nov 2026: 12,000 €, under one year → 2 %).
   if (threshold !== null && retrib <= threshold) {
@@ -271,9 +282,16 @@ export function withholding(input: SalaryInput, contributions: number, regime: R
   }
 
   // Cuota (pages 29-30).
-  const cuota1 = scale(base);
-  const cuota2 = scale(minimum);
+  const cuota1 = scale(base, IRPF);
+  const cuota2 = scale(minimum, IRPF);
   let cuota = cuota1 > cuota2 ? cuota1 - cuota2 : 0;
+  // RIRPF art. 85.3 (from 1 Jan 2027): pay from employment under 23,171.89 € takes the deduction off the cuota,
+  // never below 0; the whole pay here is employment income, so the whole cuota. Then the 43 % limit (art. 85.4).
+  let smiReduction = 0;
+  if (rules.withholdingDeduction) {
+    smiReduction = Math.min(cuota, smiDeduction(retrib, rules.withholdingDeduction));
+    cuota -= smiReduction;
+  }
   let limited = false;
   if (retrib <= IRPF.limitPayUpTo && threshold !== null) {
     const limit = (retrib - threshold) * IRPF.limitRate;
@@ -297,14 +315,14 @@ export function withholding(input: SalaryInput, contributions: number, regime: R
     minimumRateApplied = true;
   }
   const annual = round2((retrib * rate) / 100);
-  return { ...empty, cuota1, cuota2, cuota, exempt: false, limited, reducedByCeuta, housingReduction, minimumRateApplied, rate, annual };
+  return { ...empty, cuota1, cuota2, cuota, smiReduction, exempt: false, limited, reducedByCeuta, housingReduction, minimumRateApplied, rate, annual };
 }
 
-export function calculateNetSalary(raw: SalaryInput): SalaryResult {
+export function calculateNetSalary(raw: SalaryInput, rules: SalaryRules = SALARY_RULES_2026): SalaryResult {
   const input = normalise(raw);
   const regime: Regime = regionById(input.region)?.regime ?? "common";
-  const ss = socialSecurity(input.gross, input.contract);
-  const irpf = withholding(input, ss.annual, regime);
+  const ss = socialSecurity(input.gross, input.contract, rules.ss);
+  const irpf = withholding(input, ss.annual, regime, rules);
   const supported = regime !== "foral";
   const annual = round2(input.gross - ss.annual - irpf.annual);
   const p = input.payments;
@@ -312,7 +330,7 @@ export function calculateNetSalary(raw: SalaryInput): SalaryResult {
   const irpfPayment = (grossPayment * irpf.rate) / 100;
   const perPayment = round2(grossPayment - irpfPayment - ss.annual / 12);
   const extraPayment = p === 14 ? round2(grossPayment - irpfPayment) : null;
-  const deduction = supported ? smiDeduction(input.gross) : 0;
+  const deduction = supported ? smiDeduction(input.gross, rules.smiDeduction) : 0;
   return {
     input,
     regime,
@@ -321,7 +339,9 @@ export function calculateNetSalary(raw: SalaryInput): SalaryResult {
     irpf,
     net: { annual, perPayment, extraPayment, monthlyAverage: round2(annual / 12) },
     effectiveRate: input.gross > 0 ? round2(((ss.annual + irpf.annual) / input.gross) * 100) : 0,
-    smiDeduction: { deduction, full: deduction === SMI_DEDUCTION.full, applies: deduction > 0 && irpf.annual > 0 },
+    // From 2027 the withholding already applies it (art. 85.3): no "the Renta gives it back" note.
+    smiDeduction: { deduction, full: deduction === rules.smiDeduction.full, applies: !rules.withholdingDeduction && deduction > 0 && irpf.annual > 0 },
+    rulesYear: rules.year,
   };
 }
 
@@ -366,10 +386,10 @@ export function specialRegimeTax(gross: number): SpecialRegimeResult["tax"] {
 }
 
 /** Net pay if the worker has opted for the special regime: same contributions, the art. 93 tax instead of the IRPF withholding. */
-export function calculateSpecialRegime(raw: SalaryInput): SpecialRegimeResult {
+export function calculateSpecialRegime(raw: SalaryInput, rules: SalaryRules = SALARY_RULES_2026): SpecialRegimeResult {
   const input = normalise(raw);
   const regime: Regime = regionById(input.region)?.regime ?? "common";
-  const ss = socialSecurity(input.gross, input.contract);
+  const ss = socialSecurity(input.gross, input.contract, rules.ss);
   const tax = specialRegimeTax(input.gross);
   const annual = round2(input.gross - ss.annual - tax.annual);
   const p = input.payments;
@@ -396,9 +416,9 @@ export interface RegimeComparison {
 }
 
 /** Both regimes for the same person. The standard side is the withholding (the Renta settles the final tax); the special side is the tax itself. */
-export function compareRegimes(input: SalaryInput): RegimeComparison {
-  const standard = calculateNetSalary(input);
-  const special = calculateSpecialRegime(input);
+export function compareRegimes(input: SalaryInput, rules: SalaryRules = SALARY_RULES_2026): RegimeComparison {
+  const standard = calculateNetSalary(input, rules);
+  const special = calculateSpecialRegime(input, rules);
   return { standard, special, difference: round2(special.net.annual - standard.net.annual) };
 }
 

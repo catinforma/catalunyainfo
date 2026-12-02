@@ -266,7 +266,7 @@ test("copy: every message in es, ca and en, with the figures of the case", () =>
 
 test("page: server-rendered example, full table, 2027 section, official links, More calculators, hub crumb", () => {
   const page = read("src/components/programmatic/self-employed/SelfEmployedPage.tsx");
-  assert.match(page, /<SelfEmployedCalculator locale=\{locale\} initial=\{DEFAULT_INPUT\} \/>/);
+  assert.match(page, /<SelfEmployedCalculator locale=\{locale\} initial=\{DEFAULT_INPUT\} serverToday=\{madridDay\(new Date\(\)\)\} \/>/);
   assert.match(page, /bandTable\(\)/);
   assert.match(page, /id="2027"/);
   assert.match(page, /OFFICIAL_LINKS\.simulator/);

@@ -8,6 +8,7 @@ import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { madridDay } from "@/lib/seo/article-dates";
 import { CalculatorNextStep, MoreCalculators } from "@/components/programmatic/calculators/MoreCalculators";
 import { NetSalaryEmbedBox } from "@/components/programmatic/embed-calc/CalcEmbedBox";
 import { ShareBar } from "@/components/share/ShareBar";
@@ -374,7 +375,7 @@ export function NetSalaryRoute({ locale }: { locale: NetLocale }) {
 
           <div className="ci-shell py-10">
             <div className="ci-prose">
-              <NetSalaryCalculator locale={locale} initial={DEFAULT_INPUT} />
+              <NetSalaryCalculator locale={locale} initial={DEFAULT_INPUT} serverToday={madridDay(new Date())} />
               <SourceMethod spec={calcSourceMethod("net-salary")} locale={locale} />
               <CalculatorNextStep current="net-salary" locale={locale} />
               {expatFirst ? expatSections : null}

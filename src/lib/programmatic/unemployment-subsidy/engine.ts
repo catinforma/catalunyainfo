@@ -160,16 +160,17 @@ export function insufficientMonths(contributedDays: number, familyOk: boolean): 
   return familyOk ? row[2] : row[1];
 }
 
-export function checkSubsidy(input: SubsidyInput): SubsidyResult {
+/** `incomeLimit`: art. 275's 75 % of the SMI, 2026's by default; the checker passes the day's (incomeLimitOn: 964,50 € from 1 Jan 2027). */
+export function checkSubsidy(input: SubsidyInput, incomeLimit: number = INCOME_LIMIT): SubsidyResult {
   const age = Math.floor(nonNeg(input.age));
   const members = Math.min(20, Math.floor(nonNeg(input.familyMembers)));
   const own = cents(nonNeg(input.ownIncome));
   // Alone, the unit's income is the applicant's own; never below it.
   const household = members === 0 ? own : Math.max(own, cents(nonNeg(input.householdIncome)));
   const perHead = cents(household / (members + 1));
-  const ownIncomeOk = own <= INCOME_LIMIT;
-  const familyOk = members > 0 && perHead <= INCOME_LIMIT;
-  const base = { incomeLimit: INCOME_LIMIT, ownIncomeOk, familyOk, perHead };
+  const ownIncomeOk = own <= incomeLimit;
+  const familyOk = members > 0 && perHead <= incomeLimit;
+  const base = { incomeLimit, ownIncomeOk, familyOk, perHead };
 
   const result = (status: Status, kind: SubsidyKind | null, months: number | null, reasons: Reason[], over52 = false): SubsidyResult => {
     const phases = status === "eligible" ? phasesFor(months, over52) : [];

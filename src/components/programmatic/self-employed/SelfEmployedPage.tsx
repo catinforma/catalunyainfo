@@ -1,4 +1,5 @@
 import { AdSlot } from "@/components/AdSlot";
+import { madridDay } from "@/lib/seo/article-dates";
 import { PageByline } from "@/components/PageByline";
 import { SourceMethod } from "@/components/SourceMethod";
 import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
@@ -350,7 +351,7 @@ export function SelfEmployedRoute({ locale }: { locale: SeLocale }) {
 
           <div className="ci-shell py-10">
             <div className="ci-prose">
-              <SelfEmployedCalculator locale={locale} initial={DEFAULT_INPUT} />
+              <SelfEmployedCalculator locale={locale} initial={DEFAULT_INPUT} serverToday={madridDay(new Date())} />
               <SourceMethod spec={calcSourceMethod("self-employed")} locale={locale} />
               <p className="text-sm">
                 {officialTools.intro}{" "}

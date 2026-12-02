@@ -3,6 +3,7 @@ import { calcPath, calculatorSlugs } from "@/lib/programmatic/calculators/paths"
 
 import type { AgeBand, Contract, Disability, FamilySituation, SalaryInput, SalaryResult } from "./engine";
 import { IRPF, SMI_DEDUCTION, SOCIAL_SECURITY } from "./rules-2026";
+import { SMI_DEDUCTION_2027 } from "./rules-2027";
 import { SPECIAL_REGIME } from "./special-regime";
 
 /**
@@ -182,6 +183,10 @@ export interface CalculatorCopy {
   belowMinimum: string;
   /** The SMI deduction note (DA 61.ª LIRPF): `full` up to 17,094 €, otherwise the phase-out. */
   smiNote: (f: SmiNoteFigures) => string;
+  /** From 1 Jan 2027 (rules-2027.ts): what the calculator applies, in place of `intro`. */
+  intro2027: string;
+  /** From 1 Jan 2027: the withholding already takes the deduction off (RIRPF art. 85.3). */
+  smiNote2027: (f: { reduction: string; full: string; upTo: string; end: string }) => string;
   foral: string;
   foralLinks: string;
   /** The special regime for posted workers (art. 93 LIRPF): the select and the side-by-side result. */
@@ -219,6 +224,10 @@ export const CALC_COPY: Record<NetLocale, CalculatorCopy> = {
   es: {
     title: "Calcula tu sueldo neto",
     intro: "Escribe tu sueldo bruto anual y tu situación: el cálculo aplica las cotizaciones de 2026 y el algoritmo de retención de la Agencia Tributaria.",
+    intro2027:
+      "Escribe tu sueldo bruto anual y tu situación. Desde el 1 de enero de 2027 el cálculo aplica lo ya oficial para 2027 (el MEI y la deducción por rendimientos del trabajo en la retención); las bases y tipos de cotización y el algoritmo de retención de 2027 aún no se han publicado, y se usan los de 2026 (lo explica el aviso de debajo).",
+    smiNote2027: (f) =>
+      `La retención ya descuenta ${f.reduction} de la deducción por rendimientos del trabajo: desde 2027 la nómina la aplica (art. 85.3 del Reglamento del IRPF, Real Decreto-ley 38/2026): ${f.full} al año con un bruto de hasta ${f.upTo}, que baja hasta desaparecer en ${f.end}.`,
     noscript: "Sin JavaScript ves el ejemplo de 30.000 € en Cataluña y la tabla de sueldos de abajo; para tu caso hace falta activarlo.",
     gross: "Sueldo bruto anual",
     grossHint: "Todo lo que cobras al año antes de impuestos, pagas extra incluidas.",
@@ -296,6 +305,10 @@ export const CALC_COPY: Record<NetLocale, CalculatorCopy> = {
   ca: {
     title: "Calcula el teu sou net",
     intro: "Escriu el teu sou brut anual i la teva situació: el càlcul aplica les cotitzacions del 2026 i l'algoritme de retenció de l'Agència Tributària.",
+    intro2027:
+      "Escriu el teu sou brut anual i la teva situació. Des de l'1 de gener de 2027 el càlcul aplica el que ja és oficial per al 2027 (l'MEI i la deducció per rendiments del treball a la retenció); les bases i els tipus de cotització i l'algorisme de retenció del 2027 encara no s'han publicat, i s'usen els del 2026 (ho explica l'avís de sota).",
+    smiNote2027: (f) =>
+      `La retenció ja descompta ${f.reduction} de la deducció per rendiments del treball: des del 2027 la nòmina l'aplica (art. 85.3 del Reglament de l'IRPF, Reial decret llei 38/2026): ${f.full} l'any amb un brut de fins a ${f.upTo}, que baixa fins a desaparèixer a ${f.end}.`,
     noscript: "Sense JavaScript veus l'exemple de 30.000 € a Catalunya i la taula de sous de sota; per al teu cas cal activar-lo.",
     gross: "Sou brut anual",
     grossHint: "Tot el que cobres a l'any abans d'impostos, pagues extra incloses.",
@@ -373,6 +386,10 @@ export const CALC_COPY: Record<NetLocale, CalculatorCopy> = {
   en: {
     title: "Work out your net salary",
     intro: "Enter your gross annual salary and your situation: the result applies the 2026 Social Security contributions and the Spanish Tax Agency's withholding algorithm.",
+    intro2027:
+      "Enter your gross annual salary and your situation. From 1 January 2027 the result applies what is already official for 2027 (the MEI and the earned-income deduction in withholding); the 2027 contribution bases and rates and the 2027 withholding algorithm are not published yet, so the 2026 ones are used (the notice below explains).",
+    smiNote2027: (f) =>
+      `Withholding already takes off ${f.reduction} of the earned-income deduction: from 2027 payroll applies it (art. 85.3 of the IRPF Regulation, Royal Decree-law 38/2026): ${f.full} a year on gross pay up to ${f.upTo}, tapering to nothing at ${f.end}.`,
     noscript: "Without JavaScript you see the €30,000 Catalonia example and the salary table below; your own case needs it switched on.",
     gross: "Gross annual salary",
     grossHint: "Everything you earn in a year before tax, extra payments included.",
@@ -476,6 +493,18 @@ export function smiDeductionNote(r: SalaryResult, locale: NetLocale): string | n
     other: money(d.otherIncomeMax, locale, 0),
     year: d.returnYear,
   });
+}
+
+/** From 2027: the note on the deduction the withholding already applies (RIRPF art. 85.3), or null when it took nothing off. */
+export function smiWithholdingNote(r: SalaryResult, locale: NetLocale): string | null {
+  if (r.rulesYear !== 2027 || !(r.irpf.smiReduction > 0)) return null;
+  const d = SMI_DEDUCTION_2027;
+  return CALC_COPY[locale].smiNote2027({ reduction: money(r.irpf.smiReduction, locale), full: money(d.full, locale), upTo: money(d.fullUpTo, locale, 0), end: money(d.endBelow, locale) });
+}
+
+/** The calculator's age label for the rules year ("Edad a 31 de diciembre de 2027" from 2027). */
+export function ageLabel(locale: NetLocale, year: number): string {
+  return CALC_COPY[locale].age.replace("2026", String(year));
 }
 
 /** Puts the order's and the algorithm's figures into a sentence: {max}, {min}, {housing}. */

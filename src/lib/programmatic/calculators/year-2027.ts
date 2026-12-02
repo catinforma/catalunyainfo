@@ -1,21 +1,17 @@
-import { DISCOUNT_2026 } from "@/lib/programmatic/bono-social/rules";
-import { RULES_VALID_UNTIL as EMPLOYMENT_UNTIL } from "@/lib/programmatic/employment/rules";
-import { EXTRA_PAY_RULES_UNTIL } from "@/lib/programmatic/extra-pay/rules";
 import { caAl, caDayArticle, dayMonthYear } from "@/lib/programmatic/holidays/format";
-import { IPREM_RECHECK_FROM } from "@/lib/programmatic/iprem/rules";
-import { SALARY_RULES_UNTIL, SMI_DEDUCTION, SOCIAL_SECURITY } from "@/lib/programmatic/net-salary/rules-2026";
-import { RULES_UNTIL as NC_PENSION_UNTIL } from "@/lib/programmatic/non-contributory-pension/rules";
-import { RULES_UNTIL as SELF_EMPLOYED_UNTIL, SMI_ANNUAL as SELF_EMPLOYED_SMI_2026, STATUS_2027 as SELF_EMPLOYED_2027 } from "@/lib/programmatic/self-employed/rules-2026";
-import { RULES_UNTIL as SICK_LEAVE_UNTIL } from "@/lib/programmatic/sick-leave/rules";
+import { IPREM_MONTHLY } from "@/lib/programmatic/iprem/rules";
+import { SMI_DEDUCTION, SOCIAL_SECURITY } from "@/lib/programmatic/net-salary/rules-2026";
+import { SMI_DEDUCTION_2027 } from "@/lib/programmatic/net-salary/rules-2027";
+import { FLAT_RATE, SMI_ANNUAL as SELF_EMPLOYED_SMI_2026, STATUS_2027 as SELF_EMPLOYED_2027 } from "@/lib/programmatic/self-employed/rules-2026";
+import { SELF_EMPLOYED_RULES_2027 } from "@/lib/programmatic/self-employed/rules-2027";
 import { money } from "@/lib/programmatic/smi/copy";
 import { OFFICIAL_2027 as SMI_OFFICIAL_2027, SMI_2026 } from "@/lib/programmatic/smi/rules";
-import { INCOME_LIMIT as SUBSIDY_INCOME_LIMIT_2026, INCOME_LIMIT_SHARE, SUBSIDY_RULES_UNTIL } from "@/lib/programmatic/unemployment-subsidy/rules";
+import { INCOME_LIMIT as SUBSIDY_INCOME_LIMIT_2026, INCOME_LIMIT_2027 } from "@/lib/programmatic/unemployment-subsidy/rules";
 import {
-  BURDEN_SMI_SHARE,
   BURDEN_THRESHOLD as WIDOW_BURDEN_2026,
+  BURDEN_THRESHOLD_2027,
   REMARRIAGE_INCOME_LIMIT as WIDOW_REMARRIAGE_2026,
-  REMARRIAGE_SMI_TIMES,
-  RULES_UNTIL as WIDOW_UNTIL,
+  REMARRIAGE_INCOME_LIMIT_2027,
 } from "@/lib/programmatic/widow-pension/rules";
 
 import { calculatorCard } from "./hub";
@@ -37,10 +33,14 @@ import { calcPath, type CalcLocale, type CalculatorId } from "./paths";
  * The block (components/programmatic/calculators/Year2027Status.tsx) sits under
  * each tool, inside CalculatorNextStep:
  *  - before the tool's own guard date: the 2027 figures already official, if any;
- *  - "yearly" tools, from their guard date (the module's RULES_UNTIL, the
- *    first day its 2026 figures may be out of date): a warning that the tool
- *    still applies 2026's figures, in force until the day before, with the
- *    pending ones and their official links;
+ *  - "yearly" tools, from 1 January 2027: what the tool already applies for
+ *    2027 (`applies`: net salary, extra pay, self-employed, subsidy, widow's
+ *    pension switch their engines that day, lib/programmatic/calculators/
+ *    rules-year.ts) and, for each figure whose 2027 value is not published,
+ *    "aún no se ha publicado; se usa la de 2026" with the 2026 figure, its
+ *    source and the day we checked (`meanwhile`, `read`). Until 2 Dec 2026 the
+ *    switch day was each module's RULES_UNTIL; those guards now only force the
+ *    re-read (by each pending item's recheckBy) and no longer move the block;
  *  - "law" tools (rules that stay in force until a norm changes them, often
  *    from 1 January): from 1 January 2027, while their rules were last read
  *    before that day, the read date and where a 2027 change would appear;
@@ -49,7 +49,8 @@ import { calcPath, type CalcLocale, type CalculatorId } from "./paths";
  * the right thing on 1 January without a new build.
  */
 
-export const CHECKED_2027 = "2026-11-21";
+/** The day the BOE (daily summaries to this day), the AEAT, Seguridad Social and SEPE pages were last read for 2027 figures. */
+export const CHECKED_2027 = "2026-12-02";
 export const YEAR_2027_FROM = "2027-01-01";
 
 type L = Record<CalcLocale, string>;
@@ -109,14 +110,20 @@ export interface PendingFact {
   watch: string;
   /** tests/calculators-2027.test.ts fails after this day while the item is still pending: read the source again. */
   recheckBy: string;
+  /** Yearly figures: what the calculators use meanwhile ("aún no se ha publicado; se usa la de 2026: …"), with its source. */
+  meanwhile?: L;
+  /** The day the official page was last read and the 2027 figure was not there. */
+  read?: string;
 }
 
 export type YearKind = "yearly" | "law" | "self";
 
 export interface CalcYear {
   kind: YearKind;
-  /** "yearly": the first day the tool's 2026 figures may be out of date (its module's guard date). */
+  /** "yearly": the day the block switches (1 Jan 2027: the 2026 figures' last day is the day before). */
   until?: string;
+  /** "yearly": the official 2027 figures the calculator itself applies from `until` (rules-year.ts). */
+  applies?: L;
   official: OfficialId[];
   pending: PendingId[];
   /** "self": why the block is not needed. */
@@ -128,7 +135,6 @@ export interface CalcYear {
 /* -------------------------------------------------------------------------- */
 
 const SMI_2027 = SMI_OFFICIAL_2027!;
-const cents = (n: number) => Math.round(n * 100) / 100;
 
 const BOE = (id: string) => `https://www.boe.es/diario_boe/txt.php?id=${id}`;
 const LGSS = "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724";
@@ -155,12 +161,12 @@ export const IRPF_SMI_DEDUCTION_2027 = { full: 1033.58, fullUpTo: 18004, endBelo
 export const RDL38_STATUS = "convalidated" as const;
 export const RDL38_CONVALIDATION_BOE = "BOE-A-2026-25021";
 
-/** LGSS art. 275: 75 % of the monthly SMI, the extra payments left out. */
-export const SUBSIDY_INCOME_LIMIT_2027 = cents(SMI_2027.monthly * INCOME_LIMIT_SHARE);
-/** Decreto 3158/1966 art. 31.2: 75 % of 12 SMI months, per family member. */
-export const WIDOW_BURDEN_2027 = Math.round(SMI_2027.monthly * 12 * BURDEN_SMI_SHARE) / 100;
-/** Orden 13/02/1967 art. 11.1: twice the annual SMI. */
-export const WIDOW_REMARRIAGE_2027 = SMI_2027.annual * REMARRIAGE_SMI_TIMES;
+/** LGSS art. 275: 75 % of the monthly SMI, the extra payments left out (the subsidy checker's own 2027 limit). */
+export const SUBSIDY_INCOME_LIMIT_2027 = INCOME_LIMIT_2027;
+/** Decreto 3158/1966 art. 31.2: 75 % of 12 SMI months, per family member (widow-pension/rules.ts). */
+export const WIDOW_BURDEN_2027 = BURDEN_THRESHOLD_2027;
+/** Orden 13/02/1967 art. 11.1: twice the annual SMI (widow-pension/rules.ts). */
+export const WIDOW_REMARRIAGE_2027 = REMARRIAGE_INCOME_LIMIT_2027;
 
 const m = (n: number, locale: CalcLocale) => money(n, locale);
 const pct = (n: number, locale: CalcLocale) => (locale === "en" ? `${n.toFixed(2)} %` : `${n.toFixed(2).replace(".", ",")} %`);
@@ -304,7 +310,15 @@ export const PENDING: Record<PendingId, PendingFact> = {
     },
     last: { es: "en 2026, la Orden PJC/297/2026 (BOE del 31 de marzo)", ca: "el 2026, l'Ordre PJC/297/2026 (BOE del 31 de març)", en: "in 2026, Orden PJC/297/2026 (BOE, 31 March)" },
     watch: "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/36537",
-    recheckBy: "2027-04-15",
+    // Was 15 Apr 2027 (the 2026 order came on 31 Mar); 15 Jan since 2 Dec 2026: a late-December decree-law can set the
+    // bases, and the salary, sick-leave and paro calculators compute with 2026's from 1 Jan.
+    recheckBy: "2027-01-15",
+    meanwhile: {
+      es: `aún no se han publicado; la calculadora usa los de 2026: base máxima de ${money(SOCIAL_SECURITY.maxBaseMonthly, "es")} y mínima de ${money(SOCIAL_SECURITY.minBaseMonthly, "es")} al mes, y los tipos y los tramos de solidaridad de la Orden PJC/297/2026`,
+      ca: `encara no s'han publicat; la calculadora fa servir els del 2026: base màxima de ${money(SOCIAL_SECURITY.maxBaseMonthly, "ca")} i mínima de ${money(SOCIAL_SECURITY.minBaseMonthly, "ca")} al mes, i els tipus i els trams de solidaritat de l'Ordre PJC/297/2026`,
+      en: `not published yet; the calculator uses 2026's: a maximum base of ${money(SOCIAL_SECURITY.maxBaseMonthly, "en")} and a minimum of ${money(SOCIAL_SECURITY.minBaseMonthly, "en")} a month, and the rates and solidarity bands of Orden PJC/297/2026`,
+    },
+    read: "2026-12-02",
   },
   aeat2027: {
     id: "aeat2027",
@@ -313,6 +327,12 @@ export const PENDING: Record<PendingId, PendingFact> = {
     last: { es: "la versión de 2026 en vigor es la del 10 de septiembre", ca: "la versió del 2026 vigent és la del 10 de setembre", en: "the 2026 version in force is dated 10 September" },
     watch: "https://sede.agenciatributaria.gob.es/Sede/Retenciones.shtml",
     recheckBy: "2027-01-20",
+    meanwhile: {
+      es: "aún no se ha publicado; la calculadora usa el de 2026 (versión del 10 de septiembre de 2026), con la rebaja de la retención del art. 85.3 del Reglamento del IRPF, que ya rige desde el 1 de enero de 2027",
+      ca: "encara no s'ha publicat; la calculadora fa servir el del 2026 (versió del 10 de setembre de 2026), amb la rebaixa de la retenció de l'art. 85.3 del Reglament de l'IRPF, que ja regeix des de l'1 de gener de 2027",
+      en: "not published yet; the calculator uses the 2026 one (10 September 2026 version), with the withholding cut of art. 85.3 of the IRPF Regulation, in force from 1 January 2027",
+    },
+    read: "2026-12-02",
   },
   reta2027: {
     id: "reta2027",
@@ -321,6 +341,12 @@ export const PENDING: Record<PendingId, PendingFact> = {
     last: { es: "en 2026, el Real Decreto-ley 3/2026 (BOE del 4 de febrero)", ca: "el 2026, el Reial decret llei 3/2026 (BOE del 4 de febrer)", en: "in 2026, Real Decreto-ley 3/2026 (BOE, 4 February)" },
     watch: BOE_TODAY,
     recheckBy: "2027-02-15",
+    meanwhile: {
+      es: `aún no se han publicado; la calculadora usa los de 2026 (Orden PJC/297/2026, art. 18.1, que el Real Decreto-ley 3/2026 mantiene «hasta la aprobación de la correspondiente Ley de Presupuestos») y la tarifa plana de ${money(FLAT_RATE.totalWithMei, "es")} con MEI que publicó la Tesorería para 2026`,
+      ca: `encara no s'han publicat; la calculadora fa servir els del 2026 (Ordre PJC/297/2026, art. 18.1, que el Reial decret llei 3/2026 manté «fins a l'aprovació de la Llei de pressupostos corresponent») i la tarifa plana de ${money(FLAT_RATE.totalWithMei, "ca")} amb MEI que va publicar la Tresoreria per al 2026`,
+      en: `not published yet; the calculator uses 2026's (Orden PJC/297/2026, art. 18.1, which Real Decreto-ley 3/2026 keeps "until the corresponding Budget Act is passed") and the ${money(FLAT_RATE.totalWithMei, "en")} flat rate with MEI the Social Security Treasury published for 2026`,
+    },
+    read: "2026-12-02",
   },
   pensions2027: {
     id: "pensions2027",
@@ -340,7 +366,14 @@ export const PENDING: Record<PendingId, PendingFact> = {
       en: "in 2026, Real Decreto-ley 3/2026 (BOE, 4 February) and Real Decreto 241/2026 (BOE, 26 March)",
     },
     watch: "https://www.seg-social.es/wps/portal/wss/internet/Pensionistas/Revalorizacion",
-    recheckBy: "2027-02-15",
+    // Was 15 Feb 2027; 15 Jan since 2 Dec 2026: the widow's and non-contributory calculators compute with 2026's from 1 Jan.
+    recheckBy: "2027-01-15",
+    meanwhile: {
+      es: "aún no se han publicado; la calculadora usa las de 2026 (Real Decreto-ley 3/2026 y Real Decreto 241/2026)",
+      ca: "encara no s'han publicat; la calculadora fa servir les del 2026 (Reial decret llei 3/2026 i Reial decret 241/2026)",
+      en: "not published yet; the calculator uses 2026's (Real Decreto-ley 3/2026 and Real Decreto 241/2026)",
+    },
+    read: "2026-12-02",
   },
   iprem2027: {
     id: "iprem2027",
@@ -349,6 +382,12 @@ export const PENDING: Record<PendingId, PendingFact> = {
     last: { es: "la última cuantía la fijó la Ley 31/2022 (presupuestos de 2023): 600 € al mes", ca: "l'última quantia la va fixar la Llei 31/2022 (pressupostos del 2023): 600 € al mes", en: "the last amount was set by Ley 31/2022 (2023 budget): €600 a month" },
     watch: "https://www.sepe.es/HomeSepe/prestaciones-desempleo/Cuantias-anuales.html",
     recheckBy: "2027-01-15",
+    meanwhile: {
+      es: `aún no se ha publicado; la calculadora usa el de 2026: ${money(IPREM_MONTHLY, "es")} al mes (Ley 31/2022, presupuestos prorrogados; SEPE, cuantías de 2026)`,
+      ca: `encara no s'ha publicat; la calculadora fa servir el del 2026: ${money(IPREM_MONTHLY, "ca")} al mes (Llei 31/2022, pressupostos prorrogats; SEPE, quanties del 2026)`,
+      en: `not published yet; the calculator uses 2026's: ${money(IPREM_MONTHLY, "en")} a month (Ley 31/2022, budget rolled over; SEPE, 2026 amounts)`,
+    },
+    read: "2026-12-02",
   },
   bono2027: {
     id: "bono2027",
@@ -361,6 +400,12 @@ export const PENDING: Record<PendingId, PendingFact> = {
     last: { es: "en 2026, el Real Decreto-ley 7/2026 (BOE del 21 de marzo)", ca: "el 2026, el Reial decret llei 7/2026 (BOE del 21 de març)", en: "in 2026, Real Decreto-ley 7/2026 (BOE, 21 March)" },
     watch: BOE_TODAY,
     recheckBy: "2027-01-05",
+    meanwhile: {
+      es: "ningún real decreto-ley ha prorrogado el 42,5 % y el 57,5 % de 2026; sin prórroga, desde el 1 de enero de 2027 rige el 35 % y el 50 % del Real Decreto 897/2017 (art. 6.3), y la calculadora muestra los dos porcentajes",
+      ca: "cap reial decret llei no ha prorrogat el 42,5 % i el 57,5 % del 2026; sense pròrroga, des de l'1 de gener de 2027 regeix el 35 % i el 50 % del Reial decret 897/2017 (art. 6.3), i la calculadora mostra els dos percentatges",
+      en: "no royal decree-law has extended 2026's 42.5 % and 57.5 %; without one, the 35 % and 50 % of Real Decreto 897/2017 (art. 6.3) apply from 1 January 2027, and the calculator shows both rates",
+    },
+    read: "2026-12-02",
   },
   taxCat: {
     id: "taxCat",
@@ -449,23 +494,57 @@ export const PENDING: Record<PendingId, PendingFact> = {
 /* Every calculator of the registry                                            */
 /* -------------------------------------------------------------------------- */
 
-function nextDay(iso: string): string {
-  const d = new Date(`${iso}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + 1);
-  return d.toISOString().slice(0, 10);
-}
-
 const SALARY = { official: ["smi2027", "irpfSmi2027", "mei2027Employee", "solidarity2027"], pending: ["aeat2027", "cotizacion2027"] } as const;
 
+/** What each switching calculator applies from 1 Jan 2027 (its engine's 2027 rules: net-salary/rules-2027.ts, self-employed/rules-2027.ts, unemployment-subsidy and widow-pension rules). */
+function appliesText(): Record<"salary" | "extraPay" | "selfEmployed" | "subsidy" | "widow", L> {
+  const d = SMI_DEDUCTION_2027;
+  const salary = (l: CalcLocale) =>
+    ({
+      es: `el MEI de 2027 (${pts(MEI_2027.worker, l)} % a cargo del trabajador, LGSS disposición transitoria 43.ª) y la deducción por rendimientos del trabajo en la retención (art. 85.3 del Reglamento del IRPF, Real Decreto-ley 38/2026: ${m(d.full, l)} al año con un bruto de hasta ${m(d.fullUpTo, l)})`,
+      ca: `l'MEI del 2027 (${pts(MEI_2027.worker, l)} % a càrrec del treballador, LGSS disposició transitòria 43a) i la deducció per rendiments del treball a la retenció (art. 85.3 del Reglament de l'IRPF, Reial decret llei 38/2026: ${m(d.full, l)} l'any amb un brut de fins a ${m(d.fullUpTo, l)})`,
+      en: `the 2027 MEI (${pts(MEI_2027.worker, l)} % paid by the worker, LGSS transitional provision 43) and the earned-income deduction in withholding (art. 85.3 of the IRPF Regulation, Royal Decree-law 38/2026: ${m(d.full, l)} a year on gross pay up to ${m(d.fullUpTo, l)})`,
+    })[l];
+  const t = (f: (l: CalcLocale) => string): L => ({ es: f("es"), ca: f("ca"), en: f("en") });
+  return {
+    salary: t(salary),
+    extraPay: t((l) => ({ es: `para la paga de Navidad de 2027, ${salary(l)}`, ca: `per a la paga de Nadal del 2027, ${salary(l)}`, en: `for the 2027 Christmas pay, ${salary(l)}` })[l]),
+    selfEmployed: t((l) =>
+      ({
+        es: `el MEI de 2027 (1 punto: cuota del ${pct(SELF_EMPLOYED_RULES_2027.totalRate, l)} de la base) y el SMI anual de 2027 (${m(SELF_EMPLOYED_RULES_2027.smiAnnual, l)}) para la prórroga de la tarifa plana`,
+        ca: `l'MEI del 2027 (1 punt: quota del ${pct(SELF_EMPLOYED_RULES_2027.totalRate, l)} de la base) i l'SMI anual del 2027 (${m(SELF_EMPLOYED_RULES_2027.smiAnnual, l)}) per a la pròrroga de la tarifa plana`,
+        en: `the 2027 MEI (1 point: a contribution of ${pct(SELF_EMPLOYED_RULES_2027.totalRate, l)} of the base) and the 2027 annual SMI (${m(SELF_EMPLOYED_RULES_2027.smiAnnual, l)}) for the flat-rate extension`,
+      })[l],
+    ),
+    subsidy: t((l) =>
+      ({
+        es: `el límite de rentas de 2027: ${m(SUBSIDY_INCOME_LIMIT_2027, l)} al mes, el 75 % del SMI de 2027 (LGSS art. 275)`,
+        ca: `el límit de rendes del 2027: ${m(SUBSIDY_INCOME_LIMIT_2027, l)} al mes, el 75 % de l'SMI del 2027 (LGSS art. 275)`,
+        en: `the 2027 income limit: ${m(SUBSIDY_INCOME_LIMIT_2027, l)} a month, 75 % of the 2027 SMI (LGSS art. 275)`,
+      })[l],
+    ),
+    widow: t((l) =>
+      ({
+        es: `el umbral de cargas familiares de 2027: ${m(WIDOW_BURDEN_2027, l)} por persona y año, el 75 % del SMI de 2027 (Decreto 3158/1966, art. 31.2)`,
+        ca: `el llindar de càrregues familiars del 2027: ${m(WIDOW_BURDEN_2027, l)} per persona i any, el 75 % de l'SMI del 2027 (Decret 3158/1966, art. 31.2)`,
+        en: `the 2027 family-burdens threshold: ${m(WIDOW_BURDEN_2027, l)} per person a year, 75 % of the 2027 SMI (Decreto 3158/1966, art. 31.2)`,
+      })[l],
+    ),
+  };
+}
+
+const APPLIES = appliesText();
+const Y = YEAR_2027_FROM;
+
 export const CALC_2027: Record<CalculatorId, CalcYear> = {
-  "net-salary": { kind: "yearly", until: SALARY_RULES_UNTIL, official: [...SALARY.official], pending: [...SALARY.pending] },
-  "extra-pay": { kind: "yearly", until: EXTRA_PAY_RULES_UNTIL, official: [...SALARY.official], pending: [...SALARY.pending] },
-  "self-employed": { kind: "yearly", until: SELF_EMPLOYED_UNTIL, official: ["mei2027SelfEmployed", "flatRateSmi2027"], pending: ["reta2027", "cotizacion2027"] },
+  "net-salary": { kind: "yearly", until: Y, applies: APPLIES.salary, official: [...SALARY.official], pending: [...SALARY.pending] },
+  "extra-pay": { kind: "yearly", until: Y, applies: APPLIES.extraPay, official: [...SALARY.official], pending: [...SALARY.pending] },
+  "self-employed": { kind: "yearly", until: Y, applies: APPLIES.selfEmployed, official: ["mei2027SelfEmployed", "flatRateSmi2027"], pending: ["reta2027", "cotizacion2027"] },
   dismissal: { kind: "law", official: ["smi2027"], pending: ["et2027"] },
   settlement: { kind: "law", official: [], pending: ["et2027"] },
-  unemployment: { kind: "yearly", until: nextDay(EMPLOYMENT_UNTIL), official: [], pending: ["iprem2027", "cotizacion2027"] },
-  "unemployment-subsidy": { kind: "yearly", until: SUBSIDY_RULES_UNTIL, official: ["subsidyIncome2027"], pending: ["iprem2027", "pensions2027"] },
-  "sick-leave": { kind: "yearly", until: SICK_LEAVE_UNTIL, official: [], pending: ["cotizacion2027"] },
+  unemployment: { kind: "yearly", until: Y, official: [], pending: ["iprem2027", "cotizacion2027"] },
+  "unemployment-subsidy": { kind: "yearly", until: Y, applies: APPLIES.subsidy, official: ["subsidyIncome2027"], pending: ["iprem2027", "pensions2027"] },
+  "sick-leave": { kind: "yearly", until: Y, official: [], pending: ["cotizacion2027"] },
   "paid-leave": { kind: "law", official: [], pending: ["et2027"] },
   "rent-update": { kind: "self", official: [], pending: [], why: "IRAV/IPC read from the INE every day; the RDL 29/2026 cap runs to 31 Dec 2027 (rules.ts DF6_*)" },
   euribor: { kind: "self", official: [], pending: [], why: "monthly Banco de España/BOE figure; title and lead take the month from the data" },
@@ -485,18 +564,18 @@ export const CALC_2027: Record<CalculatorId, CalcYear> = {
   "zona-tensionada": { kind: "self", official: [], pending: [], why: "declarations carry their own end dates (per-zone guard); the update rule runs to 31 Dec 2027" },
   "pensions-2027": { kind: "self", official: [], pending: [], why: "switches provisional/flash/final/official on the INE and BOE dates (pensions-2027/engine.ts)" },
   "retirement-age": { kind: "self", official: [], pending: [], why: "the 2027 row is in the law (LGSS DT 7.ª) and already in the table" },
-  "widow-pension": { kind: "yearly", until: WIDOW_UNTIL, official: ["widowSmi2027"], pending: ["pensions2027"] },
-  "non-contributory-pension": { kind: "yearly", until: NC_PENSION_UNTIL, official: [], pending: ["pensions2027", "iprem2027"] },
+  "widow-pension": { kind: "yearly", until: Y, applies: APPLIES.widow, official: ["widowSmi2027"], pending: ["pensions2027"] },
+  "non-contributory-pension": { kind: "yearly", until: Y, official: [], pending: ["pensions2027", "iprem2027"] },
   "working-days": { kind: "self", official: [], pending: [], why: "2027 holidays (BOE-A-2026-21254) and the AGE 2027 calendar (BOE-A-2026-23826) are loaded; local days are counted once published" },
   "smi-2027": { kind: "self", official: [], pending: [], why: "shows RD 1013/2026 and switches to it on 1 Jan 2027 (smi/engine.ts currentYear)" },
   "average-salary": { kind: "self", official: [], pending: [], why: "INE data with its own release dates" },
   ipc: { kind: "self", official: [], pending: [], why: "INE monthly series; the year comes from the data" },
   "treasury-bills": { kind: "self", official: [], pending: [], why: "auction calendar 2027 handled on the page while CALENDAR_2027 is null" },
-  iprem: { kind: "yearly", until: IPREM_RECHECK_FROM, official: [], pending: ["iprem2027"] },
+  iprem: { kind: "yearly", until: Y, official: [], pending: ["iprem2027"] },
   "lottery-tax": { kind: "law", official: [], pending: ["lottery"] },
   itv: { kind: "law", official: [], pending: ["itv2027"] },
   "traffic-fines": { kind: "self", official: [], pending: [], why: "no yearly figure: the Ley de Tráfico amounts have no year (guard 18 May 2027)" },
-  "bono-social": { kind: "yearly", until: nextDay(DISCOUNT_2026.until), official: [], pending: ["bono2027", "iprem2027"] },
+  "bono-social": { kind: "yearly", until: Y, official: [], pending: ["bono2027", "iprem2027"] },
 };
 
 /* -------------------------------------------------------------------------- */
@@ -543,21 +622,21 @@ const WORDS = {
     source: "Fuente oficial",
     officialHeading: "Ya oficial para 2027",
     pendingHeading: "Aún sin publicar para 2027, y qué norma lo fijará",
-    pendingHeadingAfter: "Pendiente de publicar o de cargar, y qué norma lo fija",
+    pendingHeadingAfter: "Aún sin publicar para 2027: se usa la cifra de 2026",
     lawHeading: "Dónde se publicaría un cambio",
   },
   ca: {
     source: "Font oficial",
     officialHeading: "Ja oficial per al 2027",
     pendingHeading: "Encara sense publicar per al 2027, i quina norma ho fixarà",
-    pendingHeadingAfter: "Pendent de publicar o de carregar, i quina norma ho fixa",
+    pendingHeadingAfter: "Encara sense publicar per al 2027: s'usa la xifra del 2026",
     lawHeading: "On es publicaria un canvi",
   },
   en: {
     source: "Official source",
     officialHeading: "Already official for 2027",
     pendingHeading: "Not published for 2027 yet, and what will set it",
-    pendingHeadingAfter: "Not published yet or not loaded here, and what sets it",
+    pendingHeadingAfter: "Not published for 2027 yet: the 2026 figure is used",
     lawHeading: "Where a change would be published",
   },
 } as const;
@@ -587,6 +666,23 @@ function officialItem(f: OfficialFact, locale: CalcLocale, host: CalculatorId): 
   return { text: f.text[locale], links: f.sources.map((s) => ({ label: s.name, url: s.url })), onward: onwardFor(f.id, host, locale), note: f.caveat?.[locale] };
 }
 
+/**
+ * From 1 Jan 2027, a yearly figure with no 2027 value: "<what>: aún no se ha publicado; la calculadora usa … de
+ * 2026 (comprobado el …). Lo fijará <instrument>." Its official page as the link, last year's instrument as the note.
+ */
+function pendingNowItem(p: PendingFact, locale: CalcLocale, host: CalculatorId): NoticeItem {
+  if (!p.meanwhile || !p.read) return pendingItem(p, locale, host);
+  const checked = { es: `comprobado ${day(p.read, "es")}`, ca: `comprovat ${day(p.read, "ca")}`, en: `checked on ${day(p.read, "en")}` }[locale];
+  const setBy = { es: "Lo fijará", ca: "Ho fixarà", en: "To be set by" }[locale];
+  const last = p.last?.[locale];
+  return {
+    text: `${p.what[locale]}: ${p.meanwhile[locale]} (${checked}). ${setBy} ${p.instrument[locale]}.`,
+    links: [{ label: WORDS[locale].source, url: p.watch }],
+    onward: onwardFor(p.id, host, locale),
+    note: last ? `${last.charAt(0).toUpperCase()}${last.slice(1)}.` : undefined,
+  };
+}
+
 function pendingItem(p: PendingFact, locale: CalcLocale, host: CalculatorId): NoticeItem {
   const last = p.last?.[locale];
   return {
@@ -613,9 +709,9 @@ export function year2027Notices(id: CalculatorId, locale: CalcLocale): NoticeSta
           tone: "info",
           title: w.officialHeading,
           intro: {
-            es: `Revisado en el BOE ${day(CHECKED_2027, "es")}. La calculadora sigue con las cifras de 2026, que rigen hasta el ${last}.`,
-            ca: `Revisat al BOE ${day(CHECKED_2027, "ca")}. La calculadora continua amb les xifres del 2026, que regeixen fins ${caAl(last)}.`,
-            en: `Checked in the BOE on ${day(CHECKED_2027, "en")}. The calculator still uses the 2026 figures, in force until ${last}.`,
+            es: `Revisado en el BOE ${day(CHECKED_2027, "es")}. La calculadora sigue con las cifras de 2026, que rigen hasta el ${last}${c.applies ? "; desde el 1 de enero de 2027 aplicará sola las de 2027 que ya son oficiales" : ""}.`,
+            ca: `Revisat al BOE ${day(CHECKED_2027, "ca")}. La calculadora continua amb les xifres del 2026, que regeixen fins ${caAl(last)}${c.applies ? "; des de l'1 de gener de 2027 aplicarà sola les del 2027 que ja són oficials" : ""}.`,
+            en: `Checked in the BOE on ${day(CHECKED_2027, "en")}. The calculator still uses the 2026 figures, in force until ${last}${c.applies ? "; from 1 January 2027 it applies the official 2027 ones by itself" : ""}.`,
           }[locale],
           pendingHeading: w.pendingHeading,
           pending,
@@ -624,20 +720,33 @@ export function year2027Notices(id: CalculatorId, locale: CalcLocale): NoticeSta
           officialFirst: true,
         }
       : null;
+    const applies = c.applies?.[locale];
     const after: Notice = {
       tone: "warning",
-      title: {
-        es: "Cifras de 2026: las de 2027 aún no están en esta calculadora",
-        ca: "Xifres del 2026: les del 2027 encara no són en aquesta calculadora",
-        en: "2026 figures: the 2027 ones are not in this calculator yet",
-      }[locale],
-      intro: {
-        es: `Esta calculadora aplica las cifras de 2026, en vigor hasta el ${last}. En nuestra última revisión (${bare(CHECKED_2027, "es")}) las de 2027 que necesita aún no se habían publicado; si ya lo están, todavía no las hemos incorporado. Compruébalas en la fuente oficial antes de usar el resultado.`,
-        ca: `Aquesta calculadora aplica les xifres del 2026, vigents fins ${caAl(last)}. A la nostra última revisió (${bare(CHECKED_2027, "ca")}) les del 2027 que necessita encara no s'havien publicat; si ja ho estan, encara no les hem incorporat. Comprova-les a la font oficial abans de fer servir el resultat.`,
-        en: `This calculator applies the 2026 figures, in force until ${last}. At our last check (${bare(CHECKED_2027, "en")}) the 2027 ones it needs were not published; if they are now, we have not loaded them yet. Check the official source before you rely on the result.`,
-      }[locale],
+      title: applies
+        ? {
+            es: "Desde el 1 de enero de 2027: cifras de 2027 donde ya son oficiales, y de 2026 donde aún no",
+            ca: "Des de l'1 de gener de 2027: xifres del 2027 on ja són oficials, i del 2026 on encara no",
+            en: "From 1 January 2027: 2027 figures where official, 2026 figures where not yet",
+          }[locale]
+        : {
+            es: "Cifras de 2027 aún sin publicar: esta calculadora usa las de 2026",
+            ca: "Xifres del 2027 encara sense publicar: aquesta calculadora fa servir les del 2026",
+            en: "2027 figures not published yet: this calculator uses 2026's",
+          }[locale],
+      intro: applies
+        ? {
+            es: `Desde el 1 de enero de 2027 esta calculadora aplica ${applies}. Donde la cifra de 2027 aún no se ha publicado usa la de 2026, en vigor hasta el ${last}: lo indicamos abajo, con la fuente oficial y el día en que lo comprobamos. No estimamos ninguna cifra.`,
+            ca: `Des de l'1 de gener de 2027 aquesta calculadora aplica ${applies}. On la xifra del 2027 encara no s'ha publicat fa servir la del 2026, vigent fins ${caAl(last)}: ho indiquem a sota, amb la font oficial i el dia que ho vam comprovar. No estimem cap xifra.`,
+            en: `From 1 January 2027 this calculator applies ${applies}. Where the 2027 figure has not been published yet it uses 2026's, in force until ${last}: see below, with the official source and the day we checked. We never estimate a figure.`,
+          }[locale]
+        : {
+            es: `La cifra de 2027 que necesita esta calculadora aún no se ha publicado, y usa la de 2026, en vigor hasta el ${last}: lo indicamos abajo, con la fuente oficial y el día en que lo comprobamos. Si ya se ha publicado, aún no la hemos incorporado: compruébala en la fuente oficial antes de usar el resultado.`,
+            ca: `La xifra del 2027 que necessita aquesta calculadora encara no s'ha publicat, i fa servir la del 2026, vigent fins ${caAl(last)}: ho indiquem a sota, amb la font oficial i el dia que ho vam comprovar. Si ja s'ha publicat, encara no l'hem incorporada: comprova-la a la font oficial abans de fer servir el resultat.`,
+            en: `The 2027 figure this calculator needs has not been published yet, so it uses 2026's, in force until ${last}: see below, with the official source and the day we checked. If it is out now, we have not loaded it yet: check the official source before you rely on the result.`,
+          }[locale],
       pendingHeading: w.pendingHeadingAfter,
-      pending,
+      pending: c.pending.map((k) => pendingNowItem(PENDING[k], locale, id)),
       officialHeading: w.officialHeading,
       official,
       officialFirst: false,

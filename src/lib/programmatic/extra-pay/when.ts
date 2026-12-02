@@ -40,7 +40,8 @@ export const LEY33_URL = "https://www.boe.es/buscar/act.php?id=BOE-A-1987-28404#
 
 export const GENERALITAT_READ_ON = "2026-12-02";
 /** Llei 10/2026 is the 2026 budget: from this day the line must cite the 2027 budget law (or the extension of this one). */
-export const GENERALITAT_UNTIL = "2027-01-01";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
+export const GENERALITAT_UNTIL = "2027-01-15";
 /** Llei 10/2026, art. 27.1.b, first sentence (DOGC 9706, read GENERALITAT_READ_ON). Official text in Catalan. */
 export const LLEI10_ART27 =
   "Les pagues extraordinàries s'han d'acreditar els mesos de juny i desembre i, d'acord amb la situació i els drets del funcionari, els dies 1 de juny i 1 de desembre";

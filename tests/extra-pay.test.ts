@@ -187,7 +187,7 @@ test("titles and descriptions fit the snippet; the three editions are complete",
 
 test("the page: server-rendered answer, official quotes and tools, YMYL disclaimer, links both ways", () => {
   const src = read(PAGE);
-  assert.match(src, /<ExtraPayCalculator locale=\{locale\} initial=\{DEFAULT_INPUT\} \/>/);
+  assert.match(src, /<ExtraPayCalculator locale=\{locale\} initial=\{DEFAULT_INPUT\} serverToday=\{madridDay\(new Date\(\)\)\} \/>/);
   assert.match(src, /<p className="ci-measure mt-4 text-lg text-\[var\(--color-ink-soft\)\]">\{lead\}<\/p>/);
   for (const q of ["QUOTE.et31", "QUOTE.lgss147", "QUOTE.orden1", "QUOTE.rirpf82"]) assert.ok(src.includes(q), q);
   assert.match(src, /OFFICIAL_LINKS\.aeatSimulator/);

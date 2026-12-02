@@ -2,7 +2,7 @@ import { calcPath } from "@/lib/programmatic/calculators/paths";
 import { elDay, fromDay, money } from "@/lib/programmatic/inheritance-tax/copy";
 
 import { EXAMPLE } from "./engine";
-import { RULES_AS_OF, RULES_UNTIL } from "./state";
+import { RULES_AS_OF, RULES_REVIEW_FROM } from "./state";
 import { TERRITORIES, exampleRows, type ExampleRow } from "./territories";
 import type { CmpLocale, Territory } from "./types";
 
@@ -137,9 +137,9 @@ export function cmpLead(locale: CmpLocale): string {
 
 export function cmpFresh(locale: CmpLocale): string {
   return L(locale, {
-    ca: `Normes llegides ${elDay(RULES_AS_OF, "ca")} als textos consolidats del BOE, als butlletins i a les normes forals. Es tornen a revisar ${fromDay(RULES_UNTIL, "ca")}, quan entren en vigor moltes lleis de pressupostos.`,
-    es: `Normas leídas ${elDay(RULES_AS_OF, "es")} en los textos consolidados del BOE, los boletines y las normas forales. Se revisan de nuevo ${fromDay(RULES_UNTIL, "es")}, cuando entran en vigor muchas leyes de presupuestos.`,
-    en: `Rules read ${elDay(RULES_AS_OF, "en")} in the BOE's consolidated texts, the regional bulletins and the foral norms. Due for a fresh check ${fromDay(RULES_UNTIL, "en")}, when many budget laws take effect.`,
+    ca: `Normes llegides ${elDay(RULES_AS_OF, "ca")} als textos consolidats del BOE, als butlletins i a les normes forals. Es tornen a revisar ${fromDay(RULES_REVIEW_FROM, "ca")}, quan entren en vigor moltes lleis de pressupostos.`,
+    es: `Normas leídas ${elDay(RULES_AS_OF, "es")} en los textos consolidados del BOE, los boletines y las normas forales. Se revisan de nuevo ${fromDay(RULES_REVIEW_FROM, "es")}, cuando entran en vigor muchas leyes de presupuestos.`,
+    en: `Rules read ${elDay(RULES_AS_OF, "en")} in the BOE's consolidated texts, the regional bulletins and the foral norms. Due for a fresh check ${fromDay(RULES_REVIEW_FROM, "en")}, when many budget laws take effect.`,
   });
 }
 

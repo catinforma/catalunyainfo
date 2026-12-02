@@ -94,7 +94,7 @@ import { editionHubPath, editionPaths } from "@/lib/programmatic/spain-2027/edit
 import { spainDayPaths, spainHubPath, spainPaths } from "@/lib/programmatic/spain-2027/paths";
 import { widgetEditions } from "@/lib/programmatic/embed-2027/places";
 import { reportEditions } from "@/lib/programmatic/holidays/report-copy";
-import { calcEditions } from "@/lib/programmatic/calculators/paths";
+import { CALCULATOR_IDS, calcEditions } from "@/lib/programmatic/calculators/paths";
 import { netSalaryEditions } from "@/lib/programmatic/net-salary/copy";
 import { workingDaysEditions } from "@/lib/programmatic/working-days/copy";
 import { gordoPaths } from "@/lib/programmatic/gordo/sitemap";
@@ -588,6 +588,12 @@ export async function POST(request: Request) {
     // the old month until the next day. Run this group after the release (first 15 Dec 2026: final November
     // CPI, the twelfth month of the 2027 pension revaluation) to regenerate, purge and IndexNow-ping the nine pages.
     if (wants("ipc-ine")) codePaths.push(...(["pensions-2027", "ipc", "rent-update"] as const).flatMap((id) => Object.values(calcEditions(id))));
+    // 1 January 2027 (docs/CALCULATORS_2027.md, "1 Jan 2027 runbook"): the calculators are static (revalidate
+    // false) or ISR, and their engines and the "2027" block pick the rules by the day (calculators/rules-year.ts).
+    // The browser switches at 00:00 by itself; this group regenerates, purges and IndexNow-pings every
+    // calculator in ca/es/en (120 pages, all dynamicParams = true) so the server HTML (no-JS readers, crawlers)
+    // shows the 2027 state too. Run it on the morning of 1 Jan 2027, and again after loading any 2027 figure.
+    if (wants("calculadoras-2027")) codePaths.push(...CALCULATOR_IDS.flatMap((id) => Object.values(calcEditions(id))));
     // Regulated street parking city by city (/es/zona-azul/…, /ca/zona-blava/…,
     // /en/blue-zone-parking/…): static code routes (dynamicParams = true) built
     // from lib/programmatic/zona-azul/data.ts, shipped by the deploy; this

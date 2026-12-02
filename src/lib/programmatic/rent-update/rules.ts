@@ -53,7 +53,8 @@
 
 export const RENT_RULES_AS_OF = "2026-11-18";
 /** Re-read every rule here on this day (a test fails from then on). */
-export const RENT_RULES_REVIEW_BY = "2027-01-01";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
+export const RENT_RULES_REVIEW_BY = "2027-01-15";
 
 /** The calculator answers for anniversaries in this range. */
 export const FIRST_UPDATE = "2023-01-01";

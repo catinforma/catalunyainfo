@@ -58,7 +58,8 @@
 
 export const RULES_AS_OF = "2026-11-13";
 /** From this day the 2026 maximum base no longer covers new bajas' reference months and the year's rules must be re-read: a test fails. */
-export const RULES_UNTIL = "2027-01-01";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
+export const RULES_UNTIL = "2027-01-15";
 /** RDL 31/2026 changes apply from this day (disposición final cuarta.2). */
 export const REFORM_FROM = "2026-12-01";
 /** RDL 31/2026 convalidated on this day by the Congreso's Diputación Permanente (BOE-A-2026-24292). */

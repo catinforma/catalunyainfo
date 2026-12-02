@@ -1,6 +1,6 @@
 import { inclusiveDays, isIsoDate, maxIso } from "@/lib/programmatic/employment/dates";
 import { DEFAULT_INPUT as SALARY_DEFAULT, calculateNetSalary, round2, type Contract, type FamilySituation, type SalaryResult } from "@/lib/programmatic/net-salary/engine";
-import { SOCIAL_SECURITY } from "@/lib/programmatic/net-salary/rules-2026";
+import { SALARY_RULES_2026, type SalaryRules } from "@/lib/programmatic/net-salary/rules-2027";
 
 import { EXTRA_PAY_YEAR, accrualPeriod, type Accrual } from "./rules";
 
@@ -23,6 +23,12 @@ import { EXTRA_PAY_YEAR, accrualPeriod, type Accrual } from "./rules";
  *  - Social Security: none in the extra pay's month. The contribution base
  *    already carries 1/12 of the extras every month (LGSS art. 147.1, Orden
  *    PJC/297/2026 art. 1.1), whether or not they are prorated on the payslip.
+ *
+ * The rules (`SalaryRules`, net-salary/rules-2027.ts) default to 2026's, the
+ * Christmas 2026 pay the page's examples are about; the calculator passes the
+ * day's rules, so from 1 January 2027 it works out the Christmas 2027 pay
+ * (accrual period in 2027) with the 2027 MEI and the RIRPF art. 85.3
+ * withholding, and 2026's figures where 2027's are not published.
  */
 
 /** "monthly": the ordinary monthly gross, without any prorated extra pay share. "annual": the yearly gross, extras included. */
@@ -89,15 +95,15 @@ export interface ExtraPayResult {
 }
 
 /** The worker's share of the contribution rates for this contract (6.50 % open-ended, 6.55 % fixed-term). */
-export function workerRate(contract: Contract): number {
-  const r = SOCIAL_SECURITY.rates;
+export function workerRate(contract: Contract, rules: SalaryRules = SALARY_RULES_2026): number {
+  const r = rules.ss.rates;
   const unemployment = contract === "open-ended" ? r.unemploymentOpenEnded : r.unemploymentFixedTerm;
   return round2(r.commonContingencies + unemployment + r.vocationalTraining + r.intergenerationalEquity);
 }
 
 const finite = (x: number) => (Number.isFinite(x) ? x : 0);
 
-export function calculateExtraPay(input: ExtraPayInput): ExtraPayResult {
+export function calculateExtraPay(input: ExtraPayInput, rules: SalaryRules = SALARY_RULES_2026): ExtraPayResult {
   const salary = Math.min(Math.max(round2(finite(input.salary)), 0), 10_000_000);
   const custom = Math.min(Math.max(round2(finite(input.extraAmount)), 0), 10_000_000);
   const prorated = input.payments === 12;
@@ -117,7 +123,7 @@ export function calculateExtraPay(input: ExtraPayInput): ExtraPayResult {
   }
 
   // Accrual period and the earned part.
-  const period = accrualPeriod(input.accrual);
+  const period = accrualPeriod(input.accrual, rules.year === 2026 ? EXTRA_PAY_YEAR : rules.year);
   const periodDays = inclusiveDays(period.from, period.to);
   const start = input.start && isIsoDate(input.start) ? input.start : "";
   const from = start ? maxIso(period.from, start) : period.from;
@@ -144,7 +150,7 @@ export function calculateExtraPay(input: ExtraPayInput): ExtraPayResult {
       children: input.children,
       childrenUnder3: 0,
       contract: input.contract,
-    });
+    }, rules);
     if (estimate.supported) rate = estimate.irpf.rate;
     else error = "foral";
   }
@@ -157,9 +163,9 @@ export function calculateExtraPay(input: ExtraPayInput): ExtraPayResult {
   const monthlyShare = prorated ? { gross: shareGross, net: rate === null ? null : round2(shareGross - (shareGross * rate) / 100) } : null;
 
   // Social Security: the base is the year's pay ÷ 12, extras included, every month.
-  const wr = workerRate(input.contract);
+  const wr = workerRate(input.contract, rules);
   const baseMonthly = round2(annualGross / 12);
-  const capped = baseMonthly > SOCIAL_SECURITY.maxBaseMonthly;
+  const capped = baseMonthly > rules.ss.maxBaseMonthly;
 
   return {
     input: { ...input, salary, extraAmount: custom, start },

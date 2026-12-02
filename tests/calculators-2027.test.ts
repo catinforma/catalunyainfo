@@ -98,7 +98,7 @@ test("before the switch, only tools with an official 2027 figure show a block, a
       assert.equal(n, null, `${id}: nothing to show before the switch`);
     } else {
       assert.ok(n && n.tone === "info" && n.title === "Ya oficial para 2027", id);
-      assert.match(n.intro, /21 de noviembre de 2026/);
+      assert.match(n.intro, /2 de diciembre de 2026/);
       assert.equal(n.official.length, c.official.length);
     }
   }

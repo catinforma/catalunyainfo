@@ -49,7 +49,8 @@ export const RGC_SOURCE = {
 } as const;
 export const RGC_GUIDE_URL = "https://dretssocials.gencat.cat/ca/ambits_tematics/pobresa_i_inclusio_social/imv-rgc/";
 /** A 2027 budget (or its extension) sets the 2027 IRSC and the RGC with it: re-read in January. */
-export const RGC_READ_BY = "2027-01-01";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
+export const RGC_READ_BY = "2027-01-15";
 export const RGC_YEAR = 2026;
 
 /** Maximum monthly RGC by household size (1 to 5 or more), as the tràmit prints it. */

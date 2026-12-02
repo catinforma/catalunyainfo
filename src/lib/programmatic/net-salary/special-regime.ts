@@ -47,7 +47,8 @@
 /** When every source below was last read in full. */
 export const SPECIAL_REGIME_AS_OF = "2026-11-18";
 /** Re-read art. 93 LIRPF and arts. 113-119 RIRPF every year with the 2027 rules: a test fails from this date. */
-export const SPECIAL_REGIME_RECHECK_BY = "2027-01-01";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
+export const SPECIAL_REGIME_RECHECK_BY = "2027-01-15";
 
 export const SPECIAL_REGIME = {
   /** Art. 93.2.e.1º LIRPF: rate up to the threshold, %. */

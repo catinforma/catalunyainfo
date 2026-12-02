@@ -83,7 +83,8 @@ export const RDL42_IN_FORCE = "2026-11-26";
  */
 export const CONVALIDATION_RECHECK_BY = "2026-12-29";
 /** From this day the rules must be re-read (new year: any 2027 reform of arts. 37, 38, 48, 48 bis and the 2027 holidays): a test fails. */
-export const RULES_UNTIL = "2027-01-01";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
+export const RULES_UNTIL = "2027-01-15";
 
 /** The short leaves the calculator counts, with the Estatuto's own wording. */
 /**

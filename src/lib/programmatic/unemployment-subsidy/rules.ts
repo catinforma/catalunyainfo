@@ -1,5 +1,7 @@
 import { SMI_MONTHLY } from "@/lib/programmatic/employment/rules";
+import { rulesYearOn, type RulesYear } from "@/lib/programmatic/calculators/rules-year";
 import { IPREM_MONTHLY } from "@/lib/programmatic/iprem/rules";
+import { OFFICIAL_2027 as SMI_2027 } from "@/lib/programmatic/smi/rules";
 
 /**
  * The rules behind the unemployment subsidy checker (subsidio por desempleo)
@@ -23,7 +25,8 @@ import { IPREM_MONTHLY } from "@/lib/programmatic/iprem/rules";
 /** The day every rule and figure here was read on the BOE, SEPE and Seguridad Social pages. */
 export const SUBSIDY_RULES_AS_OF = "2026-11-13";
 /** A test fails from this day: re-read IPREM 2027, SMI 2027 and the IMV 2027 amounts. */
-export const SUBSIDY_RULES_UNTIL = "2027-01-01";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
+export const SUBSIDY_RULES_UNTIL = "2027-01-15";
 /** RDL 2/2024 applies to subsidies whose hecho causante is on or after this day (DT 1ª). */
 export const REFORM_FROM = "2024-11-01";
 export const RULES_YEAR = 2026;
@@ -46,6 +49,22 @@ export const INCOME_LIMIT_SHARE = 0.75;
 export const INCOME_LIMIT = cents(SMI_MONTHLY * INCOME_LIMIT_SHARE);
 /** What SEPE prints for 2026; a test checks the computed limit against it. */
 export const SEPE_INCOME_LIMIT_2026 = 915.75;
+/**
+ * From 1 Jan 2027: 75 % of the 2027 monthly SMI, 1.286 € (RD 1013/2026, BOE-A-2026-24189, art. 1: «1 286
+ * euros/mes»), = 964,50 €. Art. 275 re-read on 2 Dec 2026 in the BOE consolidated LGSS (same words as above).
+ * The checker applies it from that day (incomeLimitOn); the amounts stay the 2026 IPREM ones until a 2027
+ * IPREM is published (calculators/year-2027.ts, iprem2027).
+ */
+export const INCOME_LIMIT_2027 = cents(SMI_2027!.monthly * INCOME_LIMIT_SHARE);
+
+export function incomeLimitFor(year: RulesYear): number {
+  return year === 2027 ? INCOME_LIMIT_2027 : INCOME_LIMIT;
+}
+
+/** The art. 275 limit in force on a day (YYYY-MM-DD, Madrid). */
+export function incomeLimitOn(day: string): number {
+  return incomeLimitFor(rulesYearOn(day));
+}
 
 /* -------------------------------------------------------------------------- */
 /* Amount (art. 278, art. 280.4)                                              */

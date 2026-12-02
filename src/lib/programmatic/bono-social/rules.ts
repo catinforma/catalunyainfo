@@ -64,7 +64,8 @@ import { IPREM_14, IPREM_MONTHLY, IPREM_YEAR } from "@/lib/programmatic/iprem/ru
 
 export const RULES_AS_OF = "2026-11-18";
 /** From this day a test fails: the 2026 discounts and the no-cut-off guarantee end on it (RDL 7/2026 arts. 1 and 4). */
-export const RULES_UNTIL = "2026-12-31";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
+export const RULES_UNTIL = "2027-01-05";
 
 /* -------------------------------------------------------------------------- */
 /* Income thresholds (RD 897/2017 art. 3; IPREM, Ley 31/2022 DA 90ª)          */

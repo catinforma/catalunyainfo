@@ -37,7 +37,8 @@ export const SALARY_RULES_YEAR = 2026;
 /** When every source below was last read in full. */
 export const SALARY_RULES_AS_OF = "2026-11-13";
 /** From this date the 2027 algorithm and contribution order apply: a test fails until they are loaded. */
-export const SALARY_RULES_UNTIL = "2027-01-01";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
+export const SALARY_RULES_UNTIL = "2027-01-15";
 
 export interface Source {
   name: string;
