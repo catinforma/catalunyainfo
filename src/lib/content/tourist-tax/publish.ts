@@ -12,7 +12,7 @@ import {
 import { link } from "@/lib/content/features/shared";
 import { b2link } from "@/lib/content/batch02/shared";
 import { IMAGES } from "@/lib/content/images";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caAl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import {
   ACCOMMODATION_LABEL,
   ACCOMMODATION_ORDER,
@@ -322,7 +322,7 @@ const GLANCE_COPY: Record<
   ca: {
     law: `**D'on surt la part de la Generalitat el 2027.** La Llei 2/2026 (DOGC 9621) fixa la tarifa de Barcelona ciutat «a partir de l'1 d'abril de 2026», sense data de fi ni cap segon tram (en té la resta de Catalunya): per això no canvia. El que puja és el recàrrec de l'Ajuntament, segons l'Ordenança fiscal 2.2 (consultades el 25 de novembre de 2026).`,
     caption: "Taxa turística a Barcelona per persona i nit (tarifa de la Generalitat més recàrrec de l'Ajuntament)",
-    headers: (until, from) => ["Allotjament", `Fins al ${until}`, `Des de l'${from}`],
+    headers: (until, from) => ["Allotjament", `Fins ${caAl(until)}`, `Des de l'${from}`],
     note: (s1, s2) =>
       `Cap canvi no està datat l'1 de gener de 2027: l'Agència Tributària de Catalunya data el pròxim canvi l'1 d'abril de 2027, quan el recàrrec de Barcelona puja a ${s1} (i a ${s2} el 2028). Fins a ${MAX_STAY_UNITS} nits per persona; els hostes de ${EXEMPT_AGE_AT_OR_BELOW} anys o menys no paguen (consultat l'1 de desembre de 2026).`,
   },

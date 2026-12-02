@@ -599,12 +599,20 @@
     font-size: var(--text-sm);
   }
 
-  /* Google Preferred Sources deeplink, beside the byline. */
+  /* Google "Add to favorites" line after the first answer block (share/PreferredSource.tsx, 1 Dec 2026). */
+  .ci-preferred-line {
+    max-width: var(--spacing-measure);
+    margin: 0.75rem 0;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    color: var(--color-muted);
+  }
   .ci-preferred-source {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
     min-height: 1.5rem;
+    font-weight: 600;
     color: var(--color-ink-soft);
   }
 

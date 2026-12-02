@@ -1,5 +1,5 @@
 import type { Block } from "@/lib/content/blocks";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caDel, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { relatedItem, workingDaysLink } from "@/lib/content/audit-links";
 import { link } from "@/lib/content/features/shared";
 import {
@@ -129,7 +129,7 @@ function cardPriceBlocks(locale: "ca" | "es" | "en"): Block[] {
   if (locale === "ca") {
     return h2(
       "Quant costa la targeta de metro de Barcelona?",
-      `No hi ha una sola «targeta de metro»: amb els preus de TMB vigents des del ${dayMonthYear(CURRENT_FARES.validFrom, "ca")}, a una zona el bitllet senzill costa ${e(z.single)}, la **T-casual** (deu viatges, la que molta gent anomena targeta de metro) **${e(z.tCasual)}**, la T-dia (24 hores il·limitades) ${e(z.tDia)} i la T-usual (30 dies il·limitats) ${e(z.tUsual)}. Per a dues zones o més, la taula de sota.`,
+      `No hi ha una sola «targeta de metro»: amb els preus de TMB vigents des ${caDel(dayMonthYear(CURRENT_FARES.validFrom, "ca"))}, a una zona el bitllet senzill costa ${e(z.single)}, la **T-casual** (deu viatges, la que molta gent anomena targeta de metro) **${e(z.tCasual)}**, la T-dia (24 hores il·limitades) ${e(z.tDia)} i la T-usual (30 dies il·limitats) ${e(z.tUsual)}. Per a dues zones o més, la taula de sota.`,
     );
   }
   if (locale === "es") {

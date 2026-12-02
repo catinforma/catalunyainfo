@@ -60,6 +60,40 @@ export function baseRows(): BaseRow[] {
   });
 }
 
+/**
+ * "Tu nómina el mes de la baja" (1 Dec 2026, PLA-10K 6.7): the payslip of the
+ * month a baja starts, for the queries "calculadora de nómina estando de baja"
+ * (GSC 4 Nov-1 Dec: 5 impressions at 57.6), "calculadora salario estando de
+ * baja" (7 at 63.3), "salario baja laboral" (12 at 76.0). A fixed salary in 12
+ * payments with the extra pay prorated (so the monthly gross equals the base),
+ * a 30-day month and a common-illness baja from day 16: days 1-15 are salary,
+ * baja days 1-3 unpaid, 4-15 at 60 % (employer, pago delegado). The benefit is
+ * `calculateSickLeave`'s; the salary part is plain arithmetic (base / 30 × days).
+ */
+export const PAYSLIP_BASE = 1800;
+export const PAYSLIP_MONTH_DAYS = 30;
+export const PAYSLIP_LEAVE_FROM_DAY = 16;
+
+export interface PayslipExample {
+  base: number;
+  workedDays: number;
+  leaveDays: number;
+  salary: number;
+  benefit: number;
+  total: number;
+  daily: number;
+}
+
+export function payslipExample(): PayslipExample {
+  const workedDays = PAYSLIP_LEAVE_FROM_DAY - 1;
+  const leaveDays = PAYSLIP_MONTH_DAYS - workedDays;
+  const r = run("common", PAYSLIP_BASE, leaveDays);
+  const daily = Math.round((PAYSLIP_BASE / PAYSLIP_MONTH_DAYS) * 100) / 100;
+  const salary = Math.round(daily * workedDays * 100) / 100;
+  const benefit = r.totals.total;
+  return { base: PAYSLIP_BASE, workedDays, leaveDays, salary, benefit, total: Math.round((salary + benefit) * 100) / 100, daily };
+}
+
 /** Canal Salut (Generalitat de Catalunya), read 26 Nov 2026. */
 export const CATALONIA = {
   read: "2026-11-26",
@@ -80,6 +114,8 @@ export interface SickExampleCopy {
   catTitle: string;
   cat: string;
   catSources: [string, string];
+  payslipTitle: string;
+  payslip: string;
   faq: { q: string; a: string }[];
 }
 
@@ -90,6 +126,8 @@ export function sickExampleCopy(locale: SlLocale): SickExampleCopy {
   const share = percent(r.firstShare, locale, Number.isInteger(r.firstShare) ? 0 : 1);
   const p60 = percent(PCT.early, locale, 0);
   const p75 = percent(PCT.standard, locale, 0);
+  const ps = payslipExample();
+  const benefitDays = ps.leaveDays - 3;
   if (locale === "es") {
     return {
       title: "Cuánto se cobra de baja según tu base de cotización: ejemplos",
@@ -100,6 +138,8 @@ export function sickExampleCopy(locale: SlLocale): SickExampleCopy {
       catTitle: "En Cataluña: quién da la baja y quién la sigue",
       cat: "En Cataluña la baja por enfermedad común la da, en general, el médico o la médica del sistema público de salud (el CAP) después de valorarte, y el seguimiento lo hace tu médico de cabecera, que te cita a visitas de control. Ir a esas visitas es obligatorio: si faltas sin justificarlo, te pueden dar el alta y dejas de cobrar la prestación. Desde el 1 de abril de 2023 no tienes que llevar los partes de baja, confirmación ni alta a la empresa. En un accidente de trabajo, la baja y el seguimiento son de la mutua. Lo que cobras es lo mismo que en el resto de España: lo fija la Ley General de la Seguridad Social.",
       catSources: ["Canal Salut: el comunicat de baixa", "Canal Salut: seguiment de la baixa"],
+      payslipTitle: "Tu nómina el mes en que empieza la baja: un ejemplo",
+      payslip: `Cobras ${m(ps.base, 0)} brutos al mes con las pagas extra prorrateadas (tu base es ${m(ps.base, 0)}) y la baja por enfermedad común empieza el día ${PAYSLIP_LEAVE_FROM_DAY} de un mes de ${PAYSLIP_MONTH_DAYS} días. Esa nómina lleva ${m(ps.salary)} de sueldo por los ${ps.workedDays} días trabajados y ${m(ps.benefit)} de prestación por los días 4 a ${ps.leaveDays} de baja (${benefitDays} días al ${p60} de ${m(ps.daily)}; los 3 primeros no se pagan): ${m(ps.total)} brutos en lugar de ${m(ps.base)}. La prestación la adelanta la empresa en la misma nómina (pago delegado). Si tu empresa no cuenta el mes en 30 días o tu convenio complementa la baja, la cifra cambia.`,
       faq: [
         {
           q: "¿Cuánto se cobra de baja si cobro 1.500 € al mes?",
@@ -126,6 +166,8 @@ export function sickExampleCopy(locale: SlLocale): SickExampleCopy {
       catTitle: "A Catalunya: qui dona la baixa i qui la segueix",
       cat: "A Catalunya la baixa per malaltia comuna la dona, en general, el metge o la metgessa del sistema públic de salut (el CAP) després de valorar-te, i el seguiment el fa el teu metge de capçalera, que et cita a visites de control. Anar a aquestes visites és obligatori: si hi faltes sense justificar-ho, et poden donar l'alta i deixes de cobrar la prestació. Des de l'1 d'abril de 2023 no has de portar els comunicats de baixa, confirmació ni alta a l'empresa. En un accident de treball, la baixa i el seguiment són de la mútua. El que cobres és el mateix que a la resta d'Espanya: ho fixa la Llei general de la Seguretat Social.",
       catSources: ["Canal Salut: el comunicat de baixa", "Canal Salut: seguiment de la baixa"],
+      payslipTitle: "La teva nòmina el mes que comença la baixa: un exemple",
+      payslip: `Cobres ${m(ps.base, 0)} bruts al mes amb les pagues extra prorratejades (la teva base és ${m(ps.base, 0)}) i la baixa per malaltia comuna comença el dia ${PAYSLIP_LEAVE_FROM_DAY} d'un mes de ${PAYSLIP_MONTH_DAYS} dies. Aquesta nòmina porta ${m(ps.salary)} de sou pels ${ps.workedDays} dies treballats i ${m(ps.benefit)} de prestació pels dies 4 a ${ps.leaveDays} de baixa (${benefitDays} dies al ${p60} de ${m(ps.daily)}; els 3 primers no es paguen): ${m(ps.total)} bruts en lloc de ${m(ps.base)}. La prestació l'avança l'empresa a la mateixa nòmina (pagament delegat). Si la teva empresa no compta el mes en 30 dies o el teu conveni complementa la baixa, la xifra canvia.`,
       faq: [
         {
           q: "Quant es cobra de baixa si cobro 1.500 € al mes?",
@@ -151,6 +193,8 @@ export function sickExampleCopy(locale: SlLocale): SickExampleCopy {
     catTitle: "In Catalonia: who signs you off and who follows up",
     cat: "In Catalonia, sick leave for an ordinary illness is generally issued by a doctor of the public health system (your CAP, the local health centre) after examining you, and your GP follows it up with check-up appointments. Going to them is compulsory: if you miss one without a reason, you can be signed back to work and the benefit stops. Since 1 April 2023 you no longer have to take the sick notes to your employer. For a work accident, the mutua issues and follows the leave. What you are paid is the same as anywhere in Spain: it is set by the General Social Security Act.",
     catSources: ["Canal Salut: the sick note (in Catalan)", "Canal Salut: follow-up of sick leave (in Catalan)"],
+    payslipTitle: "Your payslip in the month sick leave starts: an example",
+    payslip: `You earn ${m(ps.base, 0)} gross a month with the extra payments prorated (your base is ${m(ps.base, 0)}) and sick leave for an ordinary illness starts on day ${PAYSLIP_LEAVE_FROM_DAY} of a ${PAYSLIP_MONTH_DAYS}-day month. That payslip carries ${m(ps.salary)} of salary for the ${ps.workedDays} days worked and ${m(ps.benefit)} of sick pay for days 4 to ${ps.leaveDays} of the leave (${benefitDays} days at ${p60} of ${m(ps.daily)}; the first 3 are unpaid): ${m(ps.total)} gross instead of ${m(ps.base)}. Your employer advances the sick pay on the same payslip (pago delegado). If your employer does not count the month as 30 days, or your collective agreement tops up sick pay, the figure changes.`,
     faq: [
       {
         q: "How much sick pay do I get on €1,500 a month in Spain?",

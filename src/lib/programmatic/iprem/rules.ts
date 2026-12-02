@@ -42,7 +42,8 @@
 /** The day every figure and quote below was read on the official text. */
 export const IPREM_RULES_AS_OF = "2026-11-18";
 /** From this day a test fails until the 2027 IPREM is re-read (budget act, extension, SEPE). */
-export const IPREM_RECHECK_FROM = "2027-01-01";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
+export const IPREM_RECHECK_FROM = "2027-01-15";
 
 export interface IpremLaw {
   /** The year the amounts are for. */

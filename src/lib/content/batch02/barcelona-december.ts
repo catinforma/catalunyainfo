@@ -48,7 +48,7 @@ import {
   type B2Article,
   type B2Source,
 } from "./shared";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Barcelona in December 2026: the dated hub for the month, over the pages
@@ -596,7 +596,7 @@ function fixedEntries(locale: Locale, facts: Announcements, drawTime: DrawTime |
   out.push({
     from: BRIDGE_DAYS.schoolChristmasFrom,
     text: L({
-      ca: `Comencen les vacances escolars de Nadal, fins al ${dateYear(BRIDGE_DAYS.schoolChristmasTo, "ca")}.`,
+      ca: `Comencen les vacances escolars de Nadal, fins ${caAl(dateYear(BRIDGE_DAYS.schoolChristmasTo, "ca"))}.`,
       es: `Empiezan las vacaciones escolares de Navidad, hasta el ${dateYear(BRIDGE_DAYS.schoolChristmasTo, "es")}.`,
       en: `School Christmas holidays begin, until ${dateYear(BRIDGE_DAYS.schoolChristmasTo, "en")}.`,
     }),
@@ -727,7 +727,7 @@ export function pendingItems(
   if (!facts.cavalcada) {
     items.push(
       L({
-        ca: `**Cavalcada de Reis**, el vespre del ${dateYear(DAYS.reisEve, "ca")}: l'Ajuntament en publica l'horari i el recorregut les setmanes abans.`,
+        ca: `**Cavalcada de Reis**, el vespre ${caDel(dateYear(DAYS.reisEve, "ca"))}: l'Ajuntament en publica l'horari i el recorregut les setmanes abans.`,
         es: `**Cabalgata de Reyes**, la tarde del ${dateYear(DAYS.reisEve, "es")}: el Ayuntamiento publica su horario y su recorrido las semanas antes.`,
         en: `**Three Kings parade**, on the evening of ${dateYear(DAYS.reisEve, "en")}: the City Council publishes its times and route in the weeks before.`,
       }),
@@ -937,7 +937,7 @@ export function buildBarcelonaDecemberBody(
       ),
       metroTable("ca", METRO_DECEMBER),
       ...paras(
-        `**L2:** fins al ${weekdayDay(L2_WORKS.until, "ca")} de desembre no hi ha trens entre La Pau i Gorg, per obres; hi ha bus llançadora i alternatives com l'L4, l'L10, el tramvia i la R1. TMB preveu que tornin a circular el ${weekdayDay(L2_WORKS.back, "ca")} a les 5:00 ([Ajuntament de Barcelona](${L2_WORKS.url}), ${dateYear(L2_WORKS.published, "ca")}).`,
+        `**L2:** fins ${caAl(weekdayDay(L2_WORKS.until, "ca"))} de desembre no hi ha trens entre La Pau i Gorg, per obres; hi ha bus llançadora i alternatives com l'L4, l'L10, el tramvia i la R1. TMB preveu que tornin a circular el ${weekdayDay(L2_WORKS.back, "ca")} a les 5:00 ([Ajuntament de Barcelona](${L2_WORKS.url}), ${dateYear(L2_WORKS.published, "ca")}).`,
         `Per als autobusos nocturns i l'horari de cada nit, mira ${b2link("hours", "ca", "l'horari del metro i del NitBus")}. ${christmasTransportMention("ca")}`,
       ),
       ...h2("Quin temps fa a Barcelona al desembre?", ...weatherParas("ca")),
@@ -957,7 +957,7 @@ export function buildBarcelonaDecemberBody(
       agendaList("ca"),
       ...h2(
         "Escapades i neu",
-        `Baqueira Beret ha ajornat l'obertura que tenia prevista per al ${baqueiraPlanned} i anunciarà la nova data segons la neu; les estacions d'FGC (la Molina, Vallter, Port Ainé i Boí Taüll) tenen previst obrir el ${fgc}, si la meteorologia i la neu ho permeten. A la Molina s'hi arriba en tren des de Barcelona. Totes les estacions, a ${b2link("ski", "ca", "les estacions d'esquí de Catalunya")}.`,
+        `Baqueira Beret ha ajornat l'obertura que tenia prevista per ${caAl(baqueiraPlanned)} i anunciarà la nova data segons la neu; les estacions d'FGC (la Molina, Vallter, Port Ainé i Boí Taüll) tenen previst obrir el ${fgc}, si la meteorologia i la neu ho permeten. A la Molina s'hi arriba en tren des de Barcelona. Totes les estacions, a ${b2link("ski", "ca", "les estacions d'esquí de Catalunya")}.`,
       ),
       faq([
         { question: "Què fer a Barcelona al desembre del 2026?", answer: `Hi ha els llums i les fires de Nadal, concerts com l'Oratori El Pessebre al Palau de la Música (${dayDate("2026-12-15", "ca", false)}), El trencanous al Liceu, La Marató de 3Cat (${marato}) i Cap d'Any. Les botigues poden obrir ${shopDays}.` },
@@ -965,7 +965,7 @@ export function buildBarcelonaDecemberBody(
         { question: "Quin temps fa a Barcelona al desembre?", answer: `Màximes mitjanes de ${num(W.high, "ca")} °C i mínimes de ${num(W.low, "ca")} °C a l'aeroport, amb ${W.rain} mm de pluja en uns quatre dies i ${W.sun} hores de sol (AEMET). Al centre, la mínima mitjana és de ${num(W.cityLow, "ca")} °C.` },
         { question: "Obren les botigues els diumenges de desembre a Barcelona?", answer: `Sí: poden obrir ${shopDays}. El 25 i el 26 de desembre, festius, només poden obrir les botigues exemptes, com els forns, les de conveniència o les de fins a 300 m².` },
         { question: "Què obre a Barcelona el dia de Nadal?", answer: "El 25 de desembre és festiu: la majoria de botigues tanquen per llei, però el metro funciona i alguns monuments obren amb horari reduït, com la Sagrada Família, de 9:00 a 14:00. El MNAC, la Pedrera i el Museu Picasso tanquen." },
-        { question: "Quan s'encenen els llums de Nadal de Barcelona el 2026?", answer: facts.lightsSwitchOn ? `L'Ajuntament ha anunciat l'encesa per al ${dayDate(facts.lightsSwitchOn.date, "ca")}${at(facts.lightsSwitchOn.time, "ca")}.` : `Encara no s'ha anunciat (${AS_OF.ca}). Els tres últims anys es van encendre al passeig de Gràcia a les 18:00: ${switchOnHistory("ca")}.` },
+        { question: "Quan s'encenen els llums de Nadal de Barcelona el 2026?", answer: facts.lightsSwitchOn ? `L'Ajuntament ha anunciat l'encesa per ${caAl(dayDate(facts.lightsSwitchOn.date, "ca"))}${at(facts.lightsSwitchOn.time, "ca")}.` : `Encara no s'ha anunciat (${AS_OF.ca}). Els tres últims anys es van encendre al passeig de Gràcia a les 18:00: ${switchOnHistory("ca")}.` },
         { question: "Quan és la Fira de Santa Llúcia 2026?", answer: traditions.santaLlucia ? `Es fa ${range(traditions.santaLlucia.from, traditions.santaLlucia.to, "ca")}, davant de la Catedral.` : `Les dates del 2026 encara no s'han anunciat (${AS_OF.ca}). El 2025 es va fer ${range(SANTA_LLUCIA_2025.from, SANTA_LLUCIA_2025.to, "ca")}, davant de la Catedral.` },
         { question: "Funciona el metro de Barcelona la nit de Nadal i la de Cap d'Any?", answer: "Sí. Segons l'horari general de TMB, el 24 de desembre tanca a les 23:00 i el 31 no tanca en tota la nit. TMB confirma l'horari de Nadal al desembre." },
       ]),

@@ -32,6 +32,8 @@ import { SIBLING_PATHS } from "../src/lib/content/batch02/december-bridge.ts";
 import { B2_PATHS, withReadNext, type B2Article } from "../src/lib/content/batch02/shared.ts";
 import { ARTICLE_PATHS } from "../src/lib/content/features/shared.ts";
 import { christmasFairsPaths } from "../src/lib/programmatic/christmas-fairs/sitemap.ts";
+import { grossaCheckPath } from "../src/lib/programmatic/grossa-check/paths.ts";
+import { checkPath } from "../src/lib/programmatic/lottery-check/paths.ts";
 import { holidayOn, shortDate, weekdayIndex } from "../src/lib/content/holidays/calendar.ts";
 import { IMAGE_BY_KEY } from "../src/lib/content/images.ts";
 import { metroDay } from "../src/lib/content/metro/tonight.ts";
@@ -113,6 +115,8 @@ test("internal links stay in their language, end in a slash and point at a publi
     ...[...Object.values(B2_PATHS), ...Object.values(ARTICLE_PATHS), ...Object.values(SIBLING_PATHS)].flatMap((paths) => LOCALES.map((locale) => `/${locale}/${paths[locale]}/`)),
     // Programmatic family pages, as their own module lists what it publishes.
     ...christmasFairsPaths().map((p) => p.path),
+    // 2 Dec 2026: the season calendar's 22 and 31 Dec rows link the Christmas and La Grossa checkers (code routes).
+    ...LOCALES.flatMap((locale) => [checkPath(locale), grossaCheckPath(locale)]),
   ]);
   for (const article of ARTICLES) {
     for (const locale of LOCALES) {

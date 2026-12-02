@@ -1,0 +1,3042 @@
+{
+ "schema": 1,
+ "year": 2026,
+ "readOn": "2026-12-02",
+ "source": {
+  "name": "Imposición local. Tipos de gravamen, índices y coeficientes",
+  "publisher": "Ministerio de Hacienda (Secretaría General de Financiación Autonómica y Local)",
+  "portal": "https://serviciostelematicosext.hacienda.gob.es/SGFAL/ConsultaTipos/html/portadaconsultasm.aspx",
+  "download": "https://serviciostelematicosext.hacienda.gob.es/SGFAL/ConsultaTipos/aspx/ImpuestosExcel.aspx?provincia=NN&anosel=2026",
+  "datosGob": "https://datos.gob.es/es/catalogo/e05250001-imposicion-local-tipos-de-gravamen-indices-y-coeficientes"
+ },
+ "catalonia": {
+  "urban": 0.7308,
+  "car8to12": 54.46,
+  "count": 916
+ },
+ "provinces": {
+  "17": {
+   "name": "Girona",
+   "urban": 0.7487,
+   "car8to12": 55.64,
+   "count": 213
+  },
+  "25": {
+   "name": "Lleida",
+   "urban": 0.6597,
+   "car8to12": 45.86,
+   "count": 223
+  },
+  "43": {
+   "name": "Tarragona",
+   "urban": 0.7558,
+   "car8to12": 51.87,
+   "count": 177
+  },
+  "08": {
+   "name": "Barcelona",
+   "urban": 0.756,
+   "car8to12": 61.46,
+   "count": 303
+  }
+ },
+ "comarques": {
+  "Barcelonès": {
+   "urban": 0.7048,
+   "car8to12": 68.16,
+   "count": 5
+  },
+  "Vallès Occidental": {
+   "urban": 0.7089,
+   "car8to12": 65.73,
+   "count": 21
+  },
+  "Segrià": {
+   "urban": 0.6867,
+   "car8to12": 48.89,
+   "count": 37
+  },
+  "Tarragonès": {
+   "urban": 0.8091,
+   "car8to12": 56.29,
+   "count": 22
+  },
+  "Maresme": {
+   "urban": 0.8051,
+   "car8to12": 66.71,
+   "count": 27
+  },
+  "Baix Camp": {
+   "urban": 0.7686,
+   "car8to12": 56.28,
+   "count": 26
+  },
+  "Gironès": {
+   "urban": 0.7398,
+   "car8to12": 59.65,
+   "count": 27
+  },
+  "Baix Llobregat": {
+   "urban": 0.7328,
+   "car8to12": 66.54,
+   "count": 30
+  },
+  "Bages": {
+   "urban": 0.7398,
+   "car8to12": 61.49,
+   "count": 25
+  },
+  "Garraf": {
+   "urban": 0.8717,
+   "car8to12": 66.66,
+   "count": 5
+  },
+  "Vallès Oriental": {
+   "urban": 0.7785,
+   "car8to12": 64.71,
+   "count": 33
+  },
+  "Osona": {
+   "urban": 0.7759,
+   "car8to12": 60.62,
+   "count": 41
+  },
+  "Alt Empordà": {
+   "urban": 0.7316,
+   "car8to12": 52.86,
+   "count": 62
+  },
+  "Selva": {
+   "urban": 0.8841,
+   "car8to12": 61.72,
+   "count": 25
+  },
+  "Alt Penedès": {
+   "urban": 0.7481,
+   "car8to12": 61.72,
+   "count": 27
+  },
+  "Anoia": {
+   "urban": 0.7481,
+   "car8to12": 59.73,
+   "count": 29
+  },
+  "Baix Penedès": {
+   "urban": 0.8466,
+   "car8to12": 56.85,
+   "count": 14
+  },
+  "Garrotxa": {
+   "urban": 0.6988,
+   "car8to12": 57.58,
+   "count": 21
+  },
+  "Baix Ebre": {
+   "urban": 0.9089,
+   "car8to12": 53.41,
+   "count": 14
+  }
+ },
+ "towns": [
+  {
+   "slug": "barcelona",
+   "ine": "08019",
+   "name": "Barcelona",
+   "hacName": "Barcelona",
+   "comarca": "Barcelonès",
+   "province": "08",
+   "population": 1731649,
+   "ibi": {
+    "urban": 0.66,
+    "rustic": 0.66,
+    "bice": 1.18,
+    "revisionYear": 2018
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 0.95
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.53,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.53,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "l-hospitalet-de-llobregat",
+   "ine": "08101",
+   "name": "l'Hospitalet de Llobregat",
+   "hacName": "Hospitalet de Llobregat (L')",
+   "comarca": "Barcelonès",
+   "province": "08",
+   "population": 289510,
+   "ibi": {
+    "urban": 0.846,
+    "rustic": 0.43,
+    "bice": 1.0694,
+    "revisionYear": 2000
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 1.9
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "terrassa",
+   "ine": "08279",
+   "name": "Terrassa",
+   "hacName": "Terrassa",
+   "comarca": "Vallès Occidental",
+   "province": "08",
+   "population": 233270,
+   "ibi": {
+    "urban": 0.7686,
+    "rustic": 1.01,
+    "bice": 1.3,
+    "revisionYear": 2018
+   },
+   "iae": {
+    "max": 3.77,
+    "min": 2.21
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     148.9,
+     211.6,
+     264.65
+    ],
+    "trucks": [
+     78.15,
+     154.1,
+     219,
+     273.95
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 7.8,
+    "motorcycles": [
+     7.8,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "badalona",
+   "ine": "08015",
+   "name": "Badalona",
+   "hacName": "Badalona",
+   "comarca": "Barcelonès",
+   "province": "08",
+   "population": 231542,
+   "ibi": {
+    "urban": 0.811,
+    "rustic": 0.864,
+    "bice": 1.3,
+    "revisionYear": 1998
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 3.5
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "sabadell",
+   "ine": "08187",
+   "name": "Sabadell",
+   "hacName": "Sabadell",
+   "comarca": "Vallès Occidental",
+   "province": "08",
+   "population": 225368,
+   "ibi": {
+    "urban": 0.66,
+    "rustic": 0.87,
+    "bice": 1.3,
+    "revisionYear": 2002
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 2.52
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "lleida",
+   "ine": "25120",
+   "name": "Lleida",
+   "hacName": "Lleida",
+   "comarca": "Segrià",
+   "province": "25",
+   "population": 146266,
+   "ibi": {
+    "urban": 0.928,
+    "rustic": 0.84,
+    "bice": 1.3,
+    "revisionYear": 2006
+   },
+   "iae": {
+    "max": 3.65,
+    "min": 1.93
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.15,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.27,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.53,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.53,
+     166.6
+    ],
+    "mopeds": 8.83,
+    "motorcycles": [
+     8.83,
+     15.14,
+     30.29,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 3.28
+  },
+  {
+   "slug": "tarragona",
+   "ine": "43148",
+   "name": "Tarragona",
+   "hacName": "Tarragona",
+   "comarca": "Tarragonès",
+   "province": "43",
+   "population": 143649,
+   "ibi": {
+    "urban": 1.023,
+    "rustic": 0.599,
+    "bice": 1.3,
+    "revisionYear": 2001
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 1
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 7.12,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "mataro",
+   "ine": "08121",
+   "name": "Mataró",
+   "hacName": "Mataró",
+   "comarca": "Maresme",
+   "province": "08",
+   "population": 131683,
+   "ibi": {
+    "urban": 0.6959,
+    "rustic": 0.6334,
+    "bice": 1.3,
+    "revisionYear": 2013
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 1.51
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "santa-coloma-de-gramenet",
+   "ine": "08245",
+   "name": "Santa Coloma de Gramenet",
+   "hacName": "Santa Coloma de Gramenet",
+   "comarca": "Barcelonès",
+   "province": "08",
+   "population": 123981,
+   "ibi": {
+    "urban": 0.609,
+    "rustic": 0.9,
+    "bice": 0.609,
+    "revisionYear": 2013
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 3.31
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.15,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.53,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.53,
+     166.6
+    ],
+    "mopeds": 8.83,
+    "motorcycles": [
+     8.83,
+     15.14,
+     30.29,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "reus",
+   "ine": "43123",
+   "name": "Reus",
+   "hacName": "Reus",
+   "comarca": "Baix Camp",
+   "province": "43",
+   "population": 111601,
+   "ibi": {
+    "urban": 1.2022,
+    "rustic": 1.01,
+    "bice": 1.3,
+    "revisionYear": 2001
+   },
+   "iae": {
+    "max": 3.4,
+    "min": 1
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "girona",
+   "ine": "17079",
+   "name": "Girona",
+   "hacName": "Girona",
+   "comarca": "Gironès",
+   "province": "17",
+   "population": 108666,
+   "ibi": {
+    "urban": 1.041,
+    "rustic": 1.041,
+    "bice": 1.005,
+    "revisionYear": 1990
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 2.44
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     67.24,
+     142.4,
+     178,
+     224
+    ],
+    "buses": [
+     165.68,
+     235.84,
+     294.92
+    ],
+    "trucks": [
+     84.08,
+     165.68,
+     235.84,
+     294.92
+    ],
+    "tractors": [
+     35.32,
+     55.12,
+     165.68
+    ],
+    "trailers": [
+     35.32,
+     55.12,
+     165.68
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.04,
+     30.2,
+     60.24,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "sant-cugat-del-valles",
+   "ine": "08205",
+   "name": "Sant Cugat del Vallès",
+   "hacName": "Sant Cugat del Vallès",
+   "comarca": "Vallès Occidental",
+   "province": "08",
+   "population": 97983,
+   "ibi": {
+    "urban": 0.555,
+    "rustic": 0.9,
+    "bice": 1.3,
+    "revisionYear": 2006
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 1.5
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "cornella-de-llobregat",
+   "ine": "08073",
+   "name": "Cornellà de Llobregat",
+   "hacName": "Cornellà de Llobregat",
+   "comarca": "Baix Llobregat",
+   "province": "08",
+   "population": 92237,
+   "ibi": {
+    "urban": 0.68,
+    "rustic": 0.499,
+    "bice": 0.6,
+    "revisionYear": 2006
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 2.76
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "sant-boi-de-llobregat",
+   "ine": "08200",
+   "name": "Sant Boi de Llobregat",
+   "hacName": "Sant Boi de Llobregat",
+   "comarca": "Baix Llobregat",
+   "province": "08",
+   "population": 85610,
+   "ibi": {
+    "urban": 0.664,
+    "rustic": 0.982,
+    "bice": 1.3,
+    "revisionYear": 2006
+   },
+   "iae": {
+    "max": 3.7,
+    "min": 3.4
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "rubi",
+   "ine": "08184",
+   "name": "Rubí",
+   "hacName": "Rubí",
+   "comarca": "Vallès Occidental",
+   "province": "08",
+   "population": 82823,
+   "ibi": {
+    "urban": 0.758,
+    "rustic": 0.758,
+    "bice": 1.3,
+    "revisionYear": 2001
+   },
+   "iae": {
+    "max": 3.34,
+    "min": 2.1
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "manresa",
+   "ine": "08113",
+   "name": "Manresa",
+   "hacName": "Manresa",
+   "comarca": "Bages",
+   "province": "08",
+   "population": 80974,
+   "ibi": {
+    "urban": 1.03,
+    "rustic": 0.438,
+    "bice": 1.3,
+    "revisionYear": 2008
+   },
+   "iae": {
+    "max": 3.39,
+    "min": 2.83
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "vilanova-i-la-geltru",
+   "ine": "08307",
+   "name": "Vilanova i la Geltrú",
+   "hacName": "Vilanova i la Geltrú",
+   "comarca": "Garraf",
+   "province": "08",
+   "population": 71641,
+   "ibi": {
+    "urban": 0.909,
+    "rustic": 0.965,
+    "bice": 1.3,
+    "revisionYear": 2019
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 3.5
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "castelldefels",
+   "ine": "08056",
+   "name": "Castelldefels",
+   "hacName": "Castelldefels",
+   "comarca": "Baix Llobregat",
+   "province": "08",
+   "population": 70057,
+   "ibi": {
+    "urban": 0.435,
+    "rustic": 0.42,
+    "bice": 1.3,
+    "revisionYear": 2006
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 3.4
+   },
+   "ivtm": {
+    "cars": [
+     14.77,
+     65.43,
+     141,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.66,
+    "motorcycles": [
+     8.66,
+     14.84,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 3.8
+  },
+  {
+   "slug": "viladecans",
+   "ine": "08301",
+   "name": "Viladecans",
+   "hacName": "Viladecans",
+   "comarca": "Baix Llobregat",
+   "province": "08",
+   "population": 67587,
+   "ibi": {
+    "urban": 0.6523,
+    "rustic": 1.01,
+    "bice": 1.3,
+    "revisionYear": 2006
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 2.74
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.03,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "el-prat-de-llobregat",
+   "ine": "08169",
+   "name": "el Prat de Llobregat",
+   "hacName": "Prat de Llobregat (El)",
+   "comarca": "Baix Llobregat",
+   "province": "08",
+   "population": 66338,
+   "ibi": {
+    "urban": 0.6199,
+    "rustic": 0.4939,
+    "bice": 1.3,
+    "revisionYear": 1997
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 2.9
+   },
+   "ivtm": {
+    "cars": [
+     25,
+     68,
+     143.5,
+     179,
+     224
+    ],
+    "buses": [
+     166.5,
+     237,
+     296.5
+    ],
+    "trucks": [
+     84.5,
+     166.5,
+     237,
+     296.5
+    ],
+    "tractors": [
+     35,
+     55.5,
+     166.5
+    ],
+    "trailers": [
+     35,
+     55.5,
+     166.5
+    ],
+    "mopeds": 8.5,
+    "motorcycles": [
+     8.5,
+     15,
+     30,
+     60.5,
+     121
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "granollers",
+   "ine": "08096",
+   "name": "Granollers",
+   "hacName": "Granollers",
+   "comarca": "Vallès Oriental",
+   "province": "08",
+   "population": 65341,
+   "ibi": {
+    "urban": 1.016,
+    "rustic": 0.699,
+    "bice": 1.3,
+    "revisionYear": 1998
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 3
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "mollet-del-valles",
+   "ine": "08124",
+   "name": "Mollet del Vallès",
+   "hacName": "Mollet del Vallès",
+   "comarca": "Vallès Oriental",
+   "province": "08",
+   "population": 52990,
+   "ibi": {
+    "urban": 0.898,
+    "rustic": 0.309,
+    "bice": 1.3,
+    "revisionYear": 1996
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 3.5
+   },
+   "ivtm": {
+    "cars": [
+     19.69,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     32.69,
+     51.37,
+     154.11
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "vic",
+   "ine": "08298",
+   "name": "Vic",
+   "hacName": "Vic",
+   "comarca": "Osona",
+   "province": "08",
+   "population": 50796,
+   "ibi": {
+    "urban": 0.728,
+    "rustic": 0.355,
+    "bice": 0.895,
+    "revisionYear": 2005
+   },
+   "iae": {
+    "max": 3.35,
+    "min": 2.32
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "figueres",
+   "ine": "17066",
+   "name": "Figueres",
+   "hacName": "Figueres",
+   "comarca": "Alt Empordà",
+   "province": "17",
+   "population": 49689,
+   "ibi": {
+    "urban": 0.9754,
+    "rustic": 0.8288,
+    "bice": 0.6,
+    "revisionYear": 1990
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 3.2
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     25,
+     40,
+     125
+    ],
+    "trailers": [
+     35.34,
+     55.4,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "gava",
+   "ine": "08089",
+   "name": "Gavà",
+   "hacName": "Gavà",
+   "comarca": "Baix Llobregat",
+   "province": "08",
+   "population": 48243,
+   "ibi": {
+    "urban": 0.735,
+    "rustic": 0.9,
+    "bice": 1.3,
+    "revisionYear": 2001
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 2.7
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "esplugues-de-llobregat",
+   "ine": "08077",
+   "name": "Esplugues de Llobregat",
+   "hacName": "Esplugues de Llobregat",
+   "comarca": "Baix Llobregat",
+   "province": "08",
+   "population": 48221,
+   "ibi": {
+    "urban": 0.70224,
+    "rustic": 1.01,
+    "bice": 0.70224,
+    "revisionYear": 1997
+   },
+   "iae": {
+    "max": 3.39,
+    "min": 2.8
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "sant-feliu-de-llobregat",
+   "ine": "08211",
+   "name": "Sant Feliu de Llobregat",
+   "hacName": "Sant Feliu de Llobregat",
+   "comarca": "Baix Llobregat",
+   "province": "08",
+   "population": 46781,
+   "ibi": {
+    "urban": 0.698,
+    "rustic": 0.888,
+    "bice": 1.024,
+    "revisionYear": 2006
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 3
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "lloret-de-mar",
+   "ine": "17095",
+   "name": "Lloret de Mar",
+   "hacName": "Lloret de Mar",
+   "comarca": "Selva",
+   "province": "17",
+   "population": 43000,
+   "ibi": {
+    "urban": 0.803,
+    "rustic": 0.65,
+    "bice": 0.9,
+    "revisionYear": 1989
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 1
+   },
+   "ivtm": {
+    "cars": [
+     25,
+     67,
+     141,
+     174,
+     218
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "blanes",
+   "ine": "17023",
+   "name": "Blanes",
+   "hacName": "Blanes",
+   "comarca": "Selva",
+   "province": "17",
+   "population": 42699,
+   "ibi": {
+    "urban": 1.23,
+    "rustic": 1,
+    "bice": 0.6,
+    "revisionYear": 1990
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 1.52
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "vilafranca-del-penedes",
+   "ine": "08305",
+   "name": "Vilafranca del Penedès",
+   "hacName": "Vilafranca del Penedès",
+   "comarca": "Alt Penedès",
+   "province": "08",
+   "population": 42607,
+   "ibi": {
+    "urban": 0.907,
+    "rustic": 0.988,
+    "bice": 1.3,
+    "revisionYear": 2000
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 3.08
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "igualada",
+   "ine": "08102",
+   "name": "Igualada",
+   "hacName": "Igualada",
+   "comarca": "Anoia",
+   "province": "08",
+   "population": 42085,
+   "ibi": {
+    "urban": 0.91,
+    "rustic": 0.7,
+    "bice": 0.6,
+    "revisionYear": 2010
+   },
+   "iae": {
+    "max": 3.22,
+    "min": 2.18
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 3.99
+  },
+  {
+   "slug": "el-vendrell",
+   "ine": "43163",
+   "name": "el Vendrell",
+   "hacName": "Vendrell (El)",
+   "comarca": "Baix Penedès",
+   "province": "43",
+   "population": 41133,
+   "ibi": {
+    "urban": 1.16,
+    "rustic": 0.57,
+    "bice": 1.3,
+    "revisionYear": 1997
+   },
+   "iae": {
+    "max": 2.4,
+    "min": 2.11
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.15,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.53,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.53,
+     166.6
+    ],
+    "mopeds": 8.83,
+    "motorcycles": [
+     8.83,
+     15.14,
+     30.29,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "ripollet",
+   "ine": "08180",
+   "name": "Ripollet",
+   "hacName": "Ripollet",
+   "comarca": "Vallès Occidental",
+   "province": "08",
+   "population": 39897,
+   "ibi": {
+    "urban": 0.748,
+    "rustic": 0.558,
+    "bice": 0.558,
+    "revisionYear": 2020
+   },
+   "iae": {
+    "max": 3.76,
+    "min": 2.55
+   },
+   "ivtm": {
+    "cars": [
+     25.1,
+     67.79,
+     143.09,
+     178.23,
+     222.77
+    ],
+    "buses": [
+     165.68,
+     235.97,
+     294.97
+    ],
+    "trucks": [
+     84.09,
+     165.68,
+     235.97,
+     294.97
+    ],
+    "tractors": [
+     35.15,
+     55.23,
+     165.68
+    ],
+    "trailers": [
+     35.15,
+     55.23,
+     165.68
+    ],
+    "mopeds": 8.79,
+    "motorcycles": [
+     8.79,
+     15.06,
+     30.13,
+     60.25,
+     120.49
+    ]
+   },
+   "icio": 3.98
+  },
+  {
+   "slug": "olot",
+   "ine": "17114",
+   "name": "Olot",
+   "hacName": "Olot",
+   "comarca": "Garrotxa",
+   "province": "17",
+   "population": 39519,
+   "ibi": {
+    "urban": 1.0457,
+    "rustic": 0.861,
+    "bice": 0.6,
+    "revisionYear": 2006
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 2.36
+   },
+   "ivtm": {
+    "cars": [
+     25,
+     68,
+     143,
+     179.2,
+     224
+    ],
+    "buses": [
+     166,
+     237,
+     296
+    ],
+    "trucks": [
+     84,
+     166,
+     237,
+     296
+    ],
+    "tractors": [
+     35,
+     55,
+     166
+    ],
+    "trailers": [
+     35,
+     55,
+     166
+    ],
+    "mopeds": 8.7,
+    "motorcycles": [
+     8.7,
+     15,
+     30,
+     60.55,
+     121.15
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "sant-adria-de-besos",
+   "ine": "08194",
+   "name": "Sant Adrià de Besòs",
+   "hacName": "Sant Adrià de Besòs",
+   "comarca": "Barcelonès",
+   "province": "08",
+   "population": 39323,
+   "ibi": {
+    "urban": 0.598,
+    "rustic": 0.4,
+    "bice": 1.3,
+    "revisionYear": 2013
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 2.08
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "montcada-i-reixac",
+   "ine": "08125",
+   "name": "Montcada i Reixac",
+   "hacName": "Montcada i Reixac",
+   "comarca": "Vallès Occidental",
+   "province": "08",
+   "population": 37460,
+   "ibi": {
+    "urban": 0.626,
+    "rustic": 0.9,
+    "bice": 1.3,
+    "revisionYear": 2006
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 3.4
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "cambrils",
+   "ine": "43038",
+   "name": "Cambrils",
+   "hacName": "Cambrils",
+   "comarca": "Baix Camp",
+   "province": "43",
+   "population": 37042,
+   "ibi": {
+    "urban": 0.92,
+    "rustic": 0.67,
+    "bice": 1.3,
+    "revisionYear": 1997
+   },
+   "iae": {
+    "max": 1.42,
+    "min": 1.05
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 3.75
+  },
+  {
+   "slug": "tortosa",
+   "ine": "43155",
+   "name": "Tortosa",
+   "hacName": "Tortosa",
+   "comarca": "Baix Ebre",
+   "province": "43",
+   "population": 35997,
+   "ibi": {
+    "urban": 1.1514,
+    "rustic": 1.1484,
+    "bice": 1.3,
+    "revisionYear": 1999
+   },
+   "iae": {
+    "max": 3.48,
+    "min": 2.09
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 3.42
+  },
+  {
+   "slug": "sant-joan-despi",
+   "ine": "08217",
+   "name": "Sant Joan Despí",
+   "hacName": "Sant Joan Despí",
+   "comarca": "Baix Llobregat",
+   "province": "08",
+   "population": 35926,
+   "ibi": {
+    "urban": 0.509,
+    "rustic": 0.88,
+    "bice": 0.6,
+    "revisionYear": 2006
+   },
+   "iae": {
+    "max": 3.35,
+    "min": 2.8
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "salt",
+   "ine": "17155",
+   "name": "Salt",
+   "hacName": "Salt",
+   "comarca": "Gironès",
+   "province": "17",
+   "population": 34491,
+   "ibi": {
+    "urban": 1.002,
+    "rustic": 0.862,
+    "bice": 1.3,
+    "revisionYear": 1990
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 2.12
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "sant-pere-de-ribes",
+   "ine": "08231",
+   "name": "Sant Pere de Ribes",
+   "hacName": "Sant Pere de Ribes",
+   "comarca": "Garraf",
+   "province": "08",
+   "population": 32705,
+   "ibi": {
+    "urban": 0.778,
+    "rustic": 0.9,
+    "bice": 1.021,
+    "revisionYear": 2000
+   },
+   "iae": {
+    "max": 2.87,
+    "min": 2
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "calafell",
+   "ine": "43037",
+   "name": "Calafell",
+   "hacName": "Calafell",
+   "comarca": "Baix Penedès",
+   "province": "43",
+   "population": 32624,
+   "ibi": {
+    "urban": 1.1,
+    "rustic": 0.45,
+    "bice": 1.3,
+    "revisionYear": 2002
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 3.5
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "sitges",
+   "ine": "08270",
+   "name": "Sitges",
+   "hacName": "Sitges",
+   "comarca": "Garraf",
+   "province": "08",
+   "population": 32609,
+   "ibi": {
+    "urban": 0.53,
+    "rustic": 0.45,
+    "bice": 1.3,
+    "revisionYear": 2013
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 3.7
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "salou",
+   "ine": "43905",
+   "name": "Salou",
+   "hacName": "Salou",
+   "comarca": "Tarragonès",
+   "province": "43",
+   "population": 31491,
+   "ibi": {
+    "urban": 0.882,
+    "rustic": 0.9,
+    "bice": 1.3,
+    "revisionYear": 1995
+   },
+   "iae": {
+    "max": 2.58,
+    "min": 1.29
+   },
+   "ivtm": {
+    "cars": [
+     25.11,
+     67.82,
+     143.16,
+     178.32,
+     222.88
+    ],
+    "buses": [
+     165.77,
+     236.09,
+     295.12
+    ],
+    "trucks": [
+     84.14,
+     165.77,
+     236.09,
+     295.12
+    ],
+    "tractors": [
+     35.16,
+     55.26,
+     165.77
+    ],
+    "trailers": [
+     35.16,
+     55.26,
+     165.77
+    ],
+    "mopeds": 8.8,
+    "motorcycles": [
+     8.8,
+     15.06,
+     30.15,
+     60.28,
+     120.55
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "pineda-de-mar",
+   "ine": "08163",
+   "name": "Pineda de Mar",
+   "hacName": "Pineda de Mar",
+   "comarca": "Maresme",
+   "province": "08",
+   "population": 30108,
+   "ibi": {
+    "urban": 0.84,
+    "rustic": 0.9,
+    "bice": 1.3,
+    "revisionYear": 2005
+   },
+   "iae": {
+    "max": 2.52,
+    "min": 1.22
+   },
+   "ivtm": {
+    "cars": [
+     25.11,
+     67.82,
+     143.16,
+     178.32,
+     222.28
+    ],
+    "buses": [
+     165.77,
+     236.09,
+     295.12
+    ],
+    "trucks": [
+     84.14,
+     165.77,
+     236.09,
+     295.12
+    ],
+    "tractors": [
+     35.16,
+     55.26,
+     165.77
+    ],
+    "trailers": [
+     35.16,
+     55.26,
+     165.77
+    ],
+    "mopeds": 8.8,
+    "motorcycles": [
+     8.8,
+     15.06,
+     30.15,
+     60.28,
+     120.55
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "premia-de-mar",
+   "ine": "08172",
+   "name": "Premià de Mar",
+   "hacName": "Premià de Mar",
+   "comarca": "Maresme",
+   "province": "08",
+   "population": 29431,
+   "ibi": {
+    "urban": 0.976,
+    "rustic": 0.966,
+    "bice": 1.3,
+    "revisionYear": 2013
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 3.3
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "martorell",
+   "ine": "08114",
+   "name": "Martorell",
+   "hacName": "Martorell",
+   "comarca": "Baix Llobregat",
+   "province": "08",
+   "population": 29175,
+   "ibi": {
+    "urban": 0.808,
+    "rustic": 0.9,
+    "bice": 1.3,
+    "revisionYear": 1987
+   },
+   "iae": {
+    "max": 3.75,
+    "min": 3.02
+   },
+   "ivtm": {
+    "cars": [
+     25.21,
+     68.09,
+     143.74,
+     179.04,
+     223.78
+    ],
+    "buses": [
+     166.43,
+     237.04,
+     296.3
+    ],
+    "trucks": [
+     84.48,
+     166.43,
+     237.04,
+     296.3
+    ],
+    "tractors": [
+     35.3,
+     55.48,
+     166.43
+    ],
+    "trailers": [
+     35.3,
+     55.48,
+     166.43
+    ],
+    "mopeds": 8.83,
+    "motorcycles": [
+     8.83,
+     15.12,
+     30.27,
+     60.52,
+     121.04
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "sant-vicenc-dels-horts",
+   "ine": "08263",
+   "name": "Sant Vicenç dels Horts",
+   "hacName": "Sant Vicenç dels Horts",
+   "comarca": "Baix Llobregat",
+   "province": "08",
+   "population": 28746,
+   "ibi": {
+    "urban": 0.487,
+    "rustic": 0.52,
+    "bice": 1.1,
+    "revisionYear": 2006
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 2.82
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "molins-de-rei",
+   "ine": "08123",
+   "name": "Molins de Rei",
+   "hacName": "Molins de Rei",
+   "comarca": "Baix Llobregat",
+   "province": "08",
+   "population": 27300,
+   "ibi": {
+    "urban": 0.65,
+    "rustic": 0.9,
+    "bice": 1.1,
+    "revisionYear": 2006
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 2.79
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 4
+  },
+  {
+   "slug": "sant-andreu-de-la-barca",
+   "ine": "08196",
+   "name": "Sant Andreu de la Barca",
+   "hacName": "Sant Andreu de la Barca",
+   "comarca": "Baix Llobregat",
+   "province": "08",
+   "population": 27094,
+   "ibi": {
+    "urban": 0.883,
+    "rustic": 1.009,
+    "bice": 1.023,
+    "revisionYear": 1996
+   },
+   "iae": {
+    "max": 3.8,
+    "min": 2.96
+   },
+   "ivtm": {
+    "cars": [
+     25.24,
+     68.16,
+     143.88,
+     179.22,
+     224
+    ],
+    "buses": [
+     166.6,
+     237.28,
+     296.6
+    ],
+    "trucks": [
+     84.56,
+     166.6,
+     237.28,
+     296.6
+    ],
+    "tractors": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "trailers": [
+     35.34,
+     55.54,
+     166.6
+    ],
+    "mopeds": 8.84,
+    "motorcycles": [
+     8.84,
+     15.14,
+     30.3,
+     60.58,
+     121.16
+    ]
+   },
+   "icio": 3.97
+  }
+ ]
+}

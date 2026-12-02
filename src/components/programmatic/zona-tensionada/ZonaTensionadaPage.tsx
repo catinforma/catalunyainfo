@@ -17,7 +17,7 @@ import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 import { getMessages } from "@/lib/i18n";
 import { hubCrumb } from "@/lib/programmatic/calculators/hub";
 import { calcPath } from "@/lib/programmatic/calculators/paths";
-import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl, capitalize, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { COMMUNITY_LABEL, GRAN_LABEL, displayName, ztEditions, ztPath, type ZtLocale } from "@/lib/programmatic/zona-tensionada/copy";
 import { DATA, ZT_DATA_PATH, boeUrl, checkerContext, checkerTown, granTable, latestList, listByCommunity, type ListGroup } from "@/lib/programmatic/zona-tensionada/data";
 import { headline, ztFaq, ztMeta } from "@/lib/programmatic/zona-tensionada/page";
@@ -82,7 +82,7 @@ function groupTitle(g: ListGroup, locale: ZtLocale): string {
       ca: `${n} municipis declarats per la Generalitat el ${d(DATA.pending.date)} (${act}); pendents de la llista del BOE`,
       en: `${n} towns declared by the Generalitat on ${d(DATA.pending.date)} (${act}); awaiting the BOE list`,
     });
-  const span = L(locale, { es: `desde el ${d(g.decl.from!)} hasta el ${d(g.decl.until!)}`, ca: `del ${d(g.decl.from!)} al ${d(g.decl.until!)}`, en: `from ${d(g.decl.from!)} to ${d(g.decl.until!)}` });
+  const span = L(locale, { es: `desde el ${d(g.decl.from!)} hasta el ${d(g.decl.until!)}`, ca: `${caDel(d(g.decl.from!))} ${caAl(d(g.decl.until!))}`, en: `from ${d(g.decl.from!)} to ${d(g.decl.until!)}` });
   if (g.part === "extended")
     return L(locale, {
       es: `${n} municipios ${span}, prorrogados por la Generalitat (${DATA.extension.number}); nueva fecha final pendiente del BOE`,
@@ -118,7 +118,7 @@ export function ZonaTensionadaRoute({ locale }: { locale: ZtLocale }) {
   });
   const fresh = L(locale, {
     es: `Datos revisados el ${d(RULES_AS_OF)}: las ${DATA.boeIds.length} listas trimestrales del Ministerio en el BOE (la última, ${latest.boe}, del ${d(latest.published)}), la página de zonas del Ministerio y el DOGC del ${d(DATA.extension.published)}; normas en los textos consolidados del BOE.`,
-    ca: `Dades revisades ${caEl(d(RULES_AS_OF))}: les ${DATA.boeIds.length} llistes trimestrals del Ministeri al BOE (l'última, ${latest.boe}, del ${d(latest.published)}), la pàgina de zones del Ministeri i el DOGC del ${d(DATA.extension.published)}; normes als textos consolidats del BOE.`,
+    ca: `Dades revisades ${caEl(d(RULES_AS_OF))}: les ${DATA.boeIds.length} llistes trimestrals del Ministeri al BOE (l'última, ${latest.boe}, ${caDel(d(latest.published))}), la pàgina de zones del Ministeri i el DOGC ${caDel(d(DATA.extension.published))}; normes als textos consolidats del BOE.`,
     en: `Data checked on ${d(RULES_AS_OF)}: the Ministry's ${DATA.boeIds.length} quarterly lists in the BOE (the latest, ${latest.boe}, of ${d(latest.published)}), the Ministry's page of zones and the DOGC of ${d(DATA.extension.published)}; rules from the BOE's consolidated texts.`,
   });
   const disclaimer = L(locale, {
@@ -161,7 +161,7 @@ export function ZonaTensionadaRoute({ locale }: { locale: ZtLocale }) {
       "Si es lloga per habitacions, la suma de les rendes respecta els mateixos límits:",
       "Quan acaba la pròrroga obligatòria (5 anys, o 7 si el propietari és una persona jurídica, com una empresa) o la tàcita, pots demanar una pròrroga extraordinària:",
       "A més, el propietari o la immobiliària t'han d'informar abans de signar:",
-      `L'actualització anual d'un contracte ja signat és una altra regla i val a tot Espanya, sigui o no zona tensionada. Del ${d(UPDATE_RULE.from)} al ${d(UPDATE_RULE.until)} (Reial decret llei 29/2026, disposició final sisena), si la renda supera l'índex de referència no puja, i si no, sense un nou pacte, puja com a molt un 2 %:`,
+      `L'actualització anual d'un contracte ja signat és una altra regla i val a tot Espanya, sigui o no zona tensionada. ${capitalize(caDel(d(UPDATE_RULE.from)))} ${caAl(d(UPDATE_RULE.until))} (Reial decret llei 29/2026, disposició final sisena), si la renda supera l'índex de referència no puja, i si no, sense un nou pacte, puja com a molt un 2 %:`,
     ],
     en: [
       "The limits apply to housing leases signed while the zone is in force. The first applies to any landlord: the starting rent of a new lease is capped (official text in Spanish).",

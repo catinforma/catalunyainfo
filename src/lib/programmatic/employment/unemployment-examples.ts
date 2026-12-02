@@ -1,7 +1,7 @@
 import type { CalcLocale } from "@/lib/programmatic/calculators/paths";
 
 import { money, num, pct } from "./paths";
-import { BENEFIT_MONTH_DAYS, BENEFIT_SS_RATE, DURATION_SCALE, FIRST_PERIOD_DAYS, MIN_CONTRIBUTED_DAYS, RATE_AFTER, RATE_FIRST } from "./rules";
+import { BENEFIT_MONTH_DAYS, DURATION_SCALE, FIRST_PERIOD_DAYS, MIN_CONTRIBUTED_DAYS, RATE_FIRST } from "./rules";
 import { benefitDays, benefitLimits, unemploymentBenefit } from "./unemployment";
 
 /**
@@ -82,8 +82,6 @@ export function exampleCopy(locale: CalcLocale): ExampleCopy {
   const n = (x: number) => num(x, locale, 0);
   const P = (x: number) => pct(x, locale);
   const first = P(RATE_FIRST);
-  const after = P(RATE_AFTER);
-  const ss = P(BENEFIT_SS_RATE);
   const dailyDays = FIRST_PERIOD_DAYS;
   const monthsOf = (x: number) => num(x, locale, 0);
   if (locale === "es") {

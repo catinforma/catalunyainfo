@@ -1,4 +1,4 @@
-import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caDel, caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { CITIES as ZA_CITIES } from "@/lib/programmatic/zona-azul/data";
 import { BARCELONA_GUIDE, zaCityPath, zaHubPath } from "@/lib/programmatic/zona-azul/paths";
 
@@ -446,7 +446,7 @@ export function dgtSentence(input: { locale: ZbeLocale; name: string; builtOn: s
   return pick(
     locale,
     `El fichero DATEX II de la DGT (copia del ${copyDay}) registra esta zona como «${name}»: ${parts.join(", ")}.`,
-    `El fitxer DATEX II de la DGT (còpia del ${copyDay}) registra aquesta zona com a «${name}»: ${parts.join(", ")}.`,
+    `El fitxer DATEX II de la DGT (còpia ${caDel(copyDay)}) registra aquesta zona com a «${name}»: ${parts.join(", ")}.`,
     `The DGT's DATEX II file (copy of ${copyDay}) records this zone as "${name}": ${parts.join(", ")}.`,
   );
 }
@@ -505,7 +505,7 @@ export function hubCopy(locale: ZbeLocale, counts: { cities: number; zones: numb
     lead: pick(
       locale,
       `Qué etiqueta de la DGT puede entrar en cada zona de bajas emisiones, qué días y a qué horas. Cada regla está leída en la web oficial de la ciudad, con su fecha de comprobación; el directorio de la DGT (copia del ${copyDay}) lista ${counts.zones} zonas en ${counts.files} ficheros municipales.`,
-      `Quina etiqueta de la DGT pot entrar a cada zona de baixes emissions, quins dies i a quines hores. Cada regla està llegida al web oficial de la ciutat, amb la data de comprovació; el directori de la DGT (còpia del ${copyDay}) llista ${counts.zones} zones en ${counts.files} fitxers municipals.`,
+      `Quina etiqueta de la DGT pot entrar a cada zona de baixes emissions, quins dies i a quines hores. Cada regla està llegida al web oficial de la ciutat, amb la data de comprovació; el directori de la DGT (còpia ${caDel(copyDay)}) llista ${counts.zones} zones en ${counts.files} fitxers municipals.`,
       `Which DGT label may drive into each low-emission zone, on which days and at what hours. Every rule was read on the city's official website and carries the date it was checked; the DGT directory (copy of ${copyDay}) lists ${counts.zones} zones in ${counts.files} municipal files.`,
     ),
     tableTitle: pick(locale, "Ciudades con la regla comprobada", "Ciutats amb la regla comprovada", "Cities with a verified rule"),

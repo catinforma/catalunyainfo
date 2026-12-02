@@ -11,7 +11,7 @@ import { SUN_SOURCES, SUN_VERIFIED, daylightText, sunMonth } from "./climate-mon
 import { ANNOUNCED_2027 } from "./reis";
 import { OPENING_2027 } from "./shops";
 import { B2_PATHS, b2Related, b2link, b2href, callout, faq, keyFacts, lead, list, table, verifiedLine, type B2Article, type B2Source } from "./shared";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl, capitalize } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Barcelona in January and February 2027" (25 Nov 2026), ticket O9 of the
@@ -164,7 +164,7 @@ function agendaRows(L: Locale): string[][] {
   };
   return AGENDA.map((a) => {
     const when = a.to
-      ? { ca: `Del ${shortDate(a.from, L)} al ${shortDate(a.to, L)} de 2027`, es: `Del ${shortDate(a.from, L)} al ${shortDate(a.to, L)} de 2027`, en: `${shortDate(a.from, L)} to ${shortDate(a.to, L)} 2027` }[L]
+      ? { ca: `${capitalize(caDel(shortDate(a.from, L)))} ${caAl(shortDate(a.to, L))} de 2027`, es: `Del ${shortDate(a.from, L)} al ${shortDate(a.to, L)} de 2027`, en: `${shortDate(a.from, L)} to ${shortDate(a.to, L)} 2027` }[L]
       : `${ddc(a.from, L)}${at(a.time)}`;
     const url = agendaPageUrl(a.codi);
     return [`[${a.name}](${url})`, a.venue, when, note[a.codi]![L]];
@@ -242,7 +242,7 @@ function copy(L: Locale): Copy {
         { label: "Temps al febrer", value: `Màxima ${h.feb.hi} °C, mínima ${h.feb.lo} °C, ${FEB.rain} mm de pluja` },
         { label: "Llum del dia 15", value: `Gener ${daylightText(0)}; febrer ${daylightText(1)} (IGN)` },
         { label: "Carnaval", value: `${cap(range(carn.from, carn.to, L))}` },
-        { label: "Reis", value: `Cavalcada la tarda del ${dd(W.reisEve, L)}${barcelonaReisNull ? "; hora i recorregut de Barcelona encara no anunciats" : ""}` },
+        { label: "Reis", value: `Cavalcada la tarda ${caDel(dd(W.reisEve, L))}${barcelonaReisNull ? "; hora i recorregut de Barcelona encara no anunciats" : ""}` },
         { label: "Santa Eulàlia", value: `Diada el ${dd(W.santaEulalia, L)}; programa del 2027 no publicat` },
         { label: "Tarifes de transport 2027", value: "No publicades a 25 de novembre del 2026" },
       ],

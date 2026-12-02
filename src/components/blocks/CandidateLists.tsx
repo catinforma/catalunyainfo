@@ -18,6 +18,7 @@ import {
 } from "@/lib/content/candidates/boe";
 import type { Locale } from "@/lib/i18n/config";
 
+import { caDel } from "@/lib/programmatic/holidays/format";
 /**
  * Who is standing for Congress and the Senate in Barcelona, Girona, Lleida and
  * Tarragona, read from the BOE when the page is built.
@@ -149,7 +150,7 @@ const COPY: Record<Locale, Copy> = {
       "Algunes d'aquestes correccions ja s'han aplicat a les llistes d'aquí sota (les candidatures que han canviat porten la marca «corregida»); les altres, no: si afecten la teva província, llegeix-les.",
     correctionAppliedMark: "aplicada a les llistes",
     correctionNotAppliedMark: "no aplicada: llegeix-la",
-    correctedMark: (date) => `corregida al BOE del ${date}`,
+    correctedMark: (date) => `corregida al BOE ${caDel(date)}`,
     correctionTouches: (provinces) => `afecta ${provinces}`,
     correctionNoCatalan: "no afecta cap junta electoral catalana",
     correctionUnread: "no l'hem pogut llegir",

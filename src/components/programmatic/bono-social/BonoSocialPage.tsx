@@ -37,7 +37,7 @@ import { butanePath } from "@/lib/programmatic/butane/paths";
 import { ipremPath } from "@/lib/programmatic/iprem/copy";
 import { IPREM_14, IPREM_MONTHLY, IPREM_YEAR } from "@/lib/programmatic/iprem/rules";
 import { hubCrumb } from "@/lib/programmatic/calculators/hub";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caAl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { pvpcPath } from "@/lib/programmatic/pvpc/paths";
 import { absoluteUrl } from "@/lib/site";
 import { ORGANIZATION_ID, breadcrumbSchema, graph } from "@/lib/seo/jsonld";
@@ -124,7 +124,7 @@ export function BonoSocialRoute({ locale }: { locale: BsLocale }) {
 
   const lead = L(locale, {
     es: `El bono social eléctrico descuenta en 2026 el ${R(h.v2026)} de la factura de la luz a los consumidores vulnerables y el ${R(h.s2026)} a los vulnerables severos, hasta el ${end}; desde el 1 de enero de 2027, si no se prorroga, vuelve al ${R(h.vPerm)} y al ${R(h.sPerm)}. Solo se aplica con la tarifa regulada (PVPC) contratada con una comercializadora de referencia. Una persona sola tiene derecho con ingresos de hasta ${M(h.alone.vulnerable)} al año; cada adulto más suma ${M(h.perAdult)} y cada menor ${M(h.perMinor)}. La familia numerosa, la pensión mínima y el ingreso mínimo vital también dan derecho.`,
-    ca: `El bo social elèctric descompta el 2026 el ${R(h.v2026)} de la factura de la llum als consumidors vulnerables i el ${R(h.s2026)} als vulnerables severs, fins al ${end}; des de l'1 de gener de 2027, si no es prorroga, torna al ${R(h.vPerm)} i al ${R(h.sPerm)}. Només s'aplica amb la tarifa regulada (PVPC) contractada amb una comercialitzadora de referència. Una persona sola hi té dret amb ingressos de fins a ${M(h.alone.vulnerable)} l'any; cada adult més hi suma ${M(h.perAdult)} i cada menor ${M(h.perMinor)}. La família nombrosa, la pensió mínima i l'ingrés mínim vital també hi donen dret.`,
+    ca: `El bo social elèctric descompta el 2026 el ${R(h.v2026)} de la factura de la llum als consumidors vulnerables i el ${R(h.s2026)} als vulnerables severs, fins ${caAl(end)}; des de l'1 de gener de 2027, si no es prorroga, torna al ${R(h.vPerm)} i al ${R(h.sPerm)}. Només s'aplica amb la tarifa regulada (PVPC) contractada amb una comercialitzadora de referència. Una persona sola hi té dret amb ingressos de fins a ${M(h.alone.vulnerable)} l'any; cada adult més hi suma ${M(h.perAdult)} i cada menor ${M(h.perMinor)}. La família nombrosa, la pensió mínima i l'ingrés mínim vital també hi donen dret.`,
     en: `In 2026 Spain's bono social takes ${R(h.v2026)} off the electricity bill of vulnerable consumers and ${R(h.s2026)} off that of severely vulnerable ones, until ${end}; from 1 January 2027, unless extended, it goes back to ${R(h.vPerm)} and ${R(h.sPerm)}. It only applies on the regulated tariff (PVPC) with a reference supplier. One person alone qualifies with an income of up to ${M(h.alone.vulnerable)} a year; each further adult adds ${M(h.perAdult)} and each minor ${M(h.perMinor)}. A large-family title, the minimum pension and the minimum living income (IMV) also qualify.`,
   });
   const fresh = L(locale, {
@@ -148,7 +148,7 @@ export function BonoSocialRoute({ locale }: { locale: BsLocale }) {
   /* Discounts ------------------------------------------------------------- */
   const discountCols = L(locale, {
     es: ["Consumidor", `Hasta el ${end}`, "Desde el 1 de enero de 2027, si no se prorroga"],
-    ca: ["Consumidor", `Fins al ${end}`, "Des de l'1 de gener de 2027, si no es prorroga"],
+    ca: ["Consumidor", `Fins ${caAl(end)}`, "Des de l'1 de gener de 2027, si no es prorroga"],
     en: ["Consumer", `Until ${end}`, "From 1 January 2027, unless extended"],
   });
   const noBill = L(locale, { es: "No paga la factura", ca: "No paga la factura", en: "Pays nothing" });
@@ -291,14 +291,14 @@ export function BonoSocialRoute({ locale }: { locale: BsLocale }) {
   /* Cut-offs ---------------------------------------------------------------- */
   const cutoffText = L(locale, {
     es: `Hasta el ${dmy(NO_CUTOFF_UNTIL)} no se puede cortar la luz, el gas natural ni el agua a los consumidores vulnerables, vulnerables severos o en riesgo de exclusión social: el Real Decreto-ley 7/2026 prorroga para todo 2026 la garantía del Real Decreto-ley 8/2021. Para el gas y el agua basta enseñar la última factura de la luz con el bono social.`,
-    ca: `Fins al ${dmy(NO_CUTOFF_UNTIL)} no es pot tallar la llum, el gas natural ni l'aigua als consumidors vulnerables, vulnerables severs o en risc d'exclusió social: el Reial decret llei 7/2026 prorroga per a tot el 2026 la garantia del Reial decret llei 8/2021. Per al gas i l'aigua n'hi ha prou d'ensenyar l'última factura de la llum amb el bo social.`,
+    ca: `Fins ${caAl(dmy(NO_CUTOFF_UNTIL))} no es pot tallar la llum, el gas natural ni l'aigua als consumidors vulnerables, vulnerables severs o en risc d'exclusió social: el Reial decret llei 7/2026 prorroga per a tot el 2026 la garantia del Reial decret llei 8/2021. Per al gas i l'aigua n'hi ha prou d'ensenyar l'última factura de la llum amb el bo social.`,
     en: `Until ${dmy(NO_CUTOFF_UNTIL)} electricity, natural gas and water cannot be cut off for vulnerable, severely vulnerable or at-risk consumers: Royal Decree-law 7/2026 extends the guarantee of Royal Decree-law 8/2021 for the whole of 2026. For gas and water, the last electricity bill showing the bono social is enough proof.`,
   });
 
   /* Examples -------------------------------------------------------------- */
   const exCols = L(locale, {
     es: ["Caso", "Resultado", `Descuento hasta el ${end}`, "Límite de ingresos del hogar", "kWh al año con descuento"],
-    ca: ["Cas", "Resultat", `Descompte fins al ${end}`, "Límit d'ingressos de la llar", "kWh l'any amb descompte"],
+    ca: ["Cas", "Resultat", `Descompte fins ${caAl(end)}`, "Límit d'ingressos de la llar", "kWh l'any amb descompte"],
     en: ["Case", "Result", `Discount until ${end}`, "Household income limit", "kWh a year with the discount"],
   });
 

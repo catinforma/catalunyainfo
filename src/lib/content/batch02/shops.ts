@@ -25,6 +25,7 @@ import {
 } from "./shared";
 import { phased } from "./election-after";
 import { CHRISTMAS_SHOPS_CHECKED, compactDays, windowDaysFromDiff, type ChristmasSourceKey } from "./shops-christmas";
+import { BADALONA_2027 } from "./shops-council-calendars";
 import { notIn } from "./shops-sundays";
 import { SELECTOR_TITLE, TOWNS_NOV_DEC, closedOn, extraOn } from "./shops-towns-nov-dec";
 
@@ -163,6 +164,8 @@ const SOURCES: B2Source[] = [
   { name: "Calendari de festius (festes locals 2026 i 2027)", url: "https://ajuntament.barcelona.cat/calendarifestius/ca/", publisher: "Ajuntament de Barcelona" },
   { name: "Horaris comercials 2026", url: "https://ajuntament.barcelona.cat/comerc/sites/default/files/2026-01/Horaris%20Comercial%202026.pdf", publisher: "Ajuntament de Barcelona" },
   { name: "Rebaixes", url: "https://consum.gencat.cat/ca/els-meus-drets/rebaixes/", publisher: "Agència Catalana del Consum" },
+  // 2 Dec 2026 (worker 27B): Badalona's own 2027 days, read that day (BADALONA_2027).
+  { name: "Calendari d'obertura d'establiments comercials en diumenges i festius (2026 i 2027)", url: BADALONA_2027.url, publisher: "Ajuntament de Badalona" },
   { name: "Resolución de 17 de octubre de 2025, relación de fiestas laborales para el año 2026 (26 de diciembre: Cataluña e Illes Balears)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667", publisher: "BOE" },
 ];
 
@@ -603,6 +606,47 @@ type T = {
   faq: { question: string; answer: string }[];
 };
 
+/**
+ * 2 Dec 2026 (worker 27B, docs/SEO_EXPERIMENTS.md; body only): Badalona's
+ * council page already prints its own two 2027 days (BADALONA_2027,
+ * shops-council-calendars.ts, read that day); the DOGC list of every town's
+ * days is still not out (summaries to núm. 9807, MUNICIPAL_2027_CHECK). The
+ * press note's day names ("Rebaixes d'hivern", "Black Friday") stay on the
+ * winter sales guide: this page does not tie the sales or that promotion to a
+ * date (tests/batch02.test.ts).
+ */
+export const MUNICIPAL_2027_CHECK = { date: "2026-12-02", dogcIssue: 9807, rereadBy: "2026-12-09" } as const;
+
+const BDN_QUOTE = BADALONA_2027.quotes[1];
+
+const NEXT_2027_EXTRA: Record<Locale, string[]> = {
+  ca: [
+    `Badalona ja ha anunciat al seu web els seus dos dies del 2027, abans que surti la llista del DOGC: «${BDN_QUOTE}» (Ajuntament de Badalona, consultat el 2 de desembre de 2026). Tots dos són diumenge. Barcelona encara no ha publicat els seus.`,
+  ],
+  es: [
+    `Badalona ya ha anunciado en su web sus dos días de 2027, antes de que salga la lista del DOGC: «${BDN_QUOTE}» (los domingos 10 de enero y 16 de mayo; Ayuntamiento de Badalona, consultado el 2 de diciembre de 2026). Barcelona aún no ha publicado los suyos.`,
+  ],
+  en: [
+    `Badalona has already announced its own two days for 2027 on its website, before the DOGC list is out: «${BDN_QUOTE}» (Sundays 10 January and 16 May; Badalona City Council, read on 2 December 2026). Barcelona has not published its days yet.`,
+  ],
+};
+
+/** 2 Dec 2026: "botigues obertes 10 de gener", the default municipal Sunday after Reis, in the searchers' words. */
+const JANUARY_10_FAQ: Record<Locale, { question: string; answer: string }> = {
+  ca: {
+    question: "Obren les botigues el diumenge 10 de gener del 2027?",
+    answer: "Depèn del municipi. El 10 de gener és un dels dos dies que s'apliquen on l'ajuntament no n'ha triat d'altres (Ordre EMT/89/2026, article 5). Badalona ja l'ha anunciat com a dia propi; Barcelona encara no ha publicat els seus dies del 2027, i a 2 de desembre la llista de cada municipi encara no és al DOGC. El primer dia d'obertura de tot Catalunya és el diumenge 3 de gener.",
+  },
+  es: {
+    question: "¿Abren las tiendas el domingo 10 de enero de 2027?",
+    answer: "Depende del municipio. El 10 de enero es uno de los dos días que se aplican donde el ayuntamiento no ha elegido otros (Orden EMT/89/2026, artículo 5). Badalona ya lo ha anunciado como día propio; Barcelona aún no ha publicado sus días de 2027, y a 2 de diciembre la lista de cada municipio aún no está en el DOGC. El primer día de apertura en toda Cataluña es el domingo 3 de enero.",
+  },
+  en: {
+    question: "Are shops open on Sunday 10 January 2027?",
+    answer: "It depends on the town. 10 January is one of the two days that apply where the council has chosen no others (Ordre EMT/89/2026, article 5). Badalona has already announced it as one of its own days; Barcelona has not published its 2027 days, and as of 2 December each town's list is not in the DOGC yet. The first opening day across Catalonia is Sunday 3 January.",
+  },
+};
+
 const COPY: Record<Locale, T> = {
   ca: {
     lead: shopsLead("ca", "pre"),
@@ -655,8 +699,9 @@ const COPY: Record<Locale, T> = {
     nextNote: "Ordre EMT/89/2026 (DOGC 28.5.2026). Els dies municipals per defecte s'apliquen on l'ajuntament no n'hagi triat d'altres.",
     next: [
       "El 2027, les botigues poden obrir el 3 de gener, el 27 de juny, l'1 de novembre, el 28 de novembre i el 6, 8, 12 i 19 de desembre (Ordre EMT/89/2026, article 1), més els dos dies de cada municipi: el 10 de gener i el 5 de desembre si l'ajuntament no n'ha triat d'altres (article 5).",
-      "Els vuit dies generals del 2027 ja són oficials. Els dos de cada municipi, i els dies que hagin canviat els ajuntaments, encara no: s'havien de comunicar abans de l'1 de novembre del 2026 i, a 27 de novembre, el DOGC encara no n'ha publicat la llista. L'any passat va sortir el 27 de novembre (Resolució EMT/4342/2025). Barcelona tampoc no ha publicat encara els seus. Si un ajuntament no en va triar cap, s'apliquen el 10 de gener i el 5 de desembre.",
+      "Els vuit dies generals del 2027 ja són oficials. Els dos de cada municipi, i els dies que hagin canviat els ajuntaments, encara no: s'havien de comunicar abans de l'1 de novembre del 2026 i, a 2 de desembre, el DOGC encara no n'ha publicat la llista. L'any passat va sortir el 27 de novembre (Resolució EMT/4342/2025). Barcelona tampoc no ha publicat encara els seus. Si un ajuntament no en va triar cap, s'apliquen el 10 de gener i el 5 de desembre.",
       "Dues novetats de l'ordre del 2027: els ajuntaments han de fixar l'obertura en un festiu quan coincideixin dos o més festius seguits, i les empreses de botigues d'alimentació i compra diària poden canviar fins a tres dates del calendari general. Ni els ajuntaments ni aquestes empreses poden moure l'1 de novembre ni el 6 de desembre. La llista d'empreses i de dates canviades també s'ha de publicar al DOGC, i encara no hi és.",
+      ...NEXT_2027_EXTRA.ca,
     ],
     rulesTitle: "Horaris comercials a Catalunya: les normes",
     rules: [
@@ -667,7 +712,7 @@ const COPY: Record<Locale, T> = {
     calendar: "Per als festius en què no es treballa, consulta el [calendari laboral](/ca/guies/calendari-laboral-catalunya/) i els [festius locals de cada municipi](/ca/guies/festius-locals-catalunya/).",
     bcnTitle: "Botigues obertes en diumenge a Barcelona: els dies del 2026 i la zona turística",
     bcn: [
-      "Barcelona fa servir el 2026 els mateixos deu dies que la llista general (4 i 11 de gener, 15 d'agost, 12 d'octubre, 29 de novembre i 6, 8, 13, 20 i 27 de desembre). A 27 de novembre encara no ha publicat els seus dos dies del 2027, ni a la seva pàgina d'horaris comercials ni al DOGC.",
+      "Barcelona fa servir el 2026 els mateixos deu dies que la llista general (4 i 11 de gener, 15 d'agost, 12 d'octubre, 29 de novembre i 6, 8, 13, 20 i 27 de desembre). A 2 de desembre encara no ha publicat els seus dos dies del 2027, ni a la seva pàgina d'horaris comercials ni al DOGC.",
       "A més, a la **zona turística** (ZGAT), les botigues poden obrir els diumenges i festius **del 15 de maig al 15 de setembre, de 12 a 20 hores**. La zona inclou tots els barris de Ciutat Vella i de l'Eixample, i parts de Sants-Montjuïc, les Corts, Sarrià-Sant Gervasi, Gràcia, Horta-Guinardó i Sant Martí (Poblenou, Vila Olímpica i Diagonal Mar). Aquesta excepció no s'aplica entre el 16 de setembre i el 14 de maig: al novembre i al desembre, a la zona turística valen els mateixos dies que a la resta de la ciutat. La zona correspon a les àrees 1 i 2 del Pla especial urbanístic d'allotjaments turístics (PEUAT) i la va aprovar la Direcció General de Comerç de la Generalitat el 29 d'abril de 2022; el mapa i el perímetre districte per districte són a [la pàgina d'horaris comercials de l'Ajuntament](https://ajuntament.barcelona.cat/comerc/ca/el-comerc-barcelona/horaris-comercials).",
       `Què obre a la ciutat cada festiu del desembre, amb els museus i el metro, i l'agenda del mes són a ${b2link("barcelonaDecember", "ca", "què fer a Barcelona al desembre")}.`,
     ],
@@ -687,6 +732,7 @@ const COPY: Record<Locale, T> = {
       { question: "Obren les botigues el 24 i el 31 de desembre?", answer: "Sí, amb l'horari de cada botiga: el 24 i el 31 de desembre són dies laborables a Catalunya, no festius. Les botigues amb horari general no poden obrir entre les 21.00 i les 6.00, ni aquests dies ni cap altre de l'octubre al maig." },
       { question: "Obren les botigues el dia de Nadal o Sant Esteve?", answer: "Les botigues amb horari general, no: el 25 i el 26 de desembre són dies de tancament, igual que l'1 i el 6 de gener del 2027. Els establiments exclosos de l'horari general (fleques, conveniència, farmàcies...) sí que poden obrir." },
       { question: "Quins festius obren les botigues el 2027?", answer: "El primer dia general és el diumenge 3 de gener. Els vuit dies generals són el 3 de gener, el 27 de juny, l'1 i el 28 de novembre i el 6, el 8, el 12 i el 19 de desembre. Cada municipi n'hi afegeix dos; si no en va triar cap, el 10 de gener i el 5 de desembre. La llista de cada municipi encara no és al DOGC (l'any passat va sortir el 27 de novembre)." },
+      JANUARY_10_FAQ.ca,
       { question: "Quins supermercats obren els diumenges i festius a Catalunya?", answer: "Els de fins a 300 m² de superfície de venda dedicats sobretot a l'alimentació de compra diària, i els de petites i mitjanes empreses de fins a 300 m², poden obrir qualsevol diumenge o festiu (article 37 de la llei de comerç). Els altres, només els dies d'obertura autoritzats del seu municipi." },
       { question: "Obren els centres comercials els diumenges de desembre?", answer: "Hi poden obrir els mateixos dies que la resta de botigues del municipi: a Barcelona i a la majoria de municipis, els diumenges 6, 13, 20 i 27 de desembre i el dimarts 8." },
       { question: "Quan comencen les rebaixes de gener?", answer: "No hi ha una data obligatòria: cada botiga decideix i ha d'indicar l'inici i el final. La Generalitat només en publica unes dates recomanades." },
@@ -743,8 +789,9 @@ const COPY: Record<Locale, T> = {
     nextNote: "Orden EMT/89/2026 (DOGC 28.5.2026). Los días municipales por defecto se aplican donde el ayuntamiento no haya elegido otros.",
     next: [
       "En 2027, las tiendas pueden abrir el 3 de enero, el 27 de junio, el 1 de noviembre, el 28 de noviembre y el 6, 8, 12 y 19 de diciembre (Orden EMT/89/2026, artículo 1), más los dos días de cada municipio: el 10 de enero y el 5 de diciembre si el ayuntamiento no ha elegido otros (artículo 5).",
-      "Los ocho días generales de 2027 ya son oficiales. Los dos de cada municipio, y los días que hayan cambiado los ayuntamientos, todavía no: debían comunicarse antes del 1 de noviembre de 2026 y, a 27 de noviembre, el DOGC aún no ha publicado la lista. El año pasado salió el 27 de noviembre (Resolución EMT/4342/2025). Barcelona tampoco ha publicado todavía los suyos. Si un ayuntamiento no eligió ninguno, se aplican el 10 de enero y el 5 de diciembre.",
+      "Los ocho días generales de 2027 ya son oficiales. Los dos de cada municipio, y los días que hayan cambiado los ayuntamientos, todavía no: debían comunicarse antes del 1 de noviembre de 2026 y, a 2 de diciembre, el DOGC aún no ha publicado la lista. El año pasado salió el 27 de noviembre (Resolución EMT/4342/2025). Barcelona tampoco ha publicado todavía los suyos. Si un ayuntamiento no eligió ninguno, se aplican el 10 de enero y el 5 de diciembre.",
       "Dos novedades de la orden de 2027: los ayuntamientos deben fijar la apertura en un festivo cuando coincidan dos o más festivos seguidos, y las empresas de tiendas de alimentación y compra diaria pueden cambiar hasta tres fechas del calendario general. Ni los ayuntamientos ni esas empresas pueden mover el 1 de noviembre ni el 6 de diciembre. La lista de empresas y de fechas cambiadas también debe publicarse en el DOGC, y aún no está.",
+      ...NEXT_2027_EXTRA.es,
     ],
     rulesTitle: "Horarios comerciales en Cataluña: las normas",
     rules: [
@@ -755,7 +802,7 @@ const COPY: Record<Locale, T> = {
     calendar: "Para los festivos en que no se trabaja, consulta el [calendario laboral](/es/guias/calendario-laboral-cataluna/) y los [festivos locales de cada municipio](/es/guias/festivos-locales-cataluna/).",
     bcnTitle: "Tiendas abiertas en domingo en Barcelona: los días de 2026 y la zona turística",
     bcn: [
-      "Barcelona usa en 2026 los mismos diez días que la lista general (4 y 11 de enero, 15 de agosto, 12 de octubre, 29 de noviembre y 6, 8, 13, 20 y 27 de diciembre). A 27 de noviembre aún no ha publicado sus dos días de 2027, ni en su página de horarios comerciales ni en el DOGC.",
+      "Barcelona usa en 2026 los mismos diez días que la lista general (4 y 11 de enero, 15 de agosto, 12 de octubre, 29 de noviembre y 6, 8, 13, 20 y 27 de diciembre). A 2 de diciembre aún no ha publicado sus dos días de 2027, ni en su página de horarios comerciales ni en el DOGC.",
       "Además, en la **zona turística** (ZGAT), las tiendas pueden abrir los domingos y festivos **del 15 de mayo al 15 de septiembre, de 12 a 20 horas**. La zona incluye todos los barrios de Ciutat Vella y del Eixample, y partes de Sants-Montjuïc, Les Corts, Sarrià-Sant Gervasi, Gràcia, Horta-Guinardó y Sant Martí (Poblenou, Vila Olímpica y Diagonal Mar). Esta excepción no se aplica entre el 16 de septiembre y el 14 de mayo: en noviembre y diciembre, en la zona turística valen los mismos días que en el resto de la ciudad. La zona corresponde a las áreas 1 y 2 del Plan especial urbanístico de alojamientos turísticos (PEUAT) y la aprobó la Dirección General de Comercio de la Generalitat el 29 de abril de 2022; el mapa y el perímetro distrito por distrito están en [la página de horarios comerciales del Ayuntamiento](https://ajuntament.barcelona.cat/comerc/es/el-comercio-en-barcelona/horarios-comerciales).",
       `Qué abre en la ciudad cada festivo de diciembre, con los museos y el metro, y la agenda del mes están en ${b2link("barcelonaDecember", "es", "qué hacer en Barcelona en diciembre")}.`,
     ],
@@ -774,6 +821,7 @@ const COPY: Record<Locale, T> = {
       { question: "¿Abren las tiendas el 24 y el 31 de diciembre?", answer: "Sí, con el horario de cada tienda: el 24 y el 31 de diciembre son días laborables en Cataluña, no festivos. Las tiendas con horario general no pueden abrir entre las 21.00 y las 6.00, ni esos días ni ningún otro de octubre a mayo." },
       { question: "¿Abren las tiendas el día de Navidad o San Esteban?", answer: "Las tiendas con horario general, no: el 25 y el 26 de diciembre son días de cierre, igual que el 1 y el 6 de enero de 2027. Los establecimientos excluidos del horario general (panaderías, conveniencia, farmacias...) sí pueden abrir." },
       { question: "¿Qué festivos abren las tiendas en 2027?", answer: "El primer día general es el domingo 3 de enero. Los ocho días generales son el 3 de enero, el 27 de junio, el 1 y el 28 de noviembre y el 6, el 8, el 12 y el 19 de diciembre. Cada municipio añade dos; si no eligió ninguno, el 10 de enero y el 5 de diciembre. La lista de cada municipio aún no está en el DOGC (el año pasado salió el 27 de noviembre)." },
+      JANUARY_10_FAQ.es,
       { question: "¿Qué supermercados abren los domingos y festivos en Cataluña?", answer: "Los de hasta 300 m² de superficie de venta dedicados sobre todo a la alimentación de compra diaria, y los de pequeñas y medianas empresas de hasta 300 m², pueden abrir cualquier domingo o festivo (artículo 37 de la ley de comercio). Los demás, solo los días de apertura autorizados de su municipio." },
       { question: "¿Abren los centros comerciales los domingos de diciembre?", answer: "Pueden abrir los mismos días que el resto de tiendas del municipio: en Barcelona y en la mayoría de municipios, los domingos 6, 13, 20 y 27 de diciembre y el martes 8." },
       { question: "¿Cuándo empiezan las rebajas de enero?", answer: "No hay una fecha obligatoria: cada tienda decide y debe indicar el inicio y el final. La Generalitat solo publica unas fechas recomendadas." },
@@ -830,8 +878,9 @@ const COPY: Record<Locale, T> = {
     nextNote: "Ordre EMT/89/2026 (DOGC 28 May 2026). The default municipal days apply where the council has chosen none.",
     next: [
       "In 2027, shops may open on 3 January, 27 June, 1 November, 28 November and 6, 8, 12 and 19 December (Ordre EMT/89/2026, article 1), plus each town's two days: 10 January and 5 December where the council chose none (article 5).",
-      "The eight general days for 2027 are official. Each town's two extra days, and the days councils have swapped, are not out yet: they had to be reported before 1 November 2026 and, as of 27 November, the DOGC has not published the list. Last year it came out on 27 November (Resolució EMT/4342/2025). Barcelona has not published its days either. A council that chose none gets 10 January and 5 December.",
+      "The eight general days for 2027 are official. Each town's two extra days, and the days councils have swapped, are not out yet: they had to be reported before 1 November 2026 and, as of 2 December, the DOGC has not published the list. Last year it came out on 27 November (Resolució EMT/4342/2025). Barcelona has not published its days either. A council that chose none gets 10 January and 5 December.",
       "Two changes in the 2027 order: councils must set an opening day when two or more public holidays fall in a row, and companies running everyday food shops may swap up to three dates of the general calendar. Neither councils nor those companies may move 1 November or 6 December. The list of those companies and their swapped dates must also appear in the DOGC, and it has not yet.",
+      ...NEXT_2027_EXTRA.en,
     ],
     rulesTitle: "Shop opening hours in Catalonia: the rules",
     rules: [
@@ -842,7 +891,7 @@ const COPY: Record<Locale, T> = {
     calendar: "For the days off work, see the [Catalonia public holidays calendar](/en/guides/catalonia-public-holidays/) and the [local holidays in each town](/en/guides/local-holidays-catalonia/).",
     bcnTitle: "Shops open on Sundays in Barcelona: the 2026 days and the tourist zone",
     bcn: [
-      "In 2026 Barcelona uses the same ten days as the general list (4 and 11 January, 15 August, 12 October, 29 November and 6, 8, 13, 20 and 27 December). As of 27 November it has not published its two days for 2027, on its retail hours page or in the DOGC.",
+      "In 2026 Barcelona uses the same ten days as the general list (4 and 11 January, 15 August, 12 October, 29 November and 6, 8, 13, 20 and 27 December). As of 2 December it has not published its two days for 2027, on its retail hours page or in the DOGC.",
       "On top of that, in the **tourist zone** (ZGAT), shops may open on Sundays and holidays **from 15 May to 15 September, 12:00 to 20:00**. The zone covers every neighbourhood of Ciutat Vella and the Eixample, and parts of Sants-Montjuïc, Les Corts, Sarrià-Sant Gervasi, Gràcia, Horta-Guinardó and Sant Martí (Poblenou, Vila Olímpica and Diagonal Mar). The exception does not apply from 16 September to 14 May: in November and December the tourist zone follows the same days as the rest of the city. The zone is areas 1 and 2 of the city's special tourist accommodation plan (PEUAT), approved by the Generalitat's Director General of Commerce on 29 April 2022; the map and the boundary district by district are on [the City Council's trading hours page](https://ajuntament.barcelona.cat/comerc/en/commerce-barcelona/trading-hours).",
       `What's open in the city on each December holiday, museums and the metro included, and the month's events are in ${b2link("barcelonaDecember", "en", "Barcelona in December")}.`,
     ],
@@ -861,6 +910,7 @@ const COPY: Record<Locale, T> = {
       { question: "Are shops open on 24 and 31 December?", answer: "Yes, with each shop's own hours: 24 and 31 December are working days in Catalonia, not public holidays. Shops on the general timetable may not open between 21:00 and 6:00, on those days or any other from October to May." },
       { question: "Are shops open on Christmas Day or 26 December in Catalonia?", answer: "Shops on the general timetable are not: 25 and 26 December are closing days, as are 1 and 6 January 2027. Businesses outside the general timetable (bakeries, convenience stores, pharmacies...) may open." },
       { question: "Which holidays can shops open in 2027?", answer: "The first general day is Sunday 3 January. The eight general days are 3 January, 27 June, 1 and 28 November, and 6, 8, 12 and 19 December. Each town adds two; if it chose none, 10 January and 5 December. Each town's list is not in the DOGC yet (last year it came out on 27 November)." },
+      JANUARY_10_FAQ.en,
       { question: "Which supermarkets are open on Sundays and holidays in Catalonia?", answer: "Those with up to 300 m² of sales floor selling mainly everyday food, and those of up to 300 m² run by small and medium-sized businesses, may open on any Sunday or holiday (article 37 of the retail law). Others only on their town's authorised opening days." },
       { question: "Are shopping centres open on Sundays in December?", answer: "They may open on the same days as every other shop in their town: in Barcelona and most towns, Sundays 6, 13, 20 and 27 December and Tuesday 8 December." },
       { question: "When do the January sales start?", answer: "There is no fixed date: each shop decides and must state when its sale starts and ends. The Generalitat only publishes recommended dates." },

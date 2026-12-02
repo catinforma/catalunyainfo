@@ -180,6 +180,15 @@ function feastName(iso: string, L: IntlLocale): string | null {
   return feast ? (FEAST[feast]?.[L] ?? null) : null;
 }
 
+/** The day's everyday name for link labels ("6 de gener (Reis)", "27 May (Corpus Christi)"), as `dayListName` in day-copy.ts. */
+export function dayListNameIntl(day: SpainDay, L: IntlLocale): string | null {
+  if (day.moved) return null;
+  const feast = feastName(day.date, L);
+  if (feast) return feast;
+  const boe = day.holders.find((h) => h.basis === "boe");
+  return day.national && boe ? (HOLIDAY_NAMES[boe.name]?.title?.[L] ?? null) : null;
+}
+
 /** "el 19 de març de 2027", "l'1 de gener de 2027", "el Dijous Sant de 2027" / "19 March 2027", "Maundy Thursday 2027". */
 export function theDayIntl(iso: string, L: IntlLocale): string {
   const feast = feastName(iso, L);

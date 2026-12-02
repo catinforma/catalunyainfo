@@ -1,4 +1,5 @@
 import { SourceMethod } from "@/components/SourceMethod";
+import { madridDay } from "@/lib/seo/article-dates";
 import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import Link from "next/link";
 
@@ -21,6 +22,7 @@ import { CalculatorNextStep } from "@/components/programmatic/calculators/MoreCa
 import { mdLinks } from "@/components/programmatic/calculators/md-links";
 import { subsidyAmountsLine } from "@/lib/programmatic/calculators/context-links";
 
+import { caAl, caDel } from "@/lib/programmatic/holidays/format";
 /**
  * "Calculadora de indemnización por despido" (es primary, ca, en). Every
  * figure on the page is computed by dismissal.ts from the example below; the
@@ -150,13 +152,13 @@ export function DismissalRoute({ locale }: { locale: CalcLocale }) {
       ],
       howTitle: "Com es calcula, pas a pas",
       how: [
-        `Antiguitat en mesos: del primer dia de feina a l'últim. La llei diu que es prorrategen per mesos els períodes inferiors a un any, i cada fracció de mes compta com un mes sencer. A l'exemple, del ${d(ex.start)} al ${d(ex.end)}: ${months} mesos.`,
+        `Antiguitat en mesos: del primer dia de feina a l'últim. La llei diu que es prorrategen per mesos els períodes inferiors a un any, i cada fracció de mes compta com un mes sencer. A l'exemple, ${caDel(d(ex.start))} ${caAl(d(ex.end))}: ${months} mesos.`,
         `Salari diari: el brut anual amb les pagues extra i tots els complements salarials, entre 365. A l'exemple, ${salary} / 365 = ${m(all.unfair.dailySalary)}.`,
         `Dies d'indemnització: mesos × dies per any / 12. A l'exemple, ${months} × 33 / 12 = ${n(all.unfair.days)} dies (objectiu: ${months} × 20 / 12 = ${n(all.objective.days)} dies).`,
         `Límit: si els dies passen del màxim, es queden al màxim. Import: dies × salari diari = ${m(all.unfair.amount)} (objectiu: ${m(all.objective.amount)}).`,
       ],
       oldTitle: "Si vas començar abans del 12 de febrer de 2012",
-      old: `La reforma laboral del 2012 va baixar la indemnització per acomiadament improcedent de 45 a 33 dies per any, però només per al temps treballat des del 12 de febrer de 2012. El temps anterior es continua pagant a 45 dies per any. Exemple: antiguitat del ${d(OLD_EXAMPLE.start)}, acomiadament el ${d(OLD_EXAMPLE.end)} i 100 € diaris: ${old.tranches[0]!.months} mesos a 45 dies (${n(old.tranches[0]!.days)} dies) més ${old.tranches[1]!.months} mesos a 33 dies (${n(old.tranches[1]!.days)} dies) = ${n(old.days)} dies, ${m(old.amount)}. El límit és de 720 dies, tret que el tram anterior al 2012 ja en doni més: aleshores el límit són aquests dies, sense passar mai de 42 mensualitats.`,
+      old: `La reforma laboral del 2012 va baixar la indemnització per acomiadament improcedent de 45 a 33 dies per any, però només per al temps treballat des del 12 de febrer de 2012. El temps anterior es continua pagant a 45 dies per any. Exemple: antiguitat ${caDel(d(OLD_EXAMPLE.start))}, acomiadament el ${d(OLD_EXAMPLE.end)} i 100 € diaris: ${old.tranches[0]!.months} mesos a 45 dies (${n(old.tranches[0]!.days)} dies) més ${old.tranches[1]!.months} mesos a 33 dies (${n(old.tranches[1]!.days)} dies) = ${n(old.days)} dies, ${m(old.amount)}. El límit és de 720 dies, tret que el tram anterior al 2012 ja en doni més: aleshores el límit són aquests dies, sense passar mai de 42 mensualitats.`,
       notTitle: "Què no inclou",
       not: [
         <>La quitança: els dies de l&apos;últim mes, la part de les pagues extra i les vacances no gaudides es paguen a part. <Link href={settlement}>Calcula la teva quitança</Link>.</>,
@@ -217,7 +219,7 @@ export function DismissalRoute({ locale }: { locale: CalcLocale }) {
 
   return (
     <CalcLayout calcKey="dismissal" locale={locale} meta={DISMISSAL_META[locale]} lead={copy.lead} sources={["etArt56", "etDt11", "etArt53", "etArt49", "irpf", "lgss", "smi2026"]} faq={faqLd}>
-      <DismissalCalculator locale={locale} initial={DISMISSAL_EXAMPLE} />
+      <DismissalCalculator locale={locale} initial={DISMISSAL_EXAMPLE} serverToday={madridDay(new Date())} />
       <SourceMethod spec={calcSourceMethod("dismissal")} locale={locale} />
       <CalculatorNextStep current="dismissal" locale={locale} />
 

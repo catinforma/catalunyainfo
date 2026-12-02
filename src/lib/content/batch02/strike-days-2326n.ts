@@ -15,7 +15,7 @@ import { STRIKES, STRIKES_AS_OF, STRIKE_DAY_PAGES, STRIKE_URLS, isOnDay, type St
 import { SPAIN_OPEN_STRIKES, SPAIN_STRIKES, SPAIN_URLS, STRIKES_SPAIN_AS_OF } from "./strikes-spain-data";
 import type { L, SpainStrike } from "./strikes-spain-model";
 import { fillChecked, spainDays, strikesOn } from "./strikes-spain";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "¿Hay huelga el lunes 23 / el jueves 26 de noviembre?" (19 Nov 2026), two
@@ -305,7 +305,7 @@ const COPY: Record<Locale, Copy> = {
         ],
       },
       strike26n: {
-        lead: (phase, checked) => {
+        lead: (phase) => {
           const what = `huelga en la educación en toda Cataluña, de 0.00 a 24.00 h y cada trabajador durante su jornada, convocada por USTEC·STEs, la CGT, la COS y la Intersindical: los colegios abren, pero están llamados el profesorado, el personal no docente y el de comedor, ocio y transporte escolar. Los servicios mínimos, publicados por la Generalitat el 23 de noviembre, son una persona del equipo directivo y un docente por cada 3 aulas en cada centro, el 50% de la plantilla en educación especial y el 50% del personal de comedor y acogida. Siguen la huelga de médicos del Sindicato Médicos Unidos, con las urgencias garantizadas, y la de Correos en la Comunidad de Madrid; en Madrid, CSIF convoca paros en la enseñanza pública de 9.00 a 11.00 y de 17.00 a 19.00 h. No hay huelga general ni de trenes.`;
           if (phase === "after") return "**El jueves 26 de noviembre de 2026 hubo huelga en la educación en Cataluña,** siguieron la de médicos del Sindicato Médicos Unidos y la de Correos en Madrid, y CSIF convocó paros en la enseñanza pública madrileña. No fue una huelga general. Más abajo, quién convocó cada una.";
           if (phase === "today") return `**Hoy, jueves 26 de noviembre, hay** ${what}`;
@@ -363,7 +363,7 @@ const COPY: Record<Locale, Copy> = {
     },
   },
   ca: {
-    factsTitle: (day) => `Les vagues del ${day}, d'un cop d'ull`,
+    factsTitle: (day) => `Les vagues ${caDel(day)}, d'un cop d'ull`,
     allHeading: (day) => `Totes les vagues convocades el ${day}`,
     allId: "vagues",
     scope: "A qui afecta",
@@ -447,7 +447,7 @@ const COPY: Record<Locale, Copy> = {
         ],
       },
       strike26n: {
-        lead: (phase, checked) => {
+        lead: (phase) => {
           const what = `vaga a l'educació a tot Catalunya, de 0.00 a 24.00 h i cada treballador durant la seva jornada, convocada per USTEC·STEs, la CGT, la COS i La Intersindical: les escoles obren, però hi estan cridats el professorat, el personal no docent i el de menjador, lleure i transport escolar. Els serveis mínims, publicats per la Generalitat el 23 de novembre, són una persona de l'equip directiu i un docent per cada 3 aules a cada centre, el 50% de la plantilla a l'educació especial i el 50% del personal de menjador i d'acollida. Continuen la vaga de metges del Sindicato Médicos Unidos, amb les urgències garantides, i la de Correus a la Comunitat de Madrid; a Madrid, CSIF convoca aturades a l'ensenyament públic de 9.00 a 11.00 i de 17.00 a 19.00 h. No hi ha vaga general ni de trens.`;
           if (phase === "after") return "**El dijous 26 de novembre de 2026 hi va haver vaga a l'educació a Catalunya,** van continuar la de metges del Sindicato Médicos Unidos i la de Correus a Madrid, i CSIF va convocar aturades a l'ensenyament públic madrileny. No va ser una vaga general. Més avall, qui va convocar cadascuna.";
           if (phase === "today") return `**Avui, dijous 26 de novembre, hi ha** ${what}`;
@@ -586,7 +586,7 @@ const COPY: Record<Locale, Copy> = {
         ],
       },
       strike26n: {
-        lead: (phase, checked) => {
+        lead: (phase) => {
           const what = `an education strike across Catalonia, 00:00 to 24:00 and each worker during their own working day, called by USTEC·STEs, CGT, COS and La Intersindical: schools open, but teachers, non-teaching staff and lunchtime, leisure and school-transport staff are called out. The minimum services, which the Generalitat published on 23 November, are one member of the head team and one teacher per 3 classes at each school, 50% of staff at special-needs schools and 50% of lunchtime and before-school care staff. The Sindicato Médicos Unidos doctors' strike goes on, with A&E guaranteed, and so does Correos' strike in the Community of Madrid; in Madrid, CSIF calls stoppages in state schools from 09:00 to 11:00 and 17:00 to 19:00. There is no general strike and no rail strike.`;
           if (phase === "after") return "**On Thursday 26 November 2026 there was an education strike in Catalonia,** the Sindicato Médicos Unidos doctors' strike and Correos' strike in Madrid went on, and CSIF called stoppages in Madrid's state schools. It was not a general strike. Who called each one is below.";
           if (phase === "today") return `**Today, Thursday 26 November, there is** ${what}`;

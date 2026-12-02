@@ -1,11 +1,9 @@
-import { HUB_PATHS } from "../src/lib/content/school-spain/regions.ts";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { bodySchema, bodyToPlainText, wordCount, type Block } from "../src/lib/content/blocks.ts";
-import { B2_PATHS, B2_TITLES } from "../src/lib/content/batch02/shared.ts";
-import { STRIKE_19N_GUIDE, STRIKE_20N_GUIDE, STRIKE_DAYS_VERIFIED, calledOffOnDay, strikeDaysCheckedOn } from "../src/lib/content/batch02/strike-days-1920n.ts";
+import { B2_PATHS } from "../src/lib/content/batch02/shared.ts";
+import { STRIKE_DAYS_VERIFIED, calledOffOnDay, strikeDaysCheckedOn } from "../src/lib/content/batch02/strike-days-1920n.ts";
 import {
   DAY2326_URLS,
   STRIKE_23N_GUIDE,
@@ -22,9 +20,7 @@ import {
   type StrikeDay2326Key,
 } from "../src/lib/content/batch02/strike-days-2326n.ts";
 import { dayDate } from "../src/lib/content/batch02/festive.ts";
-import { buildStrikeGuideBody, guideStrikeId } from "../src/lib/content/batch02/strike-guides.ts";
-import { STRIKES, STRIKES_AS_OF, STRIKES_CALLED_OFF, STRIKES_GUIDE, STRIKE_DAY_PAGES, buildStrikesBody } from "../src/lib/content/batch02/strikes.ts";
-import { STRIKES_SPAIN_GUIDE, buildStrikesSpainBody } from "../src/lib/content/batch02/strikes-spain.ts";
+import { STRIKES, STRIKES_CALLED_OFF, STRIKE_DAY_PAGES } from "../src/lib/content/batch02/strikes.ts";
 import { SPAIN_NOT_HAPPENING, SPAIN_STRIKES } from "../src/lib/content/batch02/strikes-spain-data.ts";
 import { weekdayIndex } from "../src/lib/content/holidays/calendar.ts";
 import { LOCALES, type Locale } from "../src/lib/i18n/config.ts";
@@ -45,9 +41,6 @@ const KEYS: StrikeDay2326Key[] = ["strike23n", "strike26n"];
 const GUIDES = { strike23n: STRIKE_23N_GUIDE, strike26n: STRIKE_26N_GUIDE } as const;
 const json = (blocks: Block[]) => JSON.stringify(blocks);
 const text = (blocks: Block[]) => bodyToPlainText(blocks);
-const externalHrefs = (source: string) => [...source.matchAll(/\]\((https?:[^)]*)\)/g)].map((m) => m[1] ?? "");
-const internalHrefs = (source: string) => [...source.matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1] ?? "");
-const PRESS_HOSTS = /(^|\.)(elpais|elmundo|abc|larazon|lavanguardia|elperiodico|eldiario|20minutos|europapress|rtve|cadenaser|que|cronista|okdiario|democrata|redaccionmedica|infosalus|elsaltodiario|ara|naciodigital|ccma|3cat)\.(es|com|cat)$/;
 const dayOf = (key: StrikeDay2326Key) => Number(STRIKE_DAY_2326[key].slice(-2));
 const iso = (day: number) => `2026-11-${String(day).padStart(2, "0")}`;
 

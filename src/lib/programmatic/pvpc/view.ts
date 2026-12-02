@@ -115,3 +115,16 @@ export function publishedYesterdayAt(view: Pick<PvpcView, "updated" | "todayDate
   if (p.date !== addDays(view.todayDate, -1)) return null;
   return `${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")}`;
 }
+
+/**
+ * The second table a page prints under its own day (1 Dec 2026, PLA-10K bet
+ * 11.1): the today page adds tomorrow's prices once REE has published them
+ * (from ~20:15), and the tomorrow page, while tomorrow is not out, prints
+ * today's, titled as today's. Never another day under a wrong name.
+ */
+export type ExtraDay = { kind: "tomorrow"; day: PvpcDay } | { kind: "todayWhile"; day: PvpcDay };
+
+export function extraDay(view: Pick<PvpcView, "today" | "tomorrow">, which: "today" | "tomorrow"): ExtraDay | null {
+  if (which === "today") return view.today && view.tomorrow ? { kind: "tomorrow", day: view.tomorrow } : null;
+  return !view.tomorrow && view.today ? { kind: "todayWhile", day: view.today } : null;
+}

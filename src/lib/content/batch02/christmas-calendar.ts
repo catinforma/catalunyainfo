@@ -3,6 +3,8 @@ import { addDays, aranSubstitutionFor, holidayOn, isAranOnly, shortDate, weekday
 import { SCHOOL_SOURCE, SCHOOL_YEARS } from "@/lib/content/school/calendar";
 import type { Locale } from "@/lib/i18n/config";
 import { fairsHubPath } from "@/lib/programmatic/christmas-fairs/paths";
+import { grossaCheckPath } from "@/lib/programmatic/grossa-check/paths";
+import { checkPath } from "@/lib/programmatic/lottery-check/paths";
 import { municipalityBySlug } from "@/lib/programmatic/holidays/data";
 
 import { LIGHTS_TOWNS } from "./christmas-lights-towns";
@@ -17,6 +19,7 @@ import { b2link, h2, table } from "./shared";
 import { DEFAULT_DECEMBER_2026, LAW_CLOSING, WORKING_ASKED } from "./shops-christmas";
 import { WINTER_SALES } from "./winter-sales";
 
+import { caAl, caDel } from "@/lib/programmatic/holidays/format";
 /**
  * "Christmas 2026 in Catalonia, day by day" (27 Nov 2026, batch 8M): the
  * dated calendar from 1 December to the end of the school holidays that the
@@ -174,7 +177,7 @@ function entries(locale: Locale, scope: CalendarScope, fairs: CalendarFairs, lig
       from: lights.date,
       to: lights.until,
       text: T(locale, {
-        ca: `**Llums de Nadal.** Barcelona els va encendre el ${day(lights.date, "ca")} i estaran encesos fins al ${day(lights.until!, "ca")}, segons l'Ajuntament.${towns} ${one("ca", "christmasLights")}.`,
+        ca: `**Llums de Nadal.** Barcelona els va encendre el ${day(lights.date, "ca")} i estaran encesos fins ${caAl(day(lights.until!, "ca"))}, segons l'Ajuntament.${towns} ${one("ca", "christmasLights")}.`,
         es: `**Luces de Navidad.** Barcelona las encendió el ${day(lights.date, "es")} y estarán encendidas hasta el ${day(lights.until!, "es")}, según el Ayuntamiento.${towns} ${one("es", "christmasLights")}.`,
         en: `**Christmas lights.** Barcelona's have been on since ${day(lights.date, "en")} and stay on until ${day(lights.until!, "en")}, according to the City Council.${towns} ${one("en", "christmasLights")}.`,
       }),
@@ -283,9 +286,9 @@ function entries(locale: Locale, scope: CalendarScope, fairs: CalendarFairs, lig
   out.push({
     from: NADAL_DRAW_DATE,
     text: T(locale, {
-      ca: `**Sorteig de la Loteria de Nadal**, el Gordo: ${b2link("loteriaNadal", "ca", "Loteria de Nadal 2026")}.`,
-      es: `**Sorteo de la Lotería de Navidad**, el Gordo: ${b2link("loteriaNadal", "es", "Lotería de Navidad 2026")}.`,
-      en: `**Spanish Christmas lottery draw**, El Gordo: ${b2link("loteriaNadal", "en", "Spanish Christmas lottery 2026")}.`,
+      ca: `**Sorteig de la Loteria de Nadal**, el Gordo: ${b2link("loteriaNadal", "ca", "Loteria de Nadal 2026")}. Comprova el dècim: [comprovador de la Loteria de Nadal](${checkPath("ca")}).`,
+      es: `**Sorteo de la Lotería de Navidad**, el Gordo: ${b2link("loteriaNadal", "es", "Lotería de Navidad 2026")}. Comprueba el décimo: [comprobador de la Lotería de Navidad](${checkPath("es")}).`,
+      en: `**Spanish Christmas lottery draw**, El Gordo: ${b2link("loteriaNadal", "en", "Spanish Christmas lottery 2026")}. Check your décimo: [Christmas Lottery checker](${checkPath("en")}).`,
     }),
   });
   out.push({
@@ -298,23 +301,24 @@ function entries(locale: Locale, scope: CalendarScope, fairs: CalendarFairs, lig
     }),
   });
 
-  // 24 December.
+  // 24 December. 2 Dec 2026 (27B): working day, so shops keep their own hours (Ordre EMT/66/2025; shops guide row).
   out.push({
     from: DAYS.christmasEve,
     text: T(locale, {
-      ca: `**Nit de Nadal**: dia feiner, no és festiu. Metro, bus i trens: ${b2link("christmasTransport", "ca", "horaris de transport per Nadal i Cap d'Any")}.`,
-      es: `**Nochebuena**: día laborable, no es festivo. Metro, bus y trenes: ${b2link("christmasTransport", "es", "horarios de transporte en Navidad y Nochevieja")}.`,
-      en: `**Christmas Eve**: a working day, not a holiday. Metro, buses and trains: ${b2link("christmasTransport", "en", "public transport hours at Christmas and New Year")}.`,
+      ca: `**Nit de Nadal**: dia feiner, no és festiu; les botigues poden obrir amb el seu horari habitual. Metro, bus i trens: ${b2link("christmasTransport", "ca", "horaris de transport per Nadal i Cap d'Any")}.`,
+      es: `**Nochebuena**: día laborable, no es festivo; las tiendas pueden abrir con su horario habitual. Metro, bus y trenes: ${b2link("christmasTransport", "es", "horarios de transporte en Navidad y Nochevieja")}.`,
+      en: `**Christmas Eve**: a working day, not a holiday; shops may open with their usual hours. Metro, buses and trains: ${b2link("christmasTransport", "en", "public transport hours at Christmas and New Year")}.`,
     }),
   });
 
-  // 25 December.
+  // 25 December. 2 Dec 2026 (27B): the shops guide answers "what may open on 25-26"; the only shops link besides the
+  // last-Sunday row (different words), none on 26 Dec, 1 or 6 Jan, so the table does not repeat it.
   out.push({
     from: DAYS.christmas,
     text: T(locale, {
-      ca: `**${holidayName(DAYS.christmas, "ca")}**, festiu a tot Catalunya: ${EXEMPT.ca}. Dia a dia: ${one("ca", "holidayToday")}`,
-      es: `**${holidayName(DAYS.christmas, "es")}**, festivo en toda Cataluña: ${EXEMPT.es}. Día a día: ${one("es", "holidayToday")}`,
-      en: `**${holidayName(DAYS.christmas, "en")}**, a holiday across Catalonia: ${EXEMPT.en}. Day by day: ${one("en", "holidayToday")}`,
+      ca: `**${holidayName(DAYS.christmas, "ca")}**, festiu a tot Catalunya: ${EXEMPT.ca}. Quines poden obrir el 25 i el 26: ${b2link("shops", "ca", "botigues obertes per Nadal i Sant Esteve")}. Dia a dia: ${one("ca", "holidayToday")}`,
+      es: `**${holidayName(DAYS.christmas, "es")}**, festivo en toda Cataluña: ${EXEMPT.es}. Cuáles pueden abrir el 25 y el 26: ${b2link("shops", "es", "tiendas abiertas en Navidad y San Esteban")}. Día a día: ${one("es", "holidayToday")}`,
+      en: `**${holidayName(DAYS.christmas, "en")}**, a holiday across Catalonia: ${EXEMPT.en}. Which ones may open on 25 and 26 December: ${b2link("shops", "en", "shops open at Christmas and on St Stephen's Day")}. Day by day: ${one("en", "holidayToday")}`,
     }),
   });
 
@@ -351,9 +355,9 @@ function entries(locale: Locale, scope: CalendarScope, fairs: CalendarFairs, lig
   out.push({
     from: GROSSA_DRAW_DATE,
     text: T(locale, {
-      ca: `**Nit de Cap d'Any**: dia feiner. Sorteig de ${b2link("grossa", "ca", "La Grossa de Cap d'Any 2026")}. La festa i el metro: ${one("ca", "newYear")}.`,
-      es: `**Nochevieja**: día laborable. Sorteo de ${b2link("grossa", "es", "La Grossa de Fin de Año 2026")}. La fiesta y el metro: ${one("es", "newYear")}.`,
-      en: `**New Year's Eve**: a working day. Draw of ${b2link("grossa", "en", "La Grossa New Year's Eve lottery 2026")}. The celebration and the metro: ${one("en", "newYear")}.`,
+      ca: `**Nit de Cap d'Any**: dia feiner; les botigues poden obrir amb el seu horari habitual. Sorteig de ${b2link("grossa", "ca", "La Grossa de Cap d'Any 2026")} ([comprova el bitllet](${grossaCheckPath("ca")})). La festa i el metro: ${one("ca", "newYear")}.`,
+      es: `**Nochevieja**: día laborable; las tiendas pueden abrir con su horario habitual. Sorteo de ${b2link("grossa", "es", "La Grossa de Fin de Año 2026")} ([comprueba el billete](${grossaCheckPath("es")})). La fiesta y el metro: ${one("es", "newYear")}.`,
+      en: `**New Year's Eve**: a working day; shops may open with their usual hours. Draw of ${b2link("grossa", "en", "La Grossa New Year's Eve lottery 2026")} ([check your ticket](${grossaCheckPath("en")})). The celebration and the metro: ${one("en", "newYear")}.`,
     }),
   });
 
@@ -394,7 +398,7 @@ function entries(locale: Locale, scope: CalendarScope, fairs: CalendarFairs, lig
     from: PARADE_DAY,
     to: REIS_DAY,
     text: T(locale, {
-      ca: `**Cavalcada de Reis** el vespre del ${day(PARADE_DAY, "ca")}: ${one("ca", "reis")}. El ${day(REIS_DAY, "ca")}, **${holidayName(REIS_DAY, "ca")}**, és festiu: ${EXEMPT.ca}.${lightsEnd}`,
+      ca: `**Cavalcada de Reis** el vespre ${caDel(day(PARADE_DAY, "ca"))}: ${one("ca", "reis")}. El ${day(REIS_DAY, "ca")}, **${holidayName(REIS_DAY, "ca")}**, és festiu: ${EXEMPT.ca}.${lightsEnd}`,
       es: `**Cabalgata de Reyes** la tarde del ${day(PARADE_DAY, "es")}: ${one("es", "reis")}. El ${day(REIS_DAY, "es")}, **${holidayName(REIS_DAY, "es")}**, es festivo: ${EXEMPT.es}.${lightsEnd}`,
       en: `**Three Kings parade** on the evening of ${day(PARADE_DAY, "en")}: ${one("en", "reis")}. ${day(REIS_DAY, "en")}, **${holidayName(REIS_DAY, "en")}**, is a holiday: ${EXEMPT.en}.${lightsEnd}`,
     }),
@@ -517,7 +521,7 @@ export function calendarFaq(locale: Locale, scope: CalendarScope): { question: s
     {
       question: T(locale, { ca: "Quan comencen les vacances de Nadal 2026 a l'escola?", es: "¿Cuándo empiezan las vacaciones de Navidad 2026 en el colegio?", en: "When do the 2026 Christmas school holidays start in Catalonia?" }),
       answer: T(locale, {
-        ca: `El ${day(from, "ca")}. Duren fins al ${day(to, "ca")}, inclòs, i es torna a classe el ${day(BACK_TO_SCHOOL, "ca")}, segons l'Ordre EDF/66/2026.`,
+        ca: `El ${day(from, "ca")}. Duren fins ${caAl(day(to, "ca"))}, inclòs, i es torna a classe el ${day(BACK_TO_SCHOOL, "ca")}, segons l'Ordre EDF/66/2026.`,
         es: `El ${day(from, "es")}. Duran hasta el ${day(to, "es")}, incluido, y se vuelve a clase el ${day(BACK_TO_SCHOOL, "es")}, según la Orden EDF/66/2026.`,
         en: `On ${day(from, "en")}. They last until ${day(to, "en")}, inclusive, and classes resume on ${day(BACK_TO_SCHOOL, "en")}, under Ordre EDF/66/2026.`,
       }),

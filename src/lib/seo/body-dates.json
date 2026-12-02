@@ -23,9 +23,9 @@
    "files": 3
   },
   "block:shopsChristmas": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:4db371ffce223308a3a342d82c03f98c",
-   "files": 24
+   "date": "2026-12-02T10:48:40.187Z",
+   "fingerprint": "v1:cf7f03c4f02db2816fe9d5bb504e06eb",
+   "files": 25
   },
   "block:touristTax": {
    "date": "2026-12-01T20:19:32.000Z",
@@ -38,28 +38,33 @@
    "files": 2
   },
   "bono-social": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:00fc19a0ea6e3bfbfd68422288436d8e",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:776572d68075aaf8cfeb60948d005f6e",
    "files": 9
   },
   "butane": {
-   "date": "2026-11-29T00:34:28.179Z",
-   "fingerprint": "v1:227c43c5bdf83fd5ec1ff123a4baca9c",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:846a7358e2caafa27243026b09cc05a8",
    "files": 10
   },
   "calculators": {
-   "date": "2026-12-01T17:49:47.000Z",
-   "fingerprint": "v1:8a455a40f45d07b2fdfc9a9e707d7a7c",
+   "date": "2026-12-02T18:56:33.539Z",
+   "fingerprint": "v1:51771c202a760fbd43ebc0103d399477",
    "files": 7
   },
   "christmas-fairs": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:d227d6d53faed4b108674d13839b3cf6",
-   "files": 27
+   "date": "2026-12-02T13:06:48.000Z",
+   "fingerprint": "v1:45727e1701b764d67173b1856381eb64",
+   "files": 28
+  },
+  "deixalleries": {
+   "date": "2026-12-01T22:54:28.000Z",
+   "fingerprint": "v1:13d0dd55240c264e0f8bb59cc5567a9b",
+   "files": 4
   },
   "elections": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:c24243dbd6e6ca89ce403fd6d4bdd219",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:720cc0d9cb8733b8380e6081dd545f51",
    "files": 37
   },
   "embed-2027": {
@@ -68,23 +73,23 @@
    "files": 9
   },
   "employment": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:a298941a221b9db6eb74798aaa9913d7",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:3b9d371f687c4e825c15233f50ca20ac",
    "files": 27
   },
   "euribor": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:12c006ec36fa1c44738f6e385ab360a6",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:c660fb43139d29cef71cb8cdb61a0c06",
    "files": 11
   },
   "extra-pay": {
-   "date": "2026-12-01T17:51:06.000Z",
-   "fingerprint": "v1:4ad480b4b2f4551f91d0aa195ee26eaf",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:b2b152f347aec62b958043bb4938fe7b",
    "files": 9
   },
   "fuel": {
-   "date": "2026-11-29T00:34:28.179Z",
-   "fingerprint": "v1:c70f7e8b8b415eb7a09d8db4fa828137",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:895b85b7051b16904936c73c385b920c",
    "files": 32
   },
   "fuel-spain": {
@@ -93,13 +98,13 @@
    "files": 6
   },
   "gift-tax": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:afb35bbca0017769e589f0a2d9624100",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:bede2a2d53783123aceb55ef0ff8abd4",
    "files": 31
   },
   "gordo": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:e6839167607795caef5aa335b73f619d",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:94f12114bf5c098431003941aaff2910",
    "files": 40
   },
   "grossa-check": {
@@ -108,13 +113,13 @@
    "files": 13
   },
   "holidays": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:120794bbea33337a0631185efd72d40e",
-   "files": 57
+   "date": "2026-12-02T18:53:26.506Z",
+   "fingerprint": "v1:ca4f802b8872a2eaf3cb7d2bff9ad9f4",
+   "files": 58
   },
   "holidays-report": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:cc2ee76cf7c7ec00c6e6f486c9726aaa",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:71d2ea4e15c764acc311df9352df7d8e",
    "files": 17
   },
   "home-purchase-tax": {
@@ -122,54 +127,59 @@
    "fingerprint": "v1:944dafc83c04f95f4789bc6f8789c8a6",
    "files": 12
   },
+  "impostos-municipals": {
+   "date": "2026-12-02T18:56:33.539Z",
+   "fingerprint": "v1:0afc4f1cc41f1e4d2e8dc573283e627b",
+   "files": 6
+  },
   "inheritance-compare": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:3db1d82058416f1aabfd58f0f6c3e116",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:d8e169e9a005dfd333eb449b2b786761",
    "files": 16
   },
   "inheritance-tax": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:1fc9f39e859ded01dc53c42fac13e1b0",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:1c905be90aea66617f0cf67cd24ba960",
    "files": 11
   },
   "inheritance-tax-regions": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:cbf481ee3f8f280f72ec57f89e6fb6bc",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:12e6e2c0b507ae6de07ed746e6af65e5",
    "files": 27
   },
   "ipc": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:7a29f8e9968d231f4b7a05b3f9bec776",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:e447d9e42e43d8de37fc1011e856e31f",
    "files": 13
   },
   "iprem": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:f374c22c94fd66795fdc39ffe2075abd",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:dc1287dcbf0ad47f7ebd7c1b9d001741",
    "files": 9
   },
   "itv": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:42bd1c3a700f6c302ec190b1015216c1",
+   "date": "2026-12-02T18:52:12.873Z",
+   "fingerprint": "v1:25e2f705660f9f59f4ce76a98a1da128",
    "files": 11
+  },
+  "itv-estacions": {
+   "date": "2026-12-02T18:52:12.873Z",
+   "fingerprint": "v1:b99f6362b1723ca16457993aa9a77505",
+   "files": 4
   },
   "leave-2027": {
    "date": "2026-11-18T11:42:54.000Z",
    "fingerprint": "v1:eb5e7cdaddf501ac3306097e60dc93e5",
    "files": 8
   },
-  "lloguer": {
-   "date": "2026-12-01T22:03:08.000Z",
-   "fingerprint": "v1:7206a4e600132d39dd556dba326bebd8",
-   "files": 6
-  },
   "lottery-check": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:cb8a9aff0980d8f7be5582a17bd37994",
+   "date": "2026-12-02T09:09:46.731Z",
+   "fingerprint": "v1:2559f8224e9f1c84fdc73a6731e99571",
    "files": 12
   },
   "lottery-tax": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:70fb3c379c55d18b788acb21b0d6d498",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:80646d1197f449824be980d430ccc978",
    "files": 9
   },
   "mercats-setmanals": {
@@ -178,14 +188,14 @@
    "files": 6
   },
   "mortgage": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:3daa47e69f4c43ffe49442a15f1204f0",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:305cb8f7daeb081b67fe6cb450087420",
    "files": 10
   },
   "net-salary": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:603f7d19750d357b123fa5735a624152",
-   "files": 13
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:a402323627bf2c835bee21b80e2a3371",
+   "files": 14
   },
   "nino-check": {
    "date": "2026-12-01T20:19:45.000Z",
@@ -193,23 +203,23 @@
    "files": 15
   },
   "non-contributory-pension": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:989e15ec34a43ebb041ebe08f39e3dc4",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:e1657812234d2516397a89888e2f9789",
    "files": 9
   },
   "paid-leave": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:91890972c3f32cc913b0db88e2119b6f",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:346f28ed9061fd11e888739245f5ec6c",
    "files": 9
   },
   "pensions-2027": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:13daf3834c3b7b1cfd19768f5352e02b",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:d59520d8247196e55d8062595871e886",
    "files": 12
   },
   "plusvalia": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:15cd5a914af6dc947054c642d30e9f8f",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:aaedef92d70a405267766e6f625c13fd",
    "files": 9
   },
   "polls": {
@@ -218,108 +228,108 @@
    "files": 13
   },
   "purchase-costs": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:32e43ab6c684dcd0548b7dc822a18f41",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:109eaf67eca2918502242572e29d15c9",
    "files": 9
   },
   "pvpc": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:f1f9802be260de991489fc0e4cb3ed3c",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:01afae2efe528f88de9f33199c4be3ec",
    "files": 19
   },
   "rent-update": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:5563826d90b51054887aafb897ced78e",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:f15043b63be5ace4c14ea12da85b2e9e",
    "files": 14
   },
   "reservoirs": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:1978863425fe74ca0c5dcf7e76830dad",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:cdf90bc797902fb468c6715da88a7e6b",
    "files": 23
   },
   "retirement-age": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:a0eb6e9d552b960197a0fc266502266f",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:e2df9e906e580c79271749672825cc54",
    "files": 10
   },
   "rodalies": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:1ad33b7fde4c28f7232c43a320e1b48a",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:b174087ac0a437b6d2bbd98ae59caf34",
    "files": 22
   },
   "self-employed": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:8b74358a6b3b9c02df0168d2c9ff7c9a",
-   "files": 9
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:d7f9fbc99c6b32b7922bf02ded062ab3",
+   "files": 10
   },
   "sick-leave": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:41b3de1454665a448e08c505718be060",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:5861077d9bd127566f007f489657297f",
    "files": 9
   },
   "smi": {
-   "date": "2026-12-01T17:51:06.000Z",
-   "fingerprint": "v1:8a271f96c5f6cf9f9d4be41c8964a457",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:0d0deccb91dc70b9dd139c6e969bb93e",
    "files": 12
   },
   "spain-2027": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:4bd4514e5a2b1910aaa0609e3f709448",
-   "files": 37
+   "date": "2026-12-02T18:53:26.506Z",
+   "fingerprint": "v1:939977593452b031398244385ea2ca80",
+   "files": 38
   },
   "spain-2027-days": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:1191641d5b0413e5f3383ced27825cf4",
+   "date": "2026-12-02T12:55:28.000Z",
+   "fingerprint": "v1:7692f6e2f4c91a735ad3eaa4bd4e717e",
    "files": 26
   },
   "spain-2027-editions": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:ef1baff9fa36c9f60ea29c297b7391ba",
-   "files": 44
+   "date": "2026-12-02T18:53:26.506Z",
+   "fingerprint": "v1:b33cb252504e09641f2a33d2be7aaabd",
+   "files": 45
   },
   "today": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:3477ef14b5a04745ece68cb1ad574058",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:2b80d239c2dd6e3754ded8cb5ca64d14",
    "files": 12
   },
   "traffic-fines": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:165e1171820b39d628ebe0c3ead21d52",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:7d86bc3c43d214d59743a460a3ab9eec",
    "files": 10
   },
   "treasury-bills": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:c091996995e4f1cce44b26bcac464e1f",
+   "date": "2026-12-02T12:42:54.000Z",
+   "fingerprint": "v1:cb4bc87297aa3172e7e55d1f72eaaa08",
    "files": 15
   },
   "unemployment-subsidy": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:6ab367b9c04df9a9b75a679164f98bb5",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:372e28f1c55750c603e5ae52e65e0d71",
    "files": 10
   },
   "warnings": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:d6978fa77cbe356a35c0e98069583cbc",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:25bb4bee47bbc5911891369adf6548f8",
    "files": 12
   },
   "weekend": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:adb6b43bac6a0c91db35355621972c6e",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:a8dcd52748deec691db8a72ff3d6df13",
    "files": 35
   },
   "widow-pension": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:f568feccaa8838f35373b3673726a1ae",
+   "date": "2026-12-02T10:52:37.396Z",
+   "fingerprint": "v1:6de3a7c0561e06158c5afd523ed45b69",
    "files": 9
   },
   "working-days": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:3014feb6e86ce7caad5fd8dfe8348e9a",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:f9d039f2c672e837d9dc528831fe6081",
    "files": 10
   },
   "zbe": {
-   "date": "2026-12-01T20:19:45.000Z",
-   "fingerprint": "v1:2d32556ab96c2308e845e79d9c8e1ba3",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:89fb27263b4a4e6db91e3cbbbd5e83c2",
    "files": 18
   },
   "zona-azul": {
@@ -328,8 +338,8 @@
    "files": 18
   },
   "zona-tensionada": {
-   "date": "2026-12-01T22:03:08.000Z",
-   "fingerprint": "v1:3cc72ce67b9e3431079d52dba174d446",
+   "date": "2026-12-02T09:26:51.802Z",
+   "fingerprint": "v1:2726b4e94334142f448ab48acdf02491",
    "files": 10
   }
  }

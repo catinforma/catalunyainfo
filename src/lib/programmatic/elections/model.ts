@@ -49,6 +49,7 @@ import type { DayLines } from "./today";
 import type { ElectionsSnapshot, General2026, Municipality, RegionalVotes } from "./types";
 import { caEl as caElText } from "@/lib/programmatic/holidays/format";
 
+import { caDel as caDelText } from "@/lib/programmatic/holidays/format";
 /** Interior's results download area, where the per-municipality files appear. */
 export const INTERIOR_DOWNLOADS: Record<Locale, string> = {
   ca: "https://infoelectoral.interior.gob.es/ca/elecciones-celebradas/area-de-descargas/",
@@ -489,7 +490,7 @@ export function censusFactAndFaq(
       fact: { label: "Cens electoral", value: `${n} persones (generals del ${when})` },
       faq: {
         question: `Com consulto el cens electoral ${ofCa(place)} i on em toca votar?`,
-        answer: `Amb Cl@ve, a la consulta del cens electoral de l'INE (sede.ine.gob.es), que també dona la teva mesa i el teu local electoral. Sense Cl@ve, a l'Ajuntament ${ofCa(place)}, a la delegació provincial de l'Oficina del Cens Electoral o al telèfon gratuït 900 343 232${voting ? " (el diumenge 29 de novembre, de 8.00 a 20.00)" : ""}. La targeta censal que envia l'Oficina del Cens Electoral indica la mesa i el local assignats. A les generals del ${when}, el cens ${ofCa(place)} era de ${n} persones.`,
+        answer: `Amb Cl@ve, a la consulta del cens electoral de l'INE (sede.ine.gob.es), que també dona la teva mesa i el teu local electoral. Sense Cl@ve, a l'Ajuntament ${ofCa(place)}, a la delegació provincial de l'Oficina del Cens Electoral o al telèfon gratuït 900 343 232${voting ? " (el diumenge 29 de novembre, de 8.00 a 20.00)" : ""}. La targeta censal que envia l'Oficina del Cens Electoral indica la mesa i el local assignats. A les generals ${caDelText(when)}, el cens ${ofCa(place)} era de ${n} persones.`,
       },
     };
   }
@@ -703,7 +704,7 @@ function buildResults(m: Municipality, locale: Locale, snapshot: ElectionsSnapsh
             : null,
       },
       municipal: {
-        title: `Eleccions municipals del ${dates.municipal}`,
+        title: `Eleccions municipals ${caDelText(dates.municipal)}`,
         summary:
           small?.summary ??
           `${Place} escull ${m.municipal.seats} regidors. Van votar ${f.n(m.municipal.voters)} persones d'un cens de ${f.n(m.municipal.electorate)}: una participació ${caDelPct(f.p(mv.turnout))}, davant ${caDelPct(f.p(cataloniaMunicipalTurnout))} del conjunt de Catalunya. ${
@@ -740,7 +741,7 @@ function buildResults(m: Municipality, locale: Locale, snapshot: ElectionsSnapsh
         ],
       },
       congress: {
-        title: `Eleccions generals del ${dates.congress} (Congrés)`,
+        title: `Eleccions generals ${caDelText(dates.congress)} (Congrés)`,
         summary: `${a.charAt(0).toUpperCase()}${a.slice(1)} van votar ${f.n(m.congress.voters)} persones d'un cens de ${f.n(m.congress.electorate)}: una participació ${caDelPct(f.p(congress.turnout))}, davant ${caDelPct(f.p(congress.cataloniaTurnout))} de Catalunya. La llista més votada va ser ${congress.rows[0]?.short}, amb ${caElPct(f.p(congress.rows[0]?.share ?? 0))} dels vots vàlids (${f.p(congress.rows[0]?.cataloniaShare ?? 0)} a Catalunya).`,
         table: regionalTable(
           congress,
@@ -752,7 +753,7 @@ function buildResults(m: Municipality, locale: Locale, snapshot: ElectionsSnapsh
         ),
       },
       parliament: {
-        title: `Eleccions al Parlament de Catalunya del ${dates.parliament}`,
+        title: `Eleccions al Parlament de Catalunya ${caDelText(dates.parliament)}`,
         summary: `${a.charAt(0).toUpperCase()}${a.slice(1)} van votar ${f.n(m.parliament.voters)} persones d'un cens de ${f.n(m.parliament.electorate)}: una participació ${caDelPct(f.p(parliament.turnout))}, davant ${caDelPct(f.p(parliament.cataloniaTurnout))} de Catalunya. La llista més votada va ser ${parliament.rows[0]?.short}, amb ${caElPct(f.p(parliament.rows[0]?.share ?? 0))} dels vots vàlids (${f.p(parliament.rows[0]?.cataloniaShare ?? 0)} a Catalunya).`,
         table: regionalTable(
           parliament,
@@ -781,7 +782,7 @@ function buildResults(m: Municipality, locale: Locale, snapshot: ElectionsSnapsh
       census: {
         title: `Cens electoral ${ofCa(place)}`,
         md: [
-          `A les generals del ${dates.congress}, el cens electoral ${ofCa(place)} era de **${f.n(m.congress.electorate)} persones**; a les municipals del 2023, de ${f.n(m.municipal.electorate)}. On votes el 29 de novembre (secció, mesa i local) ho diuen la targeta censal i la [consulta oficial de mesa i local de l'INE](${INE_MESA_URL}).`,
+          `A les generals ${caDelText(dates.congress)}, el cens electoral ${ofCa(place)} era de **${f.n(m.congress.electorate)} persones**; a les municipals del 2023, de ${f.n(m.municipal.electorate)}. On votes el 29 de novembre (secció, mesa i local) ho diuen la targeta censal i la [consulta oficial de mesa i local de l'INE](${INE_MESA_URL}).`,
           `**Com comprovar si ets al cens:** amb Cl@ve, a la [consulta d'inscripció al cens de l'INE](${INE_ROLL_URL}); sense Cl@ve, a l'ajuntament ${ofCa(place)} o al telèfon gratuït de l'Oficina del Cens Electoral, 900 343 232. Si el dia de la votació no surts a la llista de la teva mesa, la delegació provincial de l'Oficina del Cens Electoral pot emetre fins aquell mateix dia una certificació censal específica, que prova que hi ets inscrit.`,
           // 18 Nov 2026: the "censo electoral <town>" queries ask about inclusion too (INE cid=1700 and LOREG 35.3, 85.2, read that day).
           `El cens del 29N és el tancat l'**1 d'agost de 2026**, amb els canvis que els ajuntaments havien comunicat fins al 30 de juliol ([INE](${INE_29N_URL})): un canvi de domicili comunicat després no hi és, i votes on diuen la targeta censal i la consulta de l'INE. Si fas 18 anys fins al 29 de novembre, el cens ja et té (hi entren per endavant els residents que faran 18 anys durant l'any) i la llista de la mesa inclou tothom que és major d'edat el dia de la votació (LOREG, articles 35.3 i 85.2).`,

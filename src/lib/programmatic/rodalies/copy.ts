@@ -8,7 +8,7 @@
 
 import { B2_TITLES, b2href, type B2Key } from "@/lib/content/batch02/shared";
 import type { Locale } from "@/lib/i18n/config";
-import { caDayArticle, dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caAl, caDayArticle, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { caDel, liveStamp } from "@/lib/programmatic/live-stamp";
 
 import { LINES, SNAPSHOT, accessibleCount, linesInGroup, siblings } from "./data";
@@ -655,7 +655,7 @@ function r2WorksLine(locale: Locale): string {
   const until = dayMonthYear(R2_WORKS.until, locale);
   const updated = dayMonthYear(R2_WORKS.updated, locale);
   if (locale === "ca") {
-    return `Fins al ${until}, per obres d'Adif a l'entorn de Castelldefels, els trens Granollers Centre – Castelldefels de l'R2 comencen i acaben a Gavà; fins a Castelldefels hi continuen arribant els de l'R2 Sud (${link("avís de Rodalies", R2_WORKS.url.ca)} del ${updated}).`;
+    return `Fins ${caAl(until)}, per obres d'Adif a l'entorn de Castelldefels, els trens Granollers Centre – Castelldefels de l'R2 comencen i acaben a Gavà; fins a Castelldefels hi continuen arribant els de l'R2 Sud (${link("avís de Rodalies", R2_WORKS.url.ca)} ${caDel(updated)}).`;
   }
   if (locale === "es") {
     return `Hasta el ${until}, por obras de Adif en el entorno de Castelldefels, los trenes Granollers Centre – Castelldefels de la R2 empiezan y acaban en Gavà; hasta Castelldefels siguen llegando los de la R2 Sud (${link("aviso de Rodalies", R2_WORKS.url.es)} del ${updated}).`;

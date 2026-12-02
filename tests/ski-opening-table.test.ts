@@ -23,7 +23,7 @@ test("ski opening table: five columns, ten resorts, first table of the page, nev
     assert.equal(rows.length, 10, `${locale}: ten resorts`);
     for (const r of rows) {
       assert.equal(r.length, 5, `${locale}: ${r[0]} has five cells`);
-      assert.match(r[4] ?? "", /25\/11\/2026, 17:26/, `${locale}: ${r[0]} source carries the read time`);
+      assert.match(r[4] ?? "", /2\/12\/2026, 11:30/, `${locale}: ${r[0]} source carries the read time (re-read 2 Dec 2026, worker 27C)`);
     }
     for (const name of ["Masella", "Port del Comte", "Tavascan"]) {
       const r = rows.find((x) => x[0] === name)!;

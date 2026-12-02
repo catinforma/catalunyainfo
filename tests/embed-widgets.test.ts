@@ -17,7 +17,7 @@ import { REPORT_COPY, REPORT_SLUG, reportPath, reportSitemapEntries } from "../s
 import { calculateNetSalary, DEFAULT_INPUT } from "../src/lib/programmatic/net-salary/engine.ts";
 import { money, netSalaryPath, writeHash } from "../src/lib/programmatic/net-salary/copy.ts";
 import { countWorkingDays, deadline } from "../src/lib/programmatic/working-days/engine.ts";
-import { NATIONAL_ID, dateText, workingDaysPath } from "../src/lib/programmatic/working-days/copy.ts";
+import { NATIONAL_ID, dateText } from "../src/lib/programmatic/working-days/copy.ts";
 import { calendarFor, pageFigures } from "../src/lib/programmatic/working-days/page.ts";
 import { workingDaysData } from "../src/lib/programmatic/working-days/places.ts";
 import { EMBED_CALC_SOURCE, EMBED_SOURCE } from "../src/lib/security-headers.ts";

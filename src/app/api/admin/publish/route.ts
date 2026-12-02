@@ -94,7 +94,7 @@ import { editionHubPath, editionPaths } from "@/lib/programmatic/spain-2027/edit
 import { spainDayPaths, spainHubPath, spainPaths } from "@/lib/programmatic/spain-2027/paths";
 import { widgetEditions } from "@/lib/programmatic/embed-2027/places";
 import { reportEditions } from "@/lib/programmatic/holidays/report-copy";
-import { calcEditions } from "@/lib/programmatic/calculators/paths";
+import { CALCULATOR_IDS, calcEditions } from "@/lib/programmatic/calculators/paths";
 import { netSalaryEditions } from "@/lib/programmatic/net-salary/copy";
 import { workingDaysEditions } from "@/lib/programmatic/working-days/copy";
 import { gordoPaths } from "@/lib/programmatic/gordo/sitemap";
@@ -103,6 +103,9 @@ import { zbeFamilyPaths } from "@/lib/programmatic/zbe/sitemap";
 import { grossaCheckPublishPaths } from "@/lib/programmatic/grossa-check/sitemap";
 import { ninoCheckPublishPaths } from "@/lib/programmatic/nino-check/sitemap";
 import { weeklyMarketsPaths } from "@/lib/programmatic/weekly-markets/sitemap";
+import { itvStationsPaths } from "@/lib/programmatic/itv-stations/sitemap";
+import { recyclingCentresPaths } from "@/lib/programmatic/recycling-centres/sitemap";
+import { localTaxesPaths } from "@/lib/programmatic/local-taxes/sitemap";
 import { rentPricesPaths } from "@/lib/programmatic/rent-prices/sitemap";
 import { zonaAzulPaths } from "@/lib/programmatic/zona-azul/sitemap";
 import { authoriseDeployRequest, describeError } from "@/lib/admin/deploy-auth";
@@ -589,6 +592,12 @@ export async function POST(request: Request) {
     // the old month until the next day. Run this group after the release (first 15 Dec 2026: final November
     // CPI, the twelfth month of the 2027 pension revaluation) to regenerate, purge and IndexNow-ping the nine pages.
     if (wants("ipc-ine")) codePaths.push(...(["pensions-2027", "ipc", "rent-update"] as const).flatMap((id) => Object.values(calcEditions(id))));
+    // 1 January 2027 (docs/CALCULATORS_2027.md, "1 Jan 2027 runbook"): the calculators are static (revalidate
+    // false) or ISR, and their engines and the "2027" block pick the rules by the day (calculators/rules-year.ts).
+    // The browser switches at 00:00 by itself; this group regenerates, purges and IndexNow-pings every
+    // calculator in ca/es/en (120 pages, all dynamicParams = true) so the server HTML (no-JS readers, crawlers)
+    // shows the 2027 state too. Run it on the morning of 1 Jan 2027, and again after loading any 2027 figure.
+    if (wants("calculadoras-2027")) codePaths.push(...CALCULATOR_IDS.flatMap((id) => Object.values(calcEditions(id))));
     // Regulated street parking city by city (/es/zona-azul/…, /ca/zona-blava/…,
     // /en/blue-zone-parking/…): static code routes (dynamicParams = true) built
     // from lib/programmatic/zona-azul/data.ts, shipped by the deploy; this
@@ -606,6 +615,38 @@ export async function POST(request: Request) {
     // deploy that re-reads a source or adds an exception. The town pages that
     // link it (holiday and fair pages of Vic and Mataró) go out with their groups.
     if (wants("mercats-setmanals")) codePaths.push(...weeklyMarketsPaths().map((entry) => entry.path));
+    // Recycling centres of the 50 largest towns with readable hours
+    // (/ca/deixalleries/…, /es/deixalleries/…, /en/recycling-centres/…; PLA-10K
+    // 13.2 pilot B, 1 Dec 2026): ISR code routes (dynamicParams = true,
+    // revalidate 1800: "open today/now" moves) from the committed snapshot
+    // lib/programmatic/recycling-centres/snapshot.json (Generalitat register
+    // 8gmd-gz7i, weekly; a test fails 14 days after its read day), shipped by
+    // the deploy; this group revalidates, purges and IndexNow-pings the three
+    // hubs and the 150 town pages. Re-run it after a deploy with a rebuilt
+    // snapshot (`npm run recycling-centres:snapshot -- build`). The holiday,
+    // fair, market and election pages that gained the town-hub link go out with
+    // their own groups.
+    if (wants("deixalleries")) codePaths.push(...recyclingCentresPaths().map((entry) => entry.path));
+    // Municipal taxes of the 50 largest towns (/ca/impostos-municipals/…,
+    // /es/impuestos-municipales/…, /en/local-taxes/…; PLA-10K 13.2, 2 Dec
+    // 2026): ISR code routes (dynamicParams = true, revalidate 86400) from the
+    // committed snapshot lib/programmatic/local-taxes/snapshot.json (Ministerio
+    // de Hacienda's 2026 file; ordinance checks in checks.ts), shipped by the
+    // deploy; this group revalidates, purges and IndexNow-pings the three hubs
+    // and the 150 town pages. The holiday, fair, market, recycling and election
+    // pages that gained the town-hub link go out with their own groups.
+    if (wants("impostos-municipals")) codePaths.push(...localTaxesPaths().map((entry) => entry.path));
+    // ITV stations of Catalonia (/ca/itv/…, /es/itv/…,
+    // /en/itv-stations-catalonia/…; 2 Dec 2026, informes/2026-12-02-temes-cotxe.md
+    // brief 1): ISR code routes (dynamicParams = true, revalidate 1800: "open
+    // today/now" moves) from the committed snapshot
+    // lib/programmatic/itv-stations/snapshot.json (Generalitat register
+    // 7dyp-y4dd) and the hand-structured schedules.ts, shipped by the deploy;
+    // this group revalidates, purges and IndexNow-pings the three hubs and the
+    // 150 station pages. Re-run it after a deploy with a rebuilt snapshot
+    // (`npm run itv-stations:snapshot -- build`). The ITV calculator and the
+    // town pages that gained a link go out with their own groups.
+    if (wants("itv-estacions")) codePaths.push(...itvStationsPaths().map((entry) => entry.path));
     // Average rent and tensioned zone for the 50 largest towns (/ca/lloguer/…,
     // /es/alquiler/…, /en/rent/…; PLA-10K 13.2 pilot, 1 Dec 2026): ISR code
     // routes (dynamicParams = true, revalidate 86400) from the committed

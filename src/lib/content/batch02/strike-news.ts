@@ -31,6 +31,12 @@ import type { L, SpainStrike } from "./strikes-spain-model";
  * ends by linking the hub; the hub's row links the piece back
  * (`strikeNewsItem`).
  *
+ * HEADLINE (plan 15.4, 1 Dec 2026): title and seoTitle pass the headline rule
+ * (lib/seo/headline-rule.ts: no exclamation mark, no hype word, the date or
+ * the place in the headline); tests/headline-rule.test.ts runs it on every
+ * piece. The section index opens to Google only from 5 such pieces
+ * (lib/seo/news-section.ts).
+ *
  * 48 HOURS: nothing to switch off. `publishedAt` is the real instant of
  * publication and never moves when the piece is corrected, so the news
  * sitemap drops it 48 hours later on its own (tests/strike-news.test.ts).

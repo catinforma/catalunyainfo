@@ -40,7 +40,8 @@ export const EXTRA_PAY_RULES_AS_OF = "2026-11-17";
  * 2026 withholding algorithm and contribution order. From this day a test
  * fails until the year, the example and the net salary rules move to 2027.
  */
-export const EXTRA_PAY_RULES_UNTIL = "2027-01-01";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
+export const EXTRA_PAY_RULES_UNTIL = "2027-01-15";
 export const EXTRA_PAY_YEAR = 2026;
 
 /** Accrual period of the Christmas pay, set by the collective agreement: the calendar year or the second half. */

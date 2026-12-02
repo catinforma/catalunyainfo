@@ -15,8 +15,14 @@
  */
 
 export const RULES_AS_OF = "2026-11-19";
-/** From this day a test fails: the communities' budget and fiscal-measures laws usually change this tax from 1 January. */
-export const RULES_UNTIL = "2027-01-01";
+/** The day the page says the rules are due for a fresh check (printed: "Se revisan de nuevo desde el 1 de enero de 2027"): the communities' budget and fiscal-measures laws usually change this tax from 1 January. */
+export const RULES_REVIEW_FROM = "2027-01-01";
+/**
+ * The test fails from this day (was 1 Jan 2027, a holiday with no deploy): re-read the 2027 budget and
+ * tax-measures laws before then. From 1 Jan the page already says the rules were read before 2027 and where a
+ * change would be published (calculators/year-2027.ts, "law" tools); the same day as the PENDING recheckBy.
+ */
+export const RULES_UNTIL = "2027-01-15";
 
 export interface Source {
   name: string;

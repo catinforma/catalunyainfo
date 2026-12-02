@@ -2,8 +2,10 @@
 
 import { useEffect, useId, useState } from "react";
 
-import { CALC_COPY, bandName, money, parseAmount, percent, rangeText, readHash, writeHash, type SeLocale } from "@/lib/programmatic/self-employed/copy";
+import { bandName, calcCopyFor, money, parseAmount, percent, rangeText, readHash, writeHash, type SeLocale } from "@/lib/programmatic/self-employed/copy";
 import { calculateSelfEmployed, type FlatRate, type Period, type SelfEmployedInput } from "@/lib/programmatic/self-employed/engine";
+import { selfEmployedRulesOn } from "@/lib/programmatic/self-employed/rules-2027";
+import { useMadridDay } from "@/components/programmatic/calculators/useMadridDay";
 import { useCalculatorUse } from "@/lib/analytics/use-calculator-use";
 
 /**
@@ -14,8 +16,10 @@ import { useCalculatorUse } from "@/lib/analytics/use-calculator-use";
  * shared.
  */
 
-export function SelfEmployedCalculator({ locale, initial }: { locale: SeLocale; initial: SelfEmployedInput }) {
-  const t = CALC_COPY[locale];
+export function SelfEmployedCalculator({ locale, initial, serverToday }: { locale: SeLocale; initial: SelfEmployedInput; serverToday: string }) {
+  // The day's rules (Madrid): from 1 Jan 2027 the 2027 MEI and SMI (rules-2027.ts), with no new build.
+  const rules = selfEmployedRulesOn(useMadridDay(serverToday));
+  const t = calcCopyFor(rules.year)[locale];
   const id = useId();
   const [input, setInput] = useState<SelfEmployedInput>(initial);
   const [incomeText, setIncomeText] = useState(() => String(initial.income));
@@ -44,7 +48,7 @@ export function SelfEmployedCalculator({ locale, initial }: { locale: SeLocale; 
     window.history.replaceState(null, "", writeHash(next));
   }
 
-  const r = calculateSelfEmployed(input);
+  const r = calculateSelfEmployed(input, rules);
   const mo = (v: number) => money(v, locale);
 
   // First result change by the visitor, once per session (lib/analytics/calculator-use.ts).

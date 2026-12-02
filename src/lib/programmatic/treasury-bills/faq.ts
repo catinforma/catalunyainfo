@@ -3,6 +3,7 @@ import { bareDay, rate3, pct, termName, weekdayDay, type LetrasLocale } from "./
 import { taeFromRate } from "./engine";
 import { TERMS, latestByTerm, resultDays, type AuctionResult } from "./results";
 
+import { caAl, caDel } from "@/lib/programmatic/holidays/format";
 /**
  * The Letras page's first-screen "next auctions" lines and its questions
  * (26 Nov 2026), in the words Search Console shows people typing at the page
@@ -34,7 +35,7 @@ function termsText(row: CalendarRow, locale: LetrasLocale): string {
 export function auctionLine(row: CalendarRow, locale: LetrasLocale): string {
   return L(locale, {
     es: `${cap(weekdayDay(row.auction, "es"))}: ${termsText(row, "es")}. Peticiones en el Banco de España hasta el ${weekdayDay(row.requestsBy, "es")} a las 14:00.`,
-    ca: `${cap(weekdayDay(row.auction, "ca"))}: ${termsText(row, "ca")}. Peticions al Banc d'Espanya fins al ${weekdayDay(row.requestsBy, "ca")} a les 14.00.`,
+    ca: `${cap(weekdayDay(row.auction, "ca"))}: ${termsText(row, "ca")}. Peticions al Banc d'Espanya fins ${caAl(weekdayDay(row.requestsBy, "ca"))} a les 14.00.`,
     en: `${weekdayDay(row.auction, "en")}: ${termsText(row, "en")}. Banco de España requests by ${weekdayDay(row.requestsBy, "en")}, 14:00.`,
   });
 }
@@ -54,7 +55,7 @@ function cap(s: string): string {
 function rateLine(r: AuctionResult, locale: LetrasLocale): string {
   return L(locale, {
     es: `${termName(r.term, "es")}: ${rate3(r.avgRate, "es")} (subasta del ${bareDay(r.auction, "es")})`,
-    ca: `${termName(r.term, "ca")}: ${rate3(r.avgRate, "ca")} (subhasta del ${bareDay(r.auction, "ca")})`,
+    ca: `${termName(r.term, "ca")}: ${rate3(r.avgRate, "ca")} (subhasta ${caDel(bareDay(r.auction, "ca"))})`,
     en: `${termName(r.term, "en")}: ${rate3(r.avgRate, "en")} (auction of ${bareDay(r.auction, "en")})`,
   });
 }
@@ -90,7 +91,7 @@ export function letrasFaq(locale: LetrasLocale, input: FaqInput): Faq[] {
       q: L(locale, { es: "¿Cuándo es la próxima subasta de Letras a 12 meses?", ca: "Quan és la propera subhasta de lletres a 12 mesos?", en: "When is the next 12-month bill auction?" }),
       a: L(locale, {
         es: `El ${weekdayDay(n12.auction, "es")} (las de 6 y 12 meses se subastan juntas). Si compras en el Banco de España, pide hasta el ${weekdayDay(n12.requestsBy, "es")} a las 14:00; las letras se emiten el ${bareDay(n12.issue, "es")}.${r12 ? ` En la última, del ${bareDay(r12.auction, "es")}, el tipo medio fue del ${rate3(r12.avgRate, "es")}.` : ""}`,
-        ca: `El ${weekdayDay(n12.auction, "ca")} (les de 6 i 12 mesos se subhasten juntes). Si compres al Banc d'Espanya, demana-les fins al ${weekdayDay(n12.requestsBy, "ca")} a les 14.00; les lletres s'emeten el ${bareDay(n12.issue, "ca")}.${r12 ? ` A l'última, del ${bareDay(r12.auction, "ca")}, el tipus mitjà va ser del ${rate3(r12.avgRate, "ca")}.` : ""}`,
+        ca: `El ${weekdayDay(n12.auction, "ca")} (les de 6 i 12 mesos se subhasten juntes). Si compres al Banc d'Espanya, demana-les fins ${caAl(weekdayDay(n12.requestsBy, "ca"))} a les 14.00; les lletres s'emeten el ${bareDay(n12.issue, "ca")}.${r12 ? ` A l'última, ${caDel(bareDay(r12.auction, "ca"))}, el tipus mitjà va ser del ${rate3(r12.avgRate, "ca")}.` : ""}`,
         en: `On ${weekdayDay(n12.auction, "en")} (6- and 12-month bills are auctioned together). Buying through the Banco de España, request by ${weekdayDay(n12.requestsBy, "en")}, 14:00; the bills are issued on ${bareDay(n12.issue, "en")}.${r12 ? ` At the last one, on ${bareDay(r12.auction, "en")}, the average rate was ${rate3(r12.avgRate, "en")}.` : ""}`,
       }),
     });
@@ -103,7 +104,7 @@ export function letrasFaq(locale: LetrasLocale, input: FaqInput): Faq[] {
       q: L(locale, { es: "¿Qué rentabilidad dan las Letras del Tesoro a 12 meses?", ca: "Quina rendibilitat donen les lletres del Tresor a 12 mesos?", en: "What do 12-month Spanish Treasury bills yield?" }),
       a: L(locale, {
         es: `Un tipo medio del ${rate3(r12.avgRate, "es")} en la subasta del ${bareDay(r12.auction, "es")} (Tesoro Público), que equivale a una TAE del ${pct(tae, 3, "es")}. Es lo que obtiene una petición no competitiva, antes del IRPF. Últimos tipos medios por plazo: ${known.map((r) => rateLine(r, "es")).join("; ")}.`,
-        ca: `Un tipus mitjà del ${rate3(r12.avgRate, "ca")} a la subhasta del ${bareDay(r12.auction, "ca")} (Tresor Públic), que equival a una TAE del ${pct(tae, 3, "ca")}. És el que obté una petició no competitiva, abans de l'IRPF. Últims tipus mitjans per termini: ${known.map((r) => rateLine(r, "ca")).join("; ")}.`,
+        ca: `Un tipus mitjà del ${rate3(r12.avgRate, "ca")} a la subhasta ${caDel(bareDay(r12.auction, "ca"))} (Tresor Públic), que equival a una TAE del ${pct(tae, 3, "ca")}. És el que obté una petició no competitiva, abans de l'IRPF. Últims tipus mitjans per termini: ${known.map((r) => rateLine(r, "ca")).join("; ")}.`,
         en: `An average rate of ${rate3(r12.avgRate, "en")} at the ${bareDay(r12.auction, "en")} auction (Tesoro Público), equivalent to a TAE (APR) of ${pct(tae, 3, "en")}. That is what a non-competitive bid gets, before income tax. Latest average rates by term: ${known.map((r) => rateLine(r, "en")).join("; ")}.`,
       }),
     });

@@ -1,5 +1,7 @@
 import { calculateNetSalary, DEFAULT_INPUT, type SalaryInput, type SalaryResult } from "@/lib/programmatic/net-salary/engine";
-import { CALC_COPY, fillFigures, money, netSalaryPath, parseAmount, percent, readHash, smiDeductionNote, writeHash } from "@/lib/programmatic/net-salary/copy";
+import { madridToday } from "@/lib/programmatic/calculators/rules-year";
+import { CALC_COPY, fillFigures, money, netSalaryPath, parseAmount, percent, readHash, smiDeductionNote, smiWithholdingNote, writeHash } from "@/lib/programmatic/net-salary/copy";
+import { salaryRulesOn } from "@/lib/programmatic/net-salary/rules-2027";
 import { REGIONS, regionById } from "@/lib/programmatic/net-salary/regions";
 import { FORAL_LINKS, SALARY_RULES_AS_OF, SALARY_RULES_YEAR, SOURCES } from "@/lib/programmatic/net-salary/rules-2026";
 import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
@@ -110,7 +112,7 @@ function results(lang: CalcEmbedLocale, r: SalaryResult): string {
     r.irpf.reducedByCeuta ? t.ceuta : null,
     r.ss.capped ? fillFigures(t.capped, lang) : null,
     r.ss.belowMinimum ? fillFigures(t.belowMinimum, lang) : null,
-    smiDeductionNote(r, lang),
+    smiDeductionNote(r, lang) ?? smiWithholdingNote(r, lang),
   ].filter((n): n is string => Boolean(n));
   return [
     `<h2 id="res">${esc(t.results)}</h2>`,
@@ -132,7 +134,8 @@ const STYLE = [
 
 export function renderNetSalaryEmbed(lang: CalcEmbedLocale, search: URLSearchParams): string {
   const input = netSalaryInput(search);
-  const result = calculateNetSalary(input);
+  // Runs per request: the day's rules (2027's official figures from 1 Jan 2027, Madrid).
+  const result = calculateNetSalary(input, salaryRulesOn(madridToday()));
   const w = W[lang];
   const t = CALC_COPY[lang];
   const full = `${absoluteUrl(netSalaryPath(lang))}${writeHash(result.input)}`;
@@ -143,7 +146,7 @@ export function renderNetSalaryEmbed(lang: CalcEmbedLocale, search: URLSearchPar
     style: STYLE,
     body: [
       `<h1>${esc(w.title)}</h1>`,
-      `<p>${esc(t.intro)}</p>`,
+      `<p>${esc(result.rulesYear === 2027 ? t.intro2027 : t.intro)}</p>`,
       form(lang, result.input),
       results(lang, result),
       `<p>${esc(t.disclaimer)} ${esc(w.notCovered)}</p>`,

@@ -1,4 +1,5 @@
 import { AdSlot } from "@/components/AdSlot";
+import { madridDay } from "@/lib/seo/article-dates";
 import { PageByline } from "@/components/PageByline";
 import { SourceMethod } from "@/components/SourceMethod";
 import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
@@ -56,6 +57,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 
 import { WidowPensionCalculator } from "./WidowPensionCalculator";
 
+import { caDel } from "@/lib/programmatic/holidays/format";
 /**
  * "Pensión de viudedad: requisitos y cuánto se cobra" / "Pensió de viduïtat"
  * / "Spain widow's pension": the calculator (server-rendered on a
@@ -341,7 +343,7 @@ export function WidowPensionRoute({ locale }: { locale: WpLocale }) {
     ],
     ca: [
       "La inscripció és en un registre de parelles de fet de la comunitat autònoma o de l'ajuntament, o una escriptura pública. Cap dels dos no podia estar casat amb una altra persona ni tenir una altra parella de fet.",
-      `**Convalidat.** El Reial decret llei 31/2026 és vigent des del ${D(RDL31_IN_FORCE)} i la Diputació Permanent del Congrés el va convalidar ${on(RDL31_CONVALIDATED)} (BOE del ${D(RDL31_CONVALIDATION_BOE)}).`,
+      `**Convalidat.** El Reial decret llei 31/2026 és vigent des ${caDel(D(RDL31_IN_FORCE))} i la Diputació Permanent del Congrés el va convalidar ${on(RDL31_CONVALIDATED)} (BOE ${caDel(D(RDL31_CONVALIDATION_BOE))}).`,
       "**Morts anteriors al 21/10/2026**: si aleshores no es va poder causar la pensió i avui compliu la nova regla, es pot demanar en els 12 mesos següents a aquella data, amb efectes des del mes següent a la sol·licitud (disposició transitòria 48a).",
       "Si la parella de fet s'havia trencat abans de la mort, s'aplica el mateix que als divorciats: cal pensió compensatòria (art. 221.3).",
     ],
@@ -448,7 +450,7 @@ export function WidowPensionRoute({ locale }: { locale: WpLocale }) {
     ],
     ca: [
       "**Per internet**: al Portal de Prestaciones de la Seguretat Social.",
-      `**En paper**: amb el formulari «Solicitud de viudedad, orfandad y favor de familiares» (versió del ${D(FORM_DATE)}), en un CAISS amb cita prèvia, per correu a la direcció provincial o en qualsevol registre oficial.`,
+      `**En paper**: amb el formulari «Solicitud de viudedad, orfandad y favor de familiares» (versió ${caDel(D(FORM_DATE))}), en un CAISS amb cita prèvia, per correu a la direcció provincial o en qualsevol registre oficial.`,
       "**Documents**: DNI o NIE, certificat de defunció i, segons el cas, llibre de família o acta de matrimoni, sentència de separació o divorci i la pensió compensatòria, certificat d'inscripció de la parella de fet i d'empadronament.",
       `**Des de quan**: si la demanes en els ${h.retroMonths} mesos següents, des de l'endemà de la mort (des del dia 1 del mes següent si la persona morta era pensionista); si no, amb ${h.retroMonths} mesos d'endarreriments. El dret no prescriu.`,
     ],
@@ -589,7 +591,7 @@ export function WidowPensionRoute({ locale }: { locale: WpLocale }) {
 
           <div className="ci-shell py-10">
             <div className="ci-prose">
-              <WidowPensionCalculator locale={locale} initial={DEFAULT_INPUT} asOf={RULES_AS_OF} />
+              <WidowPensionCalculator locale={locale} initial={DEFAULT_INPUT} asOf={RULES_AS_OF} serverToday={madridDay(new Date())} />
               <SourceMethod spec={calcSourceMethod("widow-pension")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">
                 {disclaimer} <A href={SOURCES.ssWidow.url}>{procedureLink}</A>.

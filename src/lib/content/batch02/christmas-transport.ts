@@ -22,7 +22,7 @@ import {
   type B2Key,
   type B2Source,
 } from "./shared";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Transport in Barcelona over Christmas, New Year and Reis 2026-27: metro,
@@ -1095,7 +1095,7 @@ export function buildTransportBody(locale: Locale, announced: Record<OperatorKey
         question: L({ ca: "Quins trens d'FGC funcionen tota la nit de Cap d'Any?", es: "¿Qué trenes de FGC funcionan toda la noche de Fin de Año?", en: "Which FGC trains run all night on New Year's Eve?" }),
         answer: fgcNye
           ? L({
-              ca: `El 2026-27, FGC ja ho ha anunciat: ${fgcNye.ca} ([nota del ${dateYear(fgcSlot!.published ?? fgcSlot!.read, "ca")}](${fgcSlot!.url})); les freqüències encara no les ha donat. El 2025 ${fgc.days.newYearsEve!.text.ca}.`,
+              ca: `El 2026-27, FGC ja ho ha anunciat: ${fgcNye.ca} ([nota ${caDel(dateYear(fgcSlot!.published ?? fgcSlot!.read, "ca"))}](${fgcSlot!.url})); les freqüències encara no les ha donat. El 2025 ${fgc.days.newYearsEve!.text.ca}.`,
               es: `En 2026-27, FGC ya lo ha anunciado: ${fgcNye.es} ([nota del ${dateYear(fgcSlot!.published ?? fgcSlot!.read, "es")}](${fgcSlot!.url})); las frecuencias aún no las ha dado. En 2025 ${fgc.days.newYearsEve!.text.es}.`,
               en: `For 2026-27 FGC has already announced it: ${fgcNye.en} ([note of ${dateYear(fgcSlot!.published ?? fgcSlot!.read, "en")}](${fgcSlot!.url})); it has not given the frequencies yet. In 2025 ${fgc.days.newYearsEve!.text.en}.`,
             })

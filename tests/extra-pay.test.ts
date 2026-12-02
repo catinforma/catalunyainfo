@@ -9,7 +9,8 @@ import { searchShortcuts } from "../src/lib/content/search-shortcuts.ts";
 import { HUB_GROUPS, calculatorCard } from "../src/lib/programmatic/calculators/hub.ts";
 import { CALCULATORS, CALCULATORS_ROOT, CALC_LOCALES, calcEditions, calculatorSlugs } from "../src/lib/programmatic/calculators/paths.ts";
 import { CALC_COPY, EP_LOCALES, EXTRA_META, extraPayEditions, extraPayPath } from "../src/lib/programmatic/extra-pay/copy.ts";
-import { DEFAULT_INPUT, EXAMPLE_START, calculateExtraPay, pageExamples, workerRate } from "../src/lib/programmatic/extra-pay/engine.ts";
+import { DEFAULT_INPUT, EXAMPLE_START, LADDER_SALARIES, calculateExtraPay, pageExamples, salaryLadder, workerRate } from "../src/lib/programmatic/extra-pay/engine.ts";
+import { SMI_2026 } from "../src/lib/programmatic/smi/rules.ts";
 import { EXTRA_PAY_RULES_AS_OF, EXTRA_PAY_RULES_UNTIL, EXTRA_PAY_YEAR, OFFICIAL_LINKS, QUOTE, SOURCES, accrualPeriod } from "../src/lib/programmatic/extra-pay/rules.ts";
 import { extraPaySitemapEntries } from "../src/lib/programmatic/extra-pay/sitemap.ts";
 import { DEFAULT_INPUT as SALARY_DEFAULT, calculateNetSalary } from "../src/lib/programmatic/net-salary/engine.ts";
@@ -186,7 +187,7 @@ test("titles and descriptions fit the snippet; the three editions are complete",
 
 test("the page: server-rendered answer, official quotes and tools, YMYL disclaimer, links both ways", () => {
   const src = read(PAGE);
-  assert.match(src, /<ExtraPayCalculator locale=\{locale\} initial=\{DEFAULT_INPUT\} \/>/);
+  assert.match(src, /<ExtraPayCalculator locale=\{locale\} initial=\{DEFAULT_INPUT\} serverToday=\{madridDay\(new Date\(\)\)\} \/>/);
   assert.match(src, /<p className="ci-measure mt-4 text-lg text-\[var\(--color-ink-soft\)\]">\{lead\}<\/p>/);
   for (const q of ["QUOTE.et31", "QUOTE.lgss147", "QUOTE.orden1", "QUOTE.rirpf82"]) assert.ok(src.includes(q), q);
   assert.match(src, /OFFICIAL_LINKS\.aeatSimulator/);
@@ -223,6 +224,33 @@ test("sitemap (hreflang), hub card in the work group, llms.txt", () => {
   assert.equal(searchShortcuts("es", "paga extra")[0]?.href, extraPayPath("es"));
   assert.equal(searchShortcuts("ca", "paga extra de Nadal")[0]?.href, extraPayPath("ca"));
   assert.equal(searchShortcuts("en", "christmas bonus")[0]?.href, extraPayPath("en"));
+});
+
+test("2 Dec 2026: net extra pay by salary (engine ladder, minimum wage first) and the Christmas questions in the searchers' words", () => {
+  const ladder = salaryLadder(SMI_2026.annual);
+  assert.equal(ladder.length, LADDER_SALARIES.length + 1);
+  assert.equal(SMI_2026.annual, SMI_2026.monthly * 14);
+  assert.ok(ladder[0]!.smi && !ladder.slice(1).some((r) => r.smi));
+  assert.equal(ladder[0]!.gross, SMI_2026.monthly);
+  for (const r of ladder) {
+    assert.equal(r.gross, Math.round((r.annual / 14) * 100) / 100, `${r.annual}`);
+    assert.equal(r.net, Math.round((r.gross - r.irpf!) * 100) / 100, `${r.annual}`);
+    assert.equal(r.proratedGross, Math.round((r.gross / 12) * 100) / 100, `${r.annual}`);
+  }
+  // The 30,000 € row is the page's own example.
+  const base = pageExamples().base;
+  const row = ladder.find((r) => r.annual === 30000)!;
+  assert.deepEqual([row.gross, row.rate, row.net], [base.gross, base.rate, base.net]);
+  // Rates never fall as the salary rises.
+  for (let i = 1; i < ladder.length; i++) assert.ok(ladder[i]!.rate! >= ladder[i - 1]!.rate!);
+  const src = read(PAGE);
+  assert.match(src, /salaryLadder\(SMI_2026\.annual\)/);
+  assert.match(src, /<h2 id="neta-segun-sueldo">\{h\.ladder\}<\/h2>/);
+  for (const q of ["¿La paga extra se tiene que pagar antes del 20 de diciembre?", "La paga extra s'ha de pagar abans del 20 de desembre?", "Does the Christmas extra pay have to be paid before 20 December?", "(la paga doble)", "con el salario mínimo?", "amb el salari mínim?", "on the minimum wage?"]) {
+    assert.ok(src.includes(q), q);
+  }
+  // ET art. 29.3 (late-payment interest), read 2 Dec 2026 on BOE-A-2015-11430: «El interés por mora en el pago del salario será el diez por ciento de lo adeudado.»
+  assert.match(src, /10 % de lo adeudado/);
 });
 
 /* -------------------------------------------------------------------------- */

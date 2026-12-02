@@ -34,7 +34,7 @@ import {
   RDL29_CONVALIDATED,
   REVALUATION_REDUCTION,
   RULES_AS_OF,
-  RULES_UNTIL,
+  RULES_REVIEW_FROM,
   SOURCES,
   TABLES,
   type Source,
@@ -125,9 +125,9 @@ export function PlusvaliaRoute({ locale }: { locale: PvLocale }) {
     en: `Spain's plusvalía municipal taxes the rise in value of the land under urban property when it is sold, inherited or given away. It is worked out two ways and you can pay on the lower: the land's cadastral value times a coefficient for the years held, or the real gain on the land's share. The maximum coefficients change on 1 December 2026: the same flat, with €60,000 of land and 14 years, goes from ${M(nov.toPay)} to ${M(dec.toPay)} at 30%.`,
   });
   const fresh = L(locale, {
-    es: `Normas revisadas ${on(RULES_AS_OF)} en el BOE: texto refundido de la Ley Reguladora de las Haciendas Locales, arts. 104 a 110 (texto consolidado actualizado ${on(CONSOLIDATED_AS_OF)}), y Real Decreto-ley 29/2026, convalidado ${on(RDL29_CONVALIDATED)}. Se revisan de nuevo ${from(RULES_UNTIL)}: los coeficientes se actualizan cada año.`,
-    ca: `Normes revisades ${on(RULES_AS_OF)} al BOE: text refós de la Llei reguladora de les hisendes locals, arts. 104 a 110 (text consolidat actualitzat ${on(CONSOLIDATED_AS_OF)}), i Reial decret llei 29/2026, convalidat ${on(RDL29_CONVALIDATED)}. Es tornen a revisar ${from(RULES_UNTIL)}: els coeficients s'actualitzen cada any.`,
-    en: `Rules checked ${on(RULES_AS_OF)} in the BOE: the consolidated Local Finance Act (TRLRHL), arts. 104 to 110 (consolidated text updated ${on(CONSOLIDATED_AS_OF)}), and Royal Decree-law 29/2026, ratified ${on(RDL29_CONVALIDATED)}. Due for a fresh check ${from(RULES_UNTIL)}: the coefficients are updated every year.`,
+    es: `Normas revisadas ${on(RULES_AS_OF)} en el BOE: texto refundido de la Ley Reguladora de las Haciendas Locales, arts. 104 a 110 (texto consolidado actualizado ${on(CONSOLIDATED_AS_OF)}), y Real Decreto-ley 29/2026, convalidado ${on(RDL29_CONVALIDATED)}. Se revisan de nuevo ${from(RULES_REVIEW_FROM)}: los coeficientes se actualizan cada año.`,
+    ca: `Normes revisades ${on(RULES_AS_OF)} al BOE: text refós de la Llei reguladora de les hisendes locals, arts. 104 a 110 (text consolidat actualitzat ${on(CONSOLIDATED_AS_OF)}), i Reial decret llei 29/2026, convalidat ${on(RDL29_CONVALIDATED)}. Es tornen a revisar ${from(RULES_REVIEW_FROM)}: els coeficients s'actualitzen cada any.`,
+    en: `Rules checked ${on(RULES_AS_OF)} in the BOE: the consolidated Local Finance Act (TRLRHL), arts. 104 to 110 (consolidated text updated ${on(CONSOLIDATED_AS_OF)}), and Royal Decree-law 29/2026, ratified ${on(RDL29_CONVALIDATED)}. Due for a fresh check ${from(RULES_REVIEW_FROM)}: the coefficients are updated every year.`,
   });
   const disclaimer = L(locale, {
     es: "Estimación orientativa. El importe oficial es la liquidación o la autoliquidación de tu ayuntamiento, con el tipo, los coeficientes y las bonificaciones de su ordenanza fiscal y los valores que compruebe. Si hay usufructos u otros derechos reales, expropiaciones, terrenos sin valor catastral o una transmisión anterior no sujeta, consulta a tu ayuntamiento o a un asesor.",

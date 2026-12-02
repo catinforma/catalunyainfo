@@ -80,7 +80,20 @@ export type AnalyticsEvent =
   // Spain school calendar's Christmas table (a same-page anchor, no script of
   // its own). `region` is the community's slug from a closed list; the
   // question it answers: do families use the list, and which communities?
-  | { name: "school_region_jump"; params: { region: SchoolJumpRegion; locale: string } };
+  | { name: "school_region_jump"; params: { region: SchoolJumpRegion; locale: string } }
+  // 2 Dec 2026 (PLA-10K 13.2 pilot B): a tap on a place's phone, map or web
+  // link in a contact block marked `data-ci-placement="place_contact"` (the
+  // recycling-centre town pages: first-screen facts and each centre's
+  // address list). `method` is the kind of link (GA4's registered `method`
+  // dimension, the one `share` and `ics_subscribe_click` fill); the page is
+  // GA4's own page path. No number, address or URL is sent. The question:
+  // does the page lead to the trip (a call or a route), not only a read?
+  | { name: "place_contact_click"; params: { method: PlaceContactMethod; locale: string } };
+
+/** `data-ci-placement` of a place's contact block (phone, map, web), lib/analytics/clicks.ts classifyPlaceContactClick. */
+export const PLACE_CONTACT_PLACEMENT = "place_contact";
+export const PLACE_CONTACT_METHODS = ["phone", "map", "web"] as const;
+export type PlaceContactMethod = (typeof PLACE_CONTACT_METHODS)[number];
 
 /** `data-ci-placement` of the school calendar's "go to your community" list, and the prefix of its row ids (school-spain/body.ts CCAA_ROW_PREFIX). */
 export const SCHOOL_JUMP_PLACEMENT = "school_jump";
@@ -203,6 +216,8 @@ export const CALCULATOR_USE_IDS = [
   "tourist-tax",
   "transport-pass",
   "block-calculator",
+  // The IBI calculator of the municipal-taxes pages (lib/programmatic/local-taxes, 2 Dec 2026): hub and town pages, not in the registry.
+  "local-taxes",
 ] as const;
 export type CalculatorUseId = (typeof CALCULATOR_USE_IDS)[number];
 
@@ -238,6 +253,7 @@ export const ANALYTICS_EVENTS: AnalyticsEventName[] = [
   "town_select",
   "search_no_results",
   "school_region_jump",
+  "place_contact_click",
 ];
 
 declare global {

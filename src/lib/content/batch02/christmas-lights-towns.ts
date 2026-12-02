@@ -153,11 +153,7 @@ export interface LightsTown {
 }
 
 const READ = "2026-11-04";
-const READ_12NOV = "2026-11-12";
-const READ_20NOV = "2026-11-20";
 const READ_25NOV = "2026-11-25";
-const READ_27NOV = "2026-11-27";
-const READ_28NOV = "2026-11-28";
 const READ_29NOV = "2026-11-29";
 
 export const LIGHTS_TOWNS: readonly LightsTown[] = [

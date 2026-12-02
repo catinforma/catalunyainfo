@@ -7,7 +7,7 @@ import { SCHOOL_YEARS, schoolStatusOn } from "@/lib/content/school/calendar";
 import { BOE_2027, regionList, spainScope, type SpainScope } from "./boe-2027";
 import { NEXT_YEAR, SNAPSHOT, aranSwap, nextYearPlacesOn, regionalDays, type NextYearPlaces } from "./data";
 import type { DateContent, DateSection } from "./dates";
-import { addDays, caDayArticle, caEl, capitalize, type DateLocale, dayMonth, dayMonthYear, weekdayDayMonth, weekdayName } from "./format";
+import { addDays, caAl, caDayArticle, caDel, caEl, capitalize, type DateLocale, dayMonth, dayMonthYear, weekdayDayMonth, weekdayName } from "./format";
 import { GUIDES, OFFICIAL, type GuideKey } from "./links";
 import { esName, joinList } from "./names";
 import { LOCAL_2027, TRANCHE_4, sameDayIn2026 } from "./paths";
@@ -700,7 +700,7 @@ function transportParagraph(iso: string, locale: DateLocale): string | null {
   const next = addDays(iso, 1);
   if (!OFF.has(next)) return null;
   return {
-    ca: `La nit del ${Number(iso.slice(8))} al ${dayMonth(next, "ca")} és vigília de festiu. ${pointer}`,
+    ca: `La nit ${caDel(Number(iso.slice(8)))} ${caAl(dayMonth(next, "ca"))} és vigília de festiu. ${pointer}`,
     es: `La noche del ${Number(iso.slice(8))} al ${dayMonth(next, "es")} es víspera de festivo. ${pointer}`,
     en: `The night of ${dayMonth(iso, "en")} is the eve of a public holiday. ${pointer}`,
   }[locale];
@@ -733,7 +733,7 @@ function answerFor(iso: string, kind: DayKind2027, local: NextYearPlaces, locale
     const aran = iso === ARAN.replaces;
     const where = aran
       ? L(
-          `és festiu a Catalunya (Ordre EMT/52/2026), excepte a l'Aran, on el substitueix la ${ARAN.name.ca} del ${dayMonth(ARAN.date, "ca")}.`,
+          `és festiu a Catalunya (Ordre EMT/52/2026), excepte a l'Aran, on el substitueix la ${ARAN.name.ca} ${caDel(dayMonth(ARAN.date, "ca"))}.`,
           `es festivo en Cataluña (Orden EMT/52/2026), excepto en Arán, donde lo sustituye la ${ARAN.name.es} del ${dayMonth(ARAN.date, "es")}.`,
           `is a public holiday in Catalonia (Order EMT/52/2026), except in Aran, where the ${ARAN.name.en} on ${dayMonth(ARAN.date, "en")} replaces it.`,
         )

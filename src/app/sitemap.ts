@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 
 import { siteAuthorPath } from "@/lib/content/author";
-import { allIndexablePaths, countBySection } from "@/lib/content/repository";
+import { allIndexablePaths, countBySection, listBySection } from "@/lib/content/repository";
 import { HTML_LANG, LOCALES, X_DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { allSystemPaths, sectionPath } from "@/lib/i18n/routes";
 import { absoluteUrl, indexingAllowed } from "@/lib/site";
 import { indexableSitemapLanguages, isHomeCluster } from "@/lib/seo/metadata";
 import { isNoindexPath } from "@/lib/seo/low-demand";
+import { NEWS_INDEX_SCAN, newsIndexIndexable } from "@/lib/seo/news-section";
 import { isRedirectSource } from "@/lib/seo/redirected";
 import { electionsSitemap } from "@/lib/programmatic/elections/pages";
 import { holidaySitemapEntries } from "@/lib/programmatic/holidays/paths";
@@ -56,6 +57,9 @@ import { EURIBOR_SNAPSHOT } from "@/lib/programmatic/euribor/data";
 import { mortgageSitemapEntries } from "@/lib/programmatic/mortgage/page";
 import { itvSitemapEntries } from "@/lib/programmatic/itv/page";
 import { weeklyMarketsSitemapEntries } from "@/lib/programmatic/weekly-markets/sitemap";
+import { itvStationsSitemapEntries } from "@/lib/programmatic/itv-stations/sitemap";
+import { recyclingCentresSitemapEntries } from "@/lib/programmatic/recycling-centres/sitemap";
+import { localTaxesSitemapEntries } from "@/lib/programmatic/local-taxes/sitemap";
 import { rentPricesSitemapEntries } from "@/lib/programmatic/rent-prices/sitemap";
 import { zonaAzulSitemapEntries } from "@/lib/programmatic/zona-azul/sitemap";
 import { htSitemapEntries } from "@/lib/programmatic/home-purchase-tax/page";
@@ -150,7 +154,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await Promise.all(
     LOCALES.flatMap((locale) =>
       HUBS.map(async (key) => {
-        if ((await countBySection(locale, key)) > 0) {
+        // The news index only once it may be indexed (plan 15.2, lib/seo/news-section.ts), as its robots meta says.
+        const listed =
+          key === "news"
+            ? newsIndexIndexable(await listBySection(locale, key, { limit: NEWS_INDEX_SCAN }))
+            : (await countBySection(locale, key)) > 0;
+        if (listed) {
           populatedHubs.add(sectionPath(key, locale));
         }
       }),
@@ -273,6 +282,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...dated("zona-azul", [...zonaAzulSitemapEntries()]),
     // Weekly street markets of Vic and Mataró (council pages, 25 Nov 2026 pilot), in ca, es and en.
     ...dated("mercats-setmanals", [...weeklyMarketsSitemapEntries()]),
+    // Recycling centres of the 50 largest towns with readable hours (Generalitat register 8gmd-gz7i, PLA-10K 13.2 pilot B, 1 Dec 2026), in ca, es and en.
+    // Dataset pages: lastmod = the snapshot's read day, the Dataset dateModified they print.
+    ...dated("deixalleries", [...recyclingCentresSitemapEntries()], { dataOnly: true }),
+    // Municipal taxes (IBI, road tax, ICIO, IAE) of the 50 largest towns, Ministerio de Hacienda 2026 file (PLA-10K 13.2, 2 Dec 2026), in ca, es and en.
+    ...dated("impostos-municipals", [...localTaxesSitemapEntries()]),
+    // The 50 ITV stations of Catalonia (Generalitat register 7dyp-y4dd, 2 Dec 2026), in ca, es and en; lastmod = the snapshot's read day.
+    ...dated("itv-estacions", [...itvStationsSitemapEntries()], { dataOnly: true }),
     // Average rent and tensioned zone for the 50 largest towns (Incasòl deposits, PLA-10K 13.2 pilot, 1 Dec 2026), in ca, es and en.
     // Dataset pages: lastmod = the snapshot's read day, the Dataset dateModified they print.
     ...dated("lloguer", [...rentPricesSitemapEntries()], { dataOnly: true }),

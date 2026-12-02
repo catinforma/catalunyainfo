@@ -275,7 +275,19 @@ export const MONTJUIC: B2Article = {
 // "Aquesta modalitat només es pot tramitar de manera presencial". The
 // opening-days table and the lead say "autumn": re-read before the December
 // openings (TIBIDABO_CALENDAR_REREAD_BY, tests/en-pages-25nov.test.ts).
-export const TIBIDABO_CALENDAR_REREAD_BY = "2026-12-14";
+// Re-read 2 Dec 2026 (worker 28C, curl with a browser User-Agent, both HTTP 200):
+// /horaris unchanged ("Desembre: caps de setmana i 7, 8, 21, 22, 23, 24, 28, 29 i
+// 30 de desembre.", "Gener: 2, 3, 4 i 5.", panoramic area "De març a desembre:
+// cada dia (excepte el 25 i 26 de desembre)", Cuca de Llum "25/12, 26/12 i 01/01:
+// de 10 h a 14 h"; the page itself said "02 de desembre, 2026 ... Tancat ...
+// Pròxima obertura 05 de desembre"); /tarifes unchanged ("Entrada + Cuca de Llum
+// 39€", "15,5€", "21,5€", "TibiClub Individual 68€", "Promoció vàlida fins al 5
+// de gener de 2027"). The "autumn" wording (lead, descriptions, opening paragraph,
+// two FAQs) said the park opens only at weekends and holidays, which is wrong from
+// Monday 7 December: now it gives the December days. Next re-read 30 Dec: the copy
+// talks about December and 2-5 January, the 2027 rates and calendar should be out,
+// and the title's "2026" needs the new year (28-day window from today ends 30 Dec).
+export const TIBIDABO_CALENDAR_REREAD_BY = "2026-12-30";
 const TIBIDABO_VERIFIED = "2026-10-28";
 const TIBIDABO_CALENDAR = "https://www.tibidabo.cat/ca/planifica-la-visita/horaris";
 
@@ -295,7 +307,7 @@ const TIBIDABO_META: Record<Locale, Meta> = {
     title: "Tibidabo: preus de l'entrada, horaris del parc, funicular i com arribar-hi",
     seoTitle: "Tibidabo 2026: preus de l'entrada, horaris i com arribar-hi",
     seoDescription:
-      "El parc del Tibidabo obre els caps de setmana a la tardor (39 €). Com pujar-hi: FGC, bus 196 i la Cuca de Llum; el Tramvia Blau és tancat per obres.",
+      "El Tibidabo obre al desembre els caps de setmana i el 7, 8, 21-24 i 28-30 (entrada 39 €). Com pujar-hi: FGC, bus 196 i Cuca de Llum; Tramvia Blau tancat.",
     excerpt: "Quan obre el parc del Tibidabo, quant costa, com s'hi puja ara que el Tramvia Blau és tancat i què hi ha al Sagrat Cor, amb dades oficials.",
   },
   es: {
@@ -303,7 +315,7 @@ const TIBIDABO_META: Record<Locale, Meta> = {
     title: "Tibidabo: precio de la entrada, horario del parque, funicular y cómo llegar",
     seoTitle: "Tibidabo 2026: precio de la entrada, horario y cómo llegar",
     seoDescription:
-      "El parque del Tibidabo abre los fines de semana en otoño (39 €). Cómo subir: FGC, bus 196 y la Cuca de Llum; el Tramvia Blau está cerrado por obras.",
+      "El Tibidabo abre en diciembre los fines de semana y el 7, 8, 21-24 y 28-30 (entrada 39 €). Cómo subir: FGC, bus 196 y Cuca de Llum; Tramvia Blau cerrado.",
     excerpt: "Cuándo abre el parque del Tibidabo, cuánto cuesta, cómo se sube ahora que el Tramvia Blau está cerrado y qué hay en el Sagrado Corazón, con datos oficiales.",
   },
   en: {
@@ -311,7 +323,7 @@ const TIBIDABO_META: Record<Locale, Meta> = {
     title: "Tibidabo amusement park: ticket prices, opening hours, funicular and how to get there",
     seoTitle: "Tibidabo tickets and prices 2026, hours and how to get there",
     seoDescription:
-      "Tibidabo tickets from €39 (funicular included), autumn opening days, Cuca de Llum fares, FGC + bus 196, discounts and parking. Tramvia Blau closed.",
+      "Tibidabo tickets from €39 (funicular included), December opening days (weekends, 7-8, 21-24, 28-30), Cuca de Llum fares, FGC + bus 196. Tramvia Blau closed.",
     excerpt: "When Tibidabo amusement park opens, what it costs, how to get up now the Tramvia Blau is closed, and the Sagrat Cor church at the top, from official sources.",
   },
 };
@@ -331,10 +343,10 @@ type TT = {
 
 const TIBIDABO_COPY: Record<Locale, TT> = {
   en: {
-    lead: "A Tibidabo amusement-park ticket costs **€39** (over 120 cm) and includes the **Cuca de Llum** funicular; in autumn the full park opens on **weekends and public holidays only**. To get up, take the FGC L7 to Avinguda Tibidabo, then **bus 196** (the Tramvia Blau is closed for works) to Plaça Doctor Andreu and the funicular.",
+    lead: "A Tibidabo amusement-park ticket costs **€39** (over 120 cm) and includes the **Cuca de Llum** funicular; in December the full park opens on **weekends and on 7, 8, 21, 22, 23, 24, 28, 29 and 30 December**, and in January from 2 to 5 January. To get up, take the FGC L7 to Avinguda Tibidabo, then **bus 196** (the Tramvia Blau is closed for works) to Plaça Doctor Andreu and the funicular.",
     openTitle: "Tibidabo opening hours and days",
     open: [
-      `In October and November 2026 the full park opens on **weekends and public holidays**. On weekdays it is closed, but the **Panoramic Area** at the top, with the oldest rides, stays open. [The official calendar gives each day's hours](${TIBIDABO_CALENDAR}).`,
+      `In December 2026 the full park opens on **weekends and on 7, 8, 21, 22, 23, 24, 28, 29 and 30 December**. On the other days it is closed, but the **Panoramic Area** at the top, with the oldest rides, is open every day except 25 and 26 December. [The official calendar gives each day's hours](${TIBIDABO_CALENDAR}).`,
       "The rides open at **11:00**. Ticket offices open at 10:00 at the Tibidabo Store, the Vall d'Hebron car park and the funicular's lower station, at 10:30 in Plaça del Tibidabo and at 11:00 at the top car park. Closing time changes from day to day, so check the calendar for yours.",
     ],
     daysCaption: "Tibidabo opening days, autumn and winter",
@@ -345,7 +357,7 @@ const TIBIDABO_COPY: Record<Locale, TT> = {
       ["January", "2, 3, 4 and 5 January", "2, 3, 4 and 5 January"],
       ["February", "No opening days listed", "Weekends"],
     ],
-    daysNote: "From the schedules page on tibidabo.cat, checked on 28 October and again on 25 November 2026 (no change). The park reserves the right to change its timetables.",
+    daysNote: "From the schedules page on tibidabo.cat, checked on 28 October, 25 November and 2 December 2026 (no change). The park reserves the right to change its timetables.",
     priceCaption: "Tibidabo tickets",
     priceHeaders: ["Ticket", "Over 120 cm", "90–120 cm", "Over 60"],
     priceRows: [
@@ -384,8 +396,8 @@ const TIBIDABO_COPY: Record<Locale, TT> = {
       "The church's lift to the second and third terraces, with an audio guide, costs €8.50. From November to February the basilica, terrace and lift open 10:30–17:45 (October and March 10:30–18:45); the crypt opens 9:00–20:00. There is no ticket office at the church: buy online in advance.",
     ],
     faq: [
-      { question: "Is Tibidabo amusement park open on weekdays?", answer: "Not in autumn: the full park opens on weekends and holidays, while the Panoramic Area also opens on weekdays." },
-      { question: "What are Tibidabo amusement park's opening hours?", answer: "Rides open at 11:00; closing time changes from day to day and is on the park's calendar. In October and November the full park opens at weekends and on public holidays." },
+      { question: "Is Tibidabo amusement park open on weekdays?", answer: "Only on some days: in December the full park opens on weekends and on 7, 8, 21, 22, 23, 24, 28, 29 and 30 December, and in January from 2 to 5 January. The Panoramic Area also opens on weekdays, every day except 25 and 26 December." },
+      { question: "What are Tibidabo amusement park's opening hours?", answer: "Rides open at 11:00; closing time changes from day to day and is on the park's calendar. In December the full park opens on weekends and on 7, 8, 21, 22, 23, 24, 28, 29 and 30 December." },
       { question: "How much is a Tibidabo ticket?", answer: "€39 for visitors over 120 cm, €15.50 for 90–120 cm, €11.70 for over-60s; under 90 cm free. The panoramic-area pass costs €21.50." },
       { question: "How much is the Tibidabo funicular?", answer: "€13.50 return on its own (€6.75 reduced, €3.95 for over-60s); it is included in every park ticket." },
       { question: "What are the Tibidabo funicular's hours?", answer: "On park days, from 10:30 until 30 minutes after the park closes; on days when only the Panoramic Area is open, from 11:00 until 15 minutes after closing. On 25 and 26 December and 1 January, from 10:00 to 14:00." },
@@ -400,10 +412,10 @@ const TIBIDABO_COPY: Record<Locale, TT> = {
     note: "Opening days change through the year: check the official calendar for your date.",
   },
   es: {
-    lead: "La entrada al parque de atracciones del Tibidabo cuesta **39 €** (más de 120 cm) e incluye el funicular **Cuca de Llum**; en otoño el parque completo abre **solo fines de semana y festivos**. Para subir, FGC L7 hasta Avinguda Tibidabo, **bus 196** (el Tramvia Blau está cerrado por obras) hasta la plaza Doctor Andreu y funicular.",
+    lead: "La entrada al parque de atracciones del Tibidabo cuesta **39 €** (más de 120 cm) e incluye el funicular **Cuca de Llum**; en diciembre el parque completo abre **fines de semana y el 7, 8, 21, 22, 23, 24, 28, 29 y 30 de diciembre**, y en enero, del 2 al 5. Para subir, FGC L7 hasta Avinguda Tibidabo, **bus 196** (el Tramvia Blau está cerrado por obras) hasta la plaza Doctor Andreu y funicular.",
     openTitle: "Horario del Tibidabo y días de apertura",
     open: [
-      `En octubre y noviembre de 2026 el parque completo abre **fines de semana y festivos**. Entre semana está cerrado, pero la **Zona Panorámica** de arriba, con las atracciones más antiguas, sigue abierta. [El calendario oficial da el horario de cada día](${TIBIDABO_CALENDAR}).`,
+      `En diciembre de 2026 el parque completo abre **fines de semana y el 7, 8, 21, 22, 23, 24, 28, 29 y 30 de diciembre**. Los demás días está cerrado, pero la **Zona Panorámica** de arriba, con las atracciones más antiguas, abre todos los días salvo el 25 y el 26 de diciembre. [El calendario oficial da el horario de cada día](${TIBIDABO_CALENDAR}).`,
       "Las atracciones abren a las **11:00**. Las taquillas abren a las 10:00 en la Tibidabo Store, el aparcamiento de la Vall d'Hebron y la estación inferior del funicular, a las 10:30 en la plaza del Tibidabo y a las 11:00 en el aparcamiento de la cima. La hora de cierre cambia cada día: consúltala en el calendario.",
     ],
     daysCaption: "Días de apertura del Tibidabo, otoño e invierno",
@@ -414,7 +426,7 @@ const TIBIDABO_COPY: Record<Locale, TT> = {
       ["Enero", "2, 3, 4 y 5 de enero", "2, 3, 4 y 5 de enero"],
       ["Febrero", "Sin días de apertura publicados", "Fines de semana"],
     ],
-    daysNote: "De la página de horarios de tibidabo.cat, comprobada el 28 de octubre y de nuevo el 25 de noviembre de 2026 (sin cambios). El parque se reserva el derecho a cambiar los horarios.",
+    daysNote: "De la página de horarios de tibidabo.cat, comprobada el 28 de octubre, el 25 de noviembre y el 2 de diciembre de 2026 (sin cambios). El parque se reserva el derecho a cambiar los horarios.",
     priceCaption: "Entradas del Tibidabo",
     priceHeaders: ["Entrada", "Más de 120 cm", "90–120 cm", "Mayores de 60"],
     priceRows: [
@@ -453,8 +465,8 @@ const TIBIDABO_COPY: Record<Locale, TT> = {
       "El ascensor del templo a las terrazas segunda y tercera, con audioguía, cuesta 8,50 €. De noviembre a febrero la basílica, la terraza y el ascensor abren de 10:30 a 17:45 (octubre y marzo, de 10:30 a 18:45); la cripta, de 9:00 a 20:00. El templo no tiene taquilla: hay que comprar en línea con antelación.",
     ],
     faq: [
-      { question: "¿Abre el Tibidabo entre semana?", answer: "No en otoño: el parque completo abre fines de semana y festivos, y la Zona Panorámica también entre semana." },
-      { question: "¿Cuál es el horario del Tibidabo?", answer: "Las atracciones abren a las 11:00; la hora de cierre cambia cada día y está en el calendario del parque. En octubre y noviembre el parque completo abre fines de semana y festivos." },
+      { question: "¿Abre el Tibidabo entre semana?", answer: "Solo algunos días: en diciembre el parque completo abre fines de semana y el 7, 8, 21, 22, 23, 24, 28, 29 y 30 de diciembre, y en enero, del 2 al 5. La Zona Panorámica también abre entre semana, todos los días salvo el 25 y el 26 de diciembre." },
+      { question: "¿Cuál es el horario del Tibidabo?", answer: "Las atracciones abren a las 11:00; la hora de cierre cambia cada día y está en el calendario del parque. En diciembre el parque completo abre fines de semana y el 7, 8, 21, 22, 23, 24, 28, 29 y 30 de diciembre." },
       { question: "¿Cuánto vale la entrada al Tibidabo?", answer: "39 € más de 120 cm, 15,50 € de 90 a 120 cm, 11,70 € mayores de 60; menos de 90 cm, gratis. El pase de la Zona Panorámica cuesta 21,50 €." },
       { question: "¿Cuánto cuesta el funicular del Tibidabo?", answer: "13,50 € ida y vuelta por separado (6,75 € reducido, 3,95 € mayores de 60); está incluido en todas las entradas del parque." },
       { question: "¿Abre el Tibidabo en diciembre y enero?", answer: "El parque completo abre fines de semana y el 7, 8, 21, 22, 23, 24, 28, 29 y 30 de diciembre, y después el 2, 3, 4 y 5 de enero; el resto de enero y febrero está cerrado. La Zona Panorámica abre todos los días de diciembre salvo el 25 y el 26, y del 2 al 5 de enero." },
@@ -469,10 +481,10 @@ const TIBIDABO_COPY: Record<Locale, TT> = {
     note: "Los días de apertura cambian a lo largo del año: consulta el calendario oficial para tu fecha.",
   },
   ca: {
-    lead: "L'entrada al parc d'atraccions del Tibidabo costa **39 €** (més de 120 cm) i inclou el funicular **Cuca de Llum**; a la tardor el parc complet obre **només caps de setmana i festius**. Per pujar-hi, FGC L7 fins a Avinguda Tibidabo, **bus 196** (el Tramvia Blau és tancat per obres) fins a la plaça Doctor Andreu i funicular.",
+    lead: "L'entrada al parc d'atraccions del Tibidabo costa **39 €** (més de 120 cm) i inclou el funicular **Cuca de Llum**; al desembre el parc complet obre **caps de setmana i el 7, 8, 21, 22, 23, 24, 28, 29 i 30 de desembre**, i al gener, del 2 al 5. Per pujar-hi, FGC L7 fins a Avinguda Tibidabo, **bus 196** (el Tramvia Blau és tancat per obres) fins a la plaça Doctor Andreu i funicular.",
     openTitle: "Horari del Tibidabo i dies d'obertura",
     open: [
-      `L'octubre i el novembre de 2026 el parc complet obre **caps de setmana i festius**. Entre setmana és tancat, però la **Zona Panoràmica** de dalt, amb les atraccions més antigues, continua oberta. [El calendari oficial dona l'horari de cada dia](${TIBIDABO_CALENDAR}).`,
+      `Al desembre de 2026 el parc complet obre **caps de setmana i el 7, 8, 21, 22, 23, 24, 28, 29 i 30 de desembre**. La resta de dies és tancat, però la **Zona Panoràmica** de dalt, amb les atraccions més antigues, obre cada dia excepte el 25 i el 26 de desembre. [El calendari oficial dona l'horari de cada dia](${TIBIDABO_CALENDAR}).`,
       "Les atraccions obren a les **11:00**. Les taquilles obren a les 10:00 a la Tibidabo Store, l'aparcament de la Vall d'Hebron i l'estació inferior del funicular, a les 10:30 a la plaça del Tibidabo i a les 11:00 a l'aparcament del cim. L'hora de tancament canvia cada dia: consulta-la al calendari.",
     ],
     daysCaption: "Dies d'obertura del Tibidabo, tardor i hivern",
@@ -483,7 +495,7 @@ const TIBIDABO_COPY: Record<Locale, TT> = {
       ["Gener", "2, 3, 4 i 5 de gener", "2, 3, 4 i 5 de gener"],
       ["Febrer", "Sense dies d'obertura publicats", "Caps de setmana"],
     ],
-    daysNote: "De la pàgina d'horaris de tibidabo.cat, comprovada el 28 d'octubre i de nou el 25 de novembre de 2026 (sense canvis). El parc es reserva el dret de canviar els horaris.",
+    daysNote: "De la pàgina d'horaris de tibidabo.cat, comprovada el 28 d'octubre, el 25 de novembre i el 2 de desembre de 2026 (sense canvis). El parc es reserva el dret de canviar els horaris.",
     priceCaption: "Entrades del Tibidabo",
     priceHeaders: ["Entrada", "Més de 120 cm", "90–120 cm", "Majors de 60"],
     priceRows: [
@@ -522,7 +534,7 @@ const TIBIDABO_COPY: Record<Locale, TT> = {
       "L'ascensor del temple a les terrasses segona i tercera, amb audioguia, costa 8,50 €. De novembre a febrer la basílica, la terrassa i l'ascensor obren de 10:30 a 17:45 (octubre i març, de 10:30 a 18:45); la cripta, de 9:00 a 20:00. El temple no té taquilla: cal comprar en línia amb antelació.",
     ],
     faq: [
-      { question: "Obre el Tibidabo entre setmana?", answer: "No a la tardor: el parc complet obre caps de setmana i festius, i la Zona Panoràmica també entre setmana." },
+      { question: "Obre el Tibidabo entre setmana?", answer: "Només alguns dies: al desembre el parc complet obre caps de setmana i el 7, 8, 21, 22, 23, 24, 28, 29 i 30 de desembre, i al gener, del 2 al 5. La Zona Panoràmica també obre entre setmana, cada dia excepte el 25 i el 26 de desembre." },
       { question: "Quant costa l'entrada al Tibidabo?", answer: "39 € més de 120 cm, 15,50 € de 90 a 120 cm, 11,70 € majors de 60; menys de 90 cm, gratis. El passi de la Zona Panoràmica costa 21,50 €." },
       { question: "Quant costa el funicular del Tibidabo?", answer: "13,50 € anada i tornada per separat (6,75 € reduït, 3,95 € majors de 60); és inclòs a totes les entrades del parc." },
       { question: "Quin és l'horari del funicular del Tibidabo?", answer: "Els dies de parc, de 10:30 fins a 30 minuts després del tancament; els dies de Zona Panoràmica, d'11:00 fins a 15 minuts després. El 25 i el 26 de desembre i l'1 de gener, de 10:00 a 14:00." },

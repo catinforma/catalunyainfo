@@ -35,7 +35,8 @@ import {
   type WidowInput,
   type WidowResult,
 } from "@/lib/programmatic/widow-pension/engine";
-import { BURDEN_THRESHOLD, COMPLEMENT_CAP, INCOME_LIMIT, MAX_PENSION } from "@/lib/programmatic/widow-pension/rules";
+import { COMPLEMENT_CAP, INCOME_LIMIT, MAX_PENSION, burdenThresholdOn } from "@/lib/programmatic/widow-pension/rules";
+import { useMadridDay } from "@/components/programmatic/calculators/useMadridDay";
 
 /**
  * "¿Tengo derecho a la pensión de viudedad y cuánto cobraré?": the
@@ -71,7 +72,9 @@ function Question({ legend, hint, children }: { legend: string; hint?: string; c
   );
 }
 
-export function WidowPensionCalculator({ locale, initial, asOf }: { locale: WpLocale; initial: WidowInput; asOf: string }) {
+export function WidowPensionCalculator({ locale, initial, asOf, serverToday }: { locale: WpLocale; initial: WidowInput; asOf: string; serverToday: string }) {
+  // The family-burdens threshold of the day (Madrid): 75 % of the 2027 SMI from 1 Jan 2027, with no new build.
+  const burdenThreshold = burdenThresholdOn(useMadridDay(serverToday));
   const t = CALC_COPY[locale];
   const id = useId();
   const [relationship, setRelationship] = useState<Relationship>(initial.relationship);
@@ -222,7 +225,7 @@ export function WidowPensionCalculator({ locale, initial, asOf }: { locale: WpLo
             <span>{t.disability65}</span>
           </label>
         </p>
-        <Question legend={t.burdens} hint={t.burdensHint(E(BURDEN_THRESHOLD))}>
+        <Question legend={t.burdens} hint={t.burdensHint(E(burdenThreshold))}>
           <YesNo name={`${id}-burdens`} value={familyBurdens} onChange={setFamilyBurdens} {...yn} />
         </Question>
         {money("income", t.otherIncome, otherIncome, setOtherIncome, t.otherIncomeHint)}

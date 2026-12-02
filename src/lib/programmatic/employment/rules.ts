@@ -24,7 +24,8 @@ import { IPREM_MONTHLY } from "@/lib/programmatic/iprem/rules";
 /** The day every figure below was read on the official text. */
 export const RULES_AS_OF = "2026-11-13";
 /** The figures are the 2026 ones: from 1 Jan 2027 a test fails until IPREM, SMI and the 2027 caps are re-read. */
-export const RULES_VALID_UNTIL = "2026-12-31";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. RULES_VALID_UNTIL is the last valid day (the test uses <=): it fails on 15 Jan. */
+export const RULES_VALID_UNTIL = "2027-01-14";
 export const RULES_YEAR = 2026;
 
 /* -------------------------------------------------------------------------- */

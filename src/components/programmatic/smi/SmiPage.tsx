@@ -37,6 +37,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 
 import { SmiCalculator } from "./SmiCalculator";
 
+import { caAl, caDel } from "@/lib/programmatic/holidays/format";
 /**
  * "Salario mínimo (SMI) 2027" / "Salari mínim (SMI) 2027" / "Spain minimum
  * wage (SMI) 2027": the last SMI in the BOE with every amount (month in 14
@@ -190,7 +191,7 @@ export function SmiRoute({ locale, data }: { locale: SmiLocale; data: SmiPageDat
       "Y se aplica desde el 1 de enero aunque el decreto saliera en febrero (disposición final tercera):",
     ],
     ca: [
-      `El Reial decret 126/2026 (BOE del ${day(SMI_2026.published)}) fixa l'SMI per a qualsevol activitat, sense distinció de sexe ni edat (text oficial en castellà):`,
+      `El Reial decret 126/2026 (BOE ${caDel(day(SMI_2026.published))}) fixa l'SMI per a qualsevol activitat, sense distinció de sexe ni edat (text oficial en castellà):`,
       "És per a la jornada completa: amb menys hores es cobra la part proporcional (art. 1):",
       `L'any no pot ser menys de ${money(SMI_2026.annual, "ca")}: «${QUOTE.rd126annual}» (art. 3.1). Compta només el salari en diners, no el que es paga en espècie. Les treballadores i els treballadors de la llar que treballen per hores tenen un mínim propi per hora, que ja inclou les pagues extra i les vacances (art. 4.2):`,
       "I s'aplica des de l'1 de gener encara que el decret sortís al febrer (disposició final tercera):",
@@ -226,7 +227,7 @@ export function SmiRoute({ locale, data }: { locale: SmiLocale; data: SmiPageDat
       [
         done,
         "Projecte de reial decret del Ministeri de Treball",
-        `Publicat ${caDay(d.published)} per a audiència pública (del ${day(d.hearingFrom)} al ${day(d.hearingTo)}): ${money(d.monthly, "ca")} al mes en 14 pagues, ${money(d.annual, "ca")} l'any, ${money(d.daily, "ca")} al dia i ${money(d.domesticHourly, "ca")} l'hora en el treball de la llar (+${pct(d.increase, 1, "ca")}), amb entrada en vigor prevista ${caDay(d.plannedFrom)}. ${sameAsDraft ? "El reial decret aprovat manté aquestes quanties." : "És un projecte: pot canviar abans d'aprovar-se."}`,
+        `Publicat ${caDay(d.published)} per a audiència pública (${caDel(day(d.hearingFrom))} ${caAl(day(d.hearingTo))}): ${money(d.monthly, "ca")} al mes en 14 pagues, ${money(d.annual, "ca")} l'any, ${money(d.daily, "ca")} al dia i ${money(d.domesticHourly, "ca")} l'hora en el treball de la llar (+${pct(d.increase, 1, "ca")}), amb entrada en vigor prevista ${caDay(d.plannedFrom)}. ${sameAsDraft ? "El reial decret aprovat manté aquestes quanties." : "És un projecte: pot canviar abans d'aprovar-se."}`,
       ],
       [done, "Consulta a sindicats i patronal", `${capitalise(caDay(d.socialDialogue))} es va convocar la mesa de diàleg social amb CEOE, CEPYME, CCOO i UGT (l'art. 27.1 de l'Estatut dels Treballadors obliga a consultar-los).`],
       [inBoe ? done : pending, "Aprovació al Consell de Ministres", inBoe ? "Aprovat: el reial decret ja és al BOE." : "Encara no aprovat."],
@@ -461,7 +462,7 @@ export function SmiRoute({ locale, data }: { locale: SmiLocale; data: SmiPageDat
                     caption={L(locale, {
                       // Same past/present switch as the lead (smi/page.ts), so the two never disagree.
                       es: `Proyecto de real decreto del SMI para 2027 (Ministerio de Trabajo, ${day(d.published)}), que ${heard ? "estuvo" : "está"} en audiencia pública hasta el ${day(d.hearingTo)}. No aprobado ni publicado en el BOE.`,
-                      ca: `Projecte de reial decret de l'SMI per al 2027 (Ministeri de Treball, ${day(d.published)}), que ${heard ? "va estar" : "està"} en audiència pública fins al ${day(d.hearingTo)}. No aprovat ni publicat al BOE.`,
+                      ca: `Projecte de reial decret de l'SMI per al 2027 (Ministeri de Treball, ${day(d.published)}), que ${heard ? "va estar" : "està"} en audiència pública fins ${caAl(day(d.hearingTo))}. No aprovat ni publicat al BOE.`,
                       en: `Draft royal decree on the 2027 SMI (Ministry of Labour, ${day(d.published)}), ${heard ? "which was" : "which is"} open to public comment until ${day(d.hearingTo)}. Not approved or published in the BOE.`,
                     })}
                   />

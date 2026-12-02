@@ -9,7 +9,7 @@ import { STRIKES, strikeDays, upcomingStrikes } from "@/lib/content/batch02/stri
 import { HOLIDAY_SOURCE } from "@/lib/content/holidays/calendar";
 import type { Locale } from "@/lib/i18n/config";
 import { MUNICIPALITIES as FUEL } from "@/lib/programmatic/fuel/data";
-import { caDayArticle, dayMonth, dayMonthYear, weekdayName } from "@/lib/programmatic/holidays/format";
+import { caAl, caDayArticle, caDel, dayMonth, dayMonthYear, weekdayName } from "@/lib/programmatic/holidays/format";
 import { formatDate, formatNumber } from "@/lib/programmatic/reservoirs/live";
 import { officialUrl as rodaliesOfficial } from "@/lib/programmatic/rodalies/official";
 
@@ -220,7 +220,7 @@ export function snowFallback(locale: Locale): string {
   // Any year: only the day and month are printed.
   const start = dayMonth(`2026-${from}`, locale);
   const end = dayMonth(`2027-${to}`, locale);
-  if (locale === "ca") return `El gruix de neu a terra a les estacions de muntanya del Meteocat, amb l'hora de cada lectura. Temporada: del ${start} al ${end}.`;
+  if (locale === "ca") return `El gruix de neu a terra a les estacions de muntanya del Meteocat, amb l'hora de cada lectura. Temporada: ${caDel(start)} ${caAl(end)}.`;
   if (locale === "es") return `El espesor de nieve en el suelo en las estaciones de montaña de Meteocat, con la hora de cada lectura. Temporada: del ${start} al ${end}.`;
   return `Snow depth on the ground at Meteocat's mountain stations, with the time of each reading. Season: ${start} to ${end}.`;
 }

@@ -45,7 +45,7 @@ import { capitalised } from "./names";
 import { inCa, ofCa, placeName } from "./pages";
 import { SNAPSHOT } from "./snapshot";
 import type { Municipality } from "./types";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caEl } from "@/lib/programmatic/holidays/format";
 
 export interface JezSource {
   name: string;
@@ -191,7 +191,7 @@ const WORDS: Record<Locale, Words> = {
       },
       {
         label: "Excusa",
-        value: `**${F.excuseDays} dies** des de la notificació (fins al ${d(F.lastExcuseDay, "ca")} si te la lliuren el dia ${NOTICE_DAY}), amb una causa justificada i documentada: en línia amb Cl@ve a la [plataforma d'excuses](${F.excuseApp}) o en paper a la Junta. A partir dels ${F.declineFrom} anys pots renunciar-hi en el mateix termini.`,
+        value: `**${F.excuseDays} dies** des de la notificació (fins ${caAl(d(F.lastExcuseDay, "ca"))} si te la lliuren el dia ${NOTICE_DAY}), amb una causa justificada i documentada: en línia amb Cl@ve a la [plataforma d'excuses](${F.excuseApp}) o en paper a la Junta. A partir dels ${F.declineFrom} anys pots renunciar-hi en el mateix termini.`,
       },
     ],
     pay: {

@@ -28,7 +28,7 @@ import {
   type B2Source,
 } from "./shared";
 import { OPENING_2027, SHOPS } from "./shops";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Cavalcada de Reis 2027: the Three Kings parade in Barcelona and in the
@@ -1071,14 +1071,14 @@ export function reisDescription(locale: Locale, barcelona: Parade | null = ANNOU
   const names = joinList(allTowns().filter((t) => t.slot).map((t) => t.name), locale);
   const withTowns = names
     ? {
-        ca: `La Cavalcada de Reis 2027: el vespre del ${eve}. Barcelona encara no té hora (el 2026, ${BARCELONA_2026.time}); ja la tenen ${names}.`,
+        ca: `La Cavalcada de Reis 2027: el vespre ${caDel(eve)}. Barcelona encara no té hora (el 2026, ${BARCELONA_2026.time}); ja la tenen ${names}.`,
         es: `La Cabalgata de Reyes 2027: la tarde del ${eve}. Barcelona aún no tiene hora (en 2026, ${BARCELONA_2026.time}); ya la tienen ${names}.`,
         en: `The 2027 Three Kings parade: the evening of ${eve}. No Barcelona time yet (${BARCELONA_2026.time} in 2026); ${names} have theirs.`,
       }[locale]
     : "";
   if (withTowns && withTowns.length <= 155) return withTowns;
   return {
-    ca: `La Cavalcada de Reis 2027 de Barcelona és el vespre del ${eve}. Horari i recorregut del 2026, i les de Girona, Lleida i Tarragona.`,
+    ca: `La Cavalcada de Reis 2027 de Barcelona és el vespre ${caDel(eve)}. Horari i recorregut del 2026, i les de Girona, Lleida i Tarragona.`,
     es: `La Cabalgata de Reyes 2027 de Barcelona es la tarde del ${eve}. Horario y recorrido de 2026, y las de Girona, Lleida y Tarragona.`,
     en: `Barcelona's 2027 Three Kings parade is on the evening of ${eve}. The 2026 route and times, plus Girona, Lleida and Tarragona.`,
   }[locale];
@@ -1119,7 +1119,7 @@ export function reisLead(locale: Locale, barcelona: Parade | null = ANNOUNCED_20
     }[locale];
   }
   return {
-    ca: `**La Cavalcada de Reis de Barcelona del 2027 és el vespre del ${dayDate(PARADE_DAY, "ca")}, i el ${reis} és festiu a tot Catalunya.** L'Ajuntament encara no n'ha publicat l'horari ni el recorregut (${AS_OF.ca}). El 2026 els Reis van arribar per mar al Portal de la Pau a les ${B_ARRIVAL}, i a les ${B.time} la cavalcada va sortir del parc de la Ciutadella cap a la Font Màgica de Montjuïc; l'horari previst acabava a les ${B.endTime}. Aquí tens el recorregut i l'horari de pas del 2026 i les cavalcades de ${townNames("ca")}; els del 2027 els afegim el dia que es publiquin.`,
+    ca: `**La Cavalcada de Reis de Barcelona del 2027 és el vespre ${caDel(dayDate(PARADE_DAY, "ca"))}, i el ${reis} és festiu a tot Catalunya.** L'Ajuntament encara no n'ha publicat l'horari ni el recorregut (${AS_OF.ca}). El 2026 els Reis van arribar per mar al Portal de la Pau a les ${B_ARRIVAL}, i a les ${B.time} la cavalcada va sortir del parc de la Ciutadella cap a la Font Màgica de Montjuïc; l'horari previst acabava a les ${B.endTime}. Aquí tens el recorregut i l'horari de pas del 2026 i les cavalcades de ${townNames("ca")}; els del 2027 els afegim el dia que es publiquin.`,
     es: `**La Cabalgata de Reyes de Barcelona de 2027 es la tarde del ${dayDate(PARADE_DAY, "es")}, y el ${reis} es festivo en toda Cataluña.** El Ayuntamiento aún no ha publicado el horario ni el recorrido (${AS_OF.es}). En 2026 los Reyes llegaron por mar al Portal de la Pau a las ${B_ARRIVAL}, y a las ${B.time} la cabalgata salió del parque de la Ciutadella hacia la Font Màgica de Montjuïc; el horario previsto terminaba a las ${B.endTime}. Aquí tienes el recorrido y el horario de paso de 2026 y las cabalgatas de ${townNames("es")}; los de 2027 los añadimos el día que se publiquen.`,
     en: `**Barcelona's 2027 Three Kings parade is on the evening of ${dayDate(PARADE_DAY, "en")}, and ${reis} is a public holiday across Catalonia.** The City Council has not published the times or the route yet (${AS_OF.en}). In 2026 the Kings arrived by sea at Portal de la Pau at ${B_ARRIVAL}, and at ${B.time} the parade left Parc de la Ciutadella for the Magic Fountain of Montjuïc; the timetable ended at ${B.endTime}. Here are the 2026 route and passing times and the parades in ${townNames("en")}; the 2027 ones go in the day they are published.`,
   }[locale];
@@ -1406,7 +1406,7 @@ function daysParas(locale: Locale): string[] {
   return [
     holidayText,
     {
-      ca: `**Escola.** Les vacances de Nadal del curs ${SCHOOL_CHRISTMAS.label} van del ${from} al ${to}, tots dos inclosos (Ordre EDF/66/2026): el dia de la cavalcada i el de Reis encara són de vacances. Tot el curs, al ${schoolLink("calendari escolar")}.`,
+      ca: `**Escola.** Les vacances de Nadal del curs ${SCHOOL_CHRISTMAS.label} van ${caDel(from)} ${caAl(to)}, tots dos inclosos (Ordre EDF/66/2026): el dia de la cavalcada i el de Reis encara són de vacances. Tot el curs, al ${schoolLink("calendari escolar")}.`,
       es: `**Colegio.** Las vacaciones de Navidad del curso ${SCHOOL_CHRISTMAS.label} van del ${from} al ${to}, ambos incluidos (Orden EDF/66/2026): el día de la cabalgata y el de Reyes aún son de vacaciones. Todo el curso, en el ${schoolLink("calendario escolar")}.`,
       en: `**School.** The ${SCHOOL_CHRISTMAS.label} Christmas holidays run from ${from} to ${to}, both inclusive (Order EDF/66/2026), so children are still off on the day of the parade and on Reis. The whole year is in the ${schoolLink("school calendar")}.`,
     }[locale],
@@ -1438,12 +1438,12 @@ export function drawResultsSentence(locale: Locale): string {
   const past = REIS_AS_OF > r.contactBy;
   return past
     ? {
-        ca: `El [resultat del sorteig](${r.url}) ja és públic: és una llista dels números d'inscripció escollits en cada franja d'edat. L'Ajuntament havia de contactar les persones seleccionades abans del ${by}; si el teu número hi surt i no t'han dit res, cal escriure a ${r.email}.`,
+        ca: `El [resultat del sorteig](${r.url}) ja és públic: és una llista dels números d'inscripció escollits en cada franja d'edat. L'Ajuntament havia de contactar les persones seleccionades abans ${caDel(by)}; si el teu número hi surt i no t'han dit res, cal escriure a ${r.email}.`,
         es: `El [resultado del sorteo](${r.url}) ya es público: es una lista de los números de inscripción elegidos en cada franja de edad. El Ayuntamiento tenía que contactar a las personas seleccionadas antes del ${by}; si tu número sale y no te han dicho nada, hay que escribir a ${r.email}.`,
         en: `The [draw result](${r.url}) is out: a list of the entry numbers drawn in each age group. The City Council was to contact those selected before ${by}; if your number is on it and you have not heard from them, email ${r.email}.`,
       }[locale]
     : {
-        ca: `El [resultat del sorteig](${r.url}) ja és públic: és una llista dels números d'inscripció escollits en cada franja d'edat. L'Ajuntament es posa en contacte amb les persones seleccionades abans del ${by}; si el teu número hi surt i no t'han dit res, cal escriure a ${r.email}.`,
+        ca: `El [resultat del sorteig](${r.url}) ja és públic: és una llista dels números d'inscripció escollits en cada franja d'edat. L'Ajuntament es posa en contacte amb les persones seleccionades abans ${caDel(by)}; si el teu número hi surt i no t'han dit res, cal escriure a ${r.email}.`,
         es: `El [resultado del sorteo](${r.url}) ya es público: es una lista de los números de inscripción elegidos en cada franja de edad. El Ayuntamiento se pone en contacto con las personas seleccionadas antes del ${by}; si tu número sale y no te han dicho nada, hay que escribir a ${r.email}.`,
         en: `The [draw result](${r.url}) is out: a list of the entry numbers drawn in each age group. The City Council contacts those selected before ${by}; if your number is on it and you have not heard from them, email ${r.email}.`,
       }[locale];
@@ -1455,12 +1455,12 @@ function signupsSentence(): Record<Locale, string> {
   const d = (iso: string, locale: Locale) => dateYear(iso, locale);
   return SIGNUPS_CLOSED
     ? {
-        ca: `Ja s'hi està treballant: les [inscripcions per participar a la Cavalcada de Reis 2027](${n.url}), per a majors de 8 anys, van estar obertes del ${d(n.opens, "ca")} al ${d(n.closes, "ca")} i ja s'han tancat. ${drawResultsSentence("ca")}`,
+        ca: `Ja s'hi està treballant: les [inscripcions per participar a la Cavalcada de Reis 2027](${n.url}), per a majors de 8 anys, van estar obertes ${caDel(d(n.opens, "ca"))} ${caAl(d(n.closes, "ca"))} i ja s'han tancat. ${drawResultsSentence("ca")}`,
         es: `Ya se está preparando: las [inscripciones para participar en la Cabalgata de Reyes 2027](${n.url}), para mayores de 8 años, estuvieron abiertas del ${d(n.opens, "es")} al ${d(n.closes, "es")} y ya se han cerrado. ${drawResultsSentence("es")}`,
         en: `Preparations have started: [sign-ups to take part in the 2027 parade](${n.url}), for anyone aged 8 or over, ran from ${d(n.opens, "en")} to ${d(n.closes, "en")} and have now closed. ${drawResultsSentence("en")}`,
       }
     : {
-        ca: `Ja s'hi està treballant: l'Ajuntament ha obert les [inscripcions per participar a la Cavalcada de Reis 2027](${n.url}) del ${d(n.opens, "ca")} al ${d(n.closes, "ca")}, a les 23:59, per a majors de 8 anys.`,
+        ca: `Ja s'hi està treballant: l'Ajuntament ha obert les [inscripcions per participar a la Cavalcada de Reis 2027](${n.url}) ${caDel(d(n.opens, "ca"))} ${caAl(d(n.closes, "ca"))}, a les 23:59, per a majors de 8 anys.`,
         es: `Ya se está preparando: el Ayuntamiento ha abierto las [inscripciones para participar en la Cabalgata de Reyes 2027](${n.url}) del ${d(n.opens, "es")} al ${d(n.closes, "es")}, a las 23:59, para mayores de 8 años.`,
         en: `Preparations have started: the City Council has opened [sign-ups to take part in the 2027 parade](${n.url}) from ${d(n.opens, "en")} to ${d(n.closes, "en")} at 23:59, for anyone aged 8 or over.`,
       };
@@ -1494,8 +1494,90 @@ function keyFactItems(locale: Locale, barcelona: Parade | null): { label: string
     { label: L({ ca: "Arribada dels Reis", es: "Llegada de los Reyes", en: "The Kings arrive" }), value: arrival },
     { label: L({ ca: "Recorregut", es: "Recorrido", en: "Route" }), value: route },
     ...(holiday ? [{ label: L({ ca: "Dia de Reis", es: "Día de Reyes", en: "Three Kings' Day" }), value: L({ ca: `${cap(dayDate(REIS_DAY, "ca"))}, festiu a tot Catalunya`, es: `${cap(dayDate(REIS_DAY, "es"))}, festivo en toda Cataluña`, en: `${dayDate(REIS_DAY, "en")}, public holiday across Catalonia` }) }] : []),
-    { label: L({ ca: "Vacances escolars", es: "Vacaciones escolares", en: "School holidays" }), value: L({ ca: `Fins al ${dayDate(SCHOOL_CHRISTMAS.to, "ca")}`, es: `Hasta el ${dayDate(SCHOOL_CHRISTMAS.to, "es")}`, en: `Until ${dayDate(SCHOOL_CHRISTMAS.to, "en")}` }) },
+    { label: L({ ca: "Vacances escolars", es: "Vacaciones escolares", en: "School holidays" }), value: L({ ca: `Fins ${caAl(dayDate(SCHOOL_CHRISTMAS.to, "ca"))}`, es: `Hasta el ${dayDate(SCHOOL_CHRISTMAS.to, "es")}`, en: `Until ${dayDate(SCHOOL_CHRISTMAS.to, "en")}` }) },
     { label: L({ ca: "Altres ciutats", es: "Otras ciudades", en: "Other towns" }), value: L({ ca: `${townNames("ca")}, a la taula de sota`, es: `${townNames("es")}, en la tabla de abajo`, en: `${townNames("en")}, in the table below` }) },
+  ];
+}
+
+/*
+ * Top-3 portfolio, pair P6 (config/top3-portfolio.json, frozen 2 Dec 2026):
+ * "cabalgata de reyes 2027" on the SPANISH page (treatment). The Catalan page
+ * is its CONTROL and must render exactly as before until the day-28 read
+ * (30 Dec 2026, read 2 Jan 2027), so this block is drawn for Spanish and
+ * English only; a test holds that.
+ *
+ * The top 3 on 2 Dec 2026 (escapadaambnens.com, rove.me, irbarcelona.org;
+ * timeout.es refused the fetch) print Barcelona's 2026 times as if they were
+ * 2027's and no other town. Under the glance box: the parades whose council
+ * HAS published the 2027 time (the same rows as the town table below, each
+ * with its council page and read date), Barcelona's status, and a calendar
+ * file. Barcelona's programme was not out on 2 Dec 2026 (barcelona.cat
+ * "La Cavalcada de Reis" and the council's press tag "reis" read that day:
+ * only the participants' draw for 2027); nothing about it is guessed.
+ */
+export const REIS_TOP3_LOCALES: readonly Locale[] = ["es", "en"];
+/** The day Barcelona's 2027 programme was last looked for, for this block. */
+export const REIS_TOP3_BCN_CHECKED = "2026-12-02";
+/** While Barcelona's 2027 parade is not filled in, a test fails from this day: look again and move REIS_TOP3_BCN_CHECKED. */
+export const REIS_TOP3_BCN_RECHECK_BY = "2026-12-05";
+
+export function reisTop3Blocks(locale: Locale, announced: Announced2027 = ANNOUNCED_2027): Block[] {
+  if (!REIS_TOP3_LOCALES.includes(locale)) return [];
+  const es = locale === "es";
+  const confirmed = allTowns(announced).filter((t) => t.slot && t.slot.date === PARADE_DAY);
+  const bcn = announced.barcelona;
+  const council = es ? "Ayuntamiento" : "City Council";
+  const read = (iso: string) => (es ? `consultada el ${dateYear(iso, "es")}` : `read on ${dateYear(iso, "en")}`);
+  const rows: string[][] = [
+    bcn
+      ? ["Barcelona", bcn.time, `${localPlace(bcn.start ?? "", locale)}${bcn.end ? ` → ${localPlace(bcn.end, locale)}` : ""}`, `[${council}](${bcn.url}), ${read(bcn.read)}`]
+      : ["Barcelona", es ? "Por confirmar" : "To be confirmed", es ? "Aún no publicado" : "Not published yet", es ? `Comprobado el ${dateYear(REIS_TOP3_BCN_CHECKED, "es")}` : `Checked on ${dateYear(REIS_TOP3_BCN_CHECKED, "en")}`],
+    ...confirmed.map((t) => {
+      const p = t.slot!;
+      return [t.name, p.time, `${p.start ? localPlace(p.start, locale) : ""}${p.end ? ` → ${localPlace(p.end, locale)}` : ""}`, `[${council}](${p.url}), ${read(p.read)}`];
+    }),
+  ];
+  const names = joinList(confirmed.map((t) => t.name), locale);
+  const t = es
+    ? {
+        h: "Cabalgatas de Reyes 2027 con hora ya publicada",
+        p: `A ${dateYear(REIS_TOP3_BCN_CHECKED, "es")}, ${confirmed.length} ayuntamientos ya han publicado la hora de su cabalgata del martes 5 de enero de 2027: ${names}. ${bcn ? "Barcelona también." : "Barcelona todavía no: en cuanto la publique, la añadimos aquí y en la tabla de abajo."} Las demás ciudades, con su cabalgata de 2026 como referencia, están más abajo.`,
+        caption: "Cabalgatas de Reyes del 5 de enero de 2027 con hora publicada por el ayuntamiento",
+        head: ["Ciudad", "Salida", "Recorrido (inicio → final)", "Fuente"],
+        cal: "Cabalgatas de Reyes 2027",
+        download: "Añadir al calendario (.ics)",
+        event: (name: string, time: string) => `Cabalgata de Reyes de ${name} (salida a las ${time})`,
+        bcnEvent: "Cabalgata de Reyes de Barcelona (hora por confirmar)",
+        reyes: "Día de Reyes: festivo en toda Cataluña",
+        note: "Días enteros: la hora de cada cabalgata va en el título. Puede cambiar por el tiempo el mismo día: mira los avisos del ayuntamiento.",
+      }
+    : {
+        h: "2027 Three Kings parades with a published time",
+        p: `As of ${dateYear(REIS_TOP3_BCN_CHECKED, "en")}, ${confirmed.length} councils have published the time of their parade on Tuesday 5 January 2027: ${names}. ${bcn ? "Barcelona has too." : "Barcelona has not yet: we will add it here and in the table below as soon as it does."} The other towns, with their 2026 parade for reference, are further down.`,
+        caption: "Three Kings parades on 5 January 2027 with a time published by the council",
+        head: ["Town", "Start", "Route (start → end)", "Source"],
+        cal: "Three Kings parades 2027",
+        download: "Add to calendar (.ics)",
+        event: (name: string, time: string) => `${name} Three Kings parade (starts at ${time})`,
+        bcnEvent: "Barcelona Three Kings parade (time to be confirmed)",
+        reyes: "Three Kings' Day: public holiday across Catalonia",
+        note: "All-day entries: each parade's time is in its title. It can change on the day because of the weather: check the council's notices.",
+      };
+  return [
+    ...h2(t.h, t.p),
+    table(t.caption, t.head, rows),
+    {
+      type: "calendar",
+      title: t.cal,
+      downloadLabel: t.download,
+      filename: es ? "cabalgatas-reyes-2027" : "three-kings-parades-2027",
+      events: [
+        { date: PARADE_DAY, title: bcn ? t.event("Barcelona", bcn.time) : t.bcnEvent, scope: "Barcelona" },
+        ...confirmed.map((x) => ({ date: PARADE_DAY, title: t.event(x.name, x.slot!.time), scope: x.name })),
+        { date: REIS_DAY, title: t.reyes, scope: es ? "Cataluña" : "Catalonia" },
+      ],
+      note: t.note,
+    } as Block,
   ];
 }
 
@@ -1533,6 +1615,8 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
   return [
     lead(reisLead(locale, bcn)),
     keyFacts(L({ ca: "La Cavalcada de Reis 2027, d'un cop d'ull", es: "La Cabalgata de Reyes 2027, de un vistazo", en: "The 2027 Three Kings parade at a glance" }), keyFactItems(locale, bcn)),
+    // Top-3 portfolio P6 (2 Dec 2026): the 2027 parades with a published time and a calendar file. Not in Catalan (control).
+    ...reisTop3Blocks(locale, announced),
     callout(
       "official",
       L({ ca: "Com tractem les dates", es: "Cómo tratamos las fechas", en: "How we handle dates" }),
@@ -1574,7 +1658,7 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
         en: `By sea. Since the 1960s the Kings have come to Barcelona by boat, and the mayor meets them on the quay, gives them bread and salt as a sign of hospitality and hands them the magic key that opens every home in the city for one night. In 2026 they arrived at ${B_ARRIVAL} at Portal de la Pau on the Golondrinas harbour boats and rode in vintage cars to Passeig de la Circumval·lació, by the Ciutadella, where the parade starts.`,
       }),
       L({
-        ca: `**Més Reis a la ciutat.** Molts barris fan la seva pròpia cavalcada, i la Fira de Reis omple de parades la Gran Via: l'última, del ${fira.from} al ${fira.to}. Les dates de la del 2026-27 encara no s'han publicat.`,
+        ca: `**Més Reis a la ciutat.** Molts barris fan la seva pròpia cavalcada, i la Fira de Reis omple de parades la Gran Via: l'última, ${caDel(fira.from)} ${caAl(fira.to)}. Les dates de la del 2026-27 encara no s'han publicat.`,
         es: `**Más Reyes en la ciudad.** Muchos barrios hacen su propia cabalgata, y la Fira de Reis llena de puestos la Gran Via: la última, del ${fira.from} al ${fira.to}. Las fechas de la de 2026-27 aún no se han publicado.`,
         en: `**More Kings in the city.** Many neighbourhoods hold their own parade, and the Fira de Reis fills the Gran Via with stalls: last season, from ${fira.from} to ${fira.to}. The 2026-27 dates are not out yet.`,
       }),
@@ -1633,7 +1717,7 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
               en: `On ${dayDate(b.date, "en")} ${at(b.time, "en")}${b.arrival?.time ? `; the Kings arrive ${at(b.arrival.time, "en")} (${b.arrival.place})` : ""}, according to the City Council.`,
             })
           : LL({
-              ca: `L'Ajuntament encara no ho ha publicat (${AS_OF.ca}). Serà el vespre del ${dayDate(PARADE_DAY, "ca")}. El 2026 els Reis van arribar al Portal de la Pau a les ${B_ARRIVAL} i la cavalcada va sortir a les ${B.time}.`,
+              ca: `L'Ajuntament encara no ho ha publicat (${AS_OF.ca}). Serà el vespre ${caDel(dayDate(PARADE_DAY, "ca"))}. El 2026 els Reis van arribar al Portal de la Pau a les ${B_ARRIVAL} i la cavalcada va sortir a les ${B.time}.`,
               es: `El Ayuntamiento aún no lo ha publicado (${AS_OF.es}). Será la tarde del ${dayDate(PARADE_DAY, "es")}. En 2026 los Reyes llegaron al Portal de la Pau a las ${B_ARRIVAL} y la cabalgata salió a las ${B.time}.`,
               en: `The City Council has not published it yet (${AS_OF.en}). It will be on the evening of ${dayDate(PARADE_DAY, "en")}. In 2026 the Kings arrived at Portal de la Pau at ${B_ARRIVAL} and the parade set off at ${B.time}.`,
             }),
@@ -1641,7 +1725,7 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
       {
         question: LL({ ca: "Quan és la Cavalcada de Reis 2027?", es: "¿Cuándo es la Cabalgata de Reyes 2027?", en: "When is the Three Kings parade in 2027?" }),
         answer: LL({
-          ca: `El vespre del ${dayDate(PARADE_DAY, "ca")}, la vigília de Reis, a Barcelona i a la resta de Catalunya; el ${dayDate(REIS_DAY, "ca")} és festiu.${published ? ` Ja n'han publicat l'hora: ${published}.` : ""} ${b ? `A Barcelona, ${at(b.time, "ca")}.` : `Barcelona encara no (${AS_OF.ca}); el 2026 la cavalcada va sortir a les ${B.time}.`}`,
+          ca: `El vespre ${caDel(dayDate(PARADE_DAY, "ca"))}, la vigília de Reis, a Barcelona i a la resta de Catalunya; el ${dayDate(REIS_DAY, "ca")} és festiu.${published ? ` Ja n'han publicat l'hora: ${published}.` : ""} ${b ? `A Barcelona, ${at(b.time, "ca")}.` : `Barcelona encara no (${AS_OF.ca}); el 2026 la cavalcada va sortir a les ${B.time}.`}`,
           es: `La tarde del ${dayDate(PARADE_DAY, "es")}, la víspera de Reyes, en Barcelona y en el resto de Cataluña; el ${dayDate(REIS_DAY, "es")} es festivo.${published ? ` Ya han publicado la hora: ${published}.` : ""} ${b ? `En Barcelona, ${at(b.time, "es")}.` : `Barcelona aún no (${AS_OF.es}); en 2026 la cabalgata salió a las ${B.time}.`}`,
           en: `On the evening of ${dayDate(PARADE_DAY, "en")}, the eve of Three Kings' Day, in Barcelona and across Catalonia; ${dayDate(REIS_DAY, "en")} is a public holiday.${published ? ` Start times already published: ${published}.` : ""} ${b ? `In Barcelona, ${at(b.time, "en")}.` : `Not Barcelona yet (${AS_OF.en}); in 2026 its parade set off at ${B.time}.`}`,
         }),
@@ -1702,12 +1786,12 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
         question: LL({ ca: "Com es pot participar a la Cavalcada de Reis 2027 de Barcelona?", es: "¿Cómo se puede participar en la Cabalgata de Reyes 2027 de Barcelona?", en: "How can you take part in Barcelona's 2027 Three Kings parade?" }),
         answer: SIGNUPS_CLOSED
           ? LL({
-              ca: `Amb el sorteig de l'Ajuntament, que ja s'ha tancat: s'hi podien inscriure ${signupAges.ca}, del ${dateYear(BARCELONA_NEWS_2027.opens, "ca")} al ${dateYear(BARCELONA_NEWS_2027.closes, "ca")}.`,
+              ca: `Amb el sorteig de l'Ajuntament, que ja s'ha tancat: s'hi podien inscriure ${signupAges.ca}, ${caDel(dateYear(BARCELONA_NEWS_2027.opens, "ca"))} ${caAl(dateYear(BARCELONA_NEWS_2027.closes, "ca"))}.`,
               es: `Con el sorteo del Ayuntamiento, que ya se ha cerrado: podían inscribirse ${signupAges.es}, del ${dateYear(BARCELONA_NEWS_2027.opens, "es")} al ${dateYear(BARCELONA_NEWS_2027.closes, "es")}.`,
               en: `Through the City Council's draw, now closed: it was open to ${signupAges.en}, from ${dateYear(BARCELONA_NEWS_2027.opens, "en")} to ${dateYear(BARCELONA_NEWS_2027.closes, "en")}.`,
             })
           : LL({
-              ca: `Inscrivint-te al [sorteig de l'Ajuntament](${BARCELONA_NEWS_2027.url}) fins al ${dateYear(BARCELONA_NEWS_2027.closes, "ca")}, a les 23:59. S'hi poden inscriure ${signupAges.ca}.`,
+              ca: `Inscrivint-te al [sorteig de l'Ajuntament](${BARCELONA_NEWS_2027.url}) fins ${caAl(dateYear(BARCELONA_NEWS_2027.closes, "ca"))}, a les 23:59. S'hi poden inscriure ${signupAges.ca}.`,
               es: `Inscribiéndote en el [sorteo del Ayuntamiento](${BARCELONA_NEWS_2027.url}) hasta el ${dateYear(BARCELONA_NEWS_2027.closes, "es")}, a las 23:59. Pueden inscribirse ${signupAges.es}.`,
               en: `By entering the [City Council's draw](${BARCELONA_NEWS_2027.url}) by ${dateYear(BARCELONA_NEWS_2027.closes, "en")} at 23:59. It is open to ${signupAges.en}.`,
             }),

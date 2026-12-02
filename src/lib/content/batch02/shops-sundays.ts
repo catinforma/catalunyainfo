@@ -1,5 +1,5 @@
 import type { Block } from "@/lib/content/blocks";
-import { WEEKDAY_NAMES, longDate, weekdayIndex } from "@/lib/content/holidays/calendar";
+import { WEEKDAY_NAMES, weekdayIndex } from "@/lib/content/holidays/calendar";
 import type { Locale } from "@/lib/i18n/config";
 import { municipalityBySlug } from "@/lib/programmatic/holidays/data";
 import { joinList } from "@/lib/programmatic/holidays/names";
@@ -89,7 +89,6 @@ export function cataloniaSundaysParagraph(today: string, locale: Locale): string
   const coming = days.filter((d) => d >= today);
   const not29 = notIn(closedOn(FIRST_CHRISTMAS_SUNDAY), locale);
   const phase = today < FIRST_CHRISTMAS_SUNDAY ? "before" : today === FIRST_CHRISTMAS_SUNDAY ? "today" : "after";
-  const date = longDate(FIRST_CHRISTMAS_SUNDAY, locale);
   const first2027Past = today > FIRST_2027;
   const T = {
     ca: {

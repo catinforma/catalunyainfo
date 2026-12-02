@@ -4,6 +4,7 @@ import { elDay, euros, num, pct } from "@/lib/programmatic/rent-update/copy";
 
 import type { Term } from "./results";
 
+import { caAl, caDel } from "@/lib/programmatic/holidays/format";
 /**
  * Paths and words of "Letras del Tesoro: próximas subastas, último tipo y
  * calculadora", small enough for the browser (the calculator imports this
@@ -154,7 +155,7 @@ export const CALC_COPY: Record<LetrasLocale, LetrasCalcCopy> = {
     term: "Termini",
     termOption: (term, days, auction) => `${term} mesos (${days} dies, subhasta del ${auction})`,
     rate: "Tipus d'interès",
-    rateHint: (avg, auction) => `Tipus mitjà de la subhasta del ${auction}: ${avg}. Una petició no competitiva paga el preu d'aquest tipus mitjà.`,
+    rateHint: (avg, auction) => `Tipus mitjà de la subhasta ${caDel(auction)}: ${avg}. Una petició no competitiva paga el preu d'aquest tipus mitjà.`,
     resetRate: "Tornar al tipus mitjà",
     invalid: {
       amount: "Escriu un import de 1.000 € o més.",
@@ -174,7 +175,7 @@ export const CALC_COPY: Record<LetrasLocale, LetrasCalcCopy> = {
     net: "Rendiment després de l'IRPF",
     fee: "Comissió del Banc d'Espanya en cobrar (compte directe)",
     feeHint: "1,5 per mil del que et transfereix al venciment, mínim 0,90 € i màxim 200 €. Si compres en un banc o una agència, s'hi apliquen les seves comissions.",
-    next: (a, r) => `Propera subhasta d'aquest termini: ${a}. Peticions al Banc d'Espanya fins al ${r}, a les 14.00.`,
+    next: (a, r) => `Propera subhasta d'aquest termini: ${a}. Peticions al Banc d'Espanya fins ${caAl(r)}, a les 14.00.`,
     noNext: "La propera subhasta d'aquest termini encara no és al calendari publicat pel Tresor.",
   },
   en: {

@@ -354,15 +354,31 @@ import type { SpainNotHappening, SpainOpenStrike, SpainStrike } from "./strikes-
  * list: newest 19 Nov. Not readable today: the BOJA, DOG, BON and GVA lists (404/500), Aena's and Adif's press rooms (404/403), Renfe's (a
  * script page). No new strike for 1-31 Dec 2026 that a traveller, patient or family would notice; press leads for December (Renfe, postal,
  * handling, Valencia schools, CESM) were all from earlier years and dropped.
+ *
+ * 2 Dec 2026 (11:40-11:55 CET, Wednesday; worker 27C, ci-fonts; docs/SEO_EXPERIMENTS.md, "2026-12-02 — 27C re-reads"): every source of
+ * every strike still to come re-read again. No entry changed. Air list: SAERCO nº 56, Outsmart nº 57, Serveo nº 55 still at the top, no
+ * new resolution. Rail list: newest still «Resolución, de 12 de noviembre de 2026». Basque list: newest still the two care-home orders of
+ * 17 Nov («19 de noviembre de 2026, 17 de diciembre de 2026 y de 21 de enero de 2027»; «20 de noviembre y 22 y 23 de diciembre de 2026»).
+ * LAB (feed and Osakidetza search): newest Osakidetza item still 1 Dec (Basque Parliament's health committee); nothing yet on the
+ * Osakidetza Mesa Sectorial of 2 Dec (it is today), so the 9-14 Dec entry stays as it is and its own re-read stays 3 Dec. LAB's 1 Dec
+ * items on the general-administration table and the Petronor contractors' strike (1-3 Dec) are not Osakidetza and not for travellers or
+ * patients: left out. ELA: Anubis bot check again, NOT READ. Osakidetza home: only the 2 Dec waiting-list item «tras la huelga de médicos
+ * contra el Ministerio de Sanidad». CSIF Madrid: call page 97107 unchanged («30 de noviembre de 2026 y 1, 10, 11, 16 y 18 de diciembre de
+ * 2026», 9:00-11:00 and 17:00-19:00); newest items still 101111-101155 (1 Dec); BOCM núm. 289 (2 Dec, 84 items): no strike item. SMU (16
+ * notices, all «Presentado el 4 de noviembre»), huelgamedica.es (newest 26 Nov), CESM (newest 27 Nov), SEMAF (newest nº 2026-56, 26 Nov),
+ * SCF (newest 1 Dec, a members' discount), SFF-CGT (17 Nov), CCOO rail, USCA, ALFERRO: no new call. FSC-CCOO road: newest still 26 Nov
+ * («CCOO mantiene la huelga en el transporte profesional el 23 y 24 de diciembre»): the draft stays a draft. Correos' press room: no
+ * strike. Aragón's SALUD list: «Última actualización: 19/11/2026». BOE núm. 299 (2 Dec, 162 items): no strike item. No new strike for
+ * 2-31 Dec 2026 that a traveller, patient or family would notice.
  */
-export const STRIKES_SPAIN_AS_OF: string = "2026-12-01";
+export const STRIKES_SPAIN_AS_OF: string = "2026-12-02";
 
 /**
  * Printed as the page's "last verified" date and in every "checked on" line.
  * Typed as string (not the literal) so a test comparing it with the as-of
  * day never narrows it to `never` when the two differ.
  */
-export const STRIKES_SPAIN_VERIFIED: string = "2026-12-01";
+export const STRIKES_SPAIN_VERIFIED: string = "2026-12-02";
 
 const CDN = "https://cdn.transportes.gob.es/portal-web-transportes";
 const FICA = "https://ugt-fica.org/component/content/article";

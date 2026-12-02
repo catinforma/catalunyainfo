@@ -2,7 +2,7 @@ import { elDay, fromDay, money, percent } from "@/lib/programmatic/inheritance-t
 
 import { extremes, listNames } from "./copy";
 import { EXAMPLE } from "./engine";
-import { RULES_UNTIL, STATE_GROUP_III, STATE_COEFFICIENT_III } from "./state";
+import { RULES_REVIEW_FROM, STATE_GROUP_III, STATE_COEFFICIENT_III } from "./state";
 import { TERRITORIES, exampleRows, territory } from "./territories";
 import type { CmpLocale } from "./types";
 
@@ -46,7 +46,7 @@ export function cmpFaq(locale: CmpLocale): { q: string; a: string }[] {
       },
       {
         q: "Quan canvien aquestes normes?",
-        a: `La majoria de comunitats canvien l'impost en les lleis de pressupostos o de mesures fiscals, que solen aplicar-se des de l'1 de gener. Aquesta pàgina es revisa ${fromDay(RULES_UNTIL, "ca")}. Ja publicat: la Comunitat Valenciana puja al 50 % la bonificació de germans, nebots i oncles de sang per a morts des de l'1 de juny de 2027.`,
+        a: `La majoria de comunitats canvien l'impost en les lleis de pressupostos o de mesures fiscals, que solen aplicar-se des de l'1 de gener. Aquesta pàgina es revisa ${fromDay(RULES_REVIEW_FROM, "ca")}. Ja publicat: la Comunitat Valenciana puja al 50 % la bonificació de germans, nebots i oncles de sang per a morts des de l'1 de juny de 2027.`,
       },
       {
         q: "Què vol dir «pendent de verificar»?",
@@ -76,7 +76,7 @@ export function cmpFaq(locale: CmpLocale): { q: string; a: string }[] {
       },
       {
         q: "¿Cuándo cambian estas normas?",
-        a: `La mayoría de comunidades cambian el impuesto en sus leyes de presupuestos o de medidas fiscales, que suelen aplicarse desde el 1 de enero. Esta página se revisa ${fromDay(RULES_UNTIL, "es")}. Ya publicado: la Comunidad Valenciana sube al 50 % la bonificación de hermanos, sobrinos y tíos de sangre para fallecimientos desde el 1 de junio de 2027.`,
+        a: `La mayoría de comunidades cambian el impuesto en sus leyes de presupuestos o de medidas fiscales, que suelen aplicarse desde el 1 de enero. Esta página se revisa ${fromDay(RULES_REVIEW_FROM, "es")}. Ya publicado: la Comunidad Valenciana sube al 50 % la bonificación de hermanos, sobrinos y tíos de sangre para fallecimientos desde el 1 de junio de 2027.`,
       },
       {
         q: "¿Qué significa «pendiente de verificar»?",
@@ -106,7 +106,7 @@ export function cmpFaq(locale: CmpLocale): { q: string; a: string }[] {
       },
       {
         q: "When do these rules change?",
-        a: `Most regions change the tax in their budget or fiscal-measures laws, which usually apply from 1 January. This page is due for a fresh check ${fromDay(RULES_UNTIL, "en")}. Already published: the Valencia region raises the rebate for blood siblings, nephews, nieces, uncles and aunts to 50% for deaths from 1 June 2027.`,
+        a: `Most regions change the tax in their budget or fiscal-measures laws, which usually apply from 1 January. This page is due for a fresh check ${fromDay(RULES_REVIEW_FROM, "en")}. Already published: the Valencia region raises the rebate for blood siblings, nephews, nieces, uncles and aunts to 50% for deaths from 1 June 2027.`,
       },
       {
         q: 'What does "pending verification" mean?',

@@ -37,6 +37,27 @@ export const NATIONAL_TITLE_NAME: Record<string, string> = {
   "Natividad del Señor": "Navidad",
 };
 
+/**
+ * The day's everyday name for link labels ("6 ene (Reyes)", "27 may (Corpus Christi)"):
+ * a feast that moves with Easter, or a national day's title name; null for the rest
+ * (regional days with several names, 15 August). 2 Dec 2026 (28B): "dia de reyes 2027",
+ * "corpus christi 2027" and "jueves santo 2027" reach these pages; the links between them
+ * now carry the names searchers use.
+ */
+export function dayListName(day: SpainDay): string | null {
+  if (day.moved) return null;
+  const feast = movableName(day.date);
+  if (feast) return feast;
+  const boe = day.holders.find((h) => h.basis === "boe");
+  return day.national && boe ? (NATIONAL_TITLE_NAME[boe.name] ?? null) : null;
+}
+
+/** The everyday words for a national day whose BOE name is not the one people use (the "what is celebrated" answer). */
+const EVERYDAY_SENTENCE: Record<string, string> = {
+  "Epifanía del Señor": "Es el Día de Reyes.",
+  "Natividad del Señor": "Es el día de Navidad.",
+};
+
 const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
@@ -248,6 +269,7 @@ export function celebrateLine(day: SpainDay): string {
   const local = day.holders.filter((h) => h.basis === "local");
   const sentences: string[] = [];
   const boeNames = distinctNames(boe);
+  if (boeNames.length === 1 && EVERYDAY_SENTENCE[boeNames[0]!]) sentences.push(EVERYDAY_SENTENCE[boeNames[0]!]!);
   if (boeNames.length === 1) sentences.push(`En el BOE, esta fiesta se llama «${boeNames[0]}».`);
   else if (boeNames.length > 1) {
     sentences.push(

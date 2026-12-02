@@ -590,8 +590,8 @@ test("shops: the November-December towns table is the DOGC resolution's, town by
   const caFaq = preVote(SHOPS.editions.ca.blocks).find((b) => b.type === "faq") as { items: { question: string; answer: string }[] } | undefined;
   assert.equal(caFaq?.items[0]?.question, "Quins festius d'obertura comercial queden el 2026?");
   assert.ok(caFaq?.items[0]?.answer.includes(` ${TOWNS_NOV_DEC.length} municipis`), "ca: FAQ counts the towns from the table");
-  // 25 Nov 2026: every source re-read again (CHRISTMAS_SHOPS_CHECKED; EMT/4342/2025, EMT/89/2026). Again 27 Nov 2026.
-  assert.equal(SHOPS.verifiedAt, "2026-11-27");
+  // 25 Nov 2026: every source re-read again (CHRISTMAS_SHOPS_CHECKED; EMT/4342/2025, EMT/89/2026). Again 27 Nov and 2 Dec 2026.
+  assert.equal(SHOPS.verifiedAt, "2026-12-02");
 });
 
 /**
@@ -862,8 +862,8 @@ test("zoo EN: both prices in the snippet and the first line, family pack and onl
  * (90 days) and the Zoo Club are on the official price pages; the Zoo itself
  * says only "closed in the afternoon" on Christmas Day, so the 14:00 is
  * attributed to the City Council. The Boqueria's Sunday and holiday openings
- * are announced by the market (2025-26: 6, 21, 28 Dec and 4 Jan); 2026-27 is
- * not published, so no 2026-27 date may appear.
+ * are announced by the market (2025-26: 6, 21, 28 Dec and 4 Jan). 2 Dec 2026:
+ * the market's post of 27 Nov 2026 announces 2026-27 (8, 20, 27 Dec and 3 Jan).
  */
 test("zoo and markets: Flexiticket, Christmas attribution, Boqueria holidays from the market", () => {
   const council = { ca: /14:00, segons l'Ajuntament/, es: /14:00, según el Ayuntamiento/, en: /14:00, according to the City Council/ };
@@ -875,7 +875,9 @@ test("zoo and markets: Flexiticket, Christmas attribution, Boqueria holidays fro
     assert.match(zoo, council[locale], `${locale}: Christmas closing attributed`);
     const markets = bodyToPlainText(MARKETS.editions[locale].blocks);
     assert.match(markets, holidays[locale], `${locale}: last season's holiday openings`);
-    assert.match(markets, /2026-27/, `${locale}: says the 2026-27 dates are not out`);
+    assert.match(markets, /2026-27/, `${locale}: names the 2026-27 season`);
+    assert.match(markets, { ca: /8 de desembre \(festiu\), els diumenges 20 i 27 de desembre i el diumenge 3 de gener/, es: /8 de diciembre \(festivo\), los domingos 20 y 27 de diciembre y el domingo 3 de enero/, en: /8 December \(a public holiday\), on Sundays 20 and 27 December and on Sunday 3 January/ }[locale], `${locale}: the 2026-27 openings from the market's post of 27 Nov 2026`);
+    assert.doesNotMatch(markets, /(2026-27 dates are not published|fechas de 2026-27 aún no|dates del 2026-27 encara no)/, `${locale}: stale "not published" line`);
     assert.doesNotMatch(markets, /(Sundays before Christmas that the City Council|domingos antes de Navidad que el Ayuntamiento|diumenges abans de Nadal que l'Ajuntament)/, `${locale}: openings are the market's, not the council's`);
   }
 });

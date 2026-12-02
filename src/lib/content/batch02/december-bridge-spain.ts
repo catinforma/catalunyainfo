@@ -910,6 +910,92 @@ export function decemberBridgeLine(
   return { lead, text, ...spain };
 }
 
+/**
+ * 2 Dec 2026 (worker 28A, docs/SEO_EXPERIMENTS.md): the long weekend day by
+ * day, with what a reader looks up next: which shops may open and the
+ * weather. GSC 29 Nov-1 Dec: this page 1,609 impressions at 9.6 (1 click),
+ * "puente de la purisima 2026", "7 y 8 de diciembre es festivo", "en que
+ * comunidades es festivo el 7 de diciembre de 2026", "cuándo es el puente de
+ * diciembre"; Google Trends ES the same day: the weather for the bridge. The
+ * pages above us give the same BOE list; none gives each day with its
+ * places, the Catalan day pages, shops and the official forecast together.
+ *
+ * Every place comes from the BOE rows (regionsOn, MONDAY_7) and Navarra's
+ * common local day. Weather: links only, never a forecast copied. AEMET's
+ * pages opened with curl on 2 Dec 2026: "El Tiempo. Predicción por
+ * municipios - Agencia Estatal de Meteorología - AEMET" and "Avisos
+ * meteorológicos - ..." (and their ca/en twins, same titles translated).
+ *
+ * A `dateWindow`: shown until the end of Tuesday 8 December, then gone by the
+ * nightly re-render (day-dependent.ts), with no publish.
+ */
+export const DAY_BY_DAY_WINDOW = { from: "2026-12-02T00:00:00+01:00", until: "2026-12-09T00:00:00+01:00" } as const;
+
+export const AEMET_LINKS: Record<Locale, { forecast: string; warnings: string }> = {
+  es: { forecast: "https://www.aemet.es/es/eltiempo/prediccion/municipios", warnings: "https://www.aemet.es/es/eltiempo/prediccion/avisos" },
+  ca: { forecast: "https://www.aemet.es/ca/eltiempo/prediccion/municipios", warnings: "https://www.aemet.es/ca/eltiempo/prediccion/avisos" },
+  en: { forecast: "https://www.aemet.es/en/eltiempo/prediccion/municipios", warnings: "https://www.aemet.es/en/eltiempo/prediccion/avisos" },
+};
+export const AEMET_LINKS_CHECKED = "2026-12-02";
+
+export const DAY_BY_DAY_TITLE: Record<Locale, string> = {
+  es: "El puente de diciembre de 2026, día a día: festivos, tiendas y tiempo",
+  ca: "El pont de desembre del 2026, dia a dia: festius, botigues i temps",
+  en: "The December 2026 long weekend, day by day: holidays, shops and weather",
+};
+
+export function dayByDayItems(locale: Locale): string[] {
+  const navarra = proseList(regionsOn(SPAIN_DAYS.navarra), locale);
+  const n7 = countWords(MONDAY_7, locale);
+  // English prose needs the articles ("the Balearic Islands"); ca/es read better with the short names.
+  const names = (regions: readonly Region[]) => (locale === "en" ? proseList(regions, locale) : shortList(regions, locale));
+  const on7 = names(MONDAY_7);
+  const off7 = names(MONDAY_7_WORKING);
+  const d7 = datePath(locale, SPAIN_DAYS.monday);
+  const d8 = datePath(locale, SPAIN_DAYS.immaculada);
+  const day = (iso: string) => `**${cap(weekdayDate(iso, locale))}`;
+  if (locale === "es") {
+    return [
+      `${day(SPAIN_DAYS.navarra)}:** festivo solo en ${navarra} (San Francisco Javier).`,
+      `${day(SPAIN_DAYS.constitution)}, Día de la Constitución:** cae en domingo; ${n7} lo pasan al lunes 7.`,
+      `${day(SPAIN_DAYS.monday)}:** festivo en ${on7}. Laborable en ${off7}. En Cataluña es fiesta local en algunos municipios: [cuáles](${d7}).`,
+      `${day(SPAIN_DAYS.immaculada)}, la Inmaculada:** festivo en toda España. En Cataluña, [qué abre el 8 de diciembre](${d8}).`,
+    ];
+  }
+  if (locale === "ca") {
+    return [
+      `${day(SPAIN_DAYS.navarra)}:** festiu només a ${navarra} (Sant Francesc Xavier).`,
+      `${day(SPAIN_DAYS.constitution)}, Dia de la Constitució:** cau en diumenge; ${n7} el passen al dilluns 7.`,
+      `${day(SPAIN_DAYS.monday)}:** festiu a ${on7}. Feiner a ${off7}. A Catalunya és festa local en alguns municipis: [quins](${d7}).`,
+      `${day(SPAIN_DAYS.immaculada)}, la Immaculada:** festiu a tot Espanya. A Catalunya, [què obre el 8 de desembre](${d8}).`,
+    ];
+  }
+  return [
+    `${day(SPAIN_DAYS.navarra)}:** a holiday only in ${navarra} (St Francis Xavier).`,
+    `${day(SPAIN_DAYS.constitution)}, Constitution Day:** falls on a Sunday; ${n7} move it to Monday the 7th.`,
+    `${day(SPAIN_DAYS.monday)}:** a holiday in ${on7}. A working day in ${off7}. In Catalonia some towns have a local holiday: [which ones](${d7}).`,
+    `${day(SPAIN_DAYS.immaculada)}, Immaculate Conception:** a holiday everywhere in Spain. In Catalonia, [what opens on 8 December](${d8}).`,
+  ];
+}
+
+function dayByDayAfter(locale: Locale): string {
+  const a = AEMET_LINKS[locale];
+  const shops = b2link("shopsSpainDecember", locale, locale === "es" ? "qué tiendas pueden abrir el 6, 7 y 8 en cada comunidad" : locale === "ca" ? "quines botigues poden obrir el 6, 7 i 8 a cada comunitat" : "which shops may open on the 6th, 7th and 8th in each region");
+  if (locale === "es") return `**Tiendas:** ${shops}. **Tiempo:** la previsión oficial para tu municipio está en la [predicción por municipios de la AEMET](${a.forecast}), y los avisos por nieve, viento o lluvia en carretera y montaña, en los [avisos de la AEMET](${a.warnings}). No copiamos la previsión aquí porque cambia varias veces al día.`;
+  if (locale === "ca") return `**Botigues:** ${shops}. **Temps:** la previsió oficial per al teu municipi és a la [predicció per municipis de l'AEMET](${a.forecast}), i els avisos per neu, vent o pluja, als [avisos de l'AEMET](${a.warnings}). No copiem la previsió aquí perquè canvia diverses vegades al dia.`;
+  return `**Shops:** ${shops}. **Weather:** the official forecast for your town is on [AEMET's forecast by location](${a.forecast}), and snow, wind or rain warnings on [AEMET's weather warnings](${a.warnings}). We do not copy the forecast here: it changes several times a day.`;
+}
+
+/** The section, inside its date window (raw blocks, parsed when the page resolves the window). */
+export function dayByDayWindow(locale: Locale): Block {
+  return {
+    type: "dateWindow",
+    from: DAY_BY_DAY_WINDOW.from,
+    until: DAY_BY_DAY_WINDOW.until,
+    on: [...h2(DAY_BY_DAY_TITLE[locale]), list(...dayByDayItems(locale)), ...paras(dayByDayAfter(locale))],
+  };
+}
+
 /** The 2027 pages of every community, for the Spanish edition (code routes, Spanish only). */
 function communityLinks2027(): string {
   return COMMUNITIES_AZ.map((c) => `[${c.short}](${communityPath(c)})`).join(" · ");
@@ -956,6 +1042,7 @@ function bodyEs(): Block[] {
       `El lunes 7 es el día que cambia de una comunidad a otra; el martes 8, el 25 de diciembre, el 1 y el 6 de enero son festivos en todas, y el sábado 26 solo en ${proseList(stStephen, L)}. Busca la tuya en la tabla:`,
     ),
     holidayTable(L),
+    dayByDayWindow(L),
     ...h2(
       "El 6 de diciembre cae en domingo: ¿qué comunidades lo pasan al lunes?",
       `Solo ${n7}. El Día de la Constitución es fiesta nacional, pero en 2026 cae en domingo, y la norma estatal (el artículo 45 del Real Decreto 2001/1983) deja que cada comunidad elija: dar fiesta el lunes siguiente o cambiar ese descanso por una fiesta propia en otra fecha del año.`,
@@ -1070,6 +1157,7 @@ function bodyCa(): Block[] {
       `El dilluns 7 és el dia que canvia d'una comunitat a una altra; el dimarts 8, el 25 de desembre, l'1 i el 6 de gener són festius a totes, i el dissabte 26 només a ${proseList(stStephen, L)}.`,
     ),
     holidayTable(L),
+    dayByDayWindow(L),
     ...h2(
       "El 6 de desembre cau en diumenge: quines comunitats el passen al dilluns?",
       `El Dia de la Constitució, el 6 de desembre, cau en diumenge el 2026, i la norma estatal (l'article 45 del Reial decret 2001/1983) deixa que cada comunitat triï: fer festa el dilluns següent o canviar aquest descans per una festa pròpia en una altra data. ${cap(proseList(MONDAY_7, L))} van triar el dilluns 7; ${proseList(MONDAY_7_WORKING, L)}, no. Aquesta és la norma de cadascuna que fa festa el dilluns 7:`,
@@ -1147,6 +1235,7 @@ function bodyEn(): Block[] {
       `Monday the 7th is the day that changes from one region to the next; Tuesday the 8th, Christmas Day, New Year's Day and Epiphany are holidays in all of them, and Saturday the 26th only in ${proseList(stStephen, L)}. Find yours in the table:`,
     ),
     holidayTable(L),
+    dayByDayWindow(L),
     ...h2(
       "6 December falls on a Sunday: which regions move it to Monday?",
       `Constitution Day, 6 December, is a national holiday, but in 2026 it falls on a Sunday. Spanish law (article 45 of Royal Decree 2001/1983) lets each region choose: give the following Monday off, or swap that day for a holiday of its own on another date. ${cap(n7)} chose Monday the 7th; the rest swapped it, so there the Sunday is not moved and the 7th is a normal working day. This is the text in each one that gives Monday the 7th off:`,

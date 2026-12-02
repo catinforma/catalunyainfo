@@ -70,10 +70,11 @@ export const LIST_READ_ON: Partial<Record<Region, string>> = { AR: "2026-11-27",
  * BOCM 283, BON 235): still none; read again on 27 Nov 2026: Aragón's came
  * out that day (BOA núm. 230; its towns are rows now), DOCM 228, BOCM 284
  * and BON 237 still none; read again on 1 Dec 2026 (BOCM 288, DOCM 230, BON
- * 241): still none. Next by 4 Dec: the BON's precedent is 2 Dec, the BOCM's
- * and DOCM's 12 Dec.
+ * 241): still none; read again on 2 Dec 2026 (BOCM 289, DOCM 231, BON
+ * 242): still none. Next by 7 Dec: the BON's precedent (2 Dec) has passed,
+ * so it can come any day; the BOCM's and DOCM's precedent is 12 Dec.
  */
-export const WAITING_RECHECK_BY = "2026-12-04";
+export const WAITING_RECHECK_BY = "2026-12-07";
 export const MORE_MIN_POPULATION = 20_000;
 
 /** Smaller municipalities selected by a real Search Console query (rule 2): 1 Aug – 12 Nov 2026, impressions summed over pages. */

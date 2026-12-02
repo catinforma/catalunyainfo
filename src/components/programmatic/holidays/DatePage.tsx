@@ -21,6 +21,7 @@ import { longDate, type DateLocale } from "@/lib/programmatic/holidays/format";
 import { esName } from "@/lib/programmatic/holidays/names";
 import { datePageDataDate, datePath, hubPath, municipalityPath, sameDayIn2026, sameDayIn2027, type DatePage as DatePageIso } from "@/lib/programmatic/holidays/paths";
 import { cataloniaNextAfterPast } from "@/lib/programmatic/holidays/past-day";
+import { top3DayBlock, type Top3DayBlock } from "@/lib/programmatic/holidays/top3-day";
 import { restOfSpainLabel } from "@/lib/programmatic/spain-2027/day-copy";
 import { restOfSpainLabelIntl } from "@/lib/programmatic/spain-2027/day-copy-intl";
 import { hasDayPage } from "@/lib/programmatic/spain-2027/days";
@@ -61,9 +62,75 @@ function placeHref(slug: string | null, locale: DateLocale): string | null {
   return municipalityPath(locale, slug);
 }
 
+function Top3Day({ b }: { b: Top3DayBlock }) {
+  return (
+    <section aria-labelledby="top3-rest-of-spain">
+      <h2 id="top3-rest-of-spain">{b.heading}</h2>
+      <p>{b.intro}</p>
+      <div className="ci-table-scroll mt-4">
+        <table className="ci-local-table">
+          <caption className="pb-2 text-left text-sm text-[var(--color-muted)]">{b.regionsCaption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{b.regionHead[0]}</th>
+              <th scope="col">{b.regionHead[1]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {b.regions.map((r) => (
+              <tr key={r.place}>
+                <th scope="row" className="font-normal">
+                  {r.place}
+                </th>
+                <td>{r.holiday}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {b.cities.length > 0 ? (
+        <div className="ci-table-scroll mt-4">
+          <table className="ci-local-table">
+            <caption className="pb-2 text-left text-sm text-[var(--color-muted)]">{b.citiesCaption}</caption>
+            <thead>
+              <tr>
+                {b.cityHead.map((h) => (
+                  <th key={h} scope="col">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {b.cities.map((r) => (
+                <tr key={r.city.slug}>
+                  <th scope="row" className="font-normal">
+                    {r.href ? <Link href={r.href}>{r.name}</Link> : r.name}
+                  </th>
+                  <td>{r.community}</td>
+                  <td>{r.holiday}</td>
+                  <td>{r.source}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+      {b.more ? (
+        <p>
+          {b.more.before}
+          <Link href={b.more.href}>{b.more.label}</Link>
+          {b.more.after}
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
 export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLocale }) {
   const ui = DATE_UI[locale];
   const content = dateContent(iso, locale);
+  const top3 = top3DayBlock(iso, locale);
   const year = iso.slice(0, 4);
   // Tranche 4 (2027): the order, the BOE's national list, the 2027 shop calendar, the retail law and the
   // school order; then each council whose days are listed, or the DOGC order once it is out.
@@ -153,6 +220,9 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
               <strong>{REST_OF_SPAIN[locale]}</strong> <Link href={content.restOfSpain.href}>{content.restOfSpain.label}</Link>.
             </p>
           ) : null}
+          {/* Top-3 portfolio P4 (2 Dec 2026, lib/programmatic/holidays/top3-day.ts): 17 May 2027 outside Catalonia, es and
+              en only; the Catalan page is the experiment's control and renders nothing here. */}
+          {top3 ? <Top3Day b={top3} /> : null}
           {/* 25 Nov 2026: 7 and 8 December 2026 link the same day of 2027 (the 2027 page links back to this one). */}
           {sameDay2027 ? (
             <p>

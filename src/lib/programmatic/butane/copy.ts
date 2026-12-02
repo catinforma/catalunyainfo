@@ -10,6 +10,7 @@ import { bonoSocialPath } from "@/lib/programmatic/bono-social/copy";
 import { BOTTLE_KG, BUTANE_CHECKED, BUTANE_ONLY_FROM, CEILING, ADJUSTMENTS, INE_LPG_CPI, OPERATORS, OPERATORS_BOE, REVISIONS, URLS, type Revision } from "./data";
 import { atCeiling, bottleBeforeTax, bottleWithTax, changePercent, dayBefore, hitFivePercent, nextBounds, scheduledRevisions, type BottleWithTax, type ButaneState } from "./rules";
 
+import { caDel } from "@/lib/programmatic/holidays/format";
 const INTL: Record<Locale, string> = { es: "es-ES", ca: "ca-ES", en: "en-GB" };
 
 /* -------------------------------------------------------------------------- */
@@ -254,7 +255,7 @@ export function answerLines(locale: Locale, state: ButaneState, day: string): st
     return [
       {
         es: `El precio regulado de la bombona de butano cambió el **${due}** y todavía no hemos incorporado la nueva resolución del BOE. Hasta esa fecha regía **${last}** antes de impuestos, en vigor desde el ${since} (${boeLink(state.last.boe)}).`,
-        ca: `El preu regulat de la bombona de butà va canviar el **${due}** i encara no hem incorporat la nova resolució del BOE. Fins aquella data regia **${last}** abans d'impostos, en vigor des del ${since} (${boeLink(state.last.boe)}).`,
+        ca: `El preu regulat de la bombona de butà va canviar el **${due}** i encara no hem incorporat la nova resolució del BOE. Fins aquella data regia **${last}** abans d'impostos, en vigor des ${caDel(since)} (${boeLink(state.last.boe)}).`,
         en: `Spain's regulated butane bottle price changed on **${due}** and we have not entered the new BOE resolution yet. Until then the price was **${last}** before taxes, in force since ${since} (${boeLink(state.last.boe)}).`,
       }[locale],
       {
@@ -283,7 +284,7 @@ export function answerLines(locale: Locale, state: ButaneState, day: string): st
   lines.push(
     {
       es: `Antes de impuestos, el BOE fija **${p}** (${pre} la bombona de 12,5 kg) desde el ${since}: ${boeLink(c.boe)}.`,
-      ca: `Abans d'impostos, el BOE fixa **${p}** (${pre} la bombona de 12,5 kg) des del ${since}: ${boeLink(c.boe)}.`,
+      ca: `Abans d'impostos, el BOE fixa **${p}** (${pre} la bombona de 12,5 kg) des ${caDel(since)}: ${boeLink(c.boe)}.`,
       en: `Before taxes, the BOE sets **${p}** (${pre} per 12.5 kg bottle) from ${since}: ${boeLink(c.boe)}.`,
     }[locale],
   );
@@ -300,7 +301,7 @@ export function nextLine(locale: Locale, state: ButaneState): string {
       : "";
     return {
       es: `**Nuevo precio desde el ${weekdayDay(u.effective, "es")}: ${centsKg(u.centsPerKg, "es")}** antes de impuestos${withTax} (${boeLink(u.boe)}, publicado el ${longDay(u.published, "es")}).`,
-      ca: `**Nou preu des del ${weekdayDay(u.effective, "ca")}: ${centsKg(u.centsPerKg, "ca")}** abans d'impostos${withTax} (${boeLink(u.boe)}, publicat el ${longDay(u.published, "ca")}).`,
+      ca: `**Nou preu des ${caDel(weekdayDay(u.effective, "ca"))}: ${centsKg(u.centsPerKg, "ca")}** abans d'impostos${withTax} (${boeLink(u.boe)}, publicat el ${longDay(u.published, "ca")}).`,
       en: `**New price from ${weekdayDay(u.effective, "en")}: ${centsKg(u.centsPerKg, "en")}** before taxes${withTax} (${boeLink(u.boe)}, published on ${longDay(u.published, "en")}).`,
     }[locale];
   }
@@ -373,7 +374,7 @@ export function rulesParagraphs(locale: Locale, state: ButaneState): string[] {
     out.push(
       {
         es: `Con esas reglas, la revisión del ${revisionDay} dejará el precio antes de impuestos entre **${centsKgNum(b.low, locale)} y ${centsKgNum(b.high, locale)}**. La cifra exacta solo la da el BOE.`,
-        ca: `Amb aquestes regles, la revisió del ${revisionDay} deixarà el preu abans d'impostos entre **${centsKgNum(b.low, locale)} i ${centsKgNum(b.high, locale)}**. La xifra exacta només la dona el BOE.`,
+        ca: `Amb aquestes regles, la revisió ${caDel(revisionDay)} deixarà el preu abans d'impostos entre **${centsKgNum(b.low, locale)} i ${centsKgNum(b.high, locale)}**. La xifra exacta només la dona el BOE.`,
         en: `Under those rules, the ${revisionDay} revision will leave the pre-tax price between **${centsKgNum(b.low, locale)} and ${centsKgNum(b.high, locale)}**. Only the BOE gives the exact figure.`,
       }[locale],
     );

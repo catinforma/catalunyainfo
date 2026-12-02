@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { bodySchema, bodyToPlainText, wordCount, type Block } from "../src/lib/content/blocks.ts";
@@ -23,10 +22,7 @@ import {
   type StrikeDayKey,
 } from "../src/lib/content/batch02/strike-days-1920n.ts";
 import { dayDate } from "../src/lib/content/batch02/festive.ts";
-import { buildStrikeGuideBody } from "../src/lib/content/batch02/strike-guides.ts";
-import { buildRail17nBody } from "../src/lib/content/batch02/strike-rail-17n.ts";
-import { STRIKES_GUIDE, STRIKES_VERIFIED, buildStrikesBody } from "../src/lib/content/batch02/strikes.ts";
-import { STRIKES_SPAIN_GUIDE, buildStrikesSpainBody } from "../src/lib/content/batch02/strikes-spain.ts";
+import { STRIKES_VERIFIED } from "../src/lib/content/batch02/strikes.ts";
 import { SPAIN_STRIKES, STRIKES_SPAIN_AS_OF, STRIKES_SPAIN_VERIFIED } from "../src/lib/content/batch02/strikes-spain-data.ts";
 import { weekdayIndex } from "../src/lib/content/holidays/calendar.ts";
 import { LOCALES, type Locale } from "../src/lib/i18n/config.ts";
@@ -47,9 +43,6 @@ const KEYS: StrikeDayKey[] = ["strike19n", "strike20n"];
 const GUIDES = { strike19n: STRIKE_19N_GUIDE, strike20n: STRIKE_20N_GUIDE } as const;
 const json = (blocks: Block[]) => JSON.stringify(blocks);
 const text = (blocks: Block[]) => bodyToPlainText(blocks);
-const externalHrefs = (source: string) => [...source.matchAll(/\]\((https?:[^)]*)\)/g)].map((m) => m[1] ?? "");
-const internalHrefs = (source: string) => [...source.matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1] ?? "");
-const PRESS_HOSTS = /(^|\.)(elpais|elmundo|abc|larazon|lavanguardia|elperiodico|eldiario|20minutos|europapress|rtve|cadenaser|que|cronista|okdiario|democrata|redaccionmedica|infosalus|elsaltodiario)\.(es|com|cat)$/;
 
 test("two pages, three native editions each, at the registered paths with the day in the path and the title", () => {
   assert.equal(weekdayIndex(STRIKE_DAY.strike19n), 4); // Thursday

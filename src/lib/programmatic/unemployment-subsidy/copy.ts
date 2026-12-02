@@ -3,7 +3,8 @@ import { calcPath } from "@/lib/programmatic/calculators/paths";
 import { money, parseAmount, percent } from "@/lib/programmatic/net-salary/copy";
 
 import { ANSWERS, SITUATIONS, type Answer, type Reason, type Situation, type SubsidyInput, type SubsidyKind, type SubsidyResult } from "./engine";
-import { INCOME_LIMIT, OVER52_AGE, YOUNG_AGE } from "./rules";
+import { INCOME_LIMIT, INCOME_LIMIT_2027, OVER52_AGE, YOUNG_AGE } from "./rules";
+import type { RulesYear } from "@/lib/programmatic/calculators/rules-year";
 
 /**
  * Paths and words of the unemployment subsidy checker, small enough for the
@@ -82,8 +83,6 @@ export function readHash(hash: string, base: SubsidyInput): SubsidyInput {
 /* Words                                                                      */
 /* -------------------------------------------------------------------------- */
 
-const LIMIT = (l: SubLocale) => money(INCOME_LIMIT, l);
-
 export interface CalculatorCopy {
   title: string;
   intro: string;
@@ -127,7 +126,10 @@ export interface CalculatorCopy {
   disclaimer: string;
 }
 
-export const CALC_COPY: Record<SubLocale, CalculatorCopy> = {
+/** The checker's words for an income limit (art. 275: 2026's, or 2027's from 1 Jan 2027). */
+function buildCalcCopy(limit: number): Record<SubLocale, CalculatorCopy> {
+  const LIMIT = (l: SubLocale) => money(limit, l);
+  return {
   es: {
     title: "Comprueba si te corresponde el subsidio",
     intro: "Contesta con lo que tenías el día en que agotaste el paro o te quedaste sin trabajo, y con los ingresos brutos del mes natural anterior a la solicitud.",
@@ -377,6 +379,15 @@ export const CALC_COPY: Record<SubLocale, CalculatorCopy> = {
     share: "This page's link keeps what you entered: copy it to share the result.",
     disclaimer: "An indicative check under the law published in the BOE; SEPE decides. It leaves out the farm-worker subsidy and renta agraria, fijos discontinuos and subsidies that started before 1 November 2024.",
   },
-};
+  };
+}
+
+export const CALC_COPY: Record<SubLocale, CalculatorCopy> = buildCalcCopy(INCOME_LIMIT);
+const CALC_COPY_2027: Record<SubLocale, CalculatorCopy> = buildCalcCopy(INCOME_LIMIT_2027);
+
+/** The checker's words for the rules year it applies. */
+export function calcCopyFor(year: RulesYear): Record<SubLocale, CalculatorCopy> {
+  return year === 2027 ? CALC_COPY_2027 : CALC_COPY;
+}
 
 export type { Answer, Situation, SubsidyKind };

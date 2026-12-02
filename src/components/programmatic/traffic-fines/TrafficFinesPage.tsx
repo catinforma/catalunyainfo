@@ -48,7 +48,7 @@ import { ORGANIZATION_ID, breadcrumbSchema, graph } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 import { TrafficFinesCalculator } from "./TrafficFinesCalculator";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Multas de tráfico: plazos, descuento del 50 % y recursos" / "Multes de
@@ -369,9 +369,9 @@ export function TrafficFinesRoute({ locale }: { locale: TfLocale }) {
   });
   const exNothing = (ex: Example): string => {
     const r = ex.result;
-    if (r.stage === "resolucion") return L(locale, { es: `Pagar ${M(ex.input.amount)} hasta el ${dueCell(r.payFull, locale)}`, ca: `Pagar ${M(ex.input.amount)} fins al ${dueCell(r.payFull, locale)}`, en: `Pay ${M(ex.input.amount)} by ${dueCell(r.payFull, locale)}` });
+    if (r.stage === "resolucion") return L(locale, { es: `Pagar ${M(ex.input.amount)} hasta el ${dueCell(r.payFull, locale)}`, ca: `Pagar ${M(ex.input.amount)} fins ${caAl(dueCell(r.payFull, locale))}`, en: `Pay ${M(ex.input.amount)} by ${dueCell(r.payFull, locale)}` });
     if (r.stage === "apremio") return L(locale, { es: `Después, ${M(r.surcharged.ordinary)} e intereses`, ca: `Després, ${M(r.surcharged.ordinary)} i interessos`, en: `Then ${M(r.surcharged.ordinary)} plus interest` });
-    if (r.fullUntil) return L(locale, { es: `${M(ex.input.amount)} hasta el ${dueCell(r.fullUntil, locale)}; luego, apremio`, ca: `${M(ex.input.amount)} fins al ${dueCell(r.fullUntil, locale)}; després, constrenyiment`, en: `${M(ex.input.amount)} by ${dueCell(r.fullUntil, locale)}; then enforcement` });
+    if (r.fullUntil) return L(locale, { es: `${M(ex.input.amount)} hasta el ${dueCell(r.fullUntil, locale)}; luego, apremio`, ca: `${M(ex.input.amount)} fins ${caAl(dueCell(r.fullUntil, locale))}; després, constrenyiment`, en: `${M(ex.input.amount)} by ${dueCell(r.fullUntil, locale)}; then enforcement` });
     return L(locale, { es: "Tráfico dictará resolución", ca: "Trànsit dictarà resolució", en: "Tráfico issues a decision" });
   };
 

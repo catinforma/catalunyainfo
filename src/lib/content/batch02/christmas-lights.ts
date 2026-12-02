@@ -41,7 +41,7 @@ import {
   type B2Source,
 } from "./shared";
 import { SHOPS } from "./shops";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Encesa de llums de Nadal 2026: Barcelona first, then 27 towns of Catalonia,
@@ -315,7 +315,7 @@ function keyFactsBlock(locale: Locale, facts: Announcements): Block {
   const hours = a?.hours?.[locale] ?? { ca: `2025: ${lightingHours2025("ca")}`, es: `2025: ${lightingHours2025("es")}`, en: `2025: ${lightingHours2025("en")}` }[locale];
   const until = a?.until
     ? cap(dayDate(a.until, locale))
-    : { ca: `2025: fins al ${dateYear(PAST.lights2025.until, "ca")}`, es: `2025: hasta el ${dateYear(PAST.lights2025.until, "es")}`, en: `2025: until ${dateYear(PAST.lights2025.until, "en")}` }[locale];
+    : { ca: `2025: fins ${caAl(dateYear(PAST.lights2025.until, "ca"))}`, es: `2025: hasta el ${dateYear(PAST.lights2025.until, "es")}`, en: `2025: until ${dateYear(PAST.lights2025.until, "en")}` }[locale];
   const streets = a?.km
     ? {
         ca: `Prop de ${a.km} km el 2026 (${PAST.lights2025.km} km el 2025)`,
@@ -389,7 +389,7 @@ function switchOnSection(locale: Locale, facts: Announcements, past = false): st
   }
   return [
     {
-      ca: `Encara no. L'Ajuntament fixa la data i l'anuncia a la seva sala de premsa: el ${dateYear(p24.announced, "ca")} va anunciar l'encesa del ${dateYear(p24.switchOn, "ca")}, i el ${dateYear(p25.announced, "ca")}, la del ${dateYear(p25.switchOn, "ca")}. A ${dateYear(LIGHTS_SWITCH_ON_CHECKED, "ca")} no ha publicat cap data per a enguany ni a la [sala de premsa](${WATCH.pressTag}) ni al [web de Nadal](${WATCH.christmasSite}), que diu que s'actualitzarà «al voltant del mes de novembre».`,
+      ca: `Encara no. L'Ajuntament fixa la data i l'anuncia a la seva sala de premsa: el ${dateYear(p24.announced, "ca")} va anunciar l'encesa ${caDel(dateYear(p24.switchOn, "ca"))}, i el ${dateYear(p25.announced, "ca")}, la ${caDel(dateYear(p25.switchOn, "ca"))}. A ${dateYear(LIGHTS_SWITCH_ON_CHECKED, "ca")} no ha publicat cap data per a enguany ni a la [sala de premsa](${WATCH.pressTag}) ni al [web de Nadal](${WATCH.christmasSite}), que diu que s'actualitzarà «al voltant del mes de novembre».`,
       es: `Todavía no. El Ayuntamiento fija la fecha y la anuncia en su sala de prensa: el ${dateYear(p24.announced, "es")} anunció el encendido del ${dateYear(p24.switchOn, "es")}, y el ${dateYear(p25.announced, "es")}, el del ${dateYear(p25.switchOn, "es")}. A ${dateYear(LIGHTS_SWITCH_ON_CHECKED, "es")} no ha publicado ninguna fecha para este año ni en la [sala de prensa](${WATCH.pressTag}) ni en la [web de Navidad](${WATCH.christmasSite}), que dice que se actualizará «hacia el mes de noviembre».`,
       en: `Not yet. The City Council sets the date and announces it in its press room: on ${dateYear(p24.announced, "en")} it announced a switch-on on ${dateYear(p24.switchOn, "en")}, and on ${dateYear(p25.announced, "en")} one on ${dateYear(p25.switchOn, "en")}. As of ${dateYear(LIGHTS_SWITCH_ON_CHECKED, "en")} it has published no date for this year, either in its [press room](${WATCH.pressTag}) or on its [Christmas website](${WATCH.christmasSite}), which says it will be updated "around November".`,
     }[locale],
@@ -416,7 +416,7 @@ function showParagraphs(locale: Locale, past = false): string[] {
 function hoursParagraph(locale: Locale, facts: Announcements, past = false): string {
   const a = facts.lightsSwitchOn;
   if (a?.hours) {
-    const until = a.until ? { ca: ` fins al ${dateYear(a.until, "ca")}`, es: ` hasta el ${dateYear(a.until, "es")}`, en: ` until ${dateYear(a.until, "en")}` }[locale] : "";
+    const until = a.until ? { ca: ` fins ${caAl(dateYear(a.until, "ca"))}`, es: ` hasta el ${dateYear(a.until, "es")}`, en: ` until ${dateYear(a.until, "en")}` }[locale] : "";
     return {
       ca: `El 2026 els llums ${past ? "són encesos" : "estaran encesos"}${until}, ${a.hours.ca}, segons l'Ajuntament.`,
       es: `En 2026 las luces ${past ? "están encendidas" : "estarán encendidas"}${until}, ${a.hours.es}, según el Ayuntamiento.`,
@@ -424,7 +424,7 @@ function hoursParagraph(locale: Locale, facts: Announcements, past = false): str
     }[locale];
   }
   return {
-    ca: `L'horari del 2026 encara no s'ha publicat. El 2025, segons la [nota de l'Ajuntament](${PAST.lights2025.url}), els llums van estar encesos des de l'encesa fins al ${dateYear(PAST.lights2025.until, "ca")}, ${lightingHours2025("ca")}, amb bombetes LED.`,
+    ca: `L'horari del 2026 encara no s'ha publicat. El 2025, segons la [nota de l'Ajuntament](${PAST.lights2025.url}), els llums van estar encesos des de l'encesa fins ${caAl(dateYear(PAST.lights2025.until, "ca"))}, ${lightingHours2025("ca")}, amb bombetes LED.`,
     es: `El horario de 2026 aún no se ha publicado. En 2025, según la [nota del Ayuntamiento](${PAST.lights2025.url}), las luces estuvieron encendidas desde el encendido hasta el ${dateYear(PAST.lights2025.until, "es")}, ${lightingHours2025("es")}, con bombillas LED.`,
     en: `The 2026 hours have not been published. In 2025, according to the [City Council's note](${PAST.lights2025.url}), the lights were on from the switch-on until ${dateYear(PAST.lights2025.until, "en")}, ${lightingHours2025("en")}, all with LED bulbs.`,
   }[locale];
@@ -705,7 +705,7 @@ function faqItems(locale: Locale, facts: Announcements, towns: readonly LightsTo
         }[locale];
       }
       return {
-        ca: `L'Ajuntament ${of(shown(t), "ca")} l'ha anunciada per al ${s}.`,
+        ca: `L'Ajuntament ${of(shown(t), "ca")} l'ha anunciada per ${caAl(s)}.`,
         es: `El Ayuntamiento ${of(shown(t), "es")} lo ha anunciado para el ${s}.`,
         en: `${shown(t)} council has announced it for ${s}.`,
       }[locale];

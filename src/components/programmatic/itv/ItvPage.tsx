@@ -27,6 +27,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 
 import { ItvCalculator } from "./ItvCalculator";
 import { GENCAT_ITV_READ, GENCAT_QUOTE, cataloniaPrices, itvCataloniaCopy } from "@/lib/programmatic/itv/catalonia";
+import { ITV_FEATURED, itvHubPath, itvStationLinkLabel, itvStationPath } from "@/lib/programmatic/itv-stations/paths";
 
 /**
  * "¿Cuándo me toca pasar la ITV?" / "Quan em toca passar l'ITV?" / "When is
@@ -286,6 +287,24 @@ export function ItvRoute({ locale }: { locale: ItvLocale }) {
                 <A href={catLinks.url}>{L(locale, { es: "Generalitat de Catalunya: inspección técnica de vehículos", ca: "Generalitat de Catalunya: inspecció tècnica de vehicles", en: "Generalitat de Catalunya: vehicle inspection (in Catalan)" })}</A> ({bareDay(GENCAT_ITV_READ, locale)}) ·{" "}
                 <A href={catLinks.stationsUrl}>{L(locale, { es: "estaciones ITV de Cataluña", ca: "estacions ITV de Catalunya", en: "ITV stations in Catalonia" })}</A>
               </p>
+
+              {/* 2 Dec 2026: the 50 station pages (where and when open) answer what this calculator (when is it due) does not; linked both ways. */}
+              <h2 id="estaciones-cataluna">{L(locale, { es: "Estaciones de ITV de Cataluña: horario de hoy y cita", ca: "Estacions d'ITV de Catalunya: horari d'avui i cita", en: "ITV stations in Catalonia: hours today and booking" })}</h2>
+              <p>
+                {L(locale, {
+                  es: "Si ya sabes cuándo te toca, mira qué estación abre hoy o el sábado, su horario de la semana, los días especiales, el teléfono y dónde pedir cita: ",
+                  ca: "Si ja saps quan et toca, mira quina estació obre avui o dissabte, l'horari de la setmana, els dies especials, el telèfon i on demanar cita: ",
+                  en: "Once you know when it is due, see which station is open today or on Saturday, its weekly hours, special days, phone and where to book: ",
+                })}
+                <Link href={itvHubPath(locale)}>{L(locale, { es: "las 50 estaciones de ITV de Cataluña", ca: "les 50 estacions d'ITV de Catalunya", en: "Catalonia's 50 ITV stations" })}</Link>.
+              </p>
+              <ul>
+                {ITV_FEATURED.map(([slug, town]) => (
+                  <li key={slug}>
+                    <Link href={itvStationPath(locale, slug)}>{itvStationLinkLabel(town, null, locale)}</Link>
+                  </li>
+                ))}
+              </ul>
 
               <h2 id="frecuencia">{h.table}</h2>
               <p>{tableText[0]}</p>

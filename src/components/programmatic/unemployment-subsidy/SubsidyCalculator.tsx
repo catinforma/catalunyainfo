@@ -4,8 +4,11 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 
 import { calcPath } from "@/lib/programmatic/calculators/paths";
-import { CALC_COPY, money, parseAmount, percent, readHash, writeHash, type SubLocale } from "@/lib/programmatic/unemployment-subsidy/copy";
+import { calcCopyFor, money, parseAmount, percent, readHash, writeHash, type SubLocale } from "@/lib/programmatic/unemployment-subsidy/copy";
 import { ANSWERS, EXHAUSTED_OPTIONS, SITUATIONS, checkSubsidy, type Answer, type Situation, type SubsidyInput } from "@/lib/programmatic/unemployment-subsidy/engine";
+import { incomeLimitOn } from "@/lib/programmatic/unemployment-subsidy/rules";
+import { rulesYearOn } from "@/lib/programmatic/calculators/rules-year";
+import { useMadridDay } from "@/components/programmatic/calculators/useMadridDay";
 import { MIN_DAYS_INSUFFICIENT, OVER52_AGE } from "@/lib/programmatic/unemployment-subsidy/rules";
 import { useCalculatorUse } from "@/lib/analytics/use-calculator-use";
 
@@ -18,8 +21,10 @@ import { useCalculatorUse } from "@/lib/analytics/use-calculator-use";
 
 const PARO_LINK = { es: "Calcula tu paro", ca: "Calcula el teu atur", en: "Unemployment benefit calculator" } as const;
 
-export function SubsidyCalculator({ locale, initial }: { locale: SubLocale; initial: SubsidyInput }) {
-  const t = CALC_COPY[locale];
+export function SubsidyCalculator({ locale, initial, serverToday }: { locale: SubLocale; initial: SubsidyInput; serverToday: string }) {
+  // The day's art. 275 limit (Madrid): 964,50 € from 1 Jan 2027 (75 % of the 2027 SMI), with no new build.
+  const day = useMadridDay(serverToday);
+  const t = calcCopyFor(rulesYearOn(day))[locale];
   const id = useId();
   const [input, setInput] = useState<SubsidyInput>(initial);
   const [text, setText] = useState(() => textsOf(initial));
@@ -51,7 +56,7 @@ export function SubsidyCalculator({ locale, initial }: { locale: SubLocale; init
     update({ [field]: field === "ownIncome" || field === "householdIncome" ? n : Math.round(n) } as Partial<SubsidyInput>);
   }
 
-  const r = checkSubsidy(input);
+  const r = checkSubsidy(input, incomeLimitOn(day));
   const mo = (v: number) => money(v, locale);
   const field = (name: string) => `${id}-${name}`;
   const showOver52 = input.age >= OVER52_AGE && (input.situation === "exhausted" || input.situation === "insufficient");

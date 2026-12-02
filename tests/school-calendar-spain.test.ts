@@ -125,7 +125,8 @@ test("dates are coherent and every source is an official https link", () => {
     assert.ok(OFFICIAL_HOSTS.some((host) => new URL(r.order.url).hostname.endsWith(host)), `${r.slug} source: ${r.order.url}`);
     for (const p of r.provinces ?? []) assert.ok(OFFICIAL_HOSTS.some((host) => new URL(p.order.url).hostname.endsWith(host)), `${r.slug} ${p.name}`);
     assert.ok(r.order.url.startsWith("https://"), r.slug);
-    assert.equal(r.verifiedAt, "2026-11-06");
+    // Andalucía: the seven provincial resolutions re-read 2 Dec 2026 (worker 28A); Jaén still unpublished.
+    assert.equal(r.verifiedAt, r.slug === "andalucia" ? "2026-12-02" : "2026-11-06");
   }
 });
 
@@ -206,7 +207,8 @@ test("Christmas answered first: each community's lead, the hub's table with one 
   // Community lead: "Vacaciones de Navidad 2026-27 en ...: del ... al ... (vuelta a clase el ...)".
   for (const r of SPAIN_REGIONS) {
     const body = buildRegionBody(r);
-    const lead = (body[0] as { text: string }).text;
+    // 1 Dec 2026 (bet 11.4): the three test pages open with their keyFacts box; the lead follows it.
+    const lead = (body.find((b) => b.type === "paragraph" && (b as { lead?: boolean }).lead) as { text: string }).text;
     assert.match(lead, /^\*\*Vacaciones de Navidad 2026-27 /, r.slug);
     assert.match(lead, /[Vv]uelta a clase/, r.slug);
     // The hub link sits right under the Christmas section, before Easter.
@@ -214,10 +216,11 @@ test("Christmas answered first: each community's lead, the hub's table with one 
     const easter = body.findIndex((b) => b.type === "heading" && /Semana Santa/.test((b as { text: string }).text));
     assert.ok(hubLink > 0 && hubLink < easter, r.slug);
   }
-  const madrid = (buildRegionBody(regionBySlug("madrid")!)[0] as { text: string }).text;
+  const leadOf = (slug: string) => (buildRegionBody(regionBySlug(slug)!).find((b) => b.type === "paragraph" && (b as { lead?: boolean }).lead) as { text: string }).text;
+  const madrid = leadOf("madrid");
   assert.ok(madrid.includes("del miércoles 23 de diciembre de 2026 al viernes 8 de enero de 2027 (vuelta a clase el lunes 11 de enero)"));
   assert.ok(madrid.includes("El último día de clase es el martes 22 de diciembre."));
-  const andalucia = (buildRegionBody(regionBySlug("andalucia")!)[0] as { text: string }).text;
+  const andalucia = leadOf("andalucia");
   assert.ok(andalucia.includes("el jueves 7 de enero en Almería, Granada y Málaga; el viernes 8 de enero en Córdoba y Huelva; el lunes 11 de enero en Cádiz y Sevilla"));
   assert.ok(andalucia.includes("Jaén: por confirmar."));
 

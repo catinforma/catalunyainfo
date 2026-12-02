@@ -16,7 +16,7 @@ import { GROUP_LABEL, elDay, fromDay, money, num, percent, sinceDay, type IsdLoc
 import { REGION_AGENCY, REGION_IN, STATE_GROUP_WHO, cite, lawName, regionEditions, regionPath } from "@/lib/programmatic/inheritance-tax/regional-copy";
 import { REGION_RULES, regionDefaultInput, regionExample, regionExampleResults, regionFaq, regionMeta } from "@/lib/programmatic/inheritance-tax/regional-page";
 import { REGION_PROFILES, type QuoteRef } from "@/lib/programmatic/inheritance-tax/regions/profiles";
-import { DEADLINE, RULES_AS_OF, RULES_UNTIL, type Source } from "@/lib/programmatic/inheritance-tax/regions/state";
+import { DEADLINE, RULES_AS_OF, RULES_REVIEW_FROM, type Source } from "@/lib/programmatic/inheritance-tax/regions/state";
 import type { RegionId } from "@/lib/programmatic/inheritance-tax/regions/types";
 import type { Group } from "@/lib/programmatic/inheritance-tax/rules";
 import { absoluteUrl } from "@/lib/site";
@@ -161,9 +161,9 @@ export function RegionalInheritanceTaxBody({ region, locale, crumbs, nextStep, m
   }[region]();
 
   const fresh = L(locale, {
-    ca: `Normes revisades ${on(RULES_AS_OF)} al text consolidat del BOE (${law}, vigent ${since(profile.dates.consolidatedFrom)}) i a les pàgines de ${agency}. Per a morts ${since(rules.deathsFrom)}. Es tornen a revisar ${from(RULES_UNTIL)}.`,
-    es: `Normas revisadas ${on(RULES_AS_OF)} en el texto consolidado del BOE (${law}, vigente ${since(profile.dates.consolidatedFrom)}) y en las páginas de ${agency}. Para fallecimientos ${since(rules.deathsFrom)}. Se revisan de nuevo ${from(RULES_UNTIL)}.`,
-    en: `Rules checked ${on(RULES_AS_OF)} in the BOE's consolidated text (${law}, in force ${since(profile.dates.consolidatedFrom)}) and on the pages of ${agency}. For deaths ${since(rules.deathsFrom)}. Due for a fresh check ${from(RULES_UNTIL)}.`,
+    ca: `Normes revisades ${on(RULES_AS_OF)} al text consolidat del BOE (${law}, vigent ${since(profile.dates.consolidatedFrom)}) i a les pàgines de ${agency}. Per a morts ${since(rules.deathsFrom)}. Es tornen a revisar ${from(RULES_REVIEW_FROM)}.`,
+    es: `Normas revisadas ${on(RULES_AS_OF)} en el texto consolidado del BOE (${law}, vigente ${since(profile.dates.consolidatedFrom)}) y en las páginas de ${agency}. Para fallecimientos ${since(rules.deathsFrom)}. Se revisan de nuevo ${from(RULES_REVIEW_FROM)}.`,
+    en: `Rules checked ${on(RULES_AS_OF)} in the BOE's consolidated text (${law}, in force ${since(profile.dates.consolidatedFrom)}) and on the pages of ${agency}. For deaths ${since(rules.deathsFrom)}. Due for a fresh check ${from(RULES_REVIEW_FROM)}.`,
   });
 
   const disclaimer = L(locale, {

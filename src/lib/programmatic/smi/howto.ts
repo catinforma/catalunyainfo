@@ -2,6 +2,7 @@ import { bareDay, money, num, pct, type SmiLocale } from "./copy";
 import { domesticFor, prorated12, smiFor } from "./engine";
 import { SMI_HOWTO_READ, type SmiYear } from "./rules";
 
+import { caDel } from "@/lib/programmatic/holidays/format";
 /**
  * "How is the SMI calculated?" (12 payments, part time, per hour): the
  * answer under the amounts table. Every number is the calculator's own
@@ -40,7 +41,7 @@ function normRef(y: Pick<SmiYear, "norm" | "published">, locale: SmiLocale): str
   const short = y.norm.replace(/, de \d{1,2} de [a-záéíóú]+$/i, "");
   return L(locale, {
     es: `${short}, BOE del ${bareDay(y.published, "es")}`,
-    ca: `${short}, BOE del ${bareDay(y.published, "ca")}`,
+    ca: `${short}, BOE ${caDel(bareDay(y.published, "ca"))}`,
     en: `${short}, BOE of ${bareDay(y.published, "en")}`,
   });
 }

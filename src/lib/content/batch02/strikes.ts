@@ -30,7 +30,7 @@ import {
 import { sourcesCheckedLine } from "./strike-citable";
 import { STRIKE_TOMORROW_ANCHOR, STRIKE_TOMORROW_ID } from "./strike-tomorrow-link";
 import { strikeNewsItem } from "./strike-news";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Vaga avui a Catalunya: què funciona" — one evergreen URL per language, one
@@ -524,8 +524,16 @@ import { caEl } from "@/lib/programmatic/holidays/format";
  * works on the R2 Nord and R11), TMB, FGC (home answers 200 again), Educació and ICS home pages: no strike notice. USTEC·STEs (newest strike
  * items 25-26 Nov), UGT and CGT Catalunya: nothing new. SEMAF, SCF, the Ministry's rail list (newest 12 Nov): no new call. No new strike in
  * Catalonia for 1-31 Dec 2026 on these sources.
+ *
+ * 2 Dec 2026 (11:40-11:55 CET, Wednesday): re-read (worker 27C, ci-fonts; docs/SEO_EXPERIMENTS.md, "2026-12-02 — 27C re-reads"). No entry
+ * changed. Metges de Catalunya: news list newest still 30 Nov (Lleonart), the 26 Nov mediation proposal still the newest on the strike, no
+ * suspension; home counter data-start="2026-10-28", no end. Treball's list: newest entry still 23/11/2026. DOGC núm. 9807 (2 Dec, 115
+ * titles): no strike or essential-service order. e-Tauler (newest 100 edicts): no strike edict. Rodalies (newest alteration 01/12/2026,
+ * works), FGC: no strike notice. USTEC·STEs (newest strike items 25-26 Nov), CCOO de Catalunya (newest 1 Dec: Vileda, a factory, left out),
+ * UGT and CGT Catalunya: nothing new. SEMAF (newest nº 2026-56), SCF, the Ministry's rail list (newest 12 Nov) and air list (no El Prat
+ * resolution after Groundforce's ended on 30 Nov): no new call. No new strike in Catalonia for 2-31 Dec 2026 on these sources.
  */
-export const STRIKES_AS_OF: string = "2026-12-01";
+export const STRIKES_AS_OF: string = "2026-12-02";
 
 /**
  * The day the facts on the page were last read on the sources. Every "fonts
@@ -534,7 +542,7 @@ export const STRIKES_AS_OF: string = "2026-12-01";
  * a re-read must not make the page claim one. Typed as string so a test that
  * compares the two never narrows it to `never`.
  */
-export const STRIKES_VERIFIED: string = "2026-12-01";
+export const STRIKES_VERIFIED: string = "2026-12-02";
 
 /** The date a "checked on" line may claim for a page built as of `asOf`: the last re-read, never later than the as-of day. */
 export function checkedOn(asOf: string, verified: string = STRIKES_VERIFIED): string {
@@ -859,21 +867,21 @@ export const STRIKES: Strike[] = [
       ca: [
         "**Convocatòria:** el sindicat Metges de Catalunya (MC), que la va registrar el 15 de setembre de 2026. Els sindicats mèdics de tot l'Estat havien acordat començar una vaga indefinida el 28 d'octubre, i MC la fa a Catalunya.",
         "**Des de quan:** des de les 8.00 h del dimecres 28 d'octubre de 2026, sense data de final. En paraules del secretari general de MC, Xavier Lleonart, «té data d'inici, però no de final».",
-        `**On és:** l'1 de desembre de 2026 la vaga continuava, sense cap acord amb el Departament de Salut ni data de final a ${link(U.metgesNews, "les notícies de Metges de Catalunya")}. El 26 de novembre, MC va proposar al Govern una mediació especialitzada i, si l'accepta, plantejarà als seus afiliats «la suspensió temporal de la vaga», segons ${link(U.metgesMediation, "la seva notícia d'aquell dia")}.`,
+        `**On és:** el 2 de desembre de 2026 la vaga continuava, sense cap acord amb el Departament de Salut ni data de final a ${link(U.metgesNews, "les notícies de Metges de Catalunya")}. El 26 de novembre, MC va proposar al Govern una mediació especialitzada i, si l'accepta, plantejarà als seus afiliats «la suspensió temporal de la vaga», segons ${link(U.metgesMediation, "la seva notícia d'aquell dia")}.`,
         "**Qui hi està cridat:** el personal facultatiu (metges i altres facultatius, també els residents en formació) dels hospitals, els CAP i la resta de centres de la xarxa sanitària pública SISCAT i de les entitats adscrites al CatSalut o al Departament de Salut.",
         `**Per què:** MC reclama un conveni propi per als metges i que el Departament de Salut negociï amb el sindicat; diu que només hi ha «dues sortides possibles» per a la vaga, una negociació «real i efectiva» amb MC o unes eleccions, segons ${link(U.metgesStrike, "el seu comunicat del 28 d'octubre")}.`,
       ],
       es: [
         "**Convocatoria:** el sindicato Metges de Catalunya (MC), que la registró el 15 de septiembre de 2026. Los sindicatos médicos de toda España habían acordado empezar una huelga indefinida el 28 de octubre, y MC la hace en Cataluña.",
         "**Desde cuándo:** desde las 8.00 h del miércoles 28 de octubre de 2026, sin fecha de final. En palabras del secretario general de MC, Xavier Lleonart, «té data d'inici, però no de final» (tiene fecha de inicio, pero no de final).",
-        `**Cómo está:** el 1 de diciembre de 2026 la huelga seguía, sin ningún acuerdo con el Departament de Salut ni fecha de final en ${link(U.metgesNews, "las noticias de Metges de Catalunya")}. El 26 de noviembre, MC propuso al Govern una mediación especializada y, si la acepta, planteará a sus afiliados «la suspensió temporal de la vaga» (la suspensión temporal de la huelga), según ${link(U.metgesMediation, "su noticia de ese día")}.`,
+        `**Cómo está:** el 2 de diciembre de 2026 la huelga seguía, sin ningún acuerdo con el Departament de Salut ni fecha de final en ${link(U.metgesNews, "las noticias de Metges de Catalunya")}. El 26 de noviembre, MC propuso al Govern una mediación especializada y, si la acepta, planteará a sus afiliados «la suspensió temporal de la vaga» (la suspensión temporal de la huelga), según ${link(U.metgesMediation, "su noticia de ese día")}.`,
         "**A quién llama:** al personal facultativo (médicos y otros facultativos, también los residentes en formación) de los hospitales, los CAP y el resto de centros de la red sanitaria pública SISCAT y de las entidades adscritas al CatSalut o al Departament de Salut.",
         `**Por qué:** MC reclama un convenio propio para los médicos y que el Departament de Salut negocie con el sindicato; dice que solo hay dos salidas posibles para la huelga, una negociación real y efectiva con MC o unas elecciones, según ${link(U.metgesStrike, "su comunicado del 28 de octubre")}.`,
       ],
       en: [
         "**Called by:** the doctors' union Metges de Catalunya (MC), which registered it on 15 September 2026. Doctors' unions across Spain had agreed to start an indefinite strike on 28 October, and MC is holding it in Catalonia.",
         "**Since when:** 08:00 on Wednesday 28 October 2026, with no end date. In the words of MC's general secretary, Xavier Lleonart, it \"té data d'inici, però no de final\" (has a start date but no end date).",
-        `**Where it stands:** on 1 December 2026 the strike was still on, with no agreement with the Health Department and no end date in ${link(U.metgesNews, "Metges de Catalunya's news")}. On 26 November MC proposed a specialist mediation to the Catalan government and, if it accepts, will put "la suspensió temporal de la vaga" (a temporary suspension of the strike) to its members, according to ${link(U.metgesMediation, "its news item that day")}.`,
+        `**Where it stands:** on 2 December 2026 the strike was still on, with no agreement with the Health Department and no end date in ${link(U.metgesNews, "Metges de Catalunya's news")}. On 26 November MC proposed a specialist mediation to the Catalan government and, if it accepts, will put "la suspensió temporal de la vaga" (a temporary suspension of the strike) to its members, according to ${link(U.metgesMediation, "its news item that day")}.`,
         "**Who is called out:** doctors and other medical graduates (residents in training included) at hospitals, primary care centres (CAP) and the other centres of Catalonia's public health network SISCAT and the bodies attached to CatSalut or the Health Department.",
         `**Why:** MC wants a collective agreement of doctors' own and for the Health Department to negotiate with the union; it says there are only two ways out of the strike, real and effective negotiation with MC or elections, according to ${link(U.metgesStrike, "its statement of 28 October")}.`,
       ],
@@ -1652,7 +1660,7 @@ function strikeRef(strike: Strike, locale: Locale): string {
   if (strike.indefinite) return { ca: `de la ${strike.title.ca}`, es: `de la ${strike.title.es}`, en: `for the ${strike.title.en}` }[locale];
   // 27 Nov 2026: a run of days already reads "des del ... fins al ..." (strikeDays): no second "del" / "on" before it.
   if (days.startsWith(FROM[locale])) return days;
-  return { ca: `del ${days}`, es: `del ${days}`, en: `on ${days}` }[locale];
+  return { ca: caDel(days), es: `del ${days}`, en: `on ${days}` }[locale];
 }
 
 /** "el dimarts 10 ..." / "durant la vaga indefinida ...": after "Què cal fer". */
@@ -1961,7 +1969,7 @@ const COPY: Record<Locale, Copy> = {
     faqToday: (items, date) => `Aquesta pàgina es va actualitzar el ${date}. Les vagues anunciades que afecten Catalunya, en curs i properes, són: ${items}.`,
     faqTodayNone: (date) => `Aquesta pàgina es va actualitzar el ${date} i en aquell moment no hi havia cap vaga anunciada que afectés Catalunya a les fonts oficials que seguim.`,
     faqMsQ: (when) => `Quins serveis mínims hi ha ${when}?`,
-    daysHeading: (from, to) => `Dia a dia: hi ha vaga del ${from} al ${to}?`,
+    daysHeading: (from, to) => `Dia a dia: hi ha vaga ${caDel(from)} ${caAl(to)}?`,
     daysIntro: (checked) => `El que consta a les fonts oficials revisades ${caEl(checked)}, dia per dia. Si canvia res, ho actualitzem aquí.`,
     dayToday: (day) => `Avui, ${day}`,
     dayTomorrow: (day) => `Demà, ${day}`,
@@ -2198,7 +2206,7 @@ function heading(level: 2 | 3, text: string, id?: string): Block {
 function strikeName(strike: Strike, locale: Locale): string {
   if (strike.indefinite) return strike.title[locale];
   const days = strikeDays(strike, locale);
-  return { ca: `vaga del ${days}`, es: `huelga del ${days}`, en: `strike on ${days}` }[locale];
+  return { ca: `vaga ${caDel(days)}`, es: `huelga del ${days}`, en: `strike on ${days}` }[locale];
 }
 
 /** The services whose strike a traveller calls "a transport strike". */

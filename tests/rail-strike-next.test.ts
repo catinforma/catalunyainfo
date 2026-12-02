@@ -160,8 +160,8 @@ test("railStrikeNext is a configuration-free, day-dependent block, rendered on t
   assert.match(renderer, /case "railStrikeNext":\s*\n\s*\/\/[^\n]*\n\s*return <RailStrikeNext locale=\{context\.locale\} \/>;/);
   const component = readFileSync(join(import.meta.dirname, "../src/components/blocks/RailStrikeNext.tsx"), "utf8");
   assert.doesNotMatch(component, /"use client"/, "the answer has to be in the HTML");
-  const module = readFileSync(join(import.meta.dirname, "../src/lib/content/batch02/rail-strike-next.ts"), "utf8");
-  assert.doesNotMatch(module, /new Date\(\s*\)|Date\.now\(/, "the module reads the clock: only the component passes today");
+  const moduleSource = readFileSync(join(import.meta.dirname, "../src/lib/content/batch02/rail-strike-next.ts"), "utf8");
+  assert.doesNotMatch(moduleSource, /new Date\(\s*\)|Date\.now\(/, "the module reads the clock: only the component passes today");
 });
 
 test("guide: while no rail strike is to come, the lead of the last strike stays, then the day-dependent answer, minimum services, history and FAQ", () => {

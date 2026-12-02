@@ -19,12 +19,22 @@ function faqOf(blocks: Block[]): { question: string; answer: string }[] {
   return (f.items ?? f.questions) as { question: string; answer: string }[];
 }
 
-test("date guard: the Tibidabo calendar says 'autumn' and is re-read before the December openings", () => {
-  assert.ok(today() < TIBIDABO_CALENDAR_REREAD_BY, `From ${TIBIDABO_CALENDAR_REREAD_BY}: re-read tibidabo.cat horaris and tarifes (hills.ts), rewrite the autumn wording, then move TIBIDABO_CALENDAR_REREAD_BY.`);
+// 2 Dec 2026 (worker 28C): calendar re-read, the autumn wording became the December days; next look 30 Dec.
+test("date guard: the Tibidabo calendar (December and 2-5 January copy) is re-read before the year ends", () => {
+  assert.ok(today() < TIBIDABO_CALENDAR_REREAD_BY, `From ${TIBIDABO_CALENDAR_REREAD_BY}: re-read tibidabo.cat horaris and tarifes (hills.ts) for the 2027 season, rewrite the December/January wording and the title year, then move TIBIDABO_CALENDAR_REREAD_BY.`);
+});
+
+test("Tibidabo: no 'only at weekends and holidays in autumn' line once the December weekday openings come", () => {
+  for (const locale of ["ca", "es", "en"] as const) {
+    const ed = TIBIDABO.editions[locale];
+    const text = bodyToPlainText(ed.blocks) + " " + ed.seoDescription;
+    assert.doesNotMatch(text, /a la tardor|en otoño|in autumn|autumn opening/i, locale);
+    assert.match(text, /21, 22, 23, 24, 28, 29 (i|y|and) 30/, `${locale}: the December days`);
+  }
 });
 
 test("date guard: the Boqueria 2026-27 Christmas openings are looked up again", () => {
-  assert.ok(today() < BOQUERIA_CHRISTMAS_REREAD_BY, `From ${BOQUERIA_CHRISTMAS_REREAD_BY}: read boqueria.barcelona news for the 2026-27 Christmas openings (last year's post was on 9 Dec), update family-markets.ts, then move BOQUERIA_CHRISTMAS_REREAD_BY.`);
+  assert.ok(today() < BOQUERIA_CHRISTMAS_REREAD_BY, `From ${BOQUERIA_CHRISTMAS_REREAD_BY}: the 2026-27 days (8, 20, 27 Dec, 3 Jan) came out on 27 Nov (boqueria.barcelona/noticies, n-383, read 2 Dec); re-read it and the IMMB page for hours or changes before 8 Dec (then 4 Jan for the past tense), update family-markets.ts, then move BOQUERIA_CHRISTMAS_REREAD_BY.`);
 });
 
 test("Tibidabo: free entry for Targeta Rosa holders, the TibiClub prices and the family row, in ca/es/en", () => {
@@ -71,7 +81,8 @@ test("La Boqueria: information point and 'where is it' in ca/es/en, hours unchan
     const faq = faqOf(MARKETS.editions[locale].blocks as unknown as Block[]);
     assert.ok(faq.some((f) => /Liceu/.test(f.answer)), `${locale}: where-is question`);
   }
-  assert.match(bodyToPlainText(MARKETS.editions.en.blocks), /by 1 December 2026/);
+  // 2 Dec 2026: the 2026-27 days are out (market's post of 27 Nov), read on 2 December.
+  assert.match(bodyToPlainText(MARKETS.editions.en.blocks), /news item of 27 November 2026 \(read on 2 December\)/);
 });
 
 test("the Barcelona Card guide links the Tibidabo guide in all three languages", () => {

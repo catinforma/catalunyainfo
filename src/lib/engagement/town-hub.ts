@@ -14,6 +14,9 @@ import { unlistedCopy } from "@/lib/programmatic/holidays/unlisted-copy";
 import { hasRentPage, rentTownLinkLabel, rentTownPath } from "@/lib/programmatic/rent-prices/paths";
 import { marketsTownH1 } from "@/lib/programmatic/weekly-markets/copy";
 import { hasMarketsPage, marketsTownPath } from "@/lib/programmatic/weekly-markets/paths";
+import { itvHubPath, itvStationLinkLabel, itvStationPath, itvStationsInTown, itvTownStationsLabel } from "@/lib/programmatic/itv-stations/paths";
+import { hasRecyclingPage, rcTownLinkLabel, rcTownPath } from "@/lib/programmatic/recycling-centres/paths";
+import { hasLocalTaxesPage, ltTownLinkLabel, ltTownPath } from "@/lib/programmatic/local-taxes/paths";
 import { workingDaysLinkFor, workingDaysPath } from "@/lib/programmatic/working-days/copy";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
 
@@ -47,7 +50,7 @@ import { isLowDemandPath } from "@/lib/seo/low-demand";
  *    test holds that against the elections family).
  */
 
-export type TownFamily = "holidays" | "fair" | "elections" | "markets" | "rent";
+export type TownFamily = "holidays" | "fair" | "elections" | "markets" | "recycling" | "taxes" | "itv" | "rent";
 
 export interface TownHubLink {
   href: string;
@@ -150,7 +153,27 @@ export function townHub(slug: string, locale: Locale, current: TownFamily, today
     if (linkable(path)) links.push({ href: path, label: marketsTownH1(slug, locale), family: "markets" });
   }
 
-  // 1 Dec 2026 (PLA-10K 13.2 pilot): average rent and tensioned zone for the 50 largest towns (/ca/lloguer/<town>/), every language.
+  // 1 Dec 2026 (PLA-10K 13.2 pilot B): recycling centres of the 50 largest towns with readable hours (/ca/deixalleries/<town>/), every language.
+  if (current !== "recycling" && hasRecyclingPage(slug)) {
+    const path = rcTownPath(locale, slug);
+    if (linkable(path)) links.push({ href: path, label: rcTownLinkLabel(name, locale), family: "recycling" });
+  }
+
+  // 2 Dec 2026 (PLA-10K 13.2): IBI and road tax of the 50 largest towns (/ca/impostos-municipals/<town>/), every language.
+  if (current !== "taxes" && hasLocalTaxesPage(slug)) {
+    const path = ltTownPath(locale, slug);
+    if (linkable(path)) links.push({ href: path, label: ltTownLinkLabel(name, locale), family: "taxes" });
+  }
+
+  // 2 Dec 2026 (informes/2026-12-02-temes-cotxe.md brief 1): the town's ITV station (/ca/itv/<station>/), every language.
+  // Barcelona has six: one line to the hub, which lists them all ("itv barcelona" is a hub query), keeping the block small.
+  if (current !== "itv") {
+    const stations = itvStationsInTown(slug).filter((st) => linkable(itvStationPath(locale, st.slug)));
+    if (stations.length === 1) links.push({ href: itvStationPath(locale, stations[0]!.slug), label: itvStationLinkLabel(name, null, locale), family: "itv" });
+    else if (stations.length > 1 && linkable(itvHubPath(locale))) links.push({ href: itvHubPath(locale), label: itvTownStationsLabel(name, stations.length, locale), family: "itv" });
+  }
+
+  // 1 Dec 2026 (PLA-10K 13.2 pilot): average rent (Incasòl deposits) for the 50 largest towns (/ca/lloguer/<town>/), every language.
   if (current !== "rent" && hasRentPage(slug)) {
     const path = rentTownPath(locale, slug);
     if (linkable(path)) links.push({ href: path, label: rentTownLinkLabel(name, locale), family: "rent" });

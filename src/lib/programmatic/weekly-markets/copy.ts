@@ -4,6 +4,7 @@ import { CCAM_COUNT, TOWNS, holidayNameFor, holidayNameIn } from "./data";
 import { capitalize, dayMonth, daysText, hoursText, inTown, numericDate, weekdayDayMonth } from "./format";
 import { activeExceptions, needsConfirmation, upcomingSessions, validUntil, type Clock } from "./logic";
 import type { Market, MarketException, MarketTown, MkLocale, RelatedEvent, Session } from "./types";
+import { caAl, caDel } from "@/lib/programmatic/holidays/format";
 
 /**
  * The words of the family's pages, as pure functions of a town, a locale and
@@ -42,6 +43,15 @@ function tail(group: readonly Session[], locale: MkLocale): { text: string; noti
     const from = weekdayDayMonth(moved.movedFrom, locale);
     return { text: { ca: ` (trasllat del ${from})`, es: ` (traslado del ${from})`, en: ` (moved from ${from})` }[locale], notice: true };
   }
+  const elsewhere = group.find((s) => s.place);
+  if (elsewhere) {
+    return {
+      text: elsewhere.placeConfirmed
+        ? { ca: " Canvi de lloc només aquest dia (avís de l'Ajuntament).", es: " Cambio de lugar solo ese día (aviso del Ayuntamiento).", en: " Change of place for that day only (council notice)." }[locale]
+        : { ca: " Canvi de lloc pendent de confirmar amb l'Ajuntament.", es: " Cambio de lugar pendiente de confirmar con el Ayuntamiento.", en: " Change of place still to be confirmed with the council." }[locale],
+      notice: true,
+    };
+  }
   const holiday = group.find((s) => s.status === "holiday-unconfirmed");
   if (holiday) {
     const name = holidayNameIn(holiday.date, locale) ?? { ca: "festa local", es: "fiesta local", en: "local holiday" }[locale];
@@ -75,7 +85,7 @@ export function optionFor(town: MarketTown, group: readonly Session[], label: st
   // Up to two markets a day: the place of each. More (Mataró on a Saturday): the squares, grouped by hours.
   let parts: string[];
   if (group.length <= 2) {
-    parts = group.map((s) => `${marketOf(s).place[locale]}, ${hoursOf(s)}`);
+    parts = group.map((s) => `${(s.place ?? marketOf(s).place)[locale]}, ${hoursOf(s)}`);
   } else {
     const byHours = new Map<string, string[]>();
     for (const s of group) byHours.set(hoursOf(s), [...(byHours.get(hoursOf(s)) ?? []), marketOf(s).area.name[locale]]);
@@ -135,7 +145,8 @@ export function marketNext(town: MarketTown, market: Market, clock: Clock, local
   if (!session) return NO_SESSION[locale];
   const { text } = tail([session], locale);
   const relative = composeAnswer({ date: session.date, endsAt: null, before: "", datePhrase: weekdayDayMonth(session.date, locale), after: "", notice: false }, clock.iso, locale);
-  return `${capitalize(relative)}${text}`;
+  const where = session.place ? `, ${session.place[locale]}.` : "";
+  return `${capitalize(relative)}${where}${text}`;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -163,6 +174,8 @@ export interface ExceptionView {
   id: string;
   text: string;
   needsConfirmation: boolean;
+  /** This exception's own reason to confirm (else the page's `confirmNote`). */
+  confirmNote: string | null;
   /** "valid until" word for the date the note stops applying. */
   until: string;
 }
@@ -215,8 +228,9 @@ function relatedVisible(event: RelatedEvent, today: string): boolean {
 function dateRange(from: string, to: string, locale: MkLocale): string {
   const sameMonth = from.slice(0, 7) === to.slice(0, 7);
   if (locale === "en") return sameMonth ? `${Number(from.slice(8))}–${dayMonth(to, "en")}` : `${dayMonth(from, "en")} – ${dayMonth(to, "en")}`;
-  const word = locale === "ca" ? "al" : "al";
-  return sameMonth ? `del ${Number(from.slice(8))} ${word} ${dayMonth(to, locale)}` : `del ${dayMonth(from, locale)} ${word} ${dayMonth(to, locale)}`;
+  const start = sameMonth ? String(Number(from.slice(8))) : dayMonth(from, locale);
+  if (locale === "ca") return `${caDel(start)} ${caAl(dayMonth(to, locale))}`;
+  return `del ${start} al ${dayMonth(to, locale)}`;
 }
 
 function relatedViews(town: MarketTown, clock: Clock, locale: MkLocale): RelatedView[] {
@@ -230,9 +244,9 @@ function relatedViews(town: MarketTown, clock: Clock, locale: MkLocale): Related
       note: e.note[locale],
       url: e.url,
       difference: {
-        ca: `El ${e.name.ca} (${dateRange(e.from, e.to, "ca")}) és una fira amb programa propi. El mercat setmanal segueix el seu calendari de sempre i no s'hi fusiona.`,
-        es: `El ${e.name.es} (${dateRange(e.from, e.to, "es")}) es una feria con programa propio. El mercado semanal sigue su calendario de siempre y no se funde con ella.`,
-        en: `The ${e.name.en} (${dateRange(e.from, e.to, "en")}) is a fair with its own programme. The weekly market follows its usual calendar and is not part of it.`,
+        ca: `El ${e.name.ca} (${dateRange(e.from, e.to, "ca")}) és una fira amb programa propi. El mercat setmanal no s'hi fusiona: té els seus propis dies i llocs, a la llista de festius i canvis de data.`,
+        es: `El ${e.name.es} (${dateRange(e.from, e.to, "es")}) es una feria con programa propio. El mercado semanal no se funde con ella: tiene sus propios días y lugares, en la lista de festivos y cambios de fecha.`,
+        en: `The ${e.name.en} (${dateRange(e.from, e.to, "en")}) is a fair with its own programme. The weekly market is not part of it: it has its own days and places, in the list of holidays and date changes.`,
       }[locale],
     }));
 }
@@ -242,6 +256,7 @@ function exceptionViews(town: MarketTown, clock: Clock, locale: MkLocale): Excep
     id: ex.id,
     text: ex.note[locale],
     needsConfirmation: needsConfirmation(town, ex, clock.iso),
+    confirmNote: ex.confirmNote ? ex.confirmNote[locale] : null,
     until: numericDate(validUntil(ex), locale),
   }));
 }
@@ -375,12 +390,22 @@ function faqFor(town: MarketTown, clock: Clock, locale: MkLocale): Faq[] {
     }
     const event = town.related.find((e) => relatedVisible(e, clock.iso));
     if (event) {
+      // The weekly sessions that fall inside the fair and are held elsewhere (the council's mobility notice).
+      const shifted = activeExceptions(town, clock.iso).filter((e) => e.place && e.date >= event.from && e.date <= event.to);
+      const list = shifted.map((e) => `${weekdayDayMonth(e.date, locale)}: ${e.place![locale]}${e.documentRead ? "" : { ca: ", pendent de confirmar", es: ", pendiente de confirmar", en: ", to be confirmed" }[locale]}`).join("; ");
+      const where = shifted.length
+        ? {
+            ca: ` Durant la fira, les parades del mercat setmanal canvien de lloc: ${list}. El mercat del diumenge es fa al passeig de la Generalitat, com sempre.`,
+            es: ` Durante la feria, los puestos del mercado semanal cambian de lugar: ${list}. El mercado del domingo se hace en el paseo de la Generalitat, como siempre.`,
+            en: ` During the fair the weekly market's stalls move: ${list}. The Sunday market is held on Passeig de la Generalitat as usual.`,
+          }[locale]
+        : "";
       out.push({
         q: { ca: "El Mercat Medieval de Vic és el mercat setmanal?", es: "¿El Mercat Medieval de Vic es el mercado semanal?", en: "Is the Vic Medieval Market the weekly market?" }[locale],
         a: {
-          ca: `No. El Mercat Medieval (${dateRange(event.from, event.to, "ca")}, ${event.hours.ca}) és una fira de Vicfires amb programa propi. El calendari municipal de mercats setmanals marca el dimarts 8 de desembre com a mercat normal i no fa cap altra excepció per a aquells dies.`,
-          es: `No. El Mercat Medieval (${dateRange(event.from, event.to, "es")}, ${event.hours.es}) es una feria de Vicfires con programa propio. El calendario municipal de mercados semanales marca el martes 8 de diciembre como mercado normal y no hace ninguna otra excepción para esos días.`,
-          en: `No. The Medieval Market (${dateRange(event.from, event.to, "en")}, ${event.hours.en}) is a Vicfires event with its own programme. The council's weekly-market calendar lists Tuesday 8 December as a normal market and makes no other exception for those days.`,
+          ca: `No. El Mercat Medieval (${dateRange(event.from, event.to, "ca")}, ${event.hours.ca}) és una fira de Vicfires amb programa propi.${where}`,
+          es: `No. El Mercat Medieval (${dateRange(event.from, event.to, "es")}, ${event.hours.es}) es una feria de Vicfires con programa propio.${where}`,
+          en: `No. The Medieval Market (${dateRange(event.from, event.to, "en")}, ${event.hours.en}) is a Vicfires event with its own programme.${where}`,
         }[locale],
       });
     }

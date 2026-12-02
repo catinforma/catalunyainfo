@@ -257,6 +257,19 @@ export function LotteryCheckRoute({ locale }: { locale: Locale }) {
 
               {data.available ? <Results locale={locale} data={data} /> : null}
 
+              {/* How to check, in the searchers' words, right under the tool (2 Dec 2026; it used to close the page). The id stays for old links. */}
+              <h2 id="comprobar-selae">{official.heading}</h2>
+              <ul>
+                {official.items.map((item) => (
+                  <li key={item}>
+                    <Rich text={item} />
+                  </li>
+                ))}
+              </ul>
+              <p>
+                <Rich text={official.after} />
+              </p>
+
               <h2 id="que-hace">{will.heading}</h2>
               <ul>
                 {will.items.map((item) => (
@@ -338,15 +351,6 @@ export function LotteryCheckRoute({ locale }: { locale: Locale }) {
               <p>
                 <Rich text={pay.after} />
               </p>
-
-              <h2 id="comprobar-selae">{official.heading}</h2>
-              <ul>
-                {official.items.map((item) => (
-                  <li key={item}>
-                    <Rich text={item} />
-                  </li>
-                ))}
-              </ul>
 
               <h2 id="mas">{hd.more}</h2>
               <ul>
