@@ -3,14 +3,12 @@ import Link from "next/link";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { CalculatorLine } from "@/components/CalculatorLine";
 import { ContinueReading } from "@/components/ContinueReading";
-import { ElectionLine } from "@/components/ElectionLine";
 import { NextStep } from "@/components/NextStep";
 import { PageByline } from "@/components/PageByline";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { dateCalculatorLine } from "@/lib/engagement/calculator-line";
 import { dateOnward } from "@/lib/engagement/continue-templates";
-import { dateElectionLine } from "@/lib/engagement/election-line";
 import { dateNextPath, nextDatePage, previousDatePage } from "@/lib/engagement/next-path";
 import { getMessages } from "@/lib/i18n";
 import { DATE_UI, dateQuestion } from "@/lib/programmatic/holidays/copy";
@@ -232,8 +230,6 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
 
           {/* The next useful step, rebuilt (lib/engagement/next-path.ts, 1 Dec 2026). */}
           <NextStep step={step} locale={locale} />
-          {/* 29N election line (lib/engagement/election-line.ts): the 27 Nov-8 Dec 2026 date pages, to 7 Dec. */}
-          <ElectionLine line={dateElectionLine(iso, locale)} className="my-6" />
 
           {/* 26 Nov 2026: a section can sit before the local list (Easter Monday 2027: "when is Easter"). */}
           {content.sections.slice(0, content.sectionsBeforeLocal ?? 0).map((section) => (

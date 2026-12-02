@@ -13,6 +13,15 @@ export function crumbPath(crumbs: readonly { href: string }[]): string {
  * Share bar for a content page, in two sizes: `compact` (icon buttons) under
  * the meta line, `full` (with a lead-in line) at the end of the article.
  *
+ * The compact bar shows from md up only (batch 33A, 3 Dec 2026). On a phone
+ * its 44px row stood between the H1 and the answer on every page, and GA4
+ * counted 20 `share` events for 44,848 page views in 28 days (4 Nov-1 Dec
+ * 2026, 15 of them on phones): readers come for the answer. Phones share
+ * from the `full` bar at the end (one native "Share" button where the browser
+ * has the sheet), and every template with a compact bar also renders a full
+ * one, so no page loses its share links. The links stay in the server HTML
+ * either way.
+ *
  * Every URL is built here, on the server, so the client part receives strings
  * only and the low-demand list never reaches the browser. Pages kept out of
  * the index (lib/seo/low-demand.ts) get no bar: there is little point in
@@ -52,7 +61,7 @@ export function ShareBar({
   );
 
   if (variant === "compact") {
-    return <div className={className ?? "mt-3"}>{controls}</div>;
+    return <div className={`max-md:hidden ${className ?? "mt-3"}`}>{controls}</div>;
   }
   return (
     <div className={className ?? "ci-measure mt-10 border-t border-[var(--color-rule)] pt-6"}>

@@ -8,7 +8,6 @@ import { spainDayPath } from "@/lib/programmatic/spain-2027/paths";
 
 import { dateCalculatorLine } from "./calculator-line";
 import { continueReading, itemPaths, type ContinueReading, type OnwardScope } from "./continue-reading";
-import { dateElectionLine } from "./election-line";
 import { holidayDateNextStep } from "./next-step";
 import type { NextStep, NextStepLink } from "./next-step-core";
 import type { TownHub } from "./town-hub";
@@ -61,11 +60,11 @@ const guideHrefs = (keys: readonly GuideKey[], locale: Locale): string[] => with
 
 /**
  * Every path a date page links (components/programmatic/holidays/DatePage.tsx):
- * the next useful step, the election line, the calculator line, the notices,
- * the rest-of-Spain and same-day lines, the guides list, the other dates and
- * the hub. `now` is the election line's clock (the page passes none).
+ * the next useful step, the calculator line, the notices, the rest-of-Spain
+ * and same-day lines, the guides list, the other dates and the hub. (The 29N
+ * election line was removed on 3 Dec 2026, batch 33A.)
  */
-export function dateOnwardExclude(iso: DatePage, locale: Locale, today: string, now?: Date): string[] {
+export function dateOnwardExclude(iso: DatePage, locale: Locale, today: string): string[] {
   const self = datePath(locale, iso);
   const content = dateContent(iso, locale);
   const step = holidayDateNextStep(iso, locale, self, today);
@@ -73,7 +72,6 @@ export function dateOnwardExclude(iso: DatePage, locale: Locale, today: string, 
   const twin2027 = sameDayIn2027(iso);
   return [
     ...stepHrefs(step),
-    ...hrefs(dateElectionLine(iso, locale, now)?.links),
     ...hrefs(dateCalculatorLine(locale, step, today)?.links),
     ...(content.notice ? [content.notice.href] : []),
     ...(content.transportNotice ? [content.transportNotice.href] : []),
@@ -87,8 +85,8 @@ export function dateOnwardExclude(iso: DatePage, locale: Locale, today: string, 
   ];
 }
 
-export function dateOnward(iso: DatePage, locale: Locale, today: string, now?: Date): ContinueReading | null {
-  return seasonalOnward({ self: datePath(locale, iso), locale, scope: "catalonia", exclude: dateOnwardExclude(iso, locale, today, now), today });
+export function dateOnward(iso: DatePage, locale: Locale, today: string): ContinueReading | null {
+  return seasonalOnward({ self: datePath(locale, iso), locale, scope: "catalonia", exclude: dateOnwardExclude(iso, locale, today), today });
 }
 
 /* -------------------------------------------------------------------------- */

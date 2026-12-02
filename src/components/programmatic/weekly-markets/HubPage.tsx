@@ -71,6 +71,8 @@ export function HubPage({ locale, clock }: { locale: MkLocale; clock: Clock }) {
             ))}
           </ul>
         </div>
+        {/* Phones share from here: the compact bar is md-up only (ShareBar, batch 33A). */}
+        <ShareBar locale={locale} path={marketsHubPath(locale)} title={v.h1} contentType="weekly_markets_hub" variant="full" />
       </div>
     </article>
   );

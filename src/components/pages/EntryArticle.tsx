@@ -10,7 +10,6 @@ import { NextStep } from "@/components/NextStep";
 import { ContinueReading } from "@/components/ContinueReading";
 import { ReturnStep } from "@/components/ReturnStep";
 import { UsefulNow } from "@/components/UsefulNow";
-import { ElectionLine } from "@/components/ElectionLine";
 import { CalculatorLine } from "@/components/CalculatorLine";
 import { VerifiedStamp } from "@/components/VerifiedStamp";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
@@ -30,7 +29,6 @@ import { renderInline } from "@/lib/content/inline";
 import { MOST_READ, MOST_READ_COPY, mostReadFor } from "@/lib/content/most-read";
 import type { EntryDetail } from "@/lib/content/types";
 import { entryCalculatorLine } from "@/lib/engagement/calculator-line";
-import { entryElectionLine } from "@/lib/engagement/election-line";
 import { entryNextStep, nextStepIndex } from "@/lib/engagement/next-step";
 import { returnStepForEntry } from "@/lib/engagement/return-step";
 import { usefulNow } from "@/lib/engagement/useful-now";
@@ -99,35 +97,28 @@ export function EntryArticle({
     : step && !nextStepInSummary
       ? { at: nextStepIndex(body), node: <NextStep step={step} locale={locale} /> }
       : undefined;
-  // 29N election line (lib/engagement/election-line.ts, 26 Nov-7 Dec 2026): the strike pages and the December
-  // bridge guide hand on to the election pages, right under the summary or after the box in the body.
-  const electionLine = entryElectionLine({ href: entry.href, key: entry.key, locale });
-  const electionInSummary = Boolean(electionLine && layout?.summary);
-  const electionNode = electionLine && !electionInSummary ? <ElectionLine line={electionLine} className="my-6" /> : null;
-  const stepAndElection = electionNode
-    ? stepInsert
-      ? { at: stepInsert.at, node: <>{stepInsert.node}{electionNode}</> }
-      : { at: nextStepIndex(body), node: electionNode }
-    : stepInsert;
+  // (The 29N election line that stood here, 26 Nov-7 Dec 2026, was removed on 3 Dec 2026, batch 33A.)
   // Google's "Add to favorites" line (plan 14.1, 1 Dec 2026; lib/share/preferred-source.ts), after the first
   // answer block: the strike and election pages get it with their "keep it" block (ReturnStep); the holiday
-  // hubs and the shops guide here, under the summary or with the box after the answer in the body. The top ad
-  // keeps away from it as from that box (entryTopAdIndex sees the same insert).
+  // hubs and the shops guide here. One onward call under the summary at most (batch 33A, 3 Dec 2026: the
+  // phone's first screen is the answer, not a stack of boxes): when the "next useful step" box already sits
+  // there, the line goes with the box after the first answer section of the body. The top ad keeps away from
+  // it as from that box (entryTopAdIndex sees the same insert).
   const preferredNode = !ret && preferredSourceForEntry(entry.key) ? <PreferredSource locale={locale} /> : null;
-  const preferredInSummary = Boolean(preferredNode && layout?.summary);
+  const preferredInSummary = Boolean(preferredNode && layout?.summary && !nextStepInSummary);
   const bodyInsert =
     preferredNode && !preferredInSummary
-      ? stepAndElection
-        ? { at: stepAndElection.at, node: <>{stepAndElection.node}{preferredNode}</> }
+      ? stepInsert
+        ? { at: stepInsert.at, node: <>{stepInsert.node}{preferredNode}</> }
         : { at: nextStepIndex(body), node: preferredNode }
-      : stepAndElection;
+      : stepInsert;
   // One calculator line after the body (holiday, election, shops, lottery, pay-dates and death guides), unless the page already links it.
   const electionSpec = electionGuideSourceMethod(entry);
   const calculatorLine = entryCalculatorLine({ href: entry.href, locale, body: entry.body }, step, todayInCatalonia());
   // 27 Nov 2026 (batch 8S): the "next useful step" box that strike and election pages show at the foot of the
-  // page no longer repeats a link of the "keep it" block or the election line above it (the 26N page's box was
-  // the Spain strikes hub, already the first link of its "keep it" block).
-  const footStep = ret ? withoutPaths(step, [...ret.links.map((l) => l.href), ...(electionLine?.links ?? []).map((l) => l.href)]) : null;
+  // page no longer repeats a link of the "keep it" block above it (the 26N page's box was the Spain strikes
+  // hub, already the first link of its "keep it" block).
+  const footStep = ret ? withoutPaths(step, ret.links.map((l) => l.href)) : null;
   // "Continua llegint" (lib/engagement/continue-reading.ts): the stored list shown as one box of three topical
   // links and one seasonal link, never a path another onward box of the page links; the rest of the list after it.
   const related = storedRelated(body, locale);
@@ -138,7 +129,6 @@ export function EntryArticle({
         exclude: [
           ...(ret?.links ?? []).map((l) => l.href),
           ...(ret ? (footStep?.links ?? []) : (step?.links ?? [])).map((l) => l.href),
-          ...(electionLine?.links ?? []).map((l) => l.href),
           ...(calculatorLine?.links ?? []).map((l) => l.href),
           ...(useful?.links ?? []).map((l) => l.href),
           ...mostRead.map((item) => item.path),
@@ -157,14 +147,14 @@ export function EntryArticle({
   // (lib/ads/placement.ts entryTopAdIndex). Until the 28 Nov 2026 audit it stood before the body, right under
   // the phone index's jump links (and, on the strikes hub, under the summary's links); it is never next to
   // the "next useful step", the "keep reading" box or the end of the body either. No such place = no box.
-  const adAt = entryTopAdIndex(body, [bodyInsert, onwardInsert].filter((x): x is NonNullable<typeof x> => Boolean(x)));
-  const adInsert = adAt === null ? undefined : { at: adAt, node: <AdSlot kind="top" locale={locale} path={entry.href} /> };
-
   // Phones never see the sidebar index; long pages get it collapsed, without
-  // JavaScript. On answer-first pages it sits under the summary, closed.
+  // JavaScript. On answer-first pages it sits under the summary, closed; on
+  // the others (batch 33A, 3 Dec 2026) after the first answer section of the
+  // body (the lead or key facts, where the "next useful step" box goes, and
+  // after that box), no longer between the photo and the answer.
   const phoneToc =
     h2Toc.length > 4 ? (
-      <details className={`ci-margin-block lg:hidden ${answerFirst ? "ci-answer-toc" : "mb-8"}`}>
+      <details className={`ci-margin-block lg:hidden ${answerFirst ? "ci-answer-toc" : "my-6"}`}>
         <summary className="min-h-11 cursor-pointer py-2 font-semibold">
           {t.meta.inThisPage} ({h2Toc.length})
         </summary>
@@ -179,6 +169,10 @@ export function EntryArticle({
         </ol>
       </details>
     ) : null;
+  const tocInsert = phoneToc && !layout?.summary ? { at: bodyInsert?.at ?? nextStepIndex(body), node: phoneToc } : undefined;
+
+  const adAt = entryTopAdIndex(body, [bodyInsert, tocInsert, onwardInsert].filter((x): x is NonNullable<typeof x> => Boolean(x)));
+  const adInsert = adAt === null ? undefined : { at: adAt, node: <AdSlot kind="top" locale={locale} path={entry.href} /> };
 
   const hero = entry.hero ? (
     <figure className="m-0 border-b border-[var(--color-rule)]">
@@ -197,10 +191,11 @@ export function EntryArticle({
         fetchPriority="high"
         placeholder={entry.hero.blurDataUrl ? "blur" : "empty"}
         blurDataURL={entry.hero.blurDataUrl ?? undefined}
-        // Capped at 40vw on phones so the opening paragraph reaches the
-        // first screen (32vw under an answer-first summary); the full 32rem
-        // from md up. The width/height attributes reserve the box (no CLS).
-        className={`w-full object-cover md:max-h-[32rem] ${answerFirst ? "max-h-[32vw]" : "max-h-[40vw]"}`}
+        // Capped at 32vw on phones so the opening paragraph reaches the
+        // first screen (40vw on the pages without a summary until 3 Dec
+        // 2026, batch 33A); the full 32rem from md up. The width/height
+        // attributes reserve the box (no CLS).
+        className="w-full object-cover max-h-[32vw] md:max-h-[32rem]"
         style={{
           objectPosition: `${entry.hero.focalX * 100}% ${entry.hero.focalY * 100}%`,
         }}
@@ -228,7 +223,7 @@ export function EntryArticle({
   return (
     <article>
       <header className="border-b border-[var(--color-rule)] bg-[var(--color-surface)]">
-        <div className={`ci-shell md:py-8 lg:py-12 ${answerFirst ? "pt-4 pb-4" : "py-5"}`}>
+        <div className="ci-shell py-4 md:py-8 lg:py-12">
           <Breadcrumbs items={crumbs} locale={locale} />
 
           {entry.category ? (
@@ -249,7 +244,11 @@ export function EntryArticle({
             </p>
           ) : null}
 
-          <div className={`flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--color-muted)] ${answerFirst ? "mt-3 md:mt-5" : "mt-5"}`}>
+          {/* Phones (batch 33A, 3 Dec 2026): two short lines, the author and
+              the verification stamp, then the date (`max-md:order-last`),
+              instead of three; the share row is at the end of the article
+              (ShareBar: the compact bar is md-up only). */}
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[var(--color-muted)] md:mt-5 md:gap-x-5 md:gap-y-2">
             {/* The byline does not prefetch: on every article it pulled the
                 author page's RSC payload from the origin on each view
                 (Cloudflare never caches those). components/nav/IntentLink.tsx. */}
@@ -266,7 +265,7 @@ export function EntryArticle({
                 too; a time is shown only when it is real. Phones get one
                 date: the update when there is one, else the publication. */}
             {published ? (
-              <span className={dates.showModified ? "max-md:hidden" : undefined}>
+              <span className={dates.showModified ? "max-md:hidden" : "max-md:order-last"}>
                 {t.meta.publishedOn}{" "}
                 <time dateTime={dates.publishedIso ?? undefined}>
                   {news ? formatDateAndTime(published, locale) : formatDate(published, locale)}
@@ -274,7 +273,7 @@ export function EntryArticle({
               </span>
             ) : null}
             {dates.showModified || !published ? (
-              <span>
+              <span className="max-md:order-last">
                 {t.meta.updatedOn}{" "}
                 <time dateTime={dates.modifiedIso}>
                   {news && dates.modifiedTimeKnown
@@ -304,7 +303,6 @@ export function EntryArticle({
             ) : nextStepInSummary ? (
               <NextStep step={step} locale={locale} className="mt-3" />
             ) : null}
-            {electionInSummary ? <ElectionLine line={electionLine} className="mt-3" /> : null}
             {preferredInSummary ? preferredNode : null}
             {phoneToc}
           </div>
@@ -313,7 +311,7 @@ export function EntryArticle({
 
       {layout?.summary && hero ? <div className="mt-5 md:mt-8">{hero}</div> : hero}
 
-      <div className={`ci-shell ${answerFirst ? "pt-6 pb-10 md:py-10" : "py-10"}`}>
+      <div className="ci-shell pt-6 pb-10 md:py-10">
         <div className="ci-article-layout">
           <div>
             {/* Marginalia on mobile, only when there are real facts: without
@@ -325,11 +323,9 @@ export function EntryArticle({
               </div>
             ) : null}
 
-            {layout?.summary ? null : phoneToc}
-
             {/* The ad box near the start of the article (owner, 24 Nov 2026) goes in the body (adInsert):
                 in the server HTML, so it moves nothing. */}
-            <BlockRenderer body={body} context={context} insert={[bodyInsert, onwardInsert, adInsert]} />
+            <BlockRenderer body={body} context={context} insert={[bodyInsert, tocInsert, onwardInsert, adInsert]} />
 
             {/* The calculator its readers need next (lib/engagement/calculator-line.ts, 26 Nov 2026), right after the body. */}
             <CalculatorLine line={calculatorLine} className="mt-8" />

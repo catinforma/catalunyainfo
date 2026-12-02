@@ -17,12 +17,16 @@ export function NewsAlerts({ locale, currentPath }: { locale: Locale; currentPat
   const lines = activeNewsAlerts(locale, currentPath);
   if (lines.length === 0) return null;
 
+  // Phones (batch 33A, 3 Dec 2026): one line, a size down, cut with an
+  // ellipsis rather than wrapped - two lines of it pushed the answer down on
+  // every page. The full text stays the link's accessible name. Utilities, so
+  // they win over the `.ci-alerts` rules of the components layer.
   return (
-    <nav className="ci-alerts" aria-label={NEWS_ALERTS_LABEL[locale]}>
+    <nav className="ci-alerts max-md:text-[0.8125rem]" aria-label={NEWS_ALERTS_LABEL[locale]}>
       <ul className="ci-shell">
         {lines.map((line) => (
           <li key={line.id} data-alert={line.id}>
-            <a href={line.href}>
+            <a href={line.href} className="max-md:block max-md:truncate">
               {line.text}
               <span aria-hidden="true"> →</span>
             </a>
