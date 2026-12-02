@@ -496,6 +496,101 @@ function planBlocks(L: Locale, school: ReturnType<typeof schoolCounts>, localTow
   ];
 }
 
+/*
+ * Top-3 portfolio, pair P3 (config/top3-portfolio.json, frozen 2 Dec 2026):
+ * "carnestoltes 2027" and "quan es carnestoltes 2027" on the Catalan page
+ * (treatment; its control is /ca/festius/dia/29-marc-2027/, another template
+ * this file does not touch). The top 3 on 2 Dec 2026 (beteve.cat,
+ * femturisme.cat, barcelona-tourist-guide.com / 3cat.cat 2026 article) give
+ * the week as a list, with no source, no calendar file and no comparison
+ * with last year. Under the glance box: the week and its dated events as a
+ * calendar file (.ics, built in the browser from these dates only) and how
+ * far it moves from 2026. Every date is one the page already prints: the
+ * week from the 2027 work calendar's Easter, Sitges's two parades from
+ * VisitSitges, the Monday local days from each council (pending the DOGC).
+ * The three languages get it (the Spanish and English pages are not in the
+ * experiment).
+ */
+const EASTER_MONDAY_2026 = (HOLIDAYS_BY_YEAR[CARNIVAL_YEAR - 1] ?? []).find((h) => h.name.en === "Easter Monday");
+if (!EASTER_MONDAY_2026) throw new Error("carnival page: no Easter Monday in the 2026 calendar");
+/** The previous year's week, from the same calendar's Easter (Ordre EMT/66/2025): Dijous Gras to Ash Wednesday. */
+export const CARNIVAL_PREVIOUS = {
+  dijousGras: addDays(EASTER_MONDAY_2026.date, -1 - 46 - 6),
+  ashWednesday: addDays(EASTER_MONDAY_2026.date, -1 - 46),
+} as const;
+
+export function carnivalCalendarBlocks(L: Locale): Block[] {
+  const C = CARNIVAL;
+  // Same day and month a year on (2026 is not a leap year): how many days earlier the 2027 week falls.
+  const earlier = daysBetween(C.ashWednesday, addDays(CARNIVAL_PREVIOUS.ashWednesday, 365));
+  const sameMonth = CARNIVAL_PREVIOUS.dijousGras.slice(5, 7) === CARNIVAL_PREVIOUS.ashWednesday.slice(5, 7);
+  const prev = { from: sameMonth ? String(Number(CARNIVAL_PREVIOUS.dijousGras.slice(8))) : shortDate(CARNIVAL_PREVIOUS.dijousGras, L), to: shortDate(CARNIVAL_PREVIOUS.ashWednesday, L) };
+  const mondayTowns = [...new Set(carnivalLocalDays().filter((x) => x.date === C.monday).sort((x, y) => x.town.rank - y.town.rank).map((x) => x.town))];
+  const mondayNames = joinNames(mondayTowns.slice(0, 2).map((town) => (L === "ca" ? cap(town.name) : townName(town, L))), L);
+  const t = {
+    ca: {
+      h: "Afegeix el Carnaval 2027 al teu calendari",
+      p: `El Carnaval 2027 arriba ${earlier} dies abans que el del 2026, que va anar del ${prev.from} al ${prev.to} (el 2026 la Pasqua va ser més tard). Les dates clau, en un arxiu per al calendari del mòbil o de l'ordinador:`,
+      title: "Carnaval 2027 a Catalunya",
+      week: "Carnaval 2027 (del Dijous Gras al Dimecres de Cendra)",
+      dijous: "Dijous Gras",
+      disbauxa: "Rua de la Disbauxa (Sitges)",
+      monday: `Dilluns de Carnaval: festa local a ${mondayTowns.length} municipis, com ${mondayNames}`,
+      extermini: "Rua de l'Extermini (Sitges)",
+      ash: "Dimecres de Cendra: enterrament de la sardina",
+      download: "Descarrega el calendari (.ics)",
+      note: "Dies sencers, sense hores: els horaris del 2027 encara no s'han publicat. Les rues de Sitges, segons VisitSitges; les festes locals, segons cada ajuntament, pendents del DOGC.",
+      scope: "Catalunya",
+    },
+    es: {
+      h: "Añade el Carnaval 2027 a tu calendario",
+      p: `El Carnaval 2027 llega ${earlier} días antes que el de 2026, que fue del ${prev.from} al ${prev.to} (en 2026 la Pascua cayó más tarde). Las fechas clave, en un archivo para el calendario del móvil o del ordenador:`,
+      title: "Carnaval 2027 en Cataluña",
+      week: "Carnaval 2027 (del Jueves Lardero al Miércoles de Ceniza)",
+      dijous: "Jueves Lardero (Dijous Gras)",
+      disbauxa: "Rua de la Disbauxa (Sitges)",
+      monday: `Lunes de Carnaval: fiesta local en ${mondayTowns.length} municipios, como ${mondayNames}`,
+      extermini: "Rua de l'Extermini (Sitges)",
+      ash: "Miércoles de Ceniza: entierro de la sardina",
+      download: "Descargar el calendario (.ics)",
+      note: "Días enteros, sin horas: los horarios de 2027 aún no se han publicado. Las rúas de Sitges, según VisitSitges; las fiestas locales, según cada ayuntamiento, pendientes del DOGC.",
+      scope: "Cataluña",
+    },
+    en: {
+      h: "Add Carnival 2027 to your calendar",
+      p: `Carnival 2027 comes ${earlier} days earlier than in 2026, when it ran from ${prev.from} to ${prev.to} (Easter was later in 2026). The key dates, in a file for your phone or computer calendar:`,
+      title: "Carnival 2027 in Catalonia",
+      week: "Carnival 2027 (Fat Thursday to Ash Wednesday)",
+      dijous: "Fat Thursday (Dijous Gras)",
+      disbauxa: "Rua de la Disbauxa parade (Sitges)",
+      monday: `Carnival Monday: local holiday in ${mondayTowns.length} towns, among them ${mondayNames}`,
+      extermini: "Rua de l'Extermini parade (Sitges)",
+      ash: "Ash Wednesday: burial of the sardine",
+      download: "Download the calendar (.ics)",
+      note: "All-day entries, no times: the 2027 times are not published yet. Sitges's parades from VisitSitges; local holidays from each council, pending the DOGC.",
+      scope: "Catalonia",
+    },
+  }[L];
+  return [
+    ...h2(t.h, t.p),
+    {
+      type: "calendar",
+      title: t.title,
+      downloadLabel: t.download,
+      filename: L === "en" ? "carnival-2027-catalonia" : L === "es" ? "carnaval-2027-cataluna" : "carnaval-2027-catalunya",
+      events: [
+        { date: C.dijousGras, endDate: C.ashWednesday, title: t.week, scope: t.scope },
+        { date: C.dijousGras, title: t.dijous, scope: t.scope },
+        { date: C.sunday, title: t.disbauxa, scope: "Sitges" },
+        { date: C.monday, title: t.monday },
+        { date: C.tuesday, title: t.extermini, scope: "Sitges" },
+        { date: C.ashWednesday, title: t.ash, scope: t.scope },
+      ],
+      note: t.note,
+    } as Block,
+  ];
+}
+
 export function buildCarnivalBody(L: Locale): Block[] {
   const C = CARNIVAL;
   const local = carnivalLocalDays();
@@ -702,6 +797,8 @@ export function buildCarnivalBody(L: Locale): Block[] {
   return [
     lead(t.lead),
     keyFacts(t.factsTitle, t.facts),
+    // Top-3 portfolio P3 (2 Dec 2026): calendar file and the move from 2026, right under the glance box.
+    ...carnivalCalendarBlocks(L),
     ...planBlocks(L, school, localTowns),
     ...h2(t.whenH, ...t.when),
     table(t.weekCaption, t.weekHead, t.week.map(([dd, what]) => [cap(dd!), what!]), t.weekNote),

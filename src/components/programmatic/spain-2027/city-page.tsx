@@ -50,6 +50,8 @@ import { BOE_REF, SOURCES } from "@/lib/programmatic/spain-2027/sources";
 
 import { cityGridDays } from "@/lib/programmatic/spain-2027/year-grid";
 import { cityGridCopy } from "@/lib/programmatic/spain-2027/year-grid-copy";
+import { top3Compare, top3CompareCopy, type CityCompare } from "@/lib/programmatic/spain-2027/top3-compare";
+import { renderInline } from "@/lib/content/inline";
 
 import { CityGlance } from "./CityGlance";
 import { DayDateLink } from "./days";
@@ -102,6 +104,54 @@ function DaysTable({ days, caption }: { days: LocalDay[]; caption: string }) {
   );
 }
 
+function Top3Compare({ c, x }: { c: City; x: CityCompare }) {
+  const t = top3CompareCopy(c, x);
+  return (
+    <section aria-labelledby="laborables-2026-2027">
+      <h2 id="laborables-2026-2027">{t.heading}</h2>
+      <p>{renderInline(t.answer)}</p>
+      <div className="ci-table-scroll mt-4">
+        <table className="ci-local-table">
+          <caption className="pb-2 text-left text-sm text-[var(--color-muted)]">{t.caption}</caption>
+          <thead>
+            <tr>
+              {t.head.map((h) => (
+                <th key={h} scope="col">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {t.rows.map((r) => (
+              <tr key={r[0]}>
+                <th scope="row" className="font-normal">
+                  {r[0]}
+                </th>
+                <td>{r[1]}</td>
+                <td>{r[2]}</td>
+                <td>{r[3]}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">{t.total[0]}</th>
+              <td>{t.total[1]}</td>
+              <td>
+                <strong>{t.total[2]}</strong>
+              </td>
+              <td>{t.total[3]}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p>{t.local}</p>
+      <p className="text-sm text-[var(--color-muted)]">{t.note}</p>
+    </section>
+  );
+}
+
 export function CityPage({ c }: { c: City }) {
   const list = local2027(c);
   const days = localDays(c);
@@ -128,6 +178,7 @@ export function CityPage({ c }: { c: City }) {
   const answer = cityAnswer(c);
   const layers = cityLayerLines(c);
   const grid = cityGridCopy(c, "es");
+  const top3 = top3Compare(c);
 
   return (
     <article>
@@ -183,6 +234,9 @@ export function CityPage({ c }: { c: City }) {
               </tbody>
             </table>
           </div>
+          {/* Top-3 portfolio P1/P2 (2 Dec 2026, config/top3-portfolio.json): working days 2027 vs 2026, two treatment
+              cities only (top3-compare.ts); every other city, the controls included, renders nothing here. */}
+          {top3 ? <Top3Compare c={c} x={top3} /> : null}
           {!list ? (
             <p>
               {common.length ? `Falta la fiesta local propia de ${c.name} en ${YEAR}` : `Faltan las 2 fiestas locales de ${c.name} en ${YEAR}`}, que se añadirá{common.length ? "" : "n"} cuando se publique{common.length ? "" : "n"}.
