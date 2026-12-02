@@ -108,6 +108,8 @@ import { ZBE_CITIES } from "@/lib/programmatic/zbe/cities";
 import { zbeHubTranslations } from "@/lib/programmatic/zbe/paths";
 import { CITIES as ZONA_AZUL_CITIES } from "@/lib/programmatic/zona-azul/data";
 import { marketsHubTranslations } from "@/lib/programmatic/weekly-markets/paths";
+import { rcHubTranslations } from "@/lib/programmatic/recycling-centres/paths";
+import { SNAPSHOT as RC_SNAPSHOT } from "@/lib/programmatic/recycling-centres/data";
 import { zaHubTranslations } from "@/lib/programmatic/zona-azul/paths";
 
 export interface LlmsEntry {
@@ -297,6 +299,12 @@ function topLandingTools(): LiveTool[] {
     name: "Weekly street markets in Vic and Mataró",
     hubs: marketsHubTranslations(),
     description: "when and where the next weekly market is in Vic (Tuesday, Saturday, Sunday) and Mataró (six Saturday markets, Plaça Gran Monday to Saturday, Thursday at Plaça de Cuba), with hours per square, the holiday changes the councils publish and the Generalitat census as cross-check.",
+  });
+  // 2 Dec 2026 (PLA-10K 13.2 pilot B): the recycling centres of 50 large towns with readable hours.
+  out.push({
+    name: "Recycling centres (deixalleries) in Catalonia's largest towns",
+    hubs: rcHubTranslations(),
+    description: `whether each recycling centre (deixalleria) of ${RC_SNAPSHOT.pilot.length} of the largest towns of Catalonia is open today, its weekly hours, address and phone, what it takes, the holiday rule only when the register states one, and the mobile units, from the Generalitat's register of facilities (open data 8gmd-gz7i) with the reading date.`,
   });
   return out;
 }

@@ -276,6 +276,21 @@ export function centreDayText(ct: CentreToday, day: Day, t: PilotTown, locale: R
 }
 
 /** The first-screen answer: date, then the centre (one) or a count (several). */
+/**
+ * Under the first-screen answer, only on a day past the published local holidays (`Day.localKnown` false: e.g.
+ * January 2027 before the DOGC order of 2027 local holidays is loaded): the answer used the weekday hours, and a
+ * local holiday cannot be ruled out. Null otherwise.
+ */
+export function localUnknownNote(day: Day, iso: string, locale: RcLocale): string | null {
+  if (day.localKnown || day.kind !== "ordinary") return null;
+  const y = iso.slice(0, 4);
+  return L(locale, {
+    ca: `Les festes locals de ${y} encara no s'han publicat al DOGC: si avui és festa local, l'horari pot canviar. Truca abans d'anar-hi.`,
+    es: `Las fiestas locales de ${y} aún no se han publicado en el DOGC: si hoy es fiesta local, el horario puede cambiar. Llama antes de ir.`,
+    en: `The ${y} local holidays are not yet published in the DOGC: if today is a local holiday, the hours may differ. Call before going.`,
+  });
+}
+
 export function townLead(t: PilotTown, today: readonly CentreToday[], day: Day, iso: string, locale: RcLocale): string {
   const n = townName(t, locale);
   const label = todayLabel(iso, locale);

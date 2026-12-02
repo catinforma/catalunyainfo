@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { centreDayText, hubDescription, hubTitle, intervalsText, townDescription, townLead, townTitle, TITLE_MAX } from "../src/lib/programmatic/recycling-centres/copy.ts";
+import { centreDayText, localUnknownNote, hubDescription, hubTitle, intervalsText, townDescription, townLead, townTitle, TITLE_MAX } from "../src/lib/programmatic/recycling-centres/copy.ts";
 import { RC_AS_OF, RC_MAX_AGE_DAYS, SNAPSHOT, dayIn, madridNow, neighbours, rcTownBySlug, townToday } from "../src/lib/programmatic/recycling-centres/data.ts";
 import { dayHours, nowState, parseHours, type ParsedHours } from "../src/lib/programmatic/recycling-centres/hours.ts";
 import { OVERRIDES } from "../src/lib/programmatic/recycling-centres/overrides.ts";
@@ -12,6 +12,8 @@ import { rcLocaleFor, rcTownStaticParams, resolveRcTown } from "../src/lib/progr
 import { recyclingCentresPaths } from "../src/lib/programmatic/recycling-centres/sitemap.ts";
 import { rcHubDataset, rcTownNodes, recyclingCenterSchema } from "../src/lib/programmatic/recycling-centres/structured.ts";
 import { WASTE } from "../src/lib/programmatic/recycling-centres/waste.ts";
+import { classifyLinkClick, classifyPlaceContactClick } from "../src/lib/analytics/clicks.ts";
+import { ANALYTICS_EVENTS, PLACE_CONTACT_PLACEMENT } from "../src/lib/analytics/events.ts";
 
 /**
  * Recycling centres by town (PLA-10K 13.2 pilot B, 1 Dec 2026;
@@ -256,4 +258,39 @@ test("markup: a Dataset by the Generalitat, a RecyclingCenter per readable centr
   assert.equal(recyclingCenterSchema(gr, seasonal, "ca").openingHoursSpecification, undefined);
   assert.ok(rcHubDataset("en"));
   assert.ok(!JSON.stringify(nodes).includes("FAQPage"));
+});
+
+/* ------------------------------------------------------------- measurement */
+
+test("GA4: a tap on a centre's phone, map or web link sends place_contact_click with the method only", () => {
+  assert.ok(ANALYTICS_EVENTS.includes("place_contact_click"));
+  const at = (href: string, placement: string | null = PLACE_CONTACT_PLACEMENT) => classifyPlaceContactClick({ href, locale: "ca", placement });
+  assert.deepEqual(at("tel:+34972123456"), { name: "place_contact_click", params: { method: "phone", locale: "ca" } });
+  assert.deepEqual(at("https://www.openstreetmap.org/?mlat=41.96&mlon=2.8#map=17/41.96/2.8"), { name: "place_contact_click", params: { method: "map", locale: "ca" } });
+  assert.deepEqual(at("https://www.google.com/maps/search/?api=1&query=41.96,2.8"), { name: "place_contact_click", params: { method: "map", locale: "ca" } });
+  assert.deepEqual(at("https://www.girona.cat/deixalleria"), { name: "place_contact_click", params: { method: "web", locale: "ca" } });
+  assert.deepEqual(at("https://www.google.com/search?q=x"), { name: "place_contact_click", params: { method: "web", locale: "ca" } });
+  // Outside the block, or another scheme: nothing.
+  assert.equal(at("tel:+34972123456", null), null);
+  assert.equal(at("tel:+34972123456", "next_step"), null);
+  assert.equal(at("mailto:a@b.cat"), null);
+  assert.equal(at("javascript:void(0)"), null);
+  // The general link classifier still ignores a phone link (no double count under another name).
+  assert.equal(classifyLinkClick({ href: "tel:+34972123456", siteHost: "www.catalunyainfo.com", locale: "ca", channelUrl: "https://whatsapp.com/channel/x", inSources: false, inCalculator: false, placement: PLACE_CONTACT_PLACEMENT }), null);
+  // The town page marks both contact blocks (first-screen facts and each centre's list) and the listener sends it.
+  const page = read("src/components/programmatic/recycling-centres/TownPage.tsx");
+  assert.equal(page.match(/data-ci-placement=\{PLACE_CONTACT_PLACEMENT\}/g)?.length, 2);
+  assert.match(read("src/components/AnalyticsClicks.tsx"), /classifyPlaceContactClick\(/);
+  assert.match(read("docs/ANALYTICS.md"), /`place_contact_click`/);
+});
+
+test("past the published local holidays the first screen says a local holiday cannot be ruled out; never otherwise", () => {
+  const known = dayIn("girona", "2026-12-01", "ca");
+  assert.equal(known.localKnown, true);
+  assert.equal(localUnknownNote(known, "2026-12-01", "ca"), null);
+  const later = { kind: "ordinary" as const, name: null, localKnown: false };
+  assert.match(localUnknownNote(later, "2031-01-20", "ca")!, /festes locals de 2031 encara no s'han publicat al DOGC/);
+  assert.match(localUnknownNote(later, "2031-01-20", "es")!, /fiestas locales de 2031/);
+  assert.match(localUnknownNote(later, "2031-01-20", "en")!, /2031 local holidays are not yet published/);
+  assert.equal(localUnknownNote({ kind: "regional", name: "Cap d'Any", localKnown: false }, "2031-01-01", "ca"), null);
 });

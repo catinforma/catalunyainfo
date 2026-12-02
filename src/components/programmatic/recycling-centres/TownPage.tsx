@@ -4,6 +4,7 @@ import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 import { TownHub } from "@/components/TownHub";
 import { ShareBar } from "@/components/share/ShareBar";
+import { PLACE_CONTACT_PLACEMENT } from "@/lib/analytics/events";
 import { townHub } from "@/lib/engagement/town-hub";
 import { getMessages } from "@/lib/i18n";
 import { hasEnglishPage } from "@/lib/programmatic/holidays/english";
@@ -25,6 +26,7 @@ import {
   streetText,
   townH1,
   townLead,
+  localUnknownNote,
   weekdayNames,
   words,
 } from "@/lib/programmatic/recycling-centres/copy";
@@ -84,7 +86,7 @@ function anchor(c: Centre): string {
 function CentreContact({ c, v }: { c: Centre; v: ReturnType<typeof words> }) {
   const map = mapUrl(c);
   return (
-    <ul>
+    <ul data-ci-placement={PLACE_CONTACT_PLACEMENT}>
       <li>
         {v.address}: {streetText(c)}
         {c.postcode ? `, ${c.postcode}` : ""} {c.town}
@@ -170,6 +172,7 @@ export function RcTownPage({ town, locale, today, time }: { town: PilotTown; loc
   const day = dayIn(town.slug, today, locale);
   const now: CentreToday[] = townToday(town, today, time, day);
   const lead = townLead(town, now, day, today, locale);
+  const localNote = localUnknownNote(day, today, locale);
   const h1 = townH1(town, locale);
   const path = rcTownPath(locale, town.slug);
   const readableCentres = town.centres.filter((c) => c.hours);
@@ -191,8 +194,9 @@ export function RcTownPage({ town, locale, today, time }: { town: PilotTown; loc
             <strong>{lead}</strong>
             {single?.now && single.now.state !== "closed-all-day" ? ` ${nowText(single.now, time, locale)}` : ""}
           </p>
+          {localNote ? <p className="ci-measure mt-2 text-sm">{localNote}</p> : null}
           {single ? (
-            <dl className="ci-facts ci-measure mt-5">
+            <dl className="ci-facts ci-measure mt-5" data-ci-placement={PLACE_CONTACT_PLACEMENT}>
               <div className="contents">
                 <dt>{v.address}</dt>
                 <dd>
