@@ -107,6 +107,7 @@ import { itvStationsPaths } from "@/lib/programmatic/itv-stations/sitemap";
 import { recyclingCentresPaths } from "@/lib/programmatic/recycling-centres/sitemap";
 import { localTaxesPaths } from "@/lib/programmatic/local-taxes/sitemap";
 import { rentPricesPaths } from "@/lib/programmatic/rent-prices/sitemap";
+import { waterPricePaths } from "@/lib/programmatic/water-price/sitemap";
 import { zonaAzulPaths } from "@/lib/programmatic/zona-azul/sitemap";
 import { authoriseDeployRequest, describeError } from "@/lib/admin/deploy-auth";
 import { revalidateSitemapAndFeeds } from "@/lib/seo/revalidate-feeds";
@@ -657,6 +658,14 @@ export async function POST(request: Request) {
     // recycling, taxes, ITV and election pages that gained the town-hub link go out with
     // their own groups.
     if (wants("lloguer")) codePaths.push(...rentPricesPaths().map((entry) => entry.path));
+    // Water price of the 50 largest towns (/ca/preu-aigua/…, /es/precio-agua/…,
+    // /en/water-price/…; PLA-10K 13.2 pilot B, 2 Dec 2026): ISR code routes
+    // (dynamicParams = true, revalidate 86400) from the committed snapshot
+    // lib/programmatic/water-price/snapshot.json (ACA open data 6st4-ptsi,
+    // `npm run water-price:snapshot`), shipped by the deploy; this group
+    // revalidates, purges and IndexNow-pings the three hubs and the 150 town
+    // pages. The town pages that gained the town-hub link go out with their own groups.
+    if (wants("preu-aigua")) codePaths.push(...waterPricePaths().map((entry) => entry.path));
     // The Catalan work calendar guide gained one sentence linking to the
     // Spain hub (Spanish edition); it goes out once, on its own.
     if (wants("calendario-2027-espana-links")) published.push(await publishHolidayGuide());

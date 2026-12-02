@@ -115,6 +115,8 @@ import { ltHubTranslations } from "@/lib/programmatic/local-taxes/paths";
 import { SNAPSHOT as LT_SNAPSHOT } from "@/lib/programmatic/local-taxes/data";
 import { rentHubTranslations } from "@/lib/programmatic/rent-prices/paths";
 import { SNAPSHOT as RENT_SNAPSHOT } from "@/lib/programmatic/rent-prices/data";
+import { wpHubTranslations } from "@/lib/programmatic/water-price/paths";
+import { SNAPSHOT as WP_SNAPSHOT } from "@/lib/programmatic/water-price/data";
 import { zaHubTranslations } from "@/lib/programmatic/zona-azul/paths";
 
 export interface LlmsEntry {
@@ -316,6 +318,12 @@ function topLandingTools(): LiveTool[] {
     name: "Municipal taxes in Catalonia's largest towns: IBI property tax and road tax (IVTM)",
     hubs: ltHubTranslations(),
     description: `the ${LT_SNAPSHOT.year} urban, rural and special-property IBI rates, the year of the last cadastral revaluation, the road tax (IVTM) fee for every vehicle band, the ICIO rate and IAE coefficients of ${LT_SNAPSHOT.towns.length} Catalan towns, from the Ministerio de Hacienda's local taxation file, cross-checked against seven councils' tax ordinances, with an IBI calculator (taxable base × rate).`,
+  });
+  // 2 Dec 2026 (PLA-10K 13.2 pilot B): water price of the same 50 towns, ACA open data.
+  out.push({
+    name: "Water price in Catalonia's largest towns (€/m³)",
+    hubs: wpHubTranslations(),
+    description: `the ${WP_SNAPSHOT.year} household water price per cubic metre before VAT (supply + Catalan water tax + sewerage), the bill for 12 m³ a month, the ${WP_SNAPSHOT.firstYear}-${WP_SNAPSHOT.year} series, the operator, management type and social tariff of ${WP_SNAPSHOT.towns.length} Catalan towns, compared with their comarca and the mean of all ${WP_SNAPSHOT.catalonia[String(WP_SNAPSHOT.year)]!.count} Catalan towns, from the Catalan Water Agency's open dataset (6st4-ptsi) with the reading date.`,
   });
   // 2 Dec 2026: the 50 ITV (vehicle inspection) stations of Catalonia.
   out.push({

@@ -44,6 +44,7 @@
     "recycling-centres:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/recycling-centres-snapshot.ts",
     "itv-stations:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/itv-stations-snapshot.ts",
     "rent-prices:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/rent-prices-snapshot.ts",
+    "water-price:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/water-price-snapshot.ts",
     "ipc:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/ipc-snapshot.ts",
     "salary:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/average-salary-snapshot.ts",
     "letras:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/letras-snapshot.ts",
