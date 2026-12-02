@@ -453,6 +453,7 @@ export const SPAIN_URLS = {
   labOsakidetza: "https://www.lab.eus/es/la-fuerza-de-la-movilizacion-obliga-a-osakidetza-a-mover-ficha-pero-las-propuestas-siguen-siendo-insuficientes/",
   /** ELA, 17 Nov 2026 (read 24 Nov 2026): the same sentence, "mantendrán las jornadas de huelga convocadas para el 9 de diciembre en Araba, el 10 en Bizkaia, el 11 en Gipuzkoa y el 14 en el conjunto de Osakidetza". */
   elaOsakidetza: "https://www.ela.eus/es/gizalan/sanidad/nueva-jornada-de-movilizaciones-ante-la-falta-de-avances-en-la-negociacion",
+  ugtOsakidetza2dec: "https://euskadi.ugt-sp.es/concentracion-osakidetza-mesa-sectorial-diciembre-2026/",
   // Correos in Madrid (23-27 Nov) and Cádiz, Córdoba, Huelva, Málaga, Sevilla (23-25 Nov): Orden INT/1239/2026 of 17 Nov, BOE núm. 288 of 19 Nov 2026.
   correos2327: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24259",
   /** JEC agreement of 19 Nov 2026 (read 22 Nov 2026): "esta Junta acuerda ampliar el plazo de depósito del voto por correo hasta el 26 de noviembre de 2026 […] y como máximo hasta las 14:00 horas". */
@@ -1190,13 +1191,15 @@ const SPAIN_STRIKES_ALL: SpainStrike[] = [
   },
   {
     // 24 Nov 2026 (read that day): the Basque Government's order of 26 Oct, on its list of minimum-services orders. The order also covers 30 Oct
-    // (past, never listed here). The callers keep the December days on a condition (LAB 13 Nov, ELA 17 Nov): talks on 2 Dec. Re-read on 3 Dec.
+    // (past, never listed here). The callers kept the December days on a condition (LAB 13 Nov, ELA 17 Nov): talks on 2 Dec.
+    // 3 Dec 2026 (read 00:50): joint union statement of 2 Dec (UGT site, "Los sindicatos quieren hacen un llamamiento a secundar las próximas
+    // jornadas de huelga: el 9 de diciembre en Araba, el 10 en Bizkaia, el 11 en Gipuzkoa y el 14 en todo Osakidetza"): kept. Re-read 8 Dec (call-off?).
     id: "huelga-osakidetza-2026-12-09",
     regions: ["PV"],
     dates: ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14"],
     sector: "health",
     status: "official",
-    rereadBy: "2026-12-03",
+    rereadBy: "2026-12-08",
     title: {
       ca: "vaga a Osakidetza, la sanitat pública basca (SATSE, ELA, LAB, CCOO, UGT)",
       es: "huelga en Osakidetza, la sanidad pública vasca (SATSE, ELA, LAB, CCOO, UGT)",
@@ -1236,9 +1239,9 @@ const SPAIN_STRIKES_ALL: SpainStrike[] = [
       en: "Each strike day runs from 22:00 the evening before to 22:00 on the day itself, according to the Basque Government's order: the one on Monday 14, for example, runs from 22:00 on Sunday 13 to 22:00 on Monday 14 December.",
     },
     calledBy: {
-      ca: `Els sindicats SATSE, ELA, LAB, CCOO i UGT, segons ${link(U.euskadiOsakidetza, "l'ordre de serveis mínims del Govern Basc del 26 d'octubre")}. Hi posen una condició: ${link(U.labOsakidetza, "LAB (13 de novembre)")} i ${link(U.elaOsakidetza, "ELA (17 de novembre)")} diuen que mantindran les jornades del 9, el 10, l'11 i el 14 de desembre si a la mesa sectorial del 2 de desembre no hi ha avenços.`,
-      es: `Los sindicatos SATSE, ELA, LAB, CCOO y UGT, según ${link(U.euskadiOsakidetza, "la orden de servicios mínimos del Gobierno Vasco del 26 de octubre")}. Ponen una condición: ${link(U.labOsakidetza, "LAB (13 de noviembre)")} y ${link(U.elaOsakidetza, "ELA (17 de noviembre)")} dicen que mantendrán las jornadas del 9, el 10, el 11 y el 14 de diciembre si en la mesa sectorial del 2 de diciembre no hay avances.`,
-      en: `The SATSE, ELA, LAB, CCOO and UGT unions, according to ${link(U.euskadiOsakidetza, "the Basque Government's minimum-services order of 26 October")}. There is a condition: ${link(U.labOsakidetza, "LAB (13 November)")} and ${link(U.elaOsakidetza, "ELA (17 November)")} say they will keep the strike days of 9, 10, 11 and 14 December if the talks of 2 December (the health service's bargaining table) bring no progress.`,
+      ca: `Els sindicats SATSE, ELA, LAB, CCOO i UGT, segons ${link(U.euskadiOsakidetza, "l'ordre de serveis mínims del Govern Basc del 26 d'octubre")}. Hi posen una condició: ${link(U.labOsakidetza, "LAB (13 de novembre)")} i ${link(U.elaOsakidetza, "ELA (17 de novembre)")} deien que mantindrien les jornades si la mesa sectorial del 2 de desembre no portava avenços, i el mateix 2 de desembre ${link(U.ugtOsakidetza2dec, "el comunicat conjunt dels sindicats")} les manté: el 9 de desembre a Àlaba, el 10 a Biscaia, l'11 a Guipúscoa i el 14 a tot Osakidetza.`,
+      es: `Los sindicatos SATSE, ELA, LAB, CCOO y UGT, según ${link(U.euskadiOsakidetza, "la orden de servicios mínimos del Gobierno Vasco del 26 de octubre")}. Ponen una condición: ${link(U.labOsakidetza, "LAB (13 de noviembre)")} y ${link(U.elaOsakidetza, "ELA (17 de noviembre)")} decían que mantendrían las jornadas si la mesa sectorial del 2 de diciembre no traía avances, y el mismo 2 de diciembre ${link(U.ugtOsakidetza2dec, "el comunicado conjunto de los sindicatos")} las mantiene: el 9 de diciembre en Álava, el 10 en Bizkaia, el 11 en Gipuzkoa y el 14 en todo Osakidetza.`,
+      en: `The SATSE, ELA, LAB, CCOO and UGT unions, according to ${link(U.euskadiOsakidetza, "the Basque Government's minimum-services order of 26 October")}. There is a condition: ${link(U.labOsakidetza, "LAB (13 November)")} and ${link(U.elaOsakidetza, "ELA (17 November)")} said they would keep the strike days if the talks of 2 December (the health service's bargaining table) brought no progress, and on 2 December ${link(U.ugtOsakidetza2dec, "the unions' joint statement")} keeps them: 9 December in Álava, 10 in Bizkaia, 11 in Gipuzkoa and 14 across Osakidetza.`,
     },
     basis: {
       ca: `${link(U.euskadiOsakidetza, "L'ordre del Govern Basc del 26 d'octubre")}, a ${link(U.euskadiList, "la seva llista d'ordres de serveis mínims")}. El {checked} LAB no l'havia desconvocada al seu web; ELA tampoc no ho havia fet el 24 de novembre, l'última vegada que se'n va poder llegir el web. Els tornarem a llegir després de la mesa del 2 de desembre.`,
@@ -1263,6 +1266,7 @@ const SPAIN_STRIKES_ALL: SpainStrike[] = [
       { name: "Órdenes de servicios mínimos", url: U.euskadiList, publisher: "Gobierno Vasco" },
       { name: "La fuerza de la movilización obliga a Osakidetza a mover ficha, pero las propuestas siguen siendo insuficientes (13/11/2026)", url: U.labOsakidetza, publisher: "LAB" },
       { name: "Nueva jornada de movilizaciones ante la falta de avances en la negociación (17/11/2026)", url: U.elaOsakidetza, publisher: "ELA" },
+      { name: "Concentración en Osakidetza: comunicado conjunto tras la Mesa Sectorial (2/12/2026): huelgas del 9, 10, 11 y 14 de diciembre", url: U.ugtOsakidetza2dec, publisher: "UGT Servicios Públicos Euskadi" },
     ],
   },
   {

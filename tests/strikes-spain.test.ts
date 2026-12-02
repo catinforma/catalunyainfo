@@ -626,7 +626,8 @@ test("24 Nov 2026: Osakidetza's December strike (Basque Government's order of 26
   // The order: 22:00 on 8 Dec to 22:00 on 9 Dec (Álava), 9-10 (Bizkaia), 10-11 (Gipuzkoa), 13-14 Dec (all Osakidetza).
   assert.deepEqual(osakidetza.dates, ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14"]);
   // LAB (13 Nov) and ELA (17 Nov) keep it "si en la siguiente Mesa Sectorial del 2 de diciembre no se producen avances".
-  assert.equal(osakidetza.rereadBy, "2026-12-03");
+  // 3 Dec: the unions' joint statement of 2 Dec keeps the days; next re-read 8 Dec.
+  assert.equal(osakidetza.rereadBy, "2026-12-08");
   assert.equal(osakidetza.minimumServices.status, "published");
   assert.equal(osakidetza.sources[0]!.url, "https://www.euskadi.eus/contenidos/informacion/ordenes_servicios_minimos/es_servmin/2026.10.26-Orden-SSMM-Osakidetza.pdf");
   for (const locale of LOCALES) {
