@@ -34,3 +34,8 @@ The marketingskills skills are written for SaaS marketers. Where they disagree w
 - **analytics**: the Consent Mode snippet in `references/gtm-implementation.md` is v1 (no `ad_user_data` / `ad_personalization`). For AdSense with EEA traffic, use a Google-certified CMP and Consent Mode v2, checked against Google's current docs. Ignore the Facebook Pixel and user-ID examples (no logins, no PII).
 - **link-building**: never buy followed links (the skill agrees). Its "done-for-you placements" vendor (LinkDR) and the Ahrefs/Semrush/Hunter/Exa/Firecrawl tool rows are paid services; use the free fallback (Search Console Links report, search operators). Outreach stays a draft until the owner approves the list and the copy.
 - Cross-references to skills that are not installed (competitors, public-relations, directory-submissions, referrals, community-marketing, cold-email, marketing-loops, free-tools, copywriting…) are expected; skip them.
+
+## 2026-12-02: frontend-design (owner: «carrega skills pros» for retention and style)
+| frontend-design | Anthropic official plugin marketplace `claude-plugins-official/plugins/frontend-design` (local copy under ~/.claude/plugins/marketplaces) | copied 2026-12-02 | SKILL.md + LICENSE.txt only, markdown, no scripts |
+
+House rules win: it is written for new designs; here it applies to restyling an existing news/service site. Keep the brand (logo, name), never touch the cookie consent banner, AdSense code or ad slots on PVPC pages; no new web fonts that hurt LCP (core-web-vitals skill wins); accessibility skill wins on contrast and focus.
