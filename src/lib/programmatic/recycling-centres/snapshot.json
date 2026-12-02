@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "readOn": "2026-12-01",
+  "readOn": "2026-12-02",
   "source": {
     "id": "8gmd-gz7i",
     "name": "Equipaments de Catalunya",
     "url": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
     "api": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json",
-    "updatedOn": "2026-12-01",
+    "updatedOn": "2026-12-02",
     "attribution": "Direcció General de Serveis Digitals i Experiència Ciutadana",
     "department": "Presidència"
   },
@@ -114,7 +114,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14448",
@@ -201,7 +201,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14412",
@@ -288,7 +288,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14226",
@@ -375,7 +375,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14411",
@@ -462,7 +462,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14384",
@@ -549,7 +549,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14227",
@@ -636,7 +636,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14534",
@@ -747,7 +747,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14547",
@@ -858,7 +858,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14541",
@@ -969,7 +969,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14535",
@@ -1080,7 +1080,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14514",
@@ -1191,7 +1191,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14519",
@@ -1302,7 +1302,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14523",
@@ -1413,7 +1413,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14526",
@@ -1524,7 +1524,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14517",
@@ -1635,7 +1635,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14539",
@@ -1746,7 +1746,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14516",
@@ -1857,7 +1857,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14545",
@@ -1968,7 +1968,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14543",
@@ -2079,7 +2079,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "669316",
@@ -2192,7 +2192,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14538",
@@ -2303,7 +2303,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14520",
@@ -2414,7 +2414,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14546",
@@ -2525,7 +2525,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14515",
@@ -2636,7 +2636,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14525",
@@ -2747,7 +2747,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "29758294",
@@ -2860,7 +2860,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14537",
@@ -2971,7 +2971,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "29758287",
@@ -3084,7 +3084,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14518",
@@ -3195,7 +3195,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "29758286",
@@ -3236,7 +3236,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "4015213",
@@ -3277,7 +3277,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "29758313",
@@ -3318,7 +3318,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14521",
@@ -3359,7 +3359,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -3402,7 +3402,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14340",
@@ -3443,7 +3443,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14341",
@@ -3484,7 +3484,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14357",
@@ -3525,7 +3525,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14358",
@@ -3566,7 +3566,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "34473706",
@@ -3607,7 +3607,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "34473702",
@@ -3648,7 +3648,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "34473703",
@@ -3689,7 +3689,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14318",
@@ -3730,7 +3730,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14336",
@@ -3771,7 +3771,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14337",
@@ -3812,7 +3812,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14503",
@@ -3853,7 +3853,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14504",
@@ -3894,7 +3894,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -3990,7 +3990,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -4116,7 +4116,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14287",
@@ -4232,7 +4232,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -4275,7 +4275,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "53521",
@@ -4316,7 +4316,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14356",
@@ -4357,7 +4357,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -4453,7 +4453,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14100",
@@ -4540,7 +4540,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -4650,7 +4650,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14165",
@@ -4750,7 +4750,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "449631",
@@ -4851,7 +4851,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "449632",
@@ -4952,7 +4952,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -4995,7 +4995,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -5104,7 +5104,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14552",
@@ -5166,7 +5166,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14551",
@@ -5228,7 +5228,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14553",
@@ -5290,7 +5290,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -5333,7 +5333,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14353",
@@ -5374,7 +5374,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14510",
@@ -5415,7 +5415,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "29758293",
@@ -5456,7 +5456,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -5552,7 +5552,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -5595,7 +5595,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14511",
@@ -5636,7 +5636,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "29758327",
@@ -5677,7 +5677,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "29758328",
@@ -5718,7 +5718,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14333",
@@ -5759,7 +5759,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -5892,7 +5892,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14133",
@@ -6016,7 +6016,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -6059,7 +6059,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "34473705",
@@ -6100,7 +6100,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14508",
@@ -6141,7 +6141,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -6237,7 +6237,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14536",
@@ -6319,7 +6319,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14528",
@@ -6360,7 +6360,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -6403,7 +6403,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -6499,7 +6499,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14442",
@@ -6611,7 +6611,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -6654,7 +6654,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14309",
@@ -6695,7 +6695,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -6799,7 +6799,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -6842,7 +6842,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14365",
@@ -6883,7 +6883,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14327",
@@ -6924,7 +6924,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -7035,7 +7035,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14437",
@@ -7137,7 +7137,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14532",
@@ -7239,7 +7239,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -7282,7 +7282,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "29758304",
@@ -7323,7 +7323,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -7419,7 +7419,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -7516,7 +7516,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14513",
@@ -7588,7 +7588,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -7710,7 +7710,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -7753,7 +7753,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14310",
@@ -7794,7 +7794,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -7934,7 +7934,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -7977,7 +7977,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14311",
@@ -8018,7 +8018,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14502",
@@ -8059,7 +8059,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -8160,7 +8160,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -8257,7 +8257,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "34473694",
@@ -8319,7 +8319,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "34473696",
@@ -8386,7 +8386,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "34473695",
@@ -8468,7 +8468,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "34473693",
@@ -8535,7 +8535,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -8632,7 +8632,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -8729,7 +8729,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -8882,7 +8882,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14408",
@@ -9035,7 +9035,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -9189,7 +9189,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -9232,7 +9232,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -9348,7 +9348,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -9391,7 +9391,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14499",
@@ -9432,7 +9432,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "29758306",
@@ -9473,7 +9473,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -9598,7 +9598,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -9641,7 +9641,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14325",
@@ -9682,7 +9682,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -9778,7 +9778,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -9875,7 +9875,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -9992,7 +9992,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -10109,7 +10109,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -10230,7 +10230,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -10273,7 +10273,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -10474,7 +10474,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -10558,7 +10558,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14354",
@@ -10599,7 +10599,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -10695,7 +10695,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -10888,7 +10888,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -10931,7 +10931,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14368",
@@ -10972,7 +10972,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "29758333",
@@ -11013,7 +11013,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -11109,7 +11109,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -11206,7 +11206,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -11327,7 +11327,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14524",
@@ -11414,7 +11414,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14531",
@@ -11501,7 +11501,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -11624,7 +11624,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -11667,7 +11667,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -11763,7 +11763,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -11885,7 +11885,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -12011,7 +12011,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -12128,7 +12128,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -12225,7 +12225,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -12322,7 +12322,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -12419,7 +12419,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -12536,7 +12536,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -12653,7 +12653,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -12696,7 +12696,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14331",
@@ -12737,7 +12737,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14500",
@@ -12778,7 +12778,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -12890,7 +12890,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -13011,7 +13011,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -13134,7 +13134,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -13253,7 +13253,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": [
@@ -13296,7 +13296,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         },
         {
           "id": "14512",
@@ -13337,7 +13337,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ]
     },
@@ -13433,7 +13433,7 @@
             "Voluminosos",
             "Residus verds (esporga)"
           ],
-          "modified": "2026-12-01"
+          "modified": "2026-12-02"
         }
       ],
       "mobile": []
@@ -13480,7 +13480,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       },
       {
         "id": "14371",
@@ -13521,7 +13521,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       }
     ],
     "Vallès Occidental": [
@@ -13564,7 +13564,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       },
       {
         "id": "14320",
@@ -13605,7 +13605,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       }
     ],
     "Maresme": [
@@ -13648,7 +13648,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       },
       {
         "id": "14362",
@@ -13689,7 +13689,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       },
       {
         "id": "14364",
@@ -13730,7 +13730,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       },
       {
         "id": "14507",
@@ -13771,7 +13771,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       }
     ],
     "Baix Empordà": [
@@ -13814,7 +13814,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       },
       {
         "id": "14355",
@@ -13855,7 +13855,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       }
     ],
     "Baix Llobregat": [
@@ -13944,7 +13944,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       },
       {
         "id": "14363",
@@ -13985,7 +13985,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       },
       {
         "id": "29758314",
@@ -14026,7 +14026,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       }
     ],
     "Baix Ebre": [
@@ -14069,7 +14069,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       }
     ],
     "Anoia": [
@@ -14112,7 +14112,7 @@
           "Voluminosos",
           "Residus verds (esporga)"
         ],
-        "modified": "2026-12-01"
+        "modified": "2026-12-02"
       }
     ]
   }

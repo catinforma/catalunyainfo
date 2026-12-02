@@ -32,6 +32,12 @@ import type { Centre, PilotTown, RcSnapshot } from "./types";
  *    37.76, 2.54); the snapshot converts its UTM instead (Girona's centre
  *    lands at 41.961, 2.807).
  *
+ * ## Re-read on 2 Dec 2026
+ *
+ *  - `-- check`: register updated 2 Dec 2026, "0 change(s) in the pilot";
+ *    `-- build` rewrote only the read and update dates (50 towns, 105 fixed
+ *    centres, 100 with readable hours).
+ *
  * ## Do not print
  *
  * Hours the parser refused (the text is printed as published, with "check
@@ -43,7 +49,7 @@ import type { Centre, PilotTown, RcSnapshot } from "./types";
 export const SNAPSHOT = snapshotJson as unknown as RcSnapshot;
 
 /** The day the snapshot was read; a test fails 14 days on (the register is weekly). */
-export const RC_AS_OF = "2026-12-01";
+export const RC_AS_OF = "2026-12-02";
 export const RC_MAX_AGE_DAYS = 14;
 
 const BY_SLUG = new Map(SNAPSHOT.pilot.map((t) => [t.slug, t]));
