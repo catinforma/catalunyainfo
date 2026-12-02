@@ -79,7 +79,11 @@ test("ski: re-read due before the season starts (moved on 25 Nov, when Baqueira 
   // 30 Nov 2026 (worker 19A): re-read; nothing open, no new Baqueira date, FGC calendars unchanged. Next: the FGC opening day.
   // 1 Dec 2026 (worker 23B): Baqueira's note of 30 Nov (no runs on 5 Dec, "después del puente") added to the page;
   // VERIFIED and this date left as they are: the full re-read is due on the FGC opening day.
-  const REREAD_BY = "2026-12-04";
+  // 2 Dec 2026 (worker 27C): re-read again (Baqueira newest news 30/11, FGC calendars unchanged, Masella's home page
+  // now says it does not expect to open over the Puríssima bridge); VERIFIED moved to 2 Dec. FGC's planned first day is
+  // Fri 4 Dec: the next re-read is the day after it (5 Dec), to write the opening table and section in the present or
+  // past tense (opened or not, read on PIRINEU365's Infoneu and the calendars), then to the end of the FGC offers (8 Dec).
+  const REREAD_BY = "2026-12-05";
   const today = new Date().toISOString().slice(0, 10);
   assert.ok(today < REREAD_BY || SKI.verifiedAt >= REREAD_BY, `ski: verified ${SKI.verifiedAt}, re-read due ${REREAD_BY}`);
 });
