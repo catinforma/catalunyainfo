@@ -872,9 +872,10 @@ export function regionBlocks(locale: Locale): Block[] {
       : null;
   const dayLink = (iso: string, label: string) => (hasDayPage(iso) ? `[${label}](${spainDayPath(iso, locale)})` : null);
   const days = [
-    dayLink(E.holyThursday, { ca: `és festiu el ${dm(E.holyThursday, "ca")} del ${EASTER_YEAR}?`, es: `¿es festivo el ${dm(E.holyThursday, "es")} de ${EASTER_YEAR}?`, en: `is ${dm(E.holyThursday, "en")} ${EASTER_YEAR} a holiday?` }[locale]),
-    dayLink(E.goodFriday, { ca: `i el ${dm(E.goodFriday, "ca")}?`, es: `¿y el ${dm(E.goodFriday, "es")}?`, en: `${dm(E.goodFriday, "en")}?` }[locale]),
-    dayLink(E.easterMonday, { ca: `i el ${dm(E.easterMonday, "ca")}?`, es: `¿y el ${dm(E.easterMonday, "es")}?`, en: `${dm(E.easterMonday, "en")}?` }[locale]),
+    // 2 Dec 2026 (28B): the feasts' names in the anchors ("jueves santo 2027" lands here at position 24; the day pages answer it).
+    dayLink(E.holyThursday, { ca: `és festiu el Dijous Sant del ${EASTER_YEAR} (${dm(E.holyThursday, "ca")})?`, es: `¿es festivo el Jueves Santo de ${EASTER_YEAR} (${dm(E.holyThursday, "es")})?`, en: `is Maundy Thursday ${EASTER_YEAR} (${dm(E.holyThursday, "en")}) a holiday?` }[locale]),
+    dayLink(E.goodFriday, { ca: `i el Divendres Sant (${dm(E.goodFriday, "ca")})?`, es: `¿y el Viernes Santo (${dm(E.goodFriday, "es")})?`, en: `Good Friday (${dm(E.goodFriday, "en")})?` }[locale]),
+    dayLink(E.easterMonday, { ca: `i el Dilluns de Pasqua (${dm(E.easterMonday, "ca")})?`, es: `¿y el Lunes de Pascua (${dm(E.easterMonday, "es")})?`, en: `Easter Monday (${dm(E.easterMonday, "en")})?` }[locale]),
   ].filter((x): x is string => x !== null);
   const dayLine = days.length
     ? { ca: ` Dia a dia, per a tot Espanya: ${days.join(" · ")}`, es: ` Día a día, para toda España: ${days.join(" · ")}`, en: ` Day by day, for all of Spain: ${days.join(" · ")}` }[locale]
