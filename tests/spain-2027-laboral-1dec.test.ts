@@ -28,6 +28,7 @@ test("pending lists read through the issues of 1.12.2026, none with the 2027 lis
   assert.ok(STATUS_RECHECK_BY > PENDING_READ_ON && WAITING_RECHECK_BY > PENDING_READ_ON);
   // The next reading is due before the BON's 2026 precedent repeats by more than two days (2 Dec), and long before 12 Dec (BOCM, DOCM).
   assert.ok(STATUS_RECHECK_BY <= "2026-12-04" || PENDING_READ_ON > "2026-12-01");
+  // Read again on 2 Dec 2026: spain-2027-laboral-2dec.test.ts.
 });
 
 test("every pending or council city of the three communities shows the last issue searched, read that day", () => {
@@ -37,7 +38,8 @@ test("every pending or council city of the three communities shows the last issu
     assert.deepEqual(pendingCheck(c), PENDING_CHECKS[c.region as keyof typeof PENDING_CHECKS], c.slug);
     if (c.status2027 === "pending") assert.equal(cityReadOn(c), PENDING_READ_ON, c.slug);
   }
-  assert.equal(pendingCheck(cityBySlug("MD", "madrid")!)?.through, "BOCM núm. 288, de 1.12.2026");
+  // 1 Dec: "BOCM núm. 288, de 1.12.2026"; it only moves forward (2 Dec: spain-2027-laboral-2dec.test.ts).
+  assert.match(pendingCheck(cityBySlug("MD", "madrid")!)?.through ?? "", /^BOCM núm\. (28[89]|29\d|3\d\d), de /);
 });
 
 
@@ -66,5 +68,6 @@ test("Madrid, Toledo, Guadalajara and Ciudad Real: the council's own act, read o
     assert.match(cityAnswer(c).rest, /falta que las publique (el BOCM|el DOCM)/, slug);
   }
   assert.match(cityAnswer(cityBySlug("CM", "toledo")!).rest, /^ Las aprobó la Junta de Gobierno Local el 15 de julio de 2026;/);
-  assert.equal(COUNCIL_1DEC_READ_ON, PENDING_READ_ON, "the acts were read the day the bulletins were searched");
+  // The acts were read on 1 Dec 2026, the day the bulletins were searched; the bulletin search moves on alone.
+  assert.ok(COUNCIL_1DEC_READ_ON === "2026-12-01" && COUNCIL_1DEC_READ_ON <= PENDING_READ_ON);
 });
