@@ -1,7 +1,7 @@
 import { DISCOUNT_2026 } from "@/lib/programmatic/bono-social/rules";
 import { RULES_VALID_UNTIL as EMPLOYMENT_UNTIL } from "@/lib/programmatic/employment/rules";
 import { EXTRA_PAY_RULES_UNTIL } from "@/lib/programmatic/extra-pay/rules";
-import { caDayArticle, dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caAl, caDayArticle, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { IPREM_RECHECK_FROM } from "@/lib/programmatic/iprem/rules";
 import { SALARY_RULES_UNTIL, SMI_DEDUCTION, SOCIAL_SECURITY } from "@/lib/programmatic/net-salary/rules-2026";
 import { RULES_UNTIL as NC_PENSION_UNTIL } from "@/lib/programmatic/non-contributory-pension/rules";
@@ -614,7 +614,7 @@ export function year2027Notices(id: CalculatorId, locale: CalcLocale): NoticeSta
           title: w.officialHeading,
           intro: {
             es: `Revisado en el BOE ${day(CHECKED_2027, "es")}. La calculadora sigue con las cifras de 2026, que rigen hasta el ${last}.`,
-            ca: `Revisat al BOE ${day(CHECKED_2027, "ca")}. La calculadora continua amb les xifres del 2026, que regeixen fins al ${last}.`,
+            ca: `Revisat al BOE ${day(CHECKED_2027, "ca")}. La calculadora continua amb les xifres del 2026, que regeixen fins ${caAl(last)}.`,
             en: `Checked in the BOE on ${day(CHECKED_2027, "en")}. The calculator still uses the 2026 figures, in force until ${last}.`,
           }[locale],
           pendingHeading: w.pendingHeading,
@@ -633,7 +633,7 @@ export function year2027Notices(id: CalculatorId, locale: CalcLocale): NoticeSta
       }[locale],
       intro: {
         es: `Esta calculadora aplica las cifras de 2026, en vigor hasta el ${last}. En nuestra última revisión (${bare(CHECKED_2027, "es")}) las de 2027 que necesita aún no se habían publicado; si ya lo están, todavía no las hemos incorporado. Compruébalas en la fuente oficial antes de usar el resultado.`,
-        ca: `Aquesta calculadora aplica les xifres del 2026, vigents fins al ${last}. A la nostra última revisió (${bare(CHECKED_2027, "ca")}) les del 2027 que necessita encara no s'havien publicat; si ja ho estan, encara no les hem incorporat. Comprova-les a la font oficial abans de fer servir el resultat.`,
+        ca: `Aquesta calculadora aplica les xifres del 2026, vigents fins ${caAl(last)}. A la nostra última revisió (${bare(CHECKED_2027, "ca")}) les del 2027 que necessita encara no s'havien publicat; si ja ho estan, encara no les hem incorporat. Comprova-les a la font oficial abans de fer servir el resultat.`,
         en: `This calculator applies the 2026 figures, in force until ${last}. At our last check (${bare(CHECKED_2027, "en")}) the 2027 ones it needs were not published; if they are now, we have not loaded them yet. Check the official source before you rely on the result.`,
       }[locale],
       pendingHeading: w.pendingHeadingAfter,

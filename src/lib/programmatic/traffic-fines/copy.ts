@@ -1,5 +1,5 @@
 import { calcPath } from "@/lib/programmatic/calculators/paths";
-import { dayMonthYear, longDate, type DateLocale } from "@/lib/programmatic/holidays/format";
+import { caAl, type DateLocale, dayMonthYear, longDate } from "@/lib/programmatic/holidays/format";
 import { elDay, euros, num } from "@/lib/programmatic/rent-update/copy";
 import { unpackDates } from "@/lib/programmatic/working-days/copy";
 import type { Calendar } from "@/lib/programmatic/working-days/engine";
@@ -130,7 +130,7 @@ export function dueNote(d: Due, locale: TfLocale): string | null {
   const w = why[d.reason!][locale];
   return {
     es: `Ese día es ${w}: por la Ley 39/2015 (art. 30.5) el plazo se prorroga hasta el ${weekdayDay(d.legal, locale)}. Ni la DGT ni el Servei Català de Trànsit lo dicen en sus páginas: lo seguro es no esperar al último día.`,
-    ca: `Aquell dia és ${w}: per la Llei 39/2015 (art. 30.5) el termini es prorroga fins al ${weekdayDay(d.legal, locale)}. Ni la DGT ni el Servei Català de Trànsit ho diuen a les seves pàgines: el més segur és no esperar a l'últim dia.`,
+    ca: `Aquell dia és ${w}: per la Llei 39/2015 (art. 30.5) el termini es prorroga fins ${caAl(weekdayDay(d.legal, locale))}. Ni la DGT ni el Servei Català de Trànsit ho diuen a les seves pàgines: el més segur és no esperar a l'últim dia.`,
     en: `That day is ${w}: under Ley 39/2015 (art. 30.5) the deadline moves to ${weekdayDay(d.legal, locale)}. Neither the DGT nor the Servei Català de Trànsit says so on its pages: safest is not to wait for the last day.`,
   }[locale];
 }
@@ -281,7 +281,7 @@ export const CALC_COPY: Record<TfLocale, CalcCopy> = {
     fullUntil: (amount) => `Fins a aquest dia pots pagar l'import sencer, ${amount} (la DGT: 45 dies des de la notificació; arts. 95.4 i 110.1)`,
     surcharges: "Si no la pagues, es cobra per via de constrenyiment amb recàrrec sobre l'import sencer:",
     pointsBack: (paid, back) => `Pagar amb descompte no salva els punts: la sanció és ferma i es resten (arts. 64 i 94). Si pagues el ${paid} i no et sancionen en ferm per una altra infracció amb punts, recuperes els 12 el ${back} (art. 65.1).`,
-    prescription: (months, until) => `Prescripció: ${months} des del dia dels fets, fins al ${until} (art. 112.1).`,
+    prescription: (months, until) => `Prescripció: ${months} des del dia dels fets, fins ${caAl(until)} (art. 112.1).`,
     prescriptionInside: "La notificació va arribar dins d'aquest termini i l'interromp (art. 112.2).",
     prescriptionAfter: "La notificació va arribar després: pots al·legar que la infracció ha prescrit, tret que abans hi hagués una altra actuació que la interrompés (un intent de notificació, una consulta per esbrinar el teu domicili).",
     prescriptionBetween: "Depèn de si és lleu (3 mesos) o greu o molt greu (6): mira la notificació.",

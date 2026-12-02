@@ -32,6 +32,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 
 import { IpremCalculator } from "./IpremCalculator";
 
+import { caDel } from "@/lib/programmatic/holidays/format";
 /**
  * "IPREM 2026" / "IPREM 2026" / "IPREM 2026 (Spain)": the figures in force
  * (day, month, year in 12 and 14 payments) with the BOE text that fixes
@@ -157,7 +158,7 @@ export function IpremRoute({ locale }: { locale: IpremLocale }) {
       `El SEPE, que paga el subsidio y el paro con estas cifras, publica para ${y} ${M(IPREM_MONTHLY)} al mes y ${M(IPREM_ANNUAL)} al año, con esta nota:`,
     ],
     ca: [
-      `Les quanties del ${y} són les que va fixar per al 2023 la disposició addicional norantena de la Llei 31/2022 (BOE del ${day(law.published)}, text oficial en castellà):`,
+      `Les quanties del ${y} són les que va fixar per al 2023 la disposició addicional norantena de la Llei 31/2022 (BOE ${caDel(day(law.published))}, text oficial en castellà):`,
       `I la de l'IPREM de 14 pagues, a la lletra d):`,
       `No hi ha cap altra llei de pressupostos des d'aleshores: el BOE no en té cap per al 2024, el 2025 ni el ${y}. La Constitució prorroga automàticament els pressupostos anteriors, i amb ells el seu IPREM:`,
       `El SEPE, que paga el subsidi i l'atur amb aquestes xifres, publica per al ${y} ${M(IPREM_MONTHLY)} al mes i ${M(IPREM_ANNUAL)} l'any, amb aquesta nota:`,
@@ -226,7 +227,7 @@ export function IpremRoute({ locale }: { locale: IpremLocale }) {
     ],
     ca: [
       `L'IPREM del ${y + 1} l'ha de fixar la Llei de pressupostos del ${y + 1}:`,
-      `Aquesta llei no existeix ni està en tràmit. El Govern va dictar al juny les normes per elaborar-la (Ordre HAC/557/2026), però les Corts es van dissoldre el ${day(s27.dissolution.published)} amb la convocatòria d'eleccions del ${day(s27.dissolution.elections)} (Reial decret 806/2026):`,
+      `Aquesta llei no existeix ni està en tràmit. El Govern va dictar al juny les normes per elaborar-la (Ordre HAC/557/2026), però les Corts es van dissoldre el ${day(s27.dissolution.published)} amb la convocatòria d'eleccions ${caDel(day(s27.dissolution.elections))} (Reial decret 806/2026):`,
       "Les noves cambres es reuneixen després de les eleccions:",
       `Si l'1 de gener del ${y + 1} no hi ha llei de pressupostos, la Llei general pressupostària repeteix la regla de la Constitució:`,
       `Per tant, mentre el BOE no publiqui una nova llei de pressupostos, l'IPREM continua sent el de la Llei 31/2022: ${M(IPREM_MONTHLY)} al mes, ${M(IPREM_ANNUAL)} l'any i ${M(IPREM_14)} en 14 pagues. Revisem el BOE i el SEPE al gener; aquesta pàgina canviarà el dia que hi hagi una altra quantia. Qualsevol xifra «de l'IPREM ${y + 1}» diferent que vegis abans és una previsió, no una norma.`,

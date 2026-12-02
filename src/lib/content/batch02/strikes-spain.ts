@@ -24,6 +24,7 @@ import { STRIKE_TOMORROW_ANCHOR } from "./strike-tomorrow-link";
 import { STRIKE_NEWS, madridDayOf, strikeNewsHref, strikeNewsItem, type StrikeNewsPiece } from "./strike-news";
 import { indexCopy, indexLine, indexTableRows, regionRows, sectorOfCatalanScope, sectorRows, type IndexItem } from "./strikes-spain-index";
 
+import { caAl, caDel } from "@/lib/programmatic/holidays/format";
 /**
  * "Huelgas en España": the Spain-wide strikes calendar, one evergreen URL in
  * three languages (/es/guias/huelgas-espana/, /ca/guies/vagues-espanya/,
@@ -496,7 +497,7 @@ const T: Record<Locale, Wording> = {
     qDay: (day) => `Hi ha vaga el ${day}?`,
     aDay: (items, checked) => `Sí, al calendari de vagues d'àmbit estatal (fonts revisades: ${checked}): ${items}`,
     aDayOther: (items, checked) => `No hi ha cap vaga general ni de trens d'àmbit estatal aquell dia. Sí que hi ha altres vagues al calendari (fonts revisades: ${checked}): ${items}`,
-    daysHeading: (from, to) => `Dia a dia: hi ha vaga del ${from} al ${to}?`,
+    daysHeading: (from, to) => `Dia a dia: hi ha vaga ${caDel(from)} ${caAl(to)}?`,
     daysId: "dia-a-dia",
     daysIntro: (checked, open) =>
       `Dia per dia, el que consta a les fonts oficials i als avisos dels convocants. Fonts revisades: ${checked}.${open ? " A part, continuen obertes les vagues indefinides d'aeroports que detallem més avall." : ""}`,

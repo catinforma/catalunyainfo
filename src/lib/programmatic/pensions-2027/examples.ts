@@ -2,6 +2,7 @@ import { bareDay, euros, pct, percentText, type PensionLocale } from "./copy";
 import { perMonth, revaluePension, type RateStatus } from "./engine";
 import { GENDER_GAP_2026, INE_FINAL_DAY, INE_FLASH_DAY, MINIMUMS_2026, PNC_2026_ANNUAL, QUOTE, REVALUATION_2026 } from "./rules";
 
+import { caDel } from "@/lib/programmatic/holidays/format";
 /**
  * "Cuánto sube tu pensión": the worked-example table and the questions under
  * it (25 Nov 2026), for the pensions 2027 page. The rows are
@@ -86,7 +87,7 @@ export function rateAnswer(locale: PensionLocale, status: RateStatus | null): st
     case "official":
       return L(locale, {
         es: `${p}: es oficial (${status.official!.norm}, BOE del ${bareDay(status.official!.published, "es")}).`,
-        ca: `${p}: és oficial (${status.official!.norm}, BOE del ${bareDay(status.official!.published, "ca")}).`,
+        ca: `${p}: és oficial (${status.official!.norm}, BOE ${caDel(bareDay(status.official!.published, "ca"))}).`,
         en: `${p}: it is official (${status.official!.norm}, BOE of ${bareDay(status.official!.published, "en")}).`,
       });
   }

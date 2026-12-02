@@ -12,7 +12,7 @@ import { councilLabel, displayName } from "@/lib/programmatic/holidays/copy";
 import type { CouncilApproved } from "@/lib/programmatic/holidays/council-2027";
 import { aranSwap, councilApproved2027, municipalities, nextYearFor, nextYearPublished } from "@/lib/programmatic/holidays/data";
 import { hasEnglishPage } from "@/lib/programmatic/holidays/english";
-import { dayPair } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caPel, dayPair } from "@/lib/programmatic/holidays/format";
 import { joinList } from "@/lib/programmatic/holidays/names";
 import { datePath, isDatePage, municipalityPath } from "@/lib/programmatic/holidays/paths";
 import type { SnapshotMunicipality } from "@/lib/programmatic/holidays/types";
@@ -726,7 +726,7 @@ export function planBlocks(locale: Locale): Block[] {
     // Madrid's order: the holidays are the days inside the period, the first and last day are "no lectivos" (the 0-3 nursery schools keep class on both).
     const edges = NON_TEACHING_EDGES.includes(region)
       ? {
-          ca: ` Vacances del ${Number(addDays(plan.school.from, 1).slice(8))} al ${Number(addDays(plan.school.to, -1).slice(8))} de març i no lectius el ${Number(plan.school.from.slice(8))} i el ${Number(plan.school.to.slice(8))}; a les escoles infantils de 0 a 3 anys, aquests dos dies hi ha classe, segons l'ordre.`,
+          ca: ` Vacances ${caDel(Number(addDays(plan.school.from, 1).slice(8)))} ${caAl(Number(addDays(plan.school.to, -1).slice(8)))} de març i no lectius el ${Number(plan.school.from.slice(8))} i el ${Number(plan.school.to.slice(8))}; a les escoles infantils de 0 a 3 anys, aquests dos dies hi ha classe, segons l'ordre.`,
           es: ` Vacaciones del ${Number(addDays(plan.school.from, 1).slice(8))} al ${Number(addDays(plan.school.to, -1).slice(8))} de marzo y no lectivos el ${Number(plan.school.from.slice(8))} y el ${Number(plan.school.to.slice(8))}; en las escuelas infantiles de 0 a 3 años esos dos días sí hay clase, según la orden.`,
           en: ` Holidays ${Number(addDays(plan.school.from, 1).slice(8))} to ${Number(addDays(plan.school.to, -1).slice(8))} March plus non-teaching days on the ${ordinal(Number(plan.school.from.slice(8)))} and the ${ordinal(Number(plan.school.to.slice(8)))}; nursery schools for ages 0 to 3 have classes on both days, according to the order.`,
         }[locale]
@@ -743,7 +743,7 @@ export function planBlocks(locale: Locale): Block[] {
         `A Catalunya només són festius el Divendres Sant (${dm(E.goodFriday, "ca")}) i el Dilluns de Pasqua (${dm(E.easterMonday, "ca")}; a l'Aran, no). Si treballes de dilluns a divendres, això és el que en pots treure:`,
       ),
       list(
-        `**Demanant ${n} dies (${leaveWordsBefore}):** ${weekBeforeRun.days} dies seguits de festa, ${runWords(weekBeforeRun, "ca")}${matchesSchool ? ", les mateixes dates que les vacances escolars" : ""}. A l'Aran, el ${dayDate(E.easterMonday, "ca", false)} és feiner (el festiu passa al ${dm(E.aranDay, "ca")}): la festa acaba el ${dayDate(addDays(E.easterMonday, -1), "ca", false)}, ${aranRunDays} dies; vegeu «Ponts de Setmana Santa 2027: quins dies demanar», més avall.`,
+        `**Demanant ${n} dies (${leaveWordsBefore}):** ${weekBeforeRun.days} dies seguits de festa, ${runWords(weekBeforeRun, "ca")}${matchesSchool ? ", les mateixes dates que les vacances escolars" : ""}. A l'Aran, el ${dayDate(E.easterMonday, "ca", false)} és feiner (el festiu passa ${caAl(dm(E.aranDay, "ca"))}): la festa acaba el ${dayDate(addDays(E.easterMonday, -1), "ca", false)}, ${aranRunDays} dies; vegeu «Ponts de Setmana Santa 2027: quins dies demanar», més avall.`,
         `**Demanant només el Dijous Sant (${dm(E.holyThursday, "ca")}):** ${thursdayRun.days} dies seguits, ${runWords(thursdayRun, "ca")}.`,
         `**Escoles de Catalunya:** vacances ${schoolWords}, tots dos inclosos; es torna a classe el ${dayDate(school.back, "ca", false)}. Els dies de lliure disposició no poden caure dins d'aquestes vacances, i una festa local del teu municipi les pot allargar: ${schoolLink("calendari escolar")} i ${freeDays}.`,
         regionItem("MD"),
@@ -903,7 +903,7 @@ export function regionBlocks(locale: Locale): Block[] {
     en: ["Region", `Maundy Thursday (${dm(E.holyThursday, "en")})`, `Easter Monday (${dm(E.easterMonday, "en")})`, "School Easter holidays"],
   }[locale];
   const note = {
-    ca: `Festius: BOE del 13 d'octubre de 2026 (el Divendres Sant ho és a totes); a l'Aran, el Dilluns de Pasqua passa al ${dm(E.aranDay, "ca")}. Cada municipi hi suma les seves festes locals. Vacances: primer i últim dia sense classe d'Infantil i Primària, segons l'ordre o resolució de cada comunitat per al curs ${SCHOOL_LABEL}. * País Basc: és el mínim; cada centre les pot allargar.`,
+    ca: `Festius: BOE del 13 d'octubre de 2026 (el Divendres Sant ho és a totes); a l'Aran, el Dilluns de Pasqua passa ${caAl(dm(E.aranDay, "ca"))}. Cada municipi hi suma les seves festes locals. Vacances: primer i últim dia sense classe d'Infantil i Primària, segons l'ordre o resolució de cada comunitat per al curs ${SCHOOL_LABEL}. * País Basc: és el mínim; cada centre les pot allargar.`,
     es: `Festivos: BOE del 13 de octubre de 2026 (el Viernes Santo lo es en todas); en Arán, el Lunes de Pascua pasa al ${dm(E.aranDay, "es")}. Cada municipio suma sus fiestas locales. Vacaciones: primer y último día sin clase de Infantil y Primaria, según la orden o resolución de cada comunidad para el curso ${SCHOOL_LABEL}. * País Vasco: es el mínimo; cada centro puede alargarlas.`,
     en: `Holidays: BOE, 13 October 2026 (Good Friday is one in all of them); in Aran, Easter Monday moves to ${dm(E.aranDay, "en")}. Each town adds its own local holidays. School: first and last day without class for infant and primary pupils, from each region's order or resolution for ${SCHOOL_LABEL}. * Basque Country: a minimum; each school may lengthen it.`,
   }[locale];
@@ -1006,7 +1006,7 @@ export function barcelonaBlocks(locale: Locale): Block[] {
 
   const bridgeWords = bridge
     ? L(
-        ` El que proposa per al tercer trimestre és el ${d(bridge.from, "ca")}, que amb la Pasqua Granada fa ${bridge.days} dies sense classe, del ${d(bridge.from, "ca")} al ${d(bridge.to, "ca")}.`,
+        ` El que proposa per al tercer trimestre és el ${d(bridge.from, "ca")}, que amb la Pasqua Granada fa ${bridge.days} dies sense classe, ${caDel(d(bridge.from, "ca"))} ${caAl(d(bridge.to, "ca"))}.`,
         ` El que propone para el tercer trimestre es el ${d(bridge.from, "es")}, que con la Pascua Granada deja ${bridge.days} días sin clase, del ${d(bridge.from, "es")} al ${d(bridge.to, "es")}.`,
         ` Its third-term day is ${d(bridge.from, "en")}, which with Whit Monday makes ${bridge.days} days without school, ${d(bridge.from, "en")} to ${d(bridge.to, "en")}.`,
       )
@@ -1019,13 +1019,13 @@ export function barcelonaBlocks(locale: Locale): Block[] {
       )
     : "";
   const schools = L(
-    `**Escoles de Barcelona:** les vacances són les de tot Catalunya, del ${d(E.schoolFrom, "ca")} al ${d(E.schoolTo, "ca")}, tots dos inclosos; l'últim dia de classe és el ${d(school.lastClass, "ca")} i es torna el ${d(school.back, "ca")}. A la ciutat, el que l'ordre encarrega als serveis territorials d'Educació ho fa el Consorci d'Educació de Barcelona.${cemb}`,
+    `**Escoles de Barcelona:** les vacances són les de tot Catalunya, ${caDel(d(E.schoolFrom, "ca"))} ${caAl(d(E.schoolTo, "ca"))}, tots dos inclosos; l'últim dia de classe és el ${d(school.lastClass, "ca")} i es torna el ${d(school.back, "ca")}. A la ciutat, el que l'ordre encarrega als serveis territorials d'Educació ho fa el Consorci d'Educació de Barcelona.${cemb}`,
     `**Colegios de Barcelona:** las vacaciones son las de toda Cataluña, del ${d(E.schoolFrom, "es")} al ${d(E.schoolTo, "es")}, ambos incluidos; el último día de clase es el ${d(school.lastClass, "es")} y se vuelve el ${d(school.back, "es")}. En la ciudad, lo que la orden encarga a los servicios territoriales de Educación lo hace el Consorci d'Educació de Barcelona.${cemb}`,
     `**Barcelona schools:** the break is the same as across Catalonia, ${d(E.schoolFrom, "en")} to ${d(E.schoolTo, "en")}, both included; the last day of class is ${d(school.lastClass, "en")} and classes restart on ${d(school.back, "en")}. In the city, the Consorci d'Educació de Barcelona does what the order gives to the education department's territorial services.${cemb}`,
   );
 
   const getAround = L(
-    `**Botigues i metro:** el ${d(E.easterSunday, "ca")} i el ${d(E.easterMonday, "ca")} les botigues amb horari general han de tancar${fridayClosed ? ", i el Divendres Sant no és cap dels festius d'obertura generals de l'any" : ""} ([obren les botigues per Setmana Santa?](${shops})).${allNight ? ` La nit del ${d(E.holySaturday, "ca")} al ${d(E.easterSunday, "ca")}, el metro no tanca;` : ""} els horaris de cada dia són a [metro i transport per Setmana Santa](${metro}).`,
+    `**Botigues i metro:** el ${d(E.easterSunday, "ca")} i el ${d(E.easterMonday, "ca")} les botigues amb horari general han de tancar${fridayClosed ? ", i el Divendres Sant no és cap dels festius d'obertura generals de l'any" : ""} ([obren les botigues per Setmana Santa?](${shops})).${allNight ? ` La nit ${caDel(d(E.holySaturday, "ca"))} ${caAl(d(E.easterSunday, "ca"))}, el metro no tanca;` : ""} els horaris de cada dia són a [metro i transport per Setmana Santa](${metro}).`,
     `**Tiendas y metro:** el ${d(E.easterSunday, "es")} y el ${d(E.easterMonday, "es")} las tiendas con horario general deben cerrar${fridayClosed ? ", y el Viernes Santo no es ninguno de los festivos de apertura generales del año" : ""} ([¿abren las tiendas en Semana Santa?](${shops})).${allNight ? ` La noche del ${d(E.holySaturday, "es")} al ${d(E.easterSunday, "es")}, el metro no cierra;` : ""} los horarios de cada día están en [metro y transporte en Semana Santa](${metro}).`,
     `**Shops and metro:** on ${d(E.easterSunday, "en")} and ${d(E.easterMonday, "en")} shops on general hours must close${fridayClosed ? ", and Good Friday is not one of the year's general opening holidays" : ""} ([are shops open over Easter?](${shops})).${allNight ? ` On the night of ${d(E.holySaturday, "en")} into ${d(E.easterSunday, "en")} the metro runs all night;` : ""} each day's hours are under [metro and public transport over Easter](${metro}).`,
   );
@@ -1083,7 +1083,7 @@ export function buildEasterBody(locale: Locale): Block[] {
   // Pasqua Granada has its own date page (2 Nov 2026), with every town that takes it off: one sentence, one link.
   const whitPage = isDatePage(E.whitMonday)
     ? {
-        ca: ` La llista de municipis que hi fan festa és a [festius del ${dm(E.whitMonday, "ca")} de ${EASTER_YEAR}](${datePath("ca", E.whitMonday)}).`,
+        ca: ` La llista de municipis que hi fan festa és a [festius ${caDel(dm(E.whitMonday, "ca"))} de ${EASTER_YEAR}](${datePath("ca", E.whitMonday)}).`,
         es: ` La lista de municipios que hacen fiesta ese día está en [festivos del ${dm(E.whitMonday, "es")} de ${EASTER_YEAR}](${datePath("es", E.whitMonday)}).`,
         en: ` The towns that take the day off are listed on [is ${dm(E.whitMonday, "en")} ${EASTER_YEAR} a holiday?](${datePath("en", E.whitMonday)}).`,
       }[locale]
@@ -1190,7 +1190,7 @@ export function buildEasterBody(locale: Locale): Block[] {
       ),
       optionTable("ca"),
       ...paras(
-        `Amb quatre dies de vacances, ${leaveWords(weekBefore, "ca").replace(/^D/, "d")}, la festa va ${runWords(weekBeforeRun, "ca")}${matchesSchool ? ": exactament les vacances escolars" : ""}. A l'Aran, el ${d(E.easterMonday, "ca")} és feiner (el festiu passa al ${dm(E.aranDay, "ca")}) i aquests càlculs no s'hi apliquen igual.`,
+        `Amb quatre dies de vacances, ${leaveWords(weekBefore, "ca").replace(/^D/, "d")}, la festa va ${runWords(weekBeforeRun, "ca")}${matchesSchool ? ": exactament les vacances escolars" : ""}. A l'Aran, el ${d(E.easterMonday, "ca")} és feiner (el festiu passa ${caAl(dm(E.aranDay, "ca"))}) i aquests càlculs no s'hi apliquen igual.`,
         `Els altres ponts de l'any, amb els dies que cal demanar per a cadascun i els de les festes locals de les grans ciutats, són a ${b2link("bridges2027", "ca", "ponts 2027 a Catalunya")}.`,
       ),
       ...h2(
@@ -1220,7 +1220,7 @@ export function buildEasterBody(locale: Locale): Block[] {
       ),
       ...paras(
         "Les dates de les dues Passions són les que publicaven els organitzadors el 31 d'octubre de 2026: comprova-les al seu web abans de comprar entrades.",
-        `El Carnaval es mou amb la Pasqua: el Dimecres de Cendra cau 46 dies abans del diumenge de Pasqua. El 2027 va del ${d(CARNIVAL.dijousGras, "ca")}, Dijous Gras, al ${d(CARNIVAL.ashWednesday, "ca")}, Dimecres de Cendra. On és festa local i quines escoles fan festa: ${b2link("carnival", "ca", "Carnaval 2027 a Catalunya")}.`,
+        `El Carnaval es mou amb la Pasqua: el Dimecres de Cendra cau 46 dies abans del diumenge de Pasqua. El 2027 va ${caDel(d(CARNIVAL.dijousGras, "ca"))}, Dijous Gras, ${caAl(d(CARNIVAL.ashWednesday, "ca"))}, Dimecres de Cendra. On és festa local i quines escoles fan festa: ${b2link("carnival", "ca", "Carnaval 2027 a Catalunya")}.`,
         `Si busques una sortida, mira ${montserrat}, ${link("trains", "ca", "les escapades en tren")} o ${link("weekend", "ca", "què fer aquest cap de setmana")}.`,
       ),
       faq([
@@ -1229,7 +1229,7 @@ export function buildEasterBody(locale: Locale): Block[] {
         { question: "És festiu el Divendres Sant del 2027?", answer: `Sí: el ${d(E.goodFriday, "ca")} és festiu a tot Catalunya i a tota Espanya.` },
         { question: "El Dijous Sant del 2027 és festiu a Catalunya?", answer: `No. El ${d(E.holyThursday, "ca")} és feiner a Catalunya. És festiu a totes les comunitats autònomes llevat de Catalunya i la Comunitat Valenciana.` },
         { question: `Quan és Pasqua el ${EASTER_YEAR}?`, answer: `El Diumenge de Pasqua és el ${dm(E.easterSunday, "ca")} i el Dilluns de Pasqua, el dia de la mona, el ${d(E.easterMonday, "ca")}. El dilluns és festiu a tot Catalunya excepte a l'Aran, on el substitueix la Festa d'Aran, el ${dm(E.aranDay, "ca")}.` },
-        { question: `És festiu el Dilluns de Pasqua del ${EASTER_YEAR}?`, answer: `A Catalunya, sí: el ${d(E.easterMonday, "ca")} és festiu a tot Catalunya excepte a l'Aran, que el canvia pel ${dm(E.aranDay, "ca")}. A la resta d'Espanya només ho és a ${regions}; a les altres comunitats, com Madrid o Andalusia, és feiner.` },
+        { question: `És festiu el Dilluns de Pasqua del ${EASTER_YEAR}?`, answer: `A Catalunya, sí: el ${d(E.easterMonday, "ca")} és festiu a tot Catalunya excepte a l'Aran, que el canvia ${caPel(dm(E.aranDay, "ca"))}. A la resta d'Espanya només ho és a ${regions}; a les altres comunitats, com Madrid o Andalusia, és feiner.` },
         { question: `Quan són les vacances de Setmana Santa ${EASTER_YEAR} a la resta d'Espanya?`, answer: `Cada comunitat fixa les seves: comencen entre el ${d(range.firstFrom, "ca")} i el ${d(range.lastFrom, "ca")} i acaben entre el ${d(range.firstTo, "ca")} i el ${d(range.lastTo, "ca")}. A Catalunya van ${runWords({ from: E.schoolFrom, to: E.schoolTo, days: 0 }, "ca")}, tots dos inclosos. Les de cada comunitat són a la taula «Setmana Santa ${EASTER_YEAR} a cada comunitat».` },
         // 26 Nov 2026: "dia de la mona 2027" (GSC). Mercats de Barcelona, read 26 Nov 2026: «Cada Dilluns de Pasqua [...] la mona», «el regal estrella dels padrins als seus fillols»; the holiday, Ordre EMT/52/2026 on Treball's 2027 calendar page (read 26 Nov 2026).
         { question: `Quan és el dia de la mona del ${EASTER_YEAR}?`, answer: `El Dilluns de Pasqua, ${d(E.easterMonday, "ca")}: és el dia que els padrins regalen la mona als fillols, segons Mercats de Barcelona. És festiu a tot Catalunya excepte a l'Aran, i les escoles encara són de vacances.` },

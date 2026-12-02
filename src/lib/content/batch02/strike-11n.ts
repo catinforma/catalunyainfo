@@ -31,7 +31,7 @@ import {
 import { strike11nCityLinks } from "./strike-11n-city-paths";
 import { sourcesCheckedLine } from "./strike-citable";
 import { STRIKES, STRIKE_URLS, checkedOn, isUpcoming } from "./strikes";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Vaga general 11 de novembre": a page of its own for the 11 November 2026
@@ -758,8 +758,8 @@ const COPY: Record<Locale, Copy> = {
       const s = schoolSpan("ca");
       return [
         c.phase === "past"
-          ? `**Sí, va ser dia lectiu.** El curs 2026-2027 va del ${s.start} al ${s.end} i les vacances de Nadal comencen el ${s.christmas}, segons l'${link(U.schoolOrder, "Ordre EDF/66/2026")}, i l'11 de novembre no era cap dels festius de tot Catalunya. Una vaga no canvia el calendari escolar: les escoles van obrir, amb el personal mínim que fixava l'ordre de serveis mínims, i cada escola deia a les famílies què podia garantir aquell dia. El calendari complet: ${link(`/ca/${TOOL_PATHS.school.ca}/`, "calendari escolar 2026-2027")}.`
-          : `**Sí, és dia lectiu.** El curs 2026-2027 va del ${s.start} al ${s.end} i les vacances de Nadal comencen el ${s.christmas}, segons l'${link(U.schoolOrder, "Ordre EDF/66/2026")}, i l'11 de novembre no és cap dels festius de tot Catalunya. Una vaga no canvia el calendari escolar: les escoles obren, amb el personal mínim que fixi l'ordre de serveis mínims, i és cada escola qui diu a les famílies què pot garantir aquell dia. Compta també els dies de lliure disposició de la teva escola i la festa local, si n'hi ha: ${link(`/ca/${TOOL_PATHS.school.ca}/`, "calendari escolar 2026-2027")}.`,
+          ? `**Sí, va ser dia lectiu.** El curs 2026-2027 va ${caDel(s.start)} ${caAl(s.end)} i les vacances de Nadal comencen el ${s.christmas}, segons l'${link(U.schoolOrder, "Ordre EDF/66/2026")}, i l'11 de novembre no era cap dels festius de tot Catalunya. Una vaga no canvia el calendari escolar: les escoles van obrir, amb el personal mínim que fixava l'ordre de serveis mínims, i cada escola deia a les famílies què podia garantir aquell dia. El calendari complet: ${link(`/ca/${TOOL_PATHS.school.ca}/`, "calendari escolar 2026-2027")}.`
+          : `**Sí, és dia lectiu.** El curs 2026-2027 va ${caDel(s.start)} ${caAl(s.end)} i les vacances de Nadal comencen el ${s.christmas}, segons l'${link(U.schoolOrder, "Ordre EDF/66/2026")}, i l'11 de novembre no és cap dels festius de tot Catalunya. Una vaga no canvia el calendari escolar: les escoles obren, amb el personal mínim que fixi l'ordre de serveis mínims, i és cada escola qui diu a les famílies què pot garantir aquell dia. Compta també els dies de lliure disposició de la teva escola i la festa local, si n'hi ha: ${link(`/ca/${TOOL_PATHS.school.ca}/`, "calendari escolar 2026-2027")}.`,
         `**Qui fa vaga a l'educació:** el sindicat docent USTEC·STEs ha ratificat la vaga general i diu: «Cridem tot el personal educatiu a fer vaga». ${c.phase === "past" ? "" : "Per tant, alguns docents i altres treballadors de l'escola poden no ser-hi."}`.trim(),
         ...educationLine(c),
         slot(c.slots, "schools").status === "published" && slot(c.slots, "schools").text

@@ -16,7 +16,7 @@ import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 import { getMessages } from "@/lib/i18n";
 import { calcPath } from "@/lib/programmatic/calculators/paths";
 import { hubCrumb } from "@/lib/programmatic/calculators/hub";
-import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caDel, caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { CALC_COPY, bandDays, money, monthYear, ofMonthYear, payerText, percent, sickLeaveEditions, sickLeavePath, type SlLocale } from "@/lib/programmatic/sick-leave/copy";
 import { DEFAULT_INPUT, calculateSickLeave, referenceMonth, type Band, type Contingency, type SickLeaveResult, type SpecialKind } from "@/lib/programmatic/sick-leave/engine";
 import { DAYS, MAX_BASE_2026, OFFICIAL_LINKS, PCT, QUOTE, RDL31_CHECKED, RDL31_CONVALIDATED, REFORM_FROM, RULES_AS_OF, SOURCES } from "@/lib/programmatic/sick-leave/rules";
@@ -191,7 +191,7 @@ export function SickLeaveRoute({ locale }: { locale: SlLocale }) {
         "Totes les situacions especials es cobren des de l'endemà de la baixa, i el dia de la baixa l'empresa paga el salari íntegre. Fins ara, la menstruació incapacitant i la donació es cobraven des del mateix dia de la baixa.",
       ],
       transitional: "Per a les situacions especials, la norma diu expressament que s'aplica a les baixes que comencen després:",
-      status: `La Diputació Permanent del Congrés va convalidar el Reial decret llei 31/2026 el ${convalidated} (BOE del ${convalidationBoe}). Els canvis de la incapacitat temporal s'apliquen des de l'${reform}, com fixa la seva disposició final quarta.`,
+      status: `La Diputació Permanent del Congrés va convalidar el Reial decret llei 31/2026 el ${convalidated} (BOE ${caDel(convalidationBoe)}). Els canvis de la incapacitat temporal s'apliquen des de l'${reform}, com fixa la seva disposició final quarta.`,
     },
     en: {
       intro: `Royal Decree-law 31/2026 of 20 October (BOE, 21 October) changes sick leave (incapacidad temporal) from ${reform}. The percentages, the employer's days and the maximum length do not change. This does:`,

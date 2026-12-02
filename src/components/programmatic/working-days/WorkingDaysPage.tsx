@@ -20,7 +20,7 @@ import { hubCrumb } from "@/lib/programmatic/calculators/hub";
 import { BOE_2026 } from "@/lib/programmatic/holidays/boe-2026";
 import { BOE_2027 } from "@/lib/programmatic/holidays/boe-2027";
 import { SNAPSHOT, councilApprovedTowns, nextYearPublished } from "@/lib/programmatic/holidays/data";
-import { caDayArticle, caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caAl, caDayArticle, caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { GUIDES } from "@/lib/programmatic/holidays/links";
 import { leavePath } from "@/lib/programmatic/leave-2027/copy";
 import { CITIES } from "@/lib/programmatic/spain-2027/cities";
@@ -179,7 +179,7 @@ export function WorkingDaysRoute({ locale }: { locale: WdLocale }) {
       `Quinze dies hàbils notificats el mateix ${d(ex.notified)}: acaben el ${long(f.fifteen.last)} a ${f.placeLabel} i el ${long(f.fifteenOther.last)} a ${f.other.label}. Si fossin quinze dies naturals, el termini acabaria el ${long(f.fifteenCalendar.last)}.`,
       `Trenta dies hàbils notificats el mateix ${d(ex.notified)}: acaben el ${long(f.thirty.last)} a ${f.placeLabel} i el ${long(f.thirtyOther.last)} a ${f.other.label}.`,
       `Dies hàbils entre el ${d(SPAN_FROM)} i el ${d(SPAN_TO)}, tots dos inclosos, amb regles administratives: ${f.span.place.working} a ${f.placeLabel} (no compten ${holidayList(f.span.place.skipped)}) i ${f.span.other.working} a ${f.other.label} (no compten ${holidayList(f.span.other.skipped)}).`,
-      `Un mes des del 31 de gener de 2026: no hi ha 31 de febrer, així que acaba l'últim dia del mes, el ${d(f.months.nominal)}. És dissabte, inhàbil, i el termini passa al ${long(f.months.last)}.`,
+      `Un mes des del 31 de gener de 2026: no hi ha 31 de febrer, així que acaba l'últim dia del mes, el ${d(f.months.nominal)}. És dissabte, inhàbil, i el termini passa ${caAl(long(f.months.last))}.`,
       `Cinc dies hàbils notificats el ${d("2026-12-22")} a ${f.placeLabel}: si el termini és administratiu, acaba el ${long(f.christmasAdmin.last)}; si és judicial, del 24 de desembre al 6 de gener no compta res i acaba el ${long(f.christmasJudicial.last)}.`,
     ],
     en: [

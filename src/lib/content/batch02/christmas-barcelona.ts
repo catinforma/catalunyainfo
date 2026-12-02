@@ -45,7 +45,7 @@ import {
   type B2Article,
   type B2Source,
 } from "./shared";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Christmas in Barcelona 2026: the hub over the lights, the nativity scene,
@@ -463,7 +463,7 @@ function switchOnSection(locale: Locale, facts: Announcements): string {
     }[locale];
   }
   return {
-    ca: `Encara no. L'Ajuntament fixa la data i l'anuncia a la seva sala de premsa: el ${dateYear(p24.announced, "ca")} va anunciar l'encesa del ${dateYear(p24.switchOn, "ca")}, i el ${dateYear(p25.announced, "ca")}, la del ${dayDate(p25.switchOn, "ca")}, amb un espectacle al passeig de Gràcia. A ${dateYear(ANNOUNCEMENTS_CHECKED, "ca")} no ha publicat cap data per a enguany. Aquestes van ser les tres últimes enceses:`,
+    ca: `Encara no. L'Ajuntament fixa la data i l'anuncia a la seva sala de premsa: el ${dateYear(p24.announced, "ca")} va anunciar l'encesa ${caDel(dateYear(p24.switchOn, "ca"))}, i el ${dateYear(p25.announced, "ca")}, la ${caDel(dayDate(p25.switchOn, "ca"))}, amb un espectacle al passeig de Gràcia. A ${dateYear(ANNOUNCEMENTS_CHECKED, "ca")} no ha publicat cap data per a enguany. Aquestes van ser les tres últimes enceses:`,
     es: `Todavía no. El Ayuntamiento fija la fecha y la anuncia en su sala de prensa: el ${dateYear(p24.announced, "es")} anunció el encendido del ${dateYear(p24.switchOn, "es")}, y el ${dateYear(p25.announced, "es")}, el del ${dayDate(p25.switchOn, "es")}, con un espectáculo en el paseo de Gràcia. A ${dateYear(ANNOUNCEMENTS_CHECKED, "es")} no ha publicado ninguna fecha para este año. Estos fueron los tres últimos encendidos:`,
     en: `Not yet. The City Council sets the date and announces it in its press room: on ${dateYear(p24.announced, "en")} it announced a switch-on on ${dateYear(p24.switchOn, "en")}, and on ${dateYear(p25.announced, "en")} one on ${dayDate(p25.switchOn, "en")}, with a show on Passeig de Gràcia. As of ${dateYear(ANNOUNCEMENTS_CHECKED, "en")} it has published no date for this year. These were the last three switch-ons:`,
   }[locale];
@@ -552,7 +552,7 @@ function switchOnAnswer(locale: Locale, facts: Announcements): string {
   const a = facts.lightsSwitchOn;
   if (a) {
     return {
-      ca: `L'Ajuntament ha anunciat l'encesa per al ${dayDate(a.date, "ca")}${a.time ? ` a les ${a.time}` : ""}. ${a.until ? `Els llums estaran encesos fins al ${dateYear(a.until, "ca")}.` : "Els llums s'hi queden durant les festes; l'any passat, fins al 6 de gener."}`,
+      ca: `L'Ajuntament ha anunciat l'encesa per ${caAl(dayDate(a.date, "ca"))}${a.time ? ` a les ${a.time}` : ""}. ${a.until ? `Els llums estaran encesos fins ${caAl(dateYear(a.until, "ca"))}.` : "Els llums s'hi queden durant les festes; l'any passat, fins al 6 de gener."}`,
       es: `El Ayuntamiento ha anunciado el encendido para el ${dayDate(a.date, "es")}${a.time ? ` a las ${a.time}` : ""}. ${a.until ? `Las luces estarán encendidas hasta el ${dateYear(a.until, "es")}.` : "Las luces se quedan durante las fiestas; el año pasado, hasta el 6 de enero."}`,
       en: `The City Council has announced the switch-on for ${dayDate(a.date, "en")}${a.time ? ` at ${a.time}` : ""}. ${a.until ? `The lights stay on until ${dateYear(a.until, "en")}.` : "The lights stay up over the holidays; last year, until 6 January."}`,
     }[locale];
@@ -640,7 +640,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
       ...h2("Quan és l'encesa dels llums de Nadal de Barcelona 2026?", switchOnSection("ca", facts)),
       historyTable("ca"),
       ...paras(
-        `El 2025 els llums van estar encesos fins al ${dateYear(PAST.lights2025.until, "ca")}, ${lightingHours2025("ca")}.`,
+        `El 2025 els llums van estar encesos fins ${caAl(dateYear(PAST.lights2025.until, "ca"))}, ${lightingHours2025("ca")}.`,
         lightsPageSentence("ca"),
       ),
       ...christmasCalendar("ca", "barcelona", BCN_CALENDAR_FAIRS, facts.lightsSwitchOn),
@@ -662,7 +662,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
         "El pessebre tradicional de la ciutat ara és a dins: el 2024 i el 2025 l'Associació de Pessebristes de Barcelona el va muntar a l'Ajuntament, a les cotxeres (el pati de Carruatges) que donen a la plaça de Sant Jaume, després de diverses edicions al Museu Frederic Marès. El del 2025 recreava paisatges de muntanya catalans.",
         pessebreSentence("ca", facts),
         santJaumeSentence("ca", facts),
-        `Si t'agraden els pessebres, el Monestir de Pedralbes hi va exposar diorames del Naixement i dels Reis fins al ${dateYear(PAST.pedralbes2025Until, "ca")}.`,
+        `Si t'agraden els pessebres, el Monestir de Pedralbes hi va exposar diorames del Naixement i dels Reis fins ${caAl(dateYear(PAST.pedralbes2025Until, "ca"))}.`,
       ),
       ...h2(
         "Mercats de Nadal: Fira de Santa Llúcia i Sagrada Família",

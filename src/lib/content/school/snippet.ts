@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { addDays, holidayOn, isCovered, longDate, weekdayIndex } from "@/lib/content/holidays/calendar";
 
 import { SCHOOL_YEARS, schoolStatusOn, type SchoolYear } from "./calendar";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * The school calendar's answers that change with the date: what kind of day
@@ -283,7 +283,7 @@ export function liveSchoolTitle(locale: Locale, today: string): string {
     if (locale === "ca" && searched.length <= SCHOOL_TITLE_MAX) return searched;
     tails = L(
       locale,
-      [`Nadal del ${dm(c0)} al ${dm(c1)}`, `Nadal ${dm(c0)}-${dm(c1)}`],
+      [`Nadal ${caDel(dm(c0))} ${caAl(dm(c1))}`, `Nadal ${dm(c0)}-${dm(c1)}`],
       [`Navidad del ${dm(c0)} al ${dm(c1)}`, `Navidad ${dm(c0)}-${dm(c1)}`],
       [`Christmas ${enShort(c0)}–${enShort(c1)}`, `Christmas ${dm(c0)}–${dm(c1)}`],
     );
@@ -317,7 +317,7 @@ export function liveSchoolDescription(locale: Locale, today: string): string {
   // "del 20 al 29 de març" when both days are in one month, "del 22 de desembre al 7 de gener" otherwise.
   const span = (from: string, to: string) => {
     const a = from.slice(5, 7) === to.slice(5, 7) ? String(Number(from.slice(8, 10))) : dayMonth(from, locale);
-    return L(locale, `del ${a} al ${dayMonth(to, locale)}`, `del ${a} al ${dayMonth(to, locale)}`, `${a} to ${dayMonth(to, locale)}`);
+    return L(locale, `${caDel(a)} ${caAl(dayMonth(to, locale))}`, `del ${a} al ${dayMonth(to, locale)}`, `${a} to ${dayMonth(to, locale)}`);
   };
   const christmas = L(locale, `Nadal: ${span(c0, c1)}.`, `Navidad: ${span(c0, c1)}.`, `Christmas: ${span(c0, c1)}.`);
   const easter = L(locale, `Setmana Santa: ${span(e0, e1)}.`, `Semana Santa: ${span(e0, e1)}.`, `Easter: ${span(e0, e1)}.`);
@@ -329,8 +329,8 @@ export function liveSchoolDescription(locale: Locale, today: string): string {
     const back = weekdayDay(nextSchoolDay(status.until), locale);
     parts.push(
       status.kind === "christmas"
-        ? L(locale, `Vacances de Nadal fins al ${dayMonth(c1, locale)}: es torna a classe el ${back}.`, `Vacaciones de Navidad hasta el ${dayMonth(c1, locale)}: se vuelve a clase el ${back}.`, `Christmas holidays until ${dayMonth(c1, locale)}: classes restart on ${back}.`)
-        : L(locale, `Vacances de Setmana Santa fins al ${dayMonth(e1, locale)}: es torna a classe el ${back}.`, `Vacaciones de Semana Santa hasta el ${dayMonth(e1, locale)}: se vuelve a clase el ${back}.`, `Easter holidays until ${dayMonth(e1, locale)}: classes restart on ${back}.`),
+        ? L(locale, `Vacances de Nadal fins ${caAl(dayMonth(c1, locale))}: es torna a classe el ${back}.`, `Vacaciones de Navidad hasta el ${dayMonth(c1, locale)}: se vuelve a clase el ${back}.`, `Christmas holidays until ${dayMonth(c1, locale)}: classes restart on ${back}.`)
+        : L(locale, `Vacances de Setmana Santa fins ${caAl(dayMonth(e1, locale))}: es torna a classe el ${back}.`, `Vacaciones de Semana Santa hasta el ${dayMonth(e1, locale)}: se vuelve a clase el ${back}.`, `Easter holidays until ${dayMonth(e1, locale)}: classes restart on ${back}.`),
     );
     parts.push(status.kind === "christmas" ? easter : end);
   } else if (status.kind === "summer" || today < year.start) {

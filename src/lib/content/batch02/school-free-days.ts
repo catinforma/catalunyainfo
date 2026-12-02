@@ -38,7 +38,7 @@ import {
   type B2Key,
   type B2Source,
 } from "./shared";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl, capitalize } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Dies de lliure disposició 2026-2027": is there school on Monday 7
@@ -252,7 +252,7 @@ function keyFactsBlock(locale: Locale, towns: readonly FreeDaysTown[], pending: 
   const { free } = monday7Groups(towns);
   const n = towns.length;
   const christmas = {
-    ca: `Del ${shortDate(COURSE.christmas[0], "ca")} de ${COURSE.christmas[0].slice(0, 4)} al ${shortDate(COURSE.christmas[1], "ca")} de ${COURSE.christmas[1].slice(0, 4)}`,
+    ca: `${capitalize(caDel(shortDate(COURSE.christmas[0], "ca")))} de ${COURSE.christmas[0].slice(0, 4)} ${caAl(shortDate(COURSE.christmas[1], "ca"))} de ${COURSE.christmas[1].slice(0, 4)}`,
     es: `Del ${shortDate(COURSE.christmas[0], "es")} de ${COURSE.christmas[0].slice(0, 4)} al ${shortDate(COURSE.christmas[1], "es")} de ${COURSE.christmas[1].slice(0, 4)}`,
     en: `${shortDate(COURSE.christmas[0], "en")} ${COURSE.christmas[0].slice(0, 4)} to ${shortDate(COURSE.christmas[1], "en")} ${COURSE.christmas[1].slice(0, 4)}`,
   }[locale];
@@ -491,7 +491,7 @@ function faqItems(locale: Locale, towns: readonly FreeDaysTown[]): { question: s
       { question: "Hi ha escola el 7 de desembre de 2026?", answer: `Depèn del municipi i de l'escola. No és festiu a tot Catalunya, però ${inTowns(free.length, n, "ca")} que han publicat els dies de lliure disposició, com ${someNames(free, 3, "ca")}, és un dels seus dies de lliure disposició.${localAnswer}${schoolAnswer}` },
       ...(bcn ? [{ question: "Hi ha escola el 7 de desembre a Barcelona?", answer: `No, si l'escola segueix la proposta del Consell d'Educació Municipal de Barcelona, que hi posa un dia de lliure disposició. Els quatre dies que proposa per al curs 2026-2027 són ${joinNames(bcnDays, "ca")}. Cada escola decideix.` }] : []),
       { question: "I el 8 de desembre?", answer: "No hi ha classe: el dimarts 8 de desembre (la Immaculada) és festiu a tot Catalunya." },
-      { question: "Hi ha algun dia de lliure disposició per Nadal?", answer: `Dins de les vacances, no: van del ${freeDay(xmasFrom, "ca")} al ${freeDay(xmasTo, "ca")}, i l'Ordre EDF/66/2026 no hi deixa posar dies de lliure disposició. ${xmas} L'últim dia abans de Nadal l'escola pot fer jornada continuada; ho decideix i ho comunica cada escola.` },
+      { question: "Hi ha algun dia de lliure disposició per Nadal?", answer: `Dins de les vacances, no: van ${caDel(freeDay(xmasFrom, "ca"))} ${caAl(freeDay(xmasTo, "ca"))}, i l'Ordre EDF/66/2026 no hi deixa posar dies de lliure disposició. ${xmas} L'últim dia abans de Nadal l'escola pot fer jornada continuada; ho decideix i ho comunica cada escola.` },
       { question: "Quants dies de lliure disposició hi ha el curs 2026-2027?", answer: "Quatre, repartits entre els tres trimestres, que no poden coincidir amb el primer ni l'últim dia de curs ni amb les vacances de Nadal o Setmana Santa (Ordre EDF/66/2026). Si una festa local cau en un dia sense classe, l'escola la pot afegir." },
       { question: "Qui decideix els dies de lliure disposició?", answer: "Cada escola, a la seva programació general. El consell escolar municipal proposa els dies que convindria que fessin totes les escoles del municipi, però cada escola pot triar-ne d'altres." },
     ],

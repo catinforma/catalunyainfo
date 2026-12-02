@@ -30,7 +30,7 @@ import {
 import { sourcesCheckedLine } from "./strike-citable";
 import { STRIKE_TOMORROW_ANCHOR, STRIKE_TOMORROW_ID } from "./strike-tomorrow-link";
 import { strikeNewsItem } from "./strike-news";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "Vaga avui a Catalunya: què funciona" — one evergreen URL per language, one
@@ -1652,7 +1652,7 @@ function strikeRef(strike: Strike, locale: Locale): string {
   if (strike.indefinite) return { ca: `de la ${strike.title.ca}`, es: `de la ${strike.title.es}`, en: `for the ${strike.title.en}` }[locale];
   // 27 Nov 2026: a run of days already reads "des del ... fins al ..." (strikeDays): no second "del" / "on" before it.
   if (days.startsWith(FROM[locale])) return days;
-  return { ca: `del ${days}`, es: `del ${days}`, en: `on ${days}` }[locale];
+  return { ca: caDel(days), es: `del ${days}`, en: `on ${days}` }[locale];
 }
 
 /** "el dimarts 10 ..." / "durant la vaga indefinida ...": after "Què cal fer". */
@@ -1961,7 +1961,7 @@ const COPY: Record<Locale, Copy> = {
     faqToday: (items, date) => `Aquesta pàgina es va actualitzar el ${date}. Les vagues anunciades que afecten Catalunya, en curs i properes, són: ${items}.`,
     faqTodayNone: (date) => `Aquesta pàgina es va actualitzar el ${date} i en aquell moment no hi havia cap vaga anunciada que afectés Catalunya a les fonts oficials que seguim.`,
     faqMsQ: (when) => `Quins serveis mínims hi ha ${when}?`,
-    daysHeading: (from, to) => `Dia a dia: hi ha vaga del ${from} al ${to}?`,
+    daysHeading: (from, to) => `Dia a dia: hi ha vaga ${caDel(from)} ${caAl(to)}?`,
     daysIntro: (checked) => `El que consta a les fonts oficials revisades ${caEl(checked)}, dia per dia. Si canvia res, ho actualitzem aquí.`,
     dayToday: (day) => `Avui, ${day}`,
     dayTomorrow: (day) => `Demà, ${day}`,
@@ -2198,7 +2198,7 @@ function heading(level: 2 | 3, text: string, id?: string): Block {
 function strikeName(strike: Strike, locale: Locale): string {
   if (strike.indefinite) return strike.title[locale];
   const days = strikeDays(strike, locale);
-  return { ca: `vaga del ${days}`, es: `huelga del ${days}`, en: `strike on ${days}` }[locale];
+  return { ca: `vaga ${caDel(days)}`, es: `huelga del ${days}`, en: `strike on ${days}` }[locale];
 }
 
 /** The services whose strike a traveller calls "a transport strike". */

@@ -1,7 +1,7 @@
 import { bareDay, euros, num, pct, percentText, rangeText, monthText, type PensionLocale } from "./copy";
 import { revaluePension, type PensionInput, type RateStatus } from "./engine";
 import { HOWTO_LGSS_UPDATED, HOWTO_READ, WINDOW_FROM, WINDOW_TO } from "./rules";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "How is the pension increase calculated?": the three steps of LGSS art. 58
@@ -53,7 +53,7 @@ export function pensionHowTo(locale: PensionLocale, status: RateStatus): Pension
     const o = status.official;
     step2 = L(locale, {
       es: `La subida oficial es del ${p}, la que fija ${o.norm} (BOE del ${bareDay(o.published, "es")}).`,
-      ca: `La pujada oficial és del ${p}, la que fixa ${o.norm} (BOE del ${bareDay(o.published, "ca")}).`,
+      ca: `La pujada oficial és del ${p}, la que fixa ${o.norm} (BOE ${caDel(bareDay(o.published, "ca"))}).`,
       en: `The official increase is ${p}, the one ${o.norm} sets (BOE of ${bareDay(o.published, "en")}).`,
     });
   } else if (status.kind === "provisional") {
@@ -102,7 +102,7 @@ export function pensionHowTo(locale: PensionLocale, status: RateStatus): Pension
     example,
     source: L(locale, {
       es: `Fuente: art. 58 de la Ley General de la Seguridad Social, texto consolidado del BOE (actualización del ${bareDay(HOWTO_LGSS_UPDATED, "es")}), leído el ${bareDay(HOWTO_READ, "es")}; el decimal, del preámbulo del Real Decreto-ley 3/2026 (BOE-A-2026-2548, leído el mismo día); las tasas, del INE. Tu importe lo fija la Seguridad Social en tu carta de revalorización.`,
-      ca: `Font: art. 58 de la Llei general de la Seguretat Social, text consolidat del BOE (actualització del ${bareDay(HOWTO_LGSS_UPDATED, "ca")}), llegit ${caEl(bareDay(HOWTO_READ, "ca"))}; el decimal, del preàmbul del Reial decret llei 3/2026 (BOE-A-2026-2548, llegit el mateix dia); les taxes, de l'INE. El teu import el fixa la Seguretat Social a la teva carta de revaloració.`,
+      ca: `Font: art. 58 de la Llei general de la Seguretat Social, text consolidat del BOE (actualització ${caDel(bareDay(HOWTO_LGSS_UPDATED, "ca"))}), llegit ${caEl(bareDay(HOWTO_READ, "ca"))}; el decimal, del preàmbul del Reial decret llei 3/2026 (BOE-A-2026-2548, llegit el mateix dia); les taxes, de l'INE. El teu import el fixa la Seguretat Social a la teva carta de revaloració.`,
       en: `Source: art. 58 of the General Social Security Act, consolidated text on the BOE (updated ${bareDay(HOWTO_LGSS_UPDATED, "en")}), read on ${bareDay(HOWTO_READ, "en")}; the decimal, from the preamble of Royal Decree-law 3/2026 (BOE-A-2026-2548, read the same day); the rates, from the INE. Social Security sets your amount in your revaluation letter.`,
     }),
   };

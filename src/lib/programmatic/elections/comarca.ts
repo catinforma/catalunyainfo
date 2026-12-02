@@ -21,7 +21,7 @@ import { comarcaPath, type ComarcaLocale } from "./paths";
 import { councilSystem, electedCount, leadingLists, pooledTurnout, turnout, type CouncilSystem } from "./results";
 import { SNAPSHOT } from "./snapshot";
 import type { ElectionsSnapshot } from "./types";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 export interface ComarcaRow {
   href: string;
@@ -122,7 +122,7 @@ export function buildComarcaPage(g: ComarcaGroup, locale: ComarcaLocale, snapsho
     return {
       locale,
       h1: comarcaH1(locale, g),
-      lead: `Els resultats de les eleccions municipals del ${municipalDate} ${towns.length === 1 ? "al municipi" : `als ${towns.length} municipis`} ${de}: per a cadascun, la llista que va obtenir més regidors, quants en va obtenir i la participació. Cada municipi té la seva pàgina amb els vots de totes les llistes, les generals del 2023 i el Parlament del 2024.`,
+      lead: `Els resultats de les eleccions municipals ${caDel(municipalDate)} ${towns.length === 1 ? "al municipi" : `als ${towns.length} municipis`} ${de}: per a cadascun, la llista que va obtenir més regidors, quants en va obtenir i la participació. Cada municipi té la seva pàgina amb els vots de totes les llistes, les generals del 2023 i el Parlament del 2024.`,
       dataDate,
       readLine: `Dades llegides ${caEl(longDate(dataDate, "ca"))}`,
       facts: [

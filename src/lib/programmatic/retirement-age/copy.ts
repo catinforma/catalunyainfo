@@ -1,5 +1,5 @@
 import { calcPath } from "@/lib/programmatic/calculators/paths";
-import { dayMonthYear, type DateLocale } from "@/lib/programmatic/holidays/format";
+import { caDel, type DateLocale, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { elDay, num } from "@/lib/programmatic/rent-update/copy";
 
 import type { InvalidReason, RetirementType } from "./engine";
@@ -214,7 +214,7 @@ export const CALC_COPY: Record<RaLocale, CalcCopy> = {
     delayHint: "Després de l'edat ordinària: 12 = un any.",
     ordinary: "Edat ordinària (sense retallada)",
     ordinaryAt: (age) => `als ${age}`,
-    reached: (date) => `Ja l'has assolit: des del ${date} et pots jubilar sense retallada.`,
+    reached: (date) => `Ja l'has assolit: des ${caDel(date)} et pots jubilar sense retallada.`,
     via65: (period, date) => `Et jubiles als 65 perquè arribes a ${period} cotitzats (el ${date}).`,
     viaFull: (age, year) => `Et toca l'edat completa del ${year}: ${age}.`,
     rule65Yes: (have, need) => `Regla dels 65: sí. Als 65 portaràs ${have} i se'n demanen ${need}.`,

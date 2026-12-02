@@ -6,7 +6,7 @@
  */
 
 import type { Locale } from "@/lib/i18n/config";
-import { caEl, dayMonth, dayMonthYear, weekdayName } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl, dayMonth, dayMonthYear, weekdayName } from "@/lib/programmatic/holidays/format";
 
 import { officialUrl } from "./official";
 import { linePath } from "./paths";
@@ -75,9 +75,7 @@ export function runText([a, b]: DateRun, locale: Locale, bare = false): string {
   const first = sameMonth ? String(dayNum(a)) : dayMonth(a, locale);
   if (locale === "en") return `${bare ? "" : "from "}${first} to ${dayMonth(b, locale)}`;
   if (locale === "ca") {
-    const from = dayNum(a) === 1 || dayNum(a) === 11 ? `de l'${first}` : `del ${first}`;
-    const to = dayNum(b) === 1 || dayNum(b) === 11 ? `a l'${dayMonth(b, locale)}` : `al ${dayMonth(b, locale)}`;
-    return `${from} ${to}`;
+    return `${caDel(first)} ${caAl(dayMonth(b, locale))}`;
   }
   return `del ${first} al ${dayMonth(b, locale)}`;
 }
@@ -91,13 +89,13 @@ function runsText(runs: DateRun[], locale: Locale, bare = false): string {
 
 /** "fins al 19 de desembre", "fins a l'1 de gener"; "hasta el 19 de diciembre"; "until 19 December". */
 function until(iso: string, locale: Locale): string {
-  if (locale === "ca") return dayNum(iso) === 1 || dayNum(iso) === 11 ? `fins a l'${dayMonth(iso, locale)}` : `fins al ${dayMonth(iso, locale)}`;
+  if (locale === "ca") return `fins ${caAl(dayMonth(iso, locale))}`;
   return locale === "es" ? `hasta el ${dayMonth(iso, locale)}` : `until ${dayMonth(iso, locale)}`;
 }
 
 /** "del 8 de desembre", "de l'1 de gener"; "del 8 de diciembre"; "8 December". */
 function ofDay(iso: string, locale: Locale): string {
-  if (locale === "ca") return dayNum(iso) === 1 || dayNum(iso) === 11 ? `de l'${dayMonth(iso, locale)}` : `del ${dayMonth(iso, locale)}`;
+  if (locale === "ca") return caDel(dayMonth(iso, locale));
   return locale === "es" ? `del ${dayMonth(iso, locale)}` : dayMonth(iso, locale);
 }
 
@@ -256,7 +254,7 @@ function directionView(t: LineTimetable, d: DirectionTimetable, cols: Column[], 
     const legs = d.journeys.legs.map((leg) => `${leg.name}, ${duration(leg.minutes)}`).join("; ");
     view.journeys =
       locale === "ca"
-        ? `**Temps de viatge des de ${d.journeys.from}** (mediana dels trens del ${day}): ${legs}.`
+        ? `**Temps de viatge des de ${d.journeys.from}** (mediana dels trens ${caDel(day)}): ${legs}.`
         : locale === "es"
           ? `**Tiempo de viaje desde ${d.journeys.from}** (mediana de los trenes del ${day}): ${legs}.`
           : `**Journey time from ${d.journeys.from}** (median of the trains on ${day}): ${legs}.`;
@@ -323,7 +321,7 @@ function notes(line: SnapshotLine, t: LineTimetable, locale: Locale): string[] {
       const shown = weekdayDate(summary.date, locale);
       out.push(
         locale === "ca"
-          ? `**${plural}:** el fitxer de Renfe no porta cap tren de ${name} ${runsText(runs, locale)}; la columna és la del ${shown}.`
+          ? `**${plural}:** el fitxer de Renfe no porta cap tren de ${name} ${runsText(runs, locale)}; la columna és la ${caDel(shown)}.`
           : locale === "es"
             ? `**${plural}:** el fichero de Renfe no trae ningún tren de ${name} ${runsText(runs, locale)}; la columna es la del ${shown}.`
             : `**${plural}:** Renfe's file has no ${line.name} train ${runsText(runs, locale)}; the column is ${shown}.`,
@@ -468,7 +466,7 @@ export function timetableFaq(line: SnapshotLine, locale: Locale, today: string):
   const Name = cap(name);
   const source = (type: DayType) => {
     const date = dayMonthYear(t.days[type]!.date, locale);
-    return locale === "ca" ? `horari de Renfe del ${date}` : locale === "es" ? `horario de Renfe del ${date}` : `Renfe timetable for ${date}`;
+    return locale === "ca" ? `horari de Renfe ${caDel(date)}` : locale === "es" ? `horario de Renfe del ${date}` : `Renfe timetable for ${date}`;
   };
   const out: { question: string; answer: string }[] = [];
 

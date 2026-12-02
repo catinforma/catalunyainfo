@@ -1,6 +1,6 @@
 import type { Plan } from "@/lib/content/holidays/bridges";
 import { REGIONS, type BoeCode, type Region } from "@/lib/programmatic/holidays/boe-2027";
-import { caEl, dayMonth, dayMonthYear, MONTHS, weekdayName } from "@/lib/programmatic/holidays/format";
+import { caDel, caEl, dayMonth, dayMonthYear, MONTHS, weekdayName } from "@/lib/programmatic/holidays/format";
 import { caA, joinList } from "@/lib/programmatic/holidays/names";
 
 import {
@@ -170,7 +170,7 @@ export function dayNameIntl(d: Pick<CommunityDay, "name" | "replaces">, locale: 
   if (!d.replaces) return name;
   return tr(
     locale,
-    `${name} (trasllat del ${weekdayDateIntl(d.replaces, locale)}, l'Assumpció)`,
+    `${name} (trasllat ${caDel(weekdayDateIntl(d.replaces, locale))}, l'Assumpció)`,
     `${name} (in lieu of ${weekdayDateIntl(d.replaces, locale)}, the Assumption)`,
   );
 }
@@ -458,7 +458,7 @@ export function hubLeadIntl(locale: Edition): string {
 
 /** The BOE resolution with its id and date; the title stays in Spanish, as published. */
 export function boeLineIntl(locale: Edition): string {
-  return tr(locale, `${BOE_REF.title} (${BOE_REF.id}, BOE del ${dayMonthYear(BOE_REF.date, "ca")})`, `${BOE_REF.title} (${BOE_REF.id}, BOE of ${dayMonthYear(BOE_REF.date, "en")})`);
+  return tr(locale, `${BOE_REF.title} (${BOE_REF.id}, BOE ${caDel(dayMonthYear(BOE_REF.date, "ca"))})`, `${BOE_REF.title} (${BOE_REF.id}, BOE of ${dayMonthYear(BOE_REF.date, "en")})`);
 }
 
 /** "Gener" … "Desembre"; "January" … "December". */
