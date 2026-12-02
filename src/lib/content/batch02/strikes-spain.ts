@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { dateYear, dayDate, range, span } from "./festive";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
 
-import { B2_PATHS, B2_TITLES, PAST_STRIKES_ID, RELATED_HEADING, b2href, b2link, callout, faq, isMergedB2, lead, list, paras, table, verifiedLine, type B2Article, type B2Key, type B2Source } from "./shared";
+import { B2_PATHS, B2_TITLES, PAST_STRIKES_ID, RELATED_HEADING, b2href, b2link, callout, faq, fold, isMergedB2, lead, list, paras, table, verifiedLine, type B2Article, type B2Key, type B2Source } from "./shared";
 import { CITY_HERO, localizeCity } from "./strike-11n-cities";
 import { CITIES } from "./strike-11n-cities-data";
 import { sourcesCheckedLine } from "./strike-citable";
@@ -926,6 +926,33 @@ export function pastCityRows(locale: Locale): string[][] {
   });
 }
 
+/**
+ * 3 Dec 2026 (lot 33B, docs/SEO_EXPERIMENTS.md): the hub was 47,700 px tall on a phone. The two index tables, the
+ * called-off list, the archive and the law fold into closed <details> under their visible heading and intro
+ * (blocks.ts `foldStart`); every word stays in the HTML, and the index line's row links open their fold
+ * (components/OpenFoldOnHash.tsx).
+ */
+export const SPAIN_FOLD: Record<Locale, { index: (n: number) => string; not: (n: number) => string; past: (n: number) => string; law: string }> = {
+  ca: {
+    index: (n) => `Taules: ${n === 1 ? "la vaga" : `les ${n} vagues`} per sector i per comunitat`,
+    not: (n) => (n === 1 ? "La vaga ajornada, desconvocada o traslladada" : `Les ${n} vagues ajornades, desconvocades o traslladades`),
+    past: (n) => `${n === 1 ? "La vaga anterior" : `Les ${n} vagues anteriors`} i l'11 de novembre ciutat per ciutat`,
+    law: "La norma: qui fixa els serveis mínims, amb quina antelació s'avisa i on es publiquen",
+  },
+  es: {
+    index: (n) => `Tablas: ${n === 1 ? "la huelga" : `las ${n} huelgas`} por sector y por comunidad`,
+    not: (n) => (n === 1 ? "La huelga aplazada, desconvocada o trasladada" : `Las ${n} huelgas aplazadas, desconvocadas o trasladadas`),
+    past: (n) => `${n === 1 ? "La huelga anterior" : `Las ${n} huelgas anteriores`} y el 11 de noviembre ciudad por ciudad`,
+    law: "La norma: quién fija los servicios mínimos, con qué antelación se avisa y dónde se publican",
+  },
+  en: {
+    index: (n) => `Tables: ${n === 1 ? "the strike" : `the ${n} strikes`} by sector and by region`,
+    not: (n) => (n === 1 ? "The strike postponed, called off or moved" : `The ${n} strikes postponed, called off or moved`),
+    past: (n) => `${n === 1 ? "The past strike" : `The ${n} past strikes`} and 11 November city by city`,
+    law: "The law: who sets minimum services, how much notice is given and where they are published",
+  },
+};
+
 export function pastStrikesBlocks(locale: Locale, asOf: string = STRIKES_SPAIN_AS_OF, strikes: SpainStrike[] = SPAIN_STRIKES, verified?: string): Block[] {
   const p = PAST[locale];
   const rows = pastSpainRows(locale, asOf, strikes, verified);
@@ -933,10 +960,12 @@ export function pastStrikesBlocks(locale: Locale, asOf: string = STRIKES_SPAIN_A
   return [
     heading(2, p.heading, PAST_STRIKES_ID[locale]),
     ...paras(p.intro),
-    table(p.caption, [...p.headers], rows),
-    heading(3, p.citiesHeading),
-    ...paras(p.citiesIntro),
-    table(p.citiesCaption, [...p.citiesHeaders], pastCityRows(locale)),
+    ...fold(SPAIN_FOLD[locale].past(rows.length), [
+      table(p.caption, [...p.headers], rows),
+      heading(3, p.citiesHeading),
+      ...paras(p.citiesIntro),
+      table(p.citiesCaption, [...p.citiesHeaders], pastCityRows(locale)),
+    ]),
   ];
 }
 
@@ -1054,8 +1083,12 @@ export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPA
     const regions = regionRows(indexItems, locale);
     blocks.push(heading(2, c.heading, c.id));
     blocks.push(...paras(c.intro(checked)));
-    blocks.push({ ...table(c.sectorCaption, c.sectorHeaders, indexTableRows(sectors)), rowIds: sectors.map((row) => row.id), tapLinks: true } as Block);
-    blocks.push({ ...table(c.regionCaption, c.regionHeaders, indexTableRows(regions)), rowIds: regions.map((row) => row.id), tapLinks: true } as Block);
+    blocks.push(
+      ...fold(SPAIN_FOLD[locale].index(indexItems.length), [
+        { ...table(c.sectorCaption, c.sectorHeaders, indexTableRows(sectors)), rowIds: sectors.map((row) => row.id), tapLinks: true } as Block,
+        { ...table(c.regionCaption, c.regionHeaders, indexTableRows(regions)), rowIds: regions.map((row) => row.id), tapLinks: true } as Block,
+      ]),
+    );
   }
 
   if (listed.length > 0) {
@@ -1112,7 +1145,7 @@ export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPA
   if (notHappening.length > 0) {
     blocks.push(heading(2, t.notHeading, t.notId));
     blocks.push(...paras(t.notIntro));
-    blocks.push(list(...notHappening.map((item) => `**${item.title[locale]}.** ${text(item.text)}`)));
+    blocks.push(...fold(SPAIN_FOLD[locale].not(notHappening.length), [list(...notHappening.map((item) => `**${item.title[locale]}.** ${text(item.text)}`))]));
   }
 
   /* Past strikes. 28 Nov 2026: the "recent" list (the last eight) became a permanent table with every past strike, one compact
@@ -1121,7 +1154,7 @@ export function buildStrikesSpainBody(locale: Locale, asOf: string = STRIKES_SPA
 
   /* How minimum services are set: the BOE only. */
   blocks.push(heading(2, t.lawHeading, t.lawId));
-  blocks.push(...paras(...t.law));
+  blocks.push(...fold(SPAIN_FOLD[locale].law, paras(...t.law)));
 
   /* FAQ. */
   const rail = listed.filter((strike) => strike.sector === "rail" || strike.sector === "general");

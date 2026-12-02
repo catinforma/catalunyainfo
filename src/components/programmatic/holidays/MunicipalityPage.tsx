@@ -5,6 +5,7 @@ import { renderInline } from "@/lib/content/inline";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { ContinueReading } from "@/components/ContinueReading";
+import { Fold } from "@/components/Fold";
 import { NextStep } from "@/components/NextStep";
 import { PageByline } from "@/components/PageByline";
 import { PlacePhoto } from "@/components/PlacePhoto";
@@ -49,6 +50,7 @@ import { caComarca, joinList } from "@/lib/programmatic/holidays/names";
 import { comarcaPath, datePath, holidayDataDate, hubPath, municipalityPath, type MuniLocale } from "@/lib/programmatic/holidays/paths";
 import { dateQuestion } from "@/lib/programmatic/holidays/copy";
 import type { SnapshotMunicipality } from "@/lib/programmatic/holidays/types";
+import { TOWN_FAQ_OPEN, TOWN_FOLDS } from "@/lib/programmatic/holidays/folds";
 
 import { ChristmasShops } from "./ChristmasShops";
 import { TownShopsLine } from "./TownShopsLine";
@@ -326,46 +328,63 @@ export function MunicipalityPage({ m, locale }: { m: SnapshotMunicipality; local
 
           <h2 id="botigues">{t.shopsTitle}</h2>
           <p>{t.shopsLead}</p>
-          <DateList dates={m.shops} locale={locale} />
-          {t.shopsLocal.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-          <p>
-            {t.shopsNote}{" "}
-            <Link href={GUIDES.shops[locale]}>
-              {locale === "ca" ? `Diumenges i festius d'obertura ${YEAR} a tot Catalunya.` : `Domingos y festivos de apertura ${YEAR} en toda Cataluña.`}
-            </Link>
-          </p>
+          {/* 3 Dec 2026 (lot 33B, lib/programmatic/holidays/folds.ts): the year's list and its rules fold under the lead;
+              the Christmas table below (the season's answer) stays open. */}
+          <Fold summary={TOWN_FOLDS[locale].shops(m.shops.length)}>
+            <DateList dates={m.shops} locale={locale} />
+            {t.shopsLocal.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <p>
+              {t.shopsNote}{" "}
+              <Link href={GUIDES.shops[locale]}>
+                {locale === "ca" ? `Diumenges i festius d'obertura ${YEAR} a tot Catalunya.` : `Domingos y festivos de apertura ${YEAR} en toda Cataluña.`}
+              </Link>
+            </p>
+          </Fold>
           <ChristmasShops m={m} locale={locale} />
 
           <h2 id="que-vol-dir">{t.meaningTitle}</h2>
-          {[t.work, t.school, t.shopsMeaning].map((block) => (
-            <p key={block.title}>
-              <strong>{block.title}.</strong> {block.text}
-              {block === t.school ? (
-                <>
-                  {" "}
-                  <Link href={GUIDES.school[locale]}>{schoolLinkLabel(locale)}</Link>
-                </>
-              ) : null}
-            </p>
-          ))}
-
-          <h2 id="preguntes">{locale === "ca" ? "Preguntes freqüents" : "Preguntas frecuentes"}</h2>
-          {faq.map((item) => (
-            <div key={item.question}>
-              <h3>{item.question}</h3>
-              <p>
-                {item.answer}
-                {item.link ? (
+          <Fold summary={TOWN_FOLDS[locale].meaning}>
+            {[t.work, t.school, t.shopsMeaning].map((block) => (
+              <p key={block.title}>
+                <strong>{block.title}.</strong> {block.text}
+                {block === t.school ? (
                   <>
                     {" "}
-                    <Link href={item.link.href}>{item.link.label}</Link>
+                    <Link href={GUIDES.school[locale]}>{schoolLinkLabel(locale)}</Link>
                   </>
                 ) : null}
               </p>
-            </div>
-          ))}
+            ))}
+          </Fold>
+
+          <h2 id="preguntes">{locale === "ca" ? "Preguntes freqüents" : "Preguntas frecuentes"}</h2>
+          {/* Today and tomorrow stay open; the rest fold (still in the HTML, and in the FAQPage markup, routes.tsx). */}
+          {[faq.slice(0, TOWN_FAQ_OPEN), faq.slice(TOWN_FAQ_OPEN)].map((part, partIndex) => {
+            const items = part.map((item) => (
+              <div key={item.question}>
+                <h3>{item.question}</h3>
+                <p>
+                  {item.answer}
+                  {item.link ? (
+                    <>
+                      {" "}
+                      <Link href={item.link.href}>{item.link.label}</Link>
+                    </>
+                  ) : null}
+                </p>
+              </div>
+            ));
+            if (part.length === 0) return null;
+            return partIndex === 0 ? (
+              <Fragment key="open">{items}</Fragment>
+            ) : (
+              <Fold key="more" summary={TOWN_FOLDS[locale].faqMore(part.length)}>
+                {items}
+              </Fold>
+            );
+          })}
 
           {/* The hub of the town's pages (lib/engagement/town-hub.ts): its Christmas fair, its 29N page, working days. */}
           <TownHub hub={townHub(m.slug, locale, "holidays", todayInCatalonia())} />
@@ -374,17 +393,18 @@ export function MunicipalityPage({ m, locale }: { m: SnapshotMunicipality; local
         </div>
 
         <section className="mt-12" aria-labelledby="ci-hol-siblings">
-          {sameComarca.length > 0 ? (
-            <>
-              <h2 id="ci-hol-siblings">{t.siblingsTitle}</h2>
-              <TownList towns={sameComarca} locale={locale} />
-            </>
-          ) : null}
-          {others.length > 0 ? (
-            <>
-              {sameComarca.length > 0 ? <h3 className="mt-8">{t.othersTitle}</h3> : <h2 id="ci-hol-siblings">{t.othersTitle}</h2>}
-              <TownList towns={others} locale={locale} />
-            </>
+          {sameComarca.length > 0 ? <h2 id="ci-hol-siblings">{t.siblingsTitle}</h2> : others.length > 0 ? <h2 id="ci-hol-siblings">{t.othersTitle}</h2> : null}
+          {/* 3 Dec 2026 (lot 33B): the town lists fold under the heading; every link stays in the HTML. */}
+          {sameComarca.length + others.length > 0 ? (
+            <Fold summary={TOWN_FOLDS[locale].siblings(sameComarca.length + others.length)} className="mt-4">
+              {sameComarca.length > 0 ? <TownList towns={sameComarca} locale={locale} /> : null}
+              {others.length > 0 ? (
+                <>
+                  {sameComarca.length > 0 ? <h3 className="mt-8">{t.othersTitle}</h3> : null}
+                  <TownList towns={others} locale={locale} />
+                </>
+              ) : null}
+            </Fold>
           ) : null}
           <p className="mt-4 text-sm">
             {/* The comarca's table: every town of the comarca with its two days, past the sibling cap. */}
@@ -396,7 +416,9 @@ export function MunicipalityPage({ m, locale }: { m: SnapshotMunicipality; local
 
         <section className="mt-12" aria-labelledby="ci-hol-dates">
           <h2 id="ci-hol-dates">{locale === "ca" ? "És festiu…?" : "¿Es festivo…?"}</h2>
-          <DateQuestions locale={locale} upcoming={12} />
+          <Fold summary={TOWN_FOLDS[locale].dates} className="mt-4">
+            <DateQuestions locale={locale} upcoming={12} />
+          </Fold>
           <p className="mt-4 text-sm">
             <Link href={`${hubPath(locale)}#ci-hol-dates`}>{locale === "ca" ? "Totes les dates" : "Todas las fechas"}</Link>
           </p>

@@ -23,8 +23,8 @@
    "files": 3
   },
   "block:shopsChristmas": {
-   "date": "2026-12-02T10:48:40.187Z",
-   "fingerprint": "v1:cf7f03c4f02db2816fe9d5bb504e06eb",
+   "date": "2026-12-02T23:46:34.528Z",
+   "fingerprint": "v1:16f696e8e6356b187012dc50ec210aaa",
    "files": 25
   },
   "block:touristTax": {
@@ -103,8 +103,8 @@
    "files": 31
   },
   "gordo": {
-   "date": "2026-12-02T09:26:51.802Z",
-   "fingerprint": "v1:94f12114bf5c098431003941aaff2910",
+   "date": "2026-12-02T23:46:34.528Z",
+   "fingerprint": "v1:38543b410d1a8a996f38de9209c8439e",
    "files": 40
   },
   "grossa-check": {
@@ -113,9 +113,9 @@
    "files": 13
   },
   "holidays": {
-   "date": "2026-12-02T18:53:26.506Z",
-   "fingerprint": "v1:ca4f802b8872a2eaf3cb7d2bff9ad9f4",
-   "files": 58
+   "date": "2026-12-02T23:46:34.528Z",
+   "fingerprint": "v1:0edec39acf09c304fb7fb1fb407e3d18",
+   "files": 59
   },
   "holidays-report": {
    "date": "2026-12-02T09:26:51.802Z",

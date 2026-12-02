@@ -202,6 +202,25 @@ export const relatedLinksBlock = z.object({
 export const dividerBlock = z.object({ type: z.literal("divider") });
 
 /**
+ * A folded stretch of a long page (3 Dec 2026, lot 33B: pages per session 1.13,
+ * the strike hub 43,000 px tall on a phone): the blocks between a `foldStart`
+ * and the next `foldEnd` render inside one native <details>, closed, under
+ * `summary` (components/blocks/BlockRenderer.tsx). Flat markers rather than a
+ * nested list, so every reader of the body (the FAQ structured data, the
+ * search text, the body-dates hash, the tests) still sees the blocks inside;
+ * the content stays in the server HTML. `id` names the fold for the index
+ * (`tableOfContents` lists the fold, not the headings inside it). Used only for
+ * archives and reference sections: past strikes, the legal background, the
+ * longer FAQ; never for the answer.
+ */
+export const foldStartBlock = z.object({
+  type: z.literal("foldStart"),
+  summary: z.string().min(1).max(200),
+  id: z.string().max(120).optional(),
+});
+export const foldEndBlock = z.object({ type: z.literal("foldEnd") });
+
+/**
  * "En català · En castellano · In English": the same entry in each language,
  * as a visible line in the body (the header switcher is easy to miss).
  * Configuration-free: the renderer draws it from the entry's published
@@ -657,6 +676,8 @@ export const blockSchema = z.discriminatedUnion("type", [
   embedBlock,
   relatedLinksBlock,
   dividerBlock,
+  foldStartBlock,
+  foldEndBlock,
   languageLinksBlock,
   adSlotBlock,
   contactFormBlock,
@@ -805,6 +826,11 @@ export function bodyToPlainText(body: Body, locale: Locale = DEFAULT_LOCALE): st
       case "embed":
         if (block.title) parts.push(block.title);
         break;
+      case "foldStart":
+        parts.push(block.summary);
+        break;
+      case "foldEnd":
+        break;
       case "electionPhased":
         // Search reads the page as it is until polling day.
         parts.push(bodyToPlainText(parseBody(block.pre), locale));
@@ -836,8 +862,19 @@ export function readingMinutes(text: string): number {
 /** Headings suitable for an "on this page" table of contents. */
 export function tableOfContents(body: Body): { id: string; text: string; level: 2 | 3 }[] {
   const out: { id: string; text: string; level: 2 | 3 }[] = [];
+  let folded = false;
   for (const block of body) {
-    if (block.type !== "heading") continue;
+    // A fold is one entry of the index (its summary), not the headings it hides (3 Dec 2026).
+    if (block.type === "foldStart") {
+      folded = true;
+      if (block.id) out.push({ id: block.id, text: block.summary, level: 2 });
+      continue;
+    }
+    if (block.type === "foldEnd") {
+      folded = false;
+      continue;
+    }
+    if (folded || block.type !== "heading") continue;
     if (block.level !== 2 && block.level !== 3) continue;
     out.push({ id: headingId(block), text: block.text, level: block.level });
   }

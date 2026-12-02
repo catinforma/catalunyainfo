@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { Fold } from "@/components/Fold";
+
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
@@ -12,6 +14,7 @@ import { DATE_PAGES, datePath, holidayDataDate } from "@/lib/programmatic/holida
 import { dateQuestion } from "@/lib/programmatic/holidays/question";
 import { SNAPSHOT, type HolidayRow } from "@/lib/programmatic/holidays/data";
 import { caEl, type DateLocale, dayMonth, dayMonthYear, weekdayName } from "@/lib/programmatic/holidays/format";
+import { TOWN_FOLDS } from "@/lib/programmatic/holidays/folds";
 import { HUB_FAQ_TITLE, hubFaq } from "@/lib/programmatic/holidays/hub-faq";
 import { GUIDES, OFFICIAL, withHolidayHub, type GuideKey } from "@/lib/programmatic/holidays/links";
 import { caA, caDe } from "@/lib/programmatic/holidays/names";
@@ -191,18 +194,32 @@ export function DateList({ dates, locale }: { dates: string[]; locale: DateLocal
  * box; and the town's calendar (.ics) was in the 2027 section. One line offers both where the reader already is.
  * Plain anchors: no script, no layout shift, nothing the crawler cannot read.
  */
+const TOWN_INDEX_LABEL: Record<DateLocale, string> = { ca: "En aquesta pàgina", es: "En esta página", en: "On this page" };
+
 export function TownQuickLinks({ place, locale }: { place: string; locale: DateLocale }) {
   const text = {
     ca: { today: `Avui i demà ${caA(place)} (hora de Catalunya)`, feed: `Afegeix els festius ${caDe(place)} al teu calendari (.ics)`, todayId: "avui" },
     es: { today: `Hoy y mañana en ${place} (hora de Cataluña)`, feed: `Añade los festivos de ${place} a tu calendario (.ics)`, todayId: "avui" },
     en: { today: `Today and tomorrow in ${place} (Catalonia time)`, feed: `Add ${place}'s holidays to your calendar (.ics)`, todayId: "today" },
   }[locale];
+  // 3 Dec 2026 (lot 33B): the line doubles as the page's short index (the town pages run 15-20 screens on a phone):
+  // today, 2027, shops, questions, then the feed. Section ids: MunicipalityPage / EnglishTownPage.
+  const index = TOWN_FOLDS[locale].index;
+  const ids = locale === "en" ? { y2027: "holidays-2027", shops: "what-closes", faq: "faq" } : { y2027: "festius-2027", shops: "botigues", faq: "preguntes" };
   return (
-    <p className="ci-town-step mt-3 text-sm">
-      <a href={`#${text.todayId}`}>{text.today}</a>
-      {" · "}
-      <a href="#afegeix-calendari">{text.feed}</a>
-    </p>
+    <nav aria-label={TOWN_INDEX_LABEL[locale]} className="ci-town-step mt-3 text-sm">
+      <p className="m-0">
+        <a href={`#${text.todayId}`}>{text.today}</a>
+        {" · "}
+        <a href={`#${ids.y2027}`}>{index.y2027}</a>
+        {" · "}
+        <a href={`#${ids.shops}`}>{index.shops}</a>
+        {" · "}
+        <a href={`#${ids.faq}`}>{index.faq}</a>
+        {" · "}
+        <a href="#afegeix-calendari">{text.feed}</a>
+      </p>
+    </nav>
   );
 }
 
@@ -293,6 +310,25 @@ export function CouncilSourceLine({ source }: { source: CouncilSource }) {
   );
 }
 
+const SOURCES_MORE: Record<DateLocale, (n: number) => string> = {
+  ca: (n) => `Les altres ${n} fonts`,
+  es: (n) => `Las otras ${n} fuentes`,
+  en: (n) => `The other ${n} sources`,
+};
+
+function sourceLine({ key, item }: { key: string; item: { name: string; ref: string; url: string } }) {
+  return (
+    <li key={key}>
+      <span>
+        <a href={item.url} rel="noopener nofollow" target="_blank">
+          {item.name}
+        </a>
+        <span className="text-[var(--color-muted)]"> — {item.ref}</span>
+      </span>
+    </li>
+  );
+}
+
 export function Sources({
   keys,
   locale,
@@ -310,6 +346,10 @@ export function Sources({
 }) {
   const read = dayMonthYear(readOn, locale);
   const readLine = { ca: `Dades llegides ${caEl(read)} de les fonts oficials.`, es: `Datos leídos el ${read} de las fuentes oficiales.`, en: `Data read on ${read} from the official sources.` }[locale];
+  const items = [...keys.flatMap((key) => (key === "regional2027" ? [key, "treball2027" as const] : [key])).map((key) => ({ key, item: source(key) })), ...extra.map((item) => ({ key: item.url, item }))].filter(
+    (entry): entry is { key: string; item: NonNullable<ReturnType<typeof source>> } => Boolean(entry.item),
+  );
+  const shown = items.length > 8 ? 5 : items.length;
   return (
     <section className="ci-measure mt-12" aria-labelledby="ci-hol-sources">
       <h2 id="ci-hol-sources" className="font-sans text-base font-semibold">
@@ -318,21 +358,20 @@ export function Sources({
       <p className="mt-1 text-xs text-[var(--color-muted)]">
         <time dateTime={readOn}>{readLine}</time>
       </p>
-      <ol className="ci-sources mt-3">
-        {[...keys.flatMap((key) => (key === "regional2027" ? [key, "treball2027" as const] : [key])).map((key) => ({ key, item: source(key) })), ...extra.map((item) => ({ key: item.url, item }))].map(({ key, item }) => {
-          if (!item) return null;
-          return (
-            <li key={key}>
-              <span>
-                <a href={item.url} rel="noopener nofollow" target="_blank">
-                  {item.name}
-                </a>
-                <span className="text-[var(--color-muted)]"> — {item.ref}</span>
-              </span>
-            </li>
-          );
-        })}
-      </ol>
+      {/* 3 Dec 2026 (lot 33B): past eight sources, the first five show and the rest fold (components/Fold.tsx). */}
+      {[items.slice(0, shown), items.slice(shown)].map((part, partIndex) =>
+        part.length === 0 ? null : partIndex === 1 ? (
+          <Fold key="more" summary={SOURCES_MORE[locale](part.length)} className="mt-3">
+            <ol className="ci-sources" style={{ counterReset: `source ${shown}` }}>
+              {part.map(sourceLine)}
+            </ol>
+          </Fold>
+        ) : (
+          <ol key="shown" className="ci-sources mt-3">
+            {part.map(sourceLine)}
+          </ol>
+        ),
+      )}
       <SourcesPolicyLink locale={locale} />
     </section>
   );

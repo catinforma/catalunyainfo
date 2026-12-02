@@ -164,10 +164,15 @@ function dateStep(iso: string, locale: Locale, today: string): NextStepLink | nu
   return { href, label: dateQuestion(iso, locale) };
 }
 
-/** Strike pages: the next strike days, then the two hubs. */
+/**
+ * Strike pages: the next strike days, then the two hubs. 3 Dec 2026 (lot 33B): the Catalan pages also offer "is
+ * today or tomorrow a holiday?" (the question their readers ask next about the same days), before the Spain hub.
+ */
 function strikeTopical(scope: OnwardScope, locale: Locale): NextStepLink[] {
   const dated = nextStrikePages(scope, STRIKES_AS_OF, STRIKES_SPAIN_AS_OF).map((page) => b(page.key, locale));
-  return scope === "catalonia" ? [...dated, b("strikes", locale), b("strikesSpain", locale)] : [...dated, b("strikesSpain", locale), b("strikes", locale)];
+  return scope === "catalonia"
+    ? [...dated, b("strikes", locale), b("holidayToday", locale), b("strikesSpain", locale)]
+    : [...dated, b("strikesSpain", locale), b("strikes", locale)];
 }
 
 /** Election guides: before the polls close, where to vote and the polling-day guides; after, the results. */

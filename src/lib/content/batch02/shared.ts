@@ -1250,6 +1250,16 @@ export function steps(title: string, items: { title: string; text: string }[]): 
   return { type: "steps", title, items } as Block;
 }
 
+/**
+ * A folded stretch (3 Dec 2026, lot 33B; blocks.ts `foldStart`): the blocks in
+ * between render inside one closed <details> under `summary`. For archives and
+ * reference sections of the long hubs, never for the answer.
+ */
+export function fold(summary: string, blocks: Block[], id?: string): Block[] {
+  if (blocks.length === 0) return [];
+  return [{ type: "foldStart", summary, ...(id ? { id } : {}) } as Block, ...blocks, { type: "foldEnd" } as Block];
+}
+
 export function faq(items: { question: string; answer: string; id?: string }[]): Block {
   return { type: "faq", items } as Block;
 }

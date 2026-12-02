@@ -25,8 +25,10 @@ import es from "../src/lib/i18n/messages/es.ts";
 const article = readFileSync(new URL("../src/components/pages/EntryArticle.tsx", import.meta.url), "utf8");
 
 test("the sources list labels the read date and prints the bulletin reference apart", () => {
-  const block = article.slice(article.indexOf('id="ci-sources-heading"'));
-  const list = block.slice(0, block.indexOf("</ol>"));
+  // 3 Dec 2026 (lot 33B): the source line is one function (`sourceItem`) shared by the list and its folded rest.
+  const block = article.slice(article.indexOf("const sourceItem ="));
+  const list = block.slice(0, block.indexOf("</li>"));
+  assert.match(article.slice(article.indexOf('id="ci-sources-heading"')), /part\.map\(sourceItem\)/);
   assert.match(list, /t\.meta\.accessedOn/, "the read date carries its label");
   assert.match(list, /formatDateNumeric\(source\.accessedAt, locale\)/);
   assert.match(list, /source\.note/, "the reference (bulletin number, publication date) is printed");
@@ -128,8 +130,10 @@ test("only a bulletin reference written by the pipeline is printed; free-text ad
   assert.equal(publicSourceRef(null), null);
   assert.equal(publicSourceRef(undefined), null);
   // The component goes through the guard and never prints the raw note.
-  const block = article.slice(article.indexOf('id="ci-sources-heading"'));
-  const list = block.slice(0, block.indexOf("</ol>"));
+  // 3 Dec 2026 (lot 33B): the source line is one function (`sourceItem`) shared by the list and its folded rest.
+  const block = article.slice(article.indexOf("const sourceItem ="));
+  const list = block.slice(0, block.indexOf("</li>"));
+  assert.match(article.slice(article.indexOf('id="ci-sources-heading"')), /part\.map\(sourceItem\)/);
   assert.match(list, /publicSourceRef\(source\.note\)/);
   assert.doesNotMatch(list, /\{source\.note\}/);
   // The pipeline never rejects a ref (a throw would turn a publish into a 500): it writes the note and the guard decides.

@@ -149,8 +149,11 @@ test("one FAQ per page, in every phase, and its FAQPage JSON-LD is the visible t
   ];
   for (const { name, locale, blocks } of all) {
     const faqs = faqBlocks(blocks);
-    assert.equal(faqs.length, 1, `${name}/${locale}: ${faqs.length} FAQ blocks`);
-    const items = faqs[0]!.items;
+    // 3 Dec 2026 (lot 33B): the Catalan hub's general questions are a second FAQ block, folded (blocks.ts foldStart);
+    // the FAQPage node still lists every question, in page order.
+    const folded = name.startsWith("Catalan hub") ? 2 : 1;
+    assert.equal(faqs.length, folded, `${name}/${locale}: ${faqs.length} FAQ blocks`);
+    const items = faqs.flatMap((block) => block.items);
     assert.ok(items.length >= 3 && items.length <= 11, `${name}/${locale}: ${items.length} questions`);
     const node = faqSchema(blocks) as { "@type": string; mainEntity: { name: string; acceptedAnswer: { text: string } }[] } | null;
     assert.equal(node?.["@type"], "FAQPage", `${name}/${locale}`);
@@ -212,7 +215,7 @@ test("the day pages' FAQ keeps its present-tense questions before the day, and p
   assert.equal(first(buildStrikeDayBody("strike19n", "en", "2026-11-20")), "Was there a strike in Spain on Thursday 19 November 2026?");
   // Hubs: standing pages; their FAQ is not about one day and is not re-tensed here.
   for (const locale of LOCALES) {
-    assert.equal(faqBlocks(buildStrikesBody(locale)).length, 1);
+    assert.equal(faqBlocks(buildStrikesBody(locale)).length, 2); // the general questions folded (lot 33B)
     assert.equal(faqBlocks(buildStrikesSpainBody(locale)).length, 1);
   }
 });

@@ -4,6 +4,7 @@ import { renderInline } from "@/lib/content/inline";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { ContinueReading } from "@/components/ContinueReading";
+import { Fold } from "@/components/Fold";
 import { NextStep } from "@/components/NextStep";
 import { PageByline } from "@/components/PageByline";
 import { PlacePhoto } from "@/components/PlacePhoto";
@@ -33,6 +34,7 @@ import { dateQuestion } from "@/lib/programmatic/holidays/question";
 import { town2027DateLink, town2027Days } from "@/lib/programmatic/holidays/town-2027";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
 import type { SnapshotMunicipality } from "@/lib/programmatic/holidays/types";
+import { TOWN_FAQ_OPEN, TOWN_FOLDS } from "@/lib/programmatic/holidays/folds";
 
 import { EnglishChristmasShops } from "./ChristmasShops";
 import { TownShopsLine } from "./TownShopsLine";
@@ -266,36 +268,53 @@ export function EnglishTownPage({ m }: { m: SnapshotMunicipality }) {
           <h2 id="what-closes">{t.closesTitle}</h2>
           <h3>{t.shops.title}</h3>
           <p>{t.shops.lead}</p>
-          <DateList dates={m.shops} locale="en" />
-          {t.shops.local.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-          {t.shops.rules.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-          <p>
-            <Link href={GUIDES.shops.en}>{t.shops.guide}</Link>
-          </p>
-          <h3>{t.schools.title}</h3>
-          <p>{t.schools.text}</p>
-          <h3>{t.work.title}</h3>
-          <p>{t.work.text}</p>
-          {t.metro ? (
-            <>
-              <h3>{t.metro.title}</h3>
-              <p>
-                {t.metro.text} <Link href={GUIDES.metroHours.en}>{t.metro.label}</Link>.
-              </p>
-            </>
-          ) : null}
+          {/* 3 Dec 2026 (lot 33B, lib/programmatic/holidays/folds.ts): the list and the rules, then schools, work and the
+              metro, fold under their leads; the Christmas table above stays open. */}
+          <Fold summary={TOWN_FOLDS.en.shops(m.shops.length)}>
+            <DateList dates={m.shops} locale="en" />
+            {t.shops.local.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            {t.shops.rules.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <p>
+              <Link href={GUIDES.shops.en}>{t.shops.guide}</Link>
+            </p>
+          </Fold>
+          <Fold summary={t.metro ? TOWN_FOLDS.en.meaning : TOWN_FOLDS.en.meaningNoMetro}>
+            <h3>{t.schools.title}</h3>
+            <p>{t.schools.text}</p>
+            <h3>{t.work.title}</h3>
+            <p>{t.work.text}</p>
+            {t.metro ? (
+              <>
+                <h3>{t.metro.title}</h3>
+                <p>
+                  {t.metro.text} <Link href={GUIDES.metroHours.en}>{t.metro.label}</Link>.
+                </p>
+              </>
+            ) : null}
+          </Fold>
 
           <h2 id="faq">{t.faqTitle}</h2>
-          {faq.map((item) => (
+          {/* The first questions stay open; the rest fold (still in the HTML and the FAQPage markup). */}
+          {faq.slice(0, TOWN_FAQ_OPEN).map((item) => (
             <div key={item.question}>
               <h3>{item.question}</h3>
               <p>{item.answer}</p>
             </div>
           ))}
+          {faq.length > TOWN_FAQ_OPEN ? (
+            <Fold summary={TOWN_FOLDS.en.faqMore(faq.length - TOWN_FAQ_OPEN)}>
+              {faq.slice(TOWN_FAQ_OPEN).map((item) => (
+                <div key={item.question}>
+                  <h3>{item.question}</h3>
+                  <p>{item.answer}</p>
+                </div>
+              ))}
+            </Fold>
+          ) : null}
 
           {/* The town's other English pages (lib/engagement/town-hub.ts). Clock-free like the rest of the page:
               dated by the day the fairs were last read, as the next-step box is. */}
@@ -306,6 +325,8 @@ export function EnglishTownPage({ m }: { m: SnapshotMunicipality }) {
 
         <section className="mt-12" aria-labelledby="ci-hol-siblings">
           <h2 id="ci-hol-siblings">{t.othersTitle}</h2>
+          {/* 3 Dec 2026 (lot 33B): the town lists fold under the heading; every link stays in the HTML. */}
+          <Fold summary={TOWN_FOLDS.en.siblings(others.length)} className="mt-4">
           {[
             { label: t.largestLabel, towns: others.filter((o) => isLargestTown(o)) },
             { label: t.resortsLabel, towns: others.filter((o) => !isLargestTown(o)) },
@@ -324,6 +345,7 @@ export function EnglishTownPage({ m }: { m: SnapshotMunicipality }) {
               </div>
             ) : null,
           )}
+          </Fold>
           <p className="mt-6 text-sm">
             <Link href={hubPath("en")}>{t.hubLink}</Link>
             {" · "}

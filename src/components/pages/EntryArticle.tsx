@@ -8,6 +8,7 @@ import { EntryCard } from "@/components/EntryCard";
 import { IntentLink } from "@/components/nav/IntentLink";
 import { NextStep } from "@/components/NextStep";
 import { ContinueReading } from "@/components/ContinueReading";
+import { Fold } from "@/components/Fold";
 import { ReturnStep } from "@/components/ReturnStep";
 import { UsefulNow } from "@/components/UsefulNow";
 import { CalculatorLine } from "@/components/CalculatorLine";
@@ -42,6 +43,15 @@ import { SECTION_KEYS, sectionPath, type SectionKey } from "@/lib/i18n/routes";
 import { articleDates } from "@/lib/seo/article-dates";
 import { isNewsArticle } from "@/lib/seo/news-cycle";
 import { electionGuideSourceMethod } from "@/lib/programmatic/elections/source-method";
+
+/** Source lists longer than this fold after the first SOURCES_SHOWN (3 Dec 2026, lot 33B). */
+const SOURCES_FOLD_OVER = 8;
+const SOURCES_SHOWN = 5;
+const SOURCES_MORE: Record<Locale, string> = {
+  ca: "Les altres {n} fonts",
+  es: "Las otras {n} fuentes",
+  en: "The other {n} sources",
+};
 
 /**
  * The content page.
@@ -127,7 +137,10 @@ export function EntryArticle({
         entry: { href: entry.href, key: entry.key, locale },
         stored: related.items,
         exclude: [
-          ...(ret?.links ?? []).map((l) => l.href),
+          // 3 Dec 2026 (lot 33B): the "keep it" block's links are left out only when it sits in the body; in the
+          // answer-first summary it is ~40 screens up, and the foot box is where the reader who read on decides
+          // where to go next (the strike hubs: "is tomorrow a holiday?", the Spain strikes).
+          ...(ret && !returnInSummary ? ret.links : []).map((l) => l.href),
           ...(ret ? (footStep?.links ?? []) : (step?.links ?? [])).map((l) => l.href),
           ...(calculatorLine?.links ?? []).map((l) => l.href),
           ...(useful?.links ?? []).map((l) => l.href),
@@ -219,6 +232,37 @@ export function EntryArticle({
       ) : null}
     </figure>
   ) : null;
+
+  // One source line (the list above the fold and the folded rest share it).
+  const sourceItem = (source: EntryDetail["sources"][number]) => (
+    <li key={source.id}>
+      <span>
+        {source.url ? (
+          <a href={source.url} rel="noopener nofollow" target="_blank">
+            {source.name}
+          </a>
+        ) : (
+          source.name
+        )}
+        {source.publisher ? (
+          <span className="text-[var(--color-muted)]"> — {source.publisher}</span>
+        ) : null}
+        {/* Bulletin and publication date ("DOGC núm. 9551, 27.11.2025"), only in the pipeline's form: the note is free text in the admin editor. */}
+        {publicSourceRef(source.note) ? <span className="text-[var(--color-muted)]">{source.publisher ? " " : " — "}{publicSourceRef(source.note)}</span> : null}
+        {/* The read date is labelled as such: bare, it looked like the publication date of the text (25 Nov 2026 next to a 2025 order). */}
+        {source.accessedAt ? (
+          <span className="ml-1 text-xs text-[var(--color-faint)]">
+            ({t.meta.accessedOn}{" "}
+            <time dateTime={isoDate(source.accessedAt)}>
+              {formatDateNumeric(source.accessedAt, locale)}
+            </time>
+            )
+          </span>
+        ) : null}
+      </span>
+    </li>
+  );
+  const sourcesShown = entry.sources.length > SOURCES_FOLD_OVER ? SOURCES_SHOWN : entry.sources.length;
 
   return (
     <article>
@@ -354,36 +398,21 @@ export function EntryArticle({
                 <p className="mt-1 text-xs text-[var(--color-muted)]">
                   {t.meta.sourcesNote}
                 </p>
-                <ol className="ci-sources mt-3">
-                  {entry.sources.map((source) => (
-                    <li key={source.id}>
-                      <span>
-                        {source.url ? (
-                          <a href={source.url} rel="noopener nofollow" target="_blank">
-                            {source.name}
-                          </a>
-                        ) : (
-                          source.name
-                        )}
-                        {source.publisher ? (
-                          <span className="text-[var(--color-muted)]"> — {source.publisher}</span>
-                        ) : null}
-                        {/* Bulletin and publication date ("DOGC núm. 9551, 27.11.2025"), only in the pipeline's form: the note is free text in the admin editor. */}
-                        {publicSourceRef(source.note) ? <span className="text-[var(--color-muted)]">{source.publisher ? " " : " — "}{publicSourceRef(source.note)}</span> : null}
-                        {/* The read date is labelled as such: bare, it looked like the publication date of the text (25 Nov 2026 next to a 2025 order). */}
-                        {source.accessedAt ? (
-                          <span className="ml-1 text-xs text-[var(--color-faint)]">
-                            ({t.meta.accessedOn}{" "}
-                            <time dateTime={isoDate(source.accessedAt)}>
-                              {formatDateNumeric(source.accessedAt, locale)}
-                            </time>
-                            )
-                          </span>
-                        ) : null}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
+                {/* 3 Dec 2026 (lot 33B): a long list (the strike hubs cite 40-60 sources: 5,700 px on a phone) shows its
+                    first SOURCES_SHOWN and folds the rest (components/Fold.tsx); every source stays in the HTML. */}
+                {[entry.sources.slice(0, sourcesShown), entry.sources.slice(sourcesShown)].map((part, partIndex) =>
+                  part.length === 0 ? null : partIndex === 1 ? (
+                    <Fold key="more" summary={interpolate(SOURCES_MORE[locale], { n: part.length })} className="mt-3">
+                      <ol className="ci-sources" style={{ counterReset: `source ${sourcesShown}` }}>
+                        {part.map(sourceItem)}
+                      </ol>
+                    </Fold>
+                  ) : (
+                    <ol key="shown" className="ci-sources mt-3">
+                      {part.map(sourceItem)}
+                    </ol>
+                  ),
+                )}
                 <SourcesPolicyLink locale={locale} />
               </section>
             ) : null}
@@ -470,7 +499,9 @@ export function EntryArticle({
           </div>
         </div>
 
-        {entry.related.length > 0 ? (
+        {/* 3 Dec 2026 (lot 33B): answer-first pages end on the "keep reading" box and the most-read list; the
+            category's cards (on the strike hubs: other regions' school calendars) only made the page longer. */}
+        {entry.related.length > 0 && !(answerFirst && onwardInsert) ? (
           <section className="mt-16">
             <div className="ci-section-head">
               <h2>{t.meta.relatedContent}</h2>
