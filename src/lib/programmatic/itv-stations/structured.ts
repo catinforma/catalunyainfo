@@ -14,18 +14,41 @@
  *  - No FAQPage (Google stopped FAQ rich results in May 2026).
  */
 
-import { GENCAT_OPEN_DATA_LICENCE, datasetSchema, townPlaceId } from "@/lib/seo/jsonld";
+import {
+  GENCAT_OPEN_DATA_LICENCE,
+  datasetSchema,
+  townPlaceId,
+} from "@/lib/seo/jsonld";
 import { absoluteUrl } from "@/lib/site";
 
-import { hubDescription, hubH1, stationDescription, stationH1, stationLabel, townName } from "./copy";
+import {
+  hubDescription,
+  hubH1,
+  stationDescription,
+  stationH1,
+  stationLabel,
+  townName,
+} from "./copy";
 import { SNAPSHOT, itvDataDate, scheduleOf } from "./data";
 import { OPERATORS } from "./operators";
 import { itvHubPath, itvStationPath } from "./paths";
 import { specialDaysFrom } from "./schedule";
 import type { ItvLocale, Station } from "./types";
 
-const CATALONIA: Record<ItvLocale, string> = { ca: "Catalunya", es: "Cataluña", en: "Catalonia" };
-const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
+const CATALONIA: Record<ItvLocale, string> = {
+  ca: "Catalunya",
+  es: "Cataluña",
+  en: "Catalonia",
+};
+const DAYS = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+] as const;
 
 /** "Generalitat de Catalunya. Departament d'Empresa i Treball.", as the licence asks. */
 export const ITV_DATA_CREATOR = `Generalitat de Catalunya. ${SNAPSHOT.source.attribution}`;
@@ -36,15 +59,35 @@ export function stationNodeId(locale: ItvLocale, s: Station): string {
   return `${absoluteUrl(itvStationPath(locale, s.slug))}#station`;
 }
 
-export function stationSchema(s: Station, locale: ItvLocale, today: string): Record<string, unknown> {
+export function stationSchema(
+  s: Station,
+  locale: ItvLocale,
+  today: string,
+): Record<string, unknown> {
   const sc = scheduleOf(s);
   const allYear = sc.weeks.length === 1 && sc.weeks[0]!.months === null;
   const spec = allYear
-    ? sc.weeks[0]!.week.flatMap((intervals, i) => intervals.map(([opens, closes]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: `https://schema.org/${DAYS[i]}`, opens, closes })))
+    ? sc.weeks[0]!.week.flatMap((intervals, i) =>
+        intervals.map(([opens, closes]) => ({
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: `https://schema.org/${DAYS[i]}`,
+          opens,
+          closes,
+        })),
+      )
     : [];
-  const special = specialDaysFrom(sc, today).flatMap(({ date, intervals }) =>
-    intervals.map(([opens, closes]) => ({ "@type": "OpeningHoursSpecification", validFrom: date, validThrough: date, opens, closes })),
-  );
+  // Closed days carry no interval; days the register and the operator disagree on are left out.
+  const special = specialDaysFrom(sc, today)
+    .filter((d) => !d.conflict)
+    .flatMap(({ date, intervals }) =>
+      intervals.map(([opens, closes]) => ({
+        "@type": "OpeningHoursSpecification",
+        validFrom: date,
+        validThrough: date,
+        opens,
+        closes,
+      })),
+    );
   const op = OPERATORS[s.operator];
   return {
     "@type": "AutomotiveBusiness",
@@ -63,7 +106,9 @@ export function stationSchema(s: Station, locale: ItvLocale, today: string): Rec
     geo: { "@type": "GeoCoordinates", latitude: s.lat, longitude: s.lon },
     ...(spec.length ? { openingHoursSpecification: spec } : {}),
     ...(special.length ? { specialOpeningHoursSpecification: special } : {}),
-    ...(op.booking ? { potentialAction: { "@type": "ReserveAction", target: op.booking } } : {}),
+    ...(op.booking
+      ? { potentialAction: { "@type": "ReserveAction", target: op.booking } }
+      : {}),
     containedInPlace: { "@id": townPlaceId(s.ine) },
   };
 }

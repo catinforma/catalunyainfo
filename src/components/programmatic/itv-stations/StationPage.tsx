@@ -14,6 +14,7 @@ import { euros } from "@/lib/programmatic/itv/copy";
 import { REGIONS } from "@/lib/programmatic/itv/prices";
 import {
   cell,
+  confirmLine,
   dayCell,
   generalOnlyNote,
   kmText,
@@ -24,6 +25,7 @@ import {
   nowText,
   onDay,
   operatorBrand,
+  operatorSourceLine,
   partName,
   phoneText,
   rangeText,
@@ -38,9 +40,10 @@ import {
   intervalsText,
 } from "@/lib/programmatic/itv-stations/copy";
 import { SNAPSHOT, mapUrl, nearest, nextSaturday, scheduleOf, stationOn } from "@/lib/programmatic/itv-stations/data";
+import { OPERATOR_PAGE_UNREAD } from "@/lib/programmatic/itv-stations/operator-exceptions";
 import { GENCAT_ITV_PAGE, OPERATORS, OPERATORS_READ, bookingLabel } from "@/lib/programmatic/itv-stations/operators";
 import { itvHubPath, itvStationPath } from "@/lib/programmatic/itv-stations/paths";
-import { specialDaysFrom, specialRangesFrom } from "@/lib/programmatic/itv-stations/schedule";
+import { specialDaysFrom, specialRangesFrom, type OperatorExceptions } from "@/lib/programmatic/itv-stations/schedule";
 import type { ItvLocale, Station } from "@/lib/programmatic/itv-stations/types";
 
 export const HUB_CRUMB: Record<ItvLocale, string> = { ca: "ITV de Catalunya", es: "ITV de Cataluña", en: "ITV stations in Catalonia" };
@@ -63,7 +66,7 @@ const RD_920_2017 = "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841#a1-9"
 
 const ext = { rel: "noopener nofollow", target: "_blank" } as const;
 
-export function ItvSources({ locale }: { locale: ItvLocale }) {
+export function ItvSources({ locale, operator = null }: { locale: ItvLocale; operator?: OperatorExceptions | null }) {
   const s = SNAPSHOT.source;
   const cat = REGIONS.find((r) => r.id === "cataluna")!;
   const w = L(locale, {
@@ -98,6 +101,17 @@ export function ItvSources({ locale }: { locale: ItvLocale }) {
           {cat.sources[0]!.title}
         </a>
       </li>
+      {operator ? (
+        <li>
+          <a href={operator.url} {...ext}>
+            {L(locale, { ca: "Pàgina de l'estació al web de l'operador", es: "Página de la estación en la web del operador", en: "The station's page on the operator's website" })}
+          </a>
+          <span className="text-[var(--color-muted)]">
+            {" "}
+            — {onDay(operator.read, locale)}: «{operator.quote}»
+          </span>
+        </li>
+      ) : null}
       <li>
         <a href={RD_920_2017} {...ext}>
           Real Decreto 920/2017, de 23 de octubre (BOE-A-2017-12841), art. 17
@@ -177,7 +191,8 @@ export function ItvStationPage({ station: s, locale, today, time }: { station: S
           </p>
           <p className="ci-measure mt-2">{saturdayLine(sat, today, locale)}</p>
           {localNote ? <p className="ci-measure mt-2 text-sm">{localNote}</p> : null}
-          {!sc.specialDaysListed ? <p className="ci-measure mt-2 text-sm">{generalOnlyNote(s, locale)}</p> : null}
+          {!sc.specialDaysListed && !sc.operator ? <p className="ci-measure mt-2 text-sm">{generalOnlyNote(s, locale)}</p> : null}
+          {OPERATOR_PAGE_UNREAD.includes(s.id) ? <p className="ci-measure mt-2 text-sm">{confirmLine(s, locale)}</p> : null}
           <dl className="ci-facts ci-measure mt-5" data-ci-placement={PLACE_CONTACT_PLACEMENT}>
             <div className="contents">
               <dt>{v.operator}</dt>
@@ -237,26 +252,27 @@ export function ItvStationPage({ station: s, locale, today, time }: { station: S
           </details>
 
           <h2 id="dies-especials">{v.special}</h2>
-          {sc.specialDaysListed ? (
-            days.length || ranges.length ? (
-              <ul>
-                {ranges.map((r) => (
-                  <li key={`${r.from}-${r.to}`}>
-                    {rangeText(r.from, r.to, locale)}: {r.hours === "unknown" ? "?" : intervalsText(r.hours, locale)}
-                  </li>
-                ))}
-                {days.map((d) => (
-                  <li key={d.date}>
-                    {specialDayText(d.date, locale)}: {intervalsText(d.intervals, locale)}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>{v.specialNone}</p>
-            )
-          ) : (
-            <p>{generalOnlyNote(s, locale)}</p>
-          )}
+          {days.length || ranges.length ? (
+            <ul>
+              {ranges.map((r) => (
+                <li key={`${r.from}-${r.to}`}>
+                  {rangeText(r.from, r.to, locale)}: {r.hours === "unknown" ? "?" : intervalsText(r.hours, locale)}
+                </li>
+              ))}
+              {days.map((d) => (
+                <li key={d.date}>
+                  {specialDayText(d.date, locale)}: {d.conflict ? L(locale, { ca: "la Generalitat diu", es: "la Generalitat dice", en: "the Generalitat says" }) : null}{" "}
+                  {d.intervals.length ? intervalsText(d.intervals, locale) : L(locale, { ca: "tancada", es: "cerrada", en: "closed" })}
+                  {d.byOperator ? ` (${L(locale, { ca: "operador", es: "operador", en: "operator" })})` : ""}
+                  {d.conflict ? L(locale, { ca: "; l'operador no ho diu: confirma-ho", es: "; el operador no lo dice: confírmalo", en: "; the operator does not say so: check first" }) : ""}
+                </li>
+              ))}
+            </ul>
+          ) : sc.specialDaysListed ? (
+            <p>{v.specialNone}</p>
+          ) : null}
+          {sc.operator ? <p className="text-sm">{operatorSourceLine(s, sc.operator.read, locale)}</p> : null}
+          {!sc.specialDaysListed && !sc.operator ? <p>{generalOnlyNote(s, locale)}</p> : null}
           <p>{v.eves}</p>
 
           <h2 id="preu">{v.price}</h2>
@@ -409,7 +425,7 @@ export function ItvStationPage({ station: s, locale, today, time }: { station: S
             <h2 id="fonts" className="font-sans text-base font-semibold">
               {v.sources}
             </h2>
-            <ItvSources locale={locale} />
+            <ItvSources locale={locale} operator={sc.operator ?? null} />
             <p className="mt-3 text-sm text-[var(--color-muted)]">{readOnLine(locale, SNAPSHOT.readOn)}</p>
             <SourcesPolicyLink locale={locale} />
           </section>

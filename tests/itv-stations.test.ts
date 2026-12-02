@@ -114,13 +114,13 @@ test("ordinary days and Saturdays read from the text", () => {
 });
 
 test("special days: named dates win whatever the weekday; ranges give Mon-Fri, Saturdays unknown", () => {
-  assert.deepEqual(at("badalona", "2026-12-22"), { kind: "hours", intervals: t("7-14"), special: true });
+  // Controlauto's page lists closures only: the register's December short days stay.
   assert.deepEqual(at("girona", "2026-12-21"), { kind: "hours", intervals: t("8-18"), special: true });
-  // Móra la Nova is closed on Saturdays, but the text names Saturday 12 Dec.
-  assert.deepEqual(at("mora-la-nova", "2026-12-12"), { kind: "hours", intervals: t("7-15"), special: true });
+  // Itevelesa (no operator exception): no December special in the register either.
+  assert.deepEqual(at("bellvei", "2026-12-12"), { kind: "hours", intervals: t("8:30-13:30"), special: false });
+  // The register's special day in a year without an operator list (Móra la Nova, Saturday 2 May, normally closed).
+  assert.deepEqual(at("mora-la-nova", "2026-05-02"), { kind: "hours", intervals: t("7-15"), special: true });
   assert.deepEqual(at("mora-la-nova", "2026-12-05"), { kind: "hours", intervals: [], special: false });
-  // Montblanc: Saturday 5 Dec named.
-  assert.deepEqual(at("montblanc", "2026-12-05"), { kind: "hours", intervals: t("7-14"), special: true });
   // Puigcerdà's August Sundays.
   assert.deepEqual(at("puigcerda", "2026-08-02"), { kind: "hours", intervals: t("8-14"), special: true });
   // Applus range 4 Aug - 12 Sep: weekdays 7-14, Saturdays unknown.
@@ -132,14 +132,27 @@ test("special days: named dates win whatever the weekday; ranges give Mon-Fri, S
   assert.deepEqual(at("vic", "2026-07-07"), { kind: "hours", intervals: t("6:30-21:05"), special: true });
   // Upcoming special days for the page's list and markup.
   assert.deepEqual(
-    specialDaysFrom(scheduleOf(st("badalona")), "2026-12-02").map((d) => d.date),
-    ["2026-12-22", "2026-12-23", "2026-12-29", "2026-12-30"],
+    specialDaysFrom(scheduleOf(st("badalona")), "2026-12-02").map((d) => [d.date, d.intervals.length ? d.intervals[0]!.join("-") : "closed", d.byOperator ? "op" : d.conflict ? "conflict" : "register"]),
+    [
+      ["2026-12-07", "07:00-14:00", "op"],
+      ["2026-12-08", "closed", "op"],
+      ["2026-12-22", "07:00-14:00", "conflict"],
+      ["2026-12-23", "07:00-14:00", "conflict"],
+      ["2026-12-24", "closed", "op"],
+      ["2026-12-25", "closed", "op"],
+      ["2026-12-26", "closed", "op"],
+      ["2026-12-28", "07:00-14:00", "op"],
+      ["2026-12-29", "07:00-14:00", "op"],
+      ["2026-12-30", "07:00-14:00", "op"],
+      ["2026-12-31", "closed", "op"],
+    ],
   );
 });
 
 test("holidays are never 'open' unless the text names the day; eves are unknown; another year is unconfirmed", () => {
   // 8 Dec (Immaculada), 25 and 26 Dec: Catalonia-wide.
-  for (const slug of ["sant-cugat-del-valles", "badalona", "girona", "argentona"]) {
+  // Stations with no operator exception (TÜV SÜD, Itevelesa): a holiday stays unknown.
+  for (const slug of ["sant-celoni", "amposta", "les-borges-blanques", "bellvei"]) {
     for (const iso of ["2026-12-08", "2026-12-25", "2026-12-26"]) {
       const a = at(slug, iso);
       assert.equal(a.kind, "holiday-unknown", `${slug} ${iso}`);
@@ -152,22 +165,55 @@ test("holidays are never 'open' unless the text names the day; eves are unknown;
   assert.equal(dayIn(st("barcelona-corsega"), "2026-09-24", "ca").kind, "local");
   assert.equal(at("barcelona-corsega", "2026-09-24").kind, "holiday-unknown");
   // Eves.
-  assert.equal(at("sant-cugat-del-valles", "2026-12-24").kind, "eve-unknown");
-  assert.equal(at("badalona", "2026-12-31").kind, "eve-unknown");
+  assert.equal(at("sant-celoni", "2026-12-24").kind, "eve-unknown");
+  assert.equal(at("bellvei", "2026-12-31").kind, "eve-unknown");
   // A named eve wins: Girona names 5 Jan (8-18).
   assert.deepEqual(at("girona", "2026-01-05"), { kind: "hours", intervals: t("8-18"), special: true });
   // 2027: weekly hours, unconfirmed.
   assert.equal(at("sant-cugat-del-valles", "2027-01-04").kind, "other-year");
   assert.equal(at("girona", "2027-01-05").kind, "eve-unknown");
   assert.equal(at("girona", "2027-01-06").kind, "holiday-unknown");
+  assert.equal(at("sant-celoni", "2026-12-08").kind, "holiday-unknown");
   // Words: a holiday answer never says it opens.
   for (const lang of ["ca", "es", "en"] as const) {
-    const sd = stationOn(st("badalona"), "2026-12-08", lang, "10:00");
+    const sd = stationOn(st("amposta"), "2026-12-08", lang, "10:00");
     assert.equal(sd.now, null);
     const lead = stationLead(sd, lang);
     assert.doesNotMatch(lead, /(obre de \d|abre de \d|opens \d)/, lead);
     assert.match(lead, /Immaculada|Inmaculada|Immaculate/, lead);
   }
+});
+
+test("operator pages: their December closures and short days win; conflicts give no answer; unread pages say confirm", () => {
+  // TÜV Rheinland Sant Cugat: «Horarios especiales 7:00 - 14:15 […] Diciembre: 7, 28, 29, 30 · Festivos […] Diciembre: 8, 24, 25, 26, 31».
+  assert.deepEqual(at("sant-cugat-del-valles", "2026-12-07"), { kind: "hours", intervals: t("7-14:15"), special: true, byOperator: true });
+  for (const d of ["2026-12-08", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31"]) assert.deepEqual(at("sant-cugat-del-valles", d), { kind: "hours", intervals: [], special: true, byOperator: true }, d);
+  // Berga, Montferrer, Solsona: closed 7 and 28-31 Dec.
+  for (const slug of ["berga", "montferrer-i-castellbo", "solsona"]) for (const d of ["2026-12-07", "2026-12-28", "2026-12-30"]) assert.equal((at(slug, d) as unknown as { intervals: unknown[] }).intervals.length, 0, `${slug} ${d}`);
+  // Applus Badalona: register says 22-23 Dec 7-14, the station page lists 7, 28, 29, 30: 22 Dec has no answer.
+  assert.equal(at("badalona", "2026-12-22").kind, "unknown");
+  assert.deepEqual(at("badalona", "2026-12-28"), { kind: "hours", intervals: t("7-14"), special: true, byOperator: true });
+  // Tarragona: the register names Saturday 12 Dec, the station page says closed.
+  assert.deepEqual(at("tarragona", "2026-12-12"), { kind: "hours", intervals: [], special: true, byOperator: true });
+  // Reus: closed Saturday 5 Dec.
+  assert.equal((at("reus", "2026-12-05") as unknown as { intervals: unknown[] }).intervals.length, 0);
+  // Puigmadrona and Controlauto's Saturday stations: closed Saturday 2 Jan 2027 (dated on the pages); Puigmadrona 5 Jan 2027 7-14.
+  for (const slug of ["barcelona-puigmadrona", "vic", "girona", "blanes", "palamos", "vilamalla"]) assert.deepEqual(at(slug, "2027-01-02"), { kind: "hours", intervals: [], special: true, byOperator: true }, slug);
+  assert.deepEqual(at("barcelona-puigmadrona", "2027-01-05"), { kind: "hours", intervals: t("7-14"), special: true, byOperator: true });
+  // Controlauto lists no special hours: the register's 21 Dec stays; 24 Dec closed per the operator.
+  assert.deepEqual(at("vic", "2026-12-21"), { kind: "hours", intervals: t("8-18"), special: true });
+  assert.equal((at("vic", "2026-12-24") as unknown as { intervals: unknown[] }).intervals.length, 0);
+  // Never "open" on a day an operator page says closed, in any language.
+  for (const s of SNAPSHOT.stations) {
+    for (const d of scheduleOf(s).operator?.days ?? []) {
+      if (d.hours.length) continue;
+      for (const lang of ["ca", "es", "en"] as const) assert.doesNotMatch(stationLead(stationOn(s, d.date, lang, "10:00"), lang), /(obre de \d|abre de \d|opens \d)/, `${s.id} ${d.date}`);
+    }
+  }
+  // Coverage: every station has operator exceptions except TÜV SÜD (page unreadable) and Itevelesa (page lists none).
+  const without = SNAPSHOT.stations.filter((s) => !scheduleOf(s).operator).map((s) => s.operator);
+  assert.deepEqual([...new Set(without)].sort(), ["itevelesa", "tuv-sud"]);
+  assert.match(read("src/components/programmatic/itv-stations/StationPage.tsx"), /OPERATOR_PAGE_UNREAD\.includes\(s\.id\) \? <p[^>]*>\{confirmLine\(s, locale\)\}/);
 });
 
 test("now and midnight: closing time, before opening, Madrid's date after 23:00 UTC", () => {
@@ -210,7 +256,8 @@ test("titles fit in 60 characters, no brackets, all different; descriptions name
   assert.equal(stationTitle(st("sant-cugat-del-valles"), "ca"), "ITV de Sant Cugat del Vallès: horari d'avui, preu i cita");
   assert.equal(stationTitle(st("vic"), "es"), "ITV de Vic: horario de hoy y sábado, precio y cita previa");
   assert.equal(stationTitle(st("barcelona-corsega"), "ca"), "ITV Barcelona Còrsega: horari d'avui, dissabte, preu i cita");
-  assert.equal(answerText(at("badalona", "2026-12-22"), dayIn(st("badalona"), "2026-12-22", "ca"), "2026-12-22", "ca"), "obre de 7 a 14 h (horari especial d'aquest dia)");
+  assert.equal(answerText(at("girona", "2026-12-22"), dayIn(st("girona"), "2026-12-22", "ca"), "2026-12-22", "ca"), "obre de 8 a 18 h (horari especial d'aquest dia)");
+  assert.equal(answerText(at("sant-cugat-del-valles", "2026-12-07"), dayIn(st("sant-cugat-del-valles"), "2026-12-07", "ca"), "2026-12-07", "ca"), "obre de 7 a 14:15 h (horari especial que publica l'operador al seu web)");
 });
 
 /* ------------------------------------------------------- routes, sitemap */
@@ -279,7 +326,8 @@ test("markup: AutomotiveBusiness with the upcoming special days; Dataset credits
   assert.equal(node["@type"], "AutomotiveBusiness");
   assert.equal(node.telephone, "+34 902930200");
   const special = node.specialOpeningHoursSpecification as { validFrom: string }[];
-  assert.deepEqual(special.map((x) => x.validFrom), ["2026-12-22", "2026-12-23", "2026-12-29", "2026-12-30"]);
+  // Closed days and the days the sources disagree on are left out.
+  assert.deepEqual(special.map((x) => x.validFrom), ["2026-12-07", "2026-12-28", "2026-12-29", "2026-12-30"]);
   assert.equal((node.openingHoursSpecification as unknown[]).length, 6);
   const lleida = stationSchema(st("lleida"), "ca", "2026-12-02");
   assert.equal(lleida.openingHoursSpecification, undefined, "two weeks a year: no all-year spec");

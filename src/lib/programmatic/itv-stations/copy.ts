@@ -138,7 +138,15 @@ function eveName(iso: string, locale: ItvLocale): string {
 export function answerText(a: DayAnswer, day: Day, date: string, locale: ItvLocale): string {
   switch (a.kind) {
     case "hours":
+      if (a.byOperator && !a.intervals.length)
+        return L(locale, { ca: "és tancada (dia de tancament que publica l'operador al seu web)", es: "está cerrada (día de cierre que publica el operador en su web)", en: "is closed (a closing day the operator publishes on its website)" });
       if (!a.intervals.length) return L(locale, { ca: "és tancada", es: "está cerrada", en: "is closed" });
+      if (a.byOperator)
+        return L(locale, {
+          ca: `obre ${intervalsText(a.intervals, locale)} (horari especial que publica l'operador al seu web)`,
+          es: `abre ${intervalsText(a.intervals, locale)} (horario especial que publica el operador en su web)`,
+          en: `opens ${intervalsText(a.intervals, locale)} (special hours the operator publishes on its website)`,
+        });
       return L(locale, {
         ca: `obre ${intervalsText(a.intervals, locale)}${a.special ? " (horari especial d'aquest dia)" : ""}`,
         es: `abre ${intervalsText(a.intervals, locale)}${a.special ? " (horario especial de este día)" : ""}`,
@@ -158,9 +166,9 @@ export function answerText(a: DayAnswer, day: Day, date: string, locale: ItvLoca
       });
     case "unknown":
       return L(locale, {
-        ca: `té un horari que el text publicat no deixa clar (l'horari general és ${hoursOrClosed(a.weekdayIntervals, locale)}): confirma-ho amb l'operador`,
-        es: `tiene un horario que el texto publicado no deja claro (el general es ${hoursOrClosed(a.weekdayIntervals, locale)}): confírmalo con el operador`,
-        en: `has hours the published text leaves unclear (the general hours are ${hoursOrClosed(a.weekdayIntervals, locale)}): check with the operator`,
+        ca: `té un horari que les dades publicades no deixen clar (o la Generalitat i l'operador no coincideixen; l'horari general és ${hoursOrClosed(a.weekdayIntervals, locale)}): confirma-ho amb l'operador`,
+        es: `tiene un horario que los datos publicados no dejan claro (o la Generalitat y el operador no coinciden; el general es ${hoursOrClosed(a.weekdayIntervals, locale)}): confírmalo con el operador`,
+        en: `has hours the published data leave unclear (or the Generalitat and the operator disagree; the general hours are ${hoursOrClosed(a.weekdayIntervals, locale)}): check with the operator`,
       });
     case "other-year":
       return L(locale, {
@@ -211,7 +219,27 @@ export function cell(a: DayAnswer, locale: ItvLocale): string {
   }
 }
 
-/** Under the answer for the 16 stations whose register text lists no special day. */
+/** "Confirma-ho a la web de l'operador abans d'anar-hi", next to the answer where the operator's page could not be read. */
+export function confirmLine(s: Station, locale: ItvLocale): string {
+  const op = operatorBrand(s);
+  return L(locale, {
+    ca: `Confirma-ho a la web de ${op} abans d'anar-hi.`,
+    es: `Confírmalo en la web de ${op} antes de ir.`,
+    en: `Check on the ${op} website before going.`,
+  });
+}
+
+/** Where the December closures and short days come from, for stations with operator exceptions. */
+export function operatorSourceLine(s: Station, read: string, locale: ItvLocale): string {
+  const op = operatorBrand(s);
+  return L(locale, {
+    ca: `Els dies de tancament i d'horari especial de desembre marcats «operador» són els que publica ${op} a la pàgina de l'estació (llegida ${onDay(read, "ca")}); on la Generalitat i ${op} no coincideixen, no en donem resposta.`,
+    es: `Los días de cierre y de horario especial de diciembre marcados «operador» son los que publica ${op} en la página de la estación (leída ${onDay(read, "es")}); donde la Generalitat y ${op} no coinciden, no damos respuesta.`,
+    en: `December closing days and special hours marked "operator" are those ${op} publishes on the station's page (read on ${onDay(read, "en")}); where the Generalitat and ${op} disagree, we give no answer.`,
+  });
+}
+
+/** Under the answer for the stations whose register text lists no special day and whose operator page adds none. */
 export function generalOnlyNote(s: Station, locale: ItvLocale): string {
   const op = operatorBrand(s);
   return L(locale, {
@@ -369,19 +397,19 @@ export function methodLines(locale: ItvLocale, readOn: string, updatedOn: string
     ca: [
       `Les estacions, els operadors, les adreces, els telèfons i els horaris són els del registre d'estacions d'ITV de la Generalitat (dades obertes, Departament d'Empresa i Treball), llegit ${onDay(readOn, "ca")}; la Generalitat el va actualitzar ${onDay(updatedOn, "ca")}.`,
       "L'horari és text lliure: l'hem passat a taula estació per estació, i el text original és a sota de cada taula. Els dies que no hi surten es consideren tancats; si el text no deixa clar un dia, no en donem resposta.",
-      "Si avui és festiu es mira al calendari oficial de festius (DOGC). El registre no diu res dels festius: un festiu mai el donem per obert si el text no anomena aquell dia.",
+      "Si avui és festiu es mira al calendari oficial de festius (DOGC). El registre no diu res dels festius: un festiu mai el donem per obert si el text no anomena aquell dia. Els dies de tancament i d'horari especial de desembre que l'operador publica a la pàgina de l'estació hi passen per davant.",
       "Els preus són els màxims de l'Ordre IUE/361/2010 de la Generalitat: cada operador pot cobrar menys. La cita es demana a l'operador; aquesta pàgina no en reserva cap.",
     ],
     es: [
       `Las estaciones, los operadores, las direcciones, los teléfonos y los horarios son los del registro de estaciones de ITV de la Generalitat (datos abiertos, Departament d'Empresa i Treball), leído ${onDay(readOn, "es")}; la Generalitat lo actualizó ${onDay(updatedOn, "es")}.`,
       "El horario es texto libre: lo hemos pasado a tabla estación por estación, y el texto original está debajo de cada tabla. Los días que no salen se consideran cerrados; si el texto no deja claro un día, no damos respuesta.",
-      "Si hoy es festivo se mira en el calendario oficial de festivos (DOGC). El registro no dice nada de los festivos: nunca damos un festivo por abierto si el texto no nombra ese día.",
+      "Si hoy es festivo se mira en el calendario oficial de festivos (DOGC). El registro no dice nada de los festivos: nunca damos un festivo por abierto si el texto no nombra ese día. Los días de cierre y de horario especial de diciembre que el operador publica en la página de la estación tienen prioridad.",
       "Los precios son los máximos de la Ordre IUE/361/2010 de la Generalitat: cada operador puede cobrar menos. La cita se pide al operador; esta página no reserva nada.",
     ],
     en: [
       `Stations, operators, addresses, phones and hours come from the Generalitat's register of ITV stations (open data, Departament d'Empresa i Treball), read on ${onDay(readOn, "en")}; the Generalitat updated it on ${onDay(updatedOn, "en")}.`,
       "The hours are free text: we turned them into a table station by station, with the original text under each table. Days the text does not mention are taken as closed; where the text leaves a day unclear, we give no answer.",
-      "Whether today is a public holiday comes from the official holiday calendar (DOGC). The register says nothing about holidays: we never call a station open on a holiday unless the text names that day.",
+      "Whether today is a public holiday comes from the official holiday calendar (DOGC). The register says nothing about holidays: we never call a station open on a holiday unless the text names that day. December closing days and special hours the operator publishes on the station's page take precedence.",
       "Prices are the Generalitat's maximums (Ordre IUE/361/2010): each operator may charge less. You book with the operator; this page books nothing.",
     ],
   });

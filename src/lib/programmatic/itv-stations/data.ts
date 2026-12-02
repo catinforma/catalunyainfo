@@ -2,6 +2,7 @@ import { localThrough, municipalityBySlug, regionalDays, yearRows } from "@/lib/
 import { madridNow } from "@/lib/programmatic/recycling-centres/data";
 
 import { dayAnswer, stationNow, weekdayIndex, type DayAnswer, type DayKind, type Hhmm, type NowState, type Schedule } from "./schedule";
+import { OPERATOR_EXCEPTIONS } from "./operator-exceptions";
 import { SCHEDULES } from "./schedules";
 import snapshotJson from "./snapshot.json" with { type: "json" };
 import type { ItvLocale, ItvSnapshot, Station } from "./types";
@@ -37,10 +38,11 @@ import type { ItvLocale, ItvSnapshot, Station } from "./types";
  *
  * ## Do not print
  *
- * "Open" on a public holiday or on 24/31 Dec or 5 Jan unless the text names
- * the date; a special day the text does not list; the operators' own
- * calendars (not the Generalitat's data); a guaranteed appointment; prices
- * other than the official maximums.
+ * "Open" on a public holiday or on 24/31 Dec or 5 Jan unless the text (or
+ * the operator's own station page) names the date; "open" on a day the
+ * operator's page says is closed; a guaranteed appointment; prices other than
+ * the official maximums. Operator pages are used only for the December 2026
+ * and dated January 2027 exceptions in operator-exceptions.ts.
  */
 
 export const SNAPSHOT = snapshotJson as unknown as ItvSnapshot;
@@ -52,7 +54,8 @@ export const ITV_MAX_AGE_DAYS = 28;
 export const ITV_STATIONS_REREAD_BY = "2027-01-08";
 
 const BY_SLUG = new Map(SNAPSHOT.stations.map((s) => [s.slug, s]));
-const SCHEDULE_BY_ID = new Map(SCHEDULES.map((s) => [s.id, s]));
+/** Each station's schedule from the register, with its operator's own December closures and short days (operator-exceptions.ts). */
+const SCHEDULE_BY_ID = new Map(SCHEDULES.map((s) => [s.id, OPERATOR_EXCEPTIONS[s.id] ? { ...s, operator: OPERATOR_EXCEPTIONS[s.id] } : s]));
 
 export function stationBySlug(slug: string): Station | null {
   return BY_SLUG.get(slug) ?? null;

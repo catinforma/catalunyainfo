@@ -63,6 +63,27 @@ export interface Schedule {
   quote: string;
   /** How a doubtful bit of the text was read (English, for the code reader). */
   note?: string;
+  /** The operator's own station page: closures and short days it lists (operator-exceptions.ts). */
+  operator?: OperatorExceptions;
+}
+
+/**
+ * Closures and short days an operator publishes on its own station page (the
+ * operator is the authority on its station's opening days). They win over
+ * the register for the dates they name; for the months in `covers`, a date
+ * the register names but the operator's list does not is a conflict and gets
+ * no answer ("unknown").
+ */
+export interface OperatorExceptions {
+  url: string;
+  /** The day the page was read. */
+  read: string;
+  /** The page's words, verbatim (original language). */
+  quote: string;
+  /** ISO dates: their hours (empty = closed). */
+  days: readonly { date: string; hours: readonly Interval[] }[];
+  /** "YYYY-MM" months whose special days the operator lists in full. */
+  covers: readonly string[];
 }
 
 /* -------------------------------------------------------------------------- */
@@ -132,7 +153,7 @@ export type DayKind = "ordinary" | "regional" | "local";
 
 export type DayAnswer =
   /** The hours of the day from the text (`special`: a date or range the text names). */
-  | { kind: "hours"; intervals: readonly Interval[]; special: boolean }
+  | { kind: "hours"; intervals: readonly Interval[]; special: boolean; byOperator?: true }
   /** A public holiday the text does not name: no answer. */
   | { kind: "holiday-unknown"; weekdayIntervals: readonly Interval[] }
   /** 24 or 31 December or 5 January, not named in the text: no answer. */
@@ -178,6 +199,8 @@ export function dayAnswer(s: Schedule, iso: string, day: DayKind): DayAnswer {
   const wd = weekdayIndex(iso);
   const weekday = weekFor(s, iso)[wd] ?? [];
   const isEve = (EVES as readonly string[]).includes(iso.slice(5)) && wd !== 6;
+  const own = s.operator?.days.find((d) => d.date === iso);
+  if (own) return { kind: "hours", intervals: own.hours, special: true, byOperator: true };
   if (Number(iso.slice(0, 4)) !== s.year) {
     if (day !== "ordinary") return { kind: "holiday-unknown", weekdayIntervals: weekday };
     if (isEve) return { kind: "eve-unknown", weekdayIntervals: weekday };
@@ -185,6 +208,8 @@ export function dayAnswer(s: Schedule, iso: string, day: DayKind): DayAnswer {
   }
   const r = ruleFor(s, iso);
   const named = r !== null && r.from === r.to && r.hours !== "unknown";
+  // The register names the day, the operator's full list for that month does not: the sources disagree.
+  if (named && s.operator?.covers.includes(iso.slice(0, 7))) return { kind: "unknown", weekdayIntervals: weekday };
   if (named) return { kind: "hours", intervals: r.hours as readonly Interval[], special: true };
   if (day !== "ordinary") return { kind: "holiday-unknown", weekdayIntervals: weekday };
   if (isEve) return { kind: "eve-unknown", weekdayIntervals: weekday };
@@ -194,12 +219,18 @@ export function dayAnswer(s: Schedule, iso: string, day: DayKind): DayAnswer {
 }
 
 /** The named single dates from `from` (inclusive) to the end of the schedule's year, with their hours. */
-export function specialDaysFrom(s: Schedule, from: string): { date: string; intervals: readonly Interval[] }[] {
-  if (Number(from.slice(0, 4)) > s.year) return [];
-  const start = Number(from.slice(0, 4)) < s.year ? "01-01" : from.slice(5);
-  const out = new Map<string, readonly Interval[]>();
-  for (const r of s.rules) if (r.from === r.to && r.hours !== "unknown" && r.from >= start) out.set(r.from, r.hours);
-  return [...out].sort(([a], [b]) => a.localeCompare(b)).map(([md, intervals]) => ({ date: `${s.year}-${md}`, intervals }));
+export function specialDaysFrom(s: Schedule, from: string): { date: string; intervals: readonly Interval[]; byOperator?: true; conflict?: true }[] {
+  const out = new Map<string, { date: string; intervals: readonly Interval[]; byOperator?: true; conflict?: true }>();
+  if (Number(from.slice(0, 4)) <= s.year) {
+    const start = Number(from.slice(0, 4)) < s.year ? "01-01" : from.slice(5);
+    for (const r of s.rules) {
+      if (r.from !== r.to || r.hours === "unknown" || r.from < start) continue;
+      const date = `${s.year}-${r.from}`;
+      out.set(date, s.operator?.covers.includes(date.slice(0, 7)) ? { date, intervals: r.hours, conflict: true } : { date, intervals: r.hours });
+    }
+  }
+  for (const d of s.operator?.days ?? []) if (d.date >= from) out.set(d.date, { date: d.date, intervals: d.hours, byOperator: true });
+  return [...out.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
 /** Ranges (not single dates) still to come, for the "special days" list. */
