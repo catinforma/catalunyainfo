@@ -55,7 +55,7 @@ const VIC_SOURCES: MarketSource[] = [
     name: "Els Mercats setmanals i mensuals",
     publisher: "Ajuntament de Vic",
     url: "https://www.vic.cat/serveis/economia-i-ocupacio/comerc-mercats-consum/copy_of_els-mercats-setmanals-i-mensuals",
-    readOn: "2026-11-25",
+    readOn: "2026-12-02",
     quotes: [
       "Actualment Vic compta amb tres mercats setmanals. Se celebren els dimarts, dissabtes i diumenges",
       "El mercat setmanal del dimarts i del dissabte se celebra al centre de la ciutat: plaça Major i rambles. El mercat setmanal del diumenge se celebra al passeig de la Generalitat. En tots dos casos són mercats amb horari de matí",
@@ -66,7 +66,7 @@ const VIC_SOURCES: MarketSource[] = [
     name: "Festes amb obertura comercial (Festes laborals i mercats de marxants 2026)",
     publisher: "Vic Turisme (Ajuntament de Vic)",
     url: "https://www.victurisme.cat/ca/que-s2019hi-pot-fer/comerc-fires-i-mercats/comerc-de-proximitat/festes-amb-obertura-comercial",
-    readOn: "2026-11-25",
+    readOn: "2026-12-02",
     quotes: [
       "Tots els dimarts i dissabtes laborals i diumenges, amb les següents excepcions en festiu",
       "Dimarts 8 de desembre: mercat normal. Comerç obert",
@@ -78,11 +78,33 @@ const VIC_SOURCES: MarketSource[] = [
     name: "Mercats",
     publisher: "Vic Turisme (Ajuntament de Vic)",
     url: "https://www.victurisme.cat/ca/que-s2019hi-pot-fer/comerc-fires-i-mercats/mercats",
-    readOn: "2026-11-25",
+    readOn: "2026-12-02",
     quotes: ["És al Passeig de la Generalitat cada diumenge de 9 a 2h", "Dimarts i dissabte a la plaça Major, rambla del Carme i rambla del Passeig"],
+  },
+  {
+    // The council's mobility notice for the Mercat Medieval, published 27 Nov 2026, read 2 Dec 2026.
+    // Its text names "dissabte 7 de desembre i dimarts 8 de desembre"; 7 December 2026 is a Monday,
+    // so only the Tuesday is taken as read; the Saturday of the fair (5 Dec) is flagged as pending.
+    id: "vic-ajuntament-medieval",
+    name: "Vic activa un dispositiu especial de mobilitat pel Mercat Medieval (27 de novembre de 2026)",
+    publisher: "Ajuntament de Vic",
+    url: "https://www.vic.cat/ajuntament/comunicacio-i-protocol/noticies/vic-activa-un-dispositiu-especial-de-mobilitat-pel-mercat-medieval-1",
+    readOn: "2026-12-02",
+    quotes: [
+      "que enguany tindrà lloc del 5 al 8 de desembre de 2026",
+      "dissabte 7 de desembre i dimarts 8 de desembre",
+      "tram tallat entre plaça de l’Estació i la rambla Hospital per ubicar-hi les parades del mercat setmanal, que es desplacen excepcionalment al carrer de Jacint Verdaguer",
+    ],
   },
   census("vic-census", "'identificador': '518' Mercat setmanal de Vic (dimarts|dissabte); '519' Mercat setmanal de diumenge de Vic (diumenge)"),
 ];
+
+/** Where the Plaça Major stalls go during the Mercat Medieval (council notice of 27 Nov 2026). */
+const VIC_JACINT_VERDAGUER = l(
+  "carrer de Jacint Verdaguer (entre la plaça de l'Estació i la rambla Hospital)",
+  "calle Jacint Verdaguer (entre la plaza de l'Estació y la rambla Hospital)",
+  "Carrer de Jacint Verdaguer (between Plaça de l'Estació and Rambla Hospital)",
+);
 
 const VIC_MEDIEVAL = {
   id: "mercat-medieval",
@@ -163,23 +185,51 @@ export const VIC: MarketTown = {
       src: "vic-turisme-festes",
       documentRead: false,
     },
+    // Saturday 5 December, first day of the Mercat Medieval: the council's notice moves the weekly
+    // market's stalls to carrer de Jacint Verdaguer on "dissabte 7 de desembre", a date that is a
+    // Monday in 2026. Not a holiday; shown with the new place and flagged as pending.
+    {
+      id: "vic-2026-12-05",
+      markets: ["vic-placa-major"],
+      date: "2026-12-05",
+      kind: "normal",
+      place: VIC_JACINT_VERDAGUER,
+      note: l(
+        "Dissabte 5 de desembre, primer dia del Mercat Medieval: l'Ajuntament porta les parades del mercat setmanal al carrer de Jacint Verdaguer, però el seu avís diu «dissabte 7 de desembre», i el 7 és dilluns.",
+        "Sábado 5 de diciembre, primer día del Mercat Medieval: el Ayuntamiento lleva los puestos del mercado semanal a la calle Jacint Verdaguer, pero su aviso dice «dissabte 7 de desembre» (sábado 7 de diciembre), y el 7 es lunes.",
+        "Saturday 5 December, first day of the Mercat Medieval: the council moves the weekly market's stalls to Carrer de Jacint Verdaguer, but its notice says \"dissabte 7 de desembre\" (Saturday 7 December), and the 7th is a Monday.",
+      ),
+      confirmNote: l(
+        "Confirma el lloc d'aquest dissabte amb l'Ajuntament (mercats@vic.cat).",
+        "Confirma el lugar de este sábado con el Ayuntamiento (mercats@vic.cat).",
+        "Please confirm this Saturday's place with the council (mercats@vic.cat).",
+      ),
+      src: "vic-ajuntament-medieval",
+      documentRead: false,
+    },
+    // «Dimarts 8 de desembre: mercat normal» (victurisme.cat), and the council's own mobility notice
+    // of 27 Nov 2026 moves that day's stalls to carrer de Jacint Verdaguer for the Mercat Medieval.
     {
       id: "vic-2026-12-08",
       markets: ["vic-placa-major"],
       date: "2026-12-08",
       kind: "normal",
+      place: VIC_JACINT_VERDAGUER,
       note: l(
-        "Dimarts 8 de desembre, la Immaculada: mercat normal.",
-        "Martes 8 de diciembre, la Inmaculada: mercado normal.",
-        "Tuesday 8 December, the Immaculate Conception: market as usual.",
+        "Dimarts 8 de desembre, la Immaculada: hi ha mercat, però pel Mercat Medieval les parades es traslladen excepcionalment al carrer de Jacint Verdaguer, entre la plaça de l'Estació i la rambla Hospital (avís de l'Ajuntament del 27/11/2026).",
+        "Martes 8 de diciembre, la Inmaculada: hay mercado, pero por el Mercat Medieval los puestos se trasladan excepcionalmente a la calle Jacint Verdaguer, entre la plaza de l'Estació y la rambla Hospital (aviso del Ayuntamiento del 27/11/2026).",
+        "Tuesday 8 December, the Immaculate Conception: the market is held, but for the Mercat Medieval its stalls move to Carrer de Jacint Verdaguer, between Plaça de l'Estació and Rambla Hospital (council notice of 27 Nov 2026).",
       ),
-      src: "vic-turisme-festes",
-      documentRead: false,
+      src: "vic-ajuntament-medieval",
+      documentRead: true,
     },
     // «Dissabte 26 de desembre: canvi de data a Dijous 24 de desembre». The council agreement that
     // the plan cites (seuelectronica.vic.cat/siac/Tablon_ver_doc.aspx?id=6234) answered HTTP 404 on
-    // 25 Nov 2026 (it is not quoted: it could not be read), so `documentRead` is false and the page
-    // asks the reader to confirm with mercats@vic.cat.
+    // 25 Nov 2026 and again on 2 Dec 2026 (browser user agent and cookies; the e-office now runs on
+    // esPublico Gestiona, whose /board lists only current notices and finds nothing for "9099",
+    // "mercat setmanal" or "festius"; decree 9099/2025 is not among the 420 decrees published at
+    // vic.cat/ajuntament/accio-de-govern/decrets-dalcaldia/2025). It is not quoted: it could not be
+    // read, so `documentRead` is false and the page asks the reader to confirm with mercats@vic.cat.
     {
       id: "vic-2026-12-26",
       markets: ["vic-placa-major"],
@@ -198,7 +248,7 @@ export const VIC: MarketTown = {
   sources: VIC_SOURCES,
   calendarThrough: "2026-12-31",
   noticeUrl: "https://www.victurisme.cat/ca/que-s2019hi-pot-fer/comerc-fires-i-mercats/comerc-de-proximitat/festes-amb-obertura-comercial",
-  checked: "2026-11-25",
+  checked: "2026-12-02",
   related: [VIC_MEDIEVAL],
 };
 

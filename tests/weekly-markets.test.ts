@@ -46,7 +46,9 @@ const mataroSentence = (clock: Clock, locale: MkLocale = "ca") => answerSentence
 test("data: every source, market and exception points at something that exists", () => {
   for (const town of TOWNS) {
     assert.match(town.checked, ISO);
-    assert.ok(town.checked <= WEEKLY_MARKETS_AS_OF);
+    // `checked` is the last day any source of the town was read: never before the family's read, never before a source's.
+    assert.ok(town.checked >= WEEKLY_MARKETS_AS_OF);
+    assert.ok(town.sources.every((s) => s.readOn <= town.checked), `${town.slug}: a source read after "checked"`);
     const sourceIds = new Set(town.sources.map((s) => s.id));
     assert.equal(sourceIds.size, town.sources.length, `${town.slug}: source ids unique`);
     for (const s of town.sources) {
@@ -85,7 +87,7 @@ test("data: Vic's published calendar covers every 2026 Tuesday and Saturday holi
   const move = VIC.exceptions.find((e) => e.date === "2026-12-26")!;
   assert.equal(move.kind, "moved");
   assert.equal(move.movedTo, "2026-12-24");
-  assert.equal(move.documentRead, false, "the council agreement (seuelectronica id 6234) answered 404 on 25 Nov 2026: not claimed as read");
+  assert.equal(move.documentRead, false, "the council agreement (seuelectronica id 6234) answered 404 on 25 Nov and 2 Dec 2026: not claimed as read");
 });
 
 test("normal day: Wednesday 25 Nov 2026 -> Saturday 28 November at the Plaça Major, 'horari de matí' (the council gives no hours)", () => {
@@ -149,7 +151,7 @@ test("midnight rollover: Madrid's date, hours only where the council gives them"
 test("an exception lapses after its date; one only listed (not read in the council's act) asks for confirmation", () => {
   assert.equal(validUntil(VIC.exceptions.find((e) => e.date === "2026-12-26")!), "2026-12-26");
   const active = (iso: string) => activeExceptions(VIC, iso).map((e) => e.date);
-  assert.deepEqual(active("2026-11-25"), ["2026-12-08", "2026-12-26"]);
+  assert.deepEqual(active("2026-11-25"), ["2026-12-05", "2026-12-08", "2026-12-26"]);
   assert.deepEqual(active("2026-12-09"), ["2026-12-26"]);
   assert.deepEqual(active("2026-12-26"), ["2026-12-26"], "still shown on the day itself");
   assert.deepEqual(active("2026-12-27"), [], "gone the day after");
@@ -202,6 +204,45 @@ test("Mataró: a holiday session is 'horari habitual' and sends to the council's
   assert.deepEqual(picks.map((z) => z.id), ["all", "placa-de-cuba", "placa-gran", "pla-d-en-boet", "cirera-molins", "l-escorxador", "cerdanyola"]);
   assert.match(answerSentence(picks[1]!, at("2026-11-25", "16:42"), "ca"), /^Pròxim mercat · Plaça de Cuba: demà, dijous 26 de novembre, entorns de la plaça de Cuba, 9–14 h\.$/);
   assert.match(answerSentence(picks[6]!, at("2026-11-25", "16:42"), "ca"), /^Pròxim mercat · Cerdanyola: dissabte 28 de novembre, passeig de Ramon Berenguer III/);
+});
+
+test("Mercat Medieval days (council notice of 27 Nov 2026): Tuesday 8 Dec held on carrer de Jacint Verdaguer, confirmed; Saturday 5 Dec flagged", () => {
+  const eight = sessionsOn(VIC, "2026-12-08", holidays("vic"));
+  assert.equal(eight.length, 1);
+  assert.equal(eight[0]!.place?.ca.startsWith("carrer de Jacint Verdaguer"), true);
+  assert.equal(eight[0]!.placeConfirmed, true);
+  assert.equal(vicSentence(at("2026-12-07", "10:00")), "Pròxim mercat a Vic: demà, dimarts 8 de desembre, carrer de Jacint Verdaguer (entre la plaça de l'Estació i la rambla Hospital), horari de matí. Canvi de lloc només aquest dia (avís de l'Ajuntament).");
+  assert.match(vicSentence(at("2026-12-07", "10:00"), "es"), /calle Jacint Verdaguer/);
+  assert.match(vicSentence(at("2026-12-07", "10:00"), "en"), /Carrer de Jacint Verdaguer/);
+  const five = sessionsOn(VIC, "2026-12-05", holidays("vic"));
+  assert.equal(five.length, 1);
+  assert.equal(five[0]!.placeConfirmed, false);
+  assert.match(vicSentence(at("2026-12-02", "10:00")), /^Pròxim mercat a Vic: dissabte 5 de desembre, carrer de Jacint Verdaguer .*pendent de confirmar/);
+  // A plain Saturday or Tuesday keeps the usual place.
+  assert.match(vicSentence(at("2026-12-12", "08:00")), /^Pròxim mercat a Vic: avui, dissabte 12 de desembre, plaça Major i rambles/);
+  for (const locale of MARKETS_LOCALES) {
+    const v = townView(VIC, at("2026-12-02"), locale);
+    const byId = new Map(v.exceptions.map((e) => [e.id, e]));
+    assert.equal(byId.get("vic-2026-12-08")!.needsConfirmation, false, `${locale}: 8 Dec read in the council's notice`);
+    assert.equal(byId.get("vic-2026-12-05")!.needsConfirmation, true, locale);
+    assert.match(byId.get("vic-2026-12-05")!.confirmNote!, /mercats@vic\.cat/);
+    assert.equal(byId.get("vic-2026-12-26")!.needsConfirmation, true, `${locale}: the 26 Dec move still rests on Vic Turisme only`);
+    const medieval = v.faq.find((f) => /Medieval/.test(f.q))!;
+    assert.match(medieval.a, /Jacint Verdaguer/, locale);
+    const row = v.rows.find((r) => r.id === "vic-placa-major")!;
+    assert.match(row.next, /Jacint Verdaguer/, `${locale}: the table's next session says where`);
+  }
+});
+
+test("25 December is never a Vic market day, nor shown as the moved one", () => {
+  assert.equal(sessionsOn(VIC, "2026-12-25", holidays("vic")).length, 0);
+  for (const locale of MARKETS_LOCALES) {
+    for (const iso of ["2026-12-02", "2026-12-20", "2026-12-23", "2026-12-24", "2026-12-25"]) {
+      const v = townView(VIC, at(iso, "10:00"), locale);
+      const text = [v.lead, ...v.exceptions.map((e) => e.text), ...v.faq.map((f) => f.a), ...v.rows.map((r) => r.next)].join(" ");
+      assert.ok(!/(dijous|jueves|Thursday) 25|25 de desembre|25 de diciembre|25 December/.test(text), `${locale} ${iso}: ${text}`);
+    }
+  }
 });
 
 test("Mercat Medieval: its own block while it is near, never merged with the weekly sessions, gone after 8 December", () => {

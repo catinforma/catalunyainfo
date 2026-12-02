@@ -97,7 +97,8 @@ export function sessionsOn(town: MarketTown, iso: string, holidayName: HolidayNa
     if (!market.days.includes(weekday)) continue;
     if (own && (own.kind === "cancelled" || own.kind === "moved")) continue;
     if (own?.kind === "normal") {
-      out.push(marketSessionOn(market, iso, "exception"));
+      const session = marketSessionOn(market, iso, "exception");
+      out.push(own.place ? { ...session, place: own.place, placeConfirmed: own.documentRead } : session);
       continue;
     }
     const covered = town.calendarThrough !== null && iso <= town.calendarThrough;

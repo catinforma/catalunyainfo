@@ -67,7 +67,15 @@ export interface MarketException {
   date: string;
   kind: "cancelled" | "moved" | "normal";
   movedTo?: string;
+  /**
+   * Only for "normal": the session is held that day but somewhere else (the
+   * council moves the stalls, e.g. for a fair). Replaces the market's `place`
+   * in the answer for that day only.
+   */
+  place?: L;
   note: L;
+  /** What the reader must confirm, when it is not the town's usual `confirmNote` reason. */
+  confirmNote?: L;
   /** Source id of the page that lists it. */
   src: string;
   /**
@@ -127,4 +135,8 @@ export interface Session {
   movedFrom?: string;
   /** Name of the holiday when `status` is "holiday-unconfirmed". */
   holiday?: string;
+  /** Set when an exception holds the session somewhere else that day (see `MarketException.place`). */
+  place?: L;
+  /** With `place`: whether the council's own notice of the change was read (else the answer flags it as pending). */
+  placeConfirmed?: boolean;
 }
