@@ -1054,6 +1054,111 @@ export function datePagesLine(locale: Locale): Block[] {
   );
 }
 
+/*
+ * Top-3 portfolio, pair P5 (config/top3-portfolio.json, frozen 2 Dec 2026):
+ * "setmana santa 2027 catalunya" and "setmana santa 2027" on the CATALAN
+ * page (treatment). The Spanish page is its CONTROL and must render exactly
+ * as before until the day-28 read (30 Dec 2026, read 2 Jan 2027), so this
+ * block is drawn for Catalan and English only; a test holds that.
+ *
+ * The top 3 on 2 Dec 2026 (femturisme.cat, barcelona-tourist-guide.com,
+ * opusdei.org) give a list of processions (2026 for most rows), no calendar
+ * file and nothing beyond this year. Under the glance box: the week as a
+ * calendar file (.ics, built in the browser from these dates only), how far
+ * it moves from 2026 (the 2026 work calendar, Ordre EMT/66/2025) and the
+ * school Easter breaks of the three school years Ordre EDF/66/2026 fixes
+ * (its PDF, portaldogc.gencat.cat/utilsEADOP/PDF/9653/2147443.pdf, read again
+ * on 2 Dec 2026: «Setmana Santa: del 20 de març al 29 de març de 2027»,
+ * «del 8 d'abril al 17 d'abril de 2028», «del 24 de març al 2 d'abril de
+ * 2029, ambdós inclosos»; the same dates as SCHOOL_YEARS).
+ *
+ * EASTER_TOP3_HOLIDAYS_2028_RECHECK_BY: the block says the 2028 public
+ * holidays are not published; the 2027 order came out on 1 April 2026, so
+ * a test fails from that day to make someone read the DOGC again.
+ */
+export const EASTER_TOP3_HOLIDAYS_2028_RECHECK_BY = "2027-04-01";
+const GOOD_FRIDAY_2026 = (HOLIDAYS_BY_YEAR[EASTER_YEAR - 1] ?? []).find((h) => h.name.en === "Good Friday");
+if (!GOOD_FRIDAY_2026) throw new Error("easter page: no Good Friday in the 2026 calendar");
+export const EASTER_PREVIOUS_GOOD_FRIDAY: string = GOOD_FRIDAY_2026.date;
+export const EASTER_TOP3_LOCALES: readonly Locale[] = ["ca", "en"];
+
+/** "del 20 al 29 de març de 2027" / "20 to 29 March 2027", no weekday (the years differ). */
+function schoolSpan(from: string, to: string, locale: Locale): string {
+  const sameMonth = from.slice(0, 7) === to.slice(0, 7);
+  const start = sameMonth ? String(Number(from.slice(8))) : dm(from, locale);
+  const year = to.slice(0, 4);
+  return locale === "en" ? `${start} to ${dm(to, locale)} ${year}` : `${caDel(start)} ${caAl(dm(to, locale))} de ${year}`;
+}
+
+export function easterTop3Blocks(locale: Locale): Block[] {
+  if (!EASTER_TOP3_LOCALES.includes(locale)) return [];
+  const E = EASTER;
+  // Same day and month a year on (2026 is not a leap year).
+  const earlier = daysBetween(E.goodFriday, addDays(EASTER_PREVIOUS_GOOD_FRIDAY, 365));
+  const years = SCHOOL_YEARS.filter((y) => y.easter[0] >= E.schoolFrom);
+  const ca = locale === "ca";
+  const t = ca
+    ? {
+        h: "Afegeix la Setmana Santa del 2027 al teu calendari",
+        p: `La Setmana Santa del 2027 arriba ${earlier} dies abans que la del 2026, quan el Divendres Sant va ser el ${dm(EASTER_PREVIOUS_GOOD_FRIDAY, "ca")}. Els festius i les vacances escolars, en un arxiu per al calendari del mòbil o de l'ordinador:`,
+        title: "Setmana Santa 2027 a Catalunya",
+        school: "Vacances escolars de Setmana Santa",
+        palm: "Diumenge de Rams",
+        thursday: "Dijous Sant (feiner a Catalunya)",
+        friday: "Divendres Sant (festiu a Catalunya)",
+        sunday: "Diumenge de Pasqua",
+        monday: "Dilluns de Pasqua (festiu a Catalunya, excepte a l'Aran)",
+        download: "Descarrega el calendari (.ics)",
+        note: "Festius: Ordre EMT/52/2026. Vacances escolars: Ordre EDF/66/2026.",
+        scope: "Catalunya",
+        nextH: "Vacances escolars de Setmana Santa: 2027, 2028 i 2029",
+        nextP: `L'Ordre EDF/66/2026 fixa el calendari escolar de tres cursos seguits, així que ja se sap quan seran les vacances de Setmana Santa dels dos anys següents. Els festius laborals del 2028 i el 2029 encara no s'han publicat: la Generalitat els fixa cada any per a l'any següent.`,
+        caption: "Vacances escolars de Setmana Santa a Catalunya (tots dos dies inclosos)",
+        head: ["Curs", "Vacances de Setmana Santa"],
+        source: `Font: ${SCHOOL_SOURCE.name} (${SCHOOL_SOURCE.publisher}).`,
+      }
+    : {
+        h: "Add Easter 2027 to your calendar",
+        p: `Easter 2027 comes ${earlier} days earlier than in 2026, when Good Friday was ${dm(EASTER_PREVIOUS_GOOD_FRIDAY, "en")}. The holidays and the school break, in a file for your phone or computer calendar:`,
+        title: "Easter 2027 in Catalonia",
+        school: "School Easter holidays",
+        palm: "Palm Sunday",
+        thursday: "Maundy Thursday (a working day in Catalonia)",
+        friday: "Good Friday (public holiday in Catalonia)",
+        sunday: "Easter Sunday",
+        monday: "Easter Monday (public holiday in Catalonia, except Aran)",
+        download: "Download the calendar (.ics)",
+        note: "Holidays: Order EMT/52/2026. School holidays: Order EDF/66/2026.",
+        scope: "Catalonia",
+        nextH: "School Easter holidays: 2027, 2028 and 2029",
+        nextP: "Order EDF/66/2026 sets the school calendar for three school years in a row, so the Easter breaks of the next two years are already known. The 2028 and 2029 public holidays are not published yet: the Catalan government sets them each year for the following one.",
+        caption: "School Easter holidays in Catalonia (both days included)",
+        head: ["School year", "Easter holidays"],
+        source: `Source: ${SCHOOL_SOURCE.name} (${SCHOOL_SOURCE.publisher}).`,
+      };
+  return [
+    ...h2(t.h, t.p),
+    {
+      type: "calendar",
+      title: t.title,
+      downloadLabel: t.download,
+      filename: ca ? "setmana-santa-2027-catalunya" : "easter-2027-catalonia",
+      events: [
+        { date: E.schoolFrom, endDate: E.schoolTo, title: t.school, scope: t.scope },
+        { date: E.palmSunday, title: t.palm },
+        { date: E.holyThursday, title: t.thursday, scope: t.scope },
+        { date: E.goodFriday, title: t.friday, scope: t.scope },
+        { date: E.easterSunday, title: t.sunday },
+        { date: E.easterMonday, title: t.monday, scope: t.scope },
+      ],
+      note: t.note,
+    } as Block,
+    ...h2(t.nextH, t.nextP),
+    list(...years.map((y) => `${y.label}: ${schoolSpan(y.easter[0], y.easter[1], locale)}`)),
+    ...paras(t.source),
+  ];
+}
+
 export function buildEasterBody(locale: Locale): Block[] {
   const E = EASTER;
   const school = schoolEdges();
@@ -1136,6 +1241,9 @@ export function buildEasterBody(locale: Locale): Block[] {
       ),
       // 25 Nov 2026 (ci-demanda, audit opportunity 5): the planning block comes first. Body only.
       ...planBlocks("ca"),
+      // Top-3 portfolio P5 (2 Dec 2026): calendar file, the move from 2026, the next school Easter breaks. Not in Spanish (control).
+      // After the planning block (which must follow the sources box) and without a table (the first table is the day table).
+      ...easterTop3Blocks("ca"),
       // 25 Nov 2026 (ci-demanda): "quan es setmana santa 2027" (151 impressions in 14 days at 8.6, 0 clicks)
       // was answered only in the FAQ and the glance table; now a visible H2 in the query's words. Same dates as
       // the glance table and the FAQ (Ordre EMT/52/2026, treball.gencat.cat 2027 calendar: "26 de març, divendres",
@@ -1396,6 +1504,9 @@ export function buildEasterBody(locale: Locale): Block[] {
     ),
     // 25 Nov 2026 (ci-demanda, audit opportunity 5): the planning block comes first. Body only.
     ...planBlocks("en"),
+    // Top-3 portfolio P5 (2 Dec 2026): calendar file, the move from 2026, the next school Easter breaks. Not in Spanish (control).
+    // After the planning block (which must follow the sources box) and without a table (the first table is the day table).
+    ...easterTop3Blocks("en"),
     // 25 Nov 2026 (ci-demanda): same H2 as the Catalan edition, in English.
     ...h2(
       `When is Holy Week ${EASTER_YEAR} in Catalonia?`,

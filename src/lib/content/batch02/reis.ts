@@ -1499,6 +1499,88 @@ function keyFactItems(locale: Locale, barcelona: Parade | null): { label: string
   ];
 }
 
+/*
+ * Top-3 portfolio, pair P6 (config/top3-portfolio.json, frozen 2 Dec 2026):
+ * "cabalgata de reyes 2027" on the SPANISH page (treatment). The Catalan page
+ * is its CONTROL and must render exactly as before until the day-28 read
+ * (30 Dec 2026, read 2 Jan 2027), so this block is drawn for Spanish and
+ * English only; a test holds that.
+ *
+ * The top 3 on 2 Dec 2026 (escapadaambnens.com, rove.me, irbarcelona.org;
+ * timeout.es refused the fetch) print Barcelona's 2026 times as if they were
+ * 2027's and no other town. Under the glance box: the parades whose council
+ * HAS published the 2027 time (the same rows as the town table below, each
+ * with its council page and read date), Barcelona's status, and a calendar
+ * file. Barcelona's programme was not out on 2 Dec 2026 (barcelona.cat
+ * "La Cavalcada de Reis" and the council's press tag "reis" read that day:
+ * only the participants' draw for 2027); nothing about it is guessed.
+ */
+export const REIS_TOP3_LOCALES: readonly Locale[] = ["es", "en"];
+/** The day Barcelona's 2027 programme was last looked for, for this block. */
+export const REIS_TOP3_BCN_CHECKED = "2026-12-02";
+/** While Barcelona's 2027 parade is not filled in, a test fails from this day: look again and move REIS_TOP3_BCN_CHECKED. */
+export const REIS_TOP3_BCN_RECHECK_BY = "2026-12-05";
+
+export function reisTop3Blocks(locale: Locale, announced: Announced2027 = ANNOUNCED_2027): Block[] {
+  if (!REIS_TOP3_LOCALES.includes(locale)) return [];
+  const es = locale === "es";
+  const confirmed = allTowns(announced).filter((t) => t.slot && t.slot.date === PARADE_DAY);
+  const bcn = announced.barcelona;
+  const council = es ? "Ayuntamiento" : "City Council";
+  const read = (iso: string) => (es ? `consultada el ${dateYear(iso, "es")}` : `read on ${dateYear(iso, "en")}`);
+  const rows: string[][] = [
+    bcn
+      ? ["Barcelona", bcn.time, `${localPlace(bcn.start ?? "", locale)}${bcn.end ? ` → ${localPlace(bcn.end, locale)}` : ""}`, `[${council}](${bcn.url}), ${read(bcn.read)}`]
+      : ["Barcelona", es ? "Por confirmar" : "To be confirmed", es ? "Aún no publicado" : "Not published yet", es ? `Comprobado el ${dateYear(REIS_TOP3_BCN_CHECKED, "es")}` : `Checked on ${dateYear(REIS_TOP3_BCN_CHECKED, "en")}`],
+    ...confirmed.map((t) => {
+      const p = t.slot!;
+      return [t.name, p.time, `${p.start ? localPlace(p.start, locale) : ""}${p.end ? ` → ${localPlace(p.end, locale)}` : ""}`, `[${council}](${p.url}), ${read(p.read)}`];
+    }),
+  ];
+  const names = joinList(confirmed.map((t) => t.name), locale);
+  const t = es
+    ? {
+        h: "Cabalgatas de Reyes 2027 con hora ya publicada",
+        p: `A ${dateYear(REIS_TOP3_BCN_CHECKED, "es")}, ${confirmed.length} ayuntamientos ya han publicado la hora de su cabalgata del martes 5 de enero de 2027: ${names}. ${bcn ? "Barcelona también." : "Barcelona todavía no: en cuanto la publique, la añadimos aquí y en la tabla de abajo."} Las demás ciudades, con su cabalgata de 2026 como referencia, están más abajo.`,
+        caption: "Cabalgatas de Reyes del 5 de enero de 2027 con hora publicada por el ayuntamiento",
+        head: ["Ciudad", "Salida", "Recorrido (inicio → final)", "Fuente"],
+        cal: "Cabalgatas de Reyes 2027",
+        download: "Añadir al calendario (.ics)",
+        event: (name: string, time: string) => `Cabalgata de Reyes de ${name} (salida a las ${time})`,
+        bcnEvent: "Cabalgata de Reyes de Barcelona (hora por confirmar)",
+        reyes: "Día de Reyes: festivo en toda Cataluña",
+        note: "Días enteros: la hora de cada cabalgata va en el título. Puede cambiar por el tiempo el mismo día: mira los avisos del ayuntamiento.",
+      }
+    : {
+        h: "2027 Three Kings parades with a published time",
+        p: `As of ${dateYear(REIS_TOP3_BCN_CHECKED, "en")}, ${confirmed.length} councils have published the time of their parade on Tuesday 5 January 2027: ${names}. ${bcn ? "Barcelona has too." : "Barcelona has not yet: we will add it here and in the table below as soon as it does."} The other towns, with their 2026 parade for reference, are further down.`,
+        caption: "Three Kings parades on 5 January 2027 with a time published by the council",
+        head: ["Town", "Start", "Route (start → end)", "Source"],
+        cal: "Three Kings parades 2027",
+        download: "Add to calendar (.ics)",
+        event: (name: string, time: string) => `${name} Three Kings parade (starts at ${time})`,
+        bcnEvent: "Barcelona Three Kings parade (time to be confirmed)",
+        reyes: "Three Kings' Day: public holiday across Catalonia",
+        note: "All-day entries: each parade's time is in its title. It can change on the day because of the weather: check the council's notices.",
+      };
+  return [
+    ...h2(t.h, t.p),
+    table(t.caption, t.head, rows),
+    {
+      type: "calendar",
+      title: t.cal,
+      downloadLabel: t.download,
+      filename: es ? "cabalgatas-reyes-2027" : "three-kings-parades-2027",
+      events: [
+        { date: PARADE_DAY, title: bcn ? t.event("Barcelona", bcn.time) : t.bcnEvent, scope: "Barcelona" },
+        ...confirmed.map((x) => ({ date: PARADE_DAY, title: t.event(x.name, x.slot!.time), scope: x.name })),
+        { date: REIS_DAY, title: t.reyes, scope: es ? "Cataluña" : "Catalonia" },
+      ],
+      note: t.note,
+    } as Block,
+  ];
+}
+
 export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNCED_2027): Block[] {
   const L = <T,>(value: Record<Locale, T>) => value[locale];
   const bcn = announced.barcelona;
@@ -1533,6 +1615,8 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
   return [
     lead(reisLead(locale, bcn)),
     keyFacts(L({ ca: "La Cavalcada de Reis 2027, d'un cop d'ull", es: "La Cabalgata de Reyes 2027, de un vistazo", en: "The 2027 Three Kings parade at a glance" }), keyFactItems(locale, bcn)),
+    // Top-3 portfolio P6 (2 Dec 2026): the 2027 parades with a published time and a calendar file. Not in Catalan (control).
+    ...reisTop3Blocks(locale, announced),
     callout(
       "official",
       L({ ca: "Com tractem les dates", es: "Cómo tratamos las fechas", en: "How we handle dates" }),
