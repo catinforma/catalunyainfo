@@ -197,5 +197,109 @@ class Render(unittest.TestCase):
         self.assertIn("cau més d'un 20%", md)
 
 
+class OrdinaryBase(unittest.TestCase):
+    """Plan v4 section 1: ordinary-day median, milestones, ratio and the frozen top-3 portfolio."""
+
+    def test_exceptional_file_parses_and_was_frozen_with_the_2_dec_baseline(self):
+        exc = W.load_exceptional()
+        for d in ("2026-11-03", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-29", "2026-12-08"):
+            self.assertIn(d, exc)
+        self.assertNotIn("2026-11-08", exc)  # not on the list on 2 Dec: it must not be added after the fact
+        self.assertEqual(W.load_exceptional("/nonexistent"), {})
+
+    def test_bad_date_in_exceptional_file_fails(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+            f.write("2026-13-01|typo\n")
+        try:
+            with self.assertRaises(ValueError):
+                W.load_exceptional(f.name)
+        finally:
+            os.unlink(f.name)
+
+    def test_ordinary_median_and_milestone_days(self):
+        start = dt.date(2026, 11, 1)
+        days = [[str(start + dt.timedelta(days=i)), 1000 + i] for i in range(30)]
+        days[10][1] = 12000  # 2026-11-11, exceptional
+        exc = {"2026-11-11": "vaga", "2026-11-29": "eleccions"}
+        o = W.ordinary(days, exc)
+        self.assertEqual((o["first"], o["last"], o["days"]), ("2026-11-03", "2026-11-30", 28))
+        self.assertEqual(o["ordinary_days"], 26)
+        self.assertEqual(o["excluded"], ["2026-11-11", "2026-11-29"])
+        ordv = sorted(1000 + i for i in range(2, 30) if i not in (10, 28))
+        self.assertEqual(o["ordinary_median"], (ordv[12] + ordv[13]) / 2)
+        self.assertEqual((o["ge1500"], o["ge10000"]), (1, 1))
+        self.assertIsNone(W.ordinary(days[:10], exc))
+
+    def test_ratio_on_common_dates_and_clicks_needed(self):
+        r, g, c, n = W.ratio_days([["2026-11-01", 50], ["2026-11-02", 60], ["2026-11-03", 999]],
+                                  [["2026-11-01", 100, 5000, 7.0], ["2026-11-02", 100, 5000, 7.0]])
+        self.assertEqual((g, c, n), (110, 200, 2))
+        self.assertAlmostEqual(r, 0.55)
+        # base report 2 Dec 2026: ratio 35.319/65.117 -> 10.000 sessions need 15.671 GSC clicks/day
+        self.assertEqual(round(W.clicks_needed(10_000, 35319 / 65117)), 15671)
+        self.assertEqual(round(W.clicks_needed(1_500, 0.6)), 2125)  # plan v4 table
+        self.assertIsNone(W.clicks_needed(1_500, None))
+
+    def test_frozen_portfolio_file(self):
+        pf = W.load_portfolio()
+        self.assertEqual(pf["frozen"], "2026-12-02")
+        q = pf["queries"]
+        self.assertLessEqual(len(q), 24)
+        self.assertEqual(len({(x["query"], x["url"]) for x in q}), len(q))
+        for x in q:
+            self.assertTrue(x["url"].startswith("/") and x["url"].endswith("/"), x)
+            self.assertTrue(4 <= x["position"] <= 10 and x["impressions"] >= 120 and x["weeks_active"] >= 3, x)
+            self.assertNotIn("catalunyainfo", x["query"])
+        pairs = pf["pairs"]
+        self.assertEqual(len(pairs), 6)
+        urls = [p["treatment"] for p in pairs] + [p["control"] for p in pairs]
+        self.assertEqual(len(set(urls)), 12)
+
+    def test_portfolio_positions_count_only_the_frozen_url(self):
+        pf = {"queries": [{"query": "a", "url": "/es/guias/a/", "role": "tractament"},
+                          {"query": "b", "url": "/ca/guies/b/"}, {"query": "c", "url": "/es/c/"}]}
+        h = "https://www.catalunyainfo.com"
+        rows = [["a", h + "/es/guias/a/", 5, 100, 2.0], ["a", h + "/es/guias/a/#faq", 1, 100, 4.0],
+                ["a", h + "/es/other/", 9, 900, 1.0], ["b", h + "/ca/guies/b/", 0, 10, 6.0]]
+        got = W.portfolio_positions(pf, rows)
+        self.assertEqual([(c, i) for _, c, i, _ in got], [(6, 200), (0, 10), (0, 0)])
+        self.assertAlmostEqual(got[0][3], 3.0)
+        self.assertIsNone(got[2][3])
+
+    def test_render_base_section(self):
+        d = sample_data()
+        start = dt.date(2026, 11, 9)
+        d["ga4"]["total_daily"] = [[str(start + dt.timedelta(days=i)), 1000] for i in range(28)]
+        d["ga4"]["total_daily"][2][1] = 1600  # 11/11, exceptional
+        d["ga4"]["google_daily"] = [[str(start + dt.timedelta(days=i)), 60] for i in range(28)]
+        d["gsc"]["daily_28"] = [[str(start + dt.timedelta(days=i)), 100, 5000, 7.0] for i in range(26)]
+        d["ga4"]["landing_ga_week"] = [["/es/guias/a", 700], ["/ca/guies/b", 200], ["(not set)", 100]]
+        d["ga4"]["landing_ga_prev"] = [["/es/guias/a", 500]]
+        h = "https://www.catalunyainfo.com"
+        d["gsc"]["portfolio_rows"] = [["q1", h + "/es/guias/a/", 3, 50, 2.5], ["q2", h + "/ca/guies/b/", 0, 40, 7.0]]
+        pf = {"frozen": "2026-12-02", "queries": [{"query": "q1", "url": "/es/guias/a/", "role": "tractament"},
+                                                   {"query": "q2", "url": "/ca/guies/b/", "role": "control"},
+                                                   {"query": "q3", "url": "/es/x/"}]}
+        md, s = W.render(d, prev={"ord_median": 900}, exceptional={"2026-11-11": "vaga"}, portfolio=pf)
+        self.assertEqual(s["ord_median"], 1000)
+        self.assertEqual((s["ord_days"], s["days_ge1500"], s["days_ge10000"]), (27, 1, 0))
+        self.assertAlmostEqual(s["ratio_28"], 0.6)
+        self.assertEqual((s["portfolio_n"], s["portfolio_seen"], s["portfolio_top3"]), (3, 2, 1))
+        self.assertIn("**mediana dels dies ordinaris 1.000** (27 dies; Δ vs tauler anterior +11,1%)", md)
+        self.assertIn("| 10.000 | 9.000 | 10,00 | 14.167 |", md)  # 10.000 x 0,85 / 0,6
+        self.assertIn("| /es/guias/ | 700 | 70,0% | 500 | +40,0% |", md)
+        self.assertIn("**1 de 3** consultes a posició ≤3", md)
+        self.assertIn("sense observació: 1", md)
+        self.assertIn("«q1» (2,50)", md)
+
+    def test_old_raw_json_without_new_series_is_reported_not_estimated(self):
+        d = sample_data()
+        md, s = W.render(d, exceptional={}, portfolio={"queries": []})
+        self.assertIn("Ràtio de 28 dies: ND", md)
+        self.assertIn("Cartera top 3: ND", md)
+        self.assertNotIn("ratio_28", s)
+
+
 if __name__ == "__main__":
     unittest.main()

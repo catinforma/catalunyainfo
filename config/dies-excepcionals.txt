@@ -1,0 +1,51 @@
+# Dies excepcionals per a la «base ordinària» de GA4 (pla v4, secció 1; scripts/weekly_dashboard.py).
+# Format: AAAA-MM-DD|motiu   (una línia per dia; # = comentari)
+#
+# Regla (fixada el 2/12/2026 ABANS de calcular cap xifra amb aquesta llista):
+#   - el dia D i la vigília D-1 de cada vaga d'àmbit estatal o català i de cada elecció que té una guia
+#     datada a la web (la gent ho cerca la vigília: «¿hay huelga mañana?»);
+#   - l'endemà d'unes eleccions (resultats);
+#   - festius de Catalunya o d'Espanya i la seva vigília quan hi ha una peça estacional que en depèn;
+#   - els dies que el cap ha marcat a mà (3/11).
+#   Vagues sectorials d'una altra comunitat (residències de Bizkaia/Gipuzkoa, neteja, perfumeria,
+#   càrnies) no compten. La sèrie completa es conserva sempre; aquí només es diu quins dies no
+#   entren a la mediana ordinària. Les dates futures s'afegeixen ABANS que arribin, mai després
+#   d'haver vist el trànsit.
+#
+# Octubre-novembre 2026 (finestres de la base del 2/12/2026)
+2026-10-27|vigília vaga de metges (Catalunya)
+2026-10-28|vaga de metges (Catalunya)
+2026-10-29|vaga de Renfe
+2026-10-30|vaga d'Ouigo; vigília de Tots Sants
+2026-10-31|castanyada; vigília de Tots Sants
+2026-11-01|Tots Sants (festiu)
+2026-11-03|marcat pel cap (vagues; republicació del hub de vagues)
+2026-11-09|vigília vaga de Renfe 10/11
+2026-11-10|vaga de Renfe; vigília vaga general 11N
+2026-11-11|vaga general 11N
+2026-11-15|vigília vaga de metges SMU 16/11
+2026-11-16|vaga de metges SMU; vigília vaga ferroviària 17/11
+2026-11-17|vaga ferroviària
+2026-11-19|vigília vaga estudiantil 20/11
+2026-11-20|vaga estudiantil
+2026-11-22|vigília vaga de Renfe/Correus 23/11
+2026-11-23|vaga de Renfe (desconvocada el 20/11) i Correus
+2026-11-25|vigília vaga d'educació 26/11
+2026-11-26|vaga d'educació (Catalunya) i escoles de Madrid
+2026-11-28|vigília eleccions generals 29N
+2026-11-29|eleccions generals 29N
+2026-11-30|endemà de les eleccions (resultats)
+# Desembre 2026 - gener 2027 (previsibles, posats abans)
+2026-12-05|vigília Constitució
+2026-12-06|dia de la Constitució
+2026-12-07|vigília Immaculada (pont)
+2026-12-08|Immaculada (festiu)
+2026-12-21|vigília sorteig de la Loteria de Nadal
+2026-12-22|sorteig de la Loteria de Nadal
+2026-12-24|Nit de Nadal
+2026-12-25|Nadal (festiu)
+2026-12-26|Sant Esteve (festiu)
+2026-12-31|Cap d'Any (vigília); sorteig de la Grossa
+2027-01-01|Any Nou (festiu)
+2027-01-05|vigília de Reis
+2027-01-06|Reis (festiu); sorteig del Nen
