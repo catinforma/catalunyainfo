@@ -66,23 +66,41 @@ import { OPENING_2027 } from "./shops";
  *    será decidida libremente por cada comerciante.» Art. 26.2: «queda
  *    prohibido ofertar, como rebajados, artículos deteriorados».
  *
+ * 2 Dec 2026 (worker 27B, docs/SEO_EXPERIMENTS.md; body only, the title,
+ * description, H1 and lead are inside their window until 23 Dec): every source
+ * above re-read with curl, same quotes word for word (BOE Llei 18/2017 still
+ * "Última actualización publicada el 31/12/2025"; its note on art. 20.6: "Se
+ * declara que el apartado 6 no es inconstitucionalidad interpretado en los
+ * términos del fundamento jurídico 3, por Sentencia del TC 117/2022"; Consum
+ * page still "Data d'actualització: 02.01.2026"; the press note "3 de gener
+ * (Rebaixes d’hivern)"; Ordre EMT/89/2026 art. 1 "3 de gener", art. 5 "el
+ * dia 10 de gener i el dia 5 de"). Still NO 2027 recommendation of the
+ * Consell Assessor (web search on gencat.cat, govern.cat, ccam.gencat.cat;
+ * DOGC summaries 9785-9807 hold no title on "rebaixes"). Media dates (7 Jan,
+ * 6 Mar) still not used. Four FAQ in the searchers' words (GSC 28 days:
+ * "rebajas enero 2027", "cuando empiezan las rebajas de enero 2027",
+ * "cuando son las rebajas de enero 2027"): 7 January, Barcelona, Reis day,
+ * starting before Reis. Facts: Ordre EMT/52/2026 (7 Jan 2027 is not a
+ * holiday), Llei 18/2017 art. 36.2.d (6 Jan closed), arts. 20.6-20.7 and 20.4,
+ * Ley 7/1996 art. 25, Barcelona's ZGAT (15 May-15 Sep, council page read 2 Dec).
+ *
  * Date guards (tests/winter-sales.test.ts): re-read the Generalitat's pages for
  * a 2027 recommendation by `rereadBy`, and the page must be rewritten (tense,
  * dates) before `rollBy`, the first opening Sunday.
  */
 export const WINTER_SALES = {
-  asOf: "2026-11-25",
+  asOf: "2026-12-02",
   /** Re-read the Generalitat's pages for a 2027 recommendation by this day (the weeks before the sales). */
   rereadBy: "2026-12-22",
   /** The page speaks of 3 January as ahead of us: rewrite it from this day. */
   rollBy: "2027-01-03",
   read: {
-    law: "2026-11-25T16:29+01:00",
-    consum: "2026-11-25T16:57+01:00",
-    ccam2022: "2026-11-25T16:56+01:00",
-    pressNote: "2026-11-25T16:56+01:00",
-    order: "2026-11-25T17:24+01:00",
-    state: "2026-11-25T17:24+01:00",
+    law: "2026-12-02T11:28+01:00",
+    consum: "2026-12-02T11:28+01:00",
+    ccam2022: "2026-12-02T11:32+01:00",
+    pressNote: "2026-12-02T11:28+01:00",
+    order: "2026-12-02T11:32+01:00",
+    state: "2026-12-02T11:32+01:00",
   },
   /** The first general opening day of 2027 and the default municipal day after it (the shops guide's table). */
   firstSunday: OPENING_2027.general[0],
@@ -134,6 +152,44 @@ type Copy = {
   callout: string;
 };
 
+/** 7 January 2027: a Thursday, not a holiday in Catalonia (Ordre EMT/52/2026 lists 1 and 6 January only). */
+export const DAY_AFTER_REIS = "2027-01-07";
+
+/**
+ * 2 Dec 2026: four questions in the words people search ("rebajas enero 2027",
+ * "cuando son las rebajas de enero 2027", "cuando empiezan las rebajas de
+ * enero 2027"), each answered from the texts above. No start date is given:
+ * there is none in force for 2027.
+ */
+function extraFaq(L: Locale): { question: string; answer: string }[] {
+  const after = weekdayDayMonth(DAY_AFTER_REIS, L);
+  const first = weekdayDayMonth(W.firstSunday, L);
+  const recFrom = dayMonth(mmdd(W.lastRecommendation.from), L);
+  const recDate = dayMonthYear(W.lastRecommendation.published, L);
+  if (L === "ca") {
+    return [
+      { question: "Comencen les rebaixes el 7 de gener del 2027?", answer: `No hi ha cap data oficial d'inici: cada botiga tria la seva i l'ha d'anunciar. El ${after} del 2027 és un dia feiner a Catalunya (no és festiu). L'única recomanació de la Generalitat que hem trobat, la ${caDel(recDate)}, començava el ${recFrom}, però era per a un altre any; per al 2027, a 2 de desembre de 2026 no n'hi ha cap de publicada.` },
+      { question: "Quan són les rebaixes de gener del 2027 a Barcelona?", answer: `A Barcelona valen les mateixes regles que a la resta de Catalunya: no hi ha data oficial i cada botiga anuncia el seu període. El ${first} és dia d'obertura del calendari general; Barcelona encara no ha publicat els seus dos dies propis del 2027 (consultat el 2 de desembre de 2026). Al gener, la zona turística no amplia l'obertura: només s'aplica del 15 de maig al 15 de setembre.` },
+      { question: "Obren les botigues el dia de Reis, el 6 de gener del 2027?", answer: "Les que segueixen l'horari general, no: el 6 de gener és dia de tancament obligatori (Llei 18/2017, article 36.2.d). Hi poden obrir les botigues exemptes, com les fleques, les de conveniència o les d'alimentació de fins a 300 m². El dimarts 5 de gener és un dia feiner." },
+      { question: "Es poden avançar les rebaixes abans de Reis?", answer: "La llei catalana només preveu que la Generalitat recomani unes dates (Llei 18/2017, article 20.6) i la llei estatal deixa el període al criteri de cada comerciant (Llei 7/1996, article 25): cap de les dues no fixa un dia abans del qual no es pugui començar. El que sí que cal és anunciar la venda com a «rebaixes» i amb el període, i que els productes s'hagin posat a la venda a la botiga almenys durant el mes anterior." },
+    ];
+  }
+  if (L === "es") {
+    return [
+      { question: "¿Empiezan las rebajas el 7 de enero de 2027?", answer: `No hay ninguna fecha oficial de inicio: cada tienda elige la suya y debe anunciarla. El ${after} de 2027 es laborable en Cataluña (no es festivo). La única recomendación de la Generalitat que hemos encontrado, la del ${recDate}, empezaba el ${recFrom}, pero era para otro año; para 2027, a 2 de diciembre de 2026 no hay ninguna publicada.` },
+      { question: "¿Cuándo son las rebajas de enero 2027 en Barcelona?", answer: `En Barcelona rigen las mismas reglas que en el resto de Cataluña: no hay fecha oficial y cada tienda anuncia su periodo. El ${first} es día de apertura del calendario general; Barcelona aún no ha publicado sus dos días propios de 2027 (consultado el 2 de diciembre de 2026). En enero, la zona turística no amplía la apertura: solo se aplica del 15 de mayo al 15 de septiembre.` },
+      { question: "¿Abren las tiendas el día de Reyes, el 6 de enero de 2027?", answer: "Las que siguen el horario general, no: el 6 de enero es día de cierre obligatorio (Llei 18/2017, artículo 36.2.d). Pueden abrir las tiendas exentas, como las panaderías, las de conveniencia o las de alimentación de hasta 300 m². El martes 5 de enero es laborable." },
+      { question: "¿Se pueden adelantar las rebajas a antes de Reyes?", answer: "La ley catalana solo prevé que la Generalitat recomiende unas fechas (Llei 18/2017, artículo 20.6) y la ley estatal deja el periodo al criterio de cada comerciante (Ley 7/1996, artículo 25): ninguna de las dos fija un día antes del cual no se pueda empezar. Lo que sí hace falta es anunciar la venta como «rebajas» y con su periodo, y que los productos se hayan puesto a la venta en la tienda al menos durante el mes anterior." },
+    ];
+  }
+  return [
+    { question: "Do the sales start on 7 January 2027?", answer: `There is no official start date: each shop picks its own and must announce it. ${capitalize(after)} 2027 is a working day in Catalonia (not a public holiday). The only Generalitat recommendation we found, from ${recDate}, started on ${recFrom}, but it was for another year; for 2027, as of 2 December 2026 none has been published.` },
+    { question: "When are the January 2027 sales in Barcelona?", answer: `Barcelona follows the same rules as the rest of Catalonia: there is no official date and each shop announces its own period. ${capitalize(first)} is an opening day in the general calendar; Barcelona has not published its own two days for 2027 yet (checked on 2 December 2026). In January the tourist zone does not extend opening: that applies only from 15 May to 15 September.` },
+    { question: "Are shops open on Three Kings Day, 6 January 2027?", answer: "Shops on the general timetable are not: 6 January is a closing day by law (Llei 18/2017, article 36.2.d). Exempt shops may open, such as bakeries, convenience stores and food shops of up to 300 m². Tuesday 5 January is a working day." },
+    { question: "Can shops start their sales before Three Kings Day?", answer: "Catalan law only provides for the Generalitat to recommend dates (Llei 18/2017, article 20.6), and State law leaves the period to each trader (Law 7/1996, article 25): neither sets a day before which sales may not start. What is required is to announce the sale as \"sales\" with its period, and that the products were on sale in the shop for at least the month before." },
+  ];
+}
+
 function copy(L: Locale): Copy {
   const first = weekdayDayMonth(W.firstSunday, L);
   const firstDm = dayMonth(W.firstSunday, L);
@@ -161,7 +217,7 @@ function copy(L: Locale): Copy {
       law: [
         `L'article 20 de la Llei 18/2017, de comerç, serveis i fires, diu que les temporades habituals de rebaixes són l'hivern i l'estiu i que cada any, abans del 30 de setembre, el Consell Assessor de la Generalitat en matèria de comerç ha de **recomanar** les dates d'inici i de final de les temporades de l'any següent. És una recomanació, no una obligació: l'Agència Catalana del Consum ho resumeix així, «els establiments poden decidir lliurement si fan o no rebaixes –no hi estan obligats–».`,
         `El que sí que exigeix la llei és que la venda s'anunciï amb el nom «rebaixes» i amb el detall del període, que els productes rebaixats s'hagin posat a la venda en aquell establiment almenys durant un mes just abans, i que no s'hi vengui material defectuós ni unitats comprades expressament per a les rebaixes. Per això el període que val per a una botiga és el que ella té anunciat.`,
-        `Les dates que més es repeteixen als mitjans (com «del 7 de gener al 6 de març») no surten de cap text oficial que haguem pogut llegir. L'única recomanació que hem trobat és la ${caDel(recDate)}: ${caDel(recFrom)} ${caAl(recTo)}. No sabem si el Consell Assessor n'ha aprovat cap altra per al 2027; ho tornarem a mirar abans de les rebaixes.`,
+        `Les dates que més es repeteixen als mitjans (com «del 7 de gener al 6 de març») no surten de cap text oficial que haguem pogut llegir. L'única recomanació que hem trobat és la ${caDel(recDate)}: ${caDel(recFrom)} ${caAl(recTo)}. El 2 de desembre de 2026 l'hem tornat a buscar als webs de la Generalitat i del Consorci de Comerç, Artesania i Moda i al DOGC, i no n'hi ha cap de publicada per al 2027; ho tornarem a mirar abans de les rebaixes.`,
       ],
       sundaysH: "Quin diumenge obren les botigues a les rebaixes del gener del 2027",
       sundays: [
@@ -197,6 +253,7 @@ function copy(L: Locale): Copy {
         { question: "Les botigues han d'acceptar canvis i devolucions a les rebaixes?", answer: "No, si el producte està en perfecte estat i la botiga no ha anunciat que admet canvis. Si els admet, ha d'explicar les condicions. Les compres per internet tenen almenys 14 dies per retornar-les." },
         { question: "Quin ha de ser el preu «original» d'un article rebaixat?", answer: `El més baix que hagi tingut aquell producte a la botiga durant els ${n.originalPriceDays} dies anteriors a l'inici de les rebaixes, segons l'Agència Catalana del Consum.` },
         { question: "Una botiga pot dir que a les rebaixes no accepta targeta?", answer: "No: si accepta targetes habitualment, no pot limitar-ne l'ús durant les rebaixes." },
+        ...extraFaq("ca"),
         { question: "Hi ha una data oficial de rebaixes a tot Espanya?", answer: "No. La llei estatal deixa que cada comerciant triï quan fa rebaixes i quant duren (Llei 7/1996, article 25, des del Reial decret llei 20/2012)." },
       ],
       callout: "Llei 18/2017 (text consolidat del BOE), Agència Catalana del Consum, CCAM, nota de premsa de la Generalitat, Ordre EMT/89/2026 i Llei 7/1996. No hi ha cap data d'inici o final de les rebaixes del 2027 en un text oficial.",
@@ -219,7 +276,7 @@ function copy(L: Locale): Copy {
       law: [
         `El artículo 20 de la Ley 18/2017, de comercio, servicios y ferias, dice que las temporadas habituales de rebajas son el invierno y el verano y que cada año, antes del 30 de septiembre, el Consell Assessor de la Generalitat en materia de comercio debe **recomendar** las fechas de inicio y fin de las temporadas del año siguiente. Es una recomendación, no una obligación: la Agència Catalana del Consum lo resume así, «los establecimientos pueden decidir libremente si hacen o no rebajas, no están obligados».`,
         `Lo que sí exige la ley es que la venta se anuncie con el nombre «rebajas» y con el detalle del periodo, que los productos rebajados se hayan puesto a la venta en ese establecimiento al menos un mes justo antes, y que no se vendan productos defectuosos ni unidades compradas expresamente para las rebajas. Por eso el periodo que vale para una tienda es el que ella tiene anunciado.`,
-        `Las fechas que más se repiten en los medios (como «del 7 de enero al 6 de marzo») no salen de ningún texto oficial que hayamos podido leer. La única recomendación que hemos encontrado es la del ${recDate}: del ${recFrom} al ${recTo}. No sabemos si el Consell Assessor ha aprobado otra para 2027; volveremos a mirarlo antes de las rebajas.`,
+        `Las fechas que más se repiten en los medios (como «del 7 de enero al 6 de marzo») no salen de ningún texto oficial que hayamos podido leer. La única recomendación que hemos encontrado es la del ${recDate}: del ${recFrom} al ${recTo}. El 2 de diciembre de 2026 la hemos vuelto a buscar en las webs de la Generalitat y del Consorci de Comerç, Artesania i Moda y en el DOGC, y no hay ninguna publicada para 2027; volveremos a mirarlo antes de las rebajas.`,
       ],
       sundaysH: "Qué domingo abren las tiendas en las rebajas de enero de 2027",
       sundays: [
@@ -255,6 +312,7 @@ function copy(L: Locale): Copy {
         { question: "¿Tienen las tiendas que aceptar cambios y devoluciones en las rebajas?", answer: "No, si el producto está en perfecto estado y la tienda no ha anunciado que admite cambios. Si los admite, debe explicar las condiciones. Las compras por internet tienen al menos 14 días para devolverlas." },
         { question: "¿Cuál debe ser el precio «original» de un artículo rebajado?", answer: `El más bajo que haya tenido ese producto en la tienda durante los ${n.originalPriceDays} días anteriores al inicio de las rebajas, según la Agència Catalana del Consum.` },
         { question: "¿Puede una tienda decir que en rebajas no acepta tarjeta?", answer: "No: si acepta tarjetas habitualmente, no puede limitar su uso durante las rebajas." },
+        ...extraFaq("es"),
         { question: "¿Hay una fecha oficial de rebajas para toda España?", answer: "No. La ley estatal deja que cada comerciante elija cuándo hace rebajas y cuánto duran (Ley 7/1996, artículo 25, desde el Real Decreto-ley 20/2012)." },
       ],
       callout: "Ley 18/2017 (texto consolidado del BOE), Agència Catalana del Consum, CCAM, nota de prensa de la Generalitat, Orden EMT/89/2026 y Ley 7/1996. No hay ninguna fecha de inicio o fin de las rebajas de 2027 en un texto oficial.",
@@ -276,7 +334,7 @@ function copy(L: Locale): Copy {
     law: [
       `Article 20 of Law 18/2017 on commerce, services and fairs says the usual sales seasons are winter and summer and that every year, before 30 September, the Generalitat's advisory council on commerce must **recommend** the start and end dates of next year's seasons. It is a recommendation, not an obligation: the Catalan Consumer Agency puts it as "shops may decide freely whether or not to hold sales; they are not obliged to".`,
       `What the law does require is that the sale be announced as "sales" with the detail of the period, that the discounted goods were on sale in that shop for at least one month just before, and that no defective goods or units bought for the sales are included. So the period that counts for a shop is the one it has announced.`,
-      `The dates most repeated in the media (such as "7 January to 6 March") do not come from any official text we could read. The only recommendation we found is the one of ${recDate}: ${recFrom} to ${recTo}. We do not know whether the council has approved another for 2027; we will look again before the sales.`,
+      `The dates most repeated in the media (such as "7 January to 6 March") do not come from any official text we could read. The only recommendation we found is the one of ${recDate}: ${recFrom} to ${recTo}. On 2 December 2026 we searched again on the Generalitat's and the Consorci de Comerç, Artesania i Moda's websites and in the DOGC, and none has been published for 2027; we will look again before the sales.`,
     ],
     sundaysH: "Which Sunday shops open in the January 2027 sales",
     sundays: [
@@ -312,6 +370,7 @@ function copy(L: Locale): Copy {
       { question: "Do shops have to accept exchanges and refunds in the sales?", answer: "No, if the product is in perfect condition and the shop has not announced that it accepts exchanges. If it does, it must explain the conditions. Online purchases have at least 14 days for returns." },
       { question: "What must the \"original\" price of a sale item be?", answer: `The lowest the product had in that shop during the ${n.originalPriceDays} days before the sales began, according to the Catalan Consumer Agency.` },
       { question: "Can a shop say it does not accept cards during the sales?", answer: "No: if it normally accepts cards, it cannot limit their use during the sales." },
+      ...extraFaq("en"),
       { question: "Is there an official sales date for all of Spain?", answer: "No. State law lets each trader choose when to hold sales and how long they last (Law 7/1996, article 25, since Royal Decree-law 20/2012)." },
     ],
     callout: "Law 18/2017 (BOE consolidated text), Catalan Consumer Agency, CCAM, the Generalitat's press note, Order EMT/89/2026 and Law 7/1996. No official text gives a start or end date for the 2027 sales.",

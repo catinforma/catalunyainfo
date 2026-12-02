@@ -129,7 +129,7 @@ test("2027 local information pending: the 3 January 2027 row says so for a liste
 
 test("council calendars: Barcelona and Badalona are quoted as the councils print them, with the read time, in three languages", () => {
   assert.equal(councilCopy("sitges", "ca"), null, "only the two towns whose council text was read");
-  assert.equal(COUNCIL_CALENDARS_READ.date, "2026-12-01");
+  assert.equal(COUNCIL_CALENDARS_READ.date, "2026-12-02");
   for (const slug of ["barcelona", "badalona"] as const) {
     const c = COUNCIL_CALENDARS[slug];
     const town = municipalityBySlug(slug)!;
@@ -138,8 +138,8 @@ test("council calendars: Barcelona and Badalona are quoted as the councils print
     for (const locale of LOCALES) {
       const copy = councilCopy(slug, locale)!;
       for (const q of c.quotes) assert.ok(copy.text.includes(`«${q}»`), `${slug} ${locale}: quote ${q.slice(0, 30)}`);
-      assert.ok(copy.text.includes("20.40 h") || copy.text.includes("20:40"), `${slug} ${locale}: read time`);
-      assert.ok(/el 1 de diciembre de 2026|l'1 de desembre de 2026|on 1 December 2026/.test(copy.text), `${slug} ${locale}: read date`);
+      assert.ok(copy.text.includes("11.27 h") || copy.text.includes("11:27"), `${slug} ${locale}: read time`);
+      assert.ok(/el 2 de diciembre de 2026|el 2 de desembre de 2026|on 2 December 2026/.test(copy.text), `${slug} ${locale}: read date`);
       assert.doesNotMatch(copy.text, /\bel 1 de desembre/, `${slug} ${locale}: Catalan elides the article before 1`);
       assert.ok(/depèn de cada establiment|depende de cada establecimiento|depend on each shop/.test(copy.text), `${slug} ${locale}: hours depend on the shop`);
       assert.equal(copy.href, c.url);
@@ -153,7 +153,7 @@ test("council calendars: Barcelona and Badalona are quoted as the councils print
   for (const slug of ["barcelona", "badalona"] as const) assert.match(COUNCIL_CALENDARS[slug].url, /^https:\/\/(guia\.barcelona\.cat|www\.badalona\.cat)\//);
 });
 
-test("date guard: the council pages must be read again by 7 Dec 2026 (they are what the pages quote until 8 Dec)", () => {
+test("date guard: the council pages must be read again by 12 Dec 2026 (they are what the pages quote; next Sunday 13 Dec)", () => {
   assert.ok(today <= COUNCIL_CALENDARS_REREAD_BY, `re-read guia.barcelona.cat/ca/detall/_99400749658.html and the Badalona calendar page, then move COUNCIL_CALENDARS_READ and the re-read date (last read ${COUNCIL_CALENDARS_READ.date} ${COUNCIL_CALENDARS_READ.time})`);
 });
 
@@ -200,7 +200,7 @@ test("from the Spain guide's Catalonia row on a phone to the town's answer: link
   assert.ok(text("bcn-es").includes("El horario efectivo depende de cada establecimiento"));
   assert.ok(text("bcn-en").includes("Actual opening hours depend on each shop"));
   assert.ok(text("bdn-ca").includes("«Dies festius amb obertura comercial autoritzada a Badalona (2026): 4 de gener. 15 d'agost. 12 d'octubre. 29 de novembre. 6, 13, 20 i 27 de desembre.»"));
-  assert.ok(text("bdn-ca").includes("a les 20.40 h"));
+  assert.ok(text("bdn-ca").includes("a les 11.27 h"));
   assert.match(pages.get("bcn-ca")!.html, /href="https:\/\/guia\.barcelona\.cat\/ca\/detall\/_99400749658\.html"/);
   assert.match(pages.get("bdn-ca")!.html, /href="https:\/\/www\.badalona\.cat\/ca\/serveis-ajuntament\//);
 });
