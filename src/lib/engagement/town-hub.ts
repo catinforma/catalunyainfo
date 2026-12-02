@@ -13,6 +13,7 @@ import { slugify } from "@/lib/programmatic/holidays/slug";
 import { unlistedCopy } from "@/lib/programmatic/holidays/unlisted-copy";
 import { marketsTownH1 } from "@/lib/programmatic/weekly-markets/copy";
 import { hasMarketsPage, marketsTownPath } from "@/lib/programmatic/weekly-markets/paths";
+import { hasRecyclingPage, rcTownLinkLabel, rcTownPath } from "@/lib/programmatic/recycling-centres/paths";
 import { workingDaysLinkFor, workingDaysPath } from "@/lib/programmatic/working-days/copy";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
 
@@ -46,7 +47,7 @@ import { isLowDemandPath } from "@/lib/seo/low-demand";
  *    test holds that against the elections family).
  */
 
-export type TownFamily = "holidays" | "fair" | "elections" | "markets";
+export type TownFamily = "holidays" | "fair" | "elections" | "markets" | "recycling";
 
 export interface TownHubLink {
   href: string;
@@ -147,6 +148,12 @@ export function townHub(slug: string, locale: Locale, current: TownFamily, today
   if (current !== "markets" && hasMarketsPage(slug)) {
     const path = marketsTownPath(locale, slug);
     if (linkable(path)) links.push({ href: path, label: marketsTownH1(slug, locale), family: "markets" });
+  }
+
+  // 1 Dec 2026 (PLA-10K 13.2 pilot B): recycling centres of the 50 largest towns with readable hours (/ca/deixalleries/<town>/), every language.
+  if (current !== "recycling" && hasRecyclingPage(slug)) {
+    const path = rcTownPath(locale, slug);
+    if (linkable(path)) links.push({ href: path, label: rcTownLinkLabel(name, locale), family: "recycling" });
   }
 
   if (current !== "elections" && hasElectionPage(slug, locale)) {

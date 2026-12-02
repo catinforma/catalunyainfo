@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-import { classifyLinkClick, classifyReturnStepClick, classifySchoolJumpClick } from "@/lib/analytics/clicks";
+import { classifyLinkClick, classifyPlaceContactClick, classifyReturnStepClick, classifySchoolJumpClick } from "@/lib/analytics/clicks";
 import { track } from "@/lib/analytics/events";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -46,6 +46,9 @@ export function AnalyticsClicks({ locale, channelUrl }: { locale: Locale; channe
       // The school calendar's "go to your community" list.
       const jump = classifySchoolJumpClick({ href: link.href, locale, placement: box?.getAttribute("data-ci-placement") });
       if (jump) track(jump);
+      // A place's contact block (phone, map, web): the recycling-centre pages.
+      const contact = classifyPlaceContactClick({ href: link.href, locale, placement: box?.getAttribute("data-ci-placement") });
+      if (contact) track(contact);
     };
     // Capture phase: a component that stops propagation still gets counted.
     document.addEventListener("click", onClick, true);

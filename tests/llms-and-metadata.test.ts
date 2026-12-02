@@ -69,6 +69,7 @@ const { PATHS: TOOL_PATHS } = await import("../src/lib/content/home-tools.ts");
 const { zbeFamilyPaths } = await import("../src/lib/programmatic/zbe/sitemap.ts");
 const { zonaAzulPaths } = await import("../src/lib/programmatic/zona-azul/sitemap.ts");
 const { weeklyMarketsPaths } = await import("../src/lib/programmatic/weekly-markets/sitemap.ts");
+const { recyclingCentresPaths } = await import("../src/lib/programmatic/recycling-centres/sitemap.ts");
 const { pollsTranslations } = await import("../src/lib/programmatic/polls/paths.ts");
 
 // Titles and descriptions of every programmatic page.
@@ -137,6 +138,7 @@ test("every URL llms.txt names is a page a family or guide publishes", () => {
     ...zbeFamilyPaths().map((p) => p.path),
     ...zonaAzulPaths().map((p) => p.path),
     ...weeklyMarketsPaths().map((p) => p.path),
+    ...recyclingCentresPaths().map((p) => p.path),
     ...Object.values(pollsTranslations()),
     ...Object.values(GUIDES.strikes),
     ...LOCALES.map((l) => `/${l}/${TOOL_PATHS.weekend[l]}/`),

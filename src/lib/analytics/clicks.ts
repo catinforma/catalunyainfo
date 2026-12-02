@@ -1,6 +1,7 @@
 import {
   ICS_TOP_PLACEMENT,
   NEXT_STEP_PLACEMENT,
+  PLACE_CONTACT_PLACEMENT,
   RELATED_LINK_CONTEXTS,
   RETURN_FAMILIES,
   RETURN_POSITIONS,
@@ -162,6 +163,29 @@ export function classifySchoolJumpClick(click: { href: string; locale: string; p
   const slug = url.hash.slice(SCHOOL_ROW_PREFIX.length + 1);
   const region = SCHOOL_JUMP_REGIONS.find((r) => r === slug);
   return region ? { name: "school_region_jump", params: { region, locale: click.locale } } : null;
+}
+
+/** Map hosts a contact block links to (the recycling-centre pages use OpenStreetMap). */
+const MAP_HOSTS: readonly string[] = ["openstreetmap.org", "google.com", "maps.google.com", "maps.apple.com"];
+
+/**
+ * A tap in a place's contact block (`data-ci-placement="place_contact"`, 2 Dec 2026):
+ * `place_contact_click` with `method` "phone" (a tel: link), "map" (a map host) or
+ * "web" (any other http(s) link). Nothing outside the block, nothing for other schemes.
+ */
+export function classifyPlaceContactClick(click: { href: string; locale: string; placement?: string | null }): AnalyticsEvent | null {
+  if (click.placement !== PLACE_CONTACT_PLACEMENT) return null;
+  let url: URL;
+  try {
+    url = new URL(click.href);
+  } catch {
+    return null;
+  }
+  if (url.protocol === "tel:") return { name: "place_contact_click", params: { method: "phone", locale: click.locale } };
+  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+  const host = url.hostname.toLowerCase().replace(/^www\./, "");
+  const map = MAP_HOSTS.some((h) => host === h || host.endsWith(`.${h}`)) && (host !== "google.com" || url.pathname.startsWith("/maps"));
+  return { name: "place_contact_click", params: { method: map ? "map" : "web", locale: click.locale } };
 }
 
 /** The event a click on this link sends, or null when the link is not measured. */

@@ -103,6 +103,7 @@ import { zbeFamilyPaths } from "@/lib/programmatic/zbe/sitemap";
 import { grossaCheckPublishPaths } from "@/lib/programmatic/grossa-check/sitemap";
 import { ninoCheckPublishPaths } from "@/lib/programmatic/nino-check/sitemap";
 import { weeklyMarketsPaths } from "@/lib/programmatic/weekly-markets/sitemap";
+import { recyclingCentresPaths } from "@/lib/programmatic/recycling-centres/sitemap";
 import { zonaAzulPaths } from "@/lib/programmatic/zona-azul/sitemap";
 import { authoriseDeployRequest, describeError } from "@/lib/admin/deploy-auth";
 import { revalidateSitemapAndFeeds } from "@/lib/seo/revalidate-feeds";
@@ -611,6 +612,18 @@ export async function POST(request: Request) {
     // deploy that re-reads a source or adds an exception. The town pages that
     // link it (holiday and fair pages of Vic and Mataró) go out with their groups.
     if (wants("mercats-setmanals")) codePaths.push(...weeklyMarketsPaths().map((entry) => entry.path));
+    // Recycling centres of the 50 largest towns with readable hours
+    // (/ca/deixalleries/…, /es/deixalleries/…, /en/recycling-centres/…; PLA-10K
+    // 13.2 pilot B, 1 Dec 2026): ISR code routes (dynamicParams = true,
+    // revalidate 1800: "open today/now" moves) from the committed snapshot
+    // lib/programmatic/recycling-centres/snapshot.json (Generalitat register
+    // 8gmd-gz7i, weekly; a test fails 14 days after its read day), shipped by
+    // the deploy; this group revalidates, purges and IndexNow-pings the three
+    // hubs and the 150 town pages. Re-run it after a deploy with a rebuilt
+    // snapshot (`npm run recycling-centres:snapshot -- build`). The holiday,
+    // fair, market and election pages that gained the town-hub link go out with
+    // their own groups.
+    if (wants("deixalleries")) codePaths.push(...recyclingCentresPaths().map((entry) => entry.path));
     // The Catalan work calendar guide gained one sentence linking to the
     // Spain hub (Spanish edition); it goes out once, on its own.
     if (wants("calendario-2027-espana-links")) published.push(await publishHolidayGuide());
