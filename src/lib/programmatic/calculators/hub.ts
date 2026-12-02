@@ -41,6 +41,7 @@ import { RULES_AS_OF as GIFT_TAX_AS_OF } from "@/lib/programmatic/gift-tax/regio
 import { RULES_AS_OF as INHERITANCE_COMPARE_AS_OF } from "@/lib/programmatic/inheritance-compare/state";
 import { RULES_AS_OF as ZONA_TENSIONADA_AS_OF } from "@/lib/programmatic/zona-tensionada/rules";
 import { hubPath as rodaliesHubPath } from "@/lib/programmatic/rodalies/paths";
+import { ltHubPath } from "@/lib/programmatic/local-taxes/paths";
 
 import { calcPath, calculatorsHubPath, type CalcLocale, type CalculatorId } from "./paths";
 
@@ -61,7 +62,7 @@ export type Scope = "spain" | "catalonia" | "madrid" | "andalucia" | "valencia";
 
 export interface HubCard {
   /** The calculator's registry id, or a key of its own for the other tools. */
-  key: CalculatorId | "pay-dates" | "leave-2027" | "ics" | "tourist-tax" | "fuel" | "reservoirs" | "rodalies" | "pvpc" | "butane" | "warnings" | "lottery-check";
+  key: CalculatorId | "pay-dates" | "leave-2027" | "ics" | "tourist-tax" | "fuel" | "reservoirs" | "rodalies" | "pvpc" | "butane" | "warnings" | "lottery-check" | "local-taxes";
   calculator: boolean;
   href: Record<CalcLocale, string>;
   /** Set when an edition links a page in another language (fuel has no English edition). */
@@ -486,6 +487,24 @@ export const HUB_GROUPS: HubGroup[] = [
         },
         scope: "spain",
         checked: PLUSVALIA_AS_OF,
+      },
+      {
+        // IBI and road tax of the 50 largest Catalan towns, with the IBI calculator (lib/programmatic/local-taxes, 2 Dec 2026): not in the registry.
+        key: "local-taxes",
+        calculator: false,
+        href: { ca: ltHubPath("ca"), es: ltHubPath("es"), en: ltHubPath("en") },
+        title: { ca: "IBI i impost de circulació per municipi", es: "IBI e impuesto de circulación por municipio", en: "IBI and road tax by town" },
+        answers: {
+          ca: "Quin tipus d'IBI té el teu municipi el 2026, quant et toca pagar i quina quota de l'impost de circulació té el teu cotxe?",
+          es: "¿Qué tipo de IBI tiene tu municipio en 2026, cuánto te toca pagar y qué cuota del impuesto de circulación tiene tu coche?",
+          en: "Your town's 2026 IBI rate, what you pay on your base, and your car's road tax fee.",
+        },
+        basis: {
+          ca: "Ministeri d'Hisenda, Imposició local 2026 (tipus i quotes per ajuntament), contrastat amb ordenances fiscals; Llei reguladora de les hisendes locals, arts. 71, 72 i 95.",
+          es: "Ministerio de Hacienda, Imposición local 2026 (tipos y cuotas por ayuntamiento), contrastado con ordenanzas fiscales; Ley Reguladora de las Haciendas Locales, arts. 71, 72 y 95.",
+          en: "Ministry of Finance, Local taxation 2026 (rates and fees per council), cross-checked with tax ordinances; Local Finance Act, arts. 71, 72 and 95.",
+        },
+        scope: "catalonia",
       },
     ],
   },

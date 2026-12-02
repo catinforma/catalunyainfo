@@ -216,6 +216,8 @@ export const CALCULATOR_USE_IDS = [
   "tourist-tax",
   "transport-pass",
   "block-calculator",
+  // The IBI calculator of the municipal-taxes pages (lib/programmatic/local-taxes, 2 Dec 2026): hub and town pages, not in the registry.
+  "local-taxes",
 ] as const;
 export type CalculatorUseId = (typeof CALCULATOR_USE_IDS)[number];
 

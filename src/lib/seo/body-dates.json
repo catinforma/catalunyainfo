@@ -48,8 +48,8 @@
    "files": 10
   },
   "calculators": {
-   "date": "2026-12-01T17:49:47.000Z",
-   "fingerprint": "v1:8a455a40f45d07b2fdfc9a9e707d7a7c",
+   "date": "2026-12-02T18:56:33.539Z",
+   "fingerprint": "v1:51771c202a760fbd43ebc0103d399477",
    "files": 7
   },
   "christmas-fairs": {
@@ -126,6 +126,11 @@
    "date": "2026-12-01T20:19:45.000Z",
    "fingerprint": "v1:944dafc83c04f95f4789bc6f8789c8a6",
    "files": 12
+  },
+  "impostos-municipals": {
+   "date": "2026-12-02T18:56:33.539Z",
+   "fingerprint": "v1:0afc4f1cc41f1e4d2e8dc573283e627b",
+   "files": 6
   },
   "inheritance-compare": {
    "date": "2026-12-02T10:52:37.396Z",

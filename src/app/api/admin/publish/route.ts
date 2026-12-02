@@ -104,6 +104,7 @@ import { grossaCheckPublishPaths } from "@/lib/programmatic/grossa-check/sitemap
 import { ninoCheckPublishPaths } from "@/lib/programmatic/nino-check/sitemap";
 import { weeklyMarketsPaths } from "@/lib/programmatic/weekly-markets/sitemap";
 import { recyclingCentresPaths } from "@/lib/programmatic/recycling-centres/sitemap";
+import { localTaxesPaths } from "@/lib/programmatic/local-taxes/sitemap";
 import { zonaAzulPaths } from "@/lib/programmatic/zona-azul/sitemap";
 import { authoriseDeployRequest, describeError } from "@/lib/admin/deploy-auth";
 import { revalidateSitemapAndFeeds } from "@/lib/seo/revalidate-feeds";
@@ -624,6 +625,15 @@ export async function POST(request: Request) {
     // fair, market and election pages that gained the town-hub link go out with
     // their own groups.
     if (wants("deixalleries")) codePaths.push(...recyclingCentresPaths().map((entry) => entry.path));
+    // Municipal taxes of the 50 largest towns (/ca/impostos-municipals/…,
+    // /es/impuestos-municipales/…, /en/local-taxes/…; PLA-10K 13.2, 2 Dec
+    // 2026): ISR code routes (dynamicParams = true, revalidate 86400) from the
+    // committed snapshot lib/programmatic/local-taxes/snapshot.json (Ministerio
+    // de Hacienda's 2026 file; ordinance checks in checks.ts), shipped by the
+    // deploy; this group revalidates, purges and IndexNow-pings the three hubs
+    // and the 150 town pages. The holiday, fair, market, recycling and election
+    // pages that gained the town-hub link go out with their own groups.
+    if (wants("impostos-municipals")) codePaths.push(...localTaxesPaths().map((entry) => entry.path));
     // The Catalan work calendar guide gained one sentence linking to the
     // Spain hub (Spanish edition); it goes out once, on its own.
     if (wants("calendario-2027-espana-links")) published.push(await publishHolidayGuide());

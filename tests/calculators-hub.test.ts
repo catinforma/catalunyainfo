@@ -79,8 +79,9 @@ test("registry: the live URLs did not move (13 Nov 2026)", () => {
   assert.deepEqual(calcEditions("home-purchase-costs"), { ca: "/ca/calculadores/despeses-compravenda-habitatge/", es: "/es/calculadoras/gastos-compraventa-vivienda/", en: "/en/calculators/spain-home-buying-costs/" });
 });
 
-test("hub: the housing group holds the rent, zona tensionada, mortgage, Euribor, home-purchase tax, home-buying costs and plusvalía tools", () => {
-  assert.deepEqual(HUB_GROUPS.find((g) => g.id === "housing")?.cards.map((c) => c.key), ["rent-update", "zona-tensionada", "mortgage", "euribor", "home-purchase-tax", "home-purchase-costs", "plusvalia"]);
+test("hub: the housing group holds the rent, zona tensionada, mortgage, Euribor, home-purchase tax, home-buying costs, plusvalía and municipal-tax tools", () => {
+  // 2 Dec 2026: the IBI and road tax pages of 50 towns (lib/programmatic/local-taxes), after the plusvalía.
+  assert.deepEqual(HUB_GROUPS.find((g) => g.id === "housing")?.cards.map((c) => c.key), ["rent-update", "zona-tensionada", "mortgage", "euribor", "home-purchase-tax", "home-purchase-costs", "plusvalia", "local-taxes"]);
   // 19 Nov 2026.
   assert.deepEqual(calcEditions("plusvalia"), { ca: "/ca/calculadores/plusvalua-municipal/", es: "/es/calculadoras/plusvalia-municipal/", en: "/en/calculators/spain-plusvalia-tax/" });
 });
