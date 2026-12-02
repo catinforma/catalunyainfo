@@ -113,6 +113,8 @@ import { rcHubTranslations } from "@/lib/programmatic/recycling-centres/paths";
 import { SNAPSHOT as RC_SNAPSHOT } from "@/lib/programmatic/recycling-centres/data";
 import { ltHubTranslations } from "@/lib/programmatic/local-taxes/paths";
 import { SNAPSHOT as LT_SNAPSHOT } from "@/lib/programmatic/local-taxes/data";
+import { rentHubTranslations } from "@/lib/programmatic/rent-prices/paths";
+import { SNAPSHOT as RENT_SNAPSHOT } from "@/lib/programmatic/rent-prices/data";
 import { zaHubTranslations } from "@/lib/programmatic/zona-azul/paths";
 
 export interface LlmsEntry {
@@ -320,6 +322,12 @@ function topLandingTools(): LiveTool[] {
     name: "ITV (vehicle inspection) stations in Catalonia",
     hubs: itvHubTranslations(),
     description: "whether each of Catalonia's 50 ITV stations is open today and on Saturday, its weekly hours and the special days its operator lists, address, phone, operator and booking link, the official maximum price and the nearest stations, from the Generalitat's register of ITV stations (open data 7dyp-y4dd) with the reading date; never open on a holiday unless the register names the day.",
+  });
+  // PLA-10K 13.2 pilot (lot 32): average rent of signed leases in the 50 largest towns.
+  out.push({
+    name: "Average rent by town in Catalonia (signed leases, Incasòl)",
+    hubs: rentHubTranslations(),
+    description: `the average monthly rent of new residential leases in ${RENT_SNAPSHOT.pilot.length} of the largest towns of Catalonia, the comarques and the whole of Catalonia, from the deposits (fiances) lodged with the Incasòl (Generalitat open data qww9-bvhh and hepw-33ik): the latest quarter with the number of leases, the change on a year earlier, the last 8 quarters (an unpublished quarter left blank), and the comarca's towns. Official figures of signed leases, not listing asking prices; no price per m2 (not in the open data).`,
   });
   return out;
 }

@@ -53,6 +53,7 @@ import { weeklyMarketsSitemapEntries } from "@/lib/programmatic/weekly-markets/s
 import { itvStationsSitemapEntries } from "@/lib/programmatic/itv-stations/sitemap";
 import { recyclingCentresSitemapEntries } from "@/lib/programmatic/recycling-centres/sitemap";
 import { localTaxesSitemapEntries } from "@/lib/programmatic/local-taxes/sitemap";
+import { rentPricesSitemapEntries } from "@/lib/programmatic/rent-prices/sitemap";
 import { zonaAzulSitemapEntries } from "@/lib/programmatic/zona-azul/sitemap";
 import { htSitemapEntries } from "@/lib/programmatic/home-purchase-tax/page";
 import { pcSitemapEntries } from "@/lib/programmatic/purchase-costs/page";
@@ -141,6 +142,7 @@ export const BODY_FAMILIES: Record<string, FamilySource> = {
   deixalleries: urls(() => recyclingCentresSitemapEntries()),
   "impostos-municipals": urls(() => localTaxesSitemapEntries()),
   "itv-estacions": urls(() => itvStationsSitemapEntries()),
+  lloguer: urls(() => rentPricesSitemapEntries()),
   "home-purchase-tax": urls(() => htSitemapEntries()),
   "purchase-costs": urls(() => pcSitemapEntries()),
   plusvalia: urls(() => pvSitemapEntries()),

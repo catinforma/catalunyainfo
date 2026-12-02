@@ -1,0 +1,5065 @@
+{
+  "schema": 1,
+  "readOn": "2026-12-01",
+  "sources": {
+    "municipal": {
+      "id": "qww9-bvhh",
+      "name": "Preu mitjà del lloguer d’habitatges per municipi",
+      "url": "https://analisi.transparenciacatalunya.cat/d/qww9-bvhh",
+      "api": "https://analisi.transparenciacatalunya.cat/resource/qww9-bvhh.json",
+      "updatedOn": "2026-11-02",
+      "attribution": "Departament de Territori, Habitatge i Transició Ecològica"
+    },
+    "supra": {
+      "id": "hepw-33ik",
+      "name": "Preu mitjà del lloguer d’habitatges per àmbits supramunicipals",
+      "url": "https://analisi.transparenciacatalunya.cat/d/hepw-33ik",
+      "api": "https://analisi.transparenciacatalunya.cat/resource/hepw-33ik.json",
+      "updatedOn": "2026-11-02",
+      "attribution": "Departament de Territori, Habitatge i Transició Ecològica"
+    }
+  },
+  "licence": {
+    "name": "Llicència oberta d'ús d'informació - Catalunya",
+    "url": "https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies",
+    "quote": "Cal citar la font de la informació de la manera següent: Generalitat de Catalunya. Departament de [nom departament]."
+  },
+  "latest": "2026-Q2",
+  "quarters": [
+    "2024-Q3",
+    "2024-Q4",
+    "2025-Q1",
+    "2025-Q2",
+    "2025-Q3",
+    "2025-Q4",
+    "2026-Q1",
+    "2026-Q2"
+  ],
+  "rule": "The 50 most populous municipalities (Idescat, Padró, holiday snapshot) with a published average rent in 2026-Q2.",
+  "catalonia": [
+    {
+      "q": "2024-Q3",
+      "contracts": 27098,
+      "rent": 839.36
+    },
+    {
+      "q": "2024-Q4",
+      "contracts": 27722,
+      "rent": 840.32
+    },
+    {
+      "q": "2025-Q1",
+      "contracts": 27748,
+      "rent": 827.81
+    },
+    {
+      "q": "2025-Q2",
+      "contracts": 26416,
+      "rent": 854.7
+    },
+    {
+      "q": "2025-Q3",
+      "contracts": 26962,
+      "rent": 876.83
+    },
+    {
+      "q": "2025-Q4",
+      "contracts": 26931,
+      "rent": 884.19
+    },
+    {
+      "q": "2026-Q1",
+      "contracts": 28079,
+      "rent": 861.23
+    },
+    {
+      "q": "2026-Q2",
+      "contracts": 26449,
+      "rent": 877.81
+    }
+  ],
+  "comarques": {
+    "Alt Empordà": {
+      "code": "2",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 480,
+          "rent": 622.15
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 574,
+          "rent": 612.53
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 537,
+          "rent": 621.99
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 557,
+          "rent": 617.44
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 461,
+          "rent": 638.3
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 482,
+          "rent": 635.16
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 566,
+          "rent": 639.24
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 542,
+          "rent": 641.87
+        }
+      ]
+    },
+    "Alt Penedès": {
+      "code": "3",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 343,
+          "rent": 658.18
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 375,
+          "rent": 669.69
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 398,
+          "rent": 677.7
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 342,
+          "rent": 674.31
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 356,
+          "rent": 740.28
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 365,
+          "rent": 718.5
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 361,
+          "rent": 672.39
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 400,
+          "rent": 688.64
+        }
+      ]
+    },
+    "Anoia": {
+      "code": "6",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 360,
+          "rent": 571.66
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 356,
+          "rent": 568.88
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 337,
+          "rent": 575.12
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 342,
+          "rent": 570.43
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 340,
+          "rent": 580.87
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 338,
+          "rent": 589.91
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 369,
+          "rent": 584.69
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 316,
+          "rent": 615.74
+        }
+      ]
+    },
+    "Bages": {
+      "code": "7",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 765,
+          "rent": 537.9
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 681,
+          "rent": 546.31
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 707,
+          "rent": 544.18
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 617,
+          "rent": 570.75
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 671,
+          "rent": 593.59
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 632,
+          "rent": 557.56
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 620,
+          "rent": 571.06
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 658,
+          "rent": 579.4
+        }
+      ]
+    },
+    "Baix Camp": {
+      "code": "8",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 696,
+          "rent": 623.56
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 644,
+          "rent": 607.84
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 703,
+          "rent": 612.4
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 606,
+          "rent": 613.97
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 727,
+          "rent": 596.63
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 793,
+          "rent": 596.19
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 751,
+          "rent": 605.81
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 635,
+          "rent": 648.86
+        }
+      ]
+    },
+    "Baix Ebre": {
+      "code": "9",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 317,
+          "rent": 466.37
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 372,
+          "rent": 469.4
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 388,
+          "rent": 472.54
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 340,
+          "rent": 469.2
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 364,
+          "rent": 477.8
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 366,
+          "rent": 473.86
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 438,
+          "rent": 474.32
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 373,
+          "rent": 476.95
+        }
+      ]
+    },
+    "Baix Llobregat": {
+      "code": "11",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 2090,
+          "rent": 929.67
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 2174,
+          "rent": 943.73
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 2203,
+          "rent": 925.54
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 2214,
+          "rent": 958.16
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 2240,
+          "rent": 983.45
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 1977,
+          "rent": 973.43
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 2171,
+          "rent": 943.78
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 2053,
+          "rent": 936.04
+        }
+      ]
+    },
+    "Baix Penedès": {
+      "code": "12",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 382,
+          "rent": 689.87
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 400,
+          "rent": 679.27
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 380,
+          "rent": 651.58
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 403,
+          "rent": 656.97
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 367,
+          "rent": 664.74
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 396,
+          "rent": 688.22
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 421,
+          "rent": 657.83
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 364,
+          "rent": 699.04
+        }
+      ]
+    },
+    "Barcelonès": {
+      "code": "13",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 9372,
+          "rent": 1068.38
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 9553,
+          "rent": 1059.73
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 9651,
+          "rent": 1028.09
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 9261,
+          "rent": 1084.31
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 9596,
+          "rent": 1102.03
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 9687,
+          "rent": 1112.92
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 9960,
+          "rent": 1086.41
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 9554,
+          "rent": 1099.03
+        }
+      ]
+    },
+    "Garraf": {
+      "code": "17",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 558,
+          "rent": 900.47
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 601,
+          "rent": 969.79
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 559,
+          "rent": 994.98
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 497,
+          "rent": 948.21
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 602,
+          "rent": 858.55
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 551,
+          "rent": 1009.79
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 591,
+          "rent": 977.72
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 518,
+          "rent": 1044.36
+        }
+      ]
+    },
+    "Garrotxa": {
+      "code": "19",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 203,
+          "rent": 553.58
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 183,
+          "rent": 548.63
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 240,
+          "rent": 541.83
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 217,
+          "rent": 579.86
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 176,
+          "rent": 571.77
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 228,
+          "rent": 585.72
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 254,
+          "rent": 568.3
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 205,
+          "rent": 589.07
+        }
+      ]
+    },
+    "Gironès": {
+      "code": "20",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 890,
+          "rent": 775.58
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 883,
+          "rent": 682.53
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 773,
+          "rent": 783.66
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 774,
+          "rent": 784.09
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 828,
+          "rent": 802.65
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 728,
+          "rent": 782.84
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 901,
+          "rent": 773.03
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 848,
+          "rent": 798.28
+        }
+      ]
+    },
+    "Maresme": {
+      "code": "21",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 1444,
+          "rent": 829.13
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 1516,
+          "rent": 873.36
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 1628,
+          "rent": 862.6
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 1478,
+          "rent": 867.46
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 1404,
+          "rent": 912.93
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 1518,
+          "rent": 906.49
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 1513,
+          "rent": 885.33
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 1515,
+          "rent": 907.51
+        }
+      ]
+    },
+    "Osona": {
+      "code": "24",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 617,
+          "rent": 624.35
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 593,
+          "rent": 612.02
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 558,
+          "rent": 601.25
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 552,
+          "rent": 632.28
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 559,
+          "rent": 649.46
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 515,
+          "rent": 650.03
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 535,
+          "rent": 617.43
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 565,
+          "rent": 641.46
+        }
+      ]
+    },
+    "Segrià": {
+      "code": "33",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 841,
+          "rent": 549.17
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 719,
+          "rent": 559.63
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 703,
+          "rent": 534.63
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 638,
+          "rent": 543.43
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 703,
+          "rent": 591.94
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 653,
+          "rent": 572.66
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 663,
+          "rent": 548.47
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 654,
+          "rent": 571.82
+        }
+      ]
+    },
+    "Selva": {
+      "code": "34",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 493,
+          "rent": 607.41
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 599,
+          "rent": 638.44
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 557,
+          "rent": 605.33
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 588,
+          "rent": 607.71
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 484,
+          "rent": 622.11
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 563,
+          "rent": 647.69
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 654,
+          "rent": 605.87
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 550,
+          "rent": 644.15
+        }
+      ]
+    },
+    "Tarragonès": {
+      "code": "36",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 1055,
+          "rent": 655.85
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 1091,
+          "rent": 645.36
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 1111,
+          "rent": 644.61
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 1055,
+          "rent": 662.23
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 1058,
+          "rent": 680.54
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 1073,
+          "rent": 683.29
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 1190,
+          "rent": 645.61
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 914,
+          "rent": 687.06
+        }
+      ]
+    },
+    "Vallès Occidental": {
+      "code": "40",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 2764,
+          "rent": 862.29
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 2721,
+          "rent": 868.19
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 2684,
+          "rent": 845.63
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 2629,
+          "rent": 847.46
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 2703,
+          "rent": 895.44
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 2607,
+          "rent": 929.1
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 2640,
+          "rent": 902.42
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 2462,
+          "rent": 896.27
+        }
+      ]
+    },
+    "Vallès Oriental": {
+      "code": "41",
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 1207,
+          "rent": 753.65
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 1223,
+          "rent": 779.92
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 1249,
+          "rent": 781.92
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 1149,
+          "rent": 767.64
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 1152,
+          "rent": 795.18
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 1191,
+          "rent": 802.11
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 1123,
+          "rent": 801.83
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 1130,
+          "rent": 789.6
+        }
+      ]
+    }
+  },
+  "pilot": [
+    {
+      "ine": "08019",
+      "slug": "barcelona",
+      "name": "Barcelona",
+      "comarca": "Barcelonès",
+      "population": 1731649,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 7484,
+          "rent": 1133.33
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 7656,
+          "rent": 1117.39
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 7615,
+          "rent": 1087.23
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 7411,
+          "rent": 1135.55
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 7855,
+          "rent": 1153.11
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 7908,
+          "rent": 1160.99
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 8156,
+          "rent": 1137.35
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 7845,
+          "rent": 1140.89
+        }
+      ]
+    },
+    {
+      "ine": "08101",
+      "slug": "l-hospitalet-de-llobregat",
+      "name": "l'Hospitalet de Llobregat",
+      "comarca": "Barcelonès",
+      "population": 289510,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 931,
+          "rent": 819.28
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 900,
+          "rent": 820.63
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 901,
+          "rent": 810.02
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 841,
+          "rent": 848.63
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 795,
+          "rent": 839.09
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 814,
+          "rent": 864.79
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 851,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 782,
+          "rent": 835.73
+        }
+      ]
+    },
+    {
+      "ine": "08279",
+      "slug": "terrassa",
+      "name": "Terrassa",
+      "comarca": "Vallès Occidental",
+      "population": 233270,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 742,
+          "rent": 702.51
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 850,
+          "rent": 753.25
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 720,
+          "rent": 728.94
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 785,
+          "rent": 768.66
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 781,
+          "rent": 759.04
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 731,
+          "rent": 764.34
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 749,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 664,
+          "rent": 768.36
+        }
+      ]
+    },
+    {
+      "ine": "08015",
+      "slug": "badalona",
+      "name": "Badalona",
+      "comarca": "Barcelonès",
+      "population": 231542,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 589,
+          "rent": 870.14
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 605,
+          "rent": 888.3
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 687,
+          "rent": 876.64
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 673,
+          "rent": 996.11
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 604,
+          "rent": 979.58
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 613,
+          "rent": 1014.1
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 616,
+          "rent": 978.24
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 605,
+          "rent": 1079.41
+        }
+      ]
+    },
+    {
+      "ine": "08187",
+      "slug": "sabadell",
+      "name": "Sabadell",
+      "comarca": "Vallès Occidental",
+      "population": 225368,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 654,
+          "rent": 773.17
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 628,
+          "rent": 809.2
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 718,
+          "rent": 818.15
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 676,
+          "rent": 795.1
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 694,
+          "rent": 810.83
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 650,
+          "rent": 861.52
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 708,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 628,
+          "rent": 840.6
+        }
+      ]
+    },
+    {
+      "ine": "25120",
+      "slug": "lleida",
+      "name": "Lleida",
+      "comarca": "Segrià",
+      "population": 146266,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 704,
+          "rent": 563.52
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 578,
+          "rent": 566.83
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 524,
+          "rent": 553.43
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 503,
+          "rent": 555.95
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 602,
+          "rent": 611.43
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 511,
+          "rent": 589.03
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 533,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 533,
+          "rent": 581.71
+        }
+      ]
+    },
+    {
+      "ine": "43148",
+      "slug": "tarragona",
+      "name": "Tarragona",
+      "comarca": "Tarragonès",
+      "population": 143649,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 635,
+          "rent": 684.84
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 628,
+          "rent": 653.63
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 640,
+          "rent": 670.33
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 593,
+          "rent": 672.85
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 708,
+          "rent": 683.83
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 583,
+          "rent": 704.83
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 644,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 526,
+          "rent": 700.29
+        }
+      ]
+    },
+    {
+      "ine": "08121",
+      "slug": "mataro",
+      "name": "Mataró",
+      "comarca": "Maresme",
+      "population": 131683,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 435,
+          "rent": 736.88
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 437,
+          "rent": 767.12
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 523,
+          "rent": 767.31
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 478,
+          "rent": 763.4
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 464,
+          "rent": 782.27
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 480,
+          "rent": 777.61
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 492,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 443,
+          "rent": 805.44
+        }
+      ]
+    },
+    {
+      "ine": "08245",
+      "slug": "santa-coloma-de-gramenet",
+      "name": "Santa Coloma de Gramenet",
+      "comarca": "Barcelonès",
+      "population": 123981,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 299,
+          "rent": 666.17
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 316,
+          "rent": 705.98
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 366,
+          "rent": 658.5
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 269,
+          "rent": 661.74
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 263,
+          "rent": 711.26
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 269,
+          "rent": 725.25
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 252,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 255,
+          "rent": 693.12
+        }
+      ]
+    },
+    {
+      "ine": "43123",
+      "slug": "reus",
+      "name": "Reus",
+      "comarca": "Baix Camp",
+      "population": 111601,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 432,
+          "rent": 587.49
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 380,
+          "rent": 583.97
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 403,
+          "rent": 576.93
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 365,
+          "rent": 585.44
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 441,
+          "rent": 582.94
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 476,
+          "rent": 562.5
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 482,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 383,
+          "rent": 631.46
+        }
+      ]
+    },
+    {
+      "ine": "17079",
+      "slug": "girona",
+      "name": "Girona",
+      "comarca": "Gironès",
+      "population": 108666,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 634,
+          "rent": 799.21
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 622,
+          "rent": 677.77
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 535,
+          "rent": 827.01
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 542,
+          "rent": 817.34
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 591,
+          "rent": 826.02
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 517,
+          "rent": 791.88
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 664,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 618,
+          "rent": 826.52
+        }
+      ]
+    },
+    {
+      "ine": "08205",
+      "slug": "sant-cugat-del-valles",
+      "name": "Sant Cugat del Vallès",
+      "comarca": "Vallès Occidental",
+      "population": 97983,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 407,
+          "rent": 1473.65
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 359,
+          "rent": 1424.59
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 313,
+          "rent": 1350.01
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 276,
+          "rent": 1310.58
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 381,
+          "rent": 1483.06
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 348,
+          "rent": 1528.06
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 334,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 352,
+          "rent": 1423.71
+        }
+      ]
+    },
+    {
+      "ine": "08073",
+      "slug": "cornella-de-llobregat",
+      "name": "Cornellà de Llobregat",
+      "comarca": "Baix Llobregat",
+      "population": 92237,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 239,
+          "rent": 782.06
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 288,
+          "rent": 811.6
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 314,
+          "rent": 768.18
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 303,
+          "rent": 778.89
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 248,
+          "rent": 833.5
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 240,
+          "rent": 800.25
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 246,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 216,
+          "rent": 837.7
+        }
+      ]
+    },
+    {
+      "ine": "08200",
+      "slug": "sant-boi-de-llobregat",
+      "name": "Sant Boi de Llobregat",
+      "comarca": "Baix Llobregat",
+      "population": 85610,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 183,
+          "rent": 767.07
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 171,
+          "rent": 791.1
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 200,
+          "rent": 799.59
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 163,
+          "rent": 810.44
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 173,
+          "rent": 821.03
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 171,
+          "rent": 829.88
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 167,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 146,
+          "rent": 832.45
+        }
+      ]
+    },
+    {
+      "ine": "08184",
+      "slug": "rubi",
+      "name": "Rubí",
+      "comarca": "Vallès Occidental",
+      "population": 82823,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 223,
+          "rent": 731.27
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 209,
+          "rent": 761.25
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 239,
+          "rent": 742.4
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 218,
+          "rent": 773.23
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 207,
+          "rent": 805.5
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 205,
+          "rent": 818.53
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 188,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 210,
+          "rent": 811.52
+        }
+      ]
+    },
+    {
+      "ine": "08113",
+      "slug": "manresa",
+      "name": "Manresa",
+      "comarca": "Bages",
+      "population": 80974,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 413,
+          "rent": 544.81
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 399,
+          "rent": 566.02
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 361,
+          "rent": 561.28
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 362,
+          "rent": 590.13
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 403,
+          "rent": 617.57
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 342,
+          "rent": 564.72
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 373,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 369,
+          "rent": 602.36
+        }
+      ]
+    },
+    {
+      "ine": "08307",
+      "slug": "vilanova-i-la-geltru",
+      "name": "Vilanova i la Geltrú",
+      "comarca": "Garraf",
+      "population": 71641,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 258,
+          "rent": 786.37
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 262,
+          "rent": 815.37
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 256,
+          "rent": 854.41
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 222,
+          "rent": 808.74
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 217,
+          "rent": 868.41
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 228,
+          "rent": 846.61
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 283,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 238,
+          "rent": 880.98
+        }
+      ]
+    },
+    {
+      "ine": "08056",
+      "slug": "castelldefels",
+      "name": "Castelldefels",
+      "comarca": "Baix Llobregat",
+      "population": 70057,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 224,
+          "rent": 1197.45
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 198,
+          "rent": 1168.2
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 199,
+          "rent": 1125.76
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 247,
+          "rent": 1103.2
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 293,
+          "rent": 1113.31
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 213,
+          "rent": 1228.26
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 281,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 188,
+          "rent": 1191.27
+        }
+      ]
+    },
+    {
+      "ine": "08301",
+      "slug": "viladecans",
+      "name": "Viladecans",
+      "comarca": "Baix Llobregat",
+      "population": 67587,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 121,
+          "rent": 894.23
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 130,
+          "rent": 880.89
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 138,
+          "rent": 917.14
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 150,
+          "rent": 839.5
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 138,
+          "rent": 919.28
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 122,
+          "rent": 922.8
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 125,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 143,
+          "rent": 994.47
+        }
+      ]
+    },
+    {
+      "ine": "08169",
+      "slug": "el-prat-de-llobregat",
+      "name": "el Prat de Llobregat",
+      "comarca": "Baix Llobregat",
+      "population": 66338,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 105,
+          "rent": 797.78
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 161,
+          "rent": 868.55
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 135,
+          "rent": 846.52
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 149,
+          "rent": 848.05
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 167,
+          "rent": 854.14
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 137,
+          "rent": 813.27
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 150,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 244,
+          "rent": 713.23
+        }
+      ]
+    },
+    {
+      "ine": "08096",
+      "slug": "granollers",
+      "name": "Granollers",
+      "comarca": "Vallès Oriental",
+      "population": 65341,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 210,
+          "rent": 753.41
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 237,
+          "rent": 778.34
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 264,
+          "rent": 765.03
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 226,
+          "rent": 765.98
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 210,
+          "rent": 822.57
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 202,
+          "rent": 806.06
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 223,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 204,
+          "rent": 831.13
+        }
+      ]
+    },
+    {
+      "ine": "08124",
+      "slug": "mollet-del-valles",
+      "name": "Mollet del Vallès",
+      "comarca": "Vallès Oriental",
+      "population": 52990,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 139,
+          "rent": 718.48
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 148,
+          "rent": 731.79
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 148,
+          "rent": 762.09
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 122,
+          "rent": 701.39
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 134,
+          "rent": 755.71
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 146,
+          "rent": 775.62
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 140,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 117,
+          "rent": 734.8
+        }
+      ]
+    },
+    {
+      "ine": "08298",
+      "slug": "vic",
+      "name": "Vic",
+      "comarca": "Osona",
+      "population": 50796,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 259,
+          "rent": 673.94
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 242,
+          "rent": 656.33
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 221,
+          "rent": 646.62
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 215,
+          "rent": 689.55
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 234,
+          "rent": 702.33
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 195,
+          "rent": 692.46
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 216,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 215,
+          "rent": 702.93
+        }
+      ]
+    },
+    {
+      "ine": "17066",
+      "slug": "figueres",
+      "name": "Figueres",
+      "comarca": "Alt Empordà",
+      "population": 49689,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 232,
+          "rent": 572.71
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 217,
+          "rent": 559.74
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 198,
+          "rent": 582.96
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 226,
+          "rent": 581.73
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 210,
+          "rent": 579.74
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 181,
+          "rent": 578.22
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 226,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 218,
+          "rent": 599.3
+        }
+      ]
+    },
+    {
+      "ine": "08089",
+      "slug": "gava",
+      "name": "Gavà",
+      "comarca": "Baix Llobregat",
+      "population": 48243,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 114,
+          "rent": 1015.23
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 112,
+          "rent": 1089.95
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 125,
+          "rent": 981.94
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 115,
+          "rent": 1021.03
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 104,
+          "rent": 1258.94
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 114,
+          "rent": 1114.35
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 116,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 126,
+          "rent": 1170.28
+        }
+      ]
+    },
+    {
+      "ine": "08077",
+      "slug": "esplugues-de-llobregat",
+      "name": "Esplugues de Llobregat",
+      "comarca": "Baix Llobregat",
+      "population": 48221,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 127,
+          "rent": 1243.4
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 118,
+          "rent": 1267.73
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 140,
+          "rent": 1281.97
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 176,
+          "rent": 1503.33
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 157,
+          "rent": 1450.83
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 141,
+          "rent": 1289.17
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 157,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 140,
+          "rent": 1094.88
+        }
+      ]
+    },
+    {
+      "ine": "08211",
+      "slug": "sant-feliu-de-llobregat",
+      "name": "Sant Feliu de Llobregat",
+      "comarca": "Baix Llobregat",
+      "population": 46781,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 127,
+          "rent": 961.91
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 113,
+          "rent": 943.03
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 117,
+          "rent": 950.79
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 126,
+          "rent": 909.34
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 122,
+          "rent": 1010.46
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 116,
+          "rent": 913.86
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 122,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 112,
+          "rent": 945.17
+        }
+      ]
+    },
+    {
+      "ine": "17095",
+      "slug": "lloret-de-mar",
+      "name": "Lloret de Mar",
+      "comarca": "Selva",
+      "population": 43000,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 88,
+          "rent": 573.51
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 131,
+          "rent": 621.66
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 126,
+          "rent": 610.38
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 126,
+          "rent": 607.4
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 89,
+          "rent": 642.13
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 132,
+          "rent": 634.8
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 214,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 151,
+          "rent": 612.5
+        }
+      ]
+    },
+    {
+      "ine": "17023",
+      "slug": "blanes",
+      "name": "Blanes",
+      "comarca": "Selva",
+      "population": 42699,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 134,
+          "rent": 611.09
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 156,
+          "rent": 660.79
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 155,
+          "rent": 627.74
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 153,
+          "rent": 611.52
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 133,
+          "rent": 606.42
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 159,
+          "rent": 670.1
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 166,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 142,
+          "rent": 647.75
+        }
+      ]
+    },
+    {
+      "ine": "08305",
+      "slug": "vilafranca-del-penedes",
+      "name": "Vilafranca del Penedès",
+      "comarca": "Alt Penedès",
+      "population": 42607,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 169,
+          "rent": 675.05
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 188,
+          "rent": 674.98
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 165,
+          "rent": 723.17
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 154,
+          "rent": 692.87
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 172,
+          "rent": 744.15
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 165,
+          "rent": 734.89
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 178,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 186,
+          "rent": 702.59
+        }
+      ]
+    },
+    {
+      "ine": "08102",
+      "slug": "igualada",
+      "name": "Igualada",
+      "comarca": "Anoia",
+      "population": 42085,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 173,
+          "rent": 564.44
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 152,
+          "rent": 549.01
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 154,
+          "rent": 567.87
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 167,
+          "rent": 547.63
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 169,
+          "rent": 580.86
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 148,
+          "rent": 593.68
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 184,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 157,
+          "rent": 612.26
+        }
+      ]
+    },
+    {
+      "ine": "43163",
+      "slug": "el-vendrell",
+      "name": "el Vendrell",
+      "comarca": "Baix Penedès",
+      "population": 41133,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 142,
+          "rent": 582.6
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 151,
+          "rent": 599.55
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 140,
+          "rent": 586.16
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 160,
+          "rent": 624.57
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 143,
+          "rent": 632.99
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 138,
+          "rent": 650.74
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 181,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 131,
+          "rent": 645.62
+        }
+      ]
+    },
+    {
+      "ine": "08180",
+      "slug": "ripollet",
+      "name": "Ripollet",
+      "comarca": "Vallès Occidental",
+      "population": 39897,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 84,
+          "rent": 705.78
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 65,
+          "rent": 739.38
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 68,
+          "rent": 699.26
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 78,
+          "rent": 704.9
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 73,
+          "rent": 739.15
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 73,
+          "rent": 777.49
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 74,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 70,
+          "rent": 749.49
+        }
+      ]
+    },
+    {
+      "ine": "17114",
+      "slug": "olot",
+      "name": "Olot",
+      "comarca": "Garrotxa",
+      "population": 39519,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 147,
+          "rent": 537.74
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 131,
+          "rent": 540.98
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 176,
+          "rent": 532.59
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 164,
+          "rent": 572.51
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 120,
+          "rent": 542.99
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 173,
+          "rent": 576.77
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 183,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 145,
+          "rent": 557.84
+        }
+      ]
+    },
+    {
+      "ine": "08194",
+      "slug": "sant-adria-de-besos",
+      "name": "Sant Adrià de Besòs",
+      "comarca": "Barcelonès",
+      "population": 39323,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 69,
+          "rent": 818.87
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 76,
+          "rent": 918.35
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 82,
+          "rent": 851.59
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 67,
+          "rent": 957.23
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 79,
+          "rent": 906.08
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 83,
+          "rent": 952.47
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 85,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 67,
+          "rent": 991.95
+        }
+      ]
+    },
+    {
+      "ine": "08125",
+      "slug": "montcada-i-reixac",
+      "name": "Montcada i Reixac",
+      "comarca": "Vallès Occidental",
+      "population": 37460,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 85,
+          "rent": 768.62
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 81,
+          "rent": 728.73
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 88,
+          "rent": 701.52
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 80,
+          "rent": 714.29
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 78,
+          "rent": 765.45
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 67,
+          "rent": 748.95
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 130,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 104,
+          "rent": 683.1
+        }
+      ]
+    },
+    {
+      "ine": "43038",
+      "slug": "cambrils",
+      "name": "Cambrils",
+      "comarca": "Baix Camp",
+      "population": 37042,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 134,
+          "rent": 764.96
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 119,
+          "rent": 695.7
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 139,
+          "rent": 720.19
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 110,
+          "rent": 713.54
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 159,
+          "rent": 642.68
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 156,
+          "rent": 670.88
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 136,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 119,
+          "rent": 739.37
+        }
+      ]
+    },
+    {
+      "ine": "43155",
+      "slug": "tortosa",
+      "name": "Tortosa",
+      "comarca": "Baix Ebre",
+      "population": 35997,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 179,
+          "rent": 470.45
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 197,
+          "rent": 461.43
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 217,
+          "rent": 473.61
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 207,
+          "rent": 458.09
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 235,
+          "rent": 481.58
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 179,
+          "rent": 455.18
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 251,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 217,
+          "rent": 481
+        }
+      ]
+    },
+    {
+      "ine": "08217",
+      "slug": "sant-joan-despi",
+      "name": "Sant Joan Despí",
+      "comarca": "Baix Llobregat",
+      "population": 35926,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 105,
+          "rent": 1119.52
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 123,
+          "rent": 1157.29
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 122,
+          "rent": 1097.13
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 98,
+          "rent": 1109.17
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 131,
+          "rent": 1102.87
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 83,
+          "rent": 1153.49
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 90,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 101,
+          "rent": 1026.33
+        }
+      ]
+    },
+    {
+      "ine": "17155",
+      "slug": "salt",
+      "name": "Salt",
+      "comarca": "Gironès",
+      "population": 34491,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 82,
+          "rent": 526.74
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 110,
+          "rent": 589.53
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 87,
+          "rent": 540
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 83,
+          "rent": 540.64
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 72,
+          "rent": 480.77
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 64,
+          "rent": 568.98
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 80,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 82,
+          "rent": 555.44
+        }
+      ]
+    },
+    {
+      "ine": "08231",
+      "slug": "sant-pere-de-ribes",
+      "name": "Sant Pere de Ribes",
+      "comarca": "Garraf",
+      "population": 32705,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 121,
+          "rent": 833.4
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 104,
+          "rent": 808.7
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 95,
+          "rent": 880.73
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 77,
+          "rent": 924.08
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 80,
+          "rent": 919.34
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 98,
+          "rent": 1026.01
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 74,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 89,
+          "rent": 1096.49
+        }
+      ]
+    },
+    {
+      "ine": "43037",
+      "slug": "calafell",
+      "name": "Calafell",
+      "comarca": "Baix Penedès",
+      "population": 32624,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 134,
+          "rent": 807.28
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 142,
+          "rent": 762.89
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 133,
+          "rent": 706.34
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 139,
+          "rent": 697.9
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 116,
+          "rent": 708.75
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 164,
+          "rent": 718.91
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 135,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 123,
+          "rent": 775.6
+        }
+      ]
+    },
+    {
+      "ine": "08270",
+      "slug": "sitges",
+      "name": "Sitges",
+      "comarca": "Garraf",
+      "population": 32609,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 119,
+          "rent": 1255.21
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 164,
+          "rent": 1373
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 142,
+          "rent": 1386.92
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 155,
+          "rent": 1204.39
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 109,
+          "rent": 1288.65
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 148,
+          "rent": 1307.07
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 151,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 130,
+          "rent": 1359.78
+        }
+      ]
+    },
+    {
+      "ine": "43905",
+      "slug": "salou",
+      "name": "Salou",
+      "comarca": "Tarragonès",
+      "population": 31491,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 95,
+          "rent": 632.59
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 131,
+          "rent": 606.24
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 127,
+          "rent": 610.3
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 137,
+          "rent": 648.31
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 89,
+          "rent": 753.59
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 191,
+          "rent": 648.92
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 200,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 103,
+          "rent": 688.89
+        }
+      ]
+    },
+    {
+      "ine": "08163",
+      "slug": "pineda-de-mar",
+      "name": "Pineda de Mar",
+      "comarca": "Maresme",
+      "population": 30108,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 78,
+          "rent": 652.96
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 99,
+          "rent": 662.46
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 104,
+          "rent": 635.67
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 102,
+          "rent": 665.68
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 80,
+          "rent": 687.48
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 89,
+          "rent": 714.74
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 128,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 102,
+          "rent": 662.52
+        }
+      ]
+    },
+    {
+      "ine": "08172",
+      "slug": "premia-de-mar",
+      "name": "Premià de Mar",
+      "comarca": "Maresme",
+      "population": 29431,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 72,
+          "rent": 891.21
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 90,
+          "rent": 828.81
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 71,
+          "rent": 870.45
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 64,
+          "rent": 847.88
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 80,
+          "rent": 930.99
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 97,
+          "rent": 926.79
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 83,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 86,
+          "rent": 923.2
+        }
+      ]
+    },
+    {
+      "ine": "08114",
+      "slug": "martorell",
+      "name": "Martorell",
+      "comarca": "Baix Llobregat",
+      "population": 29175,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 92,
+          "rent": 725.83
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 88,
+          "rent": 728.44
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 69,
+          "rent": 724.89
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 85,
+          "rent": 813.89
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 81,
+          "rent": 786.17
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 81,
+          "rent": 812.17
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 116,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 89,
+          "rent": 793.1
+        }
+      ]
+    },
+    {
+      "ine": "08263",
+      "slug": "sant-vicenc-dels-horts",
+      "name": "Sant Vicenç dels Horts",
+      "comarca": "Baix Llobregat",
+      "population": 28746,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 40,
+          "rent": 840.75
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 31,
+          "rent": 909.13
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 41,
+          "rent": 804.08
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 42,
+          "rent": 764.21
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 39,
+          "rent": 850.45
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 30,
+          "rent": 916.77
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 30,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 37,
+          "rent": 804.04
+        }
+      ]
+    },
+    {
+      "ine": "08123",
+      "slug": "molins-de-rei",
+      "name": "Molins de Rei",
+      "comarca": "Baix Llobregat",
+      "population": 27300,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 76,
+          "rent": 860.68
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 94,
+          "rent": 894.74
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 111,
+          "rent": 901.62
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 74,
+          "rent": 854.27
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 67,
+          "rent": 874.24
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 60,
+          "rent": 893.66
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 69,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 81,
+          "rent": 933.83
+        }
+      ]
+    },
+    {
+      "ine": "08196",
+      "slug": "sant-andreu-de-la-barca",
+      "name": "Sant Andreu de la Barca",
+      "comarca": "Baix Llobregat",
+      "population": 27094,
+      "series": [
+        {
+          "q": "2024-Q3",
+          "contracts": 80,
+          "rent": 768.92
+        },
+        {
+          "q": "2024-Q4",
+          "contracts": 60,
+          "rent": 755.86
+        },
+        {
+          "q": "2025-Q1",
+          "contracts": 67,
+          "rent": 819.42
+        },
+        {
+          "q": "2025-Q2",
+          "contracts": 42,
+          "rent": 755.06
+        },
+        {
+          "q": "2025-Q3",
+          "contracts": 90,
+          "rent": 668.21
+        },
+        {
+          "q": "2025-Q4",
+          "contracts": 63,
+          "rent": 842.54
+        },
+        {
+          "q": "2026-Q1",
+          "contracts": 82,
+          "rent": null
+        },
+        {
+          "q": "2026-Q2",
+          "contracts": 64,
+          "rent": 824.85
+        }
+      ]
+    }
+  ],
+  "comarcaTowns": [
+    {
+      "ine": "17066",
+      "name": "Figueres",
+      "comarca": "Alt Empordà",
+      "contracts": 218,
+      "rent": 599.3
+    },
+    {
+      "ine": "17152",
+      "name": "Roses",
+      "comarca": "Alt Empordà",
+      "contracts": 90,
+      "rent": 597.13
+    },
+    {
+      "ine": "17047",
+      "name": "Castelló d'Empúries",
+      "comarca": "Alt Empordà",
+      "contracts": 38,
+      "rent": 642.66
+    },
+    {
+      "ine": "17062",
+      "name": "Escala, l'",
+      "comarca": "Alt Empordà",
+      "contracts": 31,
+      "rent": 633.91
+    },
+    {
+      "ine": "17092",
+      "name": "Llançà",
+      "comarca": "Alt Empordà",
+      "contracts": 29,
+      "rent": 598.3
+    },
+    {
+      "ine": "17086",
+      "name": "Jonquera, la",
+      "comarca": "Alt Empordà",
+      "contracts": 25,
+      "rent": 586.84
+    },
+    {
+      "ine": "17032",
+      "name": "Cadaqués",
+      "comarca": "Alt Empordà",
+      "contracts": 9,
+      "rent": 764.66
+    },
+    {
+      "ine": "17221",
+      "name": "Vilafant",
+      "comarca": "Alt Empordà",
+      "contracts": 8,
+      "rent": 983.12
+    },
+    {
+      "ine": "17016",
+      "name": "Bàscara",
+      "comarca": "Alt Empordà",
+      "contracts": 6,
+      "rent": 720.83
+    },
+    {
+      "ine": "17132",
+      "name": "Peralada",
+      "comarca": "Alt Empordà",
+      "contracts": 6,
+      "rent": 883.5
+    },
+    {
+      "ine": "17214",
+      "name": "Vilabertran",
+      "comarca": "Alt Empordà",
+      "contracts": 6,
+      "rent": 606.67
+    },
+    {
+      "ine": "08305",
+      "name": "Vilafranca del Penedès",
+      "comarca": "Alt Penedès",
+      "contracts": 186,
+      "rent": 702.59
+    },
+    {
+      "ine": "08240",
+      "name": "Sant Sadurní d'Anoia",
+      "comarca": "Alt Penedès",
+      "contracts": 57,
+      "rent": 671.72
+    },
+    {
+      "ine": "08091",
+      "name": "Gelida",
+      "comarca": "Alt Penedès",
+      "contracts": 36,
+      "rent": 687.83
+    },
+    {
+      "ine": "08251",
+      "name": "Santa Margarida i els Monjos",
+      "comarca": "Alt Penedès",
+      "contracts": 21,
+      "rent": 777.13
+    },
+    {
+      "ine": "08236",
+      "name": "Sant Quintí de Mediona",
+      "comarca": "Alt Penedès",
+      "contracts": 17,
+      "rent": 525.83
+    },
+    {
+      "ine": "08288",
+      "name": "Torrelles de Foix",
+      "comarca": "Alt Penedès",
+      "contracts": 11,
+      "rent": 717.14
+    },
+    {
+      "ine": "08227",
+      "name": "Sant Martí Sarroca",
+      "comarca": "Alt Penedès",
+      "contracts": 10,
+      "rent": 705.98
+    },
+    {
+      "ine": "08145",
+      "name": "Olèrdola",
+      "comarca": "Alt Penedès",
+      "contracts": 9,
+      "rent": 621.86
+    },
+    {
+      "ine": "08273",
+      "name": "Subirats",
+      "comarca": "Alt Penedès",
+      "contracts": 8,
+      "rent": 682.12
+    },
+    {
+      "ine": "08222",
+      "name": "Sant Llorenç d'Hortons",
+      "comarca": "Alt Penedès",
+      "contracts": 7,
+      "rent": 858.27
+    },
+    {
+      "ine": "08122",
+      "name": "Mediona",
+      "comarca": "Alt Penedès",
+      "contracts": 6,
+      "rent": 500.83
+    },
+    {
+      "ine": "08232",
+      "name": "Sant Pere de Riudebitlles",
+      "comarca": "Alt Penedès",
+      "contracts": 6,
+      "rent": 638.05
+    },
+    {
+      "ine": "08102",
+      "name": "Igualada",
+      "comarca": "Anoia",
+      "contracts": 157,
+      "rent": 612.26
+    },
+    {
+      "ine": "08302",
+      "name": "Vilanova del Camí",
+      "comarca": "Anoia",
+      "contracts": 29,
+      "rent": 549.18
+    },
+    {
+      "ine": "08161",
+      "name": "Piera",
+      "comarca": "Anoia",
+      "contracts": 22,
+      "rent": 704.29
+    },
+    {
+      "ine": "08044",
+      "name": "Capellades",
+      "comarca": "Anoia",
+      "contracts": 20,
+      "rent": 646.66
+    },
+    {
+      "ine": "08119",
+      "name": "Masquefa",
+      "comarca": "Anoia",
+      "contracts": 16,
+      "rent": 728.7
+    },
+    {
+      "ine": "08250",
+      "name": "Santa Margarida de Montbui",
+      "comarca": "Anoia",
+      "contracts": 16,
+      "rent": 523.55
+    },
+    {
+      "ine": "08063",
+      "name": "Castellolí",
+      "comarca": "Anoia",
+      "contracts": 6,
+      "rent": 700
+    },
+    {
+      "ine": "08143",
+      "name": "Òdena",
+      "comarca": "Anoia",
+      "contracts": 6,
+      "rent": 579.17
+    },
+    {
+      "ine": "08162",
+      "name": "Hostalets de Pierola, els",
+      "comarca": "Anoia",
+      "contracts": 6,
+      "rent": 631.67
+    },
+    {
+      "ine": "08113",
+      "name": "Manresa",
+      "comarca": "Bages",
+      "contracts": 369,
+      "rent": 602.36
+    },
+    {
+      "ine": "08262",
+      "name": "Sant Vicenç de Castellet",
+      "comarca": "Bages",
+      "contracts": 38,
+      "rent": 567.96
+    },
+    {
+      "ine": "08218",
+      "name": "Sant Joan de Vilatorrada",
+      "comarca": "Bages",
+      "contracts": 26,
+      "rent": 555.06
+    },
+    {
+      "ine": "08141",
+      "name": "Navàs",
+      "comarca": "Bages",
+      "contracts": 25,
+      "rent": 510.69
+    },
+    {
+      "ine": "08191",
+      "name": "Sallent",
+      "comarca": "Bages",
+      "contracts": 24,
+      "rent": 552.44
+    },
+    {
+      "ine": "08047",
+      "name": "Cardona",
+      "comarca": "Bages",
+      "contracts": 23,
+      "rent": 451.87
+    },
+    {
+      "ine": "08192",
+      "name": "Santpedor",
+      "comarca": "Bages",
+      "contracts": 22,
+      "rent": 503.86
+    },
+    {
+      "ine": "08274",
+      "name": "Súria",
+      "comarca": "Bages",
+      "contracts": 20,
+      "rent": 471.56
+    },
+    {
+      "ine": "08010",
+      "name": "Artés",
+      "comarca": "Bages",
+      "contracts": 18,
+      "rent": 590.2
+    },
+    {
+      "ine": "08182",
+      "name": "Pont de Vilomara i Rocafort, el",
+      "comarca": "Bages",
+      "contracts": 15,
+      "rent": 551.44
+    },
+    {
+      "ine": "08213",
+      "name": "Sant Fruitós de Bages",
+      "comarca": "Bages",
+      "contracts": 13,
+      "rent": 546.7
+    },
+    {
+      "ine": "08038",
+      "name": "Callús",
+      "comarca": "Bages",
+      "contracts": 11,
+      "rent": 613.3
+    },
+    {
+      "ine": "08140",
+      "name": "Navarcles",
+      "comarca": "Bages",
+      "contracts": 9,
+      "rent": 586.67
+    },
+    {
+      "ine": "08018",
+      "name": "Balsareny",
+      "comarca": "Bages",
+      "contracts": 6,
+      "rent": 582.5
+    },
+    {
+      "ine": "43123",
+      "name": "Reus",
+      "comarca": "Baix Camp",
+      "contracts": 383,
+      "rent": 631.46
+    },
+    {
+      "ine": "43038",
+      "name": "Cambrils",
+      "comarca": "Baix Camp",
+      "contracts": 119,
+      "rent": 739.37
+    },
+    {
+      "ine": "43092",
+      "name": "Mont-roig del Camp",
+      "comarca": "Baix Camp",
+      "contracts": 45,
+      "rent": 670.61
+    },
+    {
+      "ine": "43129",
+      "name": "Riudoms",
+      "comarca": "Baix Camp",
+      "contracts": 18,
+      "rent": 610.32
+    },
+    {
+      "ine": "43145",
+      "name": "Selva del Camp, la",
+      "comarca": "Baix Camp",
+      "contracts": 15,
+      "rent": 581.23
+    },
+    {
+      "ine": "43162",
+      "name": "Vandellòs i l'Hospitalet de l'Infant",
+      "comarca": "Baix Camp",
+      "contracts": 15,
+      "rent": 609.67
+    },
+    {
+      "ine": "43178",
+      "name": "Vinyols i els Arcs",
+      "comarca": "Baix Camp",
+      "contracts": 9,
+      "rent": 628.11
+    },
+    {
+      "ine": "43031",
+      "name": "Borges del Camp, les",
+      "comarca": "Baix Camp",
+      "contracts": 7,
+      "rent": 564.27
+    },
+    {
+      "ine": "43088",
+      "name": "Montbrió del Camp",
+      "comarca": "Baix Camp",
+      "contracts": 6,
+      "rent": 624
+    },
+    {
+      "ine": "43155",
+      "name": "Tortosa",
+      "comarca": "Baix Ebre",
+      "contracts": 217,
+      "rent": 481
+    },
+    {
+      "ine": "43901",
+      "name": "Deltebre",
+      "comarca": "Baix Ebre",
+      "contracts": 52,
+      "rent": 466.61
+    },
+    {
+      "ine": "43906",
+      "name": "Ampolla, l'",
+      "comarca": "Baix Ebre",
+      "contracts": 22,
+      "rent": 588.5
+    },
+    {
+      "ine": "43013",
+      "name": "Ametlla de Mar, l'",
+      "comarca": "Baix Ebre",
+      "contracts": 20,
+      "rent": 459.38
+    },
+    {
+      "ine": "43904",
+      "name": "Aldea, l'",
+      "comarca": "Baix Ebre",
+      "contracts": 19,
+      "rent": 403.12
+    },
+    {
+      "ine": "43133",
+      "name": "Roquetes",
+      "comarca": "Baix Ebre",
+      "contracts": 18,
+      "rent": 450.65
+    },
+    {
+      "ine": "43903",
+      "name": "Camarles",
+      "comarca": "Baix Ebre",
+      "contracts": 12,
+      "rent": 502.5
+    },
+    {
+      "ine": "43104",
+      "name": "Perelló, el",
+      "comarca": "Baix Ebre",
+      "contracts": 6,
+      "rent": 402.5
+    },
+    {
+      "ine": "08169",
+      "name": "Prat de Llobregat, el",
+      "comarca": "Baix Llobregat",
+      "contracts": 244,
+      "rent": 713.23
+    },
+    {
+      "ine": "08073",
+      "name": "Cornellà de Llobregat",
+      "comarca": "Baix Llobregat",
+      "contracts": 216,
+      "rent": 837.7
+    },
+    {
+      "ine": "08056",
+      "name": "Castelldefels",
+      "comarca": "Baix Llobregat",
+      "contracts": 188,
+      "rent": 1191.27
+    },
+    {
+      "ine": "08200",
+      "name": "Sant Boi de Llobregat",
+      "comarca": "Baix Llobregat",
+      "contracts": 146,
+      "rent": 832.45
+    },
+    {
+      "ine": "08301",
+      "name": "Viladecans",
+      "comarca": "Baix Llobregat",
+      "contracts": 143,
+      "rent": 994.47
+    },
+    {
+      "ine": "08077",
+      "name": "Esplugues de Llobregat",
+      "comarca": "Baix Llobregat",
+      "contracts": 140,
+      "rent": 1094.88
+    },
+    {
+      "ine": "08089",
+      "name": "Gavà",
+      "comarca": "Baix Llobregat",
+      "contracts": 126,
+      "rent": 1170.28
+    },
+    {
+      "ine": "08211",
+      "name": "Sant Feliu de Llobregat",
+      "comarca": "Baix Llobregat",
+      "contracts": 112,
+      "rent": 945.17
+    },
+    {
+      "ine": "08217",
+      "name": "Sant Joan Despí",
+      "comarca": "Baix Llobregat",
+      "contracts": 101,
+      "rent": 1026.33
+    },
+    {
+      "ine": "08114",
+      "name": "Martorell",
+      "comarca": "Baix Llobregat",
+      "contracts": 89,
+      "rent": 793.1
+    },
+    {
+      "ine": "08123",
+      "name": "Molins de Rei",
+      "comarca": "Baix Llobregat",
+      "contracts": 81,
+      "rent": 933.83
+    },
+    {
+      "ine": "08196",
+      "name": "Sant Andreu de la Barca",
+      "comarca": "Baix Llobregat",
+      "contracts": 64,
+      "rent": 824.85
+    },
+    {
+      "ine": "08221",
+      "name": "Sant Just Desvern",
+      "comarca": "Baix Llobregat",
+      "contracts": 63,
+      "rent": 1385.95
+    },
+    {
+      "ine": "08147",
+      "name": "Olesa de Montserrat",
+      "comarca": "Baix Llobregat",
+      "contracts": 48,
+      "rent": 727.64
+    },
+    {
+      "ine": "08076",
+      "name": "Esparreguera",
+      "comarca": "Baix Llobregat",
+      "contracts": 42,
+      "rent": 782.32
+    },
+    {
+      "ine": "08263",
+      "name": "Sant Vicenç dels Horts",
+      "comarca": "Baix Llobregat",
+      "contracts": 37,
+      "rent": 804.04
+    },
+    {
+      "ine": "08001",
+      "name": "Abrera",
+      "comarca": "Baix Llobregat",
+      "contracts": 33,
+      "rent": 842.44
+    },
+    {
+      "ine": "08072",
+      "name": "Corbera de Llobregat",
+      "comarca": "Baix Llobregat",
+      "contracts": 31,
+      "rent": 817.05
+    },
+    {
+      "ine": "08295",
+      "name": "Vallirana",
+      "comarca": "Baix Llobregat",
+      "contracts": 25,
+      "rent": 890.35
+    },
+    {
+      "ine": "08068",
+      "name": "Cervelló",
+      "comarca": "Baix Llobregat",
+      "contracts": 22,
+      "rent": 849.07
+    },
+    {
+      "ine": "08157",
+      "name": "Pallejà",
+      "comarca": "Baix Llobregat",
+      "contracts": 22,
+      "rent": 844.58
+    },
+    {
+      "ine": "08158",
+      "name": "Papiol, el",
+      "comarca": "Baix Llobregat",
+      "contracts": 15,
+      "rent": 829.59
+    },
+    {
+      "ine": "08208",
+      "name": "Sant Esteve Sesrovires",
+      "comarca": "Baix Llobregat",
+      "contracts": 13,
+      "rent": 844.95
+    },
+    {
+      "ine": "08289",
+      "name": "Torrelles de Llobregat",
+      "comarca": "Baix Llobregat",
+      "contracts": 12,
+      "rent": 929.69
+    },
+    {
+      "ine": "08244",
+      "name": "Santa Coloma de Cervelló",
+      "comarca": "Baix Llobregat",
+      "contracts": 11,
+      "rent": 1071.76
+    },
+    {
+      "ine": "08204",
+      "name": "Sant Climent de Llobregat",
+      "comarca": "Baix Llobregat",
+      "contracts": 9,
+      "rent": 776.04
+    },
+    {
+      "ine": "08020",
+      "name": "Begues",
+      "comarca": "Baix Llobregat",
+      "contracts": 7,
+      "rent": 1134.86
+    },
+    {
+      "ine": "08069",
+      "name": "Collbató",
+      "comarca": "Baix Llobregat",
+      "contracts": 6,
+      "rent": 948.33
+    },
+    {
+      "ine": "08905",
+      "name": "Palma de Cervelló, la",
+      "comarca": "Baix Llobregat",
+      "contracts": 6,
+      "rent": 758.76
+    },
+    {
+      "ine": "43163",
+      "name": "Vendrell, el",
+      "comarca": "Baix Penedès",
+      "contracts": 131,
+      "rent": 645.62
+    },
+    {
+      "ine": "43037",
+      "name": "Calafell",
+      "comarca": "Baix Penedès",
+      "contracts": 123,
+      "rent": 775.6
+    },
+    {
+      "ine": "43051",
+      "name": "Cunit",
+      "comarca": "Baix Penedès",
+      "contracts": 61,
+      "rent": 714.86
+    },
+    {
+      "ine": "43016",
+      "name": "Arboç, l'",
+      "comarca": "Baix Penedès",
+      "contracts": 14,
+      "rent": 611.26
+    },
+    {
+      "ine": "43140",
+      "name": "Santa Oliva",
+      "comarca": "Baix Penedès",
+      "contracts": 6,
+      "rent": 675
+    },
+    {
+      "ine": "08019",
+      "name": "Barcelona",
+      "comarca": "Barcelonès",
+      "contracts": 7845,
+      "rent": 1140.89
+    },
+    {
+      "ine": "08101",
+      "name": "Hospitalet de Llobregat, l'",
+      "comarca": "Barcelonès",
+      "contracts": 782,
+      "rent": 835.73
+    },
+    {
+      "ine": "08015",
+      "name": "Badalona",
+      "comarca": "Barcelonès",
+      "contracts": 605,
+      "rent": 1079.41
+    },
+    {
+      "ine": "08245",
+      "name": "Santa Coloma de Gramenet",
+      "comarca": "Barcelonès",
+      "contracts": 255,
+      "rent": 693.12
+    },
+    {
+      "ine": "08194",
+      "name": "Sant Adrià de Besòs",
+      "comarca": "Barcelonès",
+      "contracts": 67,
+      "rent": 991.95
+    },
+    {
+      "ine": "08307",
+      "name": "Vilanova i la Geltrú",
+      "comarca": "Garraf",
+      "contracts": 238,
+      "rent": 880.98
+    },
+    {
+      "ine": "08270",
+      "name": "Sitges",
+      "comarca": "Garraf",
+      "contracts": 130,
+      "rent": 1359.78
+    },
+    {
+      "ine": "08231",
+      "name": "Sant Pere de Ribes",
+      "comarca": "Garraf",
+      "contracts": 89,
+      "rent": 1096.49
+    },
+    {
+      "ine": "08074",
+      "name": "Cubelles",
+      "comarca": "Garraf",
+      "contracts": 54,
+      "rent": 843.81
+    },
+    {
+      "ine": "17114",
+      "name": "Olot",
+      "comarca": "Garrotxa",
+      "contracts": 145,
+      "rent": 557.84
+    },
+    {
+      "ine": "17185",
+      "name": "Sant Joan les Fonts",
+      "comarca": "Garrotxa",
+      "contracts": 9,
+      "rent": 637.69
+    },
+    {
+      "ine": "17207",
+      "name": "Vall d'en Bas, la",
+      "comarca": "Garrotxa",
+      "contracts": 7,
+      "rent": 695
+    },
+    {
+      "ine": "17019",
+      "name": "Besalú",
+      "comarca": "Garrotxa",
+      "contracts": 6,
+      "rent": 574.44
+    },
+    {
+      "ine": "17079",
+      "name": "Girona",
+      "comarca": "Gironès",
+      "contracts": 618,
+      "rent": 826.52
+    },
+    {
+      "ine": "17155",
+      "name": "Salt",
+      "comarca": "Gironès",
+      "contracts": 82,
+      "rent": 555.44
+    },
+    {
+      "ine": "17089",
+      "name": "Llagostera",
+      "comarca": "Gironès",
+      "contracts": 40,
+      "rent": 720.12
+    },
+    {
+      "ine": "17044",
+      "name": "Cassà de la Selva",
+      "comarca": "Gironès",
+      "contracts": 34,
+      "rent": 632.72
+    },
+    {
+      "ine": "17142",
+      "name": "Quart",
+      "comarca": "Gironès",
+      "contracts": 13,
+      "rent": 888.92
+    },
+    {
+      "ine": "17020",
+      "name": "Bescanó",
+      "comarca": "Gironès",
+      "contracts": 11,
+      "rent": 1219.36
+    },
+    {
+      "ine": "17049",
+      "name": "Celrà",
+      "comarca": "Gironès",
+      "contracts": 10,
+      "rent": 709.46
+    },
+    {
+      "ine": "17215",
+      "name": "Vilablareix",
+      "comarca": "Gironès",
+      "contracts": 8,
+      "rent": 1193.12
+    },
+    {
+      "ine": "17169",
+      "name": "Sant Julià de Ramis",
+      "comarca": "Gironès",
+      "contracts": 7,
+      "rent": 849.01
+    },
+    {
+      "ine": "17186",
+      "name": "Sarrià de Ter",
+      "comarca": "Gironès",
+      "contracts": 6,
+      "rent": 682.33
+    },
+    {
+      "ine": "08121",
+      "name": "Mataró",
+      "comarca": "Maresme",
+      "contracts": 443,
+      "rent": 805.44
+    },
+    {
+      "ine": "08163",
+      "name": "Pineda de Mar",
+      "comarca": "Maresme",
+      "contracts": 102,
+      "rent": 662.52
+    },
+    {
+      "ine": "08118",
+      "name": "Masnou, el",
+      "comarca": "Maresme",
+      "contracts": 96,
+      "rent": 1084.31
+    },
+    {
+      "ine": "08035",
+      "name": "Calella",
+      "comarca": "Maresme",
+      "contracts": 86,
+      "rent": 715.79
+    },
+    {
+      "ine": "08172",
+      "name": "Premià de Mar",
+      "comarca": "Maresme",
+      "contracts": 86,
+      "rent": 923.2
+    },
+    {
+      "ine": "08219",
+      "name": "Vilassar de Mar",
+      "comarca": "Maresme",
+      "contracts": 66,
+      "rent": 1017.14
+    },
+    {
+      "ine": "08006",
+      "name": "Arenys de Mar",
+      "comarca": "Maresme",
+      "contracts": 59,
+      "rent": 856.19
+    },
+    {
+      "ine": "08040",
+      "name": "Canet de Mar",
+      "comarca": "Maresme",
+      "contracts": 53,
+      "rent": 761.06
+    },
+    {
+      "ine": "08197",
+      "name": "Sant Andreu de Llavaneres",
+      "comarca": "Maresme",
+      "contracts": 49,
+      "rent": 1118.39
+    },
+    {
+      "ine": "08284",
+      "name": "Tordera",
+      "comarca": "Maresme",
+      "contracts": 49,
+      "rent": 701.49
+    },
+    {
+      "ine": "08126",
+      "name": "Montgat",
+      "comarca": "Maresme",
+      "contracts": 41,
+      "rent": 935.28
+    },
+    {
+      "ine": "08282",
+      "name": "Tiana",
+      "comarca": "Maresme",
+      "contracts": 39,
+      "rent": 1458.78
+    },
+    {
+      "ine": "08003",
+      "name": "Alella",
+      "comarca": "Maresme",
+      "contracts": 29,
+      "rent": 1625.95
+    },
+    {
+      "ine": "08230",
+      "name": "Premià de Dalt",
+      "comarca": "Maresme",
+      "contracts": 28,
+      "rent": 941.21
+    },
+    {
+      "ine": "08007",
+      "name": "Arenys de Munt",
+      "comarca": "Maresme",
+      "contracts": 26,
+      "rent": 941.03
+    },
+    {
+      "ine": "08155",
+      "name": "Palafolls",
+      "comarca": "Maresme",
+      "contracts": 24,
+      "rent": 766.59
+    },
+    {
+      "ine": "08264",
+      "name": "Sant Vicenç de Montalt",
+      "comarca": "Maresme",
+      "contracts": 20,
+      "rent": 1669.4
+    },
+    {
+      "ine": "08235",
+      "name": "Sant Pol de Mar",
+      "comarca": "Maresme",
+      "contracts": 19,
+      "rent": 862.3
+    },
+    {
+      "ine": "08029",
+      "name": "Cabrera de Mar",
+      "comarca": "Maresme",
+      "contracts": 17,
+      "rent": 1142.09
+    },
+    {
+      "ine": "08281",
+      "name": "Teià",
+      "comarca": "Maresme",
+      "contracts": 16,
+      "rent": 1292.62
+    },
+    {
+      "ine": "08032",
+      "name": "Caldes d'Estrac",
+      "comarca": "Maresme",
+      "contracts": 15,
+      "rent": 1024.42
+    },
+    {
+      "ine": "08214",
+      "name": "Vilassar de Dalt",
+      "comarca": "Maresme",
+      "contracts": 13,
+      "rent": 1296.19
+    },
+    {
+      "ine": "08030",
+      "name": "Cabrils",
+      "comarca": "Maresme",
+      "contracts": 12,
+      "rent": 1543.38
+    },
+    {
+      "ine": "08203",
+      "name": "Sant Cebrià de Vallalta",
+      "comarca": "Maresme",
+      "contracts": 9,
+      "rent": 710.68
+    },
+    {
+      "ine": "08075",
+      "name": "Dosrius",
+      "comarca": "Maresme",
+      "contracts": 6,
+      "rent": 904.33
+    },
+    {
+      "ine": "08298",
+      "name": "Vic",
+      "comarca": "Osona",
+      "contracts": 215,
+      "rent": 702.93
+    },
+    {
+      "ine": "08112",
+      "name": "Manlleu",
+      "comarca": "Osona",
+      "contracts": 60,
+      "rent": 561.74
+    },
+    {
+      "ine": "08283",
+      "name": "Tona",
+      "comarca": "Osona",
+      "contracts": 42,
+      "rent": 542.37
+    },
+    {
+      "ine": "08067",
+      "name": "Centelles",
+      "comarca": "Osona",
+      "contracts": 30,
+      "rent": 631.09
+    },
+    {
+      "ine": "08278",
+      "name": "Taradell",
+      "comarca": "Osona",
+      "contracts": 21,
+      "rent": 676.82
+    },
+    {
+      "ine": "08183",
+      "name": "Roda de Ter",
+      "comarca": "Osona",
+      "contracts": 20,
+      "rent": 550.94
+    },
+    {
+      "ine": "08269",
+      "name": "Seva",
+      "comarca": "Osona",
+      "contracts": 20,
+      "rent": 637.78
+    },
+    {
+      "ine": "08037",
+      "name": "Calldetenes",
+      "comarca": "Osona",
+      "contracts": 12,
+      "rent": 757.24
+    },
+    {
+      "ine": "08017",
+      "name": "Balenyà",
+      "comarca": "Osona",
+      "contracts": 11,
+      "rent": 649.57
+    },
+    {
+      "ine": "08083",
+      "name": "Folgueroles",
+      "comarca": "Osona",
+      "contracts": 11,
+      "rent": 738.76
+    },
+    {
+      "ine": "08215",
+      "name": "Sant Hipòlit de Voltregà",
+      "comarca": "Osona",
+      "contracts": 11,
+      "rent": 600.18
+    },
+    {
+      "ine": "08224",
+      "name": "Sant Martí de Centelles",
+      "comarca": "Osona",
+      "contracts": 6,
+      "rent": 572.05
+    },
+    {
+      "ine": "25120",
+      "name": "Lleida",
+      "comarca": "Segrià",
+      "contracts": 533,
+      "rent": 581.71
+    },
+    {
+      "ine": "25011",
+      "name": "Alcarràs",
+      "comarca": "Segrià",
+      "contracts": 20,
+      "rent": 471.72
+    },
+    {
+      "ine": "25189",
+      "name": "Rosselló",
+      "comarca": "Segrià",
+      "contracts": 16,
+      "rent": 589.56
+    },
+    {
+      "ine": "25019",
+      "name": "Almacelles",
+      "comarca": "Segrià",
+      "contracts": 12,
+      "rent": 413.69
+    },
+    {
+      "ine": "25023",
+      "name": "Alpicat",
+      "comarca": "Segrià",
+      "contracts": 10,
+      "rent": 700.2
+    },
+    {
+      "ine": "25228",
+      "name": "Torrefarrera",
+      "comarca": "Segrià",
+      "contracts": 9,
+      "rent": 629.28
+    },
+    {
+      "ine": "25012",
+      "name": "Alcoletge",
+      "comarca": "Segrià",
+      "contracts": 7,
+      "rent": 521.43
+    },
+    {
+      "ine": "25021",
+      "name": "Almenar",
+      "comarca": "Segrià",
+      "contracts": 6,
+      "rent": 459.17
+    },
+    {
+      "ine": "17095",
+      "name": "Lloret de Mar",
+      "comarca": "Selva",
+      "contracts": 151,
+      "rent": 612.5
+    },
+    {
+      "ine": "17023",
+      "name": "Blanes",
+      "comarca": "Selva",
+      "contracts": 142,
+      "rent": 647.75
+    },
+    {
+      "ine": "17009",
+      "name": "Arbúcies",
+      "comarca": "Selva",
+      "contracts": 48,
+      "rent": 546.73
+    },
+    {
+      "ine": "17180",
+      "name": "Santa Coloma de Farners",
+      "comarca": "Selva",
+      "contracts": 30,
+      "rent": 670.44
+    },
+    {
+      "ine": "17027",
+      "name": "Breda",
+      "comarca": "Selva",
+      "contracts": 19,
+      "rent": 658.87
+    },
+    {
+      "ine": "17164",
+      "name": "Sant Hilari Sacalm",
+      "comarca": "Selva",
+      "contracts": 19,
+      "rent": 607.89
+    },
+    {
+      "ine": "17008",
+      "name": "Anglès",
+      "comarca": "Selva",
+      "contracts": 17,
+      "rent": 620.98
+    },
+    {
+      "ine": "17083",
+      "name": "Hostalric",
+      "comarca": "Selva",
+      "contracts": 17,
+      "rent": 608.59
+    },
+    {
+      "ine": "17213",
+      "name": "Vidreres",
+      "comarca": "Selva",
+      "contracts": 16,
+      "rent": 649.31
+    },
+    {
+      "ine": "17202",
+      "name": "Tossa de Mar",
+      "comarca": "Selva",
+      "contracts": 15,
+      "rent": 587.8
+    },
+    {
+      "ine": "17193",
+      "name": "Sils",
+      "comarca": "Selva",
+      "contracts": 14,
+      "rent": 914.67
+    },
+    {
+      "ine": "17007",
+      "name": "Amer",
+      "comarca": "Selva",
+      "contracts": 11,
+      "rent": 689.61
+    },
+    {
+      "ine": "17033",
+      "name": "Caldes de Malavella",
+      "comarca": "Selva",
+      "contracts": 10,
+      "rent": 893.25
+    },
+    {
+      "ine": "17103",
+      "name": "Maçanet de la Selva",
+      "comarca": "Selva",
+      "contracts": 7,
+      "rent": 769.53
+    },
+    {
+      "ine": "17146",
+      "name": "Riells i Viabrea",
+      "comarca": "Selva",
+      "contracts": 7,
+      "rent": 829.26
+    },
+    {
+      "ine": "17148",
+      "name": "Riudarenes",
+      "comarca": "Selva",
+      "contracts": 7,
+      "rent": 814.29
+    },
+    {
+      "ine": "43148",
+      "name": "Tarragona",
+      "comarca": "Tarragonès",
+      "contracts": 526,
+      "rent": 700.29
+    },
+    {
+      "ine": "43905",
+      "name": "Salou",
+      "comarca": "Tarragonès",
+      "contracts": 103,
+      "rent": 688.89
+    },
+    {
+      "ine": "43171",
+      "name": "Vila-seca",
+      "comarca": "Tarragonès",
+      "contracts": 73,
+      "rent": 680.14
+    },
+    {
+      "ine": "43153",
+      "name": "Torredembarra",
+      "comarca": "Tarragonès",
+      "contracts": 65,
+      "rent": 623.56
+    },
+    {
+      "ine": "43131",
+      "name": "Roda de Berà",
+      "comarca": "Tarragonès",
+      "contracts": 35,
+      "rent": 689.48
+    },
+    {
+      "ine": "43012",
+      "name": "Altafulla",
+      "comarca": "Tarragonès",
+      "contracts": 17,
+      "rent": 721.67
+    },
+    {
+      "ine": "43907",
+      "name": "Canonja, la",
+      "comarca": "Tarragonès",
+      "contracts": 13,
+      "rent": 538.88
+    },
+    {
+      "ine": "43109",
+      "name": "Pobla de Mafumet, la",
+      "comarca": "Tarragonès",
+      "contracts": 12,
+      "rent": 675.83
+    },
+    {
+      "ine": "43050",
+      "name": "Creixell",
+      "comarca": "Tarragonès",
+      "contracts": 11,
+      "rent": 587.53
+    },
+    {
+      "ine": "43166",
+      "name": "Vilallonga del Camp",
+      "comarca": "Tarragonès",
+      "contracts": 10,
+      "rent": 654
+    },
+    {
+      "ine": "43047",
+      "name": "Constantí",
+      "comarca": "Tarragonès",
+      "contracts": 9,
+      "rent": 640.44
+    },
+    {
+      "ine": "43043",
+      "name": "Catllar, el",
+      "comarca": "Tarragonès",
+      "contracts": 8,
+      "rent": 946.59
+    },
+    {
+      "ine": "43144",
+      "name": "Secuita, la",
+      "comarca": "Tarragonès",
+      "contracts": 8,
+      "rent": 731.85
+    },
+    {
+      "ine": "43095",
+      "name": "Morell, el",
+      "comarca": "Tarragonès",
+      "contracts": 7,
+      "rent": 541.02
+    },
+    {
+      "ine": "43126",
+      "name": "Riera de Gaià, la",
+      "comarca": "Tarragonès",
+      "contracts": 6,
+      "rent": 760.3
+    },
+    {
+      "ine": "08279",
+      "name": "Terrassa",
+      "comarca": "Vallès Occidental",
+      "contracts": 664,
+      "rent": 768.36
+    },
+    {
+      "ine": "08187",
+      "name": "Sabadell",
+      "comarca": "Vallès Occidental",
+      "contracts": 628,
+      "rent": 840.6
+    },
+    {
+      "ine": "08205",
+      "name": "Sant Cugat del Vallès",
+      "comarca": "Vallès Occidental",
+      "contracts": 352,
+      "rent": 1423.71
+    },
+    {
+      "ine": "08184",
+      "name": "Rubí",
+      "comarca": "Vallès Occidental",
+      "contracts": 210,
+      "rent": 811.52
+    },
+    {
+      "ine": "08125",
+      "name": "Montcada i Reixac",
+      "comarca": "Vallès Occidental",
+      "contracts": 104,
+      "rent": 683.1
+    },
+    {
+      "ine": "08180",
+      "name": "Ripollet",
+      "comarca": "Vallès Occidental",
+      "contracts": 70,
+      "rent": 749.49
+    },
+    {
+      "ine": "08260",
+      "name": "Santa Perpètua de Mogoda",
+      "comarca": "Vallès Occidental",
+      "contracts": 54,
+      "rent": 731.49
+    },
+    {
+      "ine": "08051",
+      "name": "Castellar del Vallès",
+      "comarca": "Vallès Occidental",
+      "contracts": 34,
+      "rent": 759.29
+    },
+    {
+      "ine": "08156",
+      "name": "Palau-solità i Plegamans",
+      "comarca": "Vallès Occidental",
+      "contracts": 30,
+      "rent": 893.01
+    },
+    {
+      "ine": "08238",
+      "name": "Sant Quirze del Vallès",
+      "comarca": "Vallès Occidental",
+      "contracts": 27,
+      "rent": 1067.38
+    },
+    {
+      "ine": "08054",
+      "name": "Castellbisbal",
+      "comarca": "Vallès Occidental",
+      "contracts": 19,
+      "rent": 790.44
+    },
+    {
+      "ine": "08120",
+      "name": "Matadepera",
+      "comarca": "Vallès Occidental",
+      "contracts": 16,
+      "rent": 1399.66
+    },
+    {
+      "ine": "08167",
+      "name": "Polinyà",
+      "comarca": "Vallès Occidental",
+      "contracts": 16,
+      "rent": 745.12
+    },
+    {
+      "ine": "08267",
+      "name": "Sentmenat",
+      "comarca": "Vallès Occidental",
+      "contracts": 12,
+      "rent": 897.28
+    },
+    {
+      "ine": "08223",
+      "name": "Sant Llorenç Savall",
+      "comarca": "Vallès Occidental",
+      "contracts": 10,
+      "rent": 598.45
+    },
+    {
+      "ine": "08300",
+      "name": "Viladecavalls",
+      "comarca": "Vallès Occidental",
+      "contracts": 8,
+      "rent": 1124.38
+    },
+    {
+      "ine": "08904",
+      "name": "Badia del Vallès",
+      "comarca": "Vallès Occidental",
+      "contracts": 8,
+      "rent": 793.75
+    },
+    {
+      "ine": "08096",
+      "name": "Granollers",
+      "comarca": "Vallès Oriental",
+      "contracts": 204,
+      "rent": 831.13
+    },
+    {
+      "ine": "08124",
+      "name": "Mollet del Vallès",
+      "comarca": "Vallès Oriental",
+      "contracts": 117,
+      "rent": 734.8
+    },
+    {
+      "ine": "08088",
+      "name": "Garriga, la",
+      "comarca": "Vallès Oriental",
+      "contracts": 94,
+      "rent": 871.16
+    },
+    {
+      "ine": "08202",
+      "name": "Sant Celoni",
+      "comarca": "Vallès Oriental",
+      "contracts": 73,
+      "rent": 694.13
+    },
+    {
+      "ine": "08046",
+      "name": "Cardedeu",
+      "comarca": "Vallès Oriental",
+      "contracts": 69,
+      "rent": 814.15
+    },
+    {
+      "ine": "08033",
+      "name": "Caldes de Montbui",
+      "comarca": "Vallès Oriental",
+      "contracts": 65,
+      "rent": 830.58
+    },
+    {
+      "ine": "08086",
+      "name": "Franqueses del Vallès, les",
+      "comarca": "Vallès Oriental",
+      "contracts": 55,
+      "rent": 764.51
+    },
+    {
+      "ine": "08041",
+      "name": "Canovelles",
+      "comarca": "Vallès Oriental",
+      "contracts": 34,
+      "rent": 673.2
+    },
+    {
+      "ine": "08159",
+      "name": "Parets del Vallès",
+      "comarca": "Vallès Oriental",
+      "contracts": 34,
+      "rent": 781.89
+    },
+    {
+      "ine": "08106",
+      "name": "Llinars del Vallès",
+      "comarca": "Vallès Oriental",
+      "contracts": 33,
+      "rent": 680.03
+    },
+    {
+      "ine": "08135",
+      "name": "Montmeló",
+      "comarca": "Vallès Oriental",
+      "contracts": 31,
+      "rent": 614.07
+    },
+    {
+      "ine": "08259",
+      "name": "Santa Maria de Palautordera",
+      "comarca": "Vallès Oriental",
+      "contracts": 31,
+      "rent": 658.21
+    },
+    {
+      "ine": "08136",
+      "name": "Montornès del Vallès",
+      "comarca": "Vallès Oriental",
+      "contracts": 29,
+      "rent": 728.26
+    },
+    {
+      "ine": "08210",
+      "name": "Sant Feliu de Codines",
+      "comarca": "Vallès Oriental",
+      "contracts": 29,
+      "rent": 666.94
+    },
+    {
+      "ine": "08105",
+      "name": "Llagosta, la",
+      "comarca": "Vallès Oriental",
+      "contracts": 26,
+      "rent": 687.18
+    },
+    {
+      "ine": "08107",
+      "name": "Lliçà d'Amunt",
+      "comarca": "Vallès Oriental",
+      "contracts": 22,
+      "rent": 985.02
+    },
+    {
+      "ine": "08005",
+      "name": "Ametlla del Vallès, l'",
+      "comarca": "Vallès Oriental",
+      "contracts": 20,
+      "rent": 1116.41
+    },
+    {
+      "ine": "08198",
+      "name": "Sant Antoni de Vilamajor",
+      "comarca": "Vallès Oriental",
+      "contracts": 20,
+      "rent": 814.21
+    },
+    {
+      "ine": "08181",
+      "name": "Roca del Vallès, la",
+      "comarca": "Vallès Oriental",
+      "contracts": 18,
+      "rent": 940.79
+    },
+    {
+      "ine": "08097",
+      "name": "Gualba",
+      "comarca": "Vallès Oriental",
+      "contracts": 13,
+      "rent": 695.38
+    },
+    {
+      "ine": "08207",
+      "name": "Sant Esteve de Palautordera",
+      "comarca": "Vallès Oriental",
+      "contracts": 13,
+      "rent": 794.97
+    },
+    {
+      "ine": "08115",
+      "name": "Martorelles",
+      "comarca": "Vallès Oriental",
+      "contracts": 12,
+      "rent": 653.6
+    },
+    {
+      "ine": "08209",
+      "name": "Sant Fost de Campsentelles",
+      "comarca": "Vallès Oriental",
+      "contracts": 10,
+      "rent": 1265.1
+    },
+    {
+      "ine": "08306",
+      "name": "Vilalba Sasserra",
+      "comarca": "Vallès Oriental",
+      "contracts": 10,
+      "rent": 759.5
+    },
+    {
+      "ine": "08902",
+      "name": "Vilanova del Vallès",
+      "comarca": "Vallès Oriental",
+      "contracts": 10,
+      "rent": 629.4
+    },
+    {
+      "ine": "08023",
+      "name": "Bigues i Riells del Fai",
+      "comarca": "Vallès Oriental",
+      "contracts": 9,
+      "rent": 865.61
+    }
+  ]
+}

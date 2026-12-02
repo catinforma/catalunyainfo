@@ -60,6 +60,7 @@ import { weeklyMarketsSitemapEntries } from "@/lib/programmatic/weekly-markets/s
 import { itvStationsSitemapEntries } from "@/lib/programmatic/itv-stations/sitemap";
 import { recyclingCentresSitemapEntries } from "@/lib/programmatic/recycling-centres/sitemap";
 import { localTaxesSitemapEntries } from "@/lib/programmatic/local-taxes/sitemap";
+import { rentPricesSitemapEntries } from "@/lib/programmatic/rent-prices/sitemap";
 import { zonaAzulSitemapEntries } from "@/lib/programmatic/zona-azul/sitemap";
 import { htSitemapEntries } from "@/lib/programmatic/home-purchase-tax/page";
 import { pcSitemapEntries } from "@/lib/programmatic/purchase-costs/page";
@@ -288,6 +289,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...dated("impostos-municipals", [...localTaxesSitemapEntries()]),
     // The 50 ITV stations of Catalonia (Generalitat register 7dyp-y4dd, 2 Dec 2026), in ca, es and en; lastmod = the snapshot's read day.
     ...dated("itv-estacions", [...itvStationsSitemapEntries()], { dataOnly: true }),
+    // Average rent of signed leases in the 50 largest towns (Incasòl deposits, PLA-10K 13.2 pilot, 1 Dec 2026), in ca, es and en.
+    // Dataset pages: lastmod = the snapshot's read day, the Dataset dateModified they print.
+    ...dated("lloguer", [...rentPricesSitemapEntries()], { dataOnly: true }),
     // Taxes on buying a home: ITP or IVA + AJD by community (calculators family, group "housing"), in es, ca and en.
     ...dated("home-purchase-tax", [...htSitemapEntries()]),
     // Home buying costs: notary and Land Registry fees on their official scales plus the taxes above (calculators family, group "housing"), in es, ca and en.

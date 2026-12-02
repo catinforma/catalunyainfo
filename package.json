@@ -43,6 +43,7 @@
     "local-taxes:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/local-taxes-snapshot.ts",
     "recycling-centres:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/recycling-centres-snapshot.ts",
     "itv-stations:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/itv-stations-snapshot.ts",
+    "rent-prices:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/rent-prices-snapshot.ts",
     "ipc:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/ipc-snapshot.ts",
     "salary:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/average-salary-snapshot.ts",
     "letras:snapshot": "node --experimental-strip-types --import ./tests/register-alias.mjs scripts/letras-snapshot.ts",

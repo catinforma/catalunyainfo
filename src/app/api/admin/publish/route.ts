@@ -106,6 +106,7 @@ import { weeklyMarketsPaths } from "@/lib/programmatic/weekly-markets/sitemap";
 import { itvStationsPaths } from "@/lib/programmatic/itv-stations/sitemap";
 import { recyclingCentresPaths } from "@/lib/programmatic/recycling-centres/sitemap";
 import { localTaxesPaths } from "@/lib/programmatic/local-taxes/sitemap";
+import { rentPricesPaths } from "@/lib/programmatic/rent-prices/sitemap";
 import { zonaAzulPaths } from "@/lib/programmatic/zona-azul/sitemap";
 import { authoriseDeployRequest, describeError } from "@/lib/admin/deploy-auth";
 import { revalidateSitemapAndFeeds } from "@/lib/seo/revalidate-feeds";
@@ -646,6 +647,16 @@ export async function POST(request: Request) {
     // (`npm run itv-stations:snapshot -- build`). The ITV calculator and the
     // town pages that gained a link go out with their own groups.
     if (wants("itv-estacions")) codePaths.push(...itvStationsPaths().map((entry) => entry.path));
+    // Average rent (Incasòl deposits) of the 50 largest towns (/ca/lloguer/…,
+    // /es/alquiler/…, /en/rent/…; PLA-10K 13.2 pilot, 1 Dec 2026): ISR code
+    // routes (dynamicParams = true, revalidate 86400) from the committed
+    // snapshot lib/programmatic/rent-prices/snapshot.json, shipped by the
+    // deploy; this group revalidates, purges and IndexNow-pings the three hubs
+    // and the 150 town pages. Re-run it after a deploy with a new quarter
+    // (`npm run rent-prices:snapshot -- build`). The holiday, fair, market,
+    // recycling, taxes, ITV and election pages that gained the town-hub link go out with
+    // their own groups.
+    if (wants("lloguer")) codePaths.push(...rentPricesPaths().map((entry) => entry.path));
     // The Catalan work calendar guide gained one sentence linking to the
     // Spain hub (Spanish edition); it goes out once, on its own.
     if (wants("calendario-2027-espana-links")) published.push(await publishHolidayGuide());
