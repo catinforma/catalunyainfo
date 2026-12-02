@@ -94,7 +94,6 @@ export function LtHubPage({ locale }: { locale: LtLocale }) {
               </tbody>
             </table>
           </div>
-          <AdSlot kind="top" locale={locale} path={path} />
 
           <h2 id="com-es-calcula">{L(locale, { ca: "Com es calcula l'IBI", es: "Cómo se calcula el IBI", en: "How the IBI is worked out" })}</h2>
           <p>
@@ -104,6 +103,8 @@ export function LtHubPage({ locale }: { locale: LtLocale }) {
               en: "The gross tax is the taxable base (the cadastral value, less the reduction of the nine years after a revaluation) times the rate the council sets. The ordinance's rebates then come off. The calculator does that multiplication with the 2026 residential urban rate.",
             })}
           </p>
+          {/* Ad between two quiet blocks (text paragraph above, legal quote below), away from the linked town table (ads-adjacency). */}
+          <AdSlot kind="top" locale={locale} path={path} />
           <Quote text={LAW_QUOTE.cuota} href={TRLRHL.url} label={L(locale, { ca: "Llei d'hisendes locals, art. 71.1 (BOE)", es: "Ley de Haciendas Locales, art. 71.1 (BOE)", en: "Local Finance Act, art. 71.1 (BOE)" })} lang="es" />
           <Quote text={LAW_QUOTE.reduction} href={TRLRHL.url} label={L(locale, { ca: "Llei d'hisendes locals, art. 68.1 (BOE)", es: "Ley de Haciendas Locales, art. 68.1 (BOE)", en: "Local Finance Act, art. 68.1 (BOE)" })} lang="es" />
           <Quote text={LAW_QUOTE.differentiated} href={TRLRHL.url} label={L(locale, { ca: "Llei d'hisendes locals, art. 72.4 (BOE)", es: "Ley de Haciendas Locales, art. 72.4 (BOE)", en: "Local Finance Act, art. 72.4 (BOE)" })} lang="es" />

@@ -4,7 +4,7 @@
  * schedules, every price from lib/programmatic/itv/prices.ts.
  */
 
-import { dayMonth, weekdayDayMonth } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, dayMonth, weekdayDayMonth } from "@/lib/programmatic/holidays/format";
 import { caDe, caStart, esName } from "@/lib/programmatic/holidays/names";
 import { dayCell, intervalsText, nowText, onDay, phoneText, todayLabel, weekdayNames } from "@/lib/programmatic/recycling-centres/copy";
 
@@ -281,10 +281,10 @@ export function specialDayText(date: string, locale: ItvLocale): string {
 
 export function rangeText(from: string, to: string, locale: ItvLocale): string {
   return L(locale, {
-    ca: `Del ${dayMonth(from, "ca")} al ${dayMonth(to, "ca")}, de dilluns a divendres`,
+    ca: `${caStart(caDel(dayMonth(from, "ca")))} ${caAl(dayMonth(to, "ca"))}, de dilluns a divendres`,
     es: `Del ${dayMonth(from, "es")} al ${dayMonth(to, "es")}, de lunes a viernes`,
     en: `${dayMonth(from, "en")} to ${dayMonth(to, "en")}, Monday to Friday`,
-  }).replace(/^Del 1 /, "De l'1 ").replace(/ al 1 /, " a l'1 ");
+  });
 }
 
 /* ------------------------------------------------------------ headings */
