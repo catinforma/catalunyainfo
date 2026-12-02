@@ -17347,3 +17347,21 @@ URLs (ca/es/en each): net salary (/es/calculadoras/sueldo-neto/), extra pay (/es
 4. Publish group `calculadoras-2027`: regenerates, purges and IndexNow-pings all 40 calculators × 3 languages. Runbook: docs/CALCULATORS_2027.md, "1 Jan 2027 runbook" (run it on the morning of 1 Jan; no deploy).
 
 Baseline: GSC for these pages is in the 1 Dec inventory (informes/2026-12-01-calculadores-2027.md); no snippet change, so no CTR experiment. Review: 2027-01-02 (live check of the 2027 block and engines after the group), 2027-01-15 (guards: load what is published, move the rest).
+
+## 2026-12-02 — Money and 2027 days (worker 28B, plan 10.7): Letras del Tesoro with the 1 Dec auction; "Reyes", "Jueves Santo", "Corpus Christi" in the links between the 2027 day pages, the hub and the Easter guide (body only)
+
+All pages BLOCAT for their snippet (`seo_window.py --git`, 2 Dec): Letras until 15 Dec, the day pages until 25 Dec, `/es/festivos/2027/` until 29 Dec, the Easter 2027 guide until 19 Dec. No title, meta description, H1 or lead changed.
+
+1. **Letras del Tesoro** (`/es/calculadoras/letras-del-tesoro/`, `/ca/calculadores/lletres-del-tresor/`, `/en/calculators/spain-treasury-bills/`): `treasury-bills/snapshot.json` rebuilt (`npm run letras:snapshot -- build`) with the 1 Dec 2026 auction, checked by hand on tesoro.es («Resultado de últimas subastas · Letras del Tesoro», read 2 Dec): 6 months average 2,892 % / marginal 2,921 %, 12 months average 3,071 % / marginal 3,096 % (settlement 4 Dec). The calculator's rate and the lead, tables and FAQ follow it by themselves (and the live read every 3 h). December 3/9-month auction on Wednesday 9 Dec (requests by 4 Dec, 14:00) confirmed on the Tesoro calendar page and the BdE notice (LETRAS3y9meses202612.pdf). The 2027 calendar is not on tesoro.es yet (calendar page and home, 2 Dec): the page keeps its "not out yet" line; guard `CALENDAR_2027_DUE` 15 Dec stays. Loader test moved to a 2 Dec fixture.
+2. **2027 day pages** (`/es/festivos/2027/dia/<d>/`, `/ca/festius/2027/dia/<d>/`, `/en/holidays/2027/day/<d>/`): the "Otros festivos de 2027, día a día" links carry the everyday name ("6 ene (Reyes)", "25 mar (Jueves Santo)", "27 may (Corpus Christi)", national days' names; ca/en in their language). The 6 January page: "Es el Día de Reyes." before the BOE's «Epifanía del Señor» (es; ca/en already said Reis / Three Kings' Day) and a link to the parade guide (`reis` b2 key, ca/es/en).
+3. **Hub** `/es/festivos/2027/` (día a día list): the link reads "miércoles 6 de enero (Reyes)" etc. when the everyday name is not already in the line (Spanish only: the ca/en hubs have no such list).
+4. **Easter 2027 guide** (ca/es/en): the three Spain-wide day links now name the feasts ("¿es festivo el Jueves Santo de 2027 (25 de marzo)?", "¿y el Viernes Santo…?", "¿y el Lunes de Pascua…?").
+5. Checked, no change: `/es/guias/cuando-se-cobra-paro-pension/` (SEPE FAQ re-read 2 Dec: «el día 10 de cada mes…»; 10 Dec 2026 is Thursday, correct).
+
+**Baseline (GSC 4 Nov-1 Dec):** "corpus christi 2027" → /es/festivos/2027/dia/27-mayo/ 0 clicks / 494 impr / pos 10,1; "dia de reyes 2027" → /es/festivos/2027/dia/6-enero/ 0 / 115 / 10,6; "jueves santo 2027" → Easter guide 1 / 3 / 24,3 (day page not shown); Letras pages (28 d to 1 Dec) ~4.900 impr, 46 clicks, pos ~7,3; 30 Nov-1 Dec 1.914 impr.
+
+**Publish groups:** `calendario-2027-espana` (day pages and hub), `setmana-santa-2027` (Easter guide); Letras regenerates every 3 h (no group needed after the deploy).
+
+**Review 2026-12-30** (positions of the three queries; Letras clicks on "próxima subasta").
+
+**Outcome:** _pending_

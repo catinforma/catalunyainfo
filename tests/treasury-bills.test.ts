@@ -227,9 +227,9 @@ const respond =
   };
 
 test("loader: live results from tesoro.es, flagged live, never newer than today", async () => {
-  const data = await loadLetrasData(new Date("2026-11-13T12:00:00Z"), respond({ [LATEST_RESULTS_URL]: fixture("tesoro-letras-ultimas-20261113.html"), [TESORO_HOME]: "<html></html>" }));
+  const data = await loadLetrasData(new Date("2026-12-02T12:00:00Z"), respond({ [LATEST_RESULTS_URL]: fixture("tesoro-letras-ultimas-20261202.html"), [TESORO_HOME]: "<html></html>" }));
   assert.deepEqual(data.live, { 3: true, 6: true, 9: true, 12: true });
-  assert.equal(latestByTerm(data.results)[12]?.avgRate, 3.045);
+  assert.equal(latestByTerm(data.results)[12]?.avgRate, 3.071);
   assert.equal(data.calendar2027Pdf, null);
   const before = await loadLetrasData(new Date("2026-11-04T12:00:00Z"), respond({ [LATEST_RESULTS_URL]: fixture("tesoro-letras-ultimas-20261113.html"), [TESORO_HOME]: "" }));
   assert.equal(before.live[3], false, "a result dated after today is ignored");

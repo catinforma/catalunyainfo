@@ -25,6 +25,7 @@ import {
   dayDescription,
   dayH1,
   dayLead,
+  dayListName,
   dayNotes,
   dayQuestion,
   daySections,
@@ -40,6 +41,7 @@ import {
   dayDescriptionIntl,
   dayH1Intl,
   dayLeadIntl,
+  dayListNameIntl,
   dayNotesIntl,
   dayQuestionIntl,
   daySectionsIntl,
@@ -100,6 +102,8 @@ interface DayWords {
   place: (r: Region) => string;
   holiday: (name: string) => string;
   weekdayDate: (iso: string) => string;
+  /** The everyday name in link labels ("Reyes", "Jueves Santo"), or null. */
+  listName: (day: SpainDay) => string | null;
 }
 
 const ES_WORDS: DayWords = {
@@ -118,6 +122,7 @@ const ES_WORDS: DayWords = {
   place: (r) => dayPlaceLabel(r, "es"),
   holiday: (name) => dayHolidayLabel(name, "es"),
   weekdayDate,
+  listName: dayListName,
 };
 
 function intlWords(L: IntlLocale): DayWords {
@@ -137,6 +142,7 @@ function intlWords(L: IntlLocale): DayWords {
     place: (r) => dayPlaceLabel(r, L),
     holiday: (name) => dayHolidayLabel(name, L),
     weekdayDate: (iso) => weekdayDateIntl(iso, L),
+    listName: (day) => dayListNameIntl(day, L),
   };
 }
 
@@ -155,6 +161,8 @@ const UI = {
     december: "El Nadal, Cap d'Any i Reis, comunitat per comunitat, amb els dies que cal demanar:",
     decemberLink: "pont de desembre del 2026 i Reis a Espanya",
     decemberBack: "Pont de desembre del 2026 a Espanya",
+    reis: "La vigília, les cavalcades de Barcelona i altres ciutats de Catalunya: el que ja han publicat els ajuntaments, a",
+    reisLink: "Cavalcada de Reis 2027 a Barcelona i Catalunya",
     nav: "Festius anterior i següent",
     others: (year: string) => `Altres festius del ${year} a Espanya, dia a dia`,
     hub: `${HUB_INTL.ca.breadcrumb}: festius per comunitat`,
@@ -173,6 +181,8 @@ const UI = {
     december: "La Navidad, el Año Nuevo y Reyes, comunidad por comunidad, con los días que hay que pedir:",
     decemberLink: "puente de diciembre 2026 y Reyes en España",
     decemberBack: "Puente de diciembre 2026 en España",
+    reis: "La víspera, las cabalgatas de Barcelona y otras ciudades de Cataluña: lo que ya han publicado los ayuntamientos, en",
+    reisLink: "Cabalgata de Reyes 2027 en Barcelona y Cataluña",
     nav: "Festivos anterior y siguiente",
     others: (year: string) => `Otros festivos de ${year}, día a día`,
     hub: `${HUB.breadcrumb}: festivos por comunidad`,
@@ -191,6 +201,8 @@ const UI = {
     december: "Christmas, New Year and Epiphany, region by region, with the days to take off:",
     decemberLink: "December 2026 holidays and Epiphany in Spain",
     decemberBack: "December 2026 holidays in Spain",
+    reis: "The parades on the eve in Barcelona and other Catalan towns: what the councils have published so far, in",
+    reisLink: "Three Kings Parade 2027 in Barcelona and Catalonia",
     nav: "Previous and next holidays",
     others: (year: string) => `Other ${year} holidays in Spain, day by day`,
     hub: `${HUB_INTL.en.breadcrumb}, region by region`,
@@ -465,9 +477,15 @@ export function SpainDayPage({ iso, locale = "es" }: { iso: string; locale?: Dat
           <PastDayNotice next={spainNextAfterPast(iso, todayInCatalonia(), locale, w.question)} />
           <p className="ci-lead">{w.lead(day)}</p>
           {iso === "2027-01-06" ? (
-            <p>
-              {ui.december} <Link href={december}>{ui.decemberLink}</Link>.
-            </p>
+            <>
+              <p>
+                {ui.december} <Link href={december}>{ui.decemberLink}</Link>.
+              </p>
+              {/* 2 Dec 2026 (28B): "dia de reyes 2027" readers; the parade guide owns "cabalgata de reyes 2027". */}
+              <p>
+                {ui.reis} <Link href={b2href("reis", locale)}>{ui.reisLink}</Link>.
+              </p>
+            </>
           ) : null}
           {notes.map((n) => (
             <p key={n}>{n}</p>
@@ -514,12 +532,16 @@ export function SpainDayPage({ iso, locale = "es" }: { iso: string; locale?: Dat
         <section className="mt-12" aria-labelledby="ci-dia-otros">
           <h2 id="ci-dia-otros">{ui.others(iso.slice(0, 4))}</h2>
           <p>
-            {DAY_PAGES.filter((d) => d !== iso).map((d, i) => (
-              <span key={d}>
-                {i > 0 ? " · " : ""}
-                <Link href={spainDayPath(d, locale)}>{shortDay(d, locale)}</Link>
-              </span>
-            ))}
+            {DAY_PAGES.filter((d) => d !== iso).map((d, i) => {
+              // 2 Dec 2026 (28B): the everyday name in the anchor ("6 ene (Reyes)", "27 may (Corpus Christi)").
+              const name = w.listName(spainDay(d)!);
+              return (
+                <span key={d}>
+                  {i > 0 ? " · " : ""}
+                  <Link href={spainDayPath(d, locale)}>{name ? `${shortDay(d, locale)} (${name})` : shortDay(d, locale)}</Link>
+                </span>
+              );
+            })}
           </p>
           <p className="mt-4 text-sm">
             <Link href={lastLink}>{ui.hub}</Link>
@@ -611,14 +633,20 @@ export function SpainDayIndex() {
       <h2 id="ci-es27-dias">¿Es festivo…? Los festivos de 2027, día a día</h2>
       <p>Cada fecha con su respuesta para toda España: dónde es festivo, dónde no y qué puente hace.</p>
       <ul>
-        {SPAIN_DAYS.map((d) => (
-          <li key={d.date}>
-            <strong>
-              <DayDateLink iso={d.date}>{weekdayDate(d.date)}</DayDateLink>
-            </strong>
-            : {hubDayWords(d)}.
-          </li>
-        ))}
+        {SPAIN_DAYS.map((d) => {
+          const words = hubDayWords(d);
+          // 2 Dec 2026 (28B): the everyday name in the link when the BOE's name differs ("miércoles 6 de enero (Reyes)").
+          const name = dayListName(d);
+          const label = name && !words.includes(name) ? `${weekdayDate(d.date)} (${name})` : weekdayDate(d.date);
+          return (
+            <li key={d.date}>
+              <strong>
+                <DayDateLink iso={d.date}>{label}</DayDateLink>
+              </strong>
+              : {words}.
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

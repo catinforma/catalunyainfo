@@ -258,18 +258,18 @@
    "files": 12
   },
   "spain-2027": {
-   "date": "2026-12-02T10:43:34.000Z",
-   "fingerprint": "v1:13c6cfe2f0de780afc48ef34ecd684dc",
+   "date": "2026-12-02T12:55:28.000Z",
+   "fingerprint": "v1:e6882cfdeb4900c109f9cdf581879d39",
    "files": 37
   },
   "spain-2027-days": {
-   "date": "2026-12-02T10:43:34.000Z",
-   "fingerprint": "v1:bc8c0bfd6732da0fc52e8fa6fac16d70",
+   "date": "2026-12-02T12:55:28.000Z",
+   "fingerprint": "v1:7692f6e2f4c91a735ad3eaa4bd4e717e",
    "files": 26
   },
   "spain-2027-editions": {
-   "date": "2026-12-02T10:43:34.000Z",
-   "fingerprint": "v1:6d42d1fd5c154f55b5318a413140d222",
+   "date": "2026-12-02T12:55:28.000Z",
+   "fingerprint": "v1:959044d7a9bff959e4b04504fee67a5c",
    "files": 44
   },
   "today": {
@@ -283,8 +283,8 @@
    "files": 10
   },
   "treasury-bills": {
-   "date": "2026-12-02T09:26:51.802Z",
-   "fingerprint": "v1:615f306b3db57513cf8c5a03f97e78b9",
+   "date": "2026-12-02T12:42:54.000Z",
+   "fingerprint": "v1:cb4bc87297aa3172e7e55d1f72eaaa08",
    "files": 15
   },
   "unemployment-subsidy": {
