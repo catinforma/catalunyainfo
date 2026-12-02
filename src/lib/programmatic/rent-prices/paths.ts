@@ -59,7 +59,7 @@ export function rentTownTranslations(slug: string): Record<RpLocale, string> {
 
 /** The link label the other families' town pages use (town hub): the target's subject, in the reader's language. */
 export function rentTownLinkLabel(name: string, locale: RpLocale): string {
-  if (locale === "ca") return `Preu del lloguer ${caA(name)} i zona tensionada`;
-  if (locale === "es") return `Precio del alquiler en ${esName(name)} y zona tensionada`;
-  return `Average rent in ${esName(name)} and rent-control status`;
+  if (locale === "ca") return `Preu mitjà del lloguer ${caA(name)}`;
+  if (locale === "es") return `Precio medio del alquiler en ${esName(name)}`;
+  return `Average rent in ${esName(name)}`;
 }

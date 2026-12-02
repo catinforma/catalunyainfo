@@ -8,7 +8,7 @@ import type { RpLocale } from "./types";
 
 export interface RentPath {
   path: string;
-  /** The day the figures on the page were read (snapshot and zone check): sitemap lastmod and Dataset dateModified. */
+  /** The day the figures on the page were read (the snapshot): sitemap lastmod and Dataset dateModified. */
   lastModified: string;
   translations: Record<RpLocale, string>;
 }

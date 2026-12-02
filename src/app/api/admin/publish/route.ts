@@ -647,14 +647,14 @@ export async function POST(request: Request) {
     // (`npm run itv-stations:snapshot -- build`). The ITV calculator and the
     // town pages that gained a link go out with their own groups.
     if (wants("itv-estacions")) codePaths.push(...itvStationsPaths().map((entry) => entry.path));
-    // Average rent and tensioned zone for the 50 largest towns (/ca/lloguer/…,
+    // Average rent (Incasòl deposits) of the 50 largest towns (/ca/lloguer/…,
     // /es/alquiler/…, /en/rent/…; PLA-10K 13.2 pilot, 1 Dec 2026): ISR code
     // routes (dynamicParams = true, revalidate 86400) from the committed
     // snapshot lib/programmatic/rent-prices/snapshot.json, shipped by the
     // deploy; this group revalidates, purges and IndexNow-pings the three hubs
     // and the 150 town pages. Re-run it after a deploy with a new quarter
-    // (`npm run rent-prices:snapshot -- build`) or new zone lists. The holiday,
-    // fair, market and election pages that gained the town-hub link go out with
+    // (`npm run rent-prices:snapshot -- build`). The holiday, fair, market,
+    // recycling, taxes, ITV and election pages that gained the town-hub link go out with
     // their own groups.
     if (wants("lloguer")) codePaths.push(...rentPricesPaths().map((entry) => entry.path));
     // The Catalan work calendar guide gained one sentence linking to the

@@ -1,10 +1,8 @@
 import { calcPath } from "@/lib/programmatic/calculators/paths";
 import { caA, caComarca, caDe, caStart, esName } from "@/lib/programmatic/holidays/names";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { elDay, euros, num, pct } from "@/lib/programmatic/rent-update/copy";
-import type { Verdict } from "@/lib/programmatic/zona-tensionada/copy";
 
-import { SNAPSHOT, ZONES_AS_OF, change, comarcaSeries, latest, quarterParts, yearAgo, zoneFacts, type Change } from "./data";
+import { SNAPSHOT, change, comarcaSeries, latest, quarterParts, yearAgo, type Change } from "./data";
 import type { PilotTown, Quarter, QuarterValue, RpLocale } from "./types";
 
 /**
@@ -92,24 +90,6 @@ function changeWords(c: Change, locale: RpLocale): string {
   });
 }
 
-/* ------------------------------------------------------------- zone words */
-
-/** The short answer for the hub table and the meta description. */
-export const ZONE_SHORT: Record<Verdict, Record<RpLocale, string>> = {
-  yes: { ca: "Sí", es: "Sí", en: "Yes" },
-  partial: { ca: "En part", es: "En parte", en: "Partly" },
-  pending: { ca: "Declarada, pendent del BOE", es: "Declarada, pendiente del BOE", en: "Declared, awaiting the BOE" },
-  no: { ca: "No", es: "No", en: "No" },
-};
-
-function zoneMeta(v: Verdict, locale: RpLocale): string {
-  return L(locale, {
-    ca: { yes: "És zona tensionada.", partial: "Zona tensionada en part.", pending: "Zona tensionada pendent del BOE.", no: "No és zona tensionada." },
-    es: { yes: "Es zona tensionada.", partial: "Zona tensionada en parte.", pending: "Zona tensionada pendiente del BOE.", no: "No es zona tensionada." },
-    en: { yes: "A declared tight-market area.", partial: "Partly a tight-market area.", pending: "Tight-market area awaiting the BOE.", no: "Not a tight-market area." },
-  })[v];
-}
-
 /* ------------------------------------------------------------- town page */
 
 /** Shortest acceptable title first is not the aim: the fullest that fits in TITLE_MAX. */
@@ -160,15 +140,14 @@ export function townDescription(t: PilotTown, locale: RpLocale): string {
   const c = change(t.series);
   const { n: qn, year } = quarterParts(SNAPSHOT.latest);
   const n = townName(t, locale);
-  const zone = zoneMeta(zoneFacts(t, locale).answer.verdict, locale);
   const price = eur(v.rent!, locale);
   const leases = count(v.contracts ?? 0, locale);
   const yoy = c ? signedPct(c.pct, locale) : null;
   const build = (withLeases: boolean) =>
     L(locale, {
-      ca: `Lloguer mitjà ${caA(n)}: ${price} al mes el ${ORD_SHORT.ca[qn - 1]} trimestre de ${year}${withLeases ? ` (${leases} contractes)` : ""}${yoy ? `, ${yoy} en un any` : ""}. ${zone} Font: Incasòl.`,
-      es: `Alquiler medio en ${n}: ${price} al mes en el ${ORD_SHORT.es[qn - 1]} trimestre de ${year}${withLeases ? ` (${leases} contratos)` : ""}${yoy ? `, ${yoy} en un año` : ""}. ${zone} Fuente: Incasòl.`,
-      en: `Average rent in ${n}: ${price} a month in ${quarterShort(SNAPSHOT.latest, locale)}${withLeases ? ` (${leases} leases)` : ""}${yoy ? `, ${yoy} on a year earlier` : ""}. ${zone} Source: Incasòl.`,
+      ca: `Lloguer mitjà ${caA(n)}: ${price} al mes el ${ORD_SHORT.ca[qn - 1]} trimestre de ${year}${withLeases ? ` (${leases} contractes signats)` : ""}${yoy ? `, ${yoy} en un any` : ""}. Dada oficial de l'Incasòl, no preus d'anuncis.`,
+      es: `Alquiler medio en ${n}: ${price} al mes en el ${ORD_SHORT.es[qn - 1]} trimestre de ${year}${withLeases ? ` (${leases} contratos firmados)` : ""}${yoy ? `, ${yoy} en un año` : ""}. Dato oficial del Incasòl, no precios de anuncios.`,
+      en: `Average rent in ${n}: ${price} a month in ${quarterShort(SNAPSHOT.latest, locale)}${withLeases ? ` (${leases} signed leases)` : ""}${yoy ? `, ${yoy} on a year earlier` : ""}. Official Incasòl data, not asking prices.`,
     });
   const full = build(true);
   return full.length <= DESCRIPTION_BUDGET ? full : build(false);
@@ -218,7 +197,6 @@ export function townFacts(t: PilotTown, locale: RpLocale): Fact[] {
   const q = SNAPSHOT.latest;
   const comarca = latest(comarcaSeries(t.comarca));
   const cat = latest(SNAPSHOT.catalonia);
-  const zone = zoneFacts(t, locale);
   const n = townName(t, locale);
   const facts: Fact[] = [
     { label: L(locale, { ca: `Lloguer mitjà (${quarterMonths(q, locale)})`, es: `Alquiler medio (${quarterMonths(q, locale)})`, en: `Average rent (${quarterMonths(q, locale)})` }), value: `${eur(v.rent!, locale)}${L(locale, { ca: " al mes", es: " al mes", en: " a month" })}` },
@@ -246,12 +224,6 @@ export function townFacts(t: PilotTown, locale: RpLocale): Fact[] {
     });
   }
   if (cat.rent !== null) facts.push({ label: L(locale, { ca: "Mitjana de Catalunya", es: "Media de Cataluña", en: "Catalonia average" }), value: eur(cat.rent, locale) });
-  const until = zone.act?.until && zone.answer.verdict === "yes" ? `, ${untilDay(zone.act.until, locale)}` : "";
-  facts.push({
-    label: L(locale, { ca: "Zona tensionada", es: "Zona tensionada", en: "Tight-market area (rent cap)" }),
-    value: `${ZONE_SHORT[zone.answer.verdict][locale]}${zone.extension?.extended ? L(locale, { ca: ", prorrogada", es: ", prorrogada", en: ", extended" }) : until}`,
-    href: "#zona-tensionada",
-  });
   return facts;
 }
 
@@ -286,12 +258,15 @@ export interface TownWords {
   description: string;
   h1: string;
   lead: string;
-  headings: { zone: string; zoneMeans: string; zoneRefs: string; series: string; comarca: string; neighbours: string; tools: string; method: string; sources: string };
+  /** First screen, under the answer: what the figure is, and why a portal's asking price differs (top-3 check, 2 Dec 2026). */
+  what: string;
+  headings: { series: string; comarca: string; neighbours: string; tools: string; method: string; sources: string };
   cols: { quarter: string; town: string; contracts: string; comarca: string; catalonia: string };
   comarcaCols: { town: string; rent: string; contracts: string };
   seriesNote: string;
   comarcaIntro: string;
-  checkerLink: string;
+  /** One sentence to the zona tensionada checker, which owns that question: text before the link, and the link (names the town). */
+  zoneLine: { before: string; link: string };
   rentCalc: string;
   hub: string;
   holidays: string;
@@ -308,10 +283,11 @@ export function townWords(t: PilotTown, locale: RpLocale): TownWords {
     description: townDescription(t, locale),
     h1: townH1(t, locale),
     lead: townLead(t, locale),
+    what: whatLine(locale),
     headings: L(locale, {
-      ca: { zone: `És zona tensionada ${n}?`, zoneMeans: "Què vol dir per a qui lloga", zoneRefs: "Referència oficial", series: "Evolució dels últims 8 trimestres", comarca: `${caStart(n)} i la resta ${comarcaIn(t.comarca, locale)}`, neighbours: "Lloguer en altres municipis", tools: "Calcula i comprova", method: "D'on surt la xifra", sources: "Fonts" },
-      es: { zone: `¿Es zona tensionada ${n}?`, zoneMeans: "Qué significa para quien alquila", zoneRefs: "Referencia oficial", series: "Evolución de los últimos 8 trimestres", comarca: `${n} y el resto de la comarca (${t.comarca})`, neighbours: "Alquiler en otros municipios", tools: "Calcula y comprueba", method: "De dónde sale la cifra", sources: "Fuentes" },
-      en: { zone: `Is ${n} a tight-market area (zona tensionada)?`, zoneMeans: "What it means for tenants", zoneRefs: "Official reference", series: "The last 8 quarters", comarca: `${n} and the rest of ${t.comarca}`, neighbours: "Rent in other towns", tools: "Calculate and check", method: "Where the figure comes from", sources: "Sources" },
+      ca: { series: "Evolució dels últims 8 trimestres", comarca: `${caStart(n)} i la resta ${comarcaIn(t.comarca, locale)}`, neighbours: "Lloguer en altres municipis", tools: "Calcula i comprova", method: "D'on surt la xifra", sources: "Fonts" },
+      es: { series: "Evolución de los últimos 8 trimestres", comarca: `${n} y el resto de la comarca (${t.comarca})`, neighbours: "Alquiler en otros municipios", tools: "Calcula y comprueba", method: "De dónde sale la cifra", sources: "Fuentes" },
+      en: { series: "The last 8 quarters", comarca: `${n} and the rest of ${t.comarca}`, neighbours: "Rent in other towns", tools: "Calculate and check", method: "Where the figure comes from", sources: "Sources" },
     }),
     cols: L(locale, {
       ca: { quarter: "Trimestre", town: caStart(n), contracts: "Contractes", comarca: caStart(caComarca(t.comarca)), catalonia: "Catalunya" },
@@ -336,7 +312,11 @@ export function townWords(t: PilotTown, locale: RpLocale): TownWords {
             es: `La media de la comarca (${t.comarca}) en el ${quarterLong(q, locale)} fue de ${eur(comarca.rent, locale)} al mes (${count(comarca.contracts ?? 0, locale)} contratos). Estos son los municipios de la comarca con precio publicado, de más a menos contratos:`,
             en: `The ${t.comarca} average in the ${quarterLong(q, locale)} was ${eur(comarca.rent, locale)} a month (${count(comarca.contracts ?? 0, locale)} leases). These are the comarca's towns with a published figure, most leases first:`,
           }),
-    checkerLink: L(locale, { ca: "Comprova qualsevol municipi al cercador de zones tensionades", es: "Comprueba cualquier municipio en el buscador de zonas tensionadas", en: "Check any town in the tight-market area finder" }),
+    zoneLine: L(locale, {
+      ca: { before: "Si el municipi és zona tensionada, el lloguer d'un contracte nou té topall: ", link: `és zona tensionada ${n}? Comprova-ho al cercador` },
+      es: { before: "Si el municipio es zona tensionada, el alquiler de un contrato nuevo tiene tope: ", link: `¿es zona tensionada ${n}? Compruébalo en el buscador` },
+      en: { before: "In a tight-market area (zona tensionada) the rent of a new lease is capped: ", link: `is ${n} one? Check it in the finder` },
+    }),
     rentCalc: L(locale, { ca: "Calcula l'actualització anual del teu lloguer (IPC o IRAV)", es: "Calcula la actualización anual de tu alquiler (IPC o IRAV)", en: "Work out your yearly rent increase (CPI or IRAV)" }),
     hub: L(locale, { ca: "Preu del lloguer als 50 municipis més poblats de Catalunya", es: "Precio del alquiler en los 50 municipios más poblados de Cataluña", en: "Average rent in Catalonia's 50 largest towns" }),
     holidays: L(locale, { ca: `Festius locals ${caDe(n)}`, es: `Festivos locales de ${n}`, en: `Public holidays in ${n}` }),
@@ -372,34 +352,33 @@ export function methodLines(locale: RpLocale): string[] {
   });
 }
 
+/**
+ * What the figure is, on the first screen (top-3 check, 2 Dec 2026: the
+ * pages ranking for "precio alquiler <town>" print portal asking prices,
+ * monthly or per m², from their own listings or models).
+ */
+export function whatLine(locale: RpLocale): string {
+  return L(locale, {
+    ca: "És la mitjana oficial dels contractes signats (fiances dipositades a l'Incasòl), no el preu que demanen els anuncis. Els portals immobiliaris fan la mitjana dels pisos que tenen en oferta; aquí compten tots els contractes nous del trimestre, s'hagin anunciat o no. Per això les xifres no coincideixen.",
+    es: "Es la media oficial de los contratos firmados (fianzas depositadas en el Incasòl), no el precio que piden los anuncios. Los portales inmobiliarios hacen la media de los pisos que tienen en oferta; aquí cuentan todos los contratos nuevos del trimestre, se hayan anunciado o no. Por eso las cifras no coinciden.",
+    en: "It is the official average of signed leases (deposits lodged with the Incasòl), not what listings ask. Property portals average the homes they have on offer; this counts every new lease of the quarter, advertised or not. That is why the figures differ.",
+  });
+}
+
 function readOnLine(locale: RpLocale): string {
   const s = SNAPSHOT.sources.municipal;
   const on = (iso: string) => elDay(iso, locale);
   return L(locale, {
-    ca: `Dades llegides ${on(SNAPSHOT.readOn)}; la Generalitat les va actualitzar ${on(s.updatedOn)}. Zones tensionades comprovades ${on(rentZonesDate())}.`,
-    es: `Datos leídos ${on(SNAPSHOT.readOn)}; la Generalitat los actualizó ${on(s.updatedOn)}. Zonas tensionadas comprobadas ${on(rentZonesDate())}.`,
-    en: `Data read ${on(SNAPSHOT.readOn)}; the Generalitat last updated it ${on(s.updatedOn)}. Tight-market areas checked ${on(rentZonesDate())}.`,
+    ca: `Dades llegides ${on(SNAPSHOT.readOn)}; la Generalitat les va actualitzar ${on(s.updatedOn)}.`,
+    es: `Datos leídos ${on(SNAPSHOT.readOn)}; la Generalitat los actualizó ${on(s.updatedOn)}.`,
+    en: `Data read ${on(SNAPSHOT.readOn)}; the Generalitat last updated it ${on(s.updatedOn)}.`,
   });
-}
-
-/** "des del 16 de març de 2024", "des de l'1 de …", "desde el …", "from …". */
-export function sinceDay(iso: string, locale: RpLocale): string {
-  const d = elDay(iso, locale);
-  return L(locale, { ca: `des ${d.replace(/^el /, "del ").replace(/^l'/, "de l'")}`, es: `desde ${d}`, en: `from ${dayMonthYear(iso, locale)}` });
 }
 
 /** A town's name at the start of a line or cell: "L'Hospitalet de Llobregat". */
 export function displayTown(t: Pick<PilotTown, "name">, locale: RpLocale): string {
   return caStart(townName(t, locale));
 }
-
-/** "fins al 16 de març de 2027", "fins a l'1 de …", "hasta el …", "until …". */
-export function untilDay(iso: string, locale: RpLocale): string {
-  const d = elDay(iso, locale);
-  return L(locale, { ca: `fins ${d.replace(/^el /, "al ").replace(/^l'/, "a l'")}`, es: `hasta ${d}`, en: `until ${dayMonthYear(iso, locale)}` });
-}
-
-const rentZonesDate = () => ZONES_AS_OF;
 
 /* ------------------------------------------------------------------ hub */
 
@@ -424,9 +403,9 @@ export function hubDescription(locale: RpLocale): string {
   const cat = latest(SNAPSHOT.catalonia);
   const q = SNAPSHOT.latest;
   return L(locale, {
-    ca: `Lloguer mitjà a Catalunya el ${quarterLong(q, locale)}: ${eur(cat.rent!, locale)} al mes. Preu, evolució i zona tensionada dels 50 municipis més poblats, amb dades de l'Incasòl.`,
-    es: `Alquiler medio en Cataluña en el ${quarterLong(q, locale)}: ${eur(cat.rent!, locale)} al mes. Precio, evolución y zona tensionada de los 50 municipios más poblados, con datos del Incasòl.`,
-    en: `Average rent in Catalonia in the ${quarterLong(q, locale)}: ${eur(cat.rent!, locale)} a month. Price, trend and rent-control status of the 50 largest towns, from Incasòl data.`,
+    ca: `Lloguer mitjà a Catalunya el ${quarterLong(q, locale)}: ${eur(cat.rent!, locale)} al mes. Preu i evolució als 50 municipis més poblats, amb els contractes signats (Incasòl).`,
+    es: `Alquiler medio en Cataluña en el ${quarterLong(q, locale)}: ${eur(cat.rent!, locale)} al mes. Precio y evolución en los 50 municipios más poblados, con los contratos firmados (Incasòl).`,
+    en: `Average rent in Catalonia in the ${quarterLong(q, locale)}: ${eur(cat.rent!, locale)} a month. Rent and trend in the 50 largest towns, from signed leases (Incasòl).`,
   });
 }
 
@@ -454,7 +433,6 @@ export interface HubRow {
   rent: string;
   change: string;
   contracts: string;
-  zone: string;
 }
 
 export function hubRows(locale: RpLocale): HubRow[] {
@@ -468,7 +446,6 @@ export function hubRows(locale: RpLocale): HubRow[] {
       rent: eur(v.rent!, locale),
       change: c ? signedPct(c.pct, locale) : "—",
       contracts: count(v.contracts ?? 0, locale),
-      zone: ZONE_SHORT[zoneFacts(t, locale).answer.verdict][locale],
     };
   });
 }
@@ -480,37 +457,21 @@ export function hubWords(locale: RpLocale) {
     description: hubDescription(locale),
     h1: hubH1(locale),
     lead: hubLead(locale),
+    what: whatLine(locale),
     headings: L(locale, {
-      ca: { towns: `Els 50 municipis més poblats (${quarterMonths(q, locale)})`, comarques: "Per comarques", zone: "Què és una zona tensionada", method: "D'on surten les xifres", sources: "Fonts" },
-      es: { towns: `Los 50 municipios más poblados (${quarterMonths(q, locale)})`, comarques: "Por comarcas", zone: "Qué es una zona tensionada", method: "De dónde salen las cifras", sources: "Fuentes" },
-      en: { towns: `The 50 largest towns (${quarterMonths(q, locale)})`, comarques: "By comarca", zone: "What a tight-market area (zona tensionada) is", method: "Where the figures come from", sources: "Sources" },
+      ca: { towns: `Els 50 municipis més poblats (${quarterMonths(q, locale)})`, comarques: "Per comarques", tools: "Calcula i comprova", method: "D'on surten les xifres", sources: "Fonts" },
+      es: { towns: `Los 50 municipios más poblados (${quarterMonths(q, locale)})`, comarques: "Por comarcas", tools: "Calcula y comprueba", method: "De dónde salen las cifras", sources: "Fuentes" },
+      en: { towns: `The 50 largest towns (${quarterMonths(q, locale)})`, comarques: "By comarca", tools: "Calculate and check", method: "Where the figures come from", sources: "Sources" },
     }),
     cols: L(locale, {
-      ca: { town: "Municipi", comarca: "Comarca", rent: "Lloguer mitjà", change: "En un any", contracts: "Contractes", zone: "Zona tensionada" },
-      es: { town: "Municipio", comarca: "Comarca", rent: "Alquiler medio", change: "En un año", contracts: "Contratos", zone: "Zona tensionada" },
-      en: { town: "Town", comarca: "Comarca", rent: "Average rent", change: "On a year earlier", contracts: "Leases", zone: "Tight-market area" },
+      ca: { town: "Municipi", comarca: "Comarca", rent: "Lloguer mitjà", change: "En un any", contracts: "Contractes" },
+      es: { town: "Municipio", comarca: "Comarca", rent: "Alquiler medio", change: "En un año", contracts: "Contratos" },
+      en: { town: "Town", comarca: "Comarca", rent: "Average rent", change: "On a year earlier", contracts: "Leases" },
     }),
     tableNote: L(locale, {
       ca: `Ordenats per població (Idescat). «En un any»: respecte al ${quarterLong(yearAgo(SNAPSHOT.catalonia)!.q, locale)}, càlcul nostre.`,
       es: `Ordenados por población (Idescat). «En un año»: respecto al ${quarterLong(yearAgo(SNAPSHOT.catalonia)!.q, locale)}, cálculo nuestro.`,
       en: `Largest first (Idescat population). “On a year earlier”: against the ${quarterLong(yearAgo(SNAPSHOT.catalonia)!.q, locale)}, our arithmetic.`,
-    }),
-    zone: L(locale, {
-      ca: [
-        "És un municipi que la Generalitat declara amb mercat de lloguer tensat, segons la Llei estatal 12/2023 pel dret a l'habitatge. Els límits s'apliquen des de l'endemà que el Ministeri d'Habitatge el publica a la seva llista del BOE, durant tres anys prorrogables.",
-        "En un contracte nou, el lloguer no pot superar el de l'últim contracte dels últims cinc anys en aquell habitatge, actualitzat; si el propietari és gran tenidor, el límit és el valor superior de l'índex de referència del Ministeri.",
-        "Cada fitxa de municipi diu si ho és, des de quan i fins quan, amb la resolució del DOGC i la llista del BOE.",
-      ],
-      es: [
-        "Es un municipio que la Generalitat declara con mercado de alquiler tensionado, según la Ley estatal 12/2023 por el derecho a la vivienda. Los límites se aplican desde el día siguiente a que el Ministerio de Vivienda lo publique en su lista del BOE, durante tres años prorrogables.",
-        "En un contrato nuevo, el alquiler no puede superar el del último contrato de los últimos cinco años en esa vivienda, actualizado; si el casero es gran tenedor, el tope es el valor superior del índice de referencia del Ministerio.",
-        "Cada ficha de municipio dice si lo es, desde cuándo y hasta cuándo, con la resolución del DOGC y la lista del BOE.",
-      ],
-      en: [
-        "It is a town the Generalitat declares to have a stressed rental market under Spain's Housing Act (Ley 12/2023). The limits apply from the day after the Ministry of Housing publishes it in its list in the BOE, for three years that can be extended.",
-        "On a new lease, the rent cannot exceed the last lease of the past five years on that home, updated; if the landlord is a large landlord, the cap is the upper value of the Ministry's reference index.",
-        "Each town page says whether it is one, since and until when, with the DOGC resolution and the BOE list.",
-      ],
     }),
     comarcaCols: L(locale, {
       ca: { comarca: "Comarca", rent: `Lloguer mitjà (${quarterTiny(q, locale)})`, contracts: "Contractes" },
@@ -522,7 +483,11 @@ export function hubWords(locale: RpLocale) {
       es: "Las comarcas de los 50 municipios, con la media que publica la Generalitat para cada comarca (no es un cálculo nuestro).",
       en: "The comarques of the 50 towns, with the average the Generalitat publishes for each comarca (not our arithmetic).",
     }),
-    checkerLink: L(locale, { ca: "Comprova qualsevol municipi al cercador de zones tensionades", es: "Comprueba cualquier municipio en el buscador de zonas tensionadas", en: "Check any town in the tight-market area finder" }),
+    zoneLine: L(locale, {
+      ca: { before: "Si el municipi és zona tensionada, el lloguer d'un contracte nou té topall: ", link: "comprova qualsevol municipi al cercador de zones tensionades" },
+      es: { before: "Si el municipio es zona tensionada, el alquiler de un contrato nuevo tiene tope: ", link: "comprueba cualquier municipio en el buscador de zonas tensionadas" },
+      en: { before: "In a tight-market area (zona tensionada) the rent of a new lease is capped: ", link: "check any town in the tight-market area finder" },
+    }),
     rentCalc: L(locale, { ca: "Calcula l'actualització anual del teu lloguer (IPC o IRAV)", es: "Calcula la actualización anual de tu alquiler (IPC o IRAV)", en: "Work out your yearly rent increase (CPI or IRAV)" }),
     pilotNote: L(locale, {
       ca: "Hi ha fitxa per als 50 municipis més poblats amb preu publicat aquest trimestre. Per a la resta, consulta les dades obertes de la Generalitat (enllaç a les fonts).",

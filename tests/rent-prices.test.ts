@@ -12,42 +12,37 @@ import {
   quarterLong,
   seriesRows,
   signedPct,
-  sinceDay,
   townDescription,
   townFacts,
   townH1,
   townLead,
   townTitle,
-  untilDay,
+  townWords,
+  whatLine,
 } from "../src/lib/programmatic/rent-prices/copy.ts";
 import {
   RENT_PRICES_AS_OF,
   RENT_PRICES_MAX_AGE_DAYS,
-  RENT_ZONES_AS_OF,
-  RENT_ZONES_RECHECK_BY,
   SNAPSHOT,
-  ZONES_AS_OF,
   change,
   comarcaTowns,
   neighbours,
   openDataName,
-  pilotZoneEnds,
   rentDataDate,
   rentTownBySlug,
-  zoneFacts,
 } from "../src/lib/programmatic/rent-prices/data.ts";
 import { RENT_TOWN_SLUGS, RP_LOCALES, hasRentPage, rentHubPath, rentTownLinkLabel, rentTownPath } from "../src/lib/programmatic/rent-prices/paths.ts";
 import { rentHubAllowed, rentTownStaticParams, resolveRentTown } from "../src/lib/programmatic/rent-prices/routing.ts";
 import { rentPricesPaths } from "../src/lib/programmatic/rent-prices/sitemap.ts";
 import { rentHubDataset, rentTemporalCoverage, rentTownDataset } from "../src/lib/programmatic/rent-prices/structured.ts";
-import { DATA as ZT_DATA } from "../src/lib/programmatic/zona-tensionada/data.ts";
+import { calcPath } from "../src/lib/programmatic/calculators/paths.ts";
 
 /**
  * Rent prices by town (PLA-10K 13.2 pilot, 1 Dec 2026;
  * lib/programmatic/rent-prices/): the snapshot against its own rules, the
- * words (no rounding, titles in budget), the tensioned-zone answers, paths,
- * registrations, and the date guards (snapshot age, zone re-check, each
- * zone's last day).
+ * words (no rounding, titles in budget), no tensioned-zone answer of its
+ * own (the checker owns that query: 2 Dec 2026), paths, registrations, and
+ * the snapshot-age date guard.
  */
 
 const ROOT = join(import.meta.dirname, "..");
@@ -65,24 +60,6 @@ test(`date guard: rebuild the rent snapshot by ${addDays(RENT_PRICES_AS_OF, RENT
     `The rent snapshot was read on ${SNAPSHOT.readOn} (latest quarter ${SNAPSHOT.latest}). Run \`npm run rent-prices:snapshot -- check\`; if a new quarter is out, \`-- build\`, check the 50 towns and the titles (tests), move RENT_PRICES_AS_OF, log it in docs/SEO_EXPERIMENTS.md, deploy and publish the \`lloguer\` group.`,
   );
 });
-
-test(`date guard: re-check the tensioned zones for the rent pages by ${RENT_ZONES_RECHECK_BY}`, () => {
-  assert.ok(RENT_ZONES_AS_OF <= today());
-  assert.ok(ZONES_AS_OF >= ZT_DATA.builtOn, "the zone date printed must not be older than declarations.json");
-  assert.ok(
-    today() < RENT_ZONES_RECHECK_BY,
-    "Run `node --experimental-strip-types scripts/zonas-tensionadas-snapshot.ts check`. The Ministry's list for the 4th quarter of 2026 will bring in Martorell and Sant Andreu de la Barca (TER/3740/2026) and date the extension of TER/3739/2026; rebuild declarations.json if it changed, then move RENT_ZONES_AS_OF and RENT_ZONES_RECHECK_BY.",
-  );
-});
-
-for (const z of pilotZoneEnds()) {
-  test(`date guard: zone ${z.decl} of ${z.towns.length} pilot towns ends on ${z.until}; re-check 14 days before`, () => {
-    assert.ok(
-      today() < addDays(z.until, -14),
-      `${z.decl} ends on ${z.until} (${z.towns.join(", ")}). Search the BOE for the Ministry's list that extends it; rebuild declarations.json; the rent pages print the new dates from it.`,
-    );
-  });
-}
 
 /* --------------------------------------------------------------- the data */
 
@@ -180,7 +157,7 @@ test("the answer comes first: figure, quarter, leases and the change on a year e
   const facts = townFacts(m, "ca");
   assert.deepEqual(
     facts.map((f) => f.value),
-    ["805,44 € al mes", "+42,04 € (+5,5 %)", "443", "907,51 €", "877,81 €", "Sí, prorrogada"],
+    ["805,44 € al mes", "+42,04 € (+5,5 %)", "443", "907,51 €", "877,81 €"],
   );
   assert.equal(facts[3]!.label, "Mitjana del Maresme");
   assert.equal(facts[3]!.note, "Mataró: 102,07 € menys");
@@ -188,51 +165,36 @@ test("the answer comes first: figure, quarter, leases and the change on a year e
   assert.match(hubDescription("ca"), /877,81 €/);
 });
 
-test("Catalan dates elide before 1 and 11; the zone line speaks for the check date", () => {
-  assert.equal(untilDay("2027-03-16", "ca"), "fins al 16 de març de 2027");
-  assert.equal(untilDay("2027-03-01", "ca"), "fins a l'1 de març de 2027");
-  assert.equal(sinceDay("2024-10-10", "ca"), "des del 10 d'octubre de 2024");
-  assert.equal(sinceDay("2024-10-11", "ca"), "des de l'11 d'octubre de 2024");
-  const lines = zoneFacts(town("mataro"), "ca").answer.lines.join(" ");
-  assert.ok(lines.includes("que l'1 de desembre de 2026 encara no s'ha publicat"), lines);
-  assert.ok(!/\bel 1 de desembre/.test(lines));
+/* ------------------------------------- the zone question: the checker's */
+
+test("no tensioned-zone answer on the rent pages: one sentence links the checker, naming the town", () => {
+  const files = ["src/components/programmatic/rent-prices/TownPage.tsx", "src/components/programmatic/rent-prices/HubPage.tsx", "src/lib/programmatic/rent-prices/data.ts"];
+  for (const f of files) assert.doesNotMatch(read(f), /zoneFacts|zona-tensionada\/(data|copy)|townAnswer|id="zona-tensionada"/, f);
+  for (const locale of RP_LOCALES) {
+    for (const t of SNAPSHOT.pilot) {
+      // Not in the title, description, facts or headings either.
+      const v = townWords(t, locale);
+      const text = [v.title, v.description, v.h1, v.lead, ...Object.values(v.headings), ...townFacts(t, locale).map((f) => f.label)].join(" ");
+      assert.doesNotMatch(text, /tensiona|tight-market|rent-control/i, `${locale} ${t.slug}`);
+    }
+    assert.ok(hubRows(locale).every((r) => !("zone" in r)));
+    assert.doesNotMatch(hubDescription(locale), /tensiona|rent-control/i);
+  }
+  assert.equal(townWords(town("mataro"), "ca").zoneLine.link, "és zona tensionada Mataró? Comprova-ho al cercador");
+  assert.equal(townWords(town("l-hospitalet-de-llobregat"), "es").zoneLine.link, "¿es zona tensionada L'Hospitalet de Llobregat? Compruébalo en el buscador");
+  assert.equal(townWords(town("sabadell"), "en").zoneLine.link, "is Sabadell one? Check it in the finder");
+  assert.match(read("src/components/programmatic/rent-prices/TownPage.tsx"), /<Link href=\{zoneCheckerPath\(locale\)\}>\{v\.zoneLine\.link\}<\/Link>/);
+  assert.equal(calcPath("zona-tensionada", "ca"), "/ca/calculadores/zona-tensionada/");
 });
 
-/* -------------------------------------------------------------- the zones */
-
-test("tensioned zone per town, from the BOE lists and the DOGC acts, never guessed", () => {
-  const bcn = zoneFacts(town("barcelona"), "ca");
-  assert.equal(bcn.answer.verdict, "yes");
-  assert.equal(bcn.act!.boe, "BOE-A-2024-5214");
-  assert.equal(bcn.act!.until, "2027-03-16");
-  assert.match(bcn.act!.text, /TER\/800\/2024/);
-  assert.equal(bcn.act!.bulletin, "DOGC núm. 9122");
-  assert.equal(bcn.extension!.number, "TER/3739/2026");
-  assert.equal(bcn.extension!.extended, true);
-
-  // Left out of the extension: still a zone until 16 March 2027.
-  const lleida = zoneFacts(town("lleida"), "es");
-  assert.equal(lleida.answer.verdict, "yes");
-  assert.equal(lleida.extension!.extended, false);
-  assert.equal(townFacts(town("lleida"), "ca").at(-1)!.value, "Sí, fins al 16 de març de 2027");
-
-  // The 2024 second zone (TER/2408/2024).
-  const calafell = zoneFacts(town("calafell"), "ca");
-  assert.equal(calafell.act!.boe, "BOE-A-2024-20576");
-  assert.equal(calafell.act!.until, "2027-10-10");
-  assert.equal(calafell.extension, null);
-
-  // Declared on 16 Oct 2026 (TER/3740/2026), not yet in a BOE list: "pending", no dates.
-  for (const slug of ["martorell", "sant-andreu-de-la-barca"]) {
-    const z = zoneFacts(town(slug), "ca");
-    assert.equal(z.answer.verdict, "pending", slug);
-    assert.equal(z.act!.boe, null);
-    assert.equal(z.act!.until, null);
-    assert.match(z.act!.text, /TER\/3740\/2026/);
-  }
-  assert.equal(hubRows("ca").find((r) => r.slug === "martorell")!.zone, "Declarada, pendent del BOE");
-  const ends = pilotZoneEnds();
-  assert.deepEqual(ends.map((e) => e.until).sort(), ["2027-03-16", "2027-10-10"]);
+test("first screen says what the figure is: signed leases, not asking prices (top-3 check, 2 Dec 2026)", () => {
+  assert.match(whatLine("ca"), /^És la mitjana oficial dels contractes signats \(fiances dipositades a l'Incasòl\), no el preu que demanen els anuncis\./);
+  assert.match(whatLine("es"), /contratos firmados.*no el precio que piden los anuncios/);
+  assert.match(whatLine("en"), /signed leases.*not what listings ask/);
+  assert.equal(townWords(town("mataro"), "ca").what, whatLine("ca"));
+  assert.match(read("src/components/programmatic/rent-prices/TownPage.tsx"), /\{v\.lead\}<\/p>\s*<p[^>]*>\{v\.what\}<\/p>/);
+  assert.match(read("src/components/programmatic/rent-prices/HubPage.tsx"), /\{v\.lead\}<\/p>\s*<p[^>]*>\{v\.what\}<\/p>/);
+  assert.match(townDescription(town("mataro"), "ca"), /443 contractes signats/);
 });
 
 /* ------------------------------------------------- paths, links, registry */
@@ -252,7 +214,7 @@ test("paths, routing and sitemap: three hubs and 150 town pages, dated by the da
   assert.equal(new Set(paths.map((p) => p.path)).size, 153);
   assert.ok(paths.every((p) => p.lastModified === rentDataDate()));
   assert.equal(rentDataDate(), "2026-12-01");
-  assert.equal(rentTownLinkLabel("el Prat de Llobregat", "ca"), "Preu del lloguer al Prat de Llobregat i zona tensionada");
+  assert.equal(rentTownLinkLabel("el Prat de Llobregat", "ca"), "Preu mitjà del lloguer al Prat de Llobregat");
   assert.equal(displayTown(town("el-vendrell"), "ca"), "El Vendrell");
 });
 

@@ -9,7 +9,7 @@ import type { RpLocale } from "@/lib/programmatic/rent-prices/types";
 
 import { RentSources, hubCrumbs } from "./TownPage";
 
-/** The hub: Catalonia's figure, the 50 towns in one table, the pilot comarques, what a tight-market area is, method and sources. */
+/** The hub: Catalonia's figure and what it is, the 50 towns in one table, the pilot comarques, links (the zona tensionada checker owns that question), method and sources. */
 export function RentHubPage({ locale }: { locale: RpLocale }) {
   const v = hubWords(locale);
   const rows = hubRows(locale);
@@ -21,6 +21,7 @@ export function RentHubPage({ locale }: { locale: RpLocale }) {
           <Breadcrumbs items={hubCrumbs(locale)} locale={locale} />
           <h1 className="ci-measure">{v.h1}</h1>
           <p className="ci-measure mt-3 text-lg text-[var(--color-ink-soft)]">{v.lead}</p>
+          <p className="ci-measure mt-2 text-sm text-[var(--color-muted)]">{v.what}</p>
           <ShareBar locale={locale} path={rentHubPath(locale)} title={v.h1} contentType="rent_prices_hub" />
         </div>
       </header>
@@ -33,7 +34,7 @@ export function RentHubPage({ locale }: { locale: RpLocale }) {
               <caption className="pb-2 text-left text-sm text-[var(--color-muted)]">{v.tableNote}</caption>
               <thead>
                 <tr>
-                  {[v.cols.town, v.cols.comarca, v.cols.rent, v.cols.change, v.cols.contracts, v.cols.zone].map((h) => (
+                  {[v.cols.town, v.cols.comarca, v.cols.rent, v.cols.change, v.cols.contracts].map((h) => (
                     <th key={h} scope="col">
                       {h}
                     </th>
@@ -50,7 +51,6 @@ export function RentHubPage({ locale }: { locale: RpLocale }) {
                     <td>{r.rent}</td>
                     <td>{r.change}</td>
                     <td>{r.contracts}</td>
-                    <td>{r.zone}</td>
                   </tr>
                 ))}
               </tbody>
@@ -83,13 +83,11 @@ export function RentHubPage({ locale }: { locale: RpLocale }) {
             </table>
           </div>
 
-          <h2 id="zona-tensionada">{v.headings.zone}</h2>
-          {v.zone.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+          <h2 id="eines">{v.headings.tools}</h2>
           <ul>
             <li>
-              <Link href={zoneCheckerPath(locale)}>{v.checkerLink}</Link>
+              {v.zoneLine.before}
+              <Link href={zoneCheckerPath(locale)}>{v.zoneLine.link}</Link>.
             </li>
             <li>
               <Link href={rentCalcPath(locale)}>{v.rentCalc}</Link>

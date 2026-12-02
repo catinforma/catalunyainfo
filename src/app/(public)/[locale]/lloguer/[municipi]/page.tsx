@@ -6,7 +6,7 @@ import { rentTownStaticParams, resolveRentTown } from "@/lib/programmatic/rent-p
 
 /**
  * /ca/lloguer/<municipi>/ — one pilot town's average rent, its last 8 quarters, the
- * comarca and whether it is a tensioned zone (PLA-10K 13.2). `ca` only;
+ * comarca, and one link to the zona tensionada checker (PLA-10K 13.2). `ca` only;
  * a town outside the 50 answers 404. ISR once a day (see the hub).
  */
 export const revalidate = 86400;

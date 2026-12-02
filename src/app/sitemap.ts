@@ -289,7 +289,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...dated("impostos-municipals", [...localTaxesSitemapEntries()]),
     // The 50 ITV stations of Catalonia (Generalitat register 7dyp-y4dd, 2 Dec 2026), in ca, es and en; lastmod = the snapshot's read day.
     ...dated("itv-estacions", [...itvStationsSitemapEntries()], { dataOnly: true }),
-    // Average rent and tensioned zone for the 50 largest towns (Incasòl deposits, PLA-10K 13.2 pilot, 1 Dec 2026), in ca, es and en.
+    // Average rent of signed leases in the 50 largest towns (Incasòl deposits, PLA-10K 13.2 pilot, 1 Dec 2026), in ca, es and en.
     // Dataset pages: lastmod = the snapshot's read day, the Dataset dateModified they print.
     ...dated("lloguer", [...rentPricesSitemapEntries()], { dataOnly: true }),
     // Taxes on buying a home: ITP or IVA + AJD by community (calculators family, group "housing"), in es, ca and en.

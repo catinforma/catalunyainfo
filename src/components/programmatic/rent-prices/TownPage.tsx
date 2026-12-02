@@ -8,11 +8,10 @@ import { townHub } from "@/lib/engagement/town-hub";
 import { getMessages } from "@/lib/i18n";
 import { hasEnglishPage } from "@/lib/programmatic/holidays/english";
 import { municipalityPath } from "@/lib/programmatic/holidays/paths";
-import { displayTown, eur, rentCalcPath, seriesRows, sinceDay, townFacts, townWords, untilDay, zoneCheckerPath } from "@/lib/programmatic/rent-prices/copy";
-import { SNAPSHOT, comarcaTowns, neighbours, openDataName, zoneFacts } from "@/lib/programmatic/rent-prices/data";
+import { displayTown, eur, rentCalcPath, seriesRows, townFacts, townWords, zoneCheckerPath } from "@/lib/programmatic/rent-prices/copy";
+import { SNAPSHOT, comarcaTowns, neighbours, openDataName } from "@/lib/programmatic/rent-prices/data";
 import { rentHubPath, rentTownPath } from "@/lib/programmatic/rent-prices/paths";
 import type { PilotTown, RpLocale } from "@/lib/programmatic/rent-prices/types";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { elDay, num } from "@/lib/programmatic/rent-update/copy";
 
 export const HUB_CRUMB: Record<RpLocale, string> = { ca: "Preu del lloguer", es: "Precio del alquiler", en: "Average rent" };
@@ -27,12 +26,6 @@ export function hubCrumbs(locale: RpLocale): Crumb[] {
 export function townCrumbs(t: PilotTown, locale: RpLocale): Crumb[] {
   return [...hubCrumbs(locale), { label: displayTown(t, locale), href: rentTownPath(locale, t.slug) }];
 }
-
-const W = {
-  ca: { act: "Declaració", list: "Llista del Ministeri d'Habitatge al BOE", ext: "Pròrroga", inForce: "vigent", readIt: "Llegeix-la al DOGC", readBoe: "Llegeix-la al BOE", extended: "prorroga la zona en aquest municipi", dropped: "no la prorroga en aquest municipi", none: "Cap declaració inclou aquest municipi." },
-  es: { act: "Declaración", list: "Lista del Ministerio de Vivienda en el BOE", ext: "Prórroga", inForce: "vigente", readIt: "Léela en el DOGC", readBoe: "Léela en el BOE", extended: "prorroga la zona en este municipio", dropped: "no la prorroga en este municipio", none: "Ninguna declaración incluye este municipio." },
-  en: { act: "Declaration", list: "Ministry of Housing's list in the BOE", ext: "Extension", inForce: "in force", readIt: "Read it in the DOGC", readBoe: "Read it in the BOE", extended: "extends the zone in this town", dropped: "does not extend it in this town", none: "No declaration includes this town." },
-} as const;
 
 const SRC_WORD: Record<RpLocale, { updated: string; read: string; licence: string }> = {
   ca: { updated: "actualitzat", read: "llegit", licence: "Llicència" },
@@ -66,14 +59,17 @@ export function RentSources({ locale }: { locale: RpLocale }) {
   );
 }
 
-/** One town: the answer and key figures, the zone, the 8 quarters, the comarca, links, method and sources. */
+/**
+ * One town: the answer and key figures, what the figure is (signed leases, not
+ * asking prices), the 8 quarters, the comarca, links, method and sources.
+ * "Is it a tensioned zone?" is the checker's question: one sentence links it
+ * (2 Dec 2026, no second page answering it).
+ */
 export function RentTownPage({ town, locale, today }: { town: PilotTown; locale: RpLocale; today: string }) {
   const v = townWords(town, locale);
   const facts = townFacts(town, locale);
   const rows = seriesRows(town, locale);
-  const zone = zoneFacts(town, locale);
   const path = rentTownPath(locale, town.slug);
-  const w = W[locale];
   const near = neighbours(town);
   const comarca = comarcaTowns(town.comarca);
   const pilotByIne = new Map(SNAPSHOT.pilot.map((t) => [t.ine, t]));
@@ -86,6 +82,7 @@ export function RentTownPage({ town, locale, today }: { town: PilotTown; locale:
           <Breadcrumbs items={townCrumbs(town, locale)} locale={locale} />
           <h1 className="ci-measure">{v.h1}</h1>
           <p className="ci-measure mt-3 text-lg text-[var(--color-ink-soft)]">{v.lead}</p>
+          <p className="ci-measure mt-2 text-sm text-[var(--color-muted)]">{v.what}</p>
           <dl className="ci-facts ci-measure mt-5">
             {facts.map((f) => (
               <div key={f.label} className="contents">
@@ -103,62 +100,6 @@ export function RentTownPage({ town, locale, today }: { town: PilotTown; locale:
 
       <div className="ci-shell py-10">
         <div className="ci-prose">
-          <h2 id="zona-tensionada">{v.headings.zone}</h2>
-          <p>
-            <strong>{zone.answer.headline}.</strong>
-          </p>
-          {zone.answer.lines.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-
-          <h3>{v.headings.zoneRefs}</h3>
-          {zone.act ? (
-            <ul>
-              <li>
-                {w.act}: <q>{zone.act.text}</q>
-                {zone.act.bulletin ? ` (${zone.act.bulletin})` : ""}.{" "}
-                {zone.act.url ? (
-                  <a href={zone.act.url} rel="noopener nofollow" target="_blank">
-                    {w.readIt}
-                  </a>
-                ) : null}
-              </li>
-              {zone.act.boe && zone.act.boeUrl ? (
-                <li>
-                  {w.list}: {zone.act.boe}
-                  {zone.act.from && zone.act.until ? `, ${w.inForce} ${sinceDay(zone.act.from, locale)} ${untilDay(zone.act.until, locale)}` : ""}.{" "}
-                  <a href={zone.act.boeUrl} rel="noopener nofollow" target="_blank">
-                    {w.readBoe}
-                  </a>
-                </li>
-              ) : null}
-              {zone.extension ? (
-                <li>
-                  {w.ext}: Resolució {zone.extension.number} ({zone.extension.bulletin}, {dayMonthYear(zone.extension.published, locale)}) {zone.extension.extended ? w.extended : w.dropped}.{" "}
-                  <a href={zone.extension.url} rel="noopener nofollow" target="_blank">
-                    {w.readIt}
-                  </a>
-                </li>
-              ) : null}
-            </ul>
-          ) : (
-            <p>{w.none}</p>
-          )}
-
-          {zone.answer.changesTitle && zone.answer.changes.length ? (
-            <>
-              <h3>{v.headings.zoneMeans}</h3>
-              <ul>
-                {zone.answer.changes.slice(0, 2).map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-          <p>
-            <Link href={zoneCheckerPath(locale)}>{v.checkerLink}</Link>
-          </p>
-
           <h2 id="evolucio">{v.headings.series}</h2>
           <div className="ci-table-scroll mt-4">
             <table className="ci-local-table">
@@ -240,7 +181,8 @@ export function RentTownPage({ town, locale, today }: { town: PilotTown; locale:
               <Link href={rentCalcPath(locale)}>{v.rentCalc}</Link>
             </li>
             <li>
-              <Link href={zoneCheckerPath(locale)}>{v.checkerLink}</Link>
+              {v.zoneLine.before}
+              <Link href={zoneCheckerPath(locale)}>{v.zoneLine.link}</Link>.
             </li>
             {holidayHref ? (
               <li>
