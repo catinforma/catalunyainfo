@@ -16,6 +16,7 @@ import type { FuelHubLocale } from "./paths";
 import { SPAIN_SNAPSHOT, centsVsNational, extremes, type ProvinceStats, type SpainProvince, type SpainSummary } from "./spain";
 import type { SpainFuel, SpainStation } from "./spain-upstream";
 
+import { caDel } from "@/lib/programmatic/holidays/format";
 const first = (options: string[], limit: number): string => options.find((o) => o.length <= limit) ?? options[options.length - 1]!;
 
 const INTL: Record<FuelHubLocale, string> = { es: "es-ES", ca: "ca-ES", en: "en-GB" };
@@ -204,7 +205,7 @@ export function spainProvinceLead(p: SpainProvince, locale: FuelHubLocale, summa
       return `Cheapest petrol 95 today ${where}: ${f(both.e95.min)} €/l; diesel, ${f(both.goa.min)} €/l, at the Ministry's prices in force at ${time} on ${date}. The median is ${f(both.e95.median)} €/l for petrol 95 and ${f(both.goa.median)} €/l for diesel; across Spain, ${f(nat95.median)} and ${f(natGoa.median)} €/l.`;
     }
     if (locale === "ca") {
-      return `Gasolina 95 més barata avui ${where}: ${f(both.e95.min)} €/l; dièsel, ${f(both.goa.min)} €/l, amb els preus del Ministeri vigents a les ${time} del ${date}. La mediana és ${f(both.e95.median)} €/l la gasolina 95 i ${f(both.goa.median)} €/l el dièsel; a tot Espanya, ${f(nat95.median)} i ${f(natGoa.median)} €/l.`;
+      return `Gasolina 95 més barata avui ${where}: ${f(both.e95.min)} €/l; dièsel, ${f(both.goa.min)} €/l, amb els preus del Ministeri vigents a les ${time} ${caDel(date)}. La mediana és ${f(both.e95.median)} €/l la gasolina 95 i ${f(both.goa.median)} €/l el dièsel; a tot Espanya, ${f(nat95.median)} i ${f(natGoa.median)} €/l.`;
     }
     return `Gasolina 95 más barata hoy ${where}: ${f(both.e95.min)} €/l; diésel, ${f(both.goa.min)} €/l, con los precios del Ministerio en vigor a las ${time} del ${date}. El precio mediano es ${f(both.e95.median)} €/l la gasolina 95 y ${f(both.goa.median)} €/l el diésel; en toda España, ${f(nat95.median)} y ${f(natGoa.median)} €/l.`;
   }
@@ -272,7 +273,7 @@ export function spainHubLead(locale: FuelHubLocale, summary: SpainSummary | null
       return `Median price in Spain today, across its ${N} filling stations: petrol 95 at ${f(e95.median)} €/l and diesel at ${f(goa.median)} €/l (Ministry, ${time} on ${date}). By median, petrol 95 is cheapest in ${cheap} (${f(lo)} €/l) and dearest in ${dear} (${f(hi)} €/l). The table gives each province's cheapest station and median; each name leads to its ten cheapest stations and its prices by town.`;
     }
     if (locale === "ca") {
-      return `Mediana a Espanya avui, a les seves ${N} benzineres: gasolina 95 a ${f(e95.median)} €/l i dièsel a ${f(goa.median)} €/l (Ministeri, ${time} del ${date}). De mediana, la gasolina 95 és més barata a ${cheap} (${f(lo)} €/l) i més cara a ${dear} (${f(hi)} €/l). A la taula, cada província amb la benzinera més barata i la mediana; cada nom porta a les seves deu benzineres més barates i al preu per municipi.`;
+      return `Mediana a Espanya avui, a les seves ${N} benzineres: gasolina 95 a ${f(e95.median)} €/l i dièsel a ${f(goa.median)} €/l (Ministeri, ${time} ${caDel(date)}). De mediana, la gasolina 95 és més barata a ${cheap} (${f(lo)} €/l) i més cara a ${dear} (${f(hi)} €/l). A la taula, cada província amb la benzinera més barata i la mediana; cada nom porta a les seves deu benzineres més barates i al preu per municipi.`;
     }
     return `Precio mediano en España hoy, en sus ${N} gasolineras: gasolina 95 a ${f(e95.median)} €/l y diésel a ${f(goa.median)} €/l (Ministerio, ${time} del ${date}). De mediana, la gasolina 95 está más barata en ${cheap} (${f(lo)} €/l) y más cara en ${dear} (${f(hi)} €/l). En la tabla, cada provincia con su gasolinera más barata y su mediana; cada nombre lleva a sus diez gasolineras más baratas y al precio por municipio.`;
   }
@@ -341,8 +342,8 @@ export function spainProvinceFaq(p: SpainProvince, locale: FuelHubLocale, summar
   }
   if (locale === "ca") {
     return [
-      { q: `Quin és el preu de la gasolina avui ${caAName(n)}?`, a: `A les ${time} del ${date}, la gasolina 95 costa ${f(both.e95.median)} €/l de mediana a les ${both.e95.count} benzineres ${of} que en publiquen el preu, i la més barata és a ${f(both.e95.min)} €/l (${stationText(c95, locale)}). El dièsel: ${f(both.goa.median)} €/l de mediana i ${f(both.goa.min)} €/l el més barat.` },
-      { q: `Quina és la benzinera més barata ${caDeName(n)} avui?`, a: `Per a la gasolina 95, ${stationText(c95, locale)}, a ${f(both.e95.min)} €/l (horari: ${c95.h || "no consta"}). Per al dièsel, ${stationText(cGoa, locale)}, a ${f(both.goa.min)} €/l. Són els preus del Ministeri a les ${time} del ${date}; les deu més barates de cada carburant són a les taules de dalt.` },
+      { q: `Quin és el preu de la gasolina avui ${caAName(n)}?`, a: `A les ${time} ${caDel(date)}, la gasolina 95 costa ${f(both.e95.median)} €/l de mediana a les ${both.e95.count} benzineres ${of} que en publiquen el preu, i la més barata és a ${f(both.e95.min)} €/l (${stationText(c95, locale)}). El dièsel: ${f(both.goa.median)} €/l de mediana i ${f(both.goa.min)} €/l el més barat.` },
+      { q: `Quina és la benzinera més barata ${caDeName(n)} avui?`, a: `Per a la gasolina 95, ${stationText(c95, locale)}, a ${f(both.e95.min)} €/l (horari: ${c95.h || "no consta"}). Per al dièsel, ${stationText(cGoa, locale)}, a ${f(both.goa.min)} €/l. Són els preus del Ministeri a les ${time} ${caDel(date)}; les deu més barates de cada carburant són a les taules de dalt.` },
       { q: `És més cara la gasolina ${where} que a la resta d'Espanya?`, a: `Avui, la mediana de la gasolina 95 ${where} és ${f(both.e95.median)} €/l, ${vs(d95, nat95.median)}. En el dièsel, ${f(both.goa.median)} €/l davant de ${f(natGoa.median)} €/l a tot Espanya.` },
       updatesFaq(locale),
     ];
@@ -374,7 +375,7 @@ export function spainHubFaq(locale: FuelHubLocale, summary: SpainSummary | null)
   }
   if (locale === "ca") {
     return [
-      { q: "Quin és el preu de la gasolina avui a Espanya?", a: `A les ${time} del ${date}, la mediana de la gasolina 95 a Espanya és ${f(e95.median)} €/l, en ${countText(e95.count, locale)} benzineres que en publiquen el preu, i la del dièsel, ${f(goa.median)} €/l. La més barata de cada província és a la taula.` },
+      { q: "Quin és el preu de la gasolina avui a Espanya?", a: `A les ${time} ${caDel(date)}, la mediana de la gasolina 95 a Espanya és ${f(e95.median)} €/l, en ${countText(e95.count, locale)} benzineres que en publiquen el preu, i la del dièsel, ${f(goa.median)} €/l. La més barata de cada província és a la taula.` },
       { q: "On és més barata la gasolina a Espanya?", a: `De mediana, a ${at(x95.cheapest)}: ${m(x95.cheapest, "e95")} €/l la gasolina 95. La més cara, ${at(x95.dearest)}, amb ${m(x95.dearest, "e95")} €/l. En dièsel, la mediana més baixa és la ${caDeArticle(at(xGoa.cheapest))} (${m(xGoa.cheapest, "goa")} €/l) i la més alta, la ${caDeArticle(at(xGoa.dearest))} (${m(xGoa.dearest, "goa")} €/l).` },
       updatesFaq(locale),
     ];

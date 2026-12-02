@@ -33,7 +33,7 @@
  */
 
 import { PATHS as TOOL_PATHS, SEASONAL, type ToolKey } from "@/lib/content/home-tools";
-import { addDays, caEl, capitalize, dayMonth, daysBetween, weekdayDayMonth } from "@/lib/programmatic/holidays/format";
+import { addDays, caDel, caEl, capitalize, dayMonth, daysBetween, weekdayDayMonth } from "@/lib/programmatic/holidays/format";
 import {
   formatRange,
   holidayDay,
@@ -233,7 +233,7 @@ export function buildChannelMessage(input: ChannelInput): ChannelMessage {
   let anyStrikeToday = false;
   if (stale) {
     warnings.push(
-      `La llista de vagues és del ${dayMonth(input.strikesAsOf, "ca")} (fa més d'una setmana): el missatge no diu res de vagues fins que es revisi.`,
+      `La llista de vagues és ${caDel(dayMonth(input.strikesAsOf, "ca"))} (fa més d'una setmana): el missatge no diu res de vagues fins que es revisi.`,
     );
   } else {
     const now = strikesOn(date, input.strikes);

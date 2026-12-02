@@ -81,8 +81,33 @@ export function caDayArticle(iso: string): string {
  */
 export function caEl(text: string | number): string {
   const s = String(text);
-  // "1.500" is "mil cinc-cents" (no elision); "11.000" is "onze mil" (elides).
-  return /^(0?1|11)(?!\d)/.test(s) && !/^1\.\d{3}/.test(s) ? `l'${s}` : `el ${s}`;
+  return caElides(s) ? `l'${s}` : `el ${s}`;
+}
+
+/** True when the Catalan article elides before this text: a leading 1, 01 or 11 ("1.500", mil cinc-cents, does not; "11.000", onze mil, does). */
+export function caElides(text: string | number): boolean {
+  const s = String(text);
+  return /^(0?1|11)(?!\d)/.test(s) && !/^1\.\d{3}/.test(s);
+}
+
+/**
+ * The contracted Catalan prepositions before a date or number, with the same rule as caEl (2 Dec 2026, queue:
+ * "fins al/des del/del" + 1/11): "del 8 de desembre" / "de l'1 de desembre"; "al 7 de gener" / "a l'11 de gener";
+ * "pel 8" / "per l'1". Build "des del", "fins al" and "per al" as `des ${caDel(x)}`, `fins ${caAl(x)}`,
+ * `per ${caAl(x)}`, and a sentence start as capitalize(caDel(x)). Catalan copy only: Spanish keeps "del 1".
+ */
+export function caDel(text: string | number): string {
+  return caElides(text) ? `de l'${text}` : `del ${text}`;
+}
+
+/** Catalan "al 7 de gener" / "a l'1 de gener" (see caDel). */
+export function caAl(text: string | number): string {
+  return caElides(text) ? `a l'${text}` : `al ${text}`;
+}
+
+/** Catalan "pel 8 de maig" / "per l'1 de maig" (see caDel). */
+export function caPel(text: string | number): string {
+  return caElides(text) ? `per l'${text}` : `pel ${text}`;
 }
 
 export function capitalize(text: string): string {

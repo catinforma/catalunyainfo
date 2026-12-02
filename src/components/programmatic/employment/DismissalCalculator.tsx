@@ -9,6 +9,7 @@ import type { CalcLocale } from "@/lib/programmatic/calculators/paths";
 import { SMI_ANNUAL } from "@/lib/programmatic/employment/rules";
 import { useCalculatorUse } from "@/lib/analytics/use-calculator-use";
 
+import { caAl, caDel, capitalize } from "@/lib/programmatic/holidays/format";
 /**
  * Dismissal pay calculator. Server-rendered with the page's example (so the
  * answer is in the HTML without JavaScript); every change recomputes in the
@@ -117,7 +118,7 @@ const T: Record<CalcLocale, Copy> = {
     days: "Dies de salari",
     dailySalary: "Salari diari",
     service: (m, d) => `Antiguitat: ${m} mesos (${d} dies naturals); cada fracció de mes compta com un mes sencer.`,
-    tranche: (from, to, m, rate, d) => `Del ${from} al ${to}: ${m} mesos × ${rate} dies / 12 = ${d} dies.`,
+    tranche: (from, to, m, rate, d) => `${capitalize(caDel(from))} ${caAl(to)}: ${m} mesos × ${rate} dies / 12 = ${d} dies.`,
     temporaryLine: (cd, d) => `${cd} dies treballats × 12 dies / 365 = ${d} dies.`,
     capped: (cap) => `S'aplica el límit legal: ${cap} dies de salari.`,
     basis: {

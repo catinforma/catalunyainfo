@@ -15,6 +15,7 @@ import { OFFICIAL, OFFICIAL_VERIFIED, SOURCES, indicatorsOf, officialUrl, type I
 import { reservoirHubPath, reservoirPath } from "./paths";
 import type { ReservoirSlug, SnapshotReservoir } from "./types";
 
+import { caAl } from "@/lib/programmatic/holidays/format";
 export const TITLE_LIMIT = 60;
 export const DESCRIPTION_LIMIT = 155;
 
@@ -278,7 +279,7 @@ export function trendParagraphs(r: SnapshotReservoir, l: Locale): string[] {
     }
   }
   if (l === "ca") {
-    out.push(`En els 365 dies fins al ${date(t.latest.date, l)}, el nivell més baix va ser del **${num(t.min.percent, l)} %**, el ${date(t.min.date, l)}, i el més alt, del **${num(t.max.percent, l)} %**, el ${date(t.max.date, l)}.`);
+    out.push(`En els 365 dies fins ${caAl(date(t.latest.date, l))}, el nivell més baix va ser del **${num(t.min.percent, l)} %**, el ${date(t.min.date, l)}, i el més alt, del **${num(t.max.percent, l)} %**, el ${date(t.max.date, l)}.`);
   } else if (l === "es") {
     out.push(`En los 365 días hasta el ${date(t.latest.date, l)}, el nivel más bajo fue del **${num(t.min.percent, l)} %**, el ${date(t.min.date, l)}, y el más alto, del **${num(t.max.percent, l)} %**, el ${date(t.max.date, l)}.`);
   } else {
@@ -511,7 +512,7 @@ export function faq(r: SnapshotReservoir, l: Locale): { question: string; answer
   if (l === "ca") {
     return [
       { question: `Com està avui el pantà ${de}?`, answer: "La dada d'avui és a dalt de tot, amb la data de la lectura. La publica cada dia l'Agència Catalana de l'Aigua a les dades obertes de la Generalitat." },
-      { question: `Quina capacitat té l'embassament ${de}?`, answer: `${cap} hm³, segons l'estat de les reserves de l'ACA del ${SOURCES.bulletin.dated}.` },
+      { question: `Quina capacitat té l'embassament ${de}?`, answer: `${cap} hm³, segons l'estat de les reserves de l'ACA ${caDel(SOURCES.bulletin.dated)}.` },
       { question: `A quin riu és l'embassament ${de}?`, answer: `${upper(riverIn(r.slug, "ca"))}${placesCa}.` },
       { question: `L'embassament ${de} compta per a les restriccions per sequera?`, answer: unitAnswer },
     ];

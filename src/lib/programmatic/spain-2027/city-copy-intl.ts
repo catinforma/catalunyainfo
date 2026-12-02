@@ -1,4 +1,4 @@
-import { caDayArticle, caEl, dayMonth, dayMonthYear, dayPair, weekdayName } from "@/lib/programmatic/holidays/format";
+import { caDayArticle, caDel, caEl, dayMonth, dayMonthYear, dayPair, weekdayName } from "@/lib/programmatic/holidays/format";
 import { joinList } from "@/lib/programmatic/holidays/names";
 
 import { YEAR, dayCount } from "./calendar";
@@ -253,7 +253,7 @@ export function councilShortIntl(c: City, locale: Edition): string | null {
   const bulletin = k.bulletin.replace(/^(el|la|los|las) /, "");
   if (locale === "ca") {
     const what = k.act.kind === "pleno" ? "acord del Ple de l'Ajuntament" : k.act.kind === "junta" ? "acord de la Junta de Govern Local" : "decret d'Alcaldia";
-    return `${what} del ${dotted(k.act.date)}, pendent de publicació al ${bulletin}`;
+    return `${what} ${caDel(dotted(k.act.date))}, pendent de publicació al ${bulletin}`;
   }
   const what = k.act.kind === "pleno" ? "full council agreement" : k.act.kind === "junta" ? "local government board agreement" : "mayoral decree";
   return `${what} of ${dotted(k.act.date)}, pending publication in the ${bulletin}`;
@@ -450,7 +450,7 @@ export function cityLayerLinesIntl(c: City, locale: Edition): LayerLine[] {
   const name = nameOf(c, locale);
   const Name = cap(name);
   const decree = decreeShort(c);
-  const boe = tr(locale, `BOE del ${dayMonthYear(BOE_REF.date, "ca")}, ${BOE_REF.id}`, `BOE of ${dayMonthYear(BOE_REF.date, "en")}, ${BOE_REF.id}`);
+  const boe = tr(locale, `BOE ${caDel(dayMonthYear(BOE_REF.date, "ca"))}, ${BOE_REF.id}`, `BOE of ${dayMonthYear(BOE_REF.date, "en")}, ${BOE_REF.id}`);
   const and = tr(locale, "i", "and");
   const named = (date: string, label: string | null) => `${shortWeekdayDateIntl(date, locale)}${label ? ` (${label})` : ""}`;
   const lines: LayerLine[] = [

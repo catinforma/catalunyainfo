@@ -34,6 +34,7 @@ import {
 import { CATALONIA, HUB_PATH, HUB_PATHS, SPAIN_REGIONS, hubRegions, pendingRegions, regionPath } from "./regions";
 import type { LevelDates, Period, RegionCalendar, SchoolOrder } from "./types";
 
+import { caAl } from "@/lib/programmatic/holidays/format";
 /**
  * Bodies of the Spanish school-calendar pages: one per community and the hub,
  * in Spanish, Catalan and English. Pure (no database, no server-only), so the
@@ -831,7 +832,7 @@ function regionFaq(region: RegionCalendar): Block {
           ? t(
               L,
               `Depende del centro: las vacaciones duran como mínimo hasta el ${weekdayDay(c.to)}, así que como pronto se vuelve el ${fullDate(back)}.`,
-              `Depèn del centre: les vacances duren com a mínim fins al ${weekdayDay(c.to, L)}, així que com a molt aviat es torna el ${fullDate(back, L)}.`,
+              `Depèn del centre: les vacances duren com a mínim fins ${caAl(weekdayDay(c.to, L))}, així que com a molt aviat es torna el ${fullDate(back, L)}.`,
               `It depends on the school: the holidays last at least until ${weekdayDay(c.to, L)}, so the earliest return is ${fullDate(back, L)}.`,
             )
           : t(L, `El ${fullDate(back)}.`, `El ${fullDate(back, L)}.`, `On ${fullDate(back, L)}.`),

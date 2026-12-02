@@ -1,6 +1,6 @@
 import { bareDay, caOfMonth, monthText, rate, signedRate, type IpcLocale } from "./copy";
 import type { Latest } from "./series";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Catalonia's own CPI line on "IPC hoy". Searchers write "ipc octubre 2026
@@ -143,7 +143,7 @@ export function cataloniaSection(locale: IpcLocale, latest: Latest | null, c = C
     },
     ca: {
       heading: "IPC a Catalunya",
-      text: `A Catalunya, l'IPC general va pujar un ${annual} en els dotze mesos fins ${caOfMonth(m).replace(/^de /, "al ").replace(/^d'/, "a l'")} i va variar un ${monthly} respecte al mes anterior; al setembre la taxa anual era del ${prev}. Al conjunt d'Espanya va ser del ${spain}.`,
+      text: `A Catalunya, l'IPC general va pujar un ${annual} en els dotze mesos fins ${caOfMonth(m).replace(/^de /, "al ").replace(/^d'/, "a l'")} i va variar un ${monthly} respecte al mes anterior; al setembre la taxa anual era ${caDel(prev)}. Al conjunt d'Espanya va ser del ${spain}.`,
       source: `INE, índex general per comunitats autònomes (sèries ${c.codes.join(" i ")}), llegides ${caEl(read)}.`,
     },
     en: {

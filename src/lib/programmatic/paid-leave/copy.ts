@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n/config";
 import { calcPath } from "@/lib/programmatic/calculators/paths";
-import { dayMonthYear, weekdayName } from "@/lib/programmatic/holidays/format";
+import { caDel, dayMonthYear, weekdayName } from "@/lib/programmatic/holidays/format";
 import { unpackDates } from "@/lib/programmatic/working-days/copy";
 import type { Calendar, Reason } from "@/lib/programmatic/working-days/engine";
 import { COVER_FROM, COVER_TO } from "@/lib/programmatic/working-days/rules";
@@ -245,7 +245,7 @@ export const CALC_COPY: Record<PlLocale, CalcCopy> = {
       nursing: "Lactància (1 hora al dia)",
       parental: "Permís parental (8 setmanes, sense sou)",
     },
-    birthFlexibleValue: (from, until, w) => `${W(w, "ca")}, en setmanes soltes o seguides, des del ${from} fins que faci 12 mesos (${until})`,
+    birthFlexibleValue: (from, until, w) => `${W(w, "ca")}, en setmanes soltes o seguides, des ${caDel(from)} fins que faci 12 mesos (${until})`,
     birthChildcareValue: (until, w) => `${W(w, "ca")}, fins que faci 8 anys (${until})`,
     birthNursingValue: (until, shared) => `fins que faci 9 mesos (${until}); fins als 12 mesos (${shared}) si els dos progenitors l'exerceixen igual`,
     birthParentalValue: (until) => `fins que faci 8 anys (${until})`,

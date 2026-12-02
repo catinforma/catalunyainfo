@@ -19,6 +19,7 @@ import { b2link, h2, table } from "./shared";
 import { DEFAULT_DECEMBER_2026, LAW_CLOSING, WORKING_ASKED } from "./shops-christmas";
 import { WINTER_SALES } from "./winter-sales";
 
+import { caAl, caDel } from "@/lib/programmatic/holidays/format";
 /**
  * "Christmas 2026 in Catalonia, day by day" (27 Nov 2026, batch 8M): the
  * dated calendar from 1 December to the end of the school holidays that the
@@ -176,7 +177,7 @@ function entries(locale: Locale, scope: CalendarScope, fairs: CalendarFairs, lig
       from: lights.date,
       to: lights.until,
       text: T(locale, {
-        ca: `**Llums de Nadal.** Barcelona els va encendre el ${day(lights.date, "ca")} i estaran encesos fins al ${day(lights.until!, "ca")}, segons l'Ajuntament.${towns} ${one("ca", "christmasLights")}.`,
+        ca: `**Llums de Nadal.** Barcelona els va encendre el ${day(lights.date, "ca")} i estaran encesos fins ${caAl(day(lights.until!, "ca"))}, segons l'Ajuntament.${towns} ${one("ca", "christmasLights")}.`,
         es: `**Luces de Navidad.** Barcelona las encendió el ${day(lights.date, "es")} y estarán encendidas hasta el ${day(lights.until!, "es")}, según el Ayuntamiento.${towns} ${one("es", "christmasLights")}.`,
         en: `**Christmas lights.** Barcelona's have been on since ${day(lights.date, "en")} and stay on until ${day(lights.until!, "en")}, according to the City Council.${towns} ${one("en", "christmasLights")}.`,
       }),
@@ -396,7 +397,7 @@ function entries(locale: Locale, scope: CalendarScope, fairs: CalendarFairs, lig
     from: PARADE_DAY,
     to: REIS_DAY,
     text: T(locale, {
-      ca: `**Cavalcada de Reis** el vespre del ${day(PARADE_DAY, "ca")}: ${one("ca", "reis")}. El ${day(REIS_DAY, "ca")}, **${holidayName(REIS_DAY, "ca")}**, és festiu: ${EXEMPT.ca}.${lightsEnd}`,
+      ca: `**Cavalcada de Reis** el vespre ${caDel(day(PARADE_DAY, "ca"))}: ${one("ca", "reis")}. El ${day(REIS_DAY, "ca")}, **${holidayName(REIS_DAY, "ca")}**, és festiu: ${EXEMPT.ca}.${lightsEnd}`,
       es: `**Cabalgata de Reyes** la tarde del ${day(PARADE_DAY, "es")}: ${one("es", "reis")}. El ${day(REIS_DAY, "es")}, **${holidayName(REIS_DAY, "es")}**, es festivo: ${EXEMPT.es}.${lightsEnd}`,
       en: `**Three Kings parade** on the evening of ${day(PARADE_DAY, "en")}: ${one("en", "reis")}. ${day(REIS_DAY, "en")}, **${holidayName(REIS_DAY, "en")}**, is a holiday: ${EXEMPT.en}.${lightsEnd}`,
     }),
@@ -519,7 +520,7 @@ export function calendarFaq(locale: Locale, scope: CalendarScope): { question: s
     {
       question: T(locale, { ca: "Quan comencen les vacances de Nadal 2026 a l'escola?", es: "¿Cuándo empiezan las vacaciones de Navidad 2026 en el colegio?", en: "When do the 2026 Christmas school holidays start in Catalonia?" }),
       answer: T(locale, {
-        ca: `El ${day(from, "ca")}. Duren fins al ${day(to, "ca")}, inclòs, i es torna a classe el ${day(BACK_TO_SCHOOL, "ca")}, segons l'Ordre EDF/66/2026.`,
+        ca: `El ${day(from, "ca")}. Duren fins ${caAl(day(to, "ca"))}, inclòs, i es torna a classe el ${day(BACK_TO_SCHOOL, "ca")}, segons l'Ordre EDF/66/2026.`,
         es: `El ${day(from, "es")}. Duran hasta el ${day(to, "es")}, incluido, y se vuelve a clase el ${day(BACK_TO_SCHOOL, "es")}, según la Orden EDF/66/2026.`,
         en: `On ${day(from, "en")}. They last until ${day(to, "en")}, inclusive, and classes resume on ${day(BACK_TO_SCHOOL, "en")}, under Ordre EDF/66/2026.`,
       }),

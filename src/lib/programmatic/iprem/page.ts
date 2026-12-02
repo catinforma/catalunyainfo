@@ -10,6 +10,7 @@ import { IPREM_LOCALES, bareDay, elDay, ipremEditions, money, num, times, type I
 import { cents, commonLimits, multipleOf, riseOver } from "./engine";
 import { HOUSING_RENT_MULTIPLES, IPREM_14, IPREM_ANNUAL, IPREM_CURRENT, IPREM_DAILY, IPREM_LAWS, IPREM_MONTHLY, IPREM_RULES_AS_OF, IPREM_YEAR, IPREM_YEARS, LEGAL_AID_MULTIPLES, STATUS_2027, type IpremLaw } from "./rules";
 
+import { caDel } from "@/lib/programmatic/holidays/format";
 /**
  * The words and tables of "IPREM 2026" that hold figures: title,
  * description, lead, freshness line, the history rows, the thresholds and
@@ -116,7 +117,7 @@ export function historyNote(row: HistoryRow, locale: IpremLocale): string | null
   if (l.inForce > `${l.year}-01-01`)
     return L(locale, {
       es: `Ley en vigor desde el ${d(l.inForce)}; hasta entonces, presupuestos de ${l.year - 1} prorrogados.`,
-      ca: `Llei en vigor des del ${d(l.inForce)}; fins aleshores, pressupostos del ${l.year - 1} prorrogats.`,
+      ca: `Llei en vigor des ${caDel(d(l.inForce))}; fins aleshores, pressupostos del ${l.year - 1} prorrogats.`,
       en: `Act in force from ${d(l.inForce)}; until then, the ${l.year - 1} budget extended.`,
     });
   return null;

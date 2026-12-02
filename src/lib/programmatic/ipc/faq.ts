@@ -5,6 +5,7 @@ import { bareDay, caOfMonth, elDay, monthText, rate, signedRate, type IpcLocale 
 import { flashAfter } from "./page";
 import { latestFigures, nextReleases, type IpcData } from "./series";
 
+import { caAl } from "@/lib/programmatic/holidays/format";
 /**
  * "IPC hoy" FAQ (27 Nov 2026, batch 8J): the questions searchers type on the
  * page's queries (GSC 28 days to 25 Nov: "ipc octubre 2026 catalunya" 28 at
@@ -115,7 +116,7 @@ export function ipcFaq(locale: IpcLocale, data: IpcData, today: string): IpcFaqI
       },
       ca: {
         q: "Quin IPC s'aplica per actualitzar el lloguer?",
-        a: `L'últim publicat el dia que es compleix l'any de contracte, si el contracte diu IPC. Als lloguers d'habitatge, fins al ${capTo} la pujada anual no pot passar del ${DF6_PCT} % sense un nou pacte (Reial decret llei 29/2026), encara que l'IPC sigui més alt; en un local de negoci s'aplica l'IPC sencer.`,
+        a: `L'últim publicat el dia que es compleix l'any de contracte, si el contracte diu IPC. Als lloguers d'habitatge, fins ${caAl(capTo)} la pujada anual no pot passar del ${DF6_PCT} % sense un nou pacte (Reial decret llei 29/2026), encara que l'IPC sigui més alt; en un local de negoci s'aplica l'IPC sencer.`,
       },
       en: {
         q: "Which CPI is used to update a rent?",

@@ -1,5 +1,5 @@
 import { calcEditions, calcPath } from "@/lib/programmatic/calculators/paths";
-import { dayMonthYear, longDate, type DateLocale } from "@/lib/programmatic/holidays/format";
+import { caDel, type DateLocale, dayMonthYear, longDate } from "@/lib/programmatic/holidays/format";
 import { CATALONIA_ID } from "@/lib/programmatic/leave-2027/copy";
 
 import type { Reason, RuleSet, Unit } from "./engine";
@@ -277,7 +277,7 @@ export const CALC_COPY: Record<WdLocale, CalcCopy> = {
     lastDay: "Últim dia del termini",
     firstDay: "Comença a comptar",
     movedLine: (nominal, reasons) => `El termini acabava el ${nominal}, que és inhàbil (${reasons}): passa al primer dia hàbil següent.`,
-    grace: (day) => `A la jurisdicció civil, l'escrit es pot presentar fins a les 15.00 del ${day} (LEC art. 135.5).`,
+    grace: (day) => `A la jurisdicció civil, l'escrit es pot presentar fins a les 15.00 ${caDel(day)} (LEC art. 135.5).`,
     workingInside: "Dies hàbils dins del termini",
     calendarInside: "Dies naturals dins del termini",
     workingCount: "Dies hàbils",

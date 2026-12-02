@@ -6,6 +6,7 @@ import { SMI_LOCALES, bareDay, elDay, money, pct, smiEditions, type SmiLocale } 
 import { increaseOn, prorated12, smi2027Status, type LiveBoe, type Smi2027Status } from "./engine";
 import { DRAFT_2027, OFFICIAL_2027, SMI_2026, SMI_RULES_AS_OF, type SmiYear } from "./rules";
 
+import { caAl, caDel } from "@/lib/programmatic/holidays/format";
 /**
  * The words of the SMI page that depend on where 2027 stands (draft →
  * published in the BOE → amounts known): title, description, the
@@ -66,7 +67,7 @@ function normRef(y: Pick<SmiYear, "norm" | "published">, locale: SmiLocale): str
   const short = y.norm.replace(/, de \d{1,2} de [a-záéíóú]+$/i, "");
   return L(locale, {
     es: `${short}, BOE del ${bareDay(y.published, "es")}`,
-    ca: `${short}, BOE del ${bareDay(y.published, "ca")}`,
+    ca: `${short}, BOE ${caDel(bareDay(y.published, "ca"))}`,
     en: `${short}, BOE of ${bareDay(y.published, "en")}`,
   });
 }
@@ -86,7 +87,7 @@ export function leadText(locale: SmiLocale, status: Smi2027Status, today: string
     const day = status.hit.published ? bareDay(status.hit.published, locale) : "";
     return L(locale, {
       es: `El BOE${day ? ` del ${day}` : ""} publica el ${status.hit.title}: consulta allí las cuantías; las añadimos aquí en cuanto las comprobamos. El último SMI con cuantías comprobadas es el de 2026: ${y26}.`,
-      ca: `El BOE${day ? ` del ${day}` : ""} publica el ${status.hit.title}: consulta-hi les quanties; les afegim aquí tan bon punt les comprovem. L'últim SMI amb quanties comprovades és el del 2026: ${y26}.`,
+      ca: `El BOE${day ? ` ${caDel(day)}` : ""} publica el ${status.hit.title}: consulta-hi les quanties; les afegim aquí tan bon punt les comprovem. L'últim SMI amb quanties comprovades és el del 2026: ${y26}.`,
       en: `The BOE${day ? ` of ${day}` : ""} publishes the ${status.hit.title}: check the amounts there; we add them here as soon as we have checked them. The last SMI with checked amounts is 2026's: ${y26}.`,
     });
   }
@@ -94,7 +95,7 @@ export function leadText(locale: SmiLocale, status: Smi2027Status, today: string
   const d = DRAFT_2027;
   return L(locale, {
     es: `El último salario mínimo interprofesional (SMI) fijado en el BOE es el de 2026: ${y26}. El de 2027 aún no está aprobado: el Ministerio de Trabajo propone ${money(d.monthly, "es")} al mes en 14 pagas (+${pct(d.increase, 1, "es")}) en un proyecto de real decreto que ${heard ? "estuvo" : "está"} en audiencia pública hasta el ${bareDay(d.hearingTo, "es")}.`,
-    ca: `L'últim salari mínim interprofessional (SMI) fixat al BOE és el del 2026: ${y26}. El del 2027 encara no està aprovat: el Ministeri de Treball proposa ${money(d.monthly, "ca")} al mes en 14 pagues (+${pct(d.increase, 1, "ca")}) en un projecte de reial decret que ${heard ? "va estar" : "està"} en audiència pública fins al ${bareDay(d.hearingTo, "ca")}.`,
+    ca: `L'últim salari mínim interprofessional (SMI) fixat al BOE és el del 2026: ${y26}. El del 2027 encara no està aprovat: el Ministeri de Treball proposa ${money(d.monthly, "ca")} al mes en 14 pagues (+${pct(d.increase, 1, "ca")}) en un projecte de reial decret que ${heard ? "va estar" : "està"} en audiència pública fins ${caAl(bareDay(d.hearingTo, "ca"))}.`,
     en: `The last minimum wage (SMI) set in the BOE is 2026's: ${y26}. 2027's is not approved yet: the Ministry of Labour proposes ${money(d.monthly, "en")} a month in 14 payments (+${pct(d.increase, 1, "en")}) in a draft royal decree ${heard ? "that was" : "that is"} open to public comment until ${bareDay(d.hearingTo, "en")}.`,
   });
 }

@@ -5,7 +5,7 @@ import { absoluteUrl } from "@/lib/site";
 import { EURIBOR_LOCALES, bareDay, euriborEditions, monthText, ofMonth, points, rate3, type EuriborLocale } from "./copy";
 import { RULES_AS_OF } from "./rules";
 import { REF_IDS, boeDayRange, change, latestPoint, monthAfter, nextMonthOf, pointOf, yearBefore, type RefPoint, type RefSeries } from "./series";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * The words of the Euribor page that depend on the figures: title,
@@ -128,7 +128,7 @@ export function leadText(locale: EuriborLocale, series: RefSeries, today: string
   const cmp = parts.length ? L(locale, { es: `: ${parts.join(" y ")}`, ca: `: ${parts.join(" i ")}`, en: `: ${parts.join(" and ")}` }) : "";
   const first = L(locale, {
     es: `El Euríbor a un año ${ofMonth(e.month, "es")} fue del ${rate3(e.value, "es")}, según el Banco de España (BOE del ${bareDay(e.boe, "es")})${cmp}.`,
-    ca: `L'Euríbor a un any ${ofMonth(e.month, "ca")} va ser del ${rate3(e.value, "ca")}, segons el Banc d'Espanya (BOE del ${bareDay(e.boe, "ca")})${cmp}.`,
+    ca: `L'Euríbor a un any ${ofMonth(e.month, "ca")} va ser del ${rate3(e.value, "ca")}, segons el Banc d'Espanya (BOE ${caDel(bareDay(e.boe, "ca"))})${cmp}.`,
     en: `The 12-month Euribor for ${monthText(e.month, "en")} was ${rate3(e.value, "en")}, according to the Banco de España (BOE of ${bareDay(e.boe, "en")})${cmp}.`,
   });
   const what = L(locale, {

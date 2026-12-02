@@ -19,7 +19,7 @@ import {
   type B2Source,
 } from "./shared";
 import { STRIKE_11N_DATE } from "./strike-11n";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl, capitalize } from "@/lib/programmatic/holidays/format";
 
 /**
  * Metro L2 closed between La Pau and Gorg for works: a utility page for the
@@ -316,7 +316,7 @@ export function l2SeoTitle(locale: Locale, reopened: L2Reopening | null = L2_REO
   }
   const until = shortDate(L2_CLOSURE.until, locale);
   return {
-    ca: fit([`L2 tallada La Pau–Gorg fins al ${until}: bus llançadora`, `L2 tallada La Pau–Gorg fins al ${until}`]),
+    ca: fit([`L2 tallada La Pau–Gorg fins ${caAl(until)}: bus llançadora`, `L2 tallada La Pau–Gorg fins ${caAl(until)}`]),
     es: fit([`L2 metro cortada La Pau–Gorg hasta el ${until}`, `L2 cortada La Pau–Gorg hasta el ${until}`]),
     en: fit([`Barcelona metro L2 closed La Pau–Gorg until ${until}`, `Metro L2 closed La Pau–Gorg until ${until}`]),
   }[locale];
@@ -326,7 +326,7 @@ export function l2Description(locale: Locale, reopened: L2Reopening | null = L2_
   if (reopened) {
     const day = shortDate(reopened.date, locale);
     return {
-      ca: fit([`L'L2 torna a circular entre La Pau i Gorg des del ${day}: ${STATIONS.ca} tornen a tenir metro. Dates del tall.`, `L'L2 torna a circular entre La Pau i Gorg des del ${day}: ${STATIONS.ca} tornen a tenir metro.`], 155),
+      ca: fit([`L'L2 torna a circular entre La Pau i Gorg des ${caDel(day)}: ${STATIONS.ca} tornen a tenir metro. Dates del tall.`, `L'L2 torna a circular entre La Pau i Gorg des ${caDel(day)}: ${STATIONS.ca} tornen a tenir metro.`], 155),
       es: fit([`La L2 vuelve a circular entre La Pau y Gorg desde el ${day}: ${STATIONS.es} vuelven a tener metro. Fechas del corte.`, `La L2 vuelve a circular entre La Pau y Gorg desde el ${day}: ${STATIONS.es} vuelven a tener metro.`], 155),
       en: fit([`Metro L2 runs again between La Pau and Gorg from ${day}: ${STATIONS.en} have trains again. Dates of the closure.`, `Metro L2 runs again between La Pau and Gorg from ${day}: ${STATIONS.en} have trains again.`], 155),
     }[locale];
@@ -334,7 +334,7 @@ export function l2Description(locale: Locale, reopened: L2Reopening | null = L2_
   const until = shortDate(L2_CLOSURE.until, locale);
   const [a, b] = SHUTTLE.minutes.weekdays;
   return {
-    ca: fit([`Sense metro a ${STATIONS.ca} fins al ${until}. Bus llançadora cada ${a}-${b} min els feiners, sense validar; o L10 Nord, L4 i R1.`, `Sense metro a ${STATIONS.ca} fins al ${until}. Llançadora cada ${a}-${b} min els feiners, sense validar; o L10 Nord, L4 i R1.`], 155),
+    ca: fit([`Sense metro a ${STATIONS.ca} fins ${caAl(until)}. Bus llançadora cada ${a}-${b} min els feiners, sense validar; o L10 Nord, L4 i R1.`, `Sense metro a ${STATIONS.ca} fins ${caAl(until)}. Llançadora cada ${a}-${b} min els feiners, sense validar; o L10 Nord, L4 i R1.`], 155),
     es: fit([`Sin metro en ${STATIONS.es} hasta el ${until}. Bus lanzadera cada ${a}-${b} min los laborables, sin validar; o L10 Nord, L4 y R1.`, `Sin metro en ${STATIONS.es} hasta el ${until}. Lanzadera cada ${a}-${b} min los laborables, sin validar; o L10 Nord, L4 y R1.`], 155),
     en: fit([`No metro at ${STATIONS.en} until ${until}. Shuttle bus every ${a}-${b} min on weekdays, no validation needed; or L10 Nord, L4, R1.`, `No metro at ${STATIONS.en} until ${until}. Shuttle every ${a}-${b} min on weekdays, no validation needed; or L10 Nord, L4, R1.`], 155),
   }[locale];
@@ -344,14 +344,14 @@ function l2Title(locale: Locale, reopened: L2Reopening | null): string {
   if (reopened) {
     const day = shortDate(reopened.date, locale);
     return {
-      ca: `L2 entre La Pau i Gorg: el metro torna a circular des del ${day}`,
+      ca: `L2 entre La Pau i Gorg: el metro torna a circular des ${caDel(day)}`,
       es: `L2 entre La Pau y Gorg: el metro vuelve a circular desde el ${day}`,
       en: `Metro L2 between La Pau and Gorg: trains running again from ${day}`,
     }[locale];
   }
   const until = shortDate(L2_CLOSURE.until, locale);
   return {
-    ca: `L2 tallada entre La Pau i Gorg fins al ${until}: bus llançadora, parades i alternatives`,
+    ca: `L2 tallada entre La Pau i Gorg fins ${caAl(until)}: bus llançadora, parades i alternatives`,
     es: `L2 de metro cortada entre La Pau y Gorg hasta el ${until}: bus lanzadera, paradas y alternativas`,
     en: `Barcelona metro L2 closed between La Pau and Gorg until ${until}: shuttle bus, stops and alternatives`,
   }[locale];
@@ -402,7 +402,7 @@ export function l2ClosureMention(locale: Locale, angle: "hours" | "tickets", reo
   if (reopened) {
     const day = dayDate(reopened.date, locale);
     return {
-      ca: `**L2:** des del ${day} torna a haver-hi metro entre La Pau i Gorg, després de les obres; tots els detalls, a ${here}.`,
+      ca: `**L2:** des ${caDel(day)} torna a haver-hi metro entre La Pau i Gorg, després de les obres; tots els detalls, a ${here}.`,
       es: `**L2:** desde el ${day} vuelve a haber metro entre La Pau y Gorg, después de las obras; todos los detalles, en ${here}.`,
       en: `**L2:** trains have been running again between La Pau and Gorg since ${day}, after the works; how it went is in ${here}.`,
     }[locale];
@@ -411,13 +411,13 @@ export function l2ClosureMention(locale: Locale, angle: "hours" | "tickets", reo
   const until = dayDate(L2_CLOSURE.until, locale);
   if (angle === "hours") {
     return {
-      ca: `**Obres a l'L2:** del ${from} al final del servei del ${until} no hi ha metro entre La Pau i Gorg, i el bus llançadora que el substitueix fa l'horari del metro, segons TMB. Parades, freqüència i alternatives, a ${here}.`,
+      ca: `**Obres a l'L2:** ${caDel(from)} al final del servei ${caDel(until)} no hi ha metro entre La Pau i Gorg, i el bus llançadora que el substitueix fa l'horari del metro, segons TMB. Parades, freqüència i alternatives, a ${here}.`,
       es: `**Obras en la L2:** del ${from} al final del servicio del ${until} no hay metro entre La Pau y Gorg, y el bus lanzadera que lo sustituye hace el horario del metro, según TMB. Paradas, frecuencia y alternativas, en ${here}.`,
       en: `**L2 works:** from ${from} to the end of service on ${until} there are no trains between La Pau and Gorg, and TMB says the replacement shuttle bus keeps the metro's hours. Stops, frequency and alternatives: ${here}.`,
     }[locale];
   }
   return {
-    ca: `Del ${from} al final del servei del ${until} l'L2 no circula entre La Pau i Gorg, i TMB diu que per pujar al bus llançadora que la substitueix no cal validar el bitllet; parades i alternatives, a ${here}.`,
+    ca: `${capitalize(caDel(from))} al final del servei ${caDel(until)} l'L2 no circula entre La Pau i Gorg, i TMB diu que per pujar al bus llançadora que la substitueix no cal validar el bitllet; parades i alternatives, a ${here}.`,
     es: `Del ${from} al final del servicio del ${until} la L2 no circula entre La Pau y Gorg, y TMB dice que para subir al bus lanzadera que la sustituye no hace falta validar el billete; paradas y alternativas, en ${here}.`,
     en: `From ${from} to the end of service on ${until} the L2 does not run between La Pau and Gorg, and TMB says you do not need to validate your ticket on the shuttle bus that replaces it; stops and alternatives: ${here}.`,
   }[locale];
@@ -492,17 +492,17 @@ function closedBody(locale: Locale): Block[] {
 
   const t = {
     ca: {
-      lead: `L'**L2 de metro** no circula entre **La Pau i Gorg** des del ${fromDay} fins al final del servei del **${untilDay}**, per obres a la infraestructura: **${STATIONS.ca}** es queden sense metro. TMB preveu que els trens tornin a circular el **${backDay} a les ${c.backTime}**. Mentrestant, un **bus llançadora** fa el trajecte entre La Pau i Gorg amb parada a les tres estacions, amb l'horari del metro i **sense haver de validar el bitllet**.`,
+      lead: `L'**L2 de metro** no circula entre **La Pau i Gorg** des ${caDel(fromDay)} fins al final del servei del **${untilDay}**, per obres a la infraestructura: **${STATIONS.ca}** es queden sense metro. TMB preveu que els trens tornin a circular el **${backDay} a les ${c.backTime}**. Mentrestant, un **bus llançadora** fa el trajecte entre La Pau i Gorg amb parada a les tres estacions, amb l'horari del metro i **sense haver de validar el bitllet**.`,
       factsTitle: "L'essencial",
       facts: [
         { label: "Sense metro", value: `${STATIONS.ca} (tram La Pau – Gorg)` },
-        { label: "Fins quan", value: `Fins al final del servei del ${untilDay}` },
+        { label: "Fins quan", value: `Fins al final del servei ${caDel(untilDay)}` },
         { label: "Tornada prevista", value: `${cap(backDay)}, a les ${c.backTime}` },
         { label: "On arriba l'L2", value: "De Paral·lel a La Pau i de Gorg a Badalona | Pompeu Fabra" },
         { label: "Bus llançadora", value: `La Pau – Gorg, amb parada a les tres estacions; cada ${wa}-${wb} min els feiners, sense validar el bitllet` },
         { label: "Alternativa en metro", value: "Des de Gorg, L10 Nord fins a La Sagrera (L1 i L5); a La Pau, L4" },
       ],
-      status: `Avís de TMB: ${link("sense servei entre La Pau i Gorg", notice)} des del ${fromDay} fins al final del servei del ${untilDay}. Si TMB canvia les dates, val el que digui el seu avís.`,
+      status: `Avís de TMB: ${link("sense servei entre La Pau i Gorg", notice)} des ${caDel(fromDay)} fins al final del servei ${caDel(untilDay)}. Si TMB canvia les dates, val el que digui el seu avís.`,
       stationsTitle: "Quines estacions de l'L2 estan tancades",
       stations: [
         `Les estacions sense metro són **${STATIONS.ca}**. La Pau i Gorg continuen obertes: l'L2 arriba a La Pau des de Paral·lel i a Gorg des de Badalona | Pompeu Fabra, i en aquestes dues estacions el bus llançadora enllaça amb el metro.`,
@@ -525,7 +525,7 @@ function closedBody(locale: Locale): Block[] {
       datesTitle: "Fins al 3 o fins al 4 de desembre?",
       dates: [
         `Les dues dates diuen el mateix. L'${link("avís de TMB", notice)} parla d'un tall «fins a la finalització del servei del 3 de desembre de 2026», i l'alerta de l'${link("estat de la xarxa de metro", L2_URLS.metroStatus)} diu «fins al 3 de desembre inclòs» i que el servei quedarà restablert «a l'inici del servei del dia 4 de desembre».`,
-        `La nota de premsa de ${link("TMB", L2_URLS.tmbPress)} i la de l'${link("Ajuntament de Barcelona", L2_URLS.council)}, del ${announced} i amb el mateix text, posen l'hora: «Es preveu la normalització de la circulació de trens el divendres 4 de desembre a les 5 de la matinada». TMB i l'Ajuntament no es contradiuen: el **${dayDate(c.until, "ca", false)}** és l'últim dia sense trens i el **${backDay}**, a les ${c.backTime}, la tornada prevista.`,
+        `La nota de premsa de ${link("TMB", L2_URLS.tmbPress)} i la de l'${link("Ajuntament de Barcelona", L2_URLS.council)}, ${caDel(announced)} i amb el mateix text, posen l'hora: «Es preveu la normalització de la circulació de trens el divendres 4 de desembre a les 5 de la matinada». TMB i l'Ajuntament no es contradiuen: el **${dayDate(c.until, "ca", false)}** és l'últim dia sense trens i el **${backDay}**, a les ${c.backTime}, la tornada prevista.`,
       ],
       whyTitle: "Per què està tallada l'L2",
       why: `Segons TMB, és una obra de millora de la infraestructura en aquest tram, necessària per recuperar la normalitat després d'uns dies d'afectació per una incidència a la plataforma de la via. Quan la va anunciar, el ${announced}, TMB parlava d'un tall «durant un mes».`,
@@ -533,11 +533,11 @@ function closedBody(locale: Locale): Block[] {
       info: [
         "**A les estacions:** TMB té informadors a les estacions afectades, que reparteixen fulletons amb les alternatives, i cartells als punts on paren els busos substitutoris.",
         `**En línia:** el planificador Vull Anar i la TMB App inclouen el tall i proposen alternatives, i l'${link("avís de TMB", notice)} enllaça un mapa amb les alternatives. Per telèfon, el 900 701 149 d'informació de TMB.`,
-        `**Vaga general del ${strikeDay}:** cau dins del tall; els serveis mínims d'aquell dia, a ${b2link("strikes", "ca", "les vagues anteriors a Catalunya")}.`,
+        `**Vaga general ${caDel(strikeDay)}:** cau dins del tall; els serveis mínims d'aquell dia, a ${b2link("strikes", "ca", "les vagues anteriors a Catalunya")}.`,
         `**Bitllets:** què cobreix cada títol i quant costa, a ${b2link("transport", "ca", "les targetes de transport de Barcelona")}.`,
       ],
       faq: [
-        { question: "Fins quan està tallada l'L2?", answer: `Fins al final del servei del ${untilDay}. TMB preveu que els trens tornin a circular entre La Pau i Gorg el ${backDay} a les ${c.backTime}.` },
+        { question: "Fins quan està tallada l'L2?", answer: `Fins al final del servei ${caDel(untilDay)}. TMB preveu que els trens tornin a circular entre La Pau i Gorg el ${backDay} a les ${c.backTime}.` },
         { question: "Quines estacions de l'L2 estan tancades?", answer: `${STATIONS.ca}. La Pau i Gorg continuen obertes: l'L2 arriba a La Pau des de Paral·lel i a Gorg des de Badalona | Pompeu Fabra.` },
         { question: "Cada quant passa el bus llançadora de l'L2?", answer: `Cada ${minutes(SHUTTLE.minutes.weekdays, "ca")} els feiners, cada ${minutes(SHUTTLE.minutes.saturdays, "ca")} els dissabtes i cada ${minutes(SHUTTLE.minutes.holidays, "ca")} els festius, segons TMB.` },
         { question: "Cal validar el bitllet al bus llançadora?", answer: "No. L'avís de TMB diu que per utilitzar el bus llançadora no cal validar el bitllet." },
@@ -696,11 +696,11 @@ function reopenedBody(locale: Locale, reopened: L2Reopening): Block[] {
 
   const t = {
     ca: {
-      lead: `L'**L2 de metro** torna a circular entre **La Pau i Gorg** des del **${day}** (${source}). El tall per obres, que va deixar sense metro **${STATIONS.ca}**, va anar del ${fromDay} al ${lastDay}.`,
+      lead: `L'**L2 de metro** torna a circular entre **La Pau i Gorg** des del **${day}** (${source}). El tall per obres, que va deixar sense metro **${STATIONS.ca}**, va anar ${caDel(fromDay)} ${caAl(lastDay)}.`,
       factsTitle: "L'essencial",
       facts: [
         { label: "Servei restablert", value: cap(day) },
-        { label: "Durada del tall", value: `Del ${fromDay} al ${lastDay}` },
+        { label: "Durada del tall", value: `${capitalize(caDel(fromDay))} ${caAl(lastDay)}` },
         { label: "Estacions afectades", value: STATIONS.ca },
       ],
       status: `Estat comprovat a ${source} el ${dateYear(reopened.read, "ca")}.`,
@@ -713,7 +713,7 @@ function reopenedBody(locale: Locale, reopened: L2Reopening): Block[] {
       next: `TMB publica els talls de servei i les alternatives a la secció d'${link("avisos de servei", notices)} del seu web. L'horari de cada dia és a ${b2link("hours", "ca", "l'horari del metro de Barcelona")}.`,
       faq: [
         { question: "Ja funciona l'L2 entre La Pau i Gorg?", answer: `Sí. TMB va restablir el servei el ${day}.` },
-        { question: "Quant va durar el tall de l'L2?", answer: `Del ${fromDay} al ${lastDay}.` },
+        { question: "Quant va durar el tall de l'L2?", answer: `${capitalize(caDel(fromDay))} ${caAl(lastDay)}.` },
         { question: "Quines estacions de l'L2 van estar tancades?", answer: `${STATIONS.ca}.` },
       ],
     },

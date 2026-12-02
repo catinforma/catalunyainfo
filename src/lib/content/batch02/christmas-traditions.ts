@@ -20,7 +20,7 @@ import {
   type B2Article,
   type B2Source,
 } from "./shared";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * Catalan Christmas traditions: the tió, the caganer, the pessebre, the Missa
@@ -371,7 +371,7 @@ export function plansLine(locale: Locale, facts: TraditionAnnouncements = ANNOUN
   if (locale === "ca") {
     const l = lights ? `l'${b2link("christmasLights", "ca", "encesa dels llums de Barcelona")}, el ${dayDate(lights.date, "ca", false)}; ` : "";
     const f = fair ? `, amb la Fira de Santa Llúcia ${range(fair.from, fair.to, "ca")}` : "";
-    return `**Per viure-ho aquest desembre:** ${l}[les fires de Nadal 2026, poble per poble](${fairsHubPath("ca")})${f}; ${b2link("pessebres", "ca", "els pessebres vivents")}, el primer a Corbera de Llobregat des del ${dayDate(FIRST_NATIVITY, "ca", false)}, i, si ets a Barcelona, ${b2link("barcelonaDecember", "ca", "tot el desembre dia a dia")}.`;
+    return `**Per viure-ho aquest desembre:** ${l}[les fires de Nadal 2026, poble per poble](${fairsHubPath("ca")})${f}; ${b2link("pessebres", "ca", "els pessebres vivents")}, el primer a Corbera de Llobregat des ${caDel(dayDate(FIRST_NATIVITY, "ca", false))}, i, si ets a Barcelona, ${b2link("barcelonaDecember", "ca", "tot el desembre dia a dia")}.`;
   }
   if (locale === "es") {
     const l = lights ? `el ${b2link("christmasLights", "es", "encendido de las luces de Barcelona")}, el ${dayDate(lights.date, "es", false)}; ` : "";

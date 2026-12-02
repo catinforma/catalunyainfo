@@ -1,5 +1,5 @@
 import { calcPath } from "@/lib/programmatic/calculators/paths";
-import { capitalize, dayMonthYear, type DateLocale } from "@/lib/programmatic/holidays/format";
+import { caDel, capitalize, type DateLocale, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { elDay } from "@/lib/programmatic/rent-update/copy";
 
 import { EXTENSION_YEARS, EXTRA_PCT } from "./rules";
@@ -181,7 +181,7 @@ export function townAnswer(town: CheckerTown, ctx: Context, locale: ZtLocale): A
         lines.push(
           L(locale, {
             es: `La Generalitat prorrogó la declaración ${on(ctx.extension.date)} (Resolució ${ctx.extension.number}, DOGC del ${dmy(ctx.extension.published)}). La nueva fecha final la dará la próxima lista del Ministerio en el BOE, que a ${dmy(ctx.asOf)} no se ha publicado; la ley permite prórrogas de un año.`,
-            ca: `La Generalitat va prorrogar la declaració ${on(ctx.extension.date)} (Resolució ${ctx.extension.number}, DOGC del ${dmy(ctx.extension.published)}). La nova data final la donarà la propera llista del Ministeri al BOE, que el ${dmy(ctx.asOf)} encara no s'ha publicat; la llei permet pròrrogues d'un any.`,
+            ca: `La Generalitat va prorrogar la declaració ${on(ctx.extension.date)} (Resolució ${ctx.extension.number}, DOGC ${caDel(dmy(ctx.extension.published))}). La nova data final la donarà la propera llista del Ministeri al BOE, que el ${dmy(ctx.asOf)} encara no s'ha publicat; la llei permet pròrrogues d'un any.`,
             en: `The Generalitat extended the declaration on ${dmy(ctx.extension.date)} (Resolució ${ctx.extension.number}, DOGC of ${dmy(ctx.extension.published)}). The new end date will come in the Ministry's next list in the BOE, not yet published on ${dmy(ctx.asOf)}; the law allows one-year extensions.`,
           }),
         );
@@ -197,7 +197,7 @@ export function townAnswer(town: CheckerTown, ctx: Context, locale: ZtLocale): A
       lines.push(
         L(locale, {
           es: `La Generalitat la declaró ${on(ctx.pending.date)} (${d.act.split(",")[0]}, DOGC del ${dmy(ctx.pending.published)}), pero aún no está en la lista del Ministerio de Vivienda en el BOE. Los límites del alquiler se aplicarán desde el día siguiente a esa publicación, como pasó con los 131 municipios de 2024. A ${dmy(ctx.asOf)}, no se ha publicado.`,
-          ca: `La Generalitat la va declarar ${on(ctx.pending.date)} (${d.act.split(",")[0]}, DOGC del ${dmy(ctx.pending.published)}), però encara no és a la llista del Ministeri d'Habitatge al BOE. Els límits del lloguer s'aplicaran des de l'endemà d'aquesta publicació, com va passar amb els 131 municipis del 2024. El ${dmy(ctx.asOf)} encara no s'ha publicat.`,
+          ca: `La Generalitat la va declarar ${on(ctx.pending.date)} (${d.act.split(",")[0]}, DOGC ${caDel(dmy(ctx.pending.published))}), però encara no és a la llista del Ministeri d'Habitatge al BOE. Els límits del lloguer s'aplicaran des de l'endemà d'aquesta publicació, com va passar amb els 131 municipis del 2024. El ${dmy(ctx.asOf)} encara no s'ha publicat.`,
           en: `The Generalitat declared it on ${dmy(ctx.pending.date)} (${d.act.split(",")[0]}, DOGC of ${dmy(ctx.pending.published)}), but it is not yet in the Ministry of Housing's list in the BOE. The rent limits apply from the day after that list is published, as happened with the 131 towns of 2024. On ${dmy(ctx.asOf)} it had not been published.`,
         }),
       );

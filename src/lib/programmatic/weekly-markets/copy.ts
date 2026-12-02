@@ -4,6 +4,7 @@ import { CCAM_COUNT, TOWNS, holidayNameFor, holidayNameIn } from "./data";
 import { capitalize, dayMonth, daysText, hoursText, inTown, numericDate, weekdayDayMonth } from "./format";
 import { activeExceptions, needsConfirmation, upcomingSessions, validUntil, type Clock } from "./logic";
 import type { Market, MarketException, MarketTown, MkLocale, RelatedEvent, Session } from "./types";
+import { caAl, caDel } from "@/lib/programmatic/holidays/format";
 
 /**
  * The words of the family's pages, as pure functions of a town, a locale and
@@ -215,8 +216,9 @@ function relatedVisible(event: RelatedEvent, today: string): boolean {
 function dateRange(from: string, to: string, locale: MkLocale): string {
   const sameMonth = from.slice(0, 7) === to.slice(0, 7);
   if (locale === "en") return sameMonth ? `${Number(from.slice(8))}–${dayMonth(to, "en")}` : `${dayMonth(from, "en")} – ${dayMonth(to, "en")}`;
-  const word = locale === "ca" ? "al" : "al";
-  return sameMonth ? `del ${Number(from.slice(8))} ${word} ${dayMonth(to, locale)}` : `del ${dayMonth(from, locale)} ${word} ${dayMonth(to, locale)}`;
+  const start = sameMonth ? String(Number(from.slice(8))) : dayMonth(from, locale);
+  if (locale === "ca") return `${caDel(start)} ${caAl(dayMonth(to, locale))}`;
+  return `del ${start} al ${dayMonth(to, locale)}`;
 }
 
 function relatedViews(town: MarketTown, clock: Clock, locale: MkLocale): RelatedView[] {

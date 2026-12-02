@@ -3,7 +3,7 @@ import { changesInYear } from "@/lib/content/clock/rule";
 import { LOCALES, type Locale } from "@/lib/i18n/config";
 
 import { B2_PATHS, b2Related, b2link, callout, faq, keyFacts, lead, list, table, verifiedLine, type B2Article, type B2Source } from "./shared";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "When does winter start?" (27 Nov 2026, ci-demanda batch 7B): the start of
@@ -208,8 +208,9 @@ function fromTo(a: string, b: string, L: Locale): string {
   const sameMonth = a.slice(0, 7) === b.slice(0, 7);
   const da = Number(a.slice(8));
   if (L === "en") return sameMonth ? `${da}-${dm(b, L)}` : `${dm(a, L)} - ${dm(b, L)}`;
-  if (sameMonth) return `del ${da} al ${dm(b, L)}`;
-  return `del ${dm(a, L)} al ${dm(b, L)}`;
+  const start = sameMonth ? String(da) : dm(a, L);
+  if (L === "ca") return `${caDel(start)} ${caAl(dm(b, L))}`;
+  return `del ${start} al ${dm(b, L)}`;
 }
 
 const SEASON_NAME: Record<Locale, Record<string, string>> = {
@@ -311,7 +312,7 @@ function copy(L: Locale): Copy {
 
   if (L === "ca") {
     return {
-      lead: `**L'hivern 2026-2027 comença ${caEl(start)} a les ${W.time}, hora oficial peninsular**, segons ${ign(L)}. Durarà uns ${W.days} dies i ${W.hours} hores, fins al ${dm(W.end, L, true)}, quan comença la primavera. El 21 de desembre és el dia amb menys hores de sol de l'any: a Barcelona el sol surt a les ${hm(BCN.rise)} i es pon a les ${hm(BCN.set)} (${bDay} de llum).`,
+      lead: `**L'hivern 2026-2027 comença ${caEl(start)} a les ${W.time}, hora oficial peninsular**, segons ${ign(L)}. Durarà uns ${W.days} dies i ${W.hours} hores, fins ${caAl(dm(W.end, L, true))}, quan comença la primavera. El 21 de desembre és el dia amb menys hores de sol de l'any: a Barcelona el sol surt a les ${hm(BCN.rise)} i es pon a les ${hm(BCN.set)} (${bDay} de llum).`,
       factsTitle: "L'hivern 2026-2027, d'un cop d'ull",
       facts: [
         { label: "Comença", value: `${start}, a les ${W.time}` },
@@ -344,7 +345,7 @@ function copy(L: Locale): Copy {
       geminidsH: "Gemínides 2026: la pluja d'estels de desembre",
       geminids: [
         `Les Gemínides són la pluja d'estels més forta de l'any. El 2026 el **màxim serà el ${wdm(G.peak, L)} cap a les ${G.peakTime}** (hora oficial peninsular), segons la ${gem}. Com que el màxim dura unes 12 hores, **les millors nits són la del 13 al 14 i la del 14 al 15 de desembre**, amb fins a ${G.perHour} estels fugaços per hora.`,
-        `Aquest any és bo per veure-les: la Lluna estarà il·luminada només un ${G.moonPercent} % i es pondrà a primera hora de la nit. Es veuen del ${dm(G.visibleFrom, L).replace(/ de.*/, "")} al ${dm(G.visibleTo, L)}, amb menys activitat.`,
+        `Aquest any és bo per veure-les: la Lluna estarà il·luminada només un ${G.moonPercent} % i es pondrà a primera hora de la nit. Es veuen ${caDel(dm(G.visibleFrom, L).replace(/ de.*/, ""))} ${caAl(dm(G.visibleTo, L))}, amb menys activitat.`,
         `Com mirar-les, segons l'IGN: un lloc fosc i sense obstacles (edificis, arbres o muntanyes), sense prismàtics ni telescopi, estirat i esperant que la vista s'acostumi a la foscor. Semblen venir de la constel·lació de Bessons, però es veuen a tot el cel: mira cap a la zona més fosca, d'esquena a la Lluna. A Barcelona, el 13 de desembre es fa fosc a les ${hm(BARCELONA_DAYS[0]!.set)}.`,
       ],
       showers: [
@@ -365,7 +366,7 @@ function copy(L: Locale): Copy {
       seasonsHead: ["Estació", "Dia", "Hora", "Durada"],
       seasonsAfter: `La primavera del 2027 comença ${caEl(wdm(W.end, L, true))}; l'IGN encara no n'ha publicat l'hora.`,
       clockH: "L'hivern no és l'horari d'hivern",
-      clock: `L'horari d'hivern va començar el ${wdm(lastChange, L)} de 2026, quan els rellotges van endarrerir una hora, i dura fins al ${wdm(nextChange, L, true)}: ${b2link("clockChange", L, "quan és el canvi d'hora")}. Per això el dia més curt a Barcelona acaba a les ${hm(BCN.set)}: sense el canvi d'octubre, el sol es pondria a les ${BCN.set[0] + 1}:${String(BCN.set[1]).padStart(2, "0")}.`,
+      clock: `L'horari d'hivern va començar el ${wdm(lastChange, L)} de 2026, quan els rellotges van endarrerir una hora, i dura fins ${caAl(wdm(nextChange, L, true))}: ${b2link("clockChange", L, "quan és el canvi d'hora")}. Per això el dia més curt a Barcelona acaba a les ${hm(BCN.set)}: sense el canvi d'octubre, el sol es pondria a les ${BCN.set[0] + 1}:${String(BCN.set[1]).padStart(2, "0")}.`,
       whyH: "Per què l'hivern és l'estació més curta, i per què no sempre comença el mateix dia",
       why: [
         `Amb poc menys de 89 dies, l'hivern és l'estació més curta a l'hemisferi nord. L'òrbita de la Terra és el·líptica i a l'hivern som més a prop del Sol, de manera que la Terra hi va més de pressa i arriba abans a l'inici de la primavera. Per comparar: l'estiu del 2026 va durar uns 93 dies i 16 hores.`,
@@ -380,7 +381,7 @@ function copy(L: Locale): Copy {
         { question: "Quin és el dia més curt de l'any 2026?", answer: `El ${wdm(W.start, L)}, el dia del solstici. A Barcelona hi ha ${bDay} de llum; a Madrid, ${mDay}.` },
         { question: "A quina hora es fa fosc el dia més curt de l'any a Barcelona?", answer: `El 21 de desembre de 2026 el sol es pon a les ${hm(BCN.set)} i surt a les ${hm(BCN.rise)}. La posta més d'hora, però, és a les ${hm(BCN_EL.set)}, ${fromTo(BCN_EL.setFrom, BCN_EL.setTo, L)}.` },
         { question: "Quan es comencen a allargar els dies?", answer: `Les tardes, ja a partir de mitjan desembre: a Barcelona la posta torna a ser més tard a partir del 15 de desembre. Els matins no: la sortida de sol més tard (${hm(BCN_EL.rise)}) és ${fromTo(BCN_EL.riseFrom, BCN_EL.riseTo, L)}. Les hores totals de llum creixen després del solstici.` },
-        { question: "Quant dura l'hivern 2026-2027?", answer: `Uns ${W.days} dies i ${W.hours} hores: del 21 de desembre de 2026 al ${dm(W.end, L, true)}. És l'estació més curta de l'any.` },
+        { question: "Quant dura l'hivern 2026-2027?", answer: `Uns ${W.days} dies i ${W.hours} hores: del 21 de desembre de 2026 ${caAl(dm(W.end, L, true))}. És l'estació més curta de l'any.` },
         { question: "Quan són les Gemínides 2026?", answer: `El màxim és el ${dm(G.peak, L)} cap a les ${G.peakTime}; les millors nits, la del 13 al 14 i la del 14 al 15 de desembre. La Lluna, al ${G.moonPercent} %, es pon d'hora: bon any per veure-les.` },
         { question: "Quan és la lluna plena de desembre del 2026?", answer: "El 24 de desembre, la nit de Nadal. Les següents, el 22 de gener i el 21 de febrer del 2027 (IGN)." },
       ],

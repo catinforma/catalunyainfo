@@ -4,6 +4,7 @@ import { euros, monthText, num, pct } from "@/lib/programmatic/rent-update/copy"
 
 import type { MortgageKind } from "./engine";
 
+import { caAl } from "@/lib/programmatic/holidays/format";
 /**
  * Paths and words of the mortgage calculator, small enough for the browser
  * (both client calculators import this file):
@@ -146,11 +147,11 @@ export const CALC_COPY: Record<MortgageLocale, MortgageCalcCopy> = {
     initialHint: "Moltes variables fixen els primers 6 o 12 mesos; posa-hi 0 si la teva no.",
     results: "Resultat",
     firstPayment: "Quota mensual",
-    laterPayment: (y, r) => `Quota des de l'any ${y} (al ${r})`,
+    laterPayment: (y, r) => `Quota des de l'any ${y} (${caAl(r)})`,
     totalInterest: "Interessos totals",
     totalPaid: "Total pagat (capital + interessos)",
     floored: "Euríbor + diferencial surt negatiu: s'aplica el 0 %, perquè la llei no permet interessos negatius (Llei 5/2019, art. 21.4).",
-    assumption: (e, m) => `Suposa que l'Euríbor es queda al ${e} (${m}) tota la vida del préstec. No serà així: a cada revisió la quota canviarà amb l'Euríbor d'aquell moment.`,
+    assumption: (e, m) => `Suposa que l'Euríbor es queda ${caAl(e)} (${m}) tota la vida del préstec. No serà així: a cada revisió la quota canviarà amb l'Euríbor d'aquell moment.`,
     yearly: "Quadre d'amortització per anys",
     yearlyCaption: "Imports de cada any; capital pendent a final d'any.",
     cols: { year: "Any", paid: "Pagat", interest: "Interessos", principal: "Capital amortitzat", balance: "Capital pendent" },

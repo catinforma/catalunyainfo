@@ -56,7 +56,7 @@ import {
   type Strike,
 } from "./strikes";
 import { addDays } from "@/lib/content/holidays/calendar";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * One guide per called strike that people search by name ("vaga renfe 10
@@ -642,7 +642,7 @@ const RENFE: GuideSpec = {
     ca: {
       seoTitles: (t) => [`Vaga Renfe ${t.bare} ${t.year}: Rodalies i serveis mínims`, `Vaga Renfe ${t.bare}: Rodalies i serveis mínims`, `Vaga Renfe ${t.bare}: serveis mínims`],
       title: (t) => `Vaga de Renfe i Rodalies el ${t.days} de ${t.year}: serveis mínims, línies i què fer`,
-      excerpt: (t) => `La vaga de maquinistes del Grup Renfe del ${t.days} de ${t.year}: qui la convoca, què afecta, els serveis mínims de Rodalies i què pots fer.`,
+      excerpt: (t) => `La vaga de maquinistes del Grup Renfe ${caDel(t.days)} de ${t.year}: qui la convoca, què afecta, els serveis mínims de Rodalies i què pots fer.`,
       descTail: "Rodalies: línies i què fer.",
       pastTail: "Què es va anunciar i quins serveis mínims es van fixar.",
       section: (c) => [

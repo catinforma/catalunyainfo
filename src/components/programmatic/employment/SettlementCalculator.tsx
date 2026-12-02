@@ -8,6 +8,7 @@ import type { CalcLocale } from "@/lib/programmatic/calculators/paths";
 import { END_REASONS, defaultPendingDays, settlement, type EndReason, type ExtraAccrual } from "@/lib/programmatic/employment/settlement";
 import { useCalculatorUse } from "@/lib/analytics/use-calculator-use";
 
+import { caDel } from "@/lib/programmatic/holidays/format";
 /**
  * Final settlement (finiquito) calculator. Server-rendered with the page's
  * example; recomputes in the browser with settlement.ts. No storage.
@@ -127,8 +128,8 @@ const T: Record<CalcLocale, Copy> = {
     notice: "L'empresa no em va donar els 15 dies de preavís",
     lines: {
       salary: (n) => `Salari de ${n} dies de l'últim mes`,
-      summer: (from, n, of) => `Paga d'estiu: ${n} de ${of} dies des del ${from}`,
-      christmas: (from, n, of) => `Paga de Nadal: ${n} de ${of} dies des del ${from}`,
+      summer: (from, n, of) => `Paga d'estiu: ${n} de ${of} dies des ${caDel(from)}`,
+      christmas: (from, n, of) => `Paga de Nadal: ${n} de ${of} dies des ${caDel(from)}`,
       vacation: (n) => `Vacances no gaudides: ${n} dies`,
       vacationOwed: (n) => `Vacances gaudides de més: ${n} dies (es poden descomptar)`,
       notice: "Preavís no concedit: 15 dies de salari",

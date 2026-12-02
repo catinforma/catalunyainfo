@@ -15,7 +15,7 @@ import { STRIKES, STRIKES_AS_OF, STRIKE_DAY_PAGES, STRIKE_URLS, isOnDay, type St
 import { SPAIN_OPEN_STRIKES, SPAIN_STRIKES, SPAIN_URLS, STRIKES_SPAIN_AS_OF } from "./strikes-spain-data";
 import type { L, SpainStrike } from "./strikes-spain-model";
 import { fillChecked, spainDays, strikesOn } from "./strikes-spain";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caDel, caEl } from "@/lib/programmatic/holidays/format";
 
 /**
  * "¿Hay huelga el lunes 23 / el jueves 26 de noviembre?" (19 Nov 2026), two
@@ -363,7 +363,7 @@ const COPY: Record<Locale, Copy> = {
     },
   },
   ca: {
-    factsTitle: (day) => `Les vagues del ${day}, d'un cop d'ull`,
+    factsTitle: (day) => `Les vagues ${caDel(day)}, d'un cop d'ull`,
     allHeading: (day) => `Totes les vagues convocades el ${day}`,
     allId: "vagues",
     scope: "A qui afecta",

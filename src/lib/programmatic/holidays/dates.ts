@@ -1,7 +1,7 @@
 import { barcelonaDec7Sentence } from "./barcelona-dec7";
 import { SNAPSHOT, regionalDays, aranSwap, municipalities } from "./data";
 import { WHIT_MONDAY_2027, dateContent2027, isTranche4, whitMondayNotice } from "./dates-2027";
-import { caDayArticle, capitalize, dayMonth, weekdayDayMonth, weekdayName, type DateLocale } from "./format";
+import { caDayArticle, caDel, capitalize, type DateLocale, dayMonth, weekdayDayMonth, weekdayName } from "./format";
 import { GUIDES, type GuideKey } from "./links";
 import { esName, joinList } from "./names";
 import type { DatePage } from "./paths";
@@ -288,7 +288,7 @@ function noticeFor(iso: DatePage, locale: DateLocale): DateContent["notice"] {
       const eve = weekdayDayMonth("2027-01-05", locale);
       return reis(
         L(
-          `La cavalcada és la vigília, el vespre del ${eve}: l'horari i el recorregut de la de Barcelona i de les d'altres ciutats són a `,
+          `La cavalcada és la vigília, el vespre ${caDel(eve)}: l'horari i el recorregut de la de Barcelona i de les d'altres ciutats són a `,
           `La cabalgata es la víspera, la tarde del ${eve}: el horario y el recorrido de la de Barcelona y de las de otras ciudades están en `,
           `The parade is the evening before, ${eve}: times and routes in Barcelona and other towns are in `,
         ),
@@ -839,7 +839,7 @@ function baseDateContent(iso: DatePage, locale: DateLocale): DateContent {
             `Yes. ${long}, ${name}, is a public holiday across Catalonia (Order EMT/66/2025) and the rest of Spain.`,
           )
         : L(
-            `Sí. El ${long}, ${name}, és festiu a Catalunya (Ordre EMT/66/2025), excepte a l'Aran, on el substitueix la ${swap?.name.ca} del ${dayMonth(swap?.date ?? "", "ca")}.`,
+            `Sí. El ${long}, ${name}, és festiu a Catalunya (Ordre EMT/66/2025), excepte a l'Aran, on el substitueix la ${swap?.name.ca} ${caDel(dayMonth(swap?.date ?? "", "ca"))}.`,
             `Sí. El ${long}, ${name}, es festivo en Cataluña (Orden EMT/66/2025), excepto en Arán, donde lo sustituye la ${swap?.name.es} del ${dayMonth(swap?.date ?? "", "es")}.`,
             `Yes. ${long}, ${name}, is a public holiday in Catalonia (Order EMT/66/2025), except in Aran, where the ${swap?.name.en} on ${dayMonth(swap?.date ?? "", "en")} replaces it.`,
           ),

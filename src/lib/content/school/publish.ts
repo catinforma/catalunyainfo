@@ -27,7 +27,7 @@ import { spainChristmasLine } from "@/lib/content/school-spain/body";
 import { SPAIN_SCHOOL_YEAR } from "@/lib/content/school-spain/logic";
 import { SCHOOL_SOURCE, SCHOOL_VERIFIED_AT, SCHOOL_YEARS, type SchoolYear } from "./calendar";
 import { bridgeDays, generalSchoolDays, schoolStretches, weekdayDay } from "./snippet";
-import { caEl } from "@/lib/programmatic/holidays/format";
+import { caAl, caDel, caEl, capitalize } from "@/lib/programmatic/holidays/format";
 
 /**
  * "School calendar in Catalonia."
@@ -375,7 +375,7 @@ function day(iso: string, locale: Locale): string {
 }
 
 function span(from: string, to: string, locale: Locale): string {
-  return L(locale, `del ${day(from, locale)} al ${day(to, locale)}`, `del ${day(from, locale)} al ${day(to, locale)}`, `${day(from, locale)} to ${day(to, locale)}`);
+  return L(locale, `${caDel(day(from, locale))} ${caAl(day(to, locale))}`, `del ${day(from, locale)} al ${day(to, locale)}`, `${day(from, locale)} to ${day(to, locale)}`);
 }
 
 const DAYS_OFF_TITLE: Record<Locale, string> = {
@@ -510,13 +510,13 @@ function christmasSectionBlocks(year: SchoolYear, locale: Locale, phase: "before
     phase === "before"
       ? L(
           locale,
-          `**L'últim dia de classe abans de Nadal és el ${last}**, i les vacances comencen el ${first}. Duren fins al ${end}, tots dos inclosos, i **es torna a l'escola el ${back}**${afterReis ? ", després de Reis" : ""}.`,
+          `**L'últim dia de classe abans de Nadal és el ${last}**, i les vacances comencen el ${first}. Duren fins ${caAl(end)}, tots dos inclosos, i **es torna a l'escola el ${back}**${afterReis ? ", després de Reis" : ""}.`,
           `**El último día de clase antes de Navidad es el ${last}**, y las vacaciones empiezan el ${first}. Duran hasta el ${end}, ambos incluidos, y **se vuelve al cole el ${back}**${afterReis ? ", después de Reyes" : ""}.`,
           `**The last day of school before Christmas is ${last}**, and the holidays start on ${first}. They last until ${end}, both included, and **children go back to school on ${back}**${afterReis ? ", after Three Kings' Day" : ""}.`,
         )
       : L(
           locale,
-          `**Les escoles de Catalunya fan vacances de Nadal del ${first} al ${end}**, tots dos inclosos. L'últim dia de classe va ser el ${last}, i **es torna a l'escola el ${back}**${afterReis ? ", després de Reis" : ""}.`,
+          `**Les escoles de Catalunya fan vacances de Nadal ${caDel(first)} ${caAl(end)}**, tots dos inclosos. L'últim dia de classe va ser el ${last}, i **es torna a l'escola el ${back}**${afterReis ? ", després de Reis" : ""}.`,
           `**Los colegios de Cataluña tienen vacaciones de Navidad del ${first} al ${end}**, ambos incluidos. El último día de clase fue el ${last}, y **se vuelve al cole el ${back}**${afterReis ? ", después de Reyes" : ""}.`,
           `**Schools in Catalonia are on Christmas holidays from ${first} to ${end}**, both included. The last day of school was ${last}, and **children go back to school on ${back}**${afterReis ? ", after Three Kings' Day" : ""}.`,
         );
@@ -541,13 +541,13 @@ function christmasSectionBlocks(year: SchoolYear, locale: Locale, phase: "before
     : towns.names.length === 0
       ? L(
           locale,
-          ` Dels ${FREE_DAYS_TOWNS.length} municipis que han publicat els dies comuns per a les seves escoles (llegits fins al ${asOf}), cap no en proposa ni el ${edgeA} ni el ${edgeB}: són a [dies de lliure disposició per municipi](${hub}).`,
+          ` Dels ${FREE_DAYS_TOWNS.length} municipis que han publicat els dies comuns per a les seves escoles (llegits fins ${caAl(asOf)}), cap no en proposa ni el ${edgeA} ni el ${edgeB}: són a [dies de lliure disposició per municipi](${hub}).`,
           ` De los ${FREE_DAYS_TOWNS.length} municipios que han publicado los días comunes para sus colegios (leídos hasta el ${asOf}), ninguno propone ni el ${edgeA} ni el ${edgeB}: están en [días de libre disposición por municipio](${hub}).`,
           ` Of the ${FREE_DAYS_TOWNS.length} towns that have published shared days for their schools (read up to ${asOf}), none proposes ${edgeA} or ${edgeB}: they are on [free-choice days by town](${hub}).`,
         )
       : L(
           locale,
-          ` Dels ${FREE_DAYS_TOWNS.length} municipis que han publicat els dies comuns per a les seves escoles (llegits fins al ${asOf}), proposen el ${edgeA} o el ${edgeB} ${join(towns.names)}: són a [dies de lliure disposició per municipi](${hub}).`,
+          ` Dels ${FREE_DAYS_TOWNS.length} municipis que han publicat els dies comuns per a les seves escoles (llegits fins ${caAl(asOf)}), proposen el ${edgeA} o el ${edgeB} ${join(towns.names)}: són a [dies de lliure disposició per municipi](${hub}).`,
           ` De los ${FREE_DAYS_TOWNS.length} municipios que han publicado los días comunes para sus colegios (leídos hasta el ${asOf}), proponen el ${edgeA} o el ${edgeB} ${join(towns.names)}: están en [días de libre disposición por municipio](${hub}).`,
           ` Of the ${FREE_DAYS_TOWNS.length} towns that have published shared days for their schools (read up to ${asOf}), ${join(towns.names)} propose ${edgeA} or ${edgeB}: see [free-choice days by town](${hub}).`,
         );
@@ -701,7 +701,7 @@ function schoolDaysCallout(year: SchoolYear, locale: Locale): Block {
     title: L(locale, `Quants dies i setmanes té el curs ${year.label}?`, `¿Cuántos días y semanas tiene el curso ${year.label}?`, `How many days and weeks is the ${year.label} school year?`),
     text: L(
       locale,
-      `L'ordre recorda que la Llei d'educació demana **entre 175 i 178 dies lectius** per curs. El curs va del ${first} al ${lastDay}: **${weeks} setmanes** de calendari.${schoolDays ? ` Comptant des de les dates de l'ordre, el calendari general té **${schoolDays} dies de classe**; una escola que faci en dia lectiu els seus dos festius locals i els quatre dies de lliure disposició en té ${own}.` : ""} L'ordre no fixa el nombre de dies ni de setmanes d'un curs concret: aquests comptes són nostres.`,
+      `L'ordre recorda que la Llei d'educació demana **entre 175 i 178 dies lectius** per curs. El curs va ${caDel(first)} ${caAl(lastDay)}: **${weeks} setmanes** de calendari.${schoolDays ? ` Comptant des de les dates de l'ordre, el calendari general té **${schoolDays} dies de classe**; una escola que faci en dia lectiu els seus dos festius locals i els quatre dies de lliure disposició en té ${own}.` : ""} L'ordre no fixa el nombre de dies ni de setmanes d'un curs concret: aquests comptes són nostres.`,
       `La orden recuerda que la Ley de educación exige **entre 175 y 178 días lectivos** por curso. El curso va del ${first} al ${lastDay}: **${weeks} semanas** de calendario.${schoolDays ? ` Contando desde las fechas de la orden, el calendario general tiene **${schoolDays} días de clase**; un colegio que haga en día lectivo sus dos festivos locales y los cuatro días de libre disposición tiene ${own}.` : ""} La orden no fija el número de días ni de semanas de un curso concreto: esas cuentas son nuestras.`,
       `The order recalls that the education law requires **between 175 and 178 school days** a year. The year runs from ${first} to ${lastDay}: **${weeks} calendar weeks**.${schoolDays ? ` Counting from the order's dates, the general calendar has **${schoolDays} school days**; a school whose two local holidays and four free-choice days all fall on school days has ${own}.` : ""} The order does not fix the number of days or weeks of a given year: these counts are ours.`,
     ),
@@ -753,7 +753,7 @@ function daysOff(year: SchoolYear, locale: Locale): Block[] {
   const reisLine = reisPage
     ? L(
         locale,
-        `La Cavalcada de Reis, el vespre del ${day(reisEve, locale)}, cau dins de les vacances de Nadal: l'horari i el recorregut de la de Barcelona i de les d'altres ciutats són a [la Cavalcada de Reis ${reisYear}](${reisPage}).`,
+        `La Cavalcada de Reis, el vespre ${caDel(day(reisEve, locale))}, cau dins de les vacances de Nadal: l'horari i el recorregut de la de Barcelona i de les d'altres ciutats són a [la Cavalcada de Reis ${reisYear}](${reisPage}).`,
         `La Cabalgata de Reyes, la tarde del ${day(reisEve, locale)}, cae dentro de las vacaciones de Navidad: el horario y el recorrido de la de Barcelona y de las de otras ciudades están en [la Cabalgata de Reyes ${reisYear}](${reisPage}).`,
         `The Three Kings parade, on the evening of ${day(reisEve, locale)}, falls inside the Christmas holidays: times and routes in Barcelona and other towns are in [the ${reisYear} Three Kings parade](${reisPage}).`,
       )
@@ -762,7 +762,7 @@ function daysOff(year: SchoolYear, locale: Locale): Block[] {
   const p: string[] = [];
   if (locale === "ca") {
     p.push(`Després de Nadal es torna a classe el ${afterChristmas}, i després de Setmana Santa, el ${afterEaster}.${complete ? "" : " El calendari de festius de l'any vinent encara no s'ha publicat; quan surti, s'hi sumaran els seus dies."}`);
-    if (aran) p.push(`A l'Aran, la festa del ${day(aran.replaces, locale)} queda substituïda per la ${aran.name.ca}, el **${day(aran.date, locale)}**, que és dia lectiu a la resta de Catalunya.`);
+    if (aran) p.push(`A l'Aran, la festa ${caDel(day(aran.replaces, locale))} queda substituïda per la ${aran.name.ca}, el **${day(aran.date, locale)}**, que és dia lectiu a la resta de Catalunya.`);
     p.push("Cal sumar-hi els dos festius locals de cada municipi, que són a [festius locals per municipi](/ca/festius/), i els quatre dies de lliure disposició que tria cada centre.");
   } else if (locale === "es") {
     p.push(`Después de Navidad se vuelve a clase el ${afterChristmas}, y después de Semana Santa, el ${afterEaster}.${complete ? "" : " El calendario de festivos del año que viene aún no se ha publicado; cuando salga, se sumarán sus días."}`);
@@ -1037,7 +1037,7 @@ function bridgeParagraphs(year: SchoolYear, locale: Locale): string[] {
     const d = (iso: string) => weekdayDay(iso, locale);
     return L(
       locale,
-      `**El pont del ${d(b.holiday)}.** El ${d(b.day)} és dia lectiu al calendari general: només el ${d(b.holiday)} (${b.name.ca}) és festiu a tot Catalunya. Cada escola el pot fer festiu amb un dels seus quatre dies de lliure disposició${cemb ? ", i a Barcelona el Consell d'Educació Municipal el proposa a tots els centres" : ""}; si el fa, són quatre dies sense classe.${link ? ` Tot el pont, a [pont de desembre](${link}).` : ""}`,
+      `**El pont ${caDel(d(b.holiday))}.** El ${d(b.day)} és dia lectiu al calendari general: només el ${d(b.holiday)} (${b.name.ca}) és festiu a tot Catalunya. Cada escola el pot fer festiu amb un dels seus quatre dies de lliure disposició${cemb ? ", i a Barcelona el Consell d'Educació Municipal el proposa a tots els centres" : ""}; si el fa, són quatre dies sense classe.${link ? ` Tot el pont, a [pont de desembre](${link}).` : ""}`,
       `**El puente del ${d(b.holiday)}.** El ${d(b.day)} es día lectivo en el calendario general: solo el ${d(b.holiday)} (${b.name.es}) es festivo en toda Cataluña. Cada colegio puede hacerlo festivo con uno de sus cuatro días de libre disposición${cemb ? ", y en Barcelona el Consell d'Educació Municipal lo propone a todos los centros" : ""}; si lo hace, son cuatro días sin clase.${link ? ` Todo el puente, en [puente de diciembre](${link}).` : ""}`,
       `**The ${d(b.holiday)} long weekend.** ${d(b.day)} is a school day in the general calendar: only ${d(b.holiday)} (${b.name.en}) is a holiday across Catalonia. Each school can take it as one of its four free-choice days${cemb ? ", and Barcelona's municipal education council recommends it to every school" : ""}; if it does, that makes four days without school.${link ? ` The whole long weekend: [December long weekend](${link}).` : ""}`,
     );
@@ -1122,10 +1122,10 @@ function faq(year: SchoolYear, locale: Locale): Block {
 
   const items: Record<Locale, { question: string; answer: string }[]> = {
     ca: [
-      { question: `Quan comencen les vacances de Nadal ${cy} a les escoles?`, answer: `El ${d(c0)}. Duren fins al ${d(c1)}, inclòs, i es torna a classe el ${d(addDays(c1, 1))}.` },
+      { question: `Quan comencen les vacances de Nadal ${cy} a les escoles?`, answer: `El ${d(c0)}. Duren fins ${caAl(d(c1))}, inclòs, i es torna a classe el ${d(addDays(c1, 1))}.` },
       { question: "Quin és l'últim dia de classe abans de Nadal?", answer: `El ${d(lastBeforeXmas)}, segons el calendari general de Catalunya. Les vacances comencen l'endemà, el ${d(c0)}. Un dia de lliure disposició o una festa local de la teva escola el poden avançar.` },
       { question: `Quan es torna a l'escola després de Reis ${by}?`, answer: `El ${d(xmasBack)}. Les vacances de Nadal acaben el ${d(c1)}, inclòs.` },
-      { question: "L'FP, el batxillerat i les escoles d'idiomes tenen les mateixes vacances de Nadal?", answer: `Sí: l'Ordre EDF/66/2026 dona les mateixes dates, del ${d(c0)} al ${d(c1)}, a l'ESO, el batxillerat, l'FP, les escoles oficials d'idiomes, la formació d'adults i els ensenyaments artístics i esportius, i al primer cicle d'infantil de les llars d'infants de la Generalitat. Les escoles bressol municipals i privades no surten a l'ordre: pregunta-ho a la teva.` },
+      { question: "L'FP, el batxillerat i les escoles d'idiomes tenen les mateixes vacances de Nadal?", answer: `Sí: l'Ordre EDF/66/2026 dona les mateixes dates, ${caDel(d(c0))} ${caAl(d(c1))}, a l'ESO, el batxillerat, l'FP, les escoles oficials d'idiomes, la formació d'adults i els ensenyaments artístics i esportius, i al primer cicle d'infantil de les llars d'infants de la Generalitat. Les escoles bressol municipals i privades no surten a l'ordre: pregunta-ho a la teva.` },
       { question: "Una escola pot posar un dia de lliure disposició per Nadal?", answer: "Dins les vacances de Nadal, no: l'ordre ho prohibeix. Fora d'aquests dies, cada escola tria els seus quatre dies, repartits entre els tres trimestres: mira el calendari del teu centre." },
       ...(bridge ? [{ question: `Hi ha escola el ${weekdayDay(bridge.day, locale)}?`, answer: `Al calendari general, sí: és dia lectiu, i només el ${weekdayDay(bridge.holiday, locale)} és festiu a tot Catalunya. Però cada escola el pot fer festiu amb un dels seus quatre dies de lliure disposició${cemb.some((c) => c.date === bridge.day) ? ", i a Barcelona el Consell d'Educació Municipal el proposa a tots els centres" : ""}. Pregunta-ho a la teva escola.${bridgeGuide(bridge.day, locale)}` }] : []),
       { question: `Quins són els dies de lliure disposició del curs ${year.label}?`, answer: `Els tria cada escola: quatre per curs, repartits entre els tres trimestres i mai el primer o l'últim dia ni durant les vacances. El consell escolar municipal en proposa uns de comuns${cemb.length ? `; a Barcelona, el CEMB proposa ${cembList}` : ""}.` },
@@ -1136,7 +1136,7 @@ function faq(year: SchoolYear, locale: Locale): Block {
       { question: `Quan acaba el curs ${year.label}?`, answer: `El ${d(year.end)} a infantil, primària i ESO. Primer de batxillerat acaba el ${d(year.endBatxillerat1)}.` },
       ...(next ? [{ question: `Quan comença el curs ${next.label}?`, answer: `El ${d(next.start)} a infantil, primària, ESO i batxillerat (o el dia feiner següent, si és festiu); l'FP, com a més tard el ${d(next.startFP)}.` }] : []),
       { question: "Quants dies lectius té el curs escolar?", answer: `Entre 175 i 178, com fixa la Llei d'educació de Catalunya (article 54.1 de la Llei 12/2009).${schoolDays ? ` El curs ${year.label} té ${schoolDays} dies de classe al calendari general; una escola que faci els dos festius locals i els quatre de lliure disposició en dia lectiu en té ${schoolDays - 6}.` : " El nombre exacte de cada escola depèn dels festius locals i dels seus dies de lliure disposició."}` },
-      { question: "Quantes setmanes té un curs escolar?", answer: `Del ${d(year.start)} al ${d(year.end)} hi ha ${weeks} setmanes.${schoolDays ? ` Sense les vacances de Nadal i Setmana Santa ni els festius, queden ${schoolDays} dies de classe, unes ${Math.round(schoolDays / 5)} setmanes de cinc dies, i unes ${Math.round((schoolDays - 6) / 5)} quan l'escola hi descompta els seus sis dies propis.` : ""}` },
+      { question: "Quantes setmanes té un curs escolar?", answer: `${capitalize(caDel(d(year.start)))} ${caAl(d(year.end))} hi ha ${weeks} setmanes.${schoolDays ? ` Sense les vacances de Nadal i Setmana Santa ni els festius, queden ${schoolDays} dies de classe, unes ${Math.round(schoolDays / 5)} setmanes de cinc dies, i unes ${Math.round((schoolDays - 6) / 5)} quan l'escola hi descompta els seus sis dies propis.` : ""}` },
       { question: "L'últim dia abans de Nadal hi ha jornada intensiva?", answer: `Pot ser: l'Ordre EDF/66/2026 permet que cada escola faci jornada continuada l'últim dia de classe abans de Nadal, que aquest curs és el ${d(lastBeforeXmas)}, compensant-ne les hores. Ho decideix i ho comunica cada escola: pregunta-ho a la teva.` },
       { question: "Avui o demà hi ha escola a Catalunya?", answer: `El quadre del principi diu cada dia si avui i demà hi ha classe segons el calendari oficial. Per als festius, inclosos els locals de cada municipi, mira [és festiu avui](${today}).` },
     ],

@@ -7,6 +7,7 @@ import { LETRAS_LOCALES, bareDay, elDay, letrasEditions, rate3, weekdayDay, type
 import { TERMS, latestByTerm, type AuctionResult, type Term } from "./results";
 import { RULES_AS_OF } from "./rules";
 
+import { caAl, caDel } from "@/lib/programmatic/holidays/format";
 /**
  * The words of the Letras page that depend on the latest results and the
  * calendar: title, description, the answer-first lead and the freshness
@@ -61,7 +62,7 @@ function termLine(r: AuctionResult, locale: LetrasLocale): string {
   const day = bareDay(r.auction, locale).replace(/ (de )?\d{4}$/, "");
   return L(locale, {
     es: `${rate3(r.avgRate, "es")} a ${r.term} meses (subasta del ${day})`,
-    ca: `${rate3(r.avgRate, "ca")} a ${r.term} mesos (subhasta del ${day})`,
+    ca: `${rate3(r.avgRate, "ca")} a ${r.term} mesos (subhasta ${caDel(day)})`,
     en: `${rate3(r.avgRate, "en")} for ${r.term} months (auction of ${day})`,
   });
 }
@@ -101,7 +102,7 @@ export function leadText(locale: LetrasLocale, input: PageInput): string {
     const then = open
       ? L(locale, {
           es: ` La siguiente con plazo abierto es la del ${weekdayDay(open.auction, "es")} (${terms(open, "es")}), con peticiones hasta el ${weekdayDay(open.requestsBy, "es")} a las 14:00.`,
-          ca: ` La següent amb termini obert és la del ${weekdayDay(open.auction, "ca")} (${terms(open, "ca")}), amb peticions fins al ${weekdayDay(open.requestsBy, "ca")} a les 14.00.`,
+          ca: ` La següent amb termini obert és la ${caDel(weekdayDay(open.auction, "ca"))} (${terms(open, "ca")}), amb peticions fins ${caAl(weekdayDay(open.requestsBy, "ca"))} a les 14.00.`,
           en: ` The next one still open is on ${weekdayDay(open.auction, "en")} (${terms(open, "en")}), with requests due by ${weekdayDay(open.requestsBy, "en")} at 14:00.`,
         })
       : "";
@@ -113,7 +114,7 @@ export function leadText(locale: LetrasLocale, input: PageInput): string {
   }
   return `${first} ${L(locale, {
     es: `La próxima subasta es el ${on} (${terms(next, "es")}); si compras en el Banco de España, la petición se presenta hasta el ${by} a las 14:00.`,
-    ca: `La propera subhasta és el ${on} (${terms(next, "ca")}); si compres al Banc d'Espanya, la petició es presenta fins al ${by} a les 14.00.`,
+    ca: `La propera subhasta és el ${on} (${terms(next, "ca")}); si compres al Banc d'Espanya, la petició es presenta fins ${caAl(by)} a les 14.00.`,
     en: `The next auction is on ${on} (${terms(next, "en")}); buying through the Banco de España, the request is due by ${by} at 14:00.`,
   })}`;
 }

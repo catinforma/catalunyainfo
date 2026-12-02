@@ -33,6 +33,7 @@ import {
   type B2Source,
 } from "./shared";
 
+import { caDel } from "@/lib/programmatic/holidays/format";
 /**
  * New Year's Eve in Barcelona 2026-27 (Cap d'Any).
  *
@@ -353,7 +354,7 @@ function moreFaq(locale: Locale, facts: Announcements): { question: string; answ
     {
       question: L({ ca: "Funcionen Rodalies i FGC la nit de Cap d'Any?", es: "¿Funcionan Rodalies y FGC en Nochevieja?", en: "Do Rodalies and FGC trains run on New Year's Eve?" }),
       answer: L({
-        ca: `${fgcNye ? `FGC, sí: el 2026-27 ${fgcNye.ca} (nota del ${dateYear(fgc!.published ?? fgc!.read, "ca")}).` : "FGC, el 2025, va circular tota la nit, com cada any, a la zona urbana de Barcelona i fins a Sabadell i Terrassa; el 2026-27, per confirmar."} ${rodNye ? `Rodalies, el 2026-27: ${rodNye.ca}.` : `Rodalies no ha anunciat cap servei especial per a aquesta nit (${CHECKED_NYE.ca}), i el 2025 tampoc.`} El metro no tanca en tota la nit.`,
+        ca: `${fgcNye ? `FGC, sí: el 2026-27 ${fgcNye.ca} (nota ${caDel(dateYear(fgc!.published ?? fgc!.read, "ca"))}).` : "FGC, el 2025, va circular tota la nit, com cada any, a la zona urbana de Barcelona i fins a Sabadell i Terrassa; el 2026-27, per confirmar."} ${rodNye ? `Rodalies, el 2026-27: ${rodNye.ca}.` : `Rodalies no ha anunciat cap servei especial per a aquesta nit (${CHECKED_NYE.ca}), i el 2025 tampoc.`} El metro no tanca en tota la nit.`,
         es: `${fgcNye ? `FGC, sí: en 2026-27 ${fgcNye.es} (nota del ${dateYear(fgc!.published ?? fgc!.read, "es")}).` : "FGC, en 2025, circuló toda la noche, como cada año, en la zona urbana de Barcelona y hasta Sabadell y Terrassa; en 2026-27, por confirmar."} ${rodNye ? `Rodalies, en 2026-27: ${rodNye.es}.` : `Rodalies no ha anunciado ningún servicio especial para esa noche (${CHECKED_NYE.es}), y en 2025 tampoco.`} El metro no cierra en toda la noche.`,
         en: `${fgcNye ? `FGC does: for 2026-27, ${fgcNye.en} (note of ${dateYear(fgc!.published ?? fgc!.read, "en")}).` : "FGC ran all night in 2025, as every year, in Barcelona and out to Sabadell and Terrassa; 2026-27 to be confirmed."} ${rodNye ? `Rodalies, for 2026-27: ${rodNye.en}.` : `Rodalies has announced no special service for that night (${CHECKED_NYE.en}), and it announced none in 2025 either.`} The metro runs all night.`,
       }),
