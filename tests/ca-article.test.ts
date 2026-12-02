@@ -33,7 +33,9 @@ test("caEl: l'1 and l'11, el for everything else", () => {
 });
 
 test("Sabadell's fair, read on 1 December: \"llegit l'1 de desembre\" (es keeps \"el 1\")", () => {
-  const fair = FAIRS.find((f) => f.id === "org:sabadell-fira-de-santa-llucia")!;
+  // 2 Dec 2026: Sabadell was read again (readOn 2 Dec); the elision is still tested on a 1 December read date.
+  const read = FAIRS.find((f) => f.id === "org:sabadell-fira-de-santa-llucia")!;
+  const fair = { ...read, checked: { ...read.checked!, readOn: "2026-12-01" } };
   const ctx = { calendarReadOn: "2026-11-20" } as Parameters<typeof factSource>[1];
   assert.match(factSource(fair, ctx, "ca"), /llegit l'1 de desembre de 2026$/);
   assert.match(factSource(fair, ctx, "es"), /leído el 1 de diciembre de 2026$/);

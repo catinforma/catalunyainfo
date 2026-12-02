@@ -127,6 +127,28 @@ import { caEl } from "@/lib/programmatic/holidays/format";
  * lights), with the same alt text and caption.
  */
 
+/*
+ * 2 Dec 2026 (worker 28C, early re-read before MARATO_REREAD_BY; body only, titles locked to 27 Dec):
+ * read with curl and a browser User-Agent, all HTTP 200.
+ *  - Programme news of 10 Nov: same times, venues, phone, match and InfoK quotes (PROGRAMME unchanged).
+ *  - Donation page: same three channels and now also "Només el dia de La Marató: 900 21 50 50 Per telèfon";
+ *    certificate form "abans del 31 de desembre".
+ *  - Disc page: "Sortirà a la venda un únic dia, el diumenge 29 de novembre, en format CD per 12 euros" (that
+ *    day is past, so the page now says it in the past tense) and "també es podrà adquirir en format físic i en
+ *    una edició especial en format USB a la botiga de 3Cat i en digital a Apple Music"; the hub: "Compra el disc
+ *    a Apple Music i a la botiga de 3Cat".
+ *  - Audience page: "PLACES COMPLETES! Moltes gràcies!".
+ *  - marato.voluntariat.org: home "Tancat el període de preinscripcions." and no direct-registration page or
+ *    link; the pre-registration page still has the waiting list "activa fins el 8 de desembre" and the direct
+ *    registration "a mitjans de novembre" only "en el cas que quedin places vacants": none was open on 2 Dec,
+ *    so the page says so instead of promising it. Draw cut-offs unchanged (654, 65, 173, 176).
+ *  - New: 3Cat news of 25 Nov 2026 (CLUBS_NEWS): "El Barça, l'Espanyol, el Girona, el Badalona Women, el
+ *    Sabadell i l'Andorra de futbol lluiran el logotip de La Marató durant vuit partits al mes de desembre".
+ *  - The 2026 hub still "des del 1992 ha recaptat 271,9 milions d'euros i ha finançat 1.084 projectes".
+ * MARATO_REREAD_BY stays 14 Dec: the next change is the programme itself (13 Dec).
+ */
+const CLUBS_NEWS = "https://www.3cat.cat/3catinfo/els-sis-clubs-de-futbol-catala-de-1a-i-2a-amb-la-marato/noticia/3441972/";
+
 export const MARATO_VERIFIED = "2026-10-26";
 
 /**
@@ -141,8 +163,8 @@ export const MARATO_VERIFIED = "2026-10-26";
  * "PREINSCRIPCIONS OBERTES!" with the 20 Oct-10 Nov window; the registration
  * site, which runs the process, is followed.
  */
-export const VOLUNTEER_CHECKED = "2026-11-13";
-const VOLUNTEER_CHECKED_TEXT = { ca: "el 13 de novembre de 2026", es: "el 13 de noviembre de 2026", en: "on 13 November 2026" } as const;
+export const VOLUNTEER_CHECKED = "2026-12-02";
+const VOLUNTEER_CHECKED_TEXT = { ca: "el 2 de desembre de 2026", es: "el 2 de diciembre de 2026", en: "on 2 December 2026" } as const;
 
 /**
  * The 2026 programme, from 3Cat's news of 10 Nov 2026 ("La 35a edició de La
@@ -166,8 +188,8 @@ const VOLUNTEER_CHECKED_TEXT = { ca: "el 13 de novembre de 2026", es: "el 13 de 
  * form "abans del 31 de desembre") and so was the volunteering site (no
  * change since 11 Nov: closed, waiting list to 8 Dec, no direct sign-up yet).
  */
-export const PROGRAMME_CHECKED = "2026-11-13";
-const PROGRAMME_CHECKED_TEXT = { ca: "13 de novembre de 2026", es: "13 de noviembre de 2026", en: "13 November 2026" } as const;
+export const PROGRAMME_CHECKED = "2026-12-02";
+const PROGRAMME_CHECKED_TEXT = { ca: "2 de desembre de 2026", es: "2 de diciembre de 2026", en: "2 December 2026" } as const;
 export const PROGRAMME = {
   /** TV3, 24-hour clock, Catalan style ("9.30"); the es/en copy writes "9:30". */
   tv: [
@@ -282,6 +304,7 @@ const SOURCES: B2Source[] = [
   { name: "La 35a edició de La Marató donarà veu a les persones que conviuen amb malalties neurodegeneratives i neuromusculars (10/11/2026)", url: PROGRAMME.news, publisher: "3Cat" },
   { name: "La Marató 2026: públic", url: PROGRAMME.audience, publisher: "Fundació La Marató de 3Cat" },
   { name: "El disc de La Marató 2026", url: PROGRAMME.disc, publisher: "Fundació La Marató de 3Cat" },
+  { name: "Els sis clubs de futbol català de 1a i 2a, amb La Marató (25/11/2026)", url: CLUBS_NEWS, publisher: "3Cat" },
   { name: "14.425.548 euros, recaptació final de La Marató del 2025 pel càncer", url: LAST_FINAL, publisher: "3Cat" },
   { name: "La Marató 2025 recapta més de 9,7 milions d'euros per a la recerca sobre el càncer", url: LAST_NIGHT, publisher: "3Cat" },
   { name: "Ley 49/2002, de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo (artículo 19)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039", publisher: "BOE" },
@@ -368,7 +391,7 @@ export function buildMaratoBody(locale: Locale): Block[] {
         { label: "Marcador del 2025 (càncer)", value: `${TOTAL_LAST.ca} euros, xifra final que 3Cat va publicar el 20 de maig de 2026; la de la nit va ser de 9,7 milions` },
         { label: "Edició", value: `${MARATO.edition}a` },
         { label: "Voluntaris", value: "Preinscripció tancada el 10 de novembre; el sorteig ja s'ha fet i s'assignen les places. Llista d'espera fins al 8 de desembre" },
-        { label: "Disc de La Marató", value: `A la venda el ${dayDate(PROGRAMME.discDate, "ca", false)} amb els diaris, en CD per ${PROGRAMME.discPrice} €` },
+        { label: "Disc de La Marató", value: `Va sortir amb els diaris el ${dayDate(PROGRAMME.discDate, "ca", false)} (CD, ${PROGRAMME.discPrice} €); ara, a la botiga de 3Cat (CD i USB) i a Apple Music` },
       ]),
       callout(
         "info",
@@ -391,7 +414,7 @@ export function buildMaratoBody(locale: Locale): Block[] {
         "**Per transferència bancària** al compte de la Fundació. Copia el número de la pàgina oficial, no d'un missatge ni d'una xarxa social.",
       ),
       ...paras(
-        `**Per telèfon, el diumenge 13 de desembre:** al **${PROGRAMME.phone}**, segons ${link(PROGRAMME.news, "3Cat")}. Les trucades les atenen persones voluntàries des de les seus telefòniques de la Fira de Barcelona, el Palau de Congressos de Girona, el Port de Tarragona i la Universitat de Lleida.`,
+        `**Per telèfon, el diumenge 13 de desembre:** al **${PROGRAMME.phone}**, segons ${link(PROGRAMME.news, "3Cat")}; la pàgina de donatius també el dona, «només el dia de La Marató». Les trucades les atenen persones voluntàries des de les seus telefòniques de la Fira de Barcelona, el Palau de Congressos de Girona, el Port de Tarragona i la Universitat de Lleida.`,
         "**Desgravació.** La Fundació La Marató de 3Cat és una entitat acollida a la Llei 49/2002. L'article 19 d'aquesta llei permet als contribuents de l'IRPF deduir el 80% dels primers 250 € donats i el 40% de la resta (el 45% si els dos exercicis anteriors es va donar a la Fundació un import igual o superior), amb el límit del 10% de la base liquidable. Per rebre el certificat, la Fundació demana omplir el formulari de la pàgina de donatius abans del 31 de desembre.",
       ),
       ...h2(
@@ -418,18 +441,19 @@ export function buildMaratoBody(locale: Locale): Block[] {
         "Què hi haurà al programa?",
         "Segons 3Cat, la jornada donarà veu a més de 40 testimonis de persones afectades i posarà el focus en les persones cuidadores. Hi haurà divulgació científica amb especialistes i connexions amb les activitats solidàries de tot el territori, amb Helena Garcia Melero, Toni Cruanyes, Marc Ribas i Elisenda Carod fent de reporters, actuacions de The Txandals i una «travessa» especial de Raquel Sans i Miki Núñez.",
         "**El partit de futbol de La Marató** es jugarà a l'estadi Nou Sardenya i es podrà seguir per Esport3, amb connexions dels personatges del «Crackòvia».",
+        `**Als camps:** el Barça, l'Espanyol, el Girona, el Badalona Women, el Sabadell i l'Andorra porten el logotip de La Marató a la samarreta en vuit partits del mes de desembre, segons ${link(CLUBS_NEWS, "3Cat")} (25 de novembre de 2026).`,
         `**Abans del dia:** el ${dayDate(PROGRAMME.infoKDate, "ca", false)}, l'«InfoK» emetrà un especial sobre aquestes malalties; la sèrie «Com si fos ahir» inclourà una trama sobre l'Alzheimer, i Catalunya Ràdio hi dedicarà continguts tota la setmana.`,
         `**Anar-hi com a públic:** la tarda del 13 de desembre, La Marató convidava el públic al Parc Audiovisual de Catalunya, però les places ja són completes, segons la ${link(PROGRAMME.audience, "pàgina de públic")} (consultada ${caEl(PROGRAMME_CHECKED_TEXT.ca)}).`,
       ),
       ...h2(
         "Voluntariat a La Marató 2026",
-        `**Voluntariat.** La preinscripció per atendre trucades a les seus telefòniques del 13 de desembre es va tancar el 10 de novembre de 2026, i el sorteig ja s'ha fet: les places s'assignen a partir del número ${VOLUNTEER_CUTOFF.barcelona} a Barcelona, el ${VOLUNTEER_CUTOFF.girona} a Girona, el ${VOLUNTEER_CUTOFF.lleida} a Lleida i el ${VOLUNTEER_CUTOFF.tarragona} a Tarragona, per ordre i segons les preferències de cada persona preinscrita. Qui rep una plaça ho sap per correu electrònic, l'ha d'acceptar en 72 hores i ha de fer una formació en línia; qui no en té queda en una llista d'espera, activa fins al 8 de desembre. Només si queden places vacants s'obrirà, a mitjans de novembre, una inscripció directa: primer per a la llista d'espera i, si encara en sobren, per a tothom. Tot el procés és a ${link(MARATO.volunteer, "marato.voluntariat.org")} (consultat ${VOLUNTEER_CHECKED_TEXT.ca}). El voluntariat el coordina la Direcció General d'Acció Comunitària i Innovació Social, del Departament de Drets Socials i Inclusió.`,
+        `**Voluntariat.** La preinscripció per atendre trucades a les seus telefòniques del 13 de desembre es va tancar el 10 de novembre de 2026, i el sorteig ja s'ha fet: les places s'assignen a partir del número ${VOLUNTEER_CUTOFF.barcelona} a Barcelona, el ${VOLUNTEER_CUTOFF.girona} a Girona, el ${VOLUNTEER_CUTOFF.lleida} a Lleida i el ${VOLUNTEER_CUTOFF.tarragona} a Tarragona, per ordre i segons les preferències de cada persona preinscrita. Qui rep una plaça ho sap per correu electrònic, l'ha d'acceptar en 72 hores i ha de fer una formació en línia; qui no en té queda en una llista d'espera, activa fins al 8 de desembre. La inscripció directa que la web preveia a mitjans de novembre, només si quedaven places vacants (primer per a la llista d'espera i després per a tothom), no s'havia obert el 2 de desembre: la portada encara deia «Tancat el període de preinscripcions». Tot el procés és a ${link(MARATO.volunteer, "marato.voluntariat.org")} (consultat ${VOLUNTEER_CHECKED_TEXT.ca}). El voluntariat el coordina la Direcció General d'Acció Comunitària i Innovació Social, del Departament de Drets Socials i Inclusió.`,
         // 4 Nov 2026: one sentence on the Gran Recapte (13-14 Nov), read from gran-recapte.ts.
         granRecapteMention("ca", "marato"),
       ),
       ...h2(
         "El disc de La Marató 2026",
-        `És la 22a edició del disc, i la dirigeix per primera vegada Marc Mateu: onze cançons i un poema d'artistes catalans de diverses generacions. Surt a la venda **un sol dia, el ${dayDate(PROGRAMME.discDate, "ca", false)}**, en CD per ${PROGRAMME.discPrice} € amb aquests diaris i revistes: ${DISC_PAPERS.ca}. També es podrà comprar a la botiga de 3Cat, en CD i en una edició especial en USB, i en digital a Apple Music, segons la ${link(PROGRAMME.disc, "pàgina del disc")} (consultada ${caEl(PROGRAMME_CHECKED_TEXT.ca)}).`,
+        `És la 22a edició del disc, i la dirigeix per primera vegada Marc Mateu: onze cançons i un poema d'artistes catalans de diverses generacions. Va sortir a la venda amb els diaris **un sol dia, el ${dayDate(PROGRAMME.discDate, "ca", false)}**, en CD per ${PROGRAMME.discPrice} €, amb aquests diaris i revistes: ${DISC_PAPERS.ca}. Ara es pot comprar a la botiga de 3Cat, en CD i en una edició especial en USB, i en digital a Apple Music, segons la ${link(PROGRAMME.disc, "pàgina del disc")} (consultada ${caEl(PROGRAMME_CHECKED_TEXT.ca)}).`,
       ),
       list(...DISC_TRACKS.ca),
       ...h2(
@@ -457,8 +481,8 @@ export function buildMaratoBody(locale: Locale): Block[] {
         { question: "Qui presenta La Marató 2026?", answer: "Raquel Sans i Miki Núñez a TV3, i Roger Escapa a Catalunya Ràdio." },
         { question: "Com puc fer un donatiu a La Marató?", answer: `A la pàgina oficial de donatius de 3Cat: per internet, per Bizum amb el codi ${MARATO.bizum} (a «Donacions») o per transferència al compte que hi publica la Fundació.` },
         { question: "Quin és el telèfon de La Marató 2026?", answer: `El ${PROGRAMME.phone}, actiu el diumenge 13 de desembre, segons 3Cat. Les trucades s'atenen des de les seus de Barcelona, Girona, Tarragona i Lleida. La resta de l'any es pot donar per internet, per Bizum (${MARATO.bizum}) o per transferència.` },
-        { question: "Quan surt el disc de La Marató 2026?", answer: `El ${dayDate(PROGRAMME.discDate, "ca", false)}, només aquell dia amb els diaris, en CD per ${PROGRAMME.discPrice} €. També es ven a la botiga de 3Cat (CD i USB) i és a Apple Music.` },
-        { question: "Com puc ser voluntari de La Marató 2026?", answer: "La preinscripció es va tancar el 10 de novembre de 2026 i el sorteig de places ja s'ha fet. Només si queden places vacants s'obrirà, a mitjans de novembre, una inscripció directa a marato.voluntariat.org, primer per a la llista d'espera i després per a tothom. També pots col·laborar amb un donatiu o amb una activitat popular." },
+        { question: "Quan surt el disc de La Marató 2026?", answer: `Va sortir el ${dayDate(PROGRAMME.discDate, "ca", false)}, només aquell dia amb els diaris, en CD per ${PROGRAMME.discPrice} €. Ara es ven a la botiga de 3Cat (CD i USB) i és a Apple Music.` },
+        { question: "Com puc ser voluntari de La Marató 2026?", answer: "La preinscripció es va tancar el 10 de novembre de 2026 i el sorteig de places ja s'ha fet. El 2 de desembre no hi havia cap inscripció directa oberta a marato.voluntariat.org, i la llista d'espera és activa fins al 8 de desembre. També pots col·laborar amb un donatiu o amb una activitat popular." },
         { question: "Els donatius a La Marató desgraven?", answer: "Sí, per als contribuents de l'IRPF: la Llei 49/2002 permet deduir el 80% dels primers 250 € i el 40% de la resta (el 45% per a qui hi va donar el mateix o més els dos anys anteriors). El certificat s'ha de demanar a la Fundació abans del 31 de desembre." },
         { question: "Quant va recaptar La Marató del 2025, la del càncer?", answer: `${TOTAL_LAST.ca} euros, segons la xifra final que 3Cat va publicar el 20 de maig de 2026: 9,7 milions la nit del programa i prop de 4,7 milions més de donatius fins al 31 de març.` },
         { question: "Quan se sap el marcador final de La Marató 2026?", answer: "El 13 de desembre hi ha un marcador provisional durant el programa. El definitiu depèn de quan acabi el període de donatius: l'edició anterior el va tancar el 31 de març i 3Cat en va publicar la xifra final el 20 de maig. Per al 2026 no hem trobat publicada la data de tancament." },
@@ -487,7 +511,7 @@ export function buildMaratoBody(locale: Locale): Block[] {
         { label: "Marcador de 2025 (cáncer)", value: `${TOTAL_LAST.es} euros, cifra final que 3Cat publicó el 20 de mayo de 2026; la de la noche fue de 9,7 millones` },
         { label: "Edición", value: `${MARATO.edition}ª` },
         { label: "Voluntarios", value: "Preinscripción cerrada el 10 de noviembre; el sorteo ya se ha hecho y se asignan las plazas. Lista de espera hasta el 8 de diciembre" },
-        { label: "Disco de La Marató", value: `A la venta el ${dayDate(PROGRAMME.discDate, "es", false)} con los periódicos, en CD por ${PROGRAMME.discPrice} €` },
+        { label: "Disco de La Marató", value: `Salió con los periódicos el ${dayDate(PROGRAMME.discDate, "es", false)} (CD, ${PROGRAMME.discPrice} €); ahora, en la tienda de 3Cat (CD y USB) y en Apple Music` },
       ]),
       callout(
         "info",
@@ -510,7 +534,7 @@ export function buildMaratoBody(locale: Locale): Block[] {
         "**Por transferencia bancaria** a la cuenta de la Fundació. Copia el número de la página oficial, no de un mensaje ni de una red social.",
       ),
       ...paras(
-        `**Por teléfono, el domingo 13 de diciembre:** en el **${PROGRAMME.phone}**, según ${link(PROGRAMME.news, "3Cat")}. Las llamadas las atienden personas voluntarias desde los centros telefónicos de la Fira de Barcelona, el Palau de Congressos de Girona, el Port de Tarragona y la Universitat de Lleida.`,
+        `**Por teléfono, el domingo 13 de diciembre:** en el **${PROGRAMME.phone}**, según ${link(PROGRAMME.news, "3Cat")}; la página de donativos también lo da, solo para el día de La Marató. Las llamadas las atienden personas voluntarias desde los centros telefónicos de la Fira de Barcelona, el Palau de Congressos de Girona, el Port de Tarragona y la Universitat de Lleida.`,
         "**Desgravación.** La Fundació La Marató de 3Cat es una entidad acogida a la Ley 49/2002. El artículo 19 de esa ley permite a los contribuyentes del IRPF deducir el 80% de los primeros 250 € donados y el 40% del resto (el 45% si en los dos ejercicios anteriores se donó a la Fundació un importe igual o superior), con el límite del 10% de la base liquidable. Para recibir el certificado, la Fundació pide rellenar el formulario de la página de donativos antes del 31 de diciembre.",
       ),
       ...h2(
@@ -537,17 +561,18 @@ export function buildMaratoBody(locale: Locale): Block[] {
         "¿Qué habrá en el programa?",
         "Según 3Cat, la jornada dará voz a más de 40 testimonios de personas afectadas y pondrá el foco en las personas cuidadoras. Habrá divulgación científica con especialistas y conexiones con las actividades solidarias de todo el territorio, con Helena Garcia Melero, Toni Cruanyes, Marc Ribas y Elisenda Carod como reporteros, actuaciones de The Txandals y una «travessa» especial de Raquel Sans y Miki Núñez.",
         "**El partido de fútbol de La Marató** se jugará en el estadio Nou Sardenya y se podrá seguir por Esport3, con conexiones de los personajes de «Crackòvia».",
+        `**En los estadios:** el Barça, el Espanyol, el Girona, el Badalona Women, el Sabadell y el Andorra llevan el logotipo de La Marató en la camiseta en ocho partidos del mes de diciembre, según ${link(CLUBS_NEWS, "3Cat")} (25 de noviembre de 2026).`,
         `**Antes del día:** el ${dayDate(PROGRAMME.infoKDate, "es", false)}, el «InfoK» emitirá un especial sobre estas enfermedades; la serie «Com si fos ahir» incluirá una trama sobre el alzhéimer, y Catalunya Ràdio les dedicará contenidos toda la semana.`,
         `**Ir como público:** la tarde del 13 de diciembre, La Marató invitaba al público al Parc Audiovisual de Catalunya, pero las plazas ya están completas, según la ${link(PROGRAMME.audience, "página de público")} (consultada el ${PROGRAMME_CHECKED_TEXT.es}).`,
       ),
       ...h2(
         "Voluntariado en La Marató 2026",
-        `**Voluntariado.** La preinscripción para atender llamadas en los centros telefónicos del 13 de diciembre se cerró el 10 de noviembre de 2026, y el sorteo ya se ha hecho: las plazas se asignan a partir del número ${VOLUNTEER_CUTOFF.barcelona} en Barcelona, el ${VOLUNTEER_CUTOFF.girona} en Girona, el ${VOLUNTEER_CUTOFF.lleida} en Lleida y el ${VOLUNTEER_CUTOFF.tarragona} en Tarragona, por orden y según las preferencias de cada persona preinscrita. Quien recibe una plaza lo sabe por correo electrónico, debe aceptarla en 72 horas y hacer una formación en línea; quien no la tiene queda en una lista de espera, activa hasta el 8 de diciembre. Solo si quedan plazas vacantes se abrirá, a mediados de noviembre, una inscripción directa: primero para la lista de espera y, si aún sobran, para todo el mundo. Todo el proceso está en ${link(MARATO.volunteer, "marato.voluntariat.org")} (consultado ${VOLUNTEER_CHECKED_TEXT.es}). Lo coordina la Direcció General d'Acció Comunitària i Innovació Social, del Departament de Drets Socials i Inclusió.`,
+        `**Voluntariado.** La preinscripción para atender llamadas en los centros telefónicos del 13 de diciembre se cerró el 10 de noviembre de 2026, y el sorteo ya se ha hecho: las plazas se asignan a partir del número ${VOLUNTEER_CUTOFF.barcelona} en Barcelona, el ${VOLUNTEER_CUTOFF.girona} en Girona, el ${VOLUNTEER_CUTOFF.lleida} en Lleida y el ${VOLUNTEER_CUTOFF.tarragona} en Tarragona, por orden y según las preferencias de cada persona preinscrita. Quien recibe una plaza lo sabe por correo electrónico, debe aceptarla en 72 horas y hacer una formación en línea; quien no la tiene queda en una lista de espera, activa hasta el 8 de diciembre. La inscripción directa que la web preveía a mediados de noviembre, solo si quedaban plazas vacantes (primero para la lista de espera y después para todo el mundo), no se había abierto el 2 de diciembre: la portada seguía diciendo «Tancat el període de preinscripcions» (cerrado el periodo de preinscripción). Todo el proceso está en ${link(MARATO.volunteer, "marato.voluntariat.org")} (consultado ${VOLUNTEER_CHECKED_TEXT.es}). Lo coordina la Direcció General d'Acció Comunitària i Innovació Social, del Departament de Drets Socials i Inclusió.`,
         granRecapteMention("es", "marato"),
       ),
       ...h2(
         "El disco de La Marató 2026",
-        `Es la 22.ª edición del disco, y lo dirige por primera vez Marc Mateu: once canciones y un poema de artistas catalanes de varias generaciones. Sale a la venta **un solo día, el ${dayDate(PROGRAMME.discDate, "es", false)}**, en CD por ${PROGRAMME.discPrice} € con estos periódicos y revistas: ${DISC_PAPERS.es}. También se podrá comprar en la tienda de 3Cat, en CD y en una edición especial en USB, y en digital en Apple Music, según la ${link(PROGRAMME.disc, "página del disco")} (consultada el ${PROGRAMME_CHECKED_TEXT.es}). Las canciones, con sus títulos en catalán:`,
+        `Es la 22.ª edición del disco, y lo dirige por primera vez Marc Mateu: once canciones y un poema de artistas catalanes de varias generaciones. Salió a la venta con los periódicos **un solo día, el ${dayDate(PROGRAMME.discDate, "es", false)}**, en CD por ${PROGRAMME.discPrice} €, con estos periódicos y revistas: ${DISC_PAPERS.es}. Ahora se puede comprar en la tienda de 3Cat, en CD y en una edición especial en USB, y en digital en Apple Music, según la ${link(PROGRAMME.disc, "página del disco")} (consultada el ${PROGRAMME_CHECKED_TEXT.es}). Las canciones, con sus títulos en catalán:`,
       ),
       list(...DISC_TRACKS.es),
       ...h2(
@@ -575,8 +600,8 @@ export function buildMaratoBody(locale: Locale): Block[] {
         { question: "¿Quién presenta La Marató 2026?", answer: "Raquel Sans y Miki Núñez en TV3, y Roger Escapa en Catalunya Ràdio." },
         { question: "¿Cómo puedo hacer un donativo a La Marató?", answer: `En la página oficial de donativos de 3Cat: por internet, por Bizum con el código ${MARATO.bizum} (en el apartado de donaciones) o por transferencia a la cuenta que publica la Fundació.` },
         { question: "¿Cuál es el teléfono de La Marató 2026?", answer: `El ${PROGRAMME.phone}, activo el domingo 13 de diciembre, según 3Cat. Las llamadas se atienden desde los centros de Barcelona, Girona, Tarragona y Lleida. El resto del año se puede donar por internet, por Bizum (${MARATO.bizum}) o por transferencia.` },
-        { question: "¿Cuándo sale el disco de La Marató 2026?", answer: `El ${dayDate(PROGRAMME.discDate, "es", false)}, solo ese día con los periódicos, en CD por ${PROGRAMME.discPrice} €. También se vende en la tienda de 3Cat (CD y USB) y está en Apple Music.` },
-        { question: "¿Cómo puedo ser voluntario de La Marató 2026?", answer: "La preinscripción se cerró el 10 de noviembre de 2026 y el sorteo de plazas ya se ha hecho. Solo si quedan plazas vacantes se abrirá, a mediados de noviembre, una inscripción directa en marato.voluntariat.org, primero para la lista de espera y después para todo el mundo. También puedes colaborar con un donativo o con una actividad popular." },
+        { question: "¿Cuándo sale el disco de La Marató 2026?", answer: `Salió el ${dayDate(PROGRAMME.discDate, "es", false)}, solo ese día con los periódicos, en CD por ${PROGRAMME.discPrice} €. Ahora se vende en la tienda de 3Cat (CD y USB) y está en Apple Music.` },
+        { question: "¿Cómo puedo ser voluntario de La Marató 2026?", answer: "La preinscripción se cerró el 10 de noviembre de 2026 y el sorteo de plazas ya se ha hecho. El 2 de diciembre no había ninguna inscripción directa abierta en marato.voluntariat.org, y la lista de espera está activa hasta el 8 de diciembre. También puedes colaborar con un donativo o con una actividad popular." },
         { question: "¿Los donativos a La Marató desgravan?", answer: "Sí, para los contribuyentes del IRPF: la Ley 49/2002 permite deducir el 80% de los primeros 250 € y el 40% del resto (el 45% para quien donó lo mismo o más los dos años anteriores). El certificado se pide a la Fundació antes del 31 de diciembre." },
         { question: "¿Cuánto recaudó La Marató de 2025, la del cáncer?", answer: `${TOTAL_LAST.es} euros, según la cifra final que 3Cat publicó el 20 de mayo de 2026: 9,7 millones la noche del programa y cerca de 4,7 millones más en donativos hasta el 31 de marzo.` },
         { question: "¿Cuándo se sabe el marcador final de La Marató 2026?", answer: "El 13 de diciembre hay un marcador provisional durante el programa. El definitivo depende de cuándo acabe el periodo de donativos: la edición anterior lo cerró el 31 de marzo y 3Cat publicó la cifra final el 20 de mayo. Para 2026 no hemos encontrado publicada la fecha de cierre." },
@@ -604,7 +629,7 @@ export function buildMaratoBody(locale: Locale): Block[] {
       { label: "2025 total (cancer)", value: `${TOTAL_LAST.en} euros, the final figure 3Cat published on 20 May 2026; the figure on the night was 9.7 million` },
       { label: "Edition", value: `${MARATO.edition}th` },
       { label: "Volunteers", value: "Pre-registration closed on 10 November; the draw has been held and places are being assigned. Waiting list until 8 December" },
-      { label: "La Marató album", value: `On sale on ${dayDate(PROGRAMME.discDate, "en", false)} with newspapers, CD at €${PROGRAMME.discPrice}` },
+      { label: "La Marató album", value: `Sold with newspapers on ${dayDate(PROGRAMME.discDate, "en", false)} (CD, €${PROGRAMME.discPrice}); now in 3Cat's shop (CD and USB) and on Apple Music` },
     ]),
     callout(
       "info",
@@ -627,7 +652,7 @@ export function buildMaratoBody(locale: Locale): Block[] {
       "**By bank transfer** to the Fundació's account. Copy the account number from the official page, never from a message or a social media post.",
     ),
     ...paras(
-      `**By phone, on Sunday 13 December:** on **${PROGRAMME.phone}**, according to ${link(PROGRAMME.news, "3Cat")}. Volunteers take the calls at phone centres at Fira de Barcelona, the Palau de Congressos de Girona, the Port of Tarragona and the University of Lleida.`,
+      `**By phone, on Sunday 13 December:** on **${PROGRAMME.phone}**, according to ${link(PROGRAMME.news, "3Cat")}; the donation page gives it too, for La Marató day only. Volunteers take the calls at phone centres at Fira de Barcelona, the Palau de Congressos de Girona, the Port of Tarragona and the University of Lleida.`,
       "**Tax relief.** The Fundació La Marató de 3Cat is covered by Spain's Law 49/2002. Article 19 of that law lets people who pay Spanish income tax (IRPF) deduct 80% of the first €250 donated and 40% of the rest (45% if you gave the Fundació the same amount or more in each of the two previous years), up to 10% of the taxable base. To get the certificate, the Fundació asks donors to fill in the form on the donation page before 31 December.",
     ),
     ...h2(
@@ -654,17 +679,18 @@ export function buildMaratoBody(locale: Locale): Block[] {
       "What is on the programme?",
       "According to 3Cat, the day gives a voice to more than 40 people living with these diseases and focuses on carers. There is science explained by specialists and live links to fundraising events across Catalonia, with Helena Garcia Melero, Toni Cruanyes, Marc Ribas and Elisenda Carod as reporters, performances by The Txandals and a special \"travessa\" by Raquel Sans and Miki Núñez.",
       "**La Marató's football match** is played at the Nou Sardenya stadium and shown on Esport3, with links by the characters of the satire show \"Crackòvia\".",
+      `**On the pitch:** Barça, Espanyol, Girona, Badalona Women, Sabadell and Andorra wear La Marató's logo on their shirts in eight matches in December, according to ${link(CLUBS_NEWS, "3Cat")} (25 November 2026).`,
       `**Before the day:** on ${dayDate(PROGRAMME.infoKDate, "en", false)} the children's news show "InfoK" has a special on these diseases; the series "Com si fos ahir" includes an Alzheimer's storyline, and Catalunya Ràdio covers La Marató all week.`,
       `**Going as audience:** La Marató invited the public to the Parc Audiovisual de Catalunya on the afternoon of 13 December, but the places are now full, according to its ${link(PROGRAMME.audience, "audience page")} (checked on ${PROGRAMME_CHECKED_TEXT.en}).`,
     ),
     ...h2(
       "Volunteering at La Marató 2026",
-      `**Volunteering.** Pre-registration to answer calls at the phone centres on 13 December closed on 10 November 2026, and the draw has been held: places are assigned from number ${VOLUNTEER_CUTOFF.barcelona} in Barcelona, ${VOLUNTEER_CUTOFF.girona} in Girona, ${VOLUNTEER_CUTOFF.lleida} in Lleida and ${VOLUNTEER_CUTOFF.tarragona} in Tarragona, in order and by each person's preferences. Anyone given a place is told by email, must accept it within 72 hours and then takes an online training course; everyone else goes on a waiting list that runs until 8 December. Only if places are left over will direct registration open in mid-November, first for the waiting list and then, if places remain, for everyone. The whole process is on ${link(MARATO.volunteer, "marato.voluntariat.org")} (checked ${VOLUNTEER_CHECKED_TEXT.en}). Volunteering is coordinated by the Generalitat's Directorate-General for Community Action and Social Innovation (Department of Social Rights and Inclusion).`,
+      `**Volunteering.** Pre-registration to answer calls at the phone centres on 13 December closed on 10 November 2026, and the draw has been held: places are assigned from number ${VOLUNTEER_CUTOFF.barcelona} in Barcelona, ${VOLUNTEER_CUTOFF.girona} in Girona, ${VOLUNTEER_CUTOFF.lleida} in Lleida and ${VOLUNTEER_CUTOFF.tarragona} in Tarragona, in order and by each person's preferences. Anyone given a place is told by email, must accept it within 72 hours and then takes an online training course; everyone else goes on a waiting list that runs until 8 December. The direct registration the site planned for mid-November, only if places were left over (first for the waiting list, then for everyone), had not opened by 2 December: the home page still said "Tancat el període de preinscripcions" (pre-registration closed). The whole process is on ${link(MARATO.volunteer, "marato.voluntariat.org")} (checked ${VOLUNTEER_CHECKED_TEXT.en}). Volunteering is coordinated by the Generalitat's Directorate-General for Community Action and Social Innovation (Department of Social Rights and Inclusion).`,
       granRecapteMention("en", "marato"),
     ),
     ...h2(
       "La Marató's 2026 album",
-      `This is the album's 22nd edition, directed for the first time by Marc Mateu: eleven songs and a poem by Catalan artists of several generations. It goes on sale **on one day only, ${dayDate(PROGRAMME.discDate, "en", false)}**, as a €${PROGRAMME.discPrice} CD with these newspapers and magazines: ${DISC_PAPERS.en}. It will also be sold in 3Cat's shop, on CD and as a special USB edition, and digitally on Apple Music, according to the ${link(PROGRAMME.disc, "album page")} (checked on ${PROGRAMME_CHECKED_TEXT.en}). The tracks, with their Catalan titles:`,
+      `This is the album's 22nd edition, directed for the first time by Marc Mateu: eleven songs and a poem by Catalan artists of several generations. It went on sale with newspapers **on one day only, ${dayDate(PROGRAMME.discDate, "en", false)}**, as a €${PROGRAMME.discPrice} CD, with these newspapers and magazines: ${DISC_PAPERS.en}. It can now be bought in 3Cat's shop, on CD and as a special USB edition, and digitally on Apple Music, according to the ${link(PROGRAMME.disc, "album page")} (checked on ${PROGRAMME_CHECKED_TEXT.en}). The tracks, with their Catalan titles:`,
     ),
     list(...DISC_TRACKS.en),
     ...h2(
@@ -692,8 +718,8 @@ export function buildMaratoBody(locale: Locale): Block[] {
       { question: "Who presents La Marató 2026?", answer: "Raquel Sans and Miki Núñez on TV3, and Roger Escapa on Catalunya Ràdio." },
       { question: "How can I donate to La Marató?", answer: `On 3Cat's official donation page: online, by Bizum with code ${MARATO.bizum} (in the donations section) or by bank transfer to the account the Fundació publishes there.` },
       { question: "What is La Marató 2026's phone number?", answer: `${PROGRAMME.phone}, open on Sunday 13 December, according to 3Cat. Calls are taken at centres in Barcelona, Girona, Tarragona and Lleida. The rest of the year you can give online, by Bizum (${MARATO.bizum}) or by bank transfer.` },
-      { question: "When does La Marató's 2026 album come out?", answer: `On ${dayDate(PROGRAMME.discDate, "en", false)}, on that day only with newspapers, as a €${PROGRAMME.discPrice} CD. It is also sold in 3Cat's shop (CD and USB) and is on Apple Music.` },
-      { question: "How can I volunteer for La Marató 2026?", answer: "Pre-registration closed on 10 November 2026 and the draw for places has been held. Only if places are left over will direct registration open in mid-November at marato.voluntariat.org, first for the waiting list and then for everyone. You can also help with a donation or a local fundraising event." },
+      { question: "When does La Marató's 2026 album come out?", answer: `It came out on ${dayDate(PROGRAMME.discDate, "en", false)}, on that day only with newspapers, as a €${PROGRAMME.discPrice} CD. It is now sold in 3Cat's shop (CD and USB) and is on Apple Music.` },
+      { question: "How can I volunteer for La Marató 2026?", answer: "Pre-registration closed on 10 November 2026 and the draw for places has been held. On 2 December no direct registration was open on marato.voluntariat.org, and the waiting list runs until 8 December. You can also help with a donation or a local fundraising event." },
       { question: "Are donations to La Marató tax-deductible?", answer: "Yes, for Spanish income tax (IRPF) payers: Law 49/2002 allows a deduction of 80% of the first €250 and 40% of the rest (45% for repeat donors who gave the same or more in the two previous years). Request the certificate from the Fundació before 31 December." },
       { question: "How much did La Marató 2025, the cancer edition, raise?", answer: `${TOTAL_LAST.en} euros, according to the final figure 3Cat published on 20 May 2026: 9.7 million on the night of the programme and nearly 4.7 million more in donations until 31 March.` },
       { question: "When is the final total of La Marató 2026 known?", answer: "On 13 December there is a provisional total during the programme. The definitive one depends on when the donation period ends: the previous edition closed it on 31 March and 3Cat published the final figure on 20 May. For 2026 we have not found a published closing date." },

@@ -447,8 +447,8 @@ test("25 Nov 2026: fairs found in the largest towns, with the organiser's own da
     return f;
   };
   // 28 Nov 2026 re-read: the fair's page now opens with the Doctor Robert square too; one paragraph still says Sant Roc, and the programme says so.
-  // 1 Dec 2026: read again, unchanged.
-  const sabadell = expectFair("org:sabadell-fira-de-santa-llucia", "2026-11-27..2026-12-22", "2026-12-01");
+  // 1 Dec 2026: read again, unchanged. 2 Dec 2026 (worker 28C): read again, unchanged.
+  const sabadell = expectFair("org:sabadell-fira-de-santa-llucia", "2026-11-27..2026-12-22", "2026-12-02");
   assert.equal(sabadell.place, "Plaça del Doctor Robert");
   assert.match(sabadell.hours!.ca, /de dilluns a divendres, de 10 a 14 h i de 17 a 20 h; caps de setmana i festius, de 10 a 14 h i de 17 a 21 h/);
   for (const locale of ["ca", "es", "en"] as const) assert.match(sabadell.details!.programme.map((l) => l[locale]).join(" "), /Doctor Robert.*Sant Roc/s, locale);
