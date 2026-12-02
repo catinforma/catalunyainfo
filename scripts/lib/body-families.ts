@@ -50,6 +50,7 @@ import { EURIBOR_SNAPSHOT } from "@/lib/programmatic/euribor/data";
 import { mortgageSitemapEntries } from "@/lib/programmatic/mortgage/page";
 import { itvSitemapEntries } from "@/lib/programmatic/itv/page";
 import { weeklyMarketsSitemapEntries } from "@/lib/programmatic/weekly-markets/sitemap";
+import { itvStationsSitemapEntries } from "@/lib/programmatic/itv-stations/sitemap";
 import { recyclingCentresSitemapEntries } from "@/lib/programmatic/recycling-centres/sitemap";
 import { localTaxesSitemapEntries } from "@/lib/programmatic/local-taxes/sitemap";
 import { zonaAzulSitemapEntries } from "@/lib/programmatic/zona-azul/sitemap";
@@ -139,6 +140,7 @@ export const BODY_FAMILIES: Record<string, FamilySource> = {
   "mercats-setmanals": urls(() => weeklyMarketsSitemapEntries()),
   deixalleries: urls(() => recyclingCentresSitemapEntries()),
   "impostos-municipals": urls(() => localTaxesSitemapEntries()),
+  "itv-estacions": urls(() => itvStationsSitemapEntries()),
   "home-purchase-tax": urls(() => htSitemapEntries()),
   "purchase-costs": urls(() => pcSitemapEntries()),
   plusvalia: urls(() => pvSitemapEntries()),

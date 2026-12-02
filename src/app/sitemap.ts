@@ -57,6 +57,7 @@ import { EURIBOR_SNAPSHOT } from "@/lib/programmatic/euribor/data";
 import { mortgageSitemapEntries } from "@/lib/programmatic/mortgage/page";
 import { itvSitemapEntries } from "@/lib/programmatic/itv/page";
 import { weeklyMarketsSitemapEntries } from "@/lib/programmatic/weekly-markets/sitemap";
+import { itvStationsSitemapEntries } from "@/lib/programmatic/itv-stations/sitemap";
 import { recyclingCentresSitemapEntries } from "@/lib/programmatic/recycling-centres/sitemap";
 import { localTaxesSitemapEntries } from "@/lib/programmatic/local-taxes/sitemap";
 import { zonaAzulSitemapEntries } from "@/lib/programmatic/zona-azul/sitemap";
@@ -285,6 +286,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...dated("deixalleries", [...recyclingCentresSitemapEntries()], { dataOnly: true }),
     // Municipal taxes (IBI, road tax, ICIO, IAE) of the 50 largest towns, Ministerio de Hacienda 2026 file (PLA-10K 13.2, 2 Dec 2026), in ca, es and en.
     ...dated("impostos-municipals", [...localTaxesSitemapEntries()]),
+    // The 50 ITV stations of Catalonia (Generalitat register 7dyp-y4dd, 2 Dec 2026), in ca, es and en; lastmod = the snapshot's read day.
+    ...dated("itv-estacions", [...itvStationsSitemapEntries()], { dataOnly: true }),
     // Taxes on buying a home: ITP or IVA + AJD by community (calculators family, group "housing"), in es, ca and en.
     ...dated("home-purchase-tax", [...htSitemapEntries()]),
     // Home buying costs: notary and Land Registry fees on their official scales plus the taxes above (calculators family, group "housing"), in es, ca and en.

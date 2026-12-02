@@ -158,9 +158,14 @@
    "files": 9
   },
   "itv": {
-   "date": "2026-12-01T12:34:18.000Z",
-   "fingerprint": "v1:42bd1c3a700f6c302ec190b1015216c1",
+   "date": "2026-12-02T18:52:12.873Z",
+   "fingerprint": "v1:25e2f705660f9f59f4ce76a98a1da128",
    "files": 11
+  },
+  "itv-estacions": {
+   "date": "2026-12-02T18:52:12.873Z",
+   "fingerprint": "v1:b99f6362b1723ca16457993aa9a77505",
+   "files": 4
   },
   "leave-2027": {
    "date": "2026-11-18T11:42:54.000Z",
