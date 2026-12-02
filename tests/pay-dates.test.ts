@@ -31,7 +31,9 @@ for (const id of CALCULATOR_IDS) for (const path of Object.values(calcEditions(i
 for (const path of Object.values(calculatorsHubEditions())) PUBLISHED.add(path);
 const json = (locale: Locale) => JSON.stringify(PAY_DATES.editions[locale].blocks);
 const links = (locale: Locale) => [...json(locale).matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]!);
-const tables = (locale: Locale) => (PAY_DATES.editions[locale].blocks as unknown as { type: string; rows?: string[][] }[]).filter((b) => b.type === "table");
+const allTables = (locale: Locale) => (PAY_DATES.editions[locale].blocks as unknown as { type: string; caption?: string; rows?: string[][] }[]).filter((b) => b.type === "table");
+/** The two month-by-month calendars (SEPE, pensions), December 2026 to December 2027; the 2 Dec 2026 December table has 6 rows. */
+const tables = (locale: Locale) => allTables(locale).filter((t) => t.rows!.length === 13);
 
 test("pension deadline: first TGSS business day (TARGET + Madrid city holidays), never after the 4th", () => {
   assert.equal(pensionDeadline(2026, 12), "2026-12-01");
@@ -90,13 +92,14 @@ test("every edition fits the limits and the rules are re-read within 60 days", (
 
 test("the three editions carry the same facts: same blocks, same days in every table row, same official links", () => {
   const shape = (locale: Locale) => (PAY_DATES.editions[locale].blocks as Block[]).map((b) => b.type).join(",");
-  const numbers = (locale: Locale) => tables(locale).map((t) => t.rows!.map((row) => row.join(" ").match(/\d+/g)!.join(" ")));
+  const numbers = (locale: Locale) => allTables(locale).map((t) => t.rows!.map((row) => (row.join(" ").match(/\d+/g) ?? []).join(" ")));
   const external = (locale: Locale) => links(locale).filter((href) => href.startsWith("http"));
   for (const locale of LOCALES) {
     assert.equal(shape(locale), shape("es"), `${locale}: block sequence`);
     assert.deepEqual(numbers(locale), numbers("es"), `${locale}: table dates`);
     assert.deepEqual(external(locale), external("es"), `${locale}: official links`);
     assert.equal(tables(locale).length, 2);
+    assert.equal(allTables(locale).length, 3, `${locale}: two calendars and the December 2026 table`);
     for (const t of tables(locale)) assert.equal(t.rows!.length, 13, `${locale}: December 2026 to December 2027`);
     assert.deepEqual(buildPayBody(locale), PAY_DATES.editions[locale].blocks);
   }
@@ -142,7 +145,7 @@ test("publish group pagos sends the three editions", () => {
 });
 
 test("25 Nov 2026 additions: the SEPE sentence verbatim with its read date, weekend-moved months from sepeDay, first payment from RD 696/2018 art. 24", () => {
-  assert.equal(SEPE_READ_ON, "2026-11-28"); // re-read 28 Nov 2026 (first read 25 Nov)
+  assert.equal(SEPE_READ_ON, "2026-12-02"); // re-read 28 Nov and 2 Dec 2026 (first read 25 Nov)
   assert.equal(SEPE_QUOTE, "El pago de prestaciones del SEPE se produce el día 10 de cada mes, y si coincide que es festivo, el primer día hábil siguiente.");
   const age = (Date.now() - Date.parse(`${SEPE_READ_ON}T00:00:00Z`)) / 86_400_000;
   assert.ok(age < 60, `SEPE sentence last read ${SEPE_READ_ON}: re-read the SEPE FAQ, then move SEPE_READ_ON`);
@@ -155,14 +158,14 @@ test("25 Nov 2026 additions: the SEPE sentence verbatim with its read date, week
     const callout = blocks[1]!;
     assert.equal(callout.type, "callout", `${locale}: the source sits right under the lead`);
     assert.equal(callout.tone, "official");
-    assert.match(callout.title!, /28/);
+    assert.match(callout.title!, /\b2 /);
     assert.ok(callout.text!.includes(SEPE_QUOTE), `${locale}: quote`);
     const text = JSON.stringify(blocks);
     for (const [y, m] of moved) assert.ok(text.includes(`${Number(sepeDay(y, m).slice(8))}`), `${locale} ${y}-${m}`);
     assert.match(text, /24\.2/);
     const faqItems = blocks.find((b) => b.type === "faq")!.items!;
     assert.equal(new Set(faqItems.map((f) => f.question)).size, faqItems.length, `${locale}: duplicate question`);
-    assert.equal(faqItems.length, 9); // 3 + 4 (25 Nov) + 2 (28 Nov, December pensions)
+    assert.equal(faqItems.length, 11); // 3 + 4 (25 Nov) + 2 (28 Nov, December pensions) + 2 (2 Dec, paro extra and advance)
     assert.match(faqItems[3]!.answer, /11/);
   }
   assert.equal(sepeDay(2027, 1), "2027-01-11");
@@ -198,17 +201,18 @@ test("28 Nov 2026: December 2026 answered under the source box; the pension extr
   const extraWord: Record<Locale, RegExp> = { es: /paga extra/, ca: /paga extra/, en: /extra payment/ };
   for (const locale of LOCALES) {
     const blocks = PAY_DATES.editions[locale].blocks as unknown as B[];
-    // Right under the SEPE callout: heading, the answer, the intro, the list of the other December payments.
+    // Right under the SEPE callout: heading, the answer, the December table (2 Dec), the intro, the list of the other December payments.
     assert.equal(blocks[2]!.type, "heading");
     assert.equal(blocks[2]!.text, heading[locale]);
     assert.match(blocks[3]!.text!, /10/);
-    assert.equal(blocks[5]!.type, "list");
-    const list = JSON.stringify(blocks[5]);
+    assert.equal(blocks[4]!.type, "table");
+    assert.equal(blocks[6]!.type, "list");
+    const list = JSON.stringify(blocks[6]);
     assert.ok(list.includes("revista.seg-social.es/-/nomina-pensiones-noviembre-2026"), `${locale}: the 27 Nov note`);
     assert.ok(list.includes("revista.seg-social.es/-/20220610-cobro-pensiones"), `${locale}: the arrears rule`);
     assert.ok(list.includes("BOE-A-2015-11430"), `${locale}: ET art. 31`);
     // The pension table: the extra on the payments due in December 2026, July 2027 and December 2027 only.
-    const pensions = blocks.filter((b) => b.type === "table")[1]!;
+    const pensions = blocks.filter((b) => b.type === "table" && b.rows!.length === 13)[1]!;
     const withExtra = pensions.rows!.map((r, i) => (extraWord[locale].test(r[2]!) ? i : -1)).filter((i) => i >= 0);
     assert.deepEqual(withExtra, [0, 7, 12], `${locale}: rows with the extra`);
   }
@@ -222,7 +226,7 @@ test("28 Nov 2026: December 2026 answered under the source box; the pension extr
 });
 
 test("28 Nov 2026 date guards: the Seguridad Social reading is re-done within 60 days, and the December 2026 section goes on 1 January 2027", () => {
-  assert.equal(SS_PAY_READ_ON, "2026-11-28");
+  assert.equal(SS_PAY_READ_ON, "2026-12-02");
   const age = (Date.now() - Date.parse(`${SS_PAY_READ_ON}T00:00:00Z`)) / 86_400_000;
   assert.ok(age < 60, `Seguridad Social payment texts last read ${SS_PAY_READ_ON}: re-read the 27 Nov 2026 note, the "cobro pensiones" guide, the Clases Pasivas FAQ and ET art. 31, then move SS_PAY_READ_ON`);
   const today = new Date().toISOString().slice(0, 10);
@@ -230,4 +234,33 @@ test("28 Nov 2026 date guards: the Seguridad Social reading is re-done within 60
     today < DECEMBER_SECTION_UNTIL,
     `On ${today} the pay-dates guide (src/lib/content/batch02/pay-dates.ts, decemberBlocks / DEC26) still answers "¿Cuándo se cobra el paro en diciembre de 2026?". Rewrite it for the current month or drop it, then publish \`pagos\`.`,
   );
+});
+
+test("2 Dec 2026: the December 2026 table (SEPE day, pension deadlines, no bank list) and the two unemployment questions", () => {
+  type B = { type: string; caption?: string; rows?: string[][] };
+  const decTable = (locale: Locale) => (PAY_DATES.editions[locale].blocks as unknown as B[])[4]!;
+  const words: Record<Locale, [string, string, string]> = {
+    es: ["jueves 10 de diciembre", "martes 1 de diciembre", "lunes 4 de enero de 2027"],
+    ca: ["dijous 10 de desembre", "dimarts 1 de desembre", "dilluns 4 de gener de 2027"],
+    en: ["Thursday 10 December", "Tuesday 1 December", "Monday 4 January 2027"],
+  };
+  assert.equal(sepeDay(2026, 12), "2026-12-10");
+  assert.equal(pensionDeadline(2027, 1), "2027-01-04");
+  for (const locale of LOCALES) {
+    const t = decTable(locale);
+    assert.equal(t.rows!.length, 6, locale);
+    const text = JSON.stringify(t);
+    for (const w of words[locale]) assert.ok(text.includes(w), `${locale}: ${w}`);
+    // No bank is named anywhere in the guide: bank advance days are not official.
+    assert.doesNotMatch(json(locale), /\b(BBVA|Santander|CaixaBank|Sabadell|Bankinter|Unicaja|ING|Ibercaja|Kutxabank|Abanca)\b/, locale);
+    const items = (PAY_DATES.editions[locale].blocks as unknown as { type: string; items?: { question: string; answer: string }[] }[]).find((b) => b.type === "faq")!.items!;
+    const extra = items[9]!;
+    const early = items[10]!;
+    assert.match(extra.answer, /625\/1985, art\. 26\.1/);
+    assert.match(extra.answer, /270\.1/);
+    assert.match(extra.answer, /147\.1/);
+    assert.ok(early.answer.includes(words[locale][0]), `${locale}: the SEPE day in the advance answer`);
+  }
+  assert.match(PAY_DATES.editions.es.blocks.map((b) => JSON.stringify(b)).join(" "), /¿El paro tiene paga extra en diciembre\?/);
+  assert.equal(SEPE_READ_ON, "2026-12-02");
 });

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { firstWorkingDayOfDecember, LEY33_ART33, LEY33_URL, WHEN_READ_ON, whenBox, whenFaq } from "../src/lib/programmatic/extra-pay/when.ts";
+import { firstWorkingDayOfDecember, GENERALITAT_READ_ON, GENERALITAT_UNTIL, LEY33_ART33, LEY33_URL, LLEI10_ART27, LLEI10_URL, WHEN_READ_ON, whenBox, whenFaq } from "../src/lib/programmatic/extra-pay/when.ts";
 import { EXTRA_PAY_YEAR, QUOTE as EP_QUOTE } from "../src/lib/programmatic/extra-pay/rules.ts";
 import { exampleCopy } from "../src/lib/programmatic/pensions-2027/examples.ts";
 import { revaluationStatus } from "../src/lib/programmatic/pensions-2027/engine.ts";
@@ -126,23 +126,44 @@ test("extra pay: Ley 33/1987 art. 33 quoted from the BOE fixture; the first work
 test("extra pay: the 'when' box and the civil servants' question in three languages", () => {
   for (const l of LOCALES) {
     const b = whenBox(l);
-    assert.equal(b.items.length, 3, l);
+    assert.equal(b.items.length, 4, l);
     assert.ok(b.title.includes(String(EXTRA_PAY_YEAR)));
     for (const i of b.items) clean(i.who + i.text);
     const f = whenFaq(l);
-    assert.equal(f.length, 1);
-    clean(f[0]!.q + f[0]!.a);
+    assert.equal(f.length, 2);
+    for (const x of f) clean(x.q + x.a);
     assert.ok(f[0]!.a.includes(LEY33_ART33), l);
+    // 2 Dec 2026: the Generalitat's civil servants, quoted verbatim (Catalan) from Llei 10/2026 art. 27.1.b.
+    assert.ok(f[1]!.a.includes(LLEI10_ART27), l);
+    assert.match(f[1]!.q, /Generalitat/);
+    assert.match(b.items[3]!.text, /10\/2026/);
   }
   assert.match(whenBox("es").items[1]!.text, /primer día hábil de diciembre: este año, el 1 de diciembre de 2026 \(Ley 33\/1987, art\. 33\)/);
   assert.match(whenBox("ca").items[1]!.text, /enguany, l'1 de desembre de 2026/);
   assert.match(whenBox("es").items[2]!.text, /se devenga en noviembre/);
-  // Nothing is said about regional or Generalitat staff (no official text read).
-  for (const l of LOCALES) assert.doesNotMatch(JSON.stringify([whenBox(l), whenFaq(l)]), /Generalitat|auton[oò]m|ayuntamiento|ajuntament|regional/i);
+  // The Generalitat's staff since 2 Dec 2026 (Llei 10/2026); still nothing on councils or other regions (no official text read).
+  for (const l of LOCALES) assert.doesNotMatch(JSON.stringify([whenBox(l), whenFaq(l)]), /auton[oò]m|ayuntamiento|ajuntament|regional/i);
+  assert.match(whenBox("ca").items[3]!.text, /l'1 de juny al 30 de novembre/);
+  assert.match(whenBox("es").items[3]!.text, /del 1 de junio al 30 de noviembre/);
   const page = src("components/programmatic/extra-pay/ExtraPayPage.tsx");
   const box = page.indexOf('aria-labelledby="extra-when-title"');
   assert.ok(box > 0 && box < page.indexOf("<ExtraPayCalculator "));
   assert.match(page, /faq\.push\(\.\.\.whenFaq\(locale\)\)/);
+});
+
+test("extra pay: Llei 10/2026 art. 27.1 quoted from the DOGC fixture (2 Dec 2026); the line is for the 2026 budget only", () => {
+  const text = flat(fixture("dogc-llei10-2026-art27-20261202.txt"));
+  assert.ok(text.includes(LLEI10_ART27));
+  assert.ok(text.includes("comprèn els sis mesos immediatament anteriors als mesos de juny i desembre"));
+  assert.ok(text.includes("Paga extraordinària de desembre: període des de l'1 de juny fins al 30 de novembre immediatament anterior"));
+  assert.ok(text.includes("Si s'ha fet jornada de treball reduïda"));
+  assert.ok(LLEI10_URL.startsWith("https://portaldogc.gencat.cat/"));
+  assert.equal(GENERALITAT_READ_ON, "2026-12-02");
+  // Llei 10/2026 is the Generalitat's 2026 budget. In January 2027: read the 2027 budget law (or the extension
+  // of this one) for the same article, then move GENERALITAT_UNTIL, the fixture and the citation in when.ts.
+  assert.ok(new Date().toISOString().slice(0, 10) < GENERALITAT_UNTIL, "extra-pay/when.ts: the Generalitat line cites the 2026 budget law; re-read the 2027 one");
+  const page = src("components/programmatic/extra-pay/ExtraPayPage.tsx");
+  assert.match(page, /href=\{LLEI10_URL\}/);
 });
 
 /* Pensions ----------------------------------------------------------------- */

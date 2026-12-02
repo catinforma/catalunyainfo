@@ -209,3 +209,33 @@ export function pageExamples(): { base: ExtraPayResult; hireAnnual: ExtraPayResu
     prorated: calculateExtraPay({ ...DEFAULT_INPUT, payments: 12 }),
   };
 }
+
+/**
+ * 2 Dec 2026 (worker 26B, "calculadora paga extra navidad" at 10.4): the
+ * Christmas pay, gross and net, for a ladder of annual salaries in 14
+ * payments, the default example's situation (Catalonia, single, no children,
+ * open-ended contract), plus the gross share per payslip when prorated. The
+ * first row is the 2026 minimum wage (SMI_2026.annual from smi/rules.ts,
+ * Real Decreto 126/2026: 1,221 € × 14), passed in so this file stays free of
+ * the SMI module. Every figure comes from calculateExtraPay.
+ */
+export const LADDER_SALARIES = [20000, 25000, 30000, 35000, 40000, 50000] as const;
+
+export interface LadderRow {
+  annual: number;
+  /** True for the minimum-wage row. */
+  smi: boolean;
+  gross: number;
+  rate: number | null;
+  irpf: number | null;
+  net: number | null;
+  /** The gross Christmas share in each of 12 payslips when prorated. */
+  proratedGross: number;
+}
+
+export function salaryLadder(smiAnnual: number): LadderRow[] {
+  return [smiAnnual, ...LADDER_SALARIES].map((annual, i) => {
+    const r = calculateExtraPay({ ...DEFAULT_INPUT, salary: annual });
+    return { annual, smi: i === 0, gross: r.gross, rate: r.rate, irpf: r.irpf, net: r.net, proratedGross: round2(r.full / 12) };
+  });
+}

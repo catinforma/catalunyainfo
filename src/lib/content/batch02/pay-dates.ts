@@ -65,7 +65,7 @@ export const PAY_DATES_AS_OF = "2026-11-09";
  * not say pensions work the same way: no source read for pensions (RD 696/2018 and the LGSS have no such sentence for
  * ordinary pensions; LGSS «por meses vencidos» concerns only the delayed-retirement amount).
  */
-export const SEPE_READ_ON = "2026-11-28";
+export const SEPE_READ_ON = "2026-12-02";
 
 /**
  * 28 Nov 2026 (worker 11C): "cuando se cobra el paro en diciembre 2026" (GSC 31 Oct-27 Nov: 110 impressions at 8.7,
@@ -93,8 +93,18 @@ export const SEPE_READ_ON = "2026-11-28";
  *    convenio colectivo o por acuerdo entre el empresario y los representantes legales de los trabajadores.»
  *  - BOE-A-2025-21667 (2026 holidays): 10 December carries no national or regional holiday (boeRegionsOn2026).
  * A test fails 60 days after SS_PAY_READ_ON; the December section has its own end (DECEMBER_SECTION_UNTIL).
+ *
+ * 2 Dec 2026 (worker 26B; GSC 5 Nov-1 Dec: "cuando se cobra el paro en diciembre 2026" 587 impressions at 9.2, 8 clicks):
+ * every text above re-read with curl and the quoted words grepped (SEPE FAQ, the 27/11/2026 note, "cobro pensiones",
+ * the Clases Pasivas FAQ: «En el mes de diciembre, conjuntamente con la mensualidad de ese mes.», ET art. 31, RD 625/1985
+ * art. 26.1): unchanged. New for the December table and two questions, LGSS consolidated text (U.lgss, «Última
+ * actualización publicada el 25/11/2026»), art. 270.1: «La base reguladora de la prestación por desempleo será el
+ * promedio de la base por la que se haya cotizado por dicha contingencia durante los últimos ciento ochenta días»; art.
+ * 147.1 (already quoted by the extra-pay calculator): «Las percepciones de vencimiento superior al mensual se
+ * prorratearán a lo largo de los doce meses del año.» No text read provides an extra payment of the unemployment
+ * benefit; the SEPE FAQ states no December exception to the 10th. Banks: nothing printed beyond "each bank decides".
  */
-export const SS_PAY_READ_ON = "2026-11-28";
+export const SS_PAY_READ_ON = "2026-12-02";
 /** The "¿Cuándo se cobra el paro en diciembre de 2026?" section answers December 2026 only: rewrite or drop it from this day. */
 export const DECEMBER_SECTION_UNTIL = "2027-01-01";
 export const SS_NOV_2026_QUOTE = "Junto con la nómina, este mes también se abona la paga extraordinaria";
@@ -428,6 +438,8 @@ const NOV25: Record<Locale, NovCopy> = {
 interface DecCopy {
   heading: string;
   answer: (dec: string, jan: string, noHoliday: boolean) => string;
+  /** 2 Dec 2026: the December payments at a glance (dec = SEPE day, pension = deadline of 1 Dec, janPension = of 4 Jan). */
+  table: { caption: string; headers: string[]; rows: (dec: string, pension: string, janPension: string) => string[][]; note: string };
   intro: string;
   items: (pension: string, janPension: string) => string[];
   faq: (dec: string, pension: string) => { question: string; answer: string }[];
@@ -438,6 +450,19 @@ const DEC26: Record<Locale, DecCopy> = {
     heading: "¿Cuándo se cobra el paro en diciembre de 2026?",
     answer: (dec, jan, noHoliday) =>
       `**El ${dec} de 2026.** El SEPE paga el día 10${noHoliday ? ", y este 10 de diciembre no es festivo nacional ni autonómico en ninguna comunidad (relación de fiestas de 2026 del BOE), así que no se mueve" : ""}. Ese pago es la mensualidad de noviembre (RD 625/1985, art. 26.1); la de diciembre se cobra el ${jan} de 2027.`,
+    table: {
+      caption: "Qué se cobra en diciembre de 2026 y cuándo",
+      headers: ["Pago", "Cuándo", "Qué cobras"],
+      rows: (dec, pension, janPension) => [
+        ["Paro y subsidio (SEPE)", `**${dec}**`, "La mensualidad de noviembre, sin paga extra"],
+        ["Pensión de la Seguridad Social", `Como tarde el **${pension}** (ya abonada)`, "La de noviembre, con la paga extra"],
+        ["Pensión de diciembre", `Como tarde el **${janPension} de 2027**`, "Sin paga extra"],
+        ["Ingreso Mínimo Vital", `Como tarde el ${pension} y el ${janPension} de 2027`, "Sin paga extra"],
+        ["Clases Pasivas", "En diciembre, por adelantado (día no publicado)", "La de diciembre, con la paga extra de Navidad"],
+        ["Nómina de empresa", "El día que fije tu convenio", "La paga extra de Navidad, si no la tienes prorrateada (Estatuto de los Trabajadores, art. 31)"],
+      ],
+      note: "Son los días de la norma, no los de tu banco: algunas entidades adelantan el ingreso, y es decisión de cada una. Fuentes: SEPE, RD 625/1985, RD 696/2018, Seguridad Social y Estatuto de los Trabajadores, enlazados abajo.",
+    },
     intro: "Los otros pagos de diciembre:",
     items: (pension, janPension) => [
       `**Pensiones de la Seguridad Social:** la de noviembre, con la paga extra, ya está abonada: «${SS_NOV_2026_QUOTE}» (${link(U.ssNov2026, "Seguridad Social, 27 de noviembre de 2026")}). La Seguridad Social paga las pensiones «a mes vencido» (${link(U.ssHowPaid, "Seguridad Social")}): el plazo de esa nómina acaba el **${pension}**. La pensión de diciembre llega, como tarde, el ${janPension} de 2027, sin paga extra.`,
@@ -454,12 +479,33 @@ const DEC26: Record<Locale, DecCopy> = {
         question: "¿La paga extra de las pensiones se cobra en diciembre?",
         answer: "No, en la Seguridad Social se cobra con la pensión de noviembre: «Los pensionistas reciben la paga extra en noviembre, y no en diciembre como la mayor parte de los trabajadores» (Seguridad Social, 27 de noviembre de 2026). Las pensiones de Clases Pasivas sí la cobran en diciembre, con la mensualidad de ese mes.",
       },
+      {
+        question: "¿El paro tiene paga extra en diciembre?",
+        answer: `No: ninguna de las normas del paro prevé una paga extra. El SEPE lo abona «por mensualidades de treinta días» (RD 625/1985, art. 26.1), y la cuantía sale de la base reguladora, el promedio de lo que se cotizó en los últimos 180 días (Ley General de la Seguridad Social, art. 270.1); esas bases ya llevan la parte proporcional de las pagas extra de tu antiguo trabajo (art. 147.1). En diciembre de 2026 se cobra el ${dec}: la mensualidad de noviembre.`,
+      },
+      {
+        question: "¿Se adelanta el paro en diciembre por Navidad?",
+        answer: `El SEPE no prevé ninguna excepción en diciembre: paga el día 10, o el primer día hábil siguiente si es festivo, y este año el 10 cae en jueves y no es festivo: el ${dec}. Si tu banco ingresa el dinero antes, es una decisión de la entidad, no una fecha oficial; no publicamos listas de bancos.`,
+      },
     ],
   },
   ca: {
     heading: "Quan es cobra l'atur el desembre de 2026?",
     answer: (dec, jan, noHoliday) =>
       `**El ${dec} de 2026.** El SEPE paga el dia 10${noHoliday ? ", i aquest 10 de desembre no és festiu nacional ni autonòmic a cap comunitat (llista de festes del 2026 del BOE), així que no es mou" : ""}. Aquest pagament és la mensualitat de novembre (RD 625/1985, art. 26.1); la de desembre es cobra el ${jan} de 2027.`,
+    table: {
+      caption: "Què es cobra el desembre de 2026 i quan",
+      headers: ["Pagament", "Quan", "Què cobres"],
+      rows: (dec, pension, janPension) => [
+        ["Atur i subsidi (SEPE)", `**${dec}**`, "La mensualitat de novembre, sense paga extra"],
+        ["Pensió de la Seguretat Social", `Com a molt tard el **${pension}** (ja abonada)`, "La de novembre, amb la paga extra"],
+        ["Pensió de desembre", `Com a molt tard el **${janPension} de 2027**`, "Sense paga extra"],
+        ["Ingrés Mínim Vital", `Com a molt tard el ${pension} i el ${janPension} de 2027`, "Sense paga extra"],
+        ["Classes Passives", "Al desembre, per avançat (dia no publicat)", "La de desembre, amb la paga extra de Nadal"],
+        ["Nòmina d'empresa", "El dia que fixi el teu conveni", "La paga extra de Nadal, si no la tens prorratejada (Estatut dels Treballadors, art. 31)"],
+      ],
+      note: "Són els dies de la norma, no els del teu banc: algunes entitats avancen l'ingrés, i és decisió de cada una. Fonts: SEPE, RD 625/1985, RD 696/2018, Seguretat Social i Estatut dels Treballadors, enllaçats a sota.",
+    },
     intro: "Els altres pagaments del desembre:",
     items: (pension, janPension) => [
       `**Pensions de la Seguretat Social:** la de novembre, amb la paga extra, ja està abonada: la Seguretat Social diu que, juntament amb la nòmina, aquest mes també s'abona la paga extraordinària (${link(U.ssNov2026, "Seguretat Social, 27 de novembre de 2026")}). Paga les pensions a mes vençut (${link(U.ssHowPaid, "Seguretat Social")}): el termini d'aquesta nòmina acaba el **${pension}**. La pensió de desembre arriba, com a molt tard, el ${janPension} de 2027, sense paga extra.`,
@@ -476,12 +522,33 @@ const DEC26: Record<Locale, DecCopy> = {
         question: "La paga extra de les pensions es cobra al desembre?",
         answer: "No, a la Seguretat Social es cobra amb la pensió de novembre: els pensionistes reben la paga extra al novembre, i no al desembre com la majoria dels treballadors (Seguretat Social, 27 de novembre de 2026). Les pensions de Classes Passives sí que la cobren al desembre, amb la mensualitat d'aquest mes.",
       },
+      {
+        question: "L'atur té paga extra al desembre?",
+        answer: `No: cap de les normes de l'atur no preveu una paga extra. El SEPE l'abona per mensualitats de trenta dies (RD 625/1985, art. 26.1), i la quantia surt de la base reguladora, la mitjana del que es va cotitzar els últims 180 dies (Llei general de la Seguretat Social, art. 270.1); aquestes bases ja porten la part proporcional de les pagues extra de l'antiga feina (art. 147.1). El desembre de 2026 es cobra el ${dec}: la mensualitat de novembre.`,
+      },
+      {
+        question: "S'avança l'atur al desembre per Nadal?",
+        answer: `El SEPE no preveu cap excepció al desembre: paga el dia 10, o el primer dia hàbil següent si és festiu, i enguany el 10 cau en dijous i no és festiu: el ${dec}. Si el teu banc ingressa els diners abans, és una decisió de l'entitat, no una data oficial; no publiquem llistes de bancs.`,
+      },
     ],
   },
   en: {
     heading: "When is unemployment benefit paid in December 2026?",
     answer: (dec, jan, noHoliday) =>
       `**On ${dec} 2026.** SEPE pays on the 10th${noHoliday ? ", and this 10 December is not a national or regional holiday anywhere in Spain (the BOE's 2026 list), so the date does not move" : ""}. That payment is November's instalment (RD 625/1985, art. 26.1); December's is paid on ${jan} 2027.`,
+    table: {
+      caption: "What is paid in December 2026, and when",
+      headers: ["Payment", "When", "What you get"],
+      rows: (dec, pension, janPension) => [
+        ["Unemployment benefit and subsidy (SEPE)", `**${dec}**`, "November's instalment, no extra payment"],
+        ["Social Security pension", `By **${pension}** at the latest (already paid)`, "November's, with the extra payment"],
+        ["December's pension", `By **${janPension} 2027** at the latest`, "No extra payment"],
+        ["Minimum Living Income (IMV)", `By ${pension} and by ${janPension} 2027 at the latest`, "No extra payment"],
+        ["Clases Pasivas", "In December, brought forward (day not published)", "December's, with the Christmas extra payment"],
+        ["Payroll", "The day your collective agreement sets", "The Christmas extra payment, unless yours is prorated (Workers' Statute, art. 31)"],
+      ],
+      note: "These are the days in the rules, not your bank's: some banks credit the money early, and that is each bank's decision. Sources: SEPE, RD 625/1985, RD 696/2018, Social Security and the Workers' Statute, linked below.",
+    },
     intro: "The other December payments:",
     items: (pension, janPension) => [
       `**Social Security pensions:** November's, with the extra payment, has already been paid: Social Security says the extra payment is paid together with the November payroll (${link(U.ssNov2026, "Social Security, 27 November 2026")}). It pays pensions in arrears (${link(U.ssHowPaid, "Social Security")}), so that payroll is due by **${pension}**. December's pension arrives by ${janPension} 2027 at the latest, with no extra payment.`,
@@ -498,6 +565,14 @@ const DEC26: Record<Locale, DecCopy> = {
         question: "Is the pension extra payment paid in December?",
         answer: "Not for Social Security pensions: it comes with November's pension. Pensioners get the extra payment in November, not in December like most employees (Social Security, 27 November 2026). Clases Pasivas pensions do get it in December, with that month's payment.",
       },
+      {
+        question: "Is there an extra payment of unemployment benefit in December?",
+        answer: `No: none of the unemployment benefit rules provides one. SEPE pays it in monthly instalments of thirty days (RD 625/1985, art. 26.1), and the amount comes from the base reguladora, the average of what was contributed over the last 180 days (General Social Security Act, art. 270.1); those contribution bases already include the prorated share of your former job's extra payments (art. 147.1). In December 2026 it is paid on ${dec}: November's instalment.`,
+      },
+      {
+        question: "Is unemployment benefit paid early in December for Christmas?",
+        answer: `SEPE makes no exception for December: it pays on the 10th, or on the next business day if that is a holiday, and this year the 10th is a Thursday and not a holiday: ${dec}. If your bank credits the money earlier, that is the bank's decision, not an official date; we do not publish lists of banks.`,
+      },
     ],
   },
 };
@@ -506,10 +581,14 @@ function decemberBlocks(L: Locale): Block[] {
   const c = DEC26[L];
   const dec = words(sepeDay(2026, 12), L);
   const noHoliday = boeRegionsOn2026(sepeDay(2026, 12)).length === 0;
+  const pension = words(pensionDeadline(2026, 12), L);
+  const janPension = words(pensionDeadline(2027, 1), L);
   return [
     ...h2(c.heading, c.answer(dec, words(sepeDay(2027, 1), L), noHoliday)),
+    // 2 Dec 2026: the December payments at a glance, before the detail list with its quotes.
+    table(c.table.caption, c.table.headers, c.table.rows(dec, pension, janPension), c.table.note),
     ...paras(c.intro),
-    list(...c.items(words(pensionDeadline(2026, 12), L), words(pensionDeadline(2027, 1), L))),
+    list(...c.items(pension, janPension)),
   ];
 }
 
