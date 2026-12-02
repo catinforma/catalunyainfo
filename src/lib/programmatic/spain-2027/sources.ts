@@ -19,10 +19,16 @@ import { NEXT_YEAR, SNAPSHOT, regionalDays } from "@/lib/programmatic/holidays/d
 
 export const SOURCES_READ_ON = "2026-11-06";
 /** A test fails after this date until every `local` status is read again. */
-export const STATUS_RECHECK_BY = "2026-12-04";
+export const STATUS_RECHECK_BY = "2026-12-07";
 
 /**
- * The lists still pending, read again on 1 Dec 2026 (every issue since the
+ * The lists still pending, read again on 2 Dec 2026 (that day's issues:
+ * BOCM 289 by the summary XML, DOCM 231 by `cambiarBoletin.do`, BON 242 by
+ * `/boletin/-/sumario/2026/242`, no BON 243 yet; none with the 2027 list.
+ * Also that day: the Junta de Castilla y León's page still links the same
+ * nine provincial lists, the BOP de Burgos does not answer from the server
+ * (timeout), BOJA 233 (all sections) and DOG 230-231 carry no correction for
+ * Arcos de la Frontera or Cangas), after the 1 Dec reading (every issue since the
  * 27 Nov reading through that day's: BOCM 285-288, of 27, 28 and 30 Nov and
  * 1 Dec, by the summary XML; DOCM 229-230, of 30 Nov and 1 Dec, by
  * `cambiarBoletin.do`; BON 238 (extraordinary, 27 Nov), 239 (30 Nov), 240
@@ -53,12 +59,12 @@ export const STATUS_RECHECK_BY = "2026-12-04";
  * that day) but in the three provincial bulletins, 4, 10 and 20 Nov 2026
  * (`VALENCIANA.local.parts`).
  */
-export const PENDING_READ_ON = "2026-12-01";
+export const PENDING_READ_ON = "2026-12-02";
 
 export const PENDING_CHECKS = {
-  CM: { through: "DOCM núm. 230, de 1.12.2026", date: PENDING_READ_ON },
-  MD: { through: "BOCM núm. 288, de 1.12.2026", date: PENDING_READ_ON },
-  NC: { through: "BON núm. 241, de 1.12.2026", date: PENDING_READ_ON },
+  CM: { through: "DOCM núm. 231, de 2.12.2026", date: PENDING_READ_ON },
+  MD: { through: "BOCM núm. 289, de 2.12.2026", date: PENDING_READ_ON },
+  NC: { through: "BON núm. 242, de 2.12.2026", date: PENDING_READ_ON },
 } as const satisfies Record<string, PendingCheck>;
 
 /** The last issue of a bulletin read without the 2027 list, and the day it was read. */

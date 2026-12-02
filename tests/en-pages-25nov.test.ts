@@ -24,7 +24,7 @@ test("date guard: the Tibidabo calendar says 'autumn' and is re-read before the 
 });
 
 test("date guard: the Boqueria 2026-27 Christmas openings are looked up again", () => {
-  assert.ok(today() < BOQUERIA_CHRISTMAS_REREAD_BY, `From ${BOQUERIA_CHRISTMAS_REREAD_BY}: read boqueria.barcelona news for the 2026-27 Christmas openings (last year's post was on 9 Dec), update family-markets.ts, then move BOQUERIA_CHRISTMAS_REREAD_BY.`);
+  assert.ok(today() < BOQUERIA_CHRISTMAS_REREAD_BY, `From ${BOQUERIA_CHRISTMAS_REREAD_BY}: the 2026-27 days (8, 20, 27 Dec, 3 Jan) came out on 27 Nov (boqueria.barcelona/noticies, n-383, read 2 Dec); re-read it and the IMMB page for hours or changes before 8 Dec (then 4 Jan for the past tense), update family-markets.ts, then move BOQUERIA_CHRISTMAS_REREAD_BY.`);
 });
 
 test("Tibidabo: free entry for Targeta Rosa holders, the TibiClub prices and the family row, in ca/es/en", () => {
@@ -71,7 +71,8 @@ test("La Boqueria: information point and 'where is it' in ca/es/en, hours unchan
     const faq = faqOf(MARKETS.editions[locale].blocks as unknown as Block[]);
     assert.ok(faq.some((f) => /Liceu/.test(f.answer)), `${locale}: where-is question`);
   }
-  assert.match(bodyToPlainText(MARKETS.editions.en.blocks), /by 1 December 2026/);
+  // 2 Dec 2026: the 2026-27 days are out (market's post of 27 Nov), read on 2 December.
+  assert.match(bodyToPlainText(MARKETS.editions.en.blocks), /news item of 27 November 2026 \(read on 2 December\)/);
 });
 
 test("the Barcelona Card guide links the Tibidabo guide in all three languages", () => {
