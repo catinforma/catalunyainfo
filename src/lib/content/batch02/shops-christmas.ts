@@ -51,8 +51,18 @@ import type { Locale } from "@/lib/i18n/config";
  * debe fijar dos festivos más", 36.2.d as quoted. Barcelona's "Horaris
  * comercials" page: ZGAT "de 12 a 20 hores, entre el 15 de maig i el 15 de
  * setembre"; no 2027 days.
+ *
+ * 2 Dec 2026 (worker 27B, 11:27-11:33 CET): all seven re-read again, same
+ * quotes as on 27 Nov, word for word (pdftotext of the four DOGC PDFs; BOE
+ * consolidated Llei 18/2017 still "Última actualización publicada el
+ * 31/12/2025", art. 36.2.d "en los días 1 y 6 de enero, ... y los días 25 y
+ * 26 de diciembre"). DOGC summaries 9785-9807 (to 2 Dec) hold no title on
+ * "obertura comercial" (summary API): the 2027 municipal list and the art. 6.3
+ * list of food retailers' swaps are still not out. Barcelona's "Horaris
+ * comercials" page still says "El calendari comercial de Barcelona 2026"; no
+ * 2027 days.
  */
-export const CHRISTMAS_SHOPS_CHECKED = "2026-11-27";
+export const CHRISTMAS_SHOPS_CHECKED = "2026-12-02";
 
 /** From this day the 2027 municipal list must have been read: a test fails. */
 export const CHRISTMAS_SHOPS_STALE_FROM = "2027-01-01";

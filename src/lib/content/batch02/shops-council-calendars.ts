@@ -48,11 +48,17 @@
  * still titled "Calendari d'obertura d'establiments comercials en diumenges i festius" with the same 2026 sentence
  * and the same "PER A L'ANY 2027" block. Every quote below is still on the page, word for word.
  *
- * COUNCIL_CALENDARS_REREAD_BY: a test fails from the day after it (one more read before 8 Dec).
+ * Re-read on 2 Dec 2026 (worker 27B) with curl and a browser User-Agent, 10:27 UTC (11:27 in Catalonia), both HTTP
+ * 200: the Barcelona page still titled "Calendari d'obertura de comerços en diumenges i dies festius 2026", same days
+ * quote, same "Dies de lliure obertura" line; the Badalona page still carries the same 2026 sentence word for word.
+ * Its "PER A L'ANY 2027" block now names the council's own 2027 days (BADALONA_2027 below); its first sentence still
+ * says "per a l'any 2026" (a slip on the council page), the dated list under it says "(2027)".
+ *
+ * COUNCIL_CALENDARS_REREAD_BY: a test fails from the day after it (one more read before Sunday 13 Dec).
  */
 
-export const COUNCIL_CALENDARS_READ = { date: "2026-12-01", time: "20:40" } as const;
-export const COUNCIL_CALENDARS_REREAD_BY = "2026-12-07";
+export const COUNCIL_CALENDARS_READ = { date: "2026-12-02", time: "11:27" } as const;
+export const COUNCIL_CALENDARS_REREAD_BY = "2026-12-12";
 
 export interface CouncilCalendar {
   slug: "barcelona" | "badalona";
@@ -91,3 +97,20 @@ export const COUNCIL_CALENDARS: Record<CouncilCalendar["slug"], CouncilCalendar>
 
 /** Barcelona's own entry in Resolució EMT/4342/2025 (DOGC 9551, 27.11.2025), as printed. */
 export const BARCELONA_DOGC_ENTRY = "4 i 11 de gener. 15 d'agost. 12 d'octubre. 29 de novembre. 6, 8, 13, 20 i 27 de desembre.";
+
+/**
+ * 2 Dec 2026 (worker 27B): Badalona's own two 2027 opening days, as its
+ * council page prints them under "PER A L'ANY 2027" (read 2 Dec 2026, 11:27).
+ * The DOGC list of every town's 2027 days is not out yet (summaries to núm.
+ * 9807), so the shops guide gives these as the council's announcement, not as
+ * the DOGC list. Both are Sundays (10 January and 16 May 2027).
+ */
+export const BADALONA_2027 = {
+  url: COUNCIL_CALENDARS.badalona.url,
+  read: COUNCIL_CALENDARS_READ,
+  quotes: [
+    "Dies festius amb obertura comercial autoritzada a Badalona (2027): 3 de gener. 27 de juny. 1 de novembre. 28 de novembre. 6, 8, 12 i 19 de desembre.",
+    "els dos dies festius addicionals d’obertura comercial: 10 de gener i 16 de maig",
+  ],
+  councilDays: ["2027-01-10", "2027-05-16"],
+} as const;

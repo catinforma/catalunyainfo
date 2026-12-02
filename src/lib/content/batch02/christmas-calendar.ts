@@ -301,23 +301,24 @@ function entries(locale: Locale, scope: CalendarScope, fairs: CalendarFairs, lig
     }),
   });
 
-  // 24 December.
+  // 24 December. 2 Dec 2026 (27B): working day, so shops keep their own hours (Ordre EMT/66/2025; shops guide row).
   out.push({
     from: DAYS.christmasEve,
     text: T(locale, {
-      ca: `**Nit de Nadal**: dia feiner, no és festiu. Metro, bus i trens: ${b2link("christmasTransport", "ca", "horaris de transport per Nadal i Cap d'Any")}.`,
-      es: `**Nochebuena**: día laborable, no es festivo. Metro, bus y trenes: ${b2link("christmasTransport", "es", "horarios de transporte en Navidad y Nochevieja")}.`,
-      en: `**Christmas Eve**: a working day, not a holiday. Metro, buses and trains: ${b2link("christmasTransport", "en", "public transport hours at Christmas and New Year")}.`,
+      ca: `**Nit de Nadal**: dia feiner, no és festiu; les botigues poden obrir amb el seu horari habitual. Metro, bus i trens: ${b2link("christmasTransport", "ca", "horaris de transport per Nadal i Cap d'Any")}.`,
+      es: `**Nochebuena**: día laborable, no es festivo; las tiendas pueden abrir con su horario habitual. Metro, bus y trenes: ${b2link("christmasTransport", "es", "horarios de transporte en Navidad y Nochevieja")}.`,
+      en: `**Christmas Eve**: a working day, not a holiday; shops may open with their usual hours. Metro, buses and trains: ${b2link("christmasTransport", "en", "public transport hours at Christmas and New Year")}.`,
     }),
   });
 
-  // 25 December.
+  // 25 December. 2 Dec 2026 (27B): the shops guide answers "what may open on 25-26"; the only shops link besides the
+  // last-Sunday row (different words), none on 26 Dec, 1 or 6 Jan, so the table does not repeat it.
   out.push({
     from: DAYS.christmas,
     text: T(locale, {
-      ca: `**${holidayName(DAYS.christmas, "ca")}**, festiu a tot Catalunya: ${EXEMPT.ca}. Dia a dia: ${one("ca", "holidayToday")}`,
-      es: `**${holidayName(DAYS.christmas, "es")}**, festivo en toda Cataluña: ${EXEMPT.es}. Día a día: ${one("es", "holidayToday")}`,
-      en: `**${holidayName(DAYS.christmas, "en")}**, a holiday across Catalonia: ${EXEMPT.en}. Day by day: ${one("en", "holidayToday")}`,
+      ca: `**${holidayName(DAYS.christmas, "ca")}**, festiu a tot Catalunya: ${EXEMPT.ca}. Quines poden obrir el 25 i el 26: ${b2link("shops", "ca", "botigues obertes per Nadal i Sant Esteve")}. Dia a dia: ${one("ca", "holidayToday")}`,
+      es: `**${holidayName(DAYS.christmas, "es")}**, festivo en toda Cataluña: ${EXEMPT.es}. Cuáles pueden abrir el 25 y el 26: ${b2link("shops", "es", "tiendas abiertas en Navidad y San Esteban")}. Día a día: ${one("es", "holidayToday")}`,
+      en: `**${holidayName(DAYS.christmas, "en")}**, a holiday across Catalonia: ${EXEMPT.en}. Which ones may open on 25 and 26 December: ${b2link("shops", "en", "shops open at Christmas and on St Stephen's Day")}. Day by day: ${one("en", "holidayToday")}`,
     }),
   });
 
@@ -354,9 +355,9 @@ function entries(locale: Locale, scope: CalendarScope, fairs: CalendarFairs, lig
   out.push({
     from: GROSSA_DRAW_DATE,
     text: T(locale, {
-      ca: `**Nit de Cap d'Any**: dia feiner. Sorteig de ${b2link("grossa", "ca", "La Grossa de Cap d'Any 2026")} ([comprova el bitllet](${grossaCheckPath("ca")})). La festa i el metro: ${one("ca", "newYear")}.`,
-      es: `**Nochevieja**: día laborable. Sorteo de ${b2link("grossa", "es", "La Grossa de Fin de Año 2026")} ([comprueba el billete](${grossaCheckPath("es")})). La fiesta y el metro: ${one("es", "newYear")}.`,
-      en: `**New Year's Eve**: a working day. Draw of ${b2link("grossa", "en", "La Grossa New Year's Eve lottery 2026")} ([check your ticket](${grossaCheckPath("en")})). The celebration and the metro: ${one("en", "newYear")}.`,
+      ca: `**Nit de Cap d'Any**: dia feiner; les botigues poden obrir amb el seu horari habitual. Sorteig de ${b2link("grossa", "ca", "La Grossa de Cap d'Any 2026")} ([comprova el bitllet](${grossaCheckPath("ca")})). La festa i el metro: ${one("ca", "newYear")}.`,
+      es: `**Nochevieja**: día laborable; las tiendas pueden abrir con su horario habitual. Sorteo de ${b2link("grossa", "es", "La Grossa de Fin de Año 2026")} ([comprueba el billete](${grossaCheckPath("es")})). La fiesta y el metro: ${one("es", "newYear")}.`,
+      en: `**New Year's Eve**: a working day; shops may open with their usual hours. Draw of ${b2link("grossa", "en", "La Grossa New Year's Eve lottery 2026")} ([check your ticket](${grossaCheckPath("en")})). The celebration and the metro: ${one("en", "newYear")}.`,
     }),
   });
 
