@@ -420,7 +420,8 @@ test("no other edition's figures are printed as 2026's", () => {
     }
     assert.ok(body.includes(locale === "ca" ? "9.30" : "9:30"), `${locale}: the start time`);
   }
-  assert.equal(PROGRAMME_CHECKED, "2026-11-13");
+  // 2 Dec 2026 (worker 28C): programme, donation, disc, audience and volunteering pages re-read; times unchanged.
+  assert.equal(PROGRAMME_CHECKED, "2026-12-02");
 });
 
 test("La Marató: the day's essentials come first (24 Nov 2026): hours and phone in the key facts, donating before the cause, then events near you and last year's total", () => {

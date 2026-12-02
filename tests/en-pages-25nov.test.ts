@@ -19,8 +19,18 @@ function faqOf(blocks: Block[]): { question: string; answer: string }[] {
   return (f.items ?? f.questions) as { question: string; answer: string }[];
 }
 
-test("date guard: the Tibidabo calendar says 'autumn' and is re-read before the December openings", () => {
-  assert.ok(today() < TIBIDABO_CALENDAR_REREAD_BY, `From ${TIBIDABO_CALENDAR_REREAD_BY}: re-read tibidabo.cat horaris and tarifes (hills.ts), rewrite the autumn wording, then move TIBIDABO_CALENDAR_REREAD_BY.`);
+// 2 Dec 2026 (worker 28C): calendar re-read, the autumn wording became the December days; next look 30 Dec.
+test("date guard: the Tibidabo calendar (December and 2-5 January copy) is re-read before the year ends", () => {
+  assert.ok(today() < TIBIDABO_CALENDAR_REREAD_BY, `From ${TIBIDABO_CALENDAR_REREAD_BY}: re-read tibidabo.cat horaris and tarifes (hills.ts) for the 2027 season, rewrite the December/January wording and the title year, then move TIBIDABO_CALENDAR_REREAD_BY.`);
+});
+
+test("Tibidabo: no 'only at weekends and holidays in autumn' line once the December weekday openings come", () => {
+  for (const locale of ["ca", "es", "en"] as const) {
+    const ed = TIBIDABO.editions[locale];
+    const text = bodyToPlainText(ed.blocks) + " " + ed.seoDescription;
+    assert.doesNotMatch(text, /a la tardor|en otoño|in autumn|autumn opening/i, locale);
+    assert.match(text, /21, 22, 23, 24, 28, 29 (i|y|and) 30/, `${locale}: the December days`);
+  }
 });
 
 test("date guard: the Boqueria 2026-27 Christmas openings are looked up again", () => {
