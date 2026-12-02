@@ -55,7 +55,18 @@ import {
 // post); the IMMB page still "De dilluns a dissabte, 6 desembre, 21 desembre, 28
 // desembre i 4 gener de 08:00 h a 20:30 h" (no year). Next look on 5 Dec, the eve
 // of the first Sunday the city allows shops to open (6 Dec).
-export const BOQUERIA_CHRISTMAS_REREAD_BY = "2026-12-05";
+// Re-read 2 Dec 2026 (worker 27C, 11:50 CET): the English news list still stops at
+// n-352, but the Catalan one (boqueria.barcelona/noticies, newest n-383) carries the
+// market's own post of 27 Nov 2026, "'Fes Nadal, fes Boqueria': l'alumnat de l'Escola
+// Massana dissenya el cartell de Nadal del mercat": "el mercat obrirà excepcionalment
+// les portes els dies 8, 20 i 27 de desembre, i el 3 de gener" (Tue 8 Dec, a public
+// holiday, and Sundays 20 and 27 Dec and 3 Jan 2027). It gives no hours for those
+// days, so none is printed. Contact page unchanged ("Market opening hours Monday to
+// Saturday: 8:00am - 8:30pm", "Information Point telephone 93 318 20 17", "Rambla,
+// 91"); the IMMB page still shows last season's list ("6 desembre, 21 desembre, 28
+// desembre i 4 gener de 08:00 h a 20:30 h"). Next look on 7 Dec, the eve of the first
+// of the four days (hours on the IMMB page or a new post); then 4 Jan for the past tense.
+export const BOQUERIA_CHRISTMAS_REREAD_BY = "2026-12-07";
 const VERIFIED = "2026-10-28";
 // The Zoo page alone was re-checked on 26 Oct 2026 (winter hours); the
 // markets page keeps VERIFIED.
@@ -396,6 +407,7 @@ const MARKETS_SOURCES: B2Source[] = [
   { name: "Mercat dominical de Sant Antoni", url: "https://ajuntament.barcelona.cat/mercats/ca/mercats-no-alimentaris/mercat-dominical-de-sant-antoni-96058202955", publisher: "Institut Municipal de Mercats de Barcelona" },
   { name: "Boqueria — contact and opening hours", url: "https://www.boqueria.barcelona/contact", publisher: "Mercat de la Boqueria" },
   { name: "Boqueria opening hours during Christmas (2025-26)", url: "https://www.boqueria.barcelona/boqueria-opening-hours-during-christmas-n-352-en", publisher: "Mercat de la Boqueria" },
+  { name: "«Fes Nadal, fes Boqueria»: l'alumnat de l'Escola Massana dissenya el cartell de Nadal del mercat (27/11/2026; obertura els dies 8, 20 i 27 de desembre i 3 de gener)", url: "https://www.boqueria.barcelona/fes-nadal-fes-boqueria-lalumnat-de-lescola-massana-dissenya-el-cartell-de-nadal-del-mercat-n-383-ca", publisher: "Mercat de la Boqueria" },
   { name: "Nota sobre la reforma de la Boqueria (27.08.2026)", url: "https://ajuntament.barcelona.cat/mercats/sites/default/files/2026-08/260827_NOTA_reformaBoqueriapropermandat_def.pdf", publisher: "Ajuntament de Barcelona" },
 ];
 
@@ -442,7 +454,7 @@ const MARKETS_COPY: Record<Locale, MKT> = {
     boqTitle: "La Boqueria opening hours, Sundays and holidays",
     boq: [
       "The Mercat de Sant Josep, La Boqueria, is at La Rambla 91 and opens Monday to Saturday from 8:00 to 20:30; the nearest metro is Liceu (L3). Phone: 93 413 23 03. The market's information point is open Monday to Saturday 9:00–15:00 (phone 93 318 20 17).",
-      "**Sundays and public holidays:** the market opens only on the days it announces. Over Christmas 2025-26 it opened on Saturday 6 December and on Sundays 21 and 28 December and 4 January; the 2026-27 dates had not been published on the market's website by 1 December 2026.",
+      "**Sundays and public holidays:** the market opens only on the days it announces. **Over Christmas 2026-27 it will open on Tuesday 8 December (a public holiday), on Sundays 20 and 27 December and on Sunday 3 January**, according to the market's own news item of 27 November 2026 (read on 2 December), which gives no hours for those days. Over Christmas 2025-26 it opened on Saturday 6 December and on Sundays 21 and 28 December and 4 January.",
       "A renovation is under way: smaller works start after the summer of 2026, the central fish stalls are expected to move temporarily to Plaça de la Gardunya, and the main works on the roof and structure run from 2027 to 2029, with trading continuing where possible.",
     ],
     rulesTitle: "Rules for visitors",
@@ -471,7 +483,7 @@ const MARKETS_COPY: Record<Locale, MKT> = {
     ],
     faq: [
       { question: "Is La Boqueria open on Sundays?", answer: "Usually not. It opens Monday to Saturday from 8:00 to 20:30, and on Sundays only on the dates the market announces, usually a few over Christmas." },
-      { question: "Is La Boqueria open on public holidays?", answer: "Only on the days the market announces. Over Christmas 2025-26 those were 6, 21 and 28 December and 4 January; the 2026-27 dates are not published yet." },
+      { question: "Is La Boqueria open on public holidays?", answer: "Only on the days the market announces. For Christmas 2026-27 the market has announced 8, 20 and 27 December and 3 January (news item of 27 November 2026, without hours); over Christmas 2025-26 they were 6, 21 and 28 December and 4 January." },
       { question: "Can tour groups visit La Boqueria?", answer: "Not organised groups of 15 or more on Fridays and Saturdays from April to October." },
       { question: "Which Barcelona markets are open on Sundays?", answer: "None of the big food markets in the table: they all open Monday to Saturday. On Sundays the book, comics and collectables market around Sant Antoni runs from 8:30 to 14:00." },
       { question: "Where is La Boqueria and how do I get there?", answer: "At La Rambla 91, in Ciutat Vella; the nearest metro station is Liceu (L3). It is open Monday to Saturday, 8:00 to 20:30." },
@@ -484,7 +496,7 @@ const MARKETS_COPY: Record<Locale, MKT> = {
     boqTitle: "Horario de la Boqueria: domingos y festivos",
     boq: [
       "El Mercat de Sant Josep, la Boqueria, está en La Rambla, 91, y abre de lunes a sábado de 8:00 a 20:30; el metro más cercano es Liceu (L3). Teléfono: 93 413 23 03. El punto de información del mercado abre de lunes a sábado de 9:00 a 15:00 (teléfono 93 318 20 17).",
-      "**Domingos y festivos:** el mercado solo abre los días que anuncia. En la Navidad de 2025-26 abrió el sábado 6 de diciembre y los domingos 21 y 28 de diciembre y 4 de enero; las fechas de 2026-27 no estaban publicadas en la web del mercado el 1 de diciembre de 2026.",
+      "**Domingos y festivos:** el mercado solo abre los días que anuncia. **En la Navidad de 2026-27 abrirá el martes 8 de diciembre (festivo), los domingos 20 y 27 de diciembre y el domingo 3 de enero**, según la noticia del propio mercado del 27 de noviembre de 2026 (leída el 2 de diciembre), que no da el horario de esos días. En la Navidad de 2025-26 abrió el sábado 6 de diciembre y los domingos 21 y 28 de diciembre y 4 de enero.",
       "Hay una reforma en marcha: las obras menores empiezan después del verano de 2026, está previsto que las paradas centrales de pescado se trasladen temporalmente a la plaza de la Gardunya, y las obras grandes de cubierta y estructura van de 2027 a 2029, manteniendo la actividad donde sea posible.",
     ],
     rulesTitle: "Normas para los visitantes",
@@ -513,7 +525,7 @@ const MARKETS_COPY: Record<Locale, MKT> = {
     ],
     faq: [
       { question: "¿La Boqueria abre los domingos?", answer: "Normalmente no. Abre de lunes a sábado de 8:00 a 20:30, y los domingos solo los días que anuncia el mercado, normalmente unos pocos en Navidad." },
-      { question: "¿Cuál es el horario de la Boqueria en festivos?", answer: "Solo abre los festivos que anuncia el mercado. En la Navidad de 2025-26 fueron el 6, el 21 y el 28 de diciembre y el 4 de enero; las fechas de 2026-27 aún no están publicadas." },
+      { question: "¿Cuál es el horario de la Boqueria en festivos?", answer: "Solo abre los festivos que anuncia el mercado. Para la Navidad de 2026-27 ha anunciado el 8, el 20 y el 27 de diciembre y el 3 de enero (noticia del 27 de noviembre de 2026, sin horario); en la Navidad de 2025-26 fueron el 6, el 21 y el 28 de diciembre y el 4 de enero." },
       { question: "¿Dónde está la Boqueria?", answer: "En La Rambla, 91; la parada de metro más cercana es Liceu (L3)." },
       { question: "¿Pueden visitar la Boqueria los grupos turísticos?", answer: "No los grupos organizados de 15 personas o más, los viernes y sábados de abril a octubre." },
       { question: "¿Qué mercados de Barcelona abren el domingo?", answer: "Ninguno de los grandes mercados de alimentación de la tabla: todos abren de lunes a sábado. El domingo, alrededor de Sant Antoni, se hace el mercado de libros, cómics y coleccionismo, de 8:30 a 14:00." },
@@ -526,7 +538,7 @@ const MARKETS_COPY: Record<Locale, MKT> = {
     boqTitle: "Horari de la Boqueria: diumenges i festius",
     boq: [
       "El Mercat de Sant Josep, la Boqueria, és a la Rambla, 91, i obre de dilluns a dissabte de 8:00 a 20:30; el metro més proper és Liceu (L3). Telèfon: 93 413 23 03. El punt d'informació del mercat obre de dilluns a dissabte de 9:00 a 15:00 (telèfon 93 318 20 17).",
-      "**Diumenges i festius:** el mercat només obre els dies que anuncia. El Nadal de 2025-26 va obrir el dissabte 6 de desembre i els diumenges 21 i 28 de desembre i 4 de gener; les dates del 2026-27 no estaven publicades al web del mercat l'1 de desembre de 2026.",
+      "**Diumenges i festius:** el mercat només obre els dies que anuncia. **Aquest Nadal 2026-27 obrirà el dimarts 8 de desembre (festiu), els diumenges 20 i 27 de desembre i el diumenge 3 de gener**, segons la notícia del mateix mercat del 27 de novembre de 2026 (llegida el 2 de desembre), que no en dona l'horari. El Nadal de 2025-26 va obrir el dissabte 6 de desembre i els diumenges 21 i 28 de desembre i 4 de gener.",
       "Hi ha una reforma en marxa: les obres menors comencen després de l'estiu del 2026, està previst que les parades centrals de peix es traslladin temporalment a la plaça de la Gardunya, i les obres grans de coberta i estructura van del 2027 al 2029, mantenint l'activitat on sigui possible.",
     ],
     rulesTitle: "Normes per als visitants",
@@ -555,7 +567,7 @@ const MARKETS_COPY: Record<Locale, MKT> = {
     ],
     faq: [
       { question: "La Boqueria obre els diumenges?", answer: "Normalment no. Obre de dilluns a dissabte de 8:00 a 20:30, i els diumenges només els dies que anuncia el mercat, normalment uns quants per Nadal." },
-      { question: "Quin és l'horari de la Boqueria els festius?", answer: "Només obre els festius que anuncia el mercat. El Nadal de 2025-26 van ser el 6, el 21 i el 28 de desembre i el 4 de gener; les dates del 2026-27 encara no s'han publicat." },
+      { question: "Quin és l'horari de la Boqueria els festius?", answer: "Només obre els festius que anuncia el mercat. Per al Nadal de 2026-27 ha anunciat el 8, el 20 i el 27 de desembre i el 3 de gener (notícia del 27 de novembre de 2026, sense horari); el Nadal de 2025-26 van ser el 6, el 21 i el 28 de desembre i el 4 de gener." },
       { question: "Poden visitar la Boqueria els grups turístics?", answer: "No els grups organitzats de 15 persones o més, els divendres i dissabtes d'abril a octubre." },
       { question: "Quins mercats de Barcelona obren el diumenge?", answer: "Cap dels grans mercats d'alimentació de la taula: tots obren de dilluns a dissabte. El diumenge, al voltant de Sant Antoni, es fa el mercat de llibres, còmics i col·leccionisme, de 8:30 a 14:00." },
       { question: "On és la Boqueria i com s'hi arriba?", answer: "A la Rambla, 91, a Ciutat Vella; l'estació de metro més propera és Liceu (L3). Obre de dilluns a dissabte, de 8:00 a 20:30." },
