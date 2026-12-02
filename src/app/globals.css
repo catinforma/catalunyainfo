@@ -7,7 +7,8 @@
    cartographic rather than editorial-newspaper: survey-map ink on cool paper,
    Mediterranean teal as the single brand accent, contour brown reserved for
    topographic data, moss reserved for the verification stamp. Colour carries
-   meaning here; it is not decoration.
+   meaning here; it is not decoration. Two box levels only (key box, note):
+   see docs/DESIGN.md before adding a box style.
    ========================================================================== */
 
 @theme {
@@ -453,7 +454,6 @@
   .ci-ask {
     display: flex;
     align-items: stretch;
-    gap: 0;
     background: var(--color-surface);
     border: 2px solid var(--color-ink);
     border-radius: var(--radius-md);
@@ -499,16 +499,21 @@
     color: var(--color-on-sea);
   }
 
-  /* --- Marginalia: the key-facts block ---------------------------------
-     Modelled on a survey map's title block. A contour-coloured rule marks
-     it as data rather than prose.
-     --------------------------------------------------------------------- */
-  .ci-margin-block {
+  /* --- Key box (level 1 of 2, docs/DESIGN.md) --------------------------
+     The map sheet's title block: the one framed box, holding the answer or
+     the key facts. Surface fill, hairline frame, sea edge (contour brown
+     until 3 Dec 2026; contour is for route and calendar data). */
+  .ci-margin-block,
+  .ci-answer {
     min-width: 0;
-    border-left: 3px solid var(--color-contour);
+    border: 1px solid var(--color-rule);
+    border-left: 3px solid var(--color-sea);
     background: var(--color-surface);
-    padding: 1rem 1.15rem;
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    overflow-wrap: break-word;
+  }
+  .ci-margin-block {
+    padding: 1rem 1.15rem;
   }
 
   .ci-facts {
@@ -547,13 +552,9 @@
     max-width: var(--spacing-measure);
   }
   .ci-answer {
-    border-left: 3px solid var(--color-contour);
-    background: var(--color-surface);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     padding: 0.75rem 1rem;
     font-size: 0.9375rem;
-    line-height: 1.45;
-    overflow-wrap: break-word;
+    line-height: 1.5;
   }
   .ci-answer-title {
     margin: 0 0 0.4rem;
@@ -618,11 +619,7 @@
 
   /* WhatsApp channel: end-of-article box and footer link (FollowChannel.tsx). */
   .ci-follow {
-    border: 1px solid var(--color-rule);
-    border-left: 3px solid #25d366;
-    border-radius: var(--radius-sm);
-    background: var(--color-surface);
-    padding: 1rem 1.25rem;
+    padding: 0.15rem 0 0.15rem 1rem;
   }
   .ci-follow-title {
     font-weight: 600;
@@ -633,7 +630,9 @@
     font-size: 0.9rem;
     color: var(--color-ink-soft);
   }
-  .ci-follow-button {
+  /* The WhatsApp pill (here and in .ci-return): the only WhatsApp green. */
+  .ci-follow-button,
+  .ci-return-wa {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
@@ -646,7 +645,9 @@
     text-decoration: none;
   }
   .ci-follow-button:hover,
-  .ci-follow-button:focus-visible {
+  .ci-follow-button:focus-visible,
+  .ci-return-wa:hover,
+  .ci-return-wa:focus-visible {
     background: #14683a;
     color: #fff;
   }
@@ -663,27 +664,14 @@
   .ci-return {
     max-width: var(--spacing-measure);
     margin: 0.75rem 0;
-    padding: 0.4rem 0.75rem;
-    border: 1px solid var(--color-rule);
-    border-left: 3px solid #25d366;
-    border-radius: var(--radius-sm);
-    background: var(--color-surface);
+    padding: 0.15rem 0 0.15rem 1rem;
   }
   .ci-return-wa {
     display: flex;
-    align-items: center;
     gap: 0.6rem;
     min-height: 2.9rem;
     padding: 0.3rem 0.85rem;
-    border-radius: 999px;
-    background: #1a7f45;
-    color: #fff;
-    text-decoration: none;
-  }
-  .ci-return-wa:hover,
-  .ci-return-wa:focus-visible {
-    background: #14683a;
-    color: #fff;
+    font-weight: 400;
   }
   .ci-return-wa svg {
     flex: none;
@@ -755,7 +743,6 @@
     table-layout: fixed;
     font-size: 0.82rem;
     text-align: center;
-    font-variant-numeric: tabular-nums;
   }
   .ci-month caption {
     text-align: left;
@@ -834,11 +821,7 @@
   /* Town and city holiday pages: subscribe to the .ics feed (CalendarSubscribe). */
   .ci-subscribe {
     margin: 1.25rem 0;
-    border: 1px solid var(--color-rule);
-    border-left: 3px solid var(--color-sea);
-    border-radius: var(--radius-sm);
-    background: var(--color-surface);
-    padding: 1rem 1.25rem;
+    padding: 0.15rem 0 0.15rem 1rem;
   }
   .ci-subscribe-title {
     font-weight: 600;
@@ -1123,11 +1106,26 @@
     max-width: 100%;
     min-width: 0;
     overflow-x: auto;
-    /* Momentum scrolling, and a hint that the table continues sideways. */
     overscroll-behavior-x: contain;
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-sm);
-    background: var(--color-surface);
+  }
+  /* A table wider than its box scrolls sideways, and a soft shade shows on
+     the side that has more: two covers in the box colour scroll with the
+     table (`local`) and hide the shades at each end. Pure CSS, no listener,
+     nothing moves; a table that fits shows nothing (3 Dec 2026). */
+  .ci-table-wrap,
+  .ci-table-scroll {
+    --ci-scroll-shade: color-mix(in srgb, var(--color-ink) 22%, transparent);
+    background:
+      linear-gradient(90deg, var(--ci-scroll-bg) 40%, #0000) 0 / 1.5rem no-repeat local,
+      linear-gradient(270deg, var(--ci-scroll-bg) 40%, #0000) 100% / 1.5rem no-repeat local,
+      linear-gradient(90deg, var(--ci-scroll-shade), #0000) 0 / 0.5rem no-repeat,
+      linear-gradient(270deg, var(--ci-scroll-shade), #0000) 100% / 0.5rem no-repeat,
+      var(--ci-scroll-bg);
+  }
+  .ci-table-wrap {
+    --ci-scroll-bg: var(--color-surface);
   }
   /* "Go to your community" above a long table (the Spain school calendar):
      wrapped links, each a 44px-tall tap target. */
@@ -1176,7 +1174,6 @@
     font-size: var(--text-sm);
   }
   .ci-table caption {
-    caption-side: top;
     text-align: left;
     padding: 0.75rem 0.9rem 0;
     font-size: var(--text-sm);
@@ -1208,6 +1205,7 @@
   @media (max-width: 40rem) {
     .ci-table-wrap {
       overflow-x: visible;
+      background: var(--color-surface);
     }
     .ci-table,
     .ci-table tbody,
@@ -1223,7 +1221,8 @@
       display: block;
       padding: 0.75rem 0.9rem;
     }
-    .ci-table thead {
+    .ci-table thead,
+    .ci-stack-table thead {
       /* Hidden visually; the labels move into each cell. */
       position: absolute;
       width: 1px;
@@ -1259,13 +1258,17 @@
       display: flow-root;
       padding: 0.2rem 0 0.2rem 6.5rem;
       border-bottom: 0;
+      font-size: 0.9375rem;
+      line-height: 1.5;
     }
     .ci-table tbody td:empty {
       display: none;
     }
-    .ci-table tbody td::before {
+    .ci-table tbody td::before,
+    .ci-stack-table tbody td::before {
       content: attr(data-label);
       color: var(--color-muted);
+      font-size: var(--text-sm);
       float: left;
       width: 5.75rem;
       margin-left: -6.5rem;
@@ -1746,37 +1749,35 @@
   .ci-contact-done p {
     margin: 0;
   }
-  /* Honeypot: taken out of flow without `display:none`, which some fillers
-     detect and skip. */
-  .ci-hp {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  /* --- Notes (level 2 of 2, docs/DESIGN.md) -----------------------------
+     Margin notes on the map sheet: a rule on the left, no fill, no frame, so
+     a stack of them under the answer reads as quiet annotation instead of
+     four competing coloured boxes (mobile audit, 2 Dec 2026). Tip, official
+     and plain share the neutral rule; info keeps the sea rule (live or
+     current status); a warning is the only note with a fill. */
+  .ci-callout,
+  .ci-follow,
+  .ci-return,
+  .ci-subscribe {
+    max-width: var(--spacing-measure);
+    border-left: 2px solid var(--color-rule-strong);
   }
-
-  /* --- Callouts --------------------------------------------------------- */
   .ci-callout {
-    border: 1px solid var(--color-rule);
-    border-left-width: 3px;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    padding: 0.9rem 1.05rem;
-    background: var(--color-surface);
+    padding: 0.15rem 0 0.15rem 1rem;
     font-size: var(--text-sm);
+    line-height: 1.55;
   }
   .ci-callout-info {
     border-left-color: var(--color-sea);
-    background: var(--color-sea-wash);
-  }
-  .ci-callout-tip {
-    border-left-color: var(--color-moss);
-    background: var(--color-moss-wash);
   }
   .ci-callout-warning {
     border-left-color: var(--color-amber);
     background: var(--color-amber-wash);
+    padding: 0.75rem 1rem;
+  }
+  /* Two notes in a row close up into one group. */
+  .ci-prose :is(.ci-callout, .ci-return, .ci-follow) + :is(.ci-callout, .ci-return, .ci-follow) {
+    margin-top: 0.75rem;
   }
   /* Draw-day status box (components/programmatic/lottery-live): the height of its tallest
      state is reserved (lib/programmatic/lottery-live/copy.ts reservedHeight), so pending,
@@ -1789,23 +1790,14 @@
       min-height: var(--live-min-wide);
     }
   }
-  .ci-callout-official {
-    border-left-color: var(--color-ink);
-    background: var(--color-surface-sunk);
-  }
-  /* Shop answer under the H1 of a town holiday page (shops-line.ts): 2-3 lines on a 360px phone. */
-  .ci-prose .ci-town-shops {
-    padding: 0.55rem 0.8rem;
-    line-height: 1.45;
-  }
 
   /* --- Next useful step (components/NextStep.tsx) -----------------------
-     A tip callout holding 1-3 links. Two classes everywhere, so it wins over
+     A note holding 1-3 links. Two classes everywhere, so it wins over
      `.ci-prose ul`, `.ci-prose li + li` and `h2 + *` on the pages that hold
      it inside the prose column. Each link is a 44px target. */
   .ci-next-step {
     max-width: var(--spacing-measure);
-    padding-block: 0.65rem;
+    padding-block: 0.25rem 0;
   }
   .ci-next-step .ci-next-step-title {
     margin: 0;
@@ -1841,7 +1833,7 @@
     content: "→" / "";
     flex: none;
     margin-right: 0.5rem;
-    color: var(--color-moss);
+    color: var(--color-muted);
   }
   .ci-next-step .ci-next-step-note {
     display: block;
@@ -1873,8 +1865,11 @@
   /* The rebuilt box (plan 9.1, 1 Dec 2026, lib/engagement/next-path.ts): the step
      word in a fixed column before each link instead of the arrow, so the path
      (holidays, strikes, calculator, electricity) reads down the left edge. The
-     link keeps its 44px target; at 360px the word column takes 5.5rem and the
-     link wraps beside it. Server-rendered text only: no layout shift. */
+     link keeps its 44px target; at 360px the word column takes 6rem and the
+     link wraps beside it. Server-rendered text only: no layout shift.
+     3 Dec 2026: the word in sentence case and muted ink, never broken inside
+     (tracked capitals split "CALCULADOR / A" at 390px), aligned with the
+     link's first line. Moss belongs to the verification stamp. */
   .ci-next-step.is-path .ci-next-step-list li {
     display: flex;
     align-items: baseline;
@@ -1882,13 +1877,12 @@
   }
   .ci-next-step.is-path .ci-next-step-kind {
     flex: none;
-    width: 5.5rem;
-    font-family: var(--font-sans);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: var(--color-moss);
+    width: 6rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: normal;
+    color: var(--color-muted);
   }
   .ci-next-step.is-path .ci-next-step-body {
     flex: 1 1 auto;
@@ -1937,7 +1931,6 @@
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
-    background: transparent;
   }
   .ci-card-media {
     position: relative;
@@ -2072,7 +2065,7 @@
   /* --- Section hubs ------------------------------------------------------ */
   .ci-hub-lead {
     margin-top: 0.75rem;
-    max-width: 42rem;
+    max-width: var(--spacing-measure);
     color: var(--color-muted);
   }
   .ci-hub-shortcuts {
@@ -2082,8 +2075,6 @@
     font-size: var(--text-sm);
     font-family: inherit;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--color-muted);
   }
   .ci-hub-shortcuts ul {
@@ -2525,7 +2516,10 @@
 }
 
 @layer utilities {
-  .ci-visually-hidden {
+  /* .ci-hp, the contact form's honeypot: taken out of flow without
+     `display:none`, which some fillers detect and skip. */
+  .ci-visually-hidden,
+  .ci-hp {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -2647,7 +2641,7 @@
 .ci-today {
   margin: 2rem 0;
   border: 1px solid var(--color-rule);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   padding: 1.5rem 1.25rem;
   background: var(--color-surface);
 }
@@ -2682,10 +2676,7 @@
   padding-top: 0.5rem;
 }
 .ci-today-facts dt {
-  margin: 0;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
   color: var(--color-muted);
 }
 .ci-today-facts dd {
@@ -2793,7 +2784,6 @@
 .ci-local-summary { font-weight: 600; margin: 0 0 0.75rem; }
 .ci-local-filter { display: grid; gap: 0.35rem; margin: 0 0 1rem; max-width: 24rem; }
 .ci-local-filter label { font-size: 0.85rem; color: var(--color-ink-soft); }
-.ci-local-nucleus { font-size: 0.75rem; color: var(--color-muted); }
 /* One glance under the answer of a Spain 2027 city page (25 Nov 2026): two lines on a phone. */
 .ci-glance { margin: 0.6rem 0 0; font-size: 0.95rem; line-height: 1.4; color: var(--color-ink-soft); }
 .ci-glance strong { color: var(--color-ink); }
@@ -2803,7 +2793,7 @@
 .ci-local-table small { color: var(--color-muted); }
 /* Fact table of a Christmas fair page (25 Nov 2026): label column + value, readable at 390 px without stacking. */
 .ci-fair-facts { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-.ci-fair-facts caption { caption-side: top; text-align: left; padding: 0.6rem 0.75rem 0; font-size: 0.85rem; color: var(--color-muted); }
+.ci-fair-facts caption { text-align: left; padding: 0.6rem 0.75rem 0; font-size: 0.85rem; color: var(--color-muted); }
 .ci-fair-facts th, .ci-fair-facts td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--color-rule); }
 .ci-fair-facts td { overflow-wrap: anywhere; }
 .ci-fair-facts th { width: 7.5rem; font-weight: 600; color: var(--color-ink); }
@@ -2820,15 +2810,8 @@
   /* Tables with 4-5 columns (Spain 2027 calendar) ran 20-100px wider than a
      phone and hid their last column behind a sideways scroll. Below 40rem
      each row becomes a card: the row header on top, then one line per cell
-     with its label in the same hanging gutter as .ci-table (6 Nov 2026). */
-  .ci-stack-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
+     with its label in the same hanging gutter as .ci-table (6 Nov 2026).
+     Its thead is hidden with .ci-table's, in the components layer. */
   .ci-stack-table,
   .ci-stack-table tbody,
   .ci-stack-table tr,
@@ -2838,14 +2821,7 @@
   .ci-stack-table tbody tr { border-bottom: 1px solid var(--color-rule); padding: 0.6rem 0; }
   .ci-stack-table tbody th[scope="row"] { font-size: 0.95rem; font-weight: 600; color: var(--color-ink); border-bottom: 0; padding: 0 0 0.25rem; }
   .ci-stack-table tbody td { display: flow-root; border-bottom: 0; padding: 0.15rem 0 0.15rem 6.5rem; }
-  .ci-stack-table tbody td::before {
-    content: attr(data-label);
-    color: var(--color-muted);
-    font-size: 0.78rem;
-    float: left;
-    width: 5.75rem;
-    margin-left: -6.5rem;
-  }
+  .ci-stack-table tbody td::before { font-size: 0.78rem; }
 }
 
 /* --- Reservoir levels block ----------------------------------------------- */
@@ -2854,16 +2830,15 @@
 .ci-reservoirs-figure { font-family: var(--font-display); font-size: var(--text-xl, 1.5rem); font-weight: 600; line-height: 1.25; }
 .ci-reservoirs-bar { height: 0.6rem; margin: 0.6rem 0 0.2rem; border-radius: 999px; background: var(--color-surface-sunk); overflow: hidden; }
 .ci-reservoirs-bar span { display: block; height: 100%; background: var(--color-sea); }
-.ci-table-scroll { overflow-x: auto; }
-.ci-reservoirs-table th[scope="row"] { font-weight: 600; text-align: left; border-bottom: 1px solid var(--color-rule); padding: 0.4rem 0.5rem; }
-.ci-reservoirs-table td.ci-numeric { text-align: right; white-space: nowrap; }
+.ci-table-scroll { --ci-scroll-bg: var(--color-paper); overflow-x: auto; }
+/* Inside a white box the covers are white. */
+:is(.ci-today, .ci-calc, .ci-margin-block) .ci-table-scroll { --ci-scroll-bg: var(--color-surface); }
+:is(.ci-reservoirs-table, .ci-school-table, .ci-elections-table) th[scope="row"] { font-weight: 600; text-align: left; border-bottom: 1px solid var(--color-rule); padding: 0.4rem 0.5rem; }
+:is(.ci-reservoirs-table, .ci-elections-table) td.ci-numeric { text-align: right; white-space: nowrap; }
 .ci-reservoirs-table thead th:not(:first-child) { text-align: right; }
 .ci-reservoirs-place { display: block; font-weight: 400; }
-.ci-school-table th[scope="row"] { font-weight: 600; text-align: left; border-bottom: 1px solid var(--color-rule); padding: 0.4rem 0.5rem; }
 .ci-school-table td { white-space: nowrap; }
 .ci-elections-title { font-family: var(--font-display); font-size: var(--text-lg); margin: 1.5rem 0 0.5rem; }
-.ci-elections-table th[scope="row"] { font-weight: 600; text-align: left; border-bottom: 1px solid var(--color-rule); padding: 0.4rem 0.5rem; }
-.ci-elections-table td.ci-numeric { text-align: right; white-space: nowrap; }
 
 /* ---- Today in Catalonia (/ca/avui/, /es/hoy/, /en/today/) -----------------
    A morning check, read top to bottom on a phone: one card per question, the
