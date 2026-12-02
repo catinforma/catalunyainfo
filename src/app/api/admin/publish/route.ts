@@ -103,6 +103,7 @@ import { zbeFamilyPaths } from "@/lib/programmatic/zbe/sitemap";
 import { grossaCheckPublishPaths } from "@/lib/programmatic/grossa-check/sitemap";
 import { ninoCheckPublishPaths } from "@/lib/programmatic/nino-check/sitemap";
 import { weeklyMarketsPaths } from "@/lib/programmatic/weekly-markets/sitemap";
+import { itvStationsPaths } from "@/lib/programmatic/itv-stations/sitemap";
 import { recyclingCentresPaths } from "@/lib/programmatic/recycling-centres/sitemap";
 import { zonaAzulPaths } from "@/lib/programmatic/zona-azul/sitemap";
 import { authoriseDeployRequest, describeError } from "@/lib/admin/deploy-auth";
@@ -624,6 +625,17 @@ export async function POST(request: Request) {
     // fair, market and election pages that gained the town-hub link go out with
     // their own groups.
     if (wants("deixalleries")) codePaths.push(...recyclingCentresPaths().map((entry) => entry.path));
+    // ITV stations of Catalonia (/ca/itv/…, /es/itv/…,
+    // /en/itv-stations-catalonia/…; 2 Dec 2026, informes/2026-12-02-temes-cotxe.md
+    // brief 1): ISR code routes (dynamicParams = true, revalidate 1800: "open
+    // today/now" moves) from the committed snapshot
+    // lib/programmatic/itv-stations/snapshot.json (Generalitat register
+    // 7dyp-y4dd) and the hand-structured schedules.ts, shipped by the deploy;
+    // this group revalidates, purges and IndexNow-pings the three hubs and the
+    // 150 station pages. Re-run it after a deploy with a rebuilt snapshot
+    // (`npm run itv-stations:snapshot -- build`). The ITV calculator and the
+    // town pages that gained a link go out with their own groups.
+    if (wants("itv-estacions")) codePaths.push(...itvStationsPaths().map((entry) => entry.path));
     // The Catalan work calendar guide gained one sentence linking to the
     // Spain hub (Spanish edition); it goes out once, on its own.
     if (wants("calendario-2027-espana-links")) published.push(await publishHolidayGuide());

@@ -108,6 +108,7 @@ import { ZBE_CITIES } from "@/lib/programmatic/zbe/cities";
 import { zbeHubTranslations } from "@/lib/programmatic/zbe/paths";
 import { CITIES as ZONA_AZUL_CITIES } from "@/lib/programmatic/zona-azul/data";
 import { marketsHubTranslations } from "@/lib/programmatic/weekly-markets/paths";
+import { itvHubTranslations } from "@/lib/programmatic/itv-stations/paths";
 import { rcHubTranslations } from "@/lib/programmatic/recycling-centres/paths";
 import { SNAPSHOT as RC_SNAPSHOT } from "@/lib/programmatic/recycling-centres/data";
 import { zaHubTranslations } from "@/lib/programmatic/zona-azul/paths";
@@ -305,6 +306,12 @@ function topLandingTools(): LiveTool[] {
     name: "Recycling centres (deixalleries) in Catalonia's largest towns",
     hubs: rcHubTranslations(),
     description: `whether each recycling centre (deixalleria) of ${RC_SNAPSHOT.pilot.length} of the largest towns of Catalonia is open today, its weekly hours, address and phone, what it takes, the holiday rule only when the register states one, and the mobile units, from the Generalitat's register of facilities (open data 8gmd-gz7i) with the reading date.`,
+  });
+  // 2 Dec 2026: the 50 ITV (vehicle inspection) stations of Catalonia.
+  out.push({
+    name: "ITV (vehicle inspection) stations in Catalonia",
+    hubs: itvHubTranslations(),
+    description: "whether each of Catalonia's 50 ITV stations is open today and on Saturday, its weekly hours and the special days its operator lists, address, phone, operator and booking link, the official maximum price and the nearest stations, from the Generalitat's register of ITV stations (open data 7dyp-y4dd) with the reading date; never open on a holiday unless the register names the day.",
   });
   return out;
 }

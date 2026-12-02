@@ -22,6 +22,7 @@ import { resolveMunicipality, townRouteExists } from "../src/lib/programmatic/ho
 import { englishTownDataset, municipalityDataset } from "../src/lib/programmatic/holidays/structured.ts";
 import { MARKET_TOWN_SLUGS, marketsTownPath } from "../src/lib/programmatic/weekly-markets/paths.ts";
 import { RC_TOWN_SLUGS, rcTownPath } from "../src/lib/programmatic/recycling-centres/paths.ts";
+import { ITV_STATIONS, itvHubPath, itvStationPath, itvStationsInTown } from "../src/lib/programmatic/itv-stations/paths.ts";
 import { workingDaysPath } from "../src/lib/programmatic/working-days/copy.ts";
 import { townPlaceId } from "../src/lib/seo/jsonld.ts";
 import { isLowDemandPath } from "../src/lib/seo/low-demand.ts";
@@ -55,6 +56,8 @@ function allPages(): Page[] {
   for (const locale of ["ca", "es", "en"] as const) for (const slug of MARKET_TOWN_SLUGS) out.push({ family: "markets", locale, slug, path: marketsTownPath(locale, slug) });
   // 1 Dec 2026: the recycling-centre pilot (50 towns), every language.
   for (const locale of ["ca", "es", "en"] as const) for (const slug of RC_TOWN_SLUGS) out.push({ family: "recycling", locale, slug, path: rcTownPath(locale, slug) });
+  // 2 Dec 2026: the 50 ITV stations (Barcelona has six), every language; slug = the town's.
+  for (const locale of ["ca", "es", "en"] as const) for (const [station, town] of ITV_STATIONS) out.push({ family: "itv", locale, slug: town, path: itvStationPath(locale, station) });
   return out;
 }
 const PAGES = allPages();
@@ -70,6 +73,9 @@ function targetExists(path: string, locale: Locale, slug: string): TownFamily | 
   if (path === electionPath(locale, slug)) return resolveElectionPage(locale, locale, slug) ? "elections" : null;
   if (path === marketsTownPath(locale, slug)) return (MARKET_TOWN_SLUGS as readonly string[]).includes(slug) ? "markets" : null;
   if (path === rcTownPath(locale, slug)) return (RC_TOWN_SLUGS as readonly string[]).includes(slug) ? "recycling" : null;
+  if (ITV_STATIONS.some(([station, town]) => town === slug && path === itvStationPath(locale, station))) return "itv";
+  // A town with several stations (Barcelona) links the ITV hub, which lists them.
+  if (path === itvHubPath(locale) && itvStationsInTown(slug).length > 1) return "itv";
   return null;
 }
 
@@ -112,9 +118,16 @@ test("the pages of one town link each other both ways, the holiday page first", 
   let pairs = 0;
   for (const group of bySlugLocale.values()) {
     for (const a of group) {
-      const links = townHub(a.slug, a.locale, a.family, TODAY)?.links.map((l) => pathOnly(l.href)) ?? [];
+      const links = townHub(a.slug, a.locale, a.family, TODAY)?.links.flatMap((l) => [l.href, ...(l.more ?? []).map((m) => m.href)].map(pathOnly)) ?? [];
       for (const b of group) {
         if (a === b) continue;
+        // Barcelona's six ITV stations link each other in their own "nearest stations" table, not in the town block.
+        if (a.family === b.family) continue;
+        if (b.family === "itv" && itvStationsInTown(b.slug).length > 1) {
+          assert.ok(links.includes(itvHubPath(b.locale)), `${a.path} does not link the ITV hub`);
+          pairs += 1;
+          continue;
+        }
         // A fair page is linked while one of its fairs is still to end.
         const fairOver = b.family === "fair" && !towns().find((t) => t.slug === b.slug)!.fairs.some((f) => f.end >= TODAY);
         if (fairOver) continue;
@@ -191,11 +204,16 @@ test("the election pages this block assumes are exactly the elections family's",
 
 test("the block stays small: under 1.2 KB of markup on every page", () => {
   let max = 0;
+  let worst = "";
   for (const p of PAGES) {
     const hub = townHub(p.slug, p.locale, p.family, TODAY);
-    if (hub) max = Math.max(max, Buffer.byteLength(markup(hub), "utf8"));
+    const size = hub ? Buffer.byteLength(markup(hub), "utf8") : 0;
+    if (size > max) {
+      max = size;
+      worst = p.path;
+    }
   }
-  assert.ok(max > 0 && max <= 1200, `largest block ${max} bytes`);
+  assert.ok(max > 0 && max <= 1200, `largest block ${max} bytes (${worst})`);
 });
 
 test("one Place per town: the holiday, election and fair pages share its @id, and the crumbs its name", () => {

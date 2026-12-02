@@ -13,6 +13,7 @@ import { slugify } from "@/lib/programmatic/holidays/slug";
 import { unlistedCopy } from "@/lib/programmatic/holidays/unlisted-copy";
 import { marketsTownH1 } from "@/lib/programmatic/weekly-markets/copy";
 import { hasMarketsPage, marketsTownPath } from "@/lib/programmatic/weekly-markets/paths";
+import { itvHubPath, itvStationLinkLabel, itvStationPath, itvStationsInTown, itvTownStationsLabel } from "@/lib/programmatic/itv-stations/paths";
 import { hasRecyclingPage, rcTownLinkLabel, rcTownPath } from "@/lib/programmatic/recycling-centres/paths";
 import { workingDaysLinkFor, workingDaysPath } from "@/lib/programmatic/working-days/copy";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
@@ -47,7 +48,7 @@ import { isLowDemandPath } from "@/lib/seo/low-demand";
  *    test holds that against the elections family).
  */
 
-export type TownFamily = "holidays" | "fair" | "elections" | "markets" | "recycling";
+export type TownFamily = "holidays" | "fair" | "elections" | "markets" | "recycling" | "itv";
 
 export interface TownHubLink {
   href: string;
@@ -154,6 +155,14 @@ export function townHub(slug: string, locale: Locale, current: TownFamily, today
   if (current !== "recycling" && hasRecyclingPage(slug)) {
     const path = rcTownPath(locale, slug);
     if (linkable(path)) links.push({ href: path, label: rcTownLinkLabel(name, locale), family: "recycling" });
+  }
+
+  // 2 Dec 2026 (informes/2026-12-02-temes-cotxe.md brief 1): the town's ITV station (/ca/itv/<station>/), every language.
+  // Barcelona has six: one line to the hub, which lists them all ("itv barcelona" is a hub query), keeping the block small.
+  if (current !== "itv") {
+    const stations = itvStationsInTown(slug).filter((st) => linkable(itvStationPath(locale, st.slug)));
+    if (stations.length === 1) links.push({ href: itvStationPath(locale, stations[0]!.slug), label: itvStationLinkLabel(name, null, locale), family: "itv" });
+    else if (stations.length > 1 && linkable(itvHubPath(locale))) links.push({ href: itvHubPath(locale), label: itvTownStationsLabel(name, stations.length, locale), family: "itv" });
   }
 
   if (current !== "elections" && hasElectionPage(slug, locale)) {
