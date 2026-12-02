@@ -2,6 +2,7 @@ import type { Block } from "@/lib/content/blocks";
 import { plansFor } from "@/lib/content/holidays/bridges";
 import { HOLIDAYS_BY_YEAR, addDays, daysBetween, holidayOn, shortDate, weekdayIndex } from "@/lib/content/holidays/calendar";
 import type { Locale } from "@/lib/i18n/config";
+import { FAIRS_BRIDGE_WEATHER } from "@/lib/programmatic/christmas-fairs/bridge";
 import { fairsHubPath } from "@/lib/programmatic/christmas-fairs/paths";
 import { barcelonaDec7, barcelonaDec7Answer, barcelonaDec7Question } from "@/lib/programmatic/holidays/barcelona-dec7";
 import { datePath } from "@/lib/programmatic/holidays/paths";
@@ -392,12 +393,12 @@ function bridgeMarkets(locale: Locale): string {
   const when = range(sl.from, sl.to, locale);
   const h = (t: string) => String(Number(t.slice(0, 2)));
   if (locale === "ca") {
-    return `**Mercats de Nadal.** La 45a Fira de l'Avet d'Espinelves (Osona) és del 28 de novembre al 8 de desembre de 2026, segons l'Ajuntament d'Espinelves, i el Mercat Medieval de Vic comença el 5 de desembre, segons l'agenda de l'Ajuntament de Vic (mireu-ne el programa abans d'anar-hi). La Fira de Santa Llúcia de Barcelona és **${when}**, de ${h(sl.open)} a ${h(sl.close)} h, a l'avinguda de la Catedral, segons l'[Agenda Cultural de la Generalitat](${sl.url}): oberta tot el pont. Tots, a ${b2link("christmas", "ca", "la guia de mercats de Nadal")}, i les fires amb data oficial de cada poble, a [fires de Nadal per municipi](${fairsHubPath("ca")}).`;
+    return `**Mercats de Nadal.** La 45a Fira de l'Avet d'Espinelves (Osona) és del 28 de novembre al 8 de desembre de 2026, segons l'Ajuntament d'Espinelves, i el Mercat Medieval de Vic comença el 5 de desembre, segons l'agenda de l'Ajuntament de Vic (mireu-ne el programa abans d'anar-hi). La Fira de Santa Llúcia de Barcelona és **${when}**, de ${h(sl.open)} a ${h(sl.close)} h, a l'avinguda de la Catedral, segons l'[Agenda Cultural de la Generalitat](${sl.url}): oberta tot el pont. Tots, a ${b2link("christmas", "ca", "la guia de mercats de Nadal")}, i les fires amb data confirmada que obren aquest pont, poble per poble, a [fires de Nadal del pont de la Puríssima](${fairsHubPath("ca")}).`;
   }
   if (locale === "es") {
-    return `**Mercados de Navidad.** La 45ª Fira de l'Avet de Espinelves (Osona) es del 28 de noviembre al 8 de diciembre de 2026, según el Ayuntamiento de Espinelves, y el Mercat Medieval de Vic empieza el 5 de diciembre, según la agenda del Ayuntamiento de Vic (consultad el programa antes de ir). La Fira de Santa Llúcia de Barcelona es **${when}**, de ${h(sl.open)} a ${h(sl.close)} h, en la avenida de la Catedral, según la [Agenda Cultural de la Generalitat](${sl.url}): abierta todo el puente. Todos, en ${b2link("christmas", "es", "la guía de mercados de Navidad")}, y las ferias con fecha oficial de cada pueblo, en [ferias de Navidad por municipio](${fairsHubPath("es")}).`;
+    return `**Mercados de Navidad.** La 45ª Fira de l'Avet de Espinelves (Osona) es del 28 de noviembre al 8 de diciembre de 2026, según el Ayuntamiento de Espinelves, y el Mercat Medieval de Vic empieza el 5 de diciembre, según la agenda del Ayuntamiento de Vic (consultad el programa antes de ir). La Fira de Santa Llúcia de Barcelona es **${when}**, de ${h(sl.open)} a ${h(sl.close)} h, en la avenida de la Catedral, según la [Agenda Cultural de la Generalitat](${sl.url}): abierta todo el puente. Todos, en ${b2link("christmas", "es", "la guía de mercados de Navidad")}, y las ferias con fecha confirmada que abren este puente, pueblo por pueblo, en [ferias de Navidad del puente de la Purísima](${fairsHubPath("es")}).`;
   }
-  return `**Christmas markets.** The 45th Fira de l'Avet in Espinelves (Osona) runs from 28 November to 8 December 2026, according to Espinelves town council, and the Vic Medieval Market starts on 5 December, according to Vic town council's listings (check the programme before you go). Barcelona's Fira de Santa Llúcia runs **${when}**, ${sl.open} to ${sl.close}, on Avinguda de la Catedral, according to the [Catalan government's cultural agenda](${sl.url}): open all through the long weekend. All of them are in ${b2link("christmas", "en", "our Christmas markets guide")}, and each town's markets with official dates in [Christmas markets by town](${fairsHubPath("en")}).`;
+  return `**Christmas markets.** The 45th Fira de l'Avet in Espinelves (Osona) runs from 28 November to 8 December 2026, according to Espinelves town council, and the Vic Medieval Market starts on 5 December, according to Vic town council's listings (check the programme before you go). Barcelona's Fira de Santa Llúcia runs **${when}**, ${sl.open} to ${sl.close}, on Avinguda de la Catedral, according to the [Catalan government's cultural agenda](${sl.url}): open all through the long weekend. All of them are in ${b2link("christmas", "en", "our Christmas markets guide")}, and the markets with confirmed dates open this long weekend, town by town, in [Christmas markets over the Purísima long weekend](${fairsHubPath("en")}).`;
 }
 
 function bridgeMuseums(locale: Locale): string {
@@ -610,7 +611,7 @@ export function buildDecemberBridgeBody(locale: Locale): Block[] {
         `**Pessebres vivents.** El calendari, amb les dates de cada un quan les publiquen, és a ${b2link("pessebres", "ca", "la guia de pessebres vivents")}.`,
         `**Nadal a Barcelona.** Els llums, el pessebre de la plaça de Sant Jaume i què obre per les festes, a ${b2link("christmasBarcelona", "ca", "l'encesa de llums de Nadal a Barcelona")}.`,
         `**Neu i esquí.** Baqueira Beret ha ajornat l'obertura que tenia prevista per al dissabte 28 de novembre i anunciarà la nova data segons la neu (nota de l'estació del 24 de novembre de 2026); les estacions d'FGC marquen el 4 de desembre al calendari; cap obertura és segura fins que no hi ha neu. Mira ${b2link("snowNow", "ca", "si hi ha neu al Pirineu avui")} i ${b2link("ski", "ca", "les estacions d'esquí de Catalunya")}.`,
-        `**El temps.** Les mitjanes del desembre són a ${b2link("climate", "ca", "la guia del temps a Barcelona mes a mes")}.`,
+        `**El temps.** La previsió per al pont, poble per poble, és a la [predicció municipal del Meteocat](${FAIRS_BRIDGE_WEATHER.meteocat}), i els avisos per neu, vent o pluja, als [avisos de l'AEMET a Catalunya](${FAIRS_BRIDGE_WEATHER.aemetWarnings.ca}). Les mitjanes del desembre són a ${b2link("climate", "ca", "la guia del temps a Barcelona mes a mes")}.`,
       ),
       ...paras(
         `I el diumenge següent, 13 de desembre, és ${b2link("marato", "ca", "La Marató de 3Cat")}, dedicada enguany a les malalties neurodegeneratives i neuromusculars.`,
@@ -704,7 +705,7 @@ export function buildDecemberBridgeBody(locale: Locale): Block[] {
         `**Belenes vivientes.** El calendario, con las fechas de cada uno cuando se publican, está en ${b2link("pessebres", "es", "la guía de belenes vivientes")}.`,
         `**Navidad en Barcelona.** Las luces, el belén de la plaza de Sant Jaume y qué abre en las fiestas, en ${b2link("christmasBarcelona", "es", "el encendido de luces de Navidad en Barcelona")}.`,
         `**Nieve y esquí.** Baqueira Beret ha aplazado la apertura que tenía prevista para el sábado 28 de noviembre y anunciará la nueva fecha según la nieve (nota de la estación del 24 de noviembre de 2026); las estaciones de FGC marcan el 4 de diciembre en su calendario; ninguna apertura es segura hasta que hay nieve. Mira ${b2link("snowNow", "es", "si hay nieve en el Pirineo hoy")} y ${b2link("ski", "es", "las estaciones de esquí de Cataluña")}.`,
-        `**El tiempo.** Las medias de diciembre están en ${b2link("climate", "es", "la guía del tiempo en Barcelona mes a mes")}.`,
+        `**El tiempo.** La previsión para el puente, pueblo por pueblo, está en la [predicción municipal del Meteocat](${FAIRS_BRIDGE_WEATHER.meteocat}), y los avisos por nieve, viento o lluvia, en los [avisos de la AEMET en Cataluña](${FAIRS_BRIDGE_WEATHER.aemetWarnings.es}). Las medias de diciembre están en ${b2link("climate", "es", "la guía del tiempo en Barcelona mes a mes")}.`,
       ),
       ...paras(
         `Y el domingo siguiente, 13 de diciembre, es ${b2link("marato", "es", "La Marató de 3Cat")}, dedicada este año a las enfermedades neurodegenerativas y neuromusculares.`,
@@ -797,7 +798,7 @@ export function buildDecemberBridgeBody(locale: Locale): Block[] {
       `**Living nativity scenes.** The calendar, with each one's dates once published, is in ${b2link("pessebres", "en", "our living nativity scenes guide")}.`,
       `**Christmas in Barcelona.** The lights, the Plaça de Sant Jaume nativity scene and what is open over the holidays: ${b2link("christmasBarcelona", "en", "the Barcelona Christmas lights switch-on")}.`,
       `**Snow and skiing.** Baqueira Beret has postponed the opening it had planned for Saturday 28 November and will announce a new date depending on the snow (the resort's note of 24 November 2026); the FGC resorts show 4 December on their calendars; no opening is certain until the snow is there. Check ${b2link("snowNow", "en", "whether there is snow in the Pyrenees today")} and ${b2link("ski", "en", "Catalonia's ski resorts")}.`,
-      `**Weather.** December averages are in ${b2link("climate", "en", "our Barcelona weather by month guide")}.`,
+      `**Weather.** The forecast for the long weekend, town by town, is on [Meteocat's forecast by municipality](${FAIRS_BRIDGE_WEATHER.meteocat}), and snow, wind or rain warnings on [AEMET's warnings for Catalonia](${FAIRS_BRIDGE_WEATHER.aemetWarnings.en}). December averages are in ${b2link("climate", "en", "our Barcelona weather by month guide")}.`,
     ),
     ...paras(
       `And the following Sunday, 13 December, is ${b2link("marato", "en", "La Marató de 3Cat")}, the TV3 telethon, this year for neurodegenerative and neuromuscular diseases.`,

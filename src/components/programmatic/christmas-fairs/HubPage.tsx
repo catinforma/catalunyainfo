@@ -12,6 +12,7 @@ import { getMessages } from "@/lib/i18n";
 import { hubLead, hubMeta, labels, statusLabels, townName } from "@/lib/programmatic/christmas-fairs/copy";
 import { FAIRS, comarcaOf, familyLastChecked, hasEnglish, pendingMarkets, towns, townsByProvince } from "@/lib/programmatic/christmas-fairs/data";
 import { shortRange } from "@/lib/programmatic/christmas-fairs/format";
+import { FAIRS_BRIDGE_ANCHOR, bridgeFairs, bridgeHeading, bridgeIntro, bridgeWeather } from "@/lib/programmatic/christmas-fairs/bridge";
 import { hubFaqItems, hubTopRows } from "@/lib/programmatic/christmas-fairs/page-facts";
 import { fairsHubPath, townPath, type FairsLocale } from "@/lib/programmatic/christmas-fairs/paths";
 import { weekendHubPath } from "@/lib/programmatic/weekend/paths";
@@ -44,6 +45,8 @@ export function HubPage({ locale }: { locale: FairsLocale }) {
   const checked = familyLastChecked();
   const meta = hubMeta(locale, counts, checked);
   const steps = NEXT_STEPS[locale];
+  const bridge = bridgeFairs(FAIRS);
+  const weather = bridgeWeather(locale);
   const groups = townsByProvince().map((g) => ({
     province: g.province,
     towns: g.towns.filter((town) => locale !== "en" || hasEnglish(town)),
@@ -74,6 +77,27 @@ export function HubPage({ locale }: { locale: FairsLocale }) {
 
           {/* The most searched fairs at a glance (facts.ts, 25 Nov 2026): dates, hours and place from the same data as their pages. */}
           <TopFairsTable rows={hubTopRows(locale)} locale={locale} />
+
+          {/* 2 Dec 2026 (christmas-fairs/bridge.ts): the fairs on over the 5-8 Dec long weekend, confirmed dates only.
+              Static page: a date-guard test makes it go after 8 Dec. */}
+          {bridge.length > 0 ? (
+            <section aria-labelledby={FAIRS_BRIDGE_ANCHOR}>
+              <h2 id={FAIRS_BRIDGE_ANCHOR}>{bridgeHeading(locale)}</h2>
+              <p>{bridgeIntro(locale, bridge.length)}</p>
+              <FairRows fairs={bridge} locale={locale} />
+              <p>
+                {weather.before}{" "}
+                <a href={weather.forecast.href} rel="noopener" target="_blank">
+                  {weather.forecast.label}
+                </a>
+                {weather.middle}{" "}
+                <a href={weather.warnings.href} rel="noopener" target="_blank">
+                  {weather.warnings.label}
+                </a>
+                {weather.after} <Link href={b2href("decemberBridge", locale)}>{B2_TITLES.decemberBridge[locale]}</Link>.
+              </p>
+            </section>
+          ) : null}
 
           <h2 id="pendents">{t.pending}</h2>
           <p>{t.pendingIntro}</p>

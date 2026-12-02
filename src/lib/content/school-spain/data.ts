@@ -221,7 +221,15 @@ export const REGION_DATA: readonly RegionData[] = [
           "Los consejos escolares municipales acuerdan hasta dos días de libre disposición y los proponen a la Delegación antes del 15 de octubre de 2026.",
       },
     ],
-    verifiedAt: "2026-11-06",
+    // 2 Dec 2026 (worker 28A): the seven provincial PDFs re-downloaded (HTTP 200) and their Christmas lines read
+    // again, unchanged: Almería "Las vacaciones de Navidad comprenderán desde el día 24 de diciembre de 2026" (+ 23
+    // Dec non-teaching), Cádiz "Desde el 23 de diciembre de 2026 hasta el 8 de enero de 2027", Córdoba "Desde el 23 de
+    // diciembre de 2026 al 6 de enero de 2027" (+ 7 Jan "no lectivos provinciales"), Granada "entre los días 23 de
+    // diciembre de 2026 y el 6" de enero, Huelva "entre el 23 de diciembre de 2026 y el 7 de enero", Málaga "23 de
+    // diciembre de 2026 al 6 de enero de 2027", Sevilla "Desde el 24 de diciembre de 2026 al 7 de enero de 2027" (+ 8
+    // Jan). Jaén: the Junta's calendar portal links only its per-school lookup (a script app, "carácter exclusivamente
+    // ilustrativo"); no provincial resolution found, so it stays "por confirmar".
+    verifiedAt: "2026-12-02",
   },
 
   /* ------------------------------------------------------------------ Aragón */
