@@ -24,11 +24,32 @@ import { EXEMPT_PER_TICKET } from "@/lib/programmatic/lottery-tax/rules";
 import { CATEGORY_LABEL, madridTime } from "./client-copy";
 import type { CheckerData } from "./data";
 import { drawComplete, neighbours } from "./engine";
+import { checkPath } from "./paths";
 import { CATEGORIES, DECIMO_PRICE, DRAWN, DRAWN_TOTAL, DRAW_DATE, EUROS_PER_SERIES, PRIZES_PER_SERIES, PROGRAMME_CONFIRMED, PROGRAMME_YEAR, SOURCES, perDecimo, perEuro, type CategoryId } from "./programme";
 import { caEl } from "@/lib/programmatic/holidays/format";
 
 /** The day the page's facts were last checked (the BOE search and quotes; SELAE re-tested, 403). */
 export const CHECK_AS_OF = "2026-11-18";
+
+/**
+ * RTVE, the public broadcaster that airs the draw (2 Dec 2026, curl + grep):
+ *  - its number checker https://www.rtve.es/loterias/loteria-navidad/buscador/
+ *    answers 200 (title still «Comprobar Lotería de Navidad 2025 | Premios por
+ *    número»; menu item «Comprueba tu número»). It says «Esta información
+ *    suministrada por SELAE es provisional y podría estar sujeta a errores» and
+ *    «Para la asignación de premios solo será válido el contenido del Sistema
+ *    Informático Central de SELAE».
+ *  - 2025 broadcast (RTVE, 19 Dec 2025, NADAL_URLS.tv2025): «Será a partir de
+ *    las 08:00 horas en La 1, TVE Internacional y RTVE Play».
+ *  - 2026 broadcast: nothing announced on https://www.rtve.es/loterias/loteria-navidad/
+ *    (2025's note came out on 19 December).
+ * SELAE (www.loteriasyapuestas.es, www.selae.es) still answered 403 to the
+ * server on 2 Dec 2026, so its own pages are cited as last read in the guide.
+ */
+export const RTVE_CHECKER = "https://www.rtve.es/loterias/loteria-navidad/buscador/";
+export const RTVE_READ = "2026-12-02";
+/** From this day a test fails until RTVE (and SELAE, if readable) are re-read for the 2026 broadcast and RTVE_READ moves. */
+export const RTVE_REREAD_BY = "2026-12-19";
 
 export const TITLE_LIMIT = 65;
 export const DESCRIPTION_LIMIT = 160;
@@ -51,6 +72,8 @@ export function checkSources(data: CheckerData): { name: string; url: string; pu
     { name: SOURCES.selaeProgramme.name, url: SOURCES.selaeProgramme.url, publisher: "SELAE" },
     { name: SOURCES.boe2010.name, url: SOURCES.boe2010.url, publisher: "BOE" },
     { name: "Lotería Nacional: comprobador de números", url: U.lnac, publisher: "SELAE" },
+    { name: "Comprobar Lotería de Navidad: buscador de premios por número", url: RTVE_CHECKER, publisher: "RTVE" },
+    { name: "RTVE da inicio a su programación navideña con el Sorteo de la Lotería (19/12/2025)", url: U.tv2025, publisher: "RTVE" },
     { name: "Dossier de prensa del Sorteo Extraordinario de Navidad 2025", url: U.dossier2025, publisher: "SELAE" },
     { name: "Lista oficial de premios del Sorteo Extraordinario de Navidad del 22 de diciembre de 2025", url: U.list2025, publisher: "SELAE" },
     { name: "¿Cómo cobro los premios de resguardos comprados en la Red Comercial?", url: U.collect, publisher: "SELAE" },
@@ -375,34 +398,51 @@ export function payText(locale: Locale): { heading: string; items: string[]; aft
   });
 }
 
-export function officialText(locale: Locale): { heading: string; items: string[] } {
+/**
+ * "Cómo comprobar la Lotería de Navidad": the page's how-to, right under the
+ * checker (2 Dec 2026; before, it sat at the foot as "Cómo comprobar el décimo
+ * en SELAE"). Worded for the queries the page shows for ("comprobar lotería de
+ * navidad 2026", "buscador loteria navidad 2026", "buscar numero de navidad
+ * 2026"): here, SELAE's checker, RTVE's (with RTVE's own warning that SELAE's
+ * data are provisional), the Lista Oficial and the shops; then the prize table
+ * and the hub. Only the Lista Oficial is valid for payment, said every time.
+ */
+export function officialText(locale: Locale): { heading: string; items: string[]; after: string } {
+  const table = link(`${checkPath(locale)}#premios`, L(locale, { es: "tabla de premios", ca: "taula de premis", en: "prize table" }));
+  const rtve = link(RTVE_CHECKER, L(locale, { es: "buscador «Comprueba tu número» de RTVE", ca: "cercador «Comprueba tu número» de RTVE", en: "RTVE's \"Comprueba tu número\" search" }));
   return L(locale, {
     es: {
-      heading: "Cómo comprobar el décimo en SELAE",
+      heading: `Cómo comprobar la Lotería de Navidad ${PROGRAMME_YEAR}: aquí, en SELAE o en RTVE`,
       items: [
-        `En el ${link(U.lnac, "comprobador de la Lotería Nacional")} de SELAE («Comprueba tus números»), con el número de cinco cifras.`,
-        `En la Lista Oficial de Premios, que SELAE cuelga en PDF la tarde del sorteo (la de 2025 es ${link(U.list2025, "esta")}): es la única que vale para cobrar.`,
-        "En cualquier punto de venta de Loterías y Apuestas del Estado.",
-        `Dónde se ha vendido cada premio principal, por provincias y municipios: ${hub("es", "dónde ha tocado el Gordo")}.`,
+        `**Aquí, el ${drawDay("es", false)}:** escribe el número de cinco cifras del décimo y lo que juegas. El comprobador se actualiza a medida que SELAE publica los números y no te dirá «sin premio» hasta tener los ${count(DRAWN_TOTAL, "es")} que salen del bombo.`,
+        `**En SELAE**, que organiza el sorteo: el ${link(U.lnac, "comprobador de la Lotería Nacional")} («Comprueba tus números»).`,
+        `**En RTVE**, que emite el sorteo: el ${rtve}. La propia RTVE avisa de que los datos de SELAE que muestra son provisionales y de que para los premios solo vale el sistema central de SELAE.`,
+        `**En la Lista Oficial de Premios**, el PDF que SELAE publica la tarde del sorteo (la de 2025 es ${link(U.list2025, "esta")}): es la única que vale para cobrar.`,
+        "**En cualquier punto de venta** de Loterías y Apuestas del Estado. Si compraste el décimo por internet, SELAE te avisa del premio.",
       ],
+      after: `Cuánto paga cada premio, por décimo y por euro, en la ${table}. Dónde se ha vendido cada premio principal, por provincias y municipios: ${hub("es", "dónde ha tocado el Gordo")}.`,
     },
     ca: {
-      heading: "Com comprovar el dècim a SELAE",
+      heading: `Com comprovar la Loteria de Nadal ${PROGRAMME_YEAR}: aquí, a SELAE o a RTVE`,
       items: [
-        `Al ${link(U.lnac, "comprovador de la Loteria Nacional")} de SELAE («Comprueba tus números»), amb el número de cinc xifres.`,
-        `A la Llista Oficial de Premis, que SELAE penja en PDF la tarda del sorteig (la del 2025 és ${link(U.list2025, "aquesta")}): és l'única que val per cobrar.`,
-        "A qualsevol punt de venda de Loteries i Apostes de l'Estat.",
-        `On s'ha venut cada premi gros, per províncies i municipis: ${hub("ca", "on ha tocat la loteria de Nadal")}.`,
+        `**Aquí, el ${drawDay("ca", false)}:** escriu el número de cinc xifres del dècim i el que hi jugues. El comprovador s'actualitza a mesura que SELAE publica els números i no et dirà «sense premi» fins que tingui els ${count(DRAWN_TOTAL, "ca")} que surten del bombo.`,
+        `**A SELAE**, que organitza el sorteig: el ${link(U.lnac, "comprovador de la Loteria Nacional")} («Comprueba tus números»).`,
+        `**A RTVE**, que emet el sorteig: el ${rtve}. La mateixa RTVE avisa que les dades de SELAE que mostra són provisionals i que per als premis només val el sistema central de SELAE.`,
+        `**A la Llista Oficial de Premis**, el PDF que SELAE publica la tarda del sorteig (la del 2025 és ${link(U.list2025, "aquesta")}): és l'única que val per cobrar.`,
+        "**A qualsevol punt de venda** de Loteries i Apostes de l'Estat. Si vas comprar el dècim per internet, SELAE t'avisa del premi.",
       ],
+      after: `Quant paga cada premi, per dècim i per euro, a la ${table}. On s'ha venut cada premi gros, per províncies i municipis: ${hub("ca", "on ha tocat la loteria de Nadal")}.`,
     },
     en: {
-      heading: "How to check your décimo with SELAE",
+      heading: `How to check the ${PROGRAMME_YEAR} Spanish Christmas Lottery: here, with SELAE or RTVE`,
       items: [
-        `On SELAE's ${link(U.lnac, "Lotería Nacional checker")} ("Comprueba tus números"), with the five-digit number.`,
-        `On the Lista Oficial de Premios, which SELAE posts as a PDF on the afternoon of the draw (${link(U.list2025, "the 2025 one")}): the only list valid for payment.`,
-        "At any Loterías y Apuestas del Estado lottery shop.",
-        `Where each main prize was sold, by province and town: ${hub("en", "Christmas Lottery results")}.`,
+        `**Here, on ${drawDay("en", false)}:** type the décimo's five-digit number and how much you play. The checker updates as SELAE publishes the numbers and will not say "no prize" until it has all ${count(DRAWN_TOTAL, "en")} drawn from the drum.`,
+        `**With SELAE**, which runs the draw: its ${link(U.lnac, "Lotería Nacional checker")} ("Comprueba tus números").`,
+        `**With RTVE**, which broadcasts the draw: ${rtve}. RTVE itself warns that the SELAE data it shows are provisional and that only SELAE's central system counts for prizes.`,
+        `**On the Lista Oficial de Premios**, the PDF SELAE posts on the afternoon of the draw (${link(U.list2025, "the 2025 one")}): the only list valid for payment.`,
+        "**At any lottery shop** of Loterías y Apuestas del Estado. If you bought the décimo online, SELAE notifies you of the prize.",
       ],
+      after: `What each prize pays, per décimo and per euro: the ${table}. Where each main prize was sold, by province and town: ${hub("en", "Christmas Lottery results")}.`,
     },
   });
 }
@@ -430,32 +470,43 @@ export function checkFaq(locale: Locale): { q: string; a: string }[] {
   const rd = M(perDecimo("reintegro"), locale);
   const g = breakdown(perDecimo("first"), DECIMO_PRICE, 1);
   const ex = M(EXEMPT_PER_TICKET, locale);
+  const drum = { total: count(DRAWN_TOTAL, locale), fifth: count(DRAWN.fifth, locale), pedrea: count(DRAWN.pedrea, locale) };
+  const rtveRead = dateYear(RTVE_READ, locale);
   return L(locale, {
     es: [
+      { q: "¿Cómo saber si me ha tocado la Lotería de Navidad?", a: `Escribe el número de cinco cifras de tu décimo en el comprobador de esta página el ${drawDay("es", false)}, o en el de SELAE («Comprueba tus números») o el de RTVE. Si lo compraste por internet, SELAE te avisa. Para cobrar solo vale la Lista Oficial de Premios de SELAE.` },
       { q: `¿Cuándo se puede comprobar la Lotería de Navidad ${PROGRAMME_YEAR}?`, a: `El ${drawDay("es")}, a medida que salen los números. Esta página se actualiza con los que publica SELAE; la Lista Oficial de Premios, la única válida para cobrar, se publicó en 2025 la tarde del sorteo.` },
       { q: "¿Cuánto cobra la pedrea?", a: `${pd} por décimo de 20 € (${pe} por euro jugado). Son ${count(DRAWN.pedrea, "es")} números, además de los 13 premios principales.` },
       { q: "¿Cuánto cobran las aproximaciones del Gordo?", a: `${a1} por décimo cada una: el número anterior y el posterior al Gordo. Las del segundo cobran ${M(perDecimo("approxSecond"), "es")} y las del tercero ${M(perDecimo("approxThird"), "es")}.` },
       { q: "¿Qué es el reintegro?", a: `Que te devuelven lo jugado: ${rd} por décimo si tu número acaba en la misma cifra que el Gordo (salvo el propio Gordo).` },
       { q: "¿Cuánto se queda Hacienda de un décimo premiado?", a: `El 20 % de lo que pasa de ${ex} por décimo. Del Gordo (${M(g.gross, "es")}) se retienen ${M(g.withholding, "es")} y cobras ${M(g.net, "es")}. Los demás premios, salvo el segundo y el tercero, no pagan nada.` },
       { q: "¿Qué lista vale para cobrar?", a: "Solo la Lista Oficial de Premios de SELAE. Ningún comprobador, tampoco este, sustituye a esa lista." },
+      { q: "¿Cuántos premios salen del bombo y cuántos faltan por salir?", a: `Salen ${drum.total}: el Gordo, el segundo, el tercero, los dos cuartos, los ${drum.fifth} quintos y los ${drum.pedrea} de la pedrea. Mientras dura el sorteo, este comprobador dice cuántos números ha leído ya en SELAE.` },
+      { q: "¿Dónde se puede ver el sorteo en directo?", a: `En 2025, según RTVE, se emitió en directo desde las 8:00 en La 1, TVE Internacional y RTVE Play. RTVE aún no había anunciado la emisión de ${PROGRAMME_YEAR} el ${rtveRead}.` },
       { q: "¿Hasta cuándo se puede cobrar un décimo premiado?", a: "Tres meses, contados desde el día siguiente al sorteo, según SELAE. Para el sorteo de 2025, el último día fue el 23 de marzo de 2026." },
     ],
     ca: [
+      { q: "Com puc saber si m'ha tocat la Loteria de Nadal?", a: `Escriu el número de cinc xifres del teu dècim al comprovador d'aquesta pàgina el ${drawDay("ca", false)}, o al de SELAE («Comprueba tus números») o al de RTVE. Si el vas comprar per internet, SELAE t'avisa. Per cobrar només val la Llista Oficial de Premis de SELAE.` },
       { q: `Quan es pot comprovar la Loteria de Nadal ${PROGRAMME_YEAR}?`, a: `El ${drawDay("ca")}, a mesura que surten els números. Aquesta pàgina s'actualitza amb els que publica SELAE; la Llista Oficial de Premis, l'única vàlida per cobrar, es va publicar el 2025 la tarda del sorteig.` },
       { q: "Quant cobra la pedrea?", a: `${pd} per dècim de 20 € (${pe} per euro jugat). Són ${count(DRAWN.pedrea, "ca")} números, a més dels 13 premis grossos.` },
       { q: "Quant cobren les aproximacions del Gordo?", a: `${a1} per dècim cadascuna: el número anterior i el posterior al Gordo. Les del segon cobren ${M(perDecimo("approxSecond"), "ca")} i les del tercer ${M(perDecimo("approxThird"), "ca")}.` },
       { q: "Què és el reintegrament?", a: `Que et tornen el que has jugat: ${rd} per dècim si el teu número acaba en la mateixa xifra que el Gordo (llevat del mateix Gordo).` },
       { q: "Quant se n'endú Hisenda d'un dècim premiat?", a: `El 20 % del que passa de ${ex} per dècim. Del Gordo (${M(g.gross, "ca")}) se'n retenen ${M(g.withholding, "ca")} i en cobres ${M(g.net, "ca")}. La resta de premis, llevat del segon i el tercer, no paguen res.` },
       { q: "Quina llista val per cobrar?", a: "Només la Llista Oficial de Premis de SELAE. Cap comprovador, tampoc aquest, no substitueix aquesta llista." },
+      { q: "Quants premis surten del bombo i quants en falten per sortir?", a: `En surten ${drum.total}: el Gordo, el segon, el tercer, els dos quarts, els ${drum.fifth} cinquens i els ${drum.pedrea} de la pedrea. Mentre dura el sorteig, aquest comprovador diu quants números ha llegit ja a SELAE.` },
+      { q: "On es pot veure el sorteig en directe?", a: `El 2025, segons RTVE, es va emetre en directe des de les 8:00 a La 1, TVE Internacional i RTVE Play. RTVE encara no n'havia anunciat l'emissió del ${PROGRAMME_YEAR} ${caEl(rtveRead)}.` },
       { q: "Fins quan es pot cobrar un dècim premiat?", a: "Tres mesos, comptats des de l'endemà del sorteig, segons SELAE. Per al sorteig del 2025, l'últim dia va ser el 23 de març de 2026." },
     ],
     en: [
+      { q: "How do I know if my Christmas Lottery ticket has won?", a: `Type your décimo's five-digit number into the checker on this page on ${drawDay("en", false)}, or into SELAE's ("Comprueba tus números") or RTVE's. If you bought it online, SELAE notifies you. Only SELAE's Lista Oficial de Premios is valid for payment.` },
       { q: `When can I check the ${PROGRAMME_YEAR} Spanish Christmas Lottery?`, a: `On ${drawDay("en")}, as the numbers come out. This page is updated with the numbers SELAE publishes; the Lista Oficial de Premios, the only list valid for payment, was posted on the afternoon of the draw in 2025.` },
       { q: "How much does the pedrea pay?", a: `${pd} per €20 décimo (${pe} per euro played). There are ${count(DRAWN.pedrea, "en")} such numbers, on top of the 13 main prizes.` },
       { q: "What do the numbers next to El Gordo win?", a: `${a1} per décimo each: the numbers just before and just after El Gordo (aproximaciones). Those next to the second prize win ${M(perDecimo("approxSecond"), "en")} and next to the third ${M(perDecimo("approxThird"), "en")}.` },
       { q: "What is the reintegro?", a: `Your money back: ${rd} per décimo if your number ends in the same digit as El Gordo (except El Gordo itself).` },
       { q: "How much tax is taken from a winning décimo?", a: `20% of whatever it wins above ${ex}. El Gordo (${M(g.gross, "en")}) has ${M(g.withholding, "en")} withheld and you keep ${M(g.net, "en")}. Other prizes, except the second and third, pay nothing.` },
       { q: "Which list is valid for payment?", a: "Only SELAE's Lista Oficial de Premios. No checker, this one included, replaces it." },
+      { q: "How many prizes are drawn, and how many are still to come?", a: `${drum.total} come out of the drum: El Gordo, the second, the third, the two fourth prizes, the ${drum.fifth} fifth prizes and the ${drum.pedrea} pedrea numbers. While the draw is on, this checker says how many numbers it has read from SELAE so far.` },
+      { q: "Where can I watch the draw live?", a: `In 2025, according to RTVE, it was broadcast live from 8:00 on La 1, TVE Internacional and RTVE Play. RTVE had not announced the ${PROGRAMME_YEAR} broadcast as of ${rtveRead}.` },
       { q: "How long do I have to claim a winning décimo?", a: "Three months, counted from the day after the draw, according to SELAE. For the 2025 draw, the last day was 23 March 2026." },
     ],
   });

@@ -3,6 +3,8 @@ import { addDays, aranSubstitutionFor, holidayOn, isAranOnly, shortDate, weekday
 import { SCHOOL_SOURCE, SCHOOL_YEARS } from "@/lib/content/school/calendar";
 import type { Locale } from "@/lib/i18n/config";
 import { fairsHubPath } from "@/lib/programmatic/christmas-fairs/paths";
+import { grossaCheckPath } from "@/lib/programmatic/grossa-check/paths";
+import { checkPath } from "@/lib/programmatic/lottery-check/paths";
 import { municipalityBySlug } from "@/lib/programmatic/holidays/data";
 
 import { LIGHTS_TOWNS } from "./christmas-lights-towns";
@@ -283,9 +285,9 @@ function entries(locale: Locale, scope: CalendarScope, fairs: CalendarFairs, lig
   out.push({
     from: NADAL_DRAW_DATE,
     text: T(locale, {
-      ca: `**Sorteig de la Loteria de Nadal**, el Gordo: ${b2link("loteriaNadal", "ca", "Loteria de Nadal 2026")}.`,
-      es: `**Sorteo de la Lotería de Navidad**, el Gordo: ${b2link("loteriaNadal", "es", "Lotería de Navidad 2026")}.`,
-      en: `**Spanish Christmas lottery draw**, El Gordo: ${b2link("loteriaNadal", "en", "Spanish Christmas lottery 2026")}.`,
+      ca: `**Sorteig de la Loteria de Nadal**, el Gordo: ${b2link("loteriaNadal", "ca", "Loteria de Nadal 2026")}. Comprova el dècim: [comprovador de la Loteria de Nadal](${checkPath("ca")}).`,
+      es: `**Sorteo de la Lotería de Navidad**, el Gordo: ${b2link("loteriaNadal", "es", "Lotería de Navidad 2026")}. Comprueba el décimo: [comprobador de la Lotería de Navidad](${checkPath("es")}).`,
+      en: `**Spanish Christmas lottery draw**, El Gordo: ${b2link("loteriaNadal", "en", "Spanish Christmas lottery 2026")}. Check your décimo: [Christmas Lottery checker](${checkPath("en")}).`,
     }),
   });
   out.push({
@@ -351,9 +353,9 @@ function entries(locale: Locale, scope: CalendarScope, fairs: CalendarFairs, lig
   out.push({
     from: GROSSA_DRAW_DATE,
     text: T(locale, {
-      ca: `**Nit de Cap d'Any**: dia feiner. Sorteig de ${b2link("grossa", "ca", "La Grossa de Cap d'Any 2026")}. La festa i el metro: ${one("ca", "newYear")}.`,
-      es: `**Nochevieja**: día laborable. Sorteo de ${b2link("grossa", "es", "La Grossa de Fin de Año 2026")}. La fiesta y el metro: ${one("es", "newYear")}.`,
-      en: `**New Year's Eve**: a working day. Draw of ${b2link("grossa", "en", "La Grossa New Year's Eve lottery 2026")}. The celebration and the metro: ${one("en", "newYear")}.`,
+      ca: `**Nit de Cap d'Any**: dia feiner. Sorteig de ${b2link("grossa", "ca", "La Grossa de Cap d'Any 2026")} ([comprova el bitllet](${grossaCheckPath("ca")})). La festa i el metro: ${one("ca", "newYear")}.`,
+      es: `**Nochevieja**: día laborable. Sorteo de ${b2link("grossa", "es", "La Grossa de Fin de Año 2026")} ([comprueba el billete](${grossaCheckPath("es")})). La fiesta y el metro: ${one("es", "newYear")}.`,
+      en: `**New Year's Eve**: a working day. Draw of ${b2link("grossa", "en", "La Grossa New Year's Eve lottery 2026")} ([check your ticket](${grossaCheckPath("en")})). The celebration and the metro: ${one("en", "newYear")}.`,
     }),
   });
 

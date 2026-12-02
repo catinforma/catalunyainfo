@@ -17204,3 +17204,62 @@ No title, meta description, H1 or lead changed anywhere. Google's docs read 1 De
 **Review 2026-12-29** (`snapshot.py page horarios-metro-barcelona 28`, `page horaris-metro-barcelona 28`, `page barcelona-metro-hours 28`, `page belenes-vivientes 28`, `page pessebres-vivents 28`, `page living-nativity 28`, by query and position band against this baseline).
 
 **Outcome:** _pending_
+
+## 2026-12-02 — Lottery 22 Dec readiness (worker 26A): the Christmas checker's "how to check" moves under the tool in the searchers' words (SELAE, RTVE, Lista Oficial, prize table), 3 FAQs, checker links from the calculator table and the season calendar; 1 Dec held-group review done; head runbook `docs/LOTTERY_22DEC_RUNBOOK.md` (body only; ca/es/en; deploy, then groups `comprobar-loteria gordo-navidad christmas christmas-bcn`) (review 2026-12-15, 2026-12-29)
+
+**Why.** GSC (25 Nov-1 Dec): `/es/calculadoras/premios-loteria/` 7,180 impressions at 6.3 and rising; `/es/comprobar-loteria-navidad/` only at 22-46 for "comprobar lotería de navidad 2026" / "buscador loteria navidad 2026". The checker is the page for the "comprobar / buscador" intent, and the peak is 22 Dec.
+
+**Windows.** The checker's title, description, H1 and lead were set on 18 Nov (new page, a5407032). `seo_window.py` says LLIURE (known bug), but `git log -S 'Comprobar Lotería de Navidad 2026: décimo, pedrea y premios'` shows them **locked until 16 Dec**, so none of the four is touched. Calculator: snippet locked to 25 Dec, so body only. Calendar guides: body only.
+
+**What changed.**
+- `/es/comprobar-loteria-navidad/`, `/ca/comprovar-loteria-nadal/`, `/en/check-spanish-christmas-lottery-ticket/` (`lottery-check/copy.ts`, `LotteryCheckPage.tsx`):
+  - The official-ways section moves from the foot to right under the checker (anchor `#comprobar-selae` kept).
+  - New H2: "Cómo comprobar la Lotería de Navidad 2026: aquí, en SELAE o en RTVE" (ca "Com comprovar la Loteria de Nadal 2026: aquí, a SELAE o a RTVE", en "How to check the 2026 Spanish Christmas Lottery: here, with SELAE or RTVE"). It was "Cómo comprobar el décimo en SELAE".
+  - Five ways: here on 22 Dec, SELAE's checker, RTVE's "Comprueba tu número" (with RTVE's own warning that SELAE's data are provisional), the Lista Oficial ("the only one valid for payment") and any shop.
+  - A closing line links the prize table (`#premios`) and the Gordo hub.
+  - Three FAQs in query words: "¿Cómo saber si me ha tocado la Lotería de Navidad?", "¿Cuántos premios salen del bombo y cuántos faltan por salir?" (1,807 = 1+1+1+2+8+1,794 from `DRAWN`) and "¿Dónde se puede ver el sorteo en directo?" (2025: RTVE from 8:00 on La 1, TVE Internacional, RTVE Play; 2026 not announced on 2 Dec). FAQ 7 → 10.
+  - Two RTVE sources added. FAQPage stays as semantic markup only (Google has shown no FAQ rich results since May 2026). No new schema types.
+- `/es/calculadoras/premios-loteria/` (+ ca/en): one line under the Christmas prize table: "¿Ya tienes el número? El 22 de diciembre, compruébalo en el comprobador de la Lotería de Navidad…". It is a plain text line below the existing ad slot, not a button.
+- Season calendar (`christmas-calendar.ts`, embedded in the Christmas markets guide and Christmas in Barcelona; groups `christmas`, `christmas-bcn`): the 22 Dec row adds "Comprueba el décimo: comprobador de la Lotería de Navidad", and the 31 Dec row adds "(comprueba el billete)" → the La Grossa checker. Each appears once.
+- Not changed: the Christmas guide already links the checker twice in code (key facts and "how to check"), and those links go out with the held `loteria-nadal` group. The Gordo hub already links it.
+
+**Cannibalisation.** One page per intent, and every new anchor says "comprobar / comprovar / check". The guide keeps "when / how much", the Gordo hub "dónde ha tocado", the calculator "cuánto se queda Hacienda". No URL merged (queue: merge in January).
+
+**Sources read 2 Dec 2026 (curl + grep).**
+- RTVE checker https://www.rtve.es/loterias/loteria-navidad/buscador/ (200; title still "…2025"): «Esta información suministrada por SELAE es provisional y podría estar sujeta a errores», «Para la asignación de premios solo será válido el contenido del Sistema Informático Central de SELAE».
+- RTVE 19 Dec 2025: «Será a partir de las 08:00 horas en La 1, TVE Internacional y RTVE Play».
+- No 2026 broadcast announcement on https://www.rtve.es/loterias/loteria-navidad/.
+- BOE API `legislacion-consolidada/id/BOE-A-2006-20764` (`fecha_actualizacion` 20261125): DA 33ª, version in force since 5 Jul 2018 (BOE-A-2018-9268), «Estarán exentos del gravamen especial los premios cuyo importe íntegro sea igual o inferior a 40.000 euros», «el tipo del 20 por ciento». Unchanged.
+- Loteries de Catalunya press list (`.info`, 200): no 2026 Cap d'Any note (newest "La Grossa de La Diada 2026: Números premiats").
+- SELAE (`loteriasyapuestas.es`, `selae.es`, `buscadorSorteos`) and `loteriesdecatalunya.cat`: **403** from the VPS. Nothing about the 2026 draw time could be verified, and none is printed.
+
+**1 Dec review of the held groups (never run; done here, GSC to 1 Dec).**
+- `loteria-nadal`: 13 Nov body change, CA guide. The prediction ("la grossa de nadal 2026" CTR > 0) was not met: 45 impressions at 8.6, 0 clicks. Nothing degraded: daily position 4.7-6.5, impressions 60 → 90-300 a day, "loteria de nadal 2026" 301 at 8.0, "quan toca a la loteria de nadal" 196 at 4.8. **Recommend publishing now.**
+- `grossa`: 17 Nov title, CA guide. 10-17 Nov 4/1,018 (0.4 %) at ~8.8; 18 Nov-1 Dec 15/1,236 (1.2 %) at ~8.2. The revert rule is not triggered. **Keep the title, publish on 8 Dec as planned** (or now: the data already says keep).
+
+**Baseline (GSC 28 d to 1 Dec).**
+- ES checker: 4 clicks / ~83 impressions, 0 before 23 Nov. Queries: "pedrea loteria navidad 2026" 3 at 10.7, "comprobar lotería de navidad 2026" 1 at 46, "buscador loteria navidad 2026" 1 at 22.
+- CA checker: under 15 impressions.
+- EN checker: "spanish christmas lottery 2026" 11 at 7.9.
+- Calculator ES: 7,180 impressions / 130 clicks / 6.3 in the week to 1 Dec.
+
+**Prediction.** By 15 Dec the ES checker shows for "comprobar lotería de navidad 2026" / "buscador lotería navidad" at ≤ 20. On 22-23 Dec it ranks top 10 for "comprobar lotería de navidad" and gets more clicks than the guide for "comprobar" queries. Lottery-family views/session ≥ 1.3 (calculator → checker).
+
+**Tests.** `tests/lottery-check.test.ts`:
+- FAQ 10;
+- the drum count;
+- new: section order (checker → how to check → what it does → prizes → FAQ); headings; SELAE/RTVE/Lista Oficial/prize table/hub links; RTVE's warning; RTVE in the sources; the calculator line under its table;
+- date guard **`RTVE_REREAD_BY` = 19 Dec**: re-read RTVE (and SELAE if readable) for the 2026 broadcast, then move `RTVE_READ`.
+
+`tests/christmas-calendar.test.ts` (+1: each checker linked once per row and scope). `tests/festive-pages.test.ts` (checker paths count as published).
+
+Green: lottery-check 22, christmas-calendar 11, festive-pages 25, lottery-live 26, gordo-navidad 15, grossa-check 18, nino-check 18, loteria-nadal 31, grossa 26, lottery-tax 16, batch02 63, and the other Christmas guides' tests. `tsc` clean. `seo:body-dates` regenerated.
+
+**Go-live.**
+1. Deploy.
+2. `publish.sh comprobar-loteria gordo-navidad christmas christmas-bcn` (+ `loteria-nadal` if the head accepts the review above).
+3. IndexNow `/es/comprobar-loteria-navidad/ /ca/comprovar-loteria-nadal/ /en/check-spanish-christmas-lottery-ticket/ /es/calculadoras/premios-loteria/ /ca/calculadores/premis-loteria/ /en/calculators/spain-lottery-prize-tax/` (+ the guides if published).
+
+**Review 2026-12-15** (`snapshot.py page comprobar-loteria-navidad 14`, queries "comprobar", "buscador") and **2026-12-29** with the 18 Nov entry.
+
+**Outcome:** _pending_
