@@ -19,6 +19,13 @@ Finestres (D = avui; dates d'Europa/Madrid):
   Search Console      D-9..D-3, dades finals (GSC va 2-3 dies endarrere), tipus web; i els 7 dies anteriors.
                       La ràtio GA4/GSC usa les sessions google/organic de GA4 dels mateixos dies.
   AdSense             D-7..D-1 (mai abans del 24/11/2026, quan van començar els anuncis).
+  Base ordinària      (pla v4, secció 1; informes/2026-12-02-base-cartera.md) sessions GA4 totals D-28..D-1:
+                      mitjana, mediana, mediana dels dies ordinaris (sense els de config/dies-excepcionals.txt,
+                      fixats per endavant) i dies >= 1.500 i >= 10.000. Ràtio GA4 google/organic ÷ clics web GSC
+                      dels 28 dies consolidats D-30..D-3 i clics GSC/dia que caldrien per a cada fita
+                      (fita × 0,85 ÷ ràtio). Sessions per família de la pàgina d'entrada (setmana GA4).
+  Cartera top 3       config/top3-portfolio.json (congelada el 2/12/2026): consultes a posició <= 3 a la seva
+                      URL, Espanya, finestra GSC de la setmana. Una consulta sense dades és «sense observació».
 
 Credencials (cap secret s'imprimeix):
   GSC     ~/.config/mcp-gsc/token.json (snapshot.gsc())
@@ -70,6 +77,12 @@ FORMAT_MIN_IMPR = 200
 TOL_SESSIONS = 0.01   # GA4 sessions are approximate (HLL); two ways of counting may differ slightly
 TOL_LANDING = 0.03    # ...and a session can count under two landing pages (snapshot.py landing)
 TOP_FAMILIES = 15
+TOP_LANDING = 12
+EXCEPTIONAL_FILE = os.path.join(ROOT, "config", "dies-excepcionals.txt")
+PORTFOLIO_FILE = os.path.join(ROOT, "config", "top3-portfolio.json")
+MILESTONES = (1_500, 3_000, 5_000, 10_000)
+GOOGLE_SHARE = 0.85   # plan v4: 15% of the goal from other channels
+TOP3 = 3.0
 
 GROUPS = [
     ("google", "Google (orgànic + cpc)"),
@@ -194,6 +207,77 @@ def base_from_days(days):
         os.unlink(path)
 
 
+def load_exceptional(path=EXCEPTIONAL_FILE):
+    """config/dies-excepcionals.txt -> {date: reason}. Missing file -> {} (the report says so)."""
+    out = {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith("#"):
+                    d, _, why = line.partition("|")
+                    dt.date.fromisoformat(d.strip())  # a typo must fail loudly, not drop a day silently
+                    out[d.strip()] = why.strip()
+    except FileNotFoundError:
+        pass
+    return out
+
+
+def ordinary(days, exceptional, n=28):
+    """[date, sessions] (any order) -> last n days: mean, median, median of ordinary days, days >= 1.500 /
+    10.000. Ordinary = not in the exceptional list (frozen in advance, never chosen from the traffic)."""
+    import statistics
+    last = sorted(days)[-n:]
+    if len(last) < 14:
+        return None
+    vals = [int(s) for _, s in last]
+    ordd = [int(s) for d, s in last if d not in exceptional]
+    return {"first": last[0][0], "last": last[-1][0], "days": len(last), "total": sum(vals),
+            "mean": sum(vals) / len(vals), "median": statistics.median(vals),
+            "ordinary_days": len(ordd), "ordinary_median": statistics.median(ordd) if ordd else None,
+            "excluded": [d for d, _ in last if d in exceptional],
+            "ge1500": sum(v >= 1_500 for v in vals), "ge10000": sum(v >= 10_000 for v in vals)}
+
+
+def ratio_days(ga_days, gsc_days):
+    """GA4 google/organic [date, sessions] and GSC [date, clicks, ...] -> (ratio, ga, gsc, n) on common dates."""
+    g = {d: int(s) for d, s, *_ in ga_days}
+    c = {d: x for d, x, *_ in gsc_days}
+    common = sorted(g.keys() & c.keys())
+    ga, gsc = sum(g[d] for d in common), sum(c[d] for d in common)
+    return (ga / gsc if gsc else None), ga, gsc, len(common)
+
+
+def clicks_needed(goal, r, share=GOOGLE_SHARE):
+    """GSC web clicks/day for a GA4 sessions/day goal: goal x share / (GA4 google sessions per GSC click)."""
+    return goal * share / r if r else None
+
+
+def load_portfolio(path=PORTFOLIO_FILE):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+
+
+def portfolio_positions(portfolio, rows):
+    """rows: GSC [query, page, clicks, impressions, position] (Spain) -> [(item, clicks, impr, pos|None)].
+    Only the frozen query on its frozen URL counts (#fragments merged; position weighted by impressions)."""
+    acc = defaultdict(lambda: [0.0, 0.0, 0.0])
+    for q, page, c, i, p in rows:
+        path = "/" + page.split("#", 1)[0].split("://", 1)[-1].split("/", 1)[-1]
+        a = acc[(q, path)]
+        a[0] += c
+        a[1] += i
+        a[2] += p * i
+    out = []
+    for it in portfolio.get("queries", []):
+        c, i, pw = acc.get((it["query"], it["url"]), (0, 0, 0))
+        out.append((it, c, i, pw / i if i else None))
+    return out
+
+
 def num(v):
     try:
         return float(str(v if v is not None else 0).replace(",", "."))
@@ -235,7 +319,7 @@ def windows(today):
     ads_start = max(d(7), ADSENSE_START)
     return {
         "ga_week": (d(7), d(1)), "ga_prev": (d(14), d(8)), "ga_daily": (d(56), d(1)),
-        "gsc_week": (d(9), d(3)), "gsc_prev": (d(16), d(10)),
+        "gsc_week": (d(9), d(3)), "gsc_prev": (d(16), d(10)), "gsc_28": (d(30), d(3)),
         "ads_week": (ads_start, d(1)), "ads_prev": (max(d(14), ADSENSE_START), d(8)),
     }
 
@@ -273,6 +357,10 @@ def fetch_ga4(w):
     iso = lambda d: f"{d[:4]}-{d[4:6]}-{d[6:]}"  # noqa: E731
     out["organic_daily"] = sorted([iso(d), n] for d, n in _ga_report(svc, s, e, ["date"], ["sessions"], ORGANIC))
     out["total_daily"] = sorted([iso(d), n] for d, n in _ga_report(svc, s, e, ["date"], ["sessions"]))
+    out["google_daily"] = sorted([iso(d), n] for d, n in _ga_report(svc, s, e, ["date"], ["sessions"], GOOGLE_ORGANIC))
+    for key in ("ga_week", "ga_prev"):
+        a, b = w[key]
+        out["landing_" + key] = _ga_report(svc, a, b, ["landingPage"], ["sessions"])
     for key in ("gsc_week", "gsc_prev"):
         s, e = w[key]
         out["google_" + key] = _ga_report(svc, s, e, [], ["sessions"], GOOGLE_ORGANIC)[0][0]
@@ -299,6 +387,23 @@ def fetch_gsc(w):
             start_row += 25000
         out[key] = {"total": [tot.get("clicks", 0), tot.get("impressions", 0), tot.get("position", 0)],
                     "pages": pages}
+    s, e = w["gsc_28"]
+    body = {"startDate": str(s), "endDate": str(e), "type": "web", "dataState": "final", "dimensions": ["date"]}
+    out["daily_28"] = [[r["keys"][0], r["clicks"], r["impressions"], r["position"]]
+                       for r in svc.searchanalytics().query(siteUrl=SITE, body=body).execute().get("rows", [])]
+    s, e = w["gsc_week"]
+    rows, start_row = [], 0
+    while True:  # query x page in Spain, for the frozen top-3 portfolio
+        body = {"startDate": str(s), "endDate": str(e), "type": "web", "dataState": "final",
+                "dimensions": ["query", "page"], "rowLimit": 25000, "startRow": start_row,
+                "dimensionFilterGroups": [{"filters": [{"dimension": "country", "operator": "equals",
+                                                        "expression": "esp"}]}]}
+        batch = svc.searchanalytics().query(siteUrl=SITE, body=body).execute().get("rows", [])
+        rows += [r["keys"] + [r["clicks"], r["impressions"], r["position"]] for r in batch]
+        if len(batch) < 25000:
+            break
+        start_row += 25000
+    out["portfolio_rows"] = rows
     return out
 
 
@@ -364,7 +469,87 @@ def fetch(today, adsense_daily=None, adsense_formats=None):
 
 # ---------- report ----------
 
-def render(data, prev=None):
+def render_base(data, ga, gsc, summary, alerts, notes, prev, exceptional=None, portfolio=None):
+    """Plan v4 section 1-2 lines: ordinary-day base, GA4/GSC ratio and the clicks each milestone needs,
+    sessions by landing family, top-3 portfolio. Missing inputs (older raw JSON) are reported, not estimated."""
+    L = ["## 1b. Base ordinària, distància a la fita i cartera top 3", ""]
+    exceptional = load_exceptional() if exceptional is None else exceptional
+    if not exceptional:
+        notes.append("No s'ha trobat config/dies-excepcionals.txt: la mediana ordinària és la de tots els dies.")
+    o = ordinary(ga["total_daily"], exceptional) if ga else None
+    if o:
+        summary.update(ord_median=o["ordinary_median"], ord_days=o["ordinary_days"], mean_28=o["mean"],
+                       median_28=o["median"], days_ge1500=o["ge1500"], days_ge10000=o["ge10000"])
+        L.append(f"- **Sessions GA4 totals {o['first']} → {o['last']}** ({o['days']} dies): mitjana {n0(o['mean'])}, "
+                 f"mediana {n0(o['median'])}; **mediana dels dies ordinaris {n0(o['ordinary_median'] or 0)}** "
+                 f"({o['ordinary_days']} dies; Δ vs tauler anterior {delta(o['ordinary_median'] or 0, prev.get('ord_median'))}). "
+                 f"Dies exclosos (llista fixada per endavant): {', '.join(x[5:] for x in o['excluded']) or 'cap'}.")
+        L.append(f"- Dies amb ≥1.500 sessions: **{o['ge1500']}** de {o['days']}; amb ≥10.000: **{o['ge10000']}** "
+                 f"(per dir «cada dia», 28 de 28).")
+    elif ga:
+        notes.append("Menys de 14 dies de sessions GA4: no hi ha base ordinària.")
+    r = None
+    if ga and gsc and ga.get("google_daily") and gsc.get("daily_28"):
+        r, g, c, n = ratio_days(ga["google_daily"], gsc["daily_28"])
+        if r:
+            summary.update(ratio_28=r)
+            gdays = sorted(x[0] for x in gsc["daily_28"])
+            L.append(f"- **Ràtio GA4 google/organic ÷ clics web GSC** ({gdays[0]} → {gdays[-1]}, {n} dies consolidats): "
+                     f"{n0(g)} ÷ {n0(c)} = **{d2(r)}**. Mitjana de clics GSC: {n0(c / n)}/dia. "
+                     "La ràtio no mesura el consentiment.")
+    else:
+        L.append("- Ràtio de 28 dies: ND (falten les sèries diàries de GA4 google/organic o de GSC).")
+    if o:
+        L += ["", "| Fita (sessions GA4/dia) | Falten sobre la mediana ordinària | ×  | Clics GSC/dia necessaris |",
+              "| --- | --- | --- | --- |"]
+        for goal in MILESTONES:
+            base = o["ordinary_median"] or 0
+            need = clicks_needed(goal, r)
+            L.append(f"| {n0(goal)} | {n0(max(0, goal - base))} | {d2(goal / base) if base else '—'} | "
+                     f"{n0(need) if need else 'ND'} |")
+        L += ["", f"Clics necessaris = fita × {d2(GOOGLE_SHARE)} ÷ ràtio (el {pc(1 - GOOGLE_SHARE, 0)} d'altres canals).", ""]
+    # landing families (all channels, GA4 week)
+    if ga and ga.get("landing_ga_week"):
+        lw, lp = ga_families(ga["landing_ga_week"]), ga_families(ga.get("landing_ga_prev") or [])
+        tot = sum(lw.values()) or 1
+        summary["landing_families"] = dict(sorted(lw.items(), key=lambda kv: -kv[1])[:TOP_LANDING])
+        L += [f"Sessions GA4 per família de la pàgina d'entrada (tots els canals, {data['windows']['ga_week'][0]} → "
+              f"{data['windows']['ga_week'][1]}):", "", "| Família | Sessions | % | Setmana anterior | Δ |",
+              "| --- | --- | --- | --- | --- |"]
+        top = sorted(lw.items(), key=lambda kv: -kv[1])
+        for k, v in top[:TOP_LANDING]:
+            L.append(f"| {k} | {n0(v)} | {pc(v / tot)} | {n0(lp.get(k, 0))} | {delta(v, lp.get(k, 0))} |")
+        rest = top[TOP_LANDING:]
+        if rest:
+            L.append(f"| altres {len(rest)} | {n0(sum(v for _, v in rest))} | {pc(sum(v for _, v in rest) / tot)} | | |")
+        L += ["", "Una sessió pot comptar sota dues pàgines d'entrada; «(sense pàgina)» es deixa visible.", ""]
+    # portfolio
+    portfolio = load_portfolio() if portfolio is None else portfolio
+    if not portfolio:
+        L += ["Cartera top 3: no s'ha trobat config/top3-portfolio.json.", ""]
+    elif not (gsc and "portfolio_rows" in gsc):
+        L += ["Cartera top 3: ND (falten les files consulta × pàgina d'Espanya d'aquesta setmana).", ""]
+    else:
+        pos = portfolio_positions(portfolio, gsc["portfolio_rows"])
+        seen = [x for x in pos if x[3] is not None]
+        top3 = [x for x in seen if x[3] <= TOP3]
+        summary.update(portfolio_n=len(pos), portfolio_seen=len(seen), portfolio_top3=len(top3))
+        by_role = defaultdict(lambda: [0, 0])
+        for it, _, _, p in seen:
+            by_role[it.get("role") or "cartera"][0] += 1
+            by_role[it.get("role") or "cartera"][1] += p <= TOP3
+        L.append(f"**Cartera top 3** (congelada el {portfolio.get('frozen')}; {data['windows']['gsc_week'][0]} → "
+                 f"{data['windows']['gsc_week'][1]}, Espanya): **{len(top3)} de {len(pos)}** consultes a posició ≤3 "
+                 f"(fita: 6). Amb dades: {len(seen)}; sense observació: {len(pos) - len(seen)}. "
+                 + "; ".join(f"{k}: {v[1]} de {v[0]} amb dades" for k, v in sorted(by_role.items())) + ".")
+        moved = [x for x in seen if x[3] <= TOP3]
+        if moved:
+            L.append("A ≤3: " + ", ".join(f"«{it['query']}» ({d2(p)})" for it, _, _, p in moved) + ".")
+        L.append("")
+    return L
+
+
+def render(data, prev=None, exceptional=None, portfolio=None):
     """Markdown report + summary dict. prev = last week's summary JSON (or None)."""
     W = data["windows"]
     alerts, checks, notes, summary = [], [], [], {"date": data["date"]}
@@ -425,6 +610,8 @@ def render(data, prev=None):
         no_google = sum(g.values()) - g["google"]
         L += ["", f"No Google: {pc(no_google / gsum)} (objectiu 13.3: ≥15%). Canals propis (directe + compartir i "
               f"WhatsApp): {pc((g['direct'] + g['share']) / gsum)}. D'aquests, WhatsApp: {n0(wa)} sessions.", ""]
+
+    L += render_base(data, ga, data.get("gsc"), summary, alerts, notes, prev, exceptional, portfolio)
 
     # 2. GSC by family
     L += [f"## 2. Search Console per família ({W['gsc_week'][0]} → {W['gsc_week'][1]}, dades finals)", ""]

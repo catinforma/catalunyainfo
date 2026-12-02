@@ -1,0 +1,535 @@
+{
+ "frozen": "2026-12-02",
+ "window": [
+  "2026-11-03",
+  "2026-11-30"
+ ],
+ "source": "GSC web, dataState final, country=esp, query x page (all devices); position_mobile = same filter, device MOBILE",
+ "rules": "Non-brand query; responsible URL = page with most impressions for the query; position 4-10 on that URL; >=120 impressions in 28 days; impressions in >=3 of the 4 weeks (3-9, 10-16, 17-23, 24-30 Nov); no past event; no season that peaks before 30 Dec; no query with '2026' (its demand ends on 31 Dec); one query per URL, then the second query of the URLs with the largest second query up to 24. Frozen before any edit: never add or drop rows; a query with no data is 'sense observacio'.",
+ "goal": "6 queries at position <=3 (plan v4, section 2)",
+ "reads": {
+  "day14": "2026-12-16",
+  "day28": "2026-12-30",
+  "note": "days counted from the freeze; GSC lags 2-3 days, so the day-28 read runs on 2 Jan 2027 with data to 30 Dec"
+ },
+ "pairs": [
+  {
+   "pair": "P1",
+   "treatment": "/es/festivos/2027/andalucia/marbella/",
+   "control": "/es/festivos/2027/madrid/alcobendas/",
+   "why": "calendari laboral municipal 2027 (Espanya), es, tendència a millorar; alcobendas amb relectura BOCM del 2/12 (27C) → tractament a marbella"
+  },
+  {
+   "pair": "P2",
+   "treatment": "/es/festivos/2027/cantabria/torrelavega/",
+   "control": "/es/festivos/2027/madrid/valdemoro/",
+   "why": "calendari laboral municipal 2027 (Espanya), es, tendència a empitjorar; valdemoro amb relectura BOCM del 2/12 → tractament a torrelavega"
+  },
+  {
+   "pair": "P3",
+   "treatment": "/ca/tradicions/carnaval-catalunya/",
+   "control": "/ca/festius/dia/29-marc-2027/",
+   "why": "«quan és X 2027» (febrer/març 2027), ca, empitjoren; la pàgina de Pasqua va canviar al 28B → tractament a carnestoltes"
+  },
+  {
+   "pair": "P4",
+   "treatment": "/es/festivos/dia/17-mayo-2027/",
+   "control": "/ca/festius/dia/17-maig-2027/",
+   "why": "mateixa pàgina de dia 2027 (Pasqua Granada), es/ca; totes dues tocades al 28B; sorteig"
+  },
+  {
+   "pair": "P5",
+   "treatment": "/ca/guies/setmana-santa-2027-catalunya/",
+   "control": "/es/guias/semana-santa-2027-cataluna/",
+   "why": "Setmana Santa 2027, ca/es; totes dues tocades al 21B i 28B; sorteig"
+  },
+  {
+   "pair": "P6",
+   "treatment": "/es/guias/cabalgata-de-reyes-barcelona/",
+   "control": "/ca/guies/cavalcada-de-reis-barcelona/",
+   "why": "Reis 2027 (pic el 5/1, després del 30/12), es/ca; totes dues tocades al 20C/28B; sorteig; aparellament feble (impressions x4,6)"
+  }
+ ],
+ "queries": [
+  {
+   "query": "pasqua granada 2027",
+   "url": "/ca/festius/dia/17-maig-2027/",
+   "lang": "ca",
+   "country": "esp",
+   "impressions": 144.0,
+   "clicks": 0.0,
+   "position": 6.73,
+   "position_mobile": 6.3,
+   "weeks_active": 4,
+   "weekly_positions": [
+    5.1,
+    7.0,
+    7.8,
+    6.9
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": "P4",
+   "role": "control"
+  },
+  {
+   "query": "pasqua 2027",
+   "url": "/ca/festius/dia/29-marc-2027/",
+   "lang": "ca",
+   "country": "esp",
+   "impressions": 548.0,
+   "clicks": 1.0,
+   "position": 9.16,
+   "position_mobile": 9.3,
+   "weeks_active": 4,
+   "weekly_positions": [
+    8.1,
+    9.3,
+    9.5,
+    9.1
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": "P3",
+   "role": "control"
+  },
+  {
+   "query": "preu zona blava barcelona",
+   "url": "/ca/guies/aparcar-barcelona-zona-blava-verda/",
+   "lang": "ca",
+   "country": "esp",
+   "impressions": 145.0,
+   "clicks": 0.0,
+   "position": 5.08,
+   "position_mobile": 5.0,
+   "weeks_active": 4,
+   "weekly_positions": [
+    3.2,
+    5.1,
+    5.2,
+    5.2
+   ],
+   "last_snippet_change": "2026-11-25",
+   "pair": null,
+   "role": null
+  },
+  {
+   "query": "canvi d'hora 2027",
+   "url": "/ca/guies/canvi-hora-catalunya/",
+   "lang": "ca",
+   "country": "esp",
+   "impressions": 191.0,
+   "clicks": 0.0,
+   "position": 7.42,
+   "position_mobile": 7.9,
+   "weeks_active": 4,
+   "weekly_positions": [
+    6.2,
+    6.2,
+    7.6,
+    7.6
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": null,
+   "role": null
+  },
+  {
+   "query": "setmana santa 2027 catalunya",
+   "url": "/ca/guies/setmana-santa-2027-catalunya/",
+   "lang": "ca",
+   "country": "esp",
+   "impressions": 1571.0,
+   "clicks": 4.0,
+   "position": 6.18,
+   "position_mobile": 6.2,
+   "weeks_active": 4,
+   "weekly_positions": [
+    5.5,
+    5.9,
+    6.6,
+    7.0
+   ],
+   "last_snippet_change": "2026-11-18",
+   "pair": "P5",
+   "role": "tractament"
+  },
+  {
+   "query": "setmana santa 2027",
+   "url": "/ca/guies/setmana-santa-2027-catalunya/",
+   "lang": "ca",
+   "country": "esp",
+   "impressions": 675.0,
+   "clicks": 0.0,
+   "position": 8.95,
+   "position_mobile": 9.6,
+   "weeks_active": 4,
+   "weekly_positions": [
+    8.8,
+    9.4,
+    8.6,
+    8.0
+   ],
+   "last_snippet_change": "2026-11-18",
+   "pair": "P5",
+   "role": "tractament"
+  },
+  {
+   "query": "carnestoltes 2027",
+   "url": "/ca/tradicions/carnaval-catalunya/",
+   "lang": "ca",
+   "country": "esp",
+   "impressions": 312.0,
+   "clicks": 1.0,
+   "position": 8.55,
+   "position_mobile": 8.6,
+   "weeks_active": 3,
+   "weekly_positions": [
+    null,
+    7.2,
+    8.7,
+    9.2
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": "P3",
+   "role": "tractament"
+  },
+  {
+   "query": "quan es carnestoltes 2027",
+   "url": "/ca/tradicions/carnaval-catalunya/",
+   "lang": "ca",
+   "country": "esp",
+   "impressions": 161.0,
+   "clicks": 0.0,
+   "position": 6.73,
+   "position_mobile": 6.8,
+   "weeks_active": 3,
+   "weekly_positions": [
+    null,
+    6.3,
+    7.4,
+    6.2
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": "P3",
+   "role": "tractament"
+  },
+  {
+   "query": "calendario laboral marbella 2027",
+   "url": "/es/festivos/2027/andalucia/marbella/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 226.0,
+   "clicks": 1.0,
+   "position": 8.37,
+   "position_mobile": 8.2,
+   "weeks_active": 4,
+   "weekly_positions": [
+    9.7,
+    8.9,
+    8.5,
+    7.7
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": "P1",
+   "role": "tractament"
+  },
+  {
+   "query": "calendario laboral torrelavega 2027",
+   "url": "/es/festivos/2027/cantabria/torrelavega/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 149.0,
+   "clicks": 0.0,
+   "position": 8.97,
+   "position_mobile": 9.2,
+   "weeks_active": 4,
+   "weekly_positions": [
+    8.4,
+    8.4,
+    10.2,
+    10.1
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": "P2",
+   "role": "tractament"
+  },
+  {
+   "query": "calendario laboral paterna 2027",
+   "url": "/es/festivos/2027/comunidad-valenciana/paterna/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 156.0,
+   "clicks": 2.0,
+   "position": 7.31,
+   "position_mobile": 7.1,
+   "weeks_active": 4,
+   "weekly_positions": [
+    7.0,
+    6.5,
+    8.5,
+    7.0
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": null,
+   "role": null
+  },
+  {
+   "query": "festivos alcobendas 2027",
+   "url": "/es/festivos/2027/madrid/alcobendas/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 149.0,
+   "clicks": 2.0,
+   "position": 9.03,
+   "position_mobile": 8.7,
+   "weeks_active": 4,
+   "weekly_positions": [
+    9.2,
+    9.5,
+    8.4,
+    8.4
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": "P1",
+   "role": "control"
+  },
+  {
+   "query": "calendario laboral alcobendas 2027",
+   "url": "/es/festivos/2027/madrid/alcobendas/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 146.0,
+   "clicks": 2.0,
+   "position": 9.24,
+   "position_mobile": 9.5,
+   "weeks_active": 4,
+   "weekly_positions": [
+    9.5,
+    8.6,
+    10.5,
+    9.4
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": "P1",
+   "role": "control"
+  },
+  {
+   "query": "festivos valdemoro 2027",
+   "url": "/es/festivos/2027/madrid/valdemoro/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 136.0,
+   "clicks": 3.0,
+   "position": 7.54,
+   "position_mobile": 7.7,
+   "weeks_active": 4,
+   "weekly_positions": [
+    6.8,
+    7.3,
+    7.9,
+    7.8
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": "P2",
+   "role": "control"
+  },
+  {
+   "query": "festivos badalona 2027",
+   "url": "/es/festivos/badalona/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 128.0,
+   "clicks": 1.0,
+   "position": 8.71,
+   "position_mobile": 9.0,
+   "weeks_active": 4,
+   "weekly_positions": [
+    9.0,
+    9.7,
+    9.0,
+    7.5
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": null,
+   "role": null
+  },
+  {
+   "query": "17 de mayo 2027 es festivo",
+   "url": "/es/festivos/dia/17-mayo-2027/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 155.0,
+   "clicks": 0.0,
+   "position": 4.91,
+   "position_mobile": 5.2,
+   "weeks_active": 4,
+   "weekly_positions": [
+    2.7,
+    5.4,
+    5.9,
+    4.9
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": "P4",
+   "role": "tractament"
+  },
+  {
+   "query": "festivos mataro 2027",
+   "url": "/es/festivos/mataro/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 125.0,
+   "clicks": 4.0,
+   "position": 5.42,
+   "position_mobile": 5.8,
+   "weeks_active": 4,
+   "weekly_positions": [
+    5.2,
+    4.3,
+    7.6,
+    5.2
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": null,
+   "role": null
+  },
+  {
+   "query": "calendario laboral reus 2027",
+   "url": "/es/festivos/reus/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 135.0,
+   "clicks": 3.0,
+   "position": 7.45,
+   "position_mobile": 7.9,
+   "weeks_active": 4,
+   "weekly_positions": [
+    7.1,
+    7.6,
+    8.2,
+    7.3
+   ],
+   "last_snippet_change": "2026-11-27",
+   "pair": null,
+   "role": null
+  },
+  {
+   "query": "zona verde trinitat vella",
+   "url": "/es/guias/aparcar-barcelona-zona-azul-verde/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 127.0,
+   "clicks": 0.0,
+   "position": 9.56,
+   "position_mobile": 9.6,
+   "weeks_active": 4,
+   "weekly_positions": [
+    9.2,
+    10.0,
+    10.7,
+    7.0
+   ],
+   "last_snippet_change": "2026-12-01",
+   "pair": null,
+   "role": null
+  },
+  {
+   "query": "cabalgata de reyes 2027",
+   "url": "/es/guias/cabalgata-de-reyes-barcelona/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 569.0,
+   "clicks": 3.0,
+   "position": 6.13,
+   "position_mobile": 6.2,
+   "weeks_active": 4,
+   "weekly_positions": [
+    4.5,
+    4.6,
+    6.0,
+    6.6
+   ],
+   "last_snippet_change": "2026-11-28",
+   "pair": "P6",
+   "role": "tractament"
+  },
+  {
+   "query": "a que hora cierra el metro hoy",
+   "url": "/es/guias/horarios-metro-barcelona/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 152.0,
+   "clicks": 0.0,
+   "position": 8.95,
+   "position_mobile": 8.6,
+   "weeks_active": 3,
+   "weekly_positions": [
+    11.0,
+    null,
+    8.3,
+    9.0
+   ],
+   "last_snippet_change": "2026-12-01",
+   "pair": null,
+   "role": null
+  },
+  {
+   "query": "semana santa 2027 catalunya",
+   "url": "/es/guias/semana-santa-2027-cataluna/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 2349.0,
+   "clicks": 3.0,
+   "position": 6.75,
+   "position_mobile": 7.0,
+   "weeks_active": 4,
+   "weekly_positions": [
+    6.0,
+    6.7,
+    6.8,
+    7.4
+   ],
+   "last_snippet_change": "2026-11-21",
+   "pair": "P5",
+   "role": "control"
+  },
+  {
+   "query": "semana santa 2027 cataluña",
+   "url": "/es/guias/semana-santa-2027-cataluna/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 622.0,
+   "clicks": 1.0,
+   "position": 6.8,
+   "position_mobile": 7.2,
+   "weeks_active": 4,
+   "weekly_positions": [
+    5.5,
+    7.3,
+    7.2,
+    7.2
+   ],
+   "last_snippet_change": "2026-11-21",
+   "pair": "P5",
+   "role": "control"
+  },
+  {
+   "query": "tiendas abiertas domingo barcelona",
+   "url": "/es/guias/tiendas-abiertas-festivos-cataluna/",
+   "lang": "es",
+   "country": "esp",
+   "impressions": 120.0,
+   "clicks": 1.0,
+   "position": 9.36,
+   "position_mobile": 9.1,
+   "weeks_active": 4,
+   "weekly_positions": [
+    11.0,
+    11.5,
+    3.5,
+    8.9
+   ],
+   "last_snippet_change": "2026-11-29",
+   "pair": null,
+   "role": null
+  }
+ ]
+}
