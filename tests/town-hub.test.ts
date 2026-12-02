@@ -23,6 +23,7 @@ import { englishTownDataset, municipalityDataset } from "../src/lib/programmatic
 import { MARKET_TOWN_SLUGS, marketsTownPath } from "../src/lib/programmatic/weekly-markets/paths.ts";
 import { RC_TOWN_SLUGS, rcTownPath } from "../src/lib/programmatic/recycling-centres/paths.ts";
 import { LT_TOWN_SLUGS, ltTownPath } from "../src/lib/programmatic/local-taxes/paths.ts";
+import { WP_TOWN_SLUGS, wpTownPath } from "../src/lib/programmatic/water-price/paths.ts";
 import { ITV_STATIONS, itvHubPath, itvStationPath, itvStationsInTown } from "../src/lib/programmatic/itv-stations/paths.ts";
 import { workingDaysPath } from "../src/lib/programmatic/working-days/copy.ts";
 import { townPlaceId } from "../src/lib/seo/jsonld.ts";
@@ -59,6 +60,8 @@ function allPages(): Page[] {
   for (const locale of ["ca", "es", "en"] as const) for (const slug of RC_TOWN_SLUGS) out.push({ family: "recycling", locale, slug, path: rcTownPath(locale, slug) });
   // 2 Dec 2026: the municipal-taxes pilot (IBI and road tax, 50 towns), every language.
   for (const locale of ["ca", "es", "en"] as const) for (const slug of LT_TOWN_SLUGS) out.push({ family: "taxes", locale, slug, path: ltTownPath(locale, slug) });
+  // 2 Dec 2026: the water-price pilot (the same 50 towns), every language.
+  for (const locale of ["ca", "es", "en"] as const) for (const slug of WP_TOWN_SLUGS) out.push({ family: "water", locale, slug, path: wpTownPath(locale, slug) });
   // 2 Dec 2026: the 50 ITV stations (Barcelona has six), every language; slug = the town's.
   for (const locale of ["ca", "es", "en"] as const) for (const [station, town] of ITV_STATIONS) out.push({ family: "itv", locale, slug: town, path: itvStationPath(locale, station) });
   return out;
@@ -77,6 +80,7 @@ function targetExists(path: string, locale: Locale, slug: string): TownFamily | 
   if (path === marketsTownPath(locale, slug)) return (MARKET_TOWN_SLUGS as readonly string[]).includes(slug) ? "markets" : null;
   if (path === rcTownPath(locale, slug)) return (RC_TOWN_SLUGS as readonly string[]).includes(slug) ? "recycling" : null;
   if (path === ltTownPath(locale, slug)) return (LT_TOWN_SLUGS as readonly string[]).includes(slug) ? "taxes" : null;
+  if (path === wpTownPath(locale, slug)) return WP_TOWN_SLUGS.includes(slug) ? "water" : null;
   if (ITV_STATIONS.some(([station, town]) => town === slug && path === itvStationPath(locale, station))) return "itv";
   // A town with several stations (Barcelona) links the ITV hub, which lists them.
   if (path === itvHubPath(locale) && itvStationsInTown(slug).length > 1) return "itv";
@@ -153,7 +157,7 @@ test("the holiday page's own sections are reached through it, and the .ics feed 
   assert.equal(ca.title, "Mataró: tot el que hi ha a CatalunyaInfo");
   assert.deepEqual(
     ca.links.flatMap((l) => [l.href, ...(l.more ?? []).map((m) => m.href)]),
-    ["/ca/festius/mataro/", "/ca/festius/mataro/#festius-2027", "/ca/festius/mataro/#avui", "/ca/fires-de-nadal/mataro/", "/ca/mercats-setmanals/mataro/", "/ca/deixalleries/mataro/", "/ca/impostos-municipals/mataro/", "/ca/calculadores/dies-habils/#p=mataro", "/ca/festius/mataro/#afegeix-calendari"],
+    ["/ca/festius/mataro/", "/ca/festius/mataro/#festius-2027", "/ca/festius/mataro/#avui", "/ca/fires-de-nadal/mataro/", "/ca/mercats-setmanals/mataro/", "/ca/deixalleries/mataro/", "/ca/impostos-municipals/mataro/", "/ca/preu-aigua/mataro/", "/ca/calculadores/dies-habils/#p=mataro", "/ca/festius/mataro/#afegeix-calendari"],
   );
   const en = townHub("barcelona", "en", "elections", TODAY)!;
   assert.ok(en.links.some((l) => l.more?.some((m) => m.href === "/en/holidays/barcelona/#holidays-2027")));

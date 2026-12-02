@@ -71,6 +71,7 @@ const { zonaAzulPaths } = await import("../src/lib/programmatic/zona-azul/sitema
 const { weeklyMarketsPaths } = await import("../src/lib/programmatic/weekly-markets/sitemap.ts");
 const { recyclingCentresPaths } = await import("../src/lib/programmatic/recycling-centres/sitemap.ts");
 const { localTaxesPaths } = await import("../src/lib/programmatic/local-taxes/sitemap.ts");
+const { waterPricePaths } = await import("../src/lib/programmatic/water-price/sitemap.ts");
 const { itvStationsPaths } = await import("../src/lib/programmatic/itv-stations/sitemap.ts");
 const { pollsTranslations } = await import("../src/lib/programmatic/polls/paths.ts");
 
@@ -142,6 +143,7 @@ test("every URL llms.txt names is a page a family or guide publishes", () => {
     ...weeklyMarketsPaths().map((p) => p.path),
     ...recyclingCentresPaths().map((p) => p.path),
     ...localTaxesPaths().map((p) => p.path),
+    ...waterPricePaths().map((p) => p.path),
     ...itvStationsPaths().map((p) => p.path),
     ...Object.values(pollsTranslations()),
     ...Object.values(GUIDES.strikes),

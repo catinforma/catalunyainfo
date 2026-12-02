@@ -16,6 +16,7 @@ import { hasMarketsPage, marketsTownPath } from "@/lib/programmatic/weekly-marke
 import { itvHubPath, itvStationLinkLabel, itvStationPath, itvStationsInTown, itvTownStationsLabel } from "@/lib/programmatic/itv-stations/paths";
 import { hasRecyclingPage, rcTownLinkLabel, rcTownPath } from "@/lib/programmatic/recycling-centres/paths";
 import { hasLocalTaxesPage, ltTownLinkLabel, ltTownPath } from "@/lib/programmatic/local-taxes/paths";
+import { hasWaterPricePage, wpTownLinkLabel, wpTownPath } from "@/lib/programmatic/water-price/paths";
 import { workingDaysLinkFor, workingDaysPath } from "@/lib/programmatic/working-days/copy";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
 
@@ -49,7 +50,7 @@ import { isLowDemandPath } from "@/lib/seo/low-demand";
  *    test holds that against the elections family).
  */
 
-export type TownFamily = "holidays" | "fair" | "elections" | "markets" | "recycling" | "taxes" | "itv";
+export type TownFamily = "holidays" | "fair" | "elections" | "markets" | "recycling" | "taxes" | "itv" | "water";
 
 export interface TownHubLink {
   href: string;
@@ -162,6 +163,12 @@ export function townHub(slug: string, locale: Locale, current: TownFamily, today
   if (current !== "taxes" && hasLocalTaxesPage(slug)) {
     const path = ltTownPath(locale, slug);
     if (linkable(path)) links.push({ href: path, label: ltTownLinkLabel(name, locale), family: "taxes" });
+  }
+
+  // 2 Dec 2026 (PLA-10K 13.2 pilot B): the water price of the same 50 towns (/ca/preu-aigua/<town>/), every language.
+  if (current !== "water" && hasWaterPricePage(slug)) {
+    const path = wpTownPath(locale, slug);
+    if (linkable(path)) links.push({ href: path, label: wpTownLinkLabel(name, locale), family: "water" });
   }
 
   // 2 Dec 2026 (informes/2026-12-02-temes-cotxe.md brief 1): the town's ITV station (/ca/itv/<station>/), every language.

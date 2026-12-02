@@ -1,0 +1,5315 @@
+{
+ "schema": 1,
+ "year": 2026,
+ "firstYear": 2017,
+ "readOn": "2026-12-02",
+ "rowsUpdatedOn": "2026-11-11",
+ "source": {
+  "name": "Preu de l'aigua per municipi a Catalunya",
+  "publisher": "Agència Catalana de l'Aigua (ACA)",
+  "department": "Territori, Habitatge i Transició Ecològica",
+  "url": "https://analisi.transparenciacatalunya.cat/Medi-Ambient/Preu-de-l-aigua-per-municipi-a-Catalunya/6st4-ptsi",
+  "api": "https://analisi.transparenciacatalunya.cat/resource/6st4-ptsi.json"
+ },
+ "catalonia": {
+  "2017": {
+   "supply": 0.891,
+   "canon": 0.564,
+   "sewer": 0.102,
+   "total": 1.558,
+   "count": 948
+  },
+  "2018": {
+   "supply": 0.903,
+   "canon": 0.574,
+   "sewer": 0.104,
+   "total": 1.58,
+   "count": 947
+  },
+  "2019": {
+   "supply": 0.91,
+   "canon": 0.576,
+   "sewer": 0.104,
+   "total": 1.589,
+   "count": 947
+  },
+  "2020": {
+   "supply": 0.918,
+   "canon": 0.577,
+   "sewer": 0.106,
+   "total": 1.601,
+   "count": 947
+  },
+  "2021": {
+   "supply": 0.926,
+   "canon": 0.578,
+   "sewer": 0.108,
+   "total": 1.612,
+   "count": 947
+  },
+  "2022": {
+   "supply": 0.933,
+   "canon": 0.579,
+   "sewer": 0.11,
+   "total": 1.623,
+   "count": 947
+  },
+  "2023": {
+   "supply": 0.957,
+   "canon": 0.581,
+   "sewer": 0.112,
+   "total": 1.65,
+   "count": 947
+  },
+  "2024": {
+   "supply": 1,
+   "canon": 0.582,
+   "sewer": 0.117,
+   "total": 1.7,
+   "count": 947
+  },
+  "2025": {
+   "supply": 1.091,
+   "canon": 0.584,
+   "sewer": 0.126,
+   "total": 1.801,
+   "count": 947
+  },
+  "2026": {
+   "supply": 1.134,
+   "canon": 0.669,
+   "sewer": 0.13,
+   "total": 1.933,
+   "count": 947
+  }
+ },
+ "median": {
+  "2017": 1.535,
+  "2018": 1.554,
+  "2019": 1.559,
+  "2020": 1.572,
+  "2021": 1.591,
+  "2022": 1.6,
+  "2023": 1.634,
+  "2024": 1.688,
+  "2025": 1.757,
+  "2026": 1.876
+ },
+ "canonGroups": [
+  {
+   "canon": 0.738,
+   "count": 643
+  },
+  {
+   "canon": 0.517,
+   "count": 284
+  },
+  {
+   "canon": 0.627,
+   "count": 9
+  },
+  {
+   "canon": 0.619,
+   "count": 7
+  },
+  {
+   "canon": 0.682,
+   "count": 3
+  },
+  {
+   "canon": 0.571,
+   "count": 1
+  }
+ ],
+ "zeroSupply": 14,
+ "dearest": [
+  {
+   "name": "Piera",
+   "comarca": "Anoia",
+   "total": 4.666
+  },
+  {
+   "name": "Canyelles",
+   "comarca": "Garraf",
+   "total": 4.506
+  },
+  {
+   "name": "Corbera de Llobregat",
+   "comarca": "Baix Llobregat",
+   "total": 4.246
+  },
+  {
+   "name": "Olesa de Bonesvalls",
+   "comarca": "Alt Penedès",
+   "total": 4.099
+  },
+  {
+   "name": "Sanaüja",
+   "comarca": "Segarra",
+   "total": 3.893
+  }
+ ],
+ "cheapest": [
+  {
+   "name": "es Bòrdes",
+   "comarca": "Aran",
+   "total": 0.6
+  },
+  {
+   "name": "Gisclareny",
+   "comarca": "Berguedà",
+   "total": 0.638
+  },
+  {
+   "name": "Abella de la Conca",
+   "comarca": "Pallars Jussà",
+   "total": 0.667
+  },
+  {
+   "name": "Sant Esteve de la Sarga",
+   "comarca": "Pallars Jussà",
+   "total": 0.69
+  },
+  {
+   "name": "Josa i Tuixén",
+   "comarca": "Alt Urgell",
+   "total": 0.713
+  }
+ ],
+ "comarques": {
+  "Barcelonès": {
+   "mean": {
+    "2025": {
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0.056,
+     "total": 2.998,
+     "count": 5
+    },
+    "2026": {
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0.056,
+     "total": 3.265,
+     "count": 5
+    }
+   },
+   "dearest": {
+    "name": "Barcelona",
+    "comarca": "Barcelonès",
+    "total": 3.49
+   },
+   "cheapest": {
+    "name": "Santa Coloma de Gramenet",
+    "comarca": "Barcelonès",
+    "total": 3.209
+   }
+  },
+  "Vallès Occidental": {
+   "mean": {
+    "2025": {
+     "supply": 1.492,
+     "canon": 0.63,
+     "sewer": 0.192,
+     "total": 2.313,
+     "count": 23
+    },
+    "2026": {
+     "supply": 1.632,
+     "canon": 0.714,
+     "sewer": 0.202,
+     "total": 2.548,
+     "count": 23
+    }
+   },
+   "dearest": {
+    "name": "Montcada i Reixac",
+    "comarca": "Vallès Occidental",
+    "total": 3.526
+   },
+   "cheapest": {
+    "name": "Sant Quirze del Vallès",
+    "comarca": "Vallès Occidental",
+    "total": 1.666
+   }
+  },
+  "Segrià": {
+   "mean": {
+    "2025": {
+     "supply": 0.941,
+     "canon": 0.569,
+     "sewer": 0.157,
+     "total": 1.668,
+     "count": 38
+    },
+    "2026": {
+     "supply": 0.936,
+     "canon": 0.659,
+     "sewer": 0.16,
+     "total": 1.754,
+     "count": 38
+    }
+   },
+   "dearest": {
+    "name": "Maials",
+    "comarca": "Segrià",
+    "total": 2.602
+   },
+   "cheapest": {
+    "name": "els Alamús",
+    "comarca": "Segrià",
+    "total": 0.966
+   }
+  },
+  "Tarragonès": {
+   "mean": {
+    "2025": {
+     "supply": 0.963,
+     "canon": 0.636,
+     "sewer": 0.24,
+     "total": 1.839,
+     "count": 22
+    },
+    "2026": {
+     "supply": 0.977,
+     "canon": 0.723,
+     "sewer": 0.251,
+     "total": 1.951,
+     "count": 22
+    }
+   },
+   "dearest": {
+    "name": "Altafulla",
+    "comarca": "Tarragonès",
+    "total": 2.969
+   },
+   "cheapest": {
+    "name": "Renau",
+    "comarca": "Tarragonès",
+    "total": 1.205
+   }
+  },
+  "Maresme": {
+   "mean": {
+    "2025": {
+     "supply": 1.562,
+     "canon": 0.654,
+     "sewer": 0.172,
+     "total": 2.388,
+     "count": 30
+    },
+    "2026": {
+     "supply": 1.61,
+     "canon": 0.738,
+     "sewer": 0.186,
+     "total": 2.534,
+     "count": 30
+    }
+   },
+   "dearest": {
+    "name": "Òrrius",
+    "comarca": "Maresme",
+    "total": 3.69
+   },
+   "cheapest": {
+    "name": "Arenys de Mar",
+    "comarca": "Maresme",
+    "total": 1.531
+   }
+  },
+  "Baix Camp": {
+   "mean": {
+    "2025": {
+     "supply": 1.063,
+     "canon": 0.575,
+     "sewer": 0.217,
+     "total": 1.854,
+     "count": 28
+    },
+    "2026": {
+     "supply": 1.109,
+     "canon": 0.659,
+     "sewer": 0.217,
+     "total": 1.984,
+     "count": 28
+    }
+   },
+   "dearest": {
+    "name": "l'Albiol",
+    "comarca": "Baix Camp",
+    "total": 3.13
+   },
+   "cheapest": {
+    "name": "Capafonts",
+    "comarca": "Baix Camp",
+    "total": 1.12
+   }
+  },
+  "Gironès": {
+   "mean": {
+    "2025": {
+     "supply": 0.993,
+     "canon": 0.589,
+     "sewer": 0.178,
+     "total": 1.76,
+     "count": 27
+    },
+    "2026": {
+     "supply": 1.017,
+     "canon": 0.673,
+     "sewer": 0.184,
+     "total": 1.874,
+     "count": 27
+    }
+   },
+   "dearest": {
+    "name": "Sant Martí de Llémena",
+    "comarca": "Gironès",
+    "total": 2.72
+   },
+   "cheapest": {
+    "name": "Sant Andreu Salou",
+    "comarca": "Gironès",
+    "total": 0.517
+   }
+  },
+  "Baix Llobregat": {
+   "mean": {
+    "2025": {
+     "supply": 2.002,
+     "canon": 0.654,
+     "sewer": 0.084,
+     "total": 2.74,
+     "count": 30
+    },
+    "2026": {
+     "supply": 2.147,
+     "canon": 0.738,
+     "sewer": 0.084,
+     "total": 2.97,
+     "count": 30
+    }
+   },
+   "dearest": {
+    "name": "Corbera de Llobregat",
+    "comarca": "Baix Llobregat",
+    "total": 4.246
+   },
+   "cheapest": {
+    "name": "Martorell",
+    "comarca": "Baix Llobregat",
+    "total": 1.343
+   }
+  },
+  "Bages": {
+   "mean": {
+    "2025": {
+     "supply": 1.578,
+     "canon": 0.623,
+     "sewer": 0.121,
+     "total": 2.321,
+     "count": 30
+    },
+    "2026": {
+     "supply": 1.613,
+     "canon": 0.709,
+     "sewer": 0.153,
+     "total": 2.475,
+     "count": 30
+    }
+   },
+   "dearest": {
+    "name": "Castellnou de Bages",
+    "comarca": "Bages",
+    "total": 3.633
+   },
+   "cheapest": {
+    "name": "Monistrol de Montserrat",
+    "comarca": "Bages",
+    "total": 1.296
+   }
+  },
+  "Garraf": {
+   "mean": {
+    "2025": {
+     "supply": 2.038,
+     "canon": 0.654,
+     "sewer": 0.242,
+     "total": 2.934,
+     "count": 6
+    },
+    "2026": {
+     "supply": 2.21,
+     "canon": 0.738,
+     "sewer": 0.243,
+     "total": 3.191,
+     "count": 6
+    }
+   },
+   "dearest": {
+    "name": "Canyelles",
+    "comarca": "Garraf",
+    "total": 4.506
+   },
+   "cheapest": {
+    "name": "Cubelles",
+    "comarca": "Garraf",
+    "total": 2.155
+   }
+  },
+  "Vallès Oriental": {
+   "mean": {
+    "2025": {
+     "supply": 1.275,
+     "canon": 0.653,
+     "sewer": 0.139,
+     "total": 2.066,
+     "count": 39
+    },
+    "2026": {
+     "supply": 1.349,
+     "canon": 0.738,
+     "sewer": 0.151,
+     "total": 2.238,
+     "count": 39
+    }
+   },
+   "dearest": {
+    "name": "Sant Pere de Vilamajor",
+    "comarca": "Vallès Oriental",
+    "total": 3.346
+   },
+   "cheapest": {
+    "name": "Fogars de Montclús",
+    "comarca": "Vallès Oriental",
+    "total": 0.988
+   }
+  },
+  "Osona": {
+   "mean": {
+    "2025": {
+     "supply": 1.084,
+     "canon": 0.607,
+     "sewer": 0.096,
+     "total": 1.787,
+     "count": 42
+    },
+    "2026": {
+     "supply": 1.097,
+     "canon": 0.693,
+     "sewer": 0.093,
+     "total": 1.884,
+     "count": 42
+    }
+   },
+   "dearest": {
+    "name": "Tavèrnoles",
+    "comarca": "Osona",
+    "total": 2.895
+   },
+   "cheapest": {
+    "name": "Sant Sadurní d'Osormort",
+    "comarca": "Osona",
+    "total": 0.517
+   }
+  },
+  "Alt Empordà": {
+   "mean": {
+    "2025": {
+     "supply": 1.045,
+     "canon": 0.537,
+     "sewer": 0.164,
+     "total": 1.746,
+     "count": 68
+    },
+    "2026": {
+     "supply": 1.081,
+     "canon": 0.623,
+     "sewer": 0.162,
+     "total": 1.867,
+     "count": 68
+    }
+   },
+   "dearest": {
+    "name": "Cistella",
+    "comarca": "Alt Empordà",
+    "total": 3.026
+   },
+   "cheapest": {
+    "name": "Masarac i Vilarnadal",
+    "comarca": "Alt Empordà",
+    "total": 0.619
+   }
+  },
+  "Selva": {
+   "mean": {
+    "2025": {
+     "supply": 1.037,
+     "canon": 0.62,
+     "sewer": 0.163,
+     "total": 1.82,
+     "count": 26
+    },
+    "2026": {
+     "supply": 1.19,
+     "canon": 0.708,
+     "sewer": 0.181,
+     "total": 2.079,
+     "count": 26
+    }
+   },
+   "dearest": {
+    "name": "Tossa de Mar",
+    "comarca": "Selva",
+    "total": 3.708
+   },
+   "cheapest": {
+    "name": "Sant Feliu de Buixalleu",
+    "comarca": "Selva",
+    "total": 0.792
+   }
+  },
+  "Alt Penedès": {
+   "mean": {
+    "2025": {
+     "supply": 1.739,
+     "canon": 0.629,
+     "sewer": 0.142,
+     "total": 2.51,
+     "count": 27
+    },
+    "2026": {
+     "supply": 1.778,
+     "canon": 0.713,
+     "sewer": 0.144,
+     "total": 2.636,
+     "count": 27
+    }
+   },
+   "dearest": {
+    "name": "Olesa de Bonesvalls",
+    "comarca": "Alt Penedès",
+    "total": 4.099
+   },
+   "cheapest": {
+    "name": "Sant Pere de Riudebitlles",
+    "comarca": "Alt Penedès",
+    "total": 1.493
+   }
+  },
+  "Anoia": {
+   "mean": {
+    "2025": {
+     "supply": 1.435,
+     "canon": 0.58,
+     "sewer": 0.109,
+     "total": 2.124,
+     "count": 33
+    },
+    "2026": {
+     "supply": 1.522,
+     "canon": 0.667,
+     "sewer": 0.109,
+     "total": 2.299,
+     "count": 33
+    }
+   },
+   "dearest": {
+    "name": "Piera",
+    "comarca": "Anoia",
+    "total": 4.666
+   },
+   "cheapest": {
+    "name": "Carme",
+    "comarca": "Anoia",
+    "total": 1.324
+   }
+  },
+  "Baix Penedès": {
+   "mean": {
+    "2025": {
+     "supply": 1.403,
+     "canon": 0.638,
+     "sewer": 0.178,
+     "total": 2.219,
+     "count": 14
+    },
+    "2026": {
+     "supply": 1.465,
+     "canon": 0.722,
+     "sewer": 0.191,
+     "total": 2.378,
+     "count": 14
+    }
+   },
+   "dearest": {
+    "name": "Sant Jaume dels Domenys",
+    "comarca": "Baix Penedès",
+    "total": 3.731
+   },
+   "cheapest": {
+    "name": "Banyeres del Penedès",
+    "comarca": "Baix Penedès",
+    "total": 1.556
+   }
+  },
+  "Garrotxa": {
+   "mean": {
+    "2025": {
+     "supply": 0.94,
+     "canon": 0.625,
+     "sewer": 0.075,
+     "total": 1.64,
+     "count": 21
+    },
+    "2026": {
+     "supply": 0.951,
+     "canon": 0.712,
+     "sewer": 0.078,
+     "total": 1.74,
+     "count": 21
+    }
+   },
+   "dearest": {
+    "name": "Maià de Montcal",
+    "comarca": "Garrotxa",
+    "total": 2.194
+   },
+   "cheapest": {
+    "name": "Sales de Llierca",
+    "comarca": "Garrotxa",
+    "total": 0.961
+   }
+  },
+  "Baix Ebre": {
+   "mean": {
+    "2025": {
+     "supply": 0.812,
+     "canon": 0.607,
+     "sewer": 0.202,
+     "total": 1.62,
+     "count": 14
+    },
+    "2026": {
+     "supply": 0.808,
+     "canon": 0.691,
+     "sewer": 0.202,
+     "total": 1.7,
+     "count": 14
+    }
+   },
+   "dearest": {
+    "name": "l'Ametlla de Mar",
+    "comarca": "Baix Ebre",
+    "total": 2.582
+   },
+   "cheapest": {
+    "name": "Paüls",
+    "comarca": "Baix Ebre",
+    "total": 0.726
+   }
+  }
+ },
+ "towns": [
+  {
+   "slug": "barcelona",
+   "ine": "08019",
+   "name": "Barcelona",
+   "acaName": "Barcelona",
+   "comarca": "Barcelonès",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0.153,
+     "total": 2.625
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0.153,
+     "total": 2.635
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0.153,
+     "total": 2.607
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0.281,
+     "total": 2.67
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0.281,
+     "total": 2.67
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0.281,
+     "total": 2.699
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0.281,
+     "total": 2.771
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0.281,
+     "total": 2.775
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0.281,
+     "total": 3.223
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0.281,
+     "total": 3.49
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 23,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 1,
+    "of": 5
+   }
+  },
+  {
+   "slug": "l-hospitalet-de-llobregat",
+   "ine": "08101",
+   "name": "l'Hospitalet de Llobregat",
+   "acaName": "Hospitalet de Llobregat, l'",
+   "comarca": "Barcelonès",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 2.472
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.482
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.454
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.418
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.49
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.494
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.942
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 3.209
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 44,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 2,
+    "of": 5
+   }
+  },
+  {
+   "slug": "terrassa",
+   "ine": "08279",
+   "name": "Terrassa",
+   "acaName": "Terrassa",
+   "comarca": "Vallès Occidental",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.29,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 1.935
+    },
+    {
+     "year": 2018,
+     "supply": 1.291,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.945
+    },
+    {
+     "year": 2019,
+     "supply": 1.291,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.945
+    },
+    {
+     "year": 2020,
+     "supply": 1.291,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.945
+    },
+    {
+     "year": 2021,
+     "supply": 1.291,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.945
+    },
+    {
+     "year": 2022,
+     "supply": 1.291,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.945
+    },
+    {
+     "year": 2023,
+     "supply": 1.291,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.945
+    },
+    {
+     "year": 2024,
+     "supply": 2.014,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.668
+    },
+    {
+     "year": 2025,
+     "supply": 2.014,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.668
+    },
+    {
+     "year": 2026,
+     "supply": 1.879,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 2.617
+    }
+   ],
+   "operator": "Terrassa Cicle De L'Aigua Epel",
+   "operatorBefore": null,
+   "supplyManagement": "direct",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 143,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 11,
+    "of": 23
+   }
+  },
+  {
+   "slug": "badalona",
+   "ine": "08015",
+   "name": "Badalona",
+   "acaName": "Badalona",
+   "comarca": "Barcelonès",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 2.472
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.482
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.454
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.418
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.49
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.494
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.942
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 3.209
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 44,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 2,
+    "of": 5
+   }
+  },
+  {
+   "slug": "sabadell",
+   "ine": "08187",
+   "name": "Sabadell",
+   "acaName": "Sabadell",
+   "comarca": "Vallès Occidental",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.297,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 1.942
+    },
+    {
+     "year": 2018,
+     "supply": 1.297,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.951
+    },
+    {
+     "year": 2019,
+     "supply": 1.297,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.951
+    },
+    {
+     "year": 2020,
+     "supply": 1.297,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.951
+    },
+    {
+     "year": 2021,
+     "supply": 1.297,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.951
+    },
+    {
+     "year": 2022,
+     "supply": 1.321,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.975
+    },
+    {
+     "year": 2023,
+     "supply": 1.321,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.975
+    },
+    {
+     "year": 2024,
+     "supply": 1.321,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.975
+    },
+    {
+     "year": 2025,
+     "supply": 1.5,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.154
+    },
+    {
+     "year": 2026,
+     "supply": 1.5,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 2.238
+    }
+   ],
+   "operator": "Companyia D'Aigües De Sabadell, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "indirect",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 265,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 15,
+    "of": 23
+   }
+  },
+  {
+   "slug": "lleida",
+   "ine": "25120",
+   "name": "Lleida",
+   "acaName": "Lleida",
+   "comarca": "Segrià",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.141,
+     "canon": 0.645,
+     "sewer": 0.216,
+     "total": 2.002
+    },
+    {
+     "year": 2018,
+     "supply": 1.141,
+     "canon": 0.654,
+     "sewer": 0.216,
+     "total": 2.011
+    },
+    {
+     "year": 2019,
+     "supply": 1.141,
+     "canon": 0.654,
+     "sewer": 0.216,
+     "total": 2.011
+    },
+    {
+     "year": 2020,
+     "supply": 1.141,
+     "canon": 0.654,
+     "sewer": 0.22,
+     "total": 2.015
+    },
+    {
+     "year": 2021,
+     "supply": 1.141,
+     "canon": 0.654,
+     "sewer": 0.22,
+     "total": 2.015
+    },
+    {
+     "year": 2022,
+     "supply": 1.197,
+     "canon": 0.654,
+     "sewer": 0.365,
+     "total": 2.216
+    },
+    {
+     "year": 2023,
+     "supply": 1.197,
+     "canon": 0.654,
+     "sewer": 0.365,
+     "total": 2.216
+    },
+    {
+     "year": 2024,
+     "supply": 1.213,
+     "canon": 0.654,
+     "sewer": 0.391,
+     "total": 2.258
+    },
+    {
+     "year": 2025,
+     "supply": 1.266,
+     "canon": 0.654,
+     "sewer": 0.435,
+     "total": 2.355
+    },
+    {
+     "year": 2026,
+     "supply": 1.266,
+     "canon": 0.738,
+     "sewer": 0.435,
+     "total": 2.439
+    }
+   ],
+   "operator": "Fcc Aqualia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "indirect",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 190,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 2,
+    "of": 38
+   }
+  },
+  {
+   "slug": "tarragona",
+   "ine": "43148",
+   "name": "Tarragona",
+   "acaName": "Tarragona",
+   "comarca": "Tarragonès",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.91,
+     "canon": 0.645,
+     "sewer": 0.208,
+     "total": 1.763
+    },
+    {
+     "year": 2018,
+     "supply": 0.926,
+     "canon": 0.654,
+     "sewer": 0.217,
+     "total": 1.797
+    },
+    {
+     "year": 2019,
+     "supply": 0.926,
+     "canon": 0.654,
+     "sewer": 0.217,
+     "total": 1.797
+    },
+    {
+     "year": 2020,
+     "supply": 0.926,
+     "canon": 0.654,
+     "sewer": 0.217,
+     "total": 1.797
+    },
+    {
+     "year": 2021,
+     "supply": 0.953,
+     "canon": 0.654,
+     "sewer": 0.225,
+     "total": 1.832
+    },
+    {
+     "year": 2022,
+     "supply": 0.953,
+     "canon": 0.654,
+     "sewer": 0.225,
+     "total": 1.832
+    },
+    {
+     "year": 2023,
+     "supply": 0.953,
+     "canon": 0.654,
+     "sewer": 0.283,
+     "total": 1.89
+    },
+    {
+     "year": 2024,
+     "supply": 0.953,
+     "canon": 0.654,
+     "sewer": 0.283,
+     "total": 1.89
+    },
+    {
+     "year": 2025,
+     "supply": 0.996,
+     "canon": 0.654,
+     "sewer": 0.298,
+     "total": 1.948
+    },
+    {
+     "year": 2026,
+     "supply": 1.037,
+     "canon": 0.738,
+     "sewer": 0.423,
+     "total": 2.198
+    }
+   ],
+   "operator": "Empresa Mpal.Mixta Aigües Tarragona, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "indirect",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 282,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 5,
+    "of": 22
+   }
+  },
+  {
+   "slug": "mataro",
+   "ine": "08121",
+   "name": "Mataró",
+   "acaName": "Mataró",
+   "comarca": "Maresme",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.314,
+     "canon": 0.645,
+     "sewer": 0.658,
+     "total": 2.617
+    },
+    {
+     "year": 2018,
+     "supply": 1.314,
+     "canon": 0.654,
+     "sewer": 0.658,
+     "total": 2.626
+    },
+    {
+     "year": 2019,
+     "supply": 1.314,
+     "canon": 0.654,
+     "sewer": 0.658,
+     "total": 2.626
+    },
+    {
+     "year": 2020,
+     "supply": 1.314,
+     "canon": 0.654,
+     "sewer": 0.658,
+     "total": 2.626
+    },
+    {
+     "year": 2021,
+     "supply": 1.314,
+     "canon": 0.654,
+     "sewer": 0.658,
+     "total": 2.626
+    },
+    {
+     "year": 2022,
+     "supply": 1.314,
+     "canon": 0.654,
+     "sewer": 0.658,
+     "total": 2.626
+    },
+    {
+     "year": 2023,
+     "supply": 1.314,
+     "canon": 0.654,
+     "sewer": 0.658,
+     "total": 2.626
+    },
+    {
+     "year": 2024,
+     "supply": 1.314,
+     "canon": 0.654,
+     "sewer": 0.658,
+     "total": 2.626
+    },
+    {
+     "year": 2025,
+     "supply": 1.638,
+     "canon": 0.654,
+     "sewer": 0.737,
+     "total": 3.029
+    },
+    {
+     "year": 2026,
+     "supply": 1.638,
+     "canon": 0.738,
+     "sewer": 0.737,
+     "total": 3.113
+    }
+   ],
+   "operator": "Aigües De Mataró, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "direct",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 67,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 5,
+    "of": 30
+   }
+  },
+  {
+   "slug": "santa-coloma-de-gramenet",
+   "ine": "08245",
+   "name": "Santa Coloma de Gramenet",
+   "acaName": "Santa Coloma de Gramenet",
+   "comarca": "Barcelonès",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 2.472
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.482
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.454
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.418
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.49
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.494
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.942
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 3.209
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 44,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 2,
+    "of": 5
+   }
+  },
+  {
+   "slug": "reus",
+   "ine": "43123",
+   "name": "Reus",
+   "acaName": "Reus",
+   "comarca": "Baix Camp",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.056,
+     "canon": 0.645,
+     "sewer": 0.351,
+     "total": 2.052
+    },
+    {
+     "year": 2018,
+     "supply": 1.056,
+     "canon": 0.654,
+     "sewer": 0.351,
+     "total": 2.061
+    },
+    {
+     "year": 2019,
+     "supply": 1.056,
+     "canon": 0.654,
+     "sewer": 0.351,
+     "total": 2.061
+    },
+    {
+     "year": 2020,
+     "supply": 1.151,
+     "canon": 0.654,
+     "sewer": 0.382,
+     "total": 2.187
+    },
+    {
+     "year": 2021,
+     "supply": 1.151,
+     "canon": 0.654,
+     "sewer": 0.382,
+     "total": 2.187
+    },
+    {
+     "year": 2022,
+     "supply": 1.174,
+     "canon": 0.654,
+     "sewer": 0.389,
+     "total": 2.217
+    },
+    {
+     "year": 2023,
+     "supply": 1.174,
+     "canon": 0.654,
+     "sewer": 0.389,
+     "total": 2.217
+    },
+    {
+     "year": 2024,
+     "supply": 1.292,
+     "canon": 0.654,
+     "sewer": 0.418,
+     "total": 2.364
+    },
+    {
+     "year": 2025,
+     "supply": 1.528,
+     "canon": 0.654,
+     "sewer": 0.496,
+     "total": 2.678
+    },
+    {
+     "year": 2026,
+     "supply": 1.533,
+     "canon": 0.738,
+     "sewer": 0.508,
+     "total": 2.779
+    }
+   ],
+   "operator": "Reus Serveis Municipals, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "direct",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 111,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 3,
+    "of": 28
+   }
+  },
+  {
+   "slug": "girona",
+   "ine": "17079",
+   "name": "Girona",
+   "acaName": "Girona",
+   "comarca": "Gironès",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.558,
+     "canon": 0.645,
+     "sewer": 0.162,
+     "total": 1.365
+    },
+    {
+     "year": 2018,
+     "supply": 0.558,
+     "canon": 0.654,
+     "sewer": 0.165,
+     "total": 1.377
+    },
+    {
+     "year": 2019,
+     "supply": 0.558,
+     "canon": 0.654,
+     "sewer": 0.166,
+     "total": 1.378
+    },
+    {
+     "year": 2020,
+     "supply": 0.558,
+     "canon": 0.654,
+     "sewer": 0.168,
+     "total": 1.38
+    },
+    {
+     "year": 2021,
+     "supply": 0.558,
+     "canon": 0.654,
+     "sewer": 0.168,
+     "total": 1.38
+    },
+    {
+     "year": 2022,
+     "supply": 0.558,
+     "canon": 0.654,
+     "sewer": 0.173,
+     "total": 1.385
+    },
+    {
+     "year": 2023,
+     "supply": 0.42,
+     "canon": 0.654,
+     "sewer": 0.117,
+     "total": 1.191
+    },
+    {
+     "year": 2024,
+     "supply": 0.42,
+     "canon": 0.654,
+     "sewer": 0.117,
+     "total": 1.191
+    },
+    {
+     "year": 2025,
+     "supply": 0.42,
+     "canon": 0.654,
+     "sewer": 0.117,
+     "total": 1.191
+    },
+    {
+     "year": 2026,
+     "supply": 0.42,
+     "canon": 0.738,
+     "sewer": 0.117,
+     "total": 1.275
+    }
+   ],
+   "operator": "Cicle De L'Aigua Del Ter, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "direct",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 785,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 24,
+    "of": 27
+   }
+  },
+  {
+   "slug": "sant-cugat-del-valles",
+   "ine": "08205",
+   "name": "Sant Cugat del Vallès",
+   "acaName": "Sant Cugat del Vallès",
+   "comarca": "Vallès Occidental",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.435,
+     "canon": 0.645,
+     "sewer": 0.383,
+     "total": 2.463
+    },
+    {
+     "year": 2018,
+     "supply": 1.435,
+     "canon": 0.654,
+     "sewer": 0.383,
+     "total": 2.472
+    },
+    {
+     "year": 2019,
+     "supply": 1.435,
+     "canon": 0.654,
+     "sewer": 0.383,
+     "total": 2.472
+    },
+    {
+     "year": 2020,
+     "supply": 1.435,
+     "canon": 0.654,
+     "sewer": 0.383,
+     "total": 2.472
+    },
+    {
+     "year": 2021,
+     "supply": 1.435,
+     "canon": 0.654,
+     "sewer": 0.383,
+     "total": 2.472
+    },
+    {
+     "year": 2022,
+     "supply": 1.435,
+     "canon": 0.654,
+     "sewer": 0.383,
+     "total": 2.472
+    },
+    {
+     "year": 2023,
+     "supply": 1.435,
+     "canon": 0.654,
+     "sewer": 0.383,
+     "total": 2.472
+    },
+    {
+     "year": 2024,
+     "supply": 1.435,
+     "canon": 0.654,
+     "sewer": 0.383,
+     "total": 2.472
+    },
+    {
+     "year": 2025,
+     "supply": 1.727,
+     "canon": 0.654,
+     "sewer": 0.383,
+     "total": 2.764
+    },
+    {
+     "year": 2026,
+     "supply": 1.727,
+     "canon": 0.738,
+     "sewer": 0.383,
+     "total": 2.848
+    }
+   ],
+   "operator": "Sorea, Sdad Reg Abastecimiento Aguas, Sau",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "indirect",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 106,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 10,
+    "of": 23
+   }
+  },
+  {
+   "slug": "cornella-de-llobregat",
+   "ine": "08073",
+   "name": "Cornellà de Llobregat",
+   "acaName": "Cornellà de Llobregat",
+   "comarca": "Baix Llobregat",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 2.472
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.482
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.454
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.418
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.49
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.494
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.942
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 3.209
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 44,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 13,
+    "of": 30
+   }
+  },
+  {
+   "slug": "sant-boi-de-llobregat",
+   "ine": "08200",
+   "name": "Sant Boi de Llobregat",
+   "acaName": "Sant Boi de Llobregat",
+   "comarca": "Baix Llobregat",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 2.472
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.482
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.454
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.418
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.49
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.494
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.942
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 3.209
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 44,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 13,
+    "of": 30
+   }
+  },
+  {
+   "slug": "rubi",
+   "ine": "08184",
+   "name": "Rubí",
+   "acaName": "Rubí",
+   "comarca": "Vallès Occidental",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.311,
+     "canon": 0.645,
+     "sewer": 0.243,
+     "total": 2.199
+    },
+    {
+     "year": 2018,
+     "supply": 1.311,
+     "canon": 0.654,
+     "sewer": 0.243,
+     "total": 2.208
+    },
+    {
+     "year": 2019,
+     "supply": 1.311,
+     "canon": 0.654,
+     "sewer": 0.243,
+     "total": 2.208
+    },
+    {
+     "year": 2020,
+     "supply": 1.311,
+     "canon": 0.654,
+     "sewer": 0.243,
+     "total": 2.208
+    },
+    {
+     "year": 2021,
+     "supply": 1.311,
+     "canon": 0.654,
+     "sewer": 0.243,
+     "total": 2.208
+    },
+    {
+     "year": 2022,
+     "supply": 1.311,
+     "canon": 0.654,
+     "sewer": 0.243,
+     "total": 2.208
+    },
+    {
+     "year": 2023,
+     "supply": 1.311,
+     "canon": 0.654,
+     "sewer": 0.243,
+     "total": 2.208
+    },
+    {
+     "year": 2024,
+     "supply": 1.311,
+     "canon": 0.654,
+     "sewer": 0.243,
+     "total": 2.208
+    },
+    {
+     "year": 2025,
+     "supply": 1.311,
+     "canon": 0.654,
+     "sewer": 0.243,
+     "total": 2.208
+    },
+    {
+     "year": 2026,
+     "supply": 1.778,
+     "canon": 0.738,
+     "sewer": 0.378,
+     "total": 2.894
+    }
+   ],
+   "operator": "Sociedad Gral. Aguas De Barcelona Sau",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "indirect",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 101,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 8,
+    "of": 23
+   }
+  },
+  {
+   "slug": "manresa",
+   "ine": "08113",
+   "name": "Manresa",
+   "acaName": "Manresa",
+   "comarca": "Bages",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.988,
+     "canon": 0.645,
+     "sewer": 0.288,
+     "total": 1.921
+    },
+    {
+     "year": 2018,
+     "supply": 1.006,
+     "canon": 0.654,
+     "sewer": 0.294,
+     "total": 1.954
+    },
+    {
+     "year": 2019,
+     "supply": 1.018,
+     "canon": 0.654,
+     "sewer": 0.298,
+     "total": 1.97
+    },
+    {
+     "year": 2020,
+     "supply": 1.018,
+     "canon": 0.654,
+     "sewer": 0.298,
+     "total": 1.97
+    },
+    {
+     "year": 2021,
+     "supply": 1.048,
+     "canon": 0.654,
+     "sewer": 0.306,
+     "total": 2.008
+    },
+    {
+     "year": 2022,
+     "supply": 1.078,
+     "canon": 0.654,
+     "sewer": 0.314,
+     "total": 2.046
+    },
+    {
+     "year": 2023,
+     "supply": 1.121,
+     "canon": 0.654,
+     "sewer": 0.328,
+     "total": 2.103
+    },
+    {
+     "year": 2024,
+     "supply": 1.121,
+     "canon": 0.654,
+     "sewer": 0.328,
+     "total": 2.103
+    },
+    {
+     "year": 2025,
+     "supply": 1.166,
+     "canon": 0.654,
+     "sewer": 0.341,
+     "total": 2.161
+    },
+    {
+     "year": 2026,
+     "supply": 1.223,
+     "canon": 0.738,
+     "sewer": 0.358,
+     "total": 2.319
+    }
+   ],
+   "operator": "Aigües De Manresa, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "direct",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 226,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 14,
+    "of": 30
+   }
+  },
+  {
+   "slug": "vilanova-i-la-geltru",
+   "ine": "08307",
+   "name": "Vilanova i la Geltrú",
+   "acaName": "Vilanova i la Geltrú",
+   "comarca": "Garraf",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.278,
+     "canon": 0.645,
+     "sewer": 0.211,
+     "total": 2.134
+    },
+    {
+     "year": 2018,
+     "supply": 1.278,
+     "canon": 0.654,
+     "sewer": 0.211,
+     "total": 2.143
+    },
+    {
+     "year": 2019,
+     "supply": 1.304,
+     "canon": 0.654,
+     "sewer": 0.215,
+     "total": 2.173
+    },
+    {
+     "year": 2020,
+     "supply": 1.37,
+     "canon": 0.654,
+     "sewer": 0.223,
+     "total": 2.247
+    },
+    {
+     "year": 2021,
+     "supply": 1.37,
+     "canon": 0.654,
+     "sewer": 0.223,
+     "total": 2.247
+    },
+    {
+     "year": 2022,
+     "supply": 1.439,
+     "canon": 0.654,
+     "sewer": 0.223,
+     "total": 2.316
+    },
+    {
+     "year": 2023,
+     "supply": 1.475,
+     "canon": 0.654,
+     "sewer": 0.228,
+     "total": 2.357
+    },
+    {
+     "year": 2024,
+     "supply": 1.475,
+     "canon": 0.654,
+     "sewer": 0.228,
+     "total": 2.357
+    },
+    {
+     "year": 2025,
+     "supply": 1.683,
+     "canon": 0.654,
+     "sewer": 0.233,
+     "total": 2.57
+    },
+    {
+     "year": 2026,
+     "supply": 1.725,
+     "canon": 0.738,
+     "sewer": 0.239,
+     "total": 2.702
+    }
+   ],
+   "operator": "Cia. Aigües Vilanova I La Geltrú, Sam",
+   "operatorBefore": null,
+   "supplyManagement": "direct",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 123,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 5,
+    "of": 6
+   }
+  },
+  {
+   "slug": "castelldefels",
+   "ine": "08056",
+   "name": "Castelldefels",
+   "acaName": "Castelldefels",
+   "comarca": "Baix Llobregat",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0.207,
+     "total": 2.679
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0.207,
+     "total": 2.689
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0.207,
+     "total": 2.661
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0.243,
+     "total": 2.632
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0.243,
+     "total": 2.632
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0.243,
+     "total": 2.661
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0.243,
+     "total": 2.733
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0.292,
+     "total": 2.786
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0.292,
+     "total": 3.234
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0.292,
+     "total": 3.501
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 21,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 5,
+    "of": 30
+   }
+  },
+  {
+   "slug": "viladecans",
+   "ine": "08301",
+   "name": "Viladecans",
+   "acaName": "Viladecans",
+   "comarca": "Baix Llobregat",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 2.472
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.482
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.454
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.418
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.49
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.494
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0.193,
+     "total": 3.135
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0.193,
+     "total": 3.402
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 29,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 8,
+    "of": 30
+   }
+  },
+  {
+   "slug": "el-prat-de-llobregat",
+   "ine": "08169",
+   "name": "el Prat de Llobregat",
+   "acaName": "Prat de Llobregat, el",
+   "comarca": "Baix Llobregat",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.168,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 1.813
+    },
+    {
+     "year": 2018,
+     "supply": 1.168,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.822
+    },
+    {
+     "year": 2019,
+     "supply": 1.168,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.822
+    },
+    {
+     "year": 2020,
+     "supply": 1.195,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.849
+    },
+    {
+     "year": 2021,
+     "supply": 1.195,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.849
+    },
+    {
+     "year": 2022,
+     "supply": 1.195,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.849
+    },
+    {
+     "year": 2023,
+     "supply": 1.195,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.849
+    },
+    {
+     "year": 2024,
+     "supply": 1.195,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.849
+    },
+    {
+     "year": 2025,
+     "supply": 1.383,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.037
+    },
+    {
+     "year": 2026,
+     "supply": 1.514,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 2.252
+    }
+   ],
+   "operator": "Aigües Del Prat, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "direct",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 258,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 24,
+    "of": 30
+   }
+  },
+  {
+   "slug": "granollers",
+   "ine": "08096",
+   "name": "Granollers",
+   "acaName": "Granollers",
+   "comarca": "Vallès Oriental",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.89,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 1.535
+    },
+    {
+     "year": 2018,
+     "supply": 0.89,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.544
+    },
+    {
+     "year": 2019,
+     "supply": 0.916,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.57
+    },
+    {
+     "year": 2020,
+     "supply": 0.916,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.57
+    },
+    {
+     "year": 2021,
+     "supply": 0.916,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.57
+    },
+    {
+     "year": 2022,
+     "supply": 0.916,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.57
+    },
+    {
+     "year": 2023,
+     "supply": 0.916,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.57
+    },
+    {
+     "year": 2024,
+     "supply": 0.958,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.612
+    },
+    {
+     "year": 2025,
+     "supply": 0.988,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.642
+    },
+    {
+     "year": 2026,
+     "supply": 1.254,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 1.992
+    }
+   ],
+   "operator": "Sociedad Gral. Aguas De Barcelona Sau",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 402,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 25,
+    "of": 39
+   }
+  },
+  {
+   "slug": "mollet-del-valles",
+   "ine": "08124",
+   "name": "Mollet del Vallès",
+   "acaName": "Mollet del Vallès",
+   "comarca": "Vallès Oriental",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.789,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 1.434
+    },
+    {
+     "year": 2018,
+     "supply": 0.789,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.443
+    },
+    {
+     "year": 2019,
+     "supply": 0.842,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.496
+    },
+    {
+     "year": 2020,
+     "supply": 0.861,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.515
+    },
+    {
+     "year": 2021,
+     "supply": 0.861,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.515
+    },
+    {
+     "year": 2022,
+     "supply": 0.861,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.515
+    },
+    {
+     "year": 2023,
+     "supply": 0.861,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.515
+    },
+    {
+     "year": 2024,
+     "supply": 1.087,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.741
+    },
+    {
+     "year": 2025,
+     "supply": 1.122,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.776
+    },
+    {
+     "year": 2026,
+     "supply": 1.246,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 1.984
+    }
+   ],
+   "operator": "Sociedad Gral. Aguas De Barcelona Sau",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 410,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 28,
+    "of": 39
+   }
+  },
+  {
+   "slug": "vic",
+   "ine": "08298",
+   "name": "Vic",
+   "acaName": "Vic",
+   "comarca": "Osona",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.768,
+     "canon": 0.645,
+     "sewer": 0.489,
+     "total": 1.902
+    },
+    {
+     "year": 2018,
+     "supply": 0.768,
+     "canon": 0.654,
+     "sewer": 0.489,
+     "total": 1.911
+    },
+    {
+     "year": 2019,
+     "supply": 0.768,
+     "canon": 0.654,
+     "sewer": 0.489,
+     "total": 1.911
+    },
+    {
+     "year": 2020,
+     "supply": 0.786,
+     "canon": 0.654,
+     "sewer": 0.489,
+     "total": 1.929
+    },
+    {
+     "year": 2021,
+     "supply": 0.786,
+     "canon": 0.654,
+     "sewer": 0.489,
+     "total": 1.929
+    },
+    {
+     "year": 2022,
+     "supply": 0.786,
+     "canon": 0.654,
+     "sewer": 0.489,
+     "total": 1.929
+    },
+    {
+     "year": 2023,
+     "supply": 0.786,
+     "canon": 0.654,
+     "sewer": 0.489,
+     "total": 1.929
+    },
+    {
+     "year": 2024,
+     "supply": 0.808,
+     "canon": 0.654,
+     "sewer": 0.516,
+     "total": 1.978
+    },
+    {
+     "year": 2025,
+     "supply": 0.808,
+     "canon": 0.654,
+     "sewer": 0.516,
+     "total": 1.978
+    },
+    {
+     "year": 2026,
+     "supply": 0.808,
+     "canon": 0.738,
+     "sewer": 0.516,
+     "total": 2.062
+    }
+   ],
+   "operator": "Aigües De Vic, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 369,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 16,
+    "of": 42
+   }
+  },
+  {
+   "slug": "figueres",
+   "ine": "17066",
+   "name": "Figueres",
+   "acaName": "Figueres",
+   "comarca": "Alt Empordà",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.964,
+     "canon": 0.645,
+     "sewer": 0.26,
+     "total": 1.869
+    },
+    {
+     "year": 2018,
+     "supply": 0.964,
+     "canon": 0.654,
+     "sewer": 0.26,
+     "total": 1.878
+    },
+    {
+     "year": 2019,
+     "supply": 0.964,
+     "canon": 0.654,
+     "sewer": 0.26,
+     "total": 1.878
+    },
+    {
+     "year": 2020,
+     "supply": 0.964,
+     "canon": 0.654,
+     "sewer": 0.26,
+     "total": 1.878
+    },
+    {
+     "year": 2021,
+     "supply": 0.964,
+     "canon": 0.654,
+     "sewer": 0.26,
+     "total": 1.878
+    },
+    {
+     "year": 2022,
+     "supply": 0.964,
+     "canon": 0.654,
+     "sewer": 0.26,
+     "total": 1.878
+    },
+    {
+     "year": 2023,
+     "supply": 0.964,
+     "canon": 0.654,
+     "sewer": 0.26,
+     "total": 1.878
+    },
+    {
+     "year": 2024,
+     "supply": 0.964,
+     "canon": 0.654,
+     "sewer": 0.26,
+     "total": 1.878
+    },
+    {
+     "year": 2025,
+     "supply": 1.039,
+     "canon": 0.654,
+     "sewer": 0.312,
+     "total": 2.005
+    },
+    {
+     "year": 2026,
+     "supply": 1.064,
+     "canon": 0.738,
+     "sewer": 0.322,
+     "total": 2.124
+    }
+   ],
+   "operator": "Ajuntament De Figueres (Fisersa)",
+   "operatorBefore": null,
+   "supplyManagement": "direct",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 336,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 20,
+    "of": 68
+   }
+  },
+  {
+   "slug": "gava",
+   "ine": "08089",
+   "name": "Gavà",
+   "acaName": "Gavà",
+   "comarca": "Baix Llobregat",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0.069,
+     "total": 2.541
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0.069,
+     "total": 2.551
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.454
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0.069,
+     "total": 2.458
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0.069,
+     "total": 2.458
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0.069,
+     "total": 2.487
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0.069,
+     "total": 2.559
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0.069,
+     "total": 2.563
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0.069,
+     "total": 3.011
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0.069,
+     "total": 3.278
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 39,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 11,
+    "of": 30
+   }
+  },
+  {
+   "slug": "esplugues-de-llobregat",
+   "ine": "08077",
+   "name": "Esplugues de Llobregat",
+   "acaName": "Esplugues de Llobregat",
+   "comarca": "Baix Llobregat",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 2.472
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.482
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.454
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.418
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.49
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.494
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.942
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 3.209
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 44,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 13,
+    "of": 30
+   }
+  },
+  {
+   "slug": "sant-feliu-de-llobregat",
+   "ine": "08211",
+   "name": "Sant Feliu de Llobregat",
+   "acaName": "Sant Feliu de Llobregat",
+   "comarca": "Baix Llobregat",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 2.472
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.482
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.454
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.418
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.49
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.494
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.942
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 3.209
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "indirect",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 44,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 13,
+    "of": 30
+   }
+  },
+  {
+   "slug": "lloret-de-mar",
+   "ine": "17095",
+   "name": "Lloret de Mar",
+   "acaName": "Lloret de Mar",
+   "comarca": "Selva",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.653,
+     "canon": 0.645,
+     "sewer": 0.16,
+     "total": 1.458
+    },
+    {
+     "year": 2018,
+     "supply": 0.655,
+     "canon": 0.654,
+     "sewer": 0.167,
+     "total": 1.476
+    },
+    {
+     "year": 2019,
+     "supply": 0.655,
+     "canon": 0.654,
+     "sewer": 0.167,
+     "total": 1.476
+    },
+    {
+     "year": 2020,
+     "supply": 0.653,
+     "canon": 0.654,
+     "sewer": 0.16,
+     "total": 1.467
+    },
+    {
+     "year": 2021,
+     "supply": 0.653,
+     "canon": 0.654,
+     "sewer": 0.16,
+     "total": 1.467
+    },
+    {
+     "year": 2022,
+     "supply": 0.653,
+     "canon": 0.654,
+     "sewer": 0.16,
+     "total": 1.467
+    },
+    {
+     "year": 2023,
+     "supply": 0.713,
+     "canon": 0.654,
+     "sewer": 0.16,
+     "total": 1.527
+    },
+    {
+     "year": 2024,
+     "supply": 0.829,
+     "canon": 0.654,
+     "sewer": 0.272,
+     "total": 1.755
+    },
+    {
+     "year": 2025,
+     "supply": 0.845,
+     "canon": 0.654,
+     "sewer": 0.278,
+     "total": 1.777
+    },
+    {
+     "year": 2026,
+     "supply": 0.845,
+     "canon": 0.738,
+     "sewer": 0.278,
+     "total": 1.861
+    }
+   ],
+   "operator": "Ajuntament De Lloret De Mar",
+   "operatorBefore": null,
+   "supplyManagement": "direct",
+   "sewerManagement": "direct",
+   "socialTariff": null,
+   "rankCatalonia": {
+    "rank": 488,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 17,
+    "of": 26
+   }
+  },
+  {
+   "slug": "blanes",
+   "ine": "17023",
+   "name": "Blanes",
+   "acaName": "Blanes",
+   "comarca": "Selva",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.934,
+     "canon": 0.645,
+     "sewer": 0.262,
+     "total": 1.841
+    },
+    {
+     "year": 2018,
+     "supply": 0.937,
+     "canon": 0.654,
+     "sewer": 0.262,
+     "total": 1.853
+    },
+    {
+     "year": 2019,
+     "supply": 0.945,
+     "canon": 0.654,
+     "sewer": 0.265,
+     "total": 1.864
+    },
+    {
+     "year": 2020,
+     "supply": 0.945,
+     "canon": 0.654,
+     "sewer": 0.265,
+     "total": 1.864
+    },
+    {
+     "year": 2021,
+     "supply": 0.945,
+     "canon": 0.654,
+     "sewer": 0.266,
+     "total": 1.865
+    },
+    {
+     "year": 2022,
+     "supply": 0.945,
+     "canon": 0.654,
+     "sewer": 0.266,
+     "total": 1.865
+    },
+    {
+     "year": 2023,
+     "supply": 0.945,
+     "canon": 0.654,
+     "sewer": 0.266,
+     "total": 1.865
+    },
+    {
+     "year": 2024,
+     "supply": 1.107,
+     "canon": 0.654,
+     "sewer": 0.305,
+     "total": 2.066
+    },
+    {
+     "year": 2025,
+     "supply": 1.108,
+     "canon": 0.654,
+     "sewer": 0.305,
+     "total": 2.067
+    },
+    {
+     "year": 2026,
+     "supply": 1.108,
+     "canon": 0.738,
+     "sewer": 0.305,
+     "total": 2.151
+    }
+   ],
+   "operator": "Ajuntament Blanes",
+   "operatorBefore": null,
+   "supplyManagement": "direct",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 310,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 11,
+    "of": 26
+   }
+  },
+  {
+   "slug": "vilafranca-del-penedes",
+   "ine": "08305",
+   "name": "Vilafranca del Penedès",
+   "acaName": "Vilafranca del Penedès",
+   "comarca": "Alt Penedès",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.088,
+     "canon": 0.645,
+     "sewer": 0.363,
+     "total": 2.096
+    },
+    {
+     "year": 2018,
+     "supply": 1.093,
+     "canon": 0.654,
+     "sewer": 0.368,
+     "total": 2.115
+    },
+    {
+     "year": 2019,
+     "supply": 1.117,
+     "canon": 0.654,
+     "sewer": 0.377,
+     "total": 2.148
+    },
+    {
+     "year": 2020,
+     "supply": 1.119,
+     "canon": 0.654,
+     "sewer": 0.378,
+     "total": 2.151
+    },
+    {
+     "year": 2021,
+     "supply": 1.119,
+     "canon": 0.654,
+     "sewer": 0.378,
+     "total": 2.151
+    },
+    {
+     "year": 2022,
+     "supply": 1.148,
+     "canon": 0.654,
+     "sewer": 0.388,
+     "total": 2.19
+    },
+    {
+     "year": 2023,
+     "supply": 1.189,
+     "canon": 0.654,
+     "sewer": 0.402,
+     "total": 2.245
+    },
+    {
+     "year": 2024,
+     "supply": 1.248,
+     "canon": 0.654,
+     "sewer": 0.422,
+     "total": 2.324
+    },
+    {
+     "year": 2025,
+     "supply": 1.273,
+     "canon": 0.654,
+     "sewer": 0.433,
+     "total": 2.36
+    },
+    {
+     "year": 2026,
+     "supply": 1.394,
+     "canon": 0.738,
+     "sewer": 0.493,
+     "total": 2.625
+    }
+   ],
+   "operator": "Emp. Mun. D'Aigües De Vilafranca, Sau",
+   "operatorBefore": null,
+   "supplyManagement": "direct",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 142,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 14,
+    "of": 27
+   }
+  },
+  {
+   "slug": "igualada",
+   "ine": "08102",
+   "name": "Igualada",
+   "acaName": "Igualada",
+   "comarca": "Anoia",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.341,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 1.986
+    },
+    {
+     "year": 2018,
+     "supply": 1.341,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.995
+    },
+    {
+     "year": 2019,
+     "supply": 1.341,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.995
+    },
+    {
+     "year": 2020,
+     "supply": 1.341,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.995
+    },
+    {
+     "year": 2021,
+     "supply": 1.341,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.995
+    },
+    {
+     "year": 2022,
+     "supply": 1.341,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.995
+    },
+    {
+     "year": 2023,
+     "supply": 1.341,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.995
+    },
+    {
+     "year": 2024,
+     "supply": 1.341,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.995
+    },
+    {
+     "year": 2025,
+     "supply": 1.46,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.114
+    },
+    {
+     "year": 2026,
+     "supply": 1.46,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 2.198
+    }
+   ],
+   "operator": "Aigua De Rigat, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 282,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 16,
+    "of": 33
+   }
+  },
+  {
+   "slug": "el-vendrell",
+   "ine": "43163",
+   "name": "el Vendrell",
+   "acaName": "Vendrell, el",
+   "comarca": "Baix Penedès",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.02,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 1.665
+    },
+    {
+     "year": 2018,
+     "supply": 1.019,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.673
+    },
+    {
+     "year": 2019,
+     "supply": 1.02,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.674
+    },
+    {
+     "year": 2020,
+     "supply": 1.02,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.674
+    },
+    {
+     "year": 2021,
+     "supply": 1.02,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.674
+    },
+    {
+     "year": 2022,
+     "supply": 1.02,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.674
+    },
+    {
+     "year": 2023,
+     "supply": 1.02,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.674
+    },
+    {
+     "year": 2024,
+     "supply": 1.02,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.674
+    },
+    {
+     "year": 2025,
+     "supply": 1.449,
+     "canon": 0.654,
+     "sewer": 0.25,
+     "total": 2.353
+    },
+    {
+     "year": 2026,
+     "supply": 1.449,
+     "canon": 0.738,
+     "sewer": 0.25,
+     "total": 2.437
+    }
+   ],
+   "operator": "Aigües Del Vendrell, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "indirect",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 191,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 6,
+    "of": 14
+   }
+  },
+  {
+   "slug": "ripollet",
+   "ine": "08180",
+   "name": "Ripollet",
+   "acaName": "Ripollet",
+   "comarca": "Vallès Occidental",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.925,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 1.57
+    },
+    {
+     "year": 2018,
+     "supply": 0.925,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.579
+    },
+    {
+     "year": 2019,
+     "supply": 0.925,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.579
+    },
+    {
+     "year": 2020,
+     "supply": 0.925,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.579
+    },
+    {
+     "year": 2021,
+     "supply": 0.925,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.579
+    },
+    {
+     "year": 2022,
+     "supply": 0.925,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.579
+    },
+    {
+     "year": 2023,
+     "supply": 0.925,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.579
+    },
+    {
+     "year": 2024,
+     "supply": 0.925,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.579
+    },
+    {
+     "year": 2025,
+     "supply": 1.168,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.822
+    },
+    {
+     "year": 2026,
+     "supply": 1.318,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 2.056
+    }
+   ],
+   "operator": "Sorea,Sdad Reg Abastecimiento Aguas, Sau",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 371,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 18,
+    "of": 23
+   }
+  },
+  {
+   "slug": "olot",
+   "ine": "17114",
+   "name": "Olot",
+   "acaName": "Olot",
+   "comarca": "Garrotxa",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.653,
+     "canon": 0.645,
+     "sewer": 0.089,
+     "total": 1.387
+    },
+    {
+     "year": 2018,
+     "supply": 0.661,
+     "canon": 0.654,
+     "sewer": 0.091,
+     "total": 1.406
+    },
+    {
+     "year": 2019,
+     "supply": 0.661,
+     "canon": 0.654,
+     "sewer": 0.093,
+     "total": 1.408
+    },
+    {
+     "year": 2020,
+     "supply": 0.679,
+     "canon": 0.654,
+     "sewer": 0.093,
+     "total": 1.426
+    },
+    {
+     "year": 2021,
+     "supply": 0.679,
+     "canon": 0.654,
+     "sewer": 0.093,
+     "total": 1.426
+    },
+    {
+     "year": 2022,
+     "supply": 0.698,
+     "canon": 0.654,
+     "sewer": 0.097,
+     "total": 1.449
+    },
+    {
+     "year": 2023,
+     "supply": 0.738,
+     "canon": 0.654,
+     "sewer": 0.104,
+     "total": 1.496
+    },
+    {
+     "year": 2024,
+     "supply": 0.766,
+     "canon": 0.654,
+     "sewer": 0.108,
+     "total": 1.528
+    },
+    {
+     "year": 2025,
+     "supply": 0.911,
+     "canon": 0.654,
+     "sewer": 0.108,
+     "total": 1.673
+    },
+    {
+     "year": 2026,
+     "supply": 0.942,
+     "canon": 0.738,
+     "sewer": 0.162,
+     "total": 1.842
+    }
+   ],
+   "operator": "Sociedad Gral. Aguas De Barcelona Sau",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 500,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 8,
+    "of": 21
+   }
+  },
+  {
+   "slug": "sant-adria-de-besos",
+   "ine": "08194",
+   "name": "Sant Adrià de Besòs",
+   "acaName": "Sant Adrià de Besòs",
+   "comarca": "Barcelonès",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 2.472
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.482
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.454
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.418
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.49
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.494
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.942
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 3.209
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 44,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 2,
+    "of": 5
+   }
+  },
+  {
+   "slug": "montcada-i-reixac",
+   "ine": "08125",
+   "name": "Montcada i Reixac",
+   "acaName": "Montcada i Reixac",
+   "comarca": "Vallès Occidental",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 2.472
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.482
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.454
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.418
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.49
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.494
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0.317,
+     "total": 3.259
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0.317,
+     "total": 3.526
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 18,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 1,
+    "of": 23
+   }
+  },
+  {
+   "slug": "cambrils",
+   "ine": "43038",
+   "name": "Cambrils",
+   "acaName": "Cambrils",
+   "comarca": "Baix Camp",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.737,
+     "canon": 0.645,
+     "sewer": 0.201,
+     "total": 1.583
+    },
+    {
+     "year": 2018,
+     "supply": 0.737,
+     "canon": 0.654,
+     "sewer": 0.201,
+     "total": 1.592
+    },
+    {
+     "year": 2019,
+     "supply": 0.738,
+     "canon": 0.654,
+     "sewer": 0.201,
+     "total": 1.593
+    },
+    {
+     "year": 2020,
+     "supply": 0.738,
+     "canon": 0.654,
+     "sewer": 0.201,
+     "total": 1.593
+    },
+    {
+     "year": 2021,
+     "supply": 0.738,
+     "canon": 0.654,
+     "sewer": 0.201,
+     "total": 1.593
+    },
+    {
+     "year": 2022,
+     "supply": 0.738,
+     "canon": 0.654,
+     "sewer": 0.201,
+     "total": 1.593
+    },
+    {
+     "year": 2023,
+     "supply": 0.738,
+     "canon": 0.654,
+     "sewer": 0.201,
+     "total": 1.593
+    },
+    {
+     "year": 2024,
+     "supply": 0.738,
+     "canon": 0.654,
+     "sewer": 0.201,
+     "total": 1.593
+    },
+    {
+     "year": 2025,
+     "supply": 0.842,
+     "canon": 0.654,
+     "sewer": 0.203,
+     "total": 1.699
+    },
+    {
+     "year": 2026,
+     "supply": 0.842,
+     "canon": 0.738,
+     "sewer": 0.203,
+     "total": 1.783
+    }
+   ],
+   "operator": "Comaigua, Sl",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "indirect",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 540,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 16,
+    "of": 28
+   }
+  },
+  {
+   "slug": "tortosa",
+   "ine": "43155",
+   "name": "Tortosa",
+   "acaName": "Tortosa",
+   "comarca": "Baix Ebre",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.852,
+     "canon": 0.645,
+     "sewer": 0.199,
+     "total": 1.696
+    },
+    {
+     "year": 2018,
+     "supply": 0.852,
+     "canon": 0.654,
+     "sewer": 0.198,
+     "total": 1.704
+    },
+    {
+     "year": 2019,
+     "supply": 0.852,
+     "canon": 0.654,
+     "sewer": 0.199,
+     "total": 1.705
+    },
+    {
+     "year": 2020,
+     "supply": 0.877,
+     "canon": 0.654,
+     "sewer": 0.205,
+     "total": 1.736
+    },
+    {
+     "year": 2021,
+     "supply": 0.877,
+     "canon": 0.654,
+     "sewer": 0.205,
+     "total": 1.736
+    },
+    {
+     "year": 2022,
+     "supply": 0.877,
+     "canon": 0.654,
+     "sewer": 0.205,
+     "total": 1.736
+    },
+    {
+     "year": 2023,
+     "supply": 0.877,
+     "canon": 0.654,
+     "sewer": 0.205,
+     "total": 1.736
+    },
+    {
+     "year": 2024,
+     "supply": 0.877,
+     "canon": 0.654,
+     "sewer": 0.205,
+     "total": 1.736
+    },
+    {
+     "year": 2025,
+     "supply": 0.877,
+     "canon": 0.654,
+     "sewer": 0.205,
+     "total": 1.736
+    },
+    {
+     "year": 2026,
+     "supply": 0.948,
+     "canon": 0.738,
+     "sewer": 0.211,
+     "total": 1.897
+    }
+   ],
+   "operator": "Empresa Municipal De Serveis Públics, Sl",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "indirect",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 460,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 7,
+    "of": 14
+   }
+  },
+  {
+   "slug": "sant-joan-despi",
+   "ine": "08217",
+   "name": "Sant Joan Despí",
+   "acaName": "Sant Joan Despí",
+   "comarca": "Baix Llobregat",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.827,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 2.472
+    },
+    {
+     "year": 2018,
+     "supply": 1.828,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.482
+    },
+    {
+     "year": 2019,
+     "supply": 1.8,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.454
+    },
+    {
+     "year": 2020,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2021,
+     "supply": 1.735,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.389
+    },
+    {
+     "year": 2022,
+     "supply": 1.764,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.418
+    },
+    {
+     "year": 2023,
+     "supply": 1.836,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.49
+    },
+    {
+     "year": 2024,
+     "supply": 1.84,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.494
+    },
+    {
+     "year": 2025,
+     "supply": 2.288,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.942
+    },
+    {
+     "year": 2026,
+     "supply": 2.471,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 3.209
+    }
+   ],
+   "operator": "Aigües De Barcelona, Emgcia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "indirect",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 44,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 13,
+    "of": 30
+   }
+  },
+  {
+   "slug": "salt",
+   "ine": "17155",
+   "name": "Salt",
+   "acaName": "Salt",
+   "comarca": "Gironès",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.558,
+     "canon": 0.645,
+     "sewer": 0.143,
+     "total": 1.346
+    },
+    {
+     "year": 2018,
+     "supply": 0.558,
+     "canon": 0.654,
+     "sewer": 0.143,
+     "total": 1.355
+    },
+    {
+     "year": 2019,
+     "supply": 0.558,
+     "canon": 0.654,
+     "sewer": 0.143,
+     "total": 1.355
+    },
+    {
+     "year": 2020,
+     "supply": 0.558,
+     "canon": 0.654,
+     "sewer": 0.173,
+     "total": 1.385
+    },
+    {
+     "year": 2021,
+     "supply": 0.558,
+     "canon": 0.654,
+     "sewer": 0.173,
+     "total": 1.385
+    },
+    {
+     "year": 2022,
+     "supply": 0.558,
+     "canon": 0.654,
+     "sewer": 0.173,
+     "total": 1.385
+    },
+    {
+     "year": 2023,
+     "supply": 0.42,
+     "canon": 0.654,
+     "sewer": 0.117,
+     "total": 1.191
+    },
+    {
+     "year": 2024,
+     "supply": 0.42,
+     "canon": 0.654,
+     "sewer": 0.117,
+     "total": 1.191
+    },
+    {
+     "year": 2025,
+     "supply": 0.42,
+     "canon": 0.654,
+     "sewer": 0.117,
+     "total": 1.191
+    },
+    {
+     "year": 2026,
+     "supply": 0.42,
+     "canon": 0.738,
+     "sewer": 0.117,
+     "total": 1.275
+    }
+   ],
+   "operator": "Cicle De L'Aigua Del Ter, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "direct",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 785,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 24,
+    "of": 27
+   }
+  },
+  {
+   "slug": "sant-pere-de-ribes",
+   "ine": "08231",
+   "name": "Sant Pere de Ribes",
+   "acaName": "Sant Pere de Ribes",
+   "comarca": "Garraf",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.563,
+     "canon": 0.645,
+     "sewer": 0.176,
+     "total": 2.384
+    },
+    {
+     "year": 2018,
+     "supply": 1.563,
+     "canon": 0.654,
+     "sewer": 0.176,
+     "total": 2.393
+    },
+    {
+     "year": 2019,
+     "supply": 1.563,
+     "canon": 0.654,
+     "sewer": 0.176,
+     "total": 2.393
+    },
+    {
+     "year": 2020,
+     "supply": 1.563,
+     "canon": 0.654,
+     "sewer": 0.176,
+     "total": 2.393
+    },
+    {
+     "year": 2021,
+     "supply": 1.563,
+     "canon": 0.654,
+     "sewer": 0.176,
+     "total": 2.393
+    },
+    {
+     "year": 2022,
+     "supply": 1.563,
+     "canon": 0.654,
+     "sewer": 0.176,
+     "total": 2.393
+    },
+    {
+     "year": 2023,
+     "supply": 1.563,
+     "canon": 0.654,
+     "sewer": 0.176,
+     "total": 2.393
+    },
+    {
+     "year": 2024,
+     "supply": 1.563,
+     "canon": 0.654,
+     "sewer": 0.281,
+     "total": 2.498
+    },
+    {
+     "year": 2025,
+     "supply": 2.09,
+     "canon": 0.654,
+     "sewer": 0.281,
+     "total": 3.025
+    },
+    {
+     "year": 2026,
+     "supply": 2.09,
+     "canon": 0.738,
+     "sewer": 0.281,
+     "total": 3.109
+    }
+   ],
+   "operator": "Aigües De Sant Pere De Ribes, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "indirect",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 69,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 3,
+    "of": 6
+   }
+  },
+  {
+   "slug": "calafell",
+   "ine": "43037",
+   "name": "Calafell",
+   "acaName": "Calafell",
+   "comarca": "Baix Penedès",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.184,
+     "canon": 0.645,
+     "sewer": 0.238,
+     "total": 2.067
+    },
+    {
+     "year": 2018,
+     "supply": 1.184,
+     "canon": 0.654,
+     "sewer": 0.238,
+     "total": 2.076
+    },
+    {
+     "year": 2019,
+     "supply": 1.184,
+     "canon": 0.654,
+     "sewer": 0.238,
+     "total": 2.076
+    },
+    {
+     "year": 2020,
+     "supply": 1.184,
+     "canon": 0.654,
+     "sewer": 0.238,
+     "total": 2.076
+    },
+    {
+     "year": 2021,
+     "supply": 1.184,
+     "canon": 0.654,
+     "sewer": 0.238,
+     "total": 2.076
+    },
+    {
+     "year": 2022,
+     "supply": 1.184,
+     "canon": 0.654,
+     "sewer": 0.238,
+     "total": 2.076
+    },
+    {
+     "year": 2023,
+     "supply": 1.184,
+     "canon": 0.654,
+     "sewer": 0.238,
+     "total": 2.076
+    },
+    {
+     "year": 2024,
+     "supply": 1.184,
+     "canon": 0.654,
+     "sewer": 0.238,
+     "total": 2.076
+    },
+    {
+     "year": 2025,
+     "supply": 1.184,
+     "canon": 0.654,
+     "sewer": 0.238,
+     "total": 2.076
+    },
+    {
+     "year": 2026,
+     "supply": 1.184,
+     "canon": 0.738,
+     "sewer": 0.238,
+     "total": 2.16
+    }
+   ],
+   "operator": "Calafell Emp. Municipal De Serveis, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "direct",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 303,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 10,
+    "of": 14
+   }
+  },
+  {
+   "slug": "sitges",
+   "ine": "08270",
+   "name": "Sitges",
+   "acaName": "Sitges",
+   "comarca": "Garraf",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.74,
+     "canon": 0.645,
+     "sewer": 0.259,
+     "total": 2.644
+    },
+    {
+     "year": 2018,
+     "supply": 1.739,
+     "canon": 0.654,
+     "sewer": 0.259,
+     "total": 2.652
+    },
+    {
+     "year": 2019,
+     "supply": 1.739,
+     "canon": 0.654,
+     "sewer": 0.259,
+     "total": 2.652
+    },
+    {
+     "year": 2020,
+     "supply": 1.739,
+     "canon": 0.654,
+     "sewer": 0.298,
+     "total": 2.691
+    },
+    {
+     "year": 2021,
+     "supply": 1.739,
+     "canon": 0.654,
+     "sewer": 0.298,
+     "total": 2.691
+    },
+    {
+     "year": 2022,
+     "supply": 1.739,
+     "canon": 0.654,
+     "sewer": 0.298,
+     "total": 2.691
+    },
+    {
+     "year": 2023,
+     "supply": 1.806,
+     "canon": 0.654,
+     "sewer": 0.327,
+     "total": 2.787
+    },
+    {
+     "year": 2024,
+     "supply": 1.806,
+     "canon": 0.654,
+     "sewer": 0.327,
+     "total": 2.787
+    },
+    {
+     "year": 2025,
+     "supply": 2.057,
+     "canon": 0.654,
+     "sewer": 0.46,
+     "total": 3.171
+    },
+    {
+     "year": 2026,
+     "supply": 2.513,
+     "canon": 0.738,
+     "sewer": 0.46,
+     "total": 3.711
+    }
+   ],
+   "operator": "Sociedad Gral. Aguas De Barcelona Sau",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "indirect",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 7,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 2,
+    "of": 6
+   }
+  },
+  {
+   "slug": "salou",
+   "ine": "43905",
+   "name": "Salou",
+   "acaName": "Salou",
+   "comarca": "Tarragonès",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.811,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 1.456
+    },
+    {
+     "year": 2018,
+     "supply": 0.811,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.465
+    },
+    {
+     "year": 2019,
+     "supply": 0.811,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.465
+    },
+    {
+     "year": 2020,
+     "supply": 0.811,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.465
+    },
+    {
+     "year": 2021,
+     "supply": 0.811,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.465
+    },
+    {
+     "year": 2022,
+     "supply": 0.811,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.465
+    },
+    {
+     "year": 2023,
+     "supply": 0.811,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.465
+    },
+    {
+     "year": 2024,
+     "supply": 0.811,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.465
+    },
+    {
+     "year": 2025,
+     "supply": 0.811,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.465
+    },
+    {
+     "year": 2026,
+     "supply": 0.904,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 1.642
+    }
+   ],
+   "operator": "Sociedad Gral. Aguas De Barcelona Sau",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 617,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 18,
+    "of": 22
+   }
+  },
+  {
+   "slug": "pineda-de-mar",
+   "ine": "08163",
+   "name": "Pineda de Mar",
+   "acaName": "Pineda de Mar",
+   "comarca": "Maresme",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.236,
+     "canon": 0.645,
+     "sewer": 0.085,
+     "total": 1.966
+    },
+    {
+     "year": 2018,
+     "supply": 1.255,
+     "canon": 0.654,
+     "sewer": 0.085,
+     "total": 1.994
+    },
+    {
+     "year": 2019,
+     "supply": 1.255,
+     "canon": 0.654,
+     "sewer": 0.085,
+     "total": 1.994
+    },
+    {
+     "year": 2020,
+     "supply": 1.255,
+     "canon": 0.654,
+     "sewer": 0.085,
+     "total": 1.994
+    },
+    {
+     "year": 2021,
+     "supply": 1.255,
+     "canon": 0.654,
+     "sewer": 0.085,
+     "total": 1.994
+    },
+    {
+     "year": 2022,
+     "supply": 1.255,
+     "canon": 0.654,
+     "sewer": 0.085,
+     "total": 1.994
+    },
+    {
+     "year": 2023,
+     "supply": 1.255,
+     "canon": 0.654,
+     "sewer": 0.085,
+     "total": 1.994
+    },
+    {
+     "year": 2024,
+     "supply": 1.494,
+     "canon": 0.654,
+     "sewer": 0.101,
+     "total": 2.249
+    },
+    {
+     "year": 2025,
+     "supply": 1.494,
+     "canon": 0.654,
+     "sewer": 0.101,
+     "total": 2.249
+    },
+    {
+     "year": 2026,
+     "supply": 1.494,
+     "canon": 0.738,
+     "sewer": 0.101,
+     "total": 2.333
+    }
+   ],
+   "operator": "Sociedad Gral. Aguas De Barcelona Sau",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": null,
+   "rankCatalonia": {
+    "rank": 220,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 17,
+    "of": 30
+   }
+  },
+  {
+   "slug": "premia-de-mar",
+   "ine": "08172",
+   "name": "Premià de Mar",
+   "acaName": "Premià de Mar",
+   "comarca": "Maresme",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.136,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 1.781
+    },
+    {
+     "year": 2018,
+     "supply": 1.136,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.79
+    },
+    {
+     "year": 2019,
+     "supply": 1.137,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.791
+    },
+    {
+     "year": 2020,
+     "supply": 1.137,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.791
+    },
+    {
+     "year": 2021,
+     "supply": 1.137,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.791
+    },
+    {
+     "year": 2022,
+     "supply": 1.137,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.791
+    },
+    {
+     "year": 2023,
+     "supply": 1.137,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.791
+    },
+    {
+     "year": 2024,
+     "supply": 1.137,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.791
+    },
+    {
+     "year": 2025,
+     "supply": 1.374,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.028
+    },
+    {
+     "year": 2026,
+     "supply": 1.374,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 2.112
+    }
+   ],
+   "operator": "Sociedad Gral. Aguas De Barcelona Sau",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 345,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 28,
+    "of": 30
+   }
+  },
+  {
+   "slug": "martorell",
+   "ine": "08114",
+   "name": "Martorell",
+   "acaName": "Martorell",
+   "comarca": "Baix Llobregat",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.531,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 1.176
+    },
+    {
+     "year": 2018,
+     "supply": 0.531,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.185
+    },
+    {
+     "year": 2019,
+     "supply": 0.531,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.185
+    },
+    {
+     "year": 2020,
+     "supply": 0.548,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.202
+    },
+    {
+     "year": 2021,
+     "supply": 0.548,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.202
+    },
+    {
+     "year": 2022,
+     "supply": 0.548,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.202
+    },
+    {
+     "year": 2023,
+     "supply": 0.548,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.202
+    },
+    {
+     "year": 2024,
+     "supply": 0.548,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.202
+    },
+    {
+     "year": 2025,
+     "supply": 0.605,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.259
+    },
+    {
+     "year": 2026,
+     "supply": 0.605,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 1.343
+    }
+   ],
+   "operator": "Sociedad Gral. Aguas De Barcelona Sau",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 754,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 30,
+    "of": 30
+   }
+  },
+  {
+   "slug": "sant-vicenc-dels-horts",
+   "ine": "08263",
+   "name": "Sant Vicenç dels Horts",
+   "acaName": "Sant Vicenç dels Horts",
+   "comarca": "Baix Llobregat",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 0.84,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 1.485
+    },
+    {
+     "year": 2018,
+     "supply": 0.84,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.494
+    },
+    {
+     "year": 2019,
+     "supply": 0.839,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.493
+    },
+    {
+     "year": 2020,
+     "supply": 0.839,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.493
+    },
+    {
+     "year": 2021,
+     "supply": 0.839,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.493
+    },
+    {
+     "year": 2022,
+     "supply": 0.839,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.493
+    },
+    {
+     "year": 2023,
+     "supply": 0.839,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.493
+    },
+    {
+     "year": 2024,
+     "supply": 0.839,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.493
+    },
+    {
+     "year": 2025,
+     "supply": 1.066,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.72
+    },
+    {
+     "year": 2026,
+     "supply": 1.245,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 1.983
+    }
+   ],
+   "operator": "Sociedad Gral. Aguas De Barcelona Sau",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "indirect",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 411,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 27,
+    "of": 30
+   }
+  },
+  {
+   "slug": "molins-de-rei",
+   "ine": "08123",
+   "name": "Molins de Rei",
+   "acaName": "Molins de Rei",
+   "comarca": "Baix Llobregat",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.033,
+     "canon": 0.645,
+     "sewer": 0.177,
+     "total": 1.855
+    },
+    {
+     "year": 2018,
+     "supply": 1.033,
+     "canon": 0.654,
+     "sewer": 0.179,
+     "total": 1.866
+    },
+    {
+     "year": 2019,
+     "supply": 1.026,
+     "canon": 0.654,
+     "sewer": 0.183,
+     "total": 1.863
+    },
+    {
+     "year": 2020,
+     "supply": 1.026,
+     "canon": 0.654,
+     "sewer": 0.185,
+     "total": 1.865
+    },
+    {
+     "year": 2021,
+     "supply": 1.026,
+     "canon": 0.654,
+     "sewer": 0.185,
+     "total": 1.865
+    },
+    {
+     "year": 2022,
+     "supply": 1.026,
+     "canon": 0.654,
+     "sewer": 0.185,
+     "total": 1.865
+    },
+    {
+     "year": 2023,
+     "supply": 1.026,
+     "canon": 0.654,
+     "sewer": 0.185,
+     "total": 1.865
+    },
+    {
+     "year": 2024,
+     "supply": 1.026,
+     "canon": 0.654,
+     "sewer": 0.194,
+     "total": 1.874
+    },
+    {
+     "year": 2025,
+     "supply": 1.318,
+     "canon": 0.654,
+     "sewer": 0.2,
+     "total": 2.172
+    },
+    {
+     "year": 2026,
+     "supply": 1.318,
+     "canon": 0.738,
+     "sewer": 0.2,
+     "total": 2.256
+    }
+   ],
+   "operator": "Fcc Aqualia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 255,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 23,
+    "of": 30
+   }
+  },
+  {
+   "slug": "sant-andreu-de-la-barca",
+   "ine": "08196",
+   "name": "Sant Andreu de la Barca",
+   "acaName": "Sant Andreu de la Barca",
+   "comarca": "Baix Llobregat",
+   "series": [
+    {
+     "year": 2017,
+     "supply": 1.083,
+     "canon": 0.645,
+     "sewer": 0,
+     "total": 1.728
+    },
+    {
+     "year": 2018,
+     "supply": 1.083,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.737
+    },
+    {
+     "year": 2019,
+     "supply": 1.083,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.737
+    },
+    {
+     "year": 2020,
+     "supply": 1.083,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.737
+    },
+    {
+     "year": 2021,
+     "supply": 1.083,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.737
+    },
+    {
+     "year": 2022,
+     "supply": 1.083,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.737
+    },
+    {
+     "year": 2023,
+     "supply": 1.083,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.737
+    },
+    {
+     "year": 2024,
+     "supply": 1.083,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 1.737
+    },
+    {
+     "year": 2025,
+     "supply": 1.377,
+     "canon": 0.654,
+     "sewer": 0,
+     "total": 2.031
+    },
+    {
+     "year": 2026,
+     "supply": 1.377,
+     "canon": 0.738,
+     "sewer": 0,
+     "total": 2.115
+    }
+   ],
+   "operator": "Fcc Aqualia, Sa",
+   "operatorBefore": null,
+   "supplyManagement": "indirect",
+   "sewerManagement": "direct",
+   "socialTariff": true,
+   "rankCatalonia": {
+    "rank": 341,
+    "of": 947
+   },
+   "rankComarca": {
+    "rank": 25,
+    "of": 30
+   }
+  }
+ ]
+}
