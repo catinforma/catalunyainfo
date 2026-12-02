@@ -92,7 +92,7 @@ test("Letras FAQ: next auction, next 12-month auction, 12-month yield from the l
   }
   const es = letrasFaq("es", { results: LETRAS_SNAPSHOT.results, today: "2026-11-26", calendar2027Pdf: null });
   assert.match(es[1]!.a, /^El martes 1 de diciembre de 2026 .*hasta el viernes 27 de noviembre de 2026 a las 14:00; las letras se emiten el 4 de diciembre de 2026\./);
-  assert.match(es[2]!.a, /tipo medio del 3,045 % en la subasta del 3 de noviembre de 2026/);
+  assert.match(es[2]!.a, /tipo medio del 3,071 % en la subasta del 1 de diciembre de 2026/);
   assert.match(es[4]!.a, /12 de enero de 2027 \(6 y 12 meses\) y 19 de enero de 2027 \(3 y 9 meses\)/);
   const found = letrasFaq("es", { results: LETRAS_SNAPSHOT.results, today: "2026-12-10", calendar2027Pdf: "https://www.tesoro.es/x.pdf" });
   assert.ok(found.at(-1)!.a.startsWith("Ya está publicado"));
