@@ -15,7 +15,7 @@ import { GIFT_RULES, giftDeadline, giftDefaultInput, giftExample, giftExampleRes
 import { compareCopy, compareRows } from "@/lib/programmatic/gift-tax/compare";
 import { madridRelationCopy, madridRelationRows } from "@/lib/programmatic/gift-tax/madrid-by-relation";
 import { GIFT_PROFILES, type GiftQuoteRef } from "@/lib/programmatic/gift-tax/profiles";
-import { RULES_AS_OF, RULES_UNTIL, type GiftSource } from "@/lib/programmatic/gift-tax/regions/state";
+import { RULES_AS_OF, RULES_REVIEW_FROM, type GiftSource } from "@/lib/programmatic/gift-tax/regions/state";
 import type { GiftRegionId } from "@/lib/programmatic/gift-tax/regions/types";
 import { GROUP_LABEL, GROUP_WHO, elDay, fromDay, money, num, percent, sinceDay } from "@/lib/programmatic/inheritance-tax/copy";
 import { STATE_GROUP_WHO } from "@/lib/programmatic/inheritance-tax/regional-copy";
@@ -176,9 +176,9 @@ export function GiftTaxBody({ region, locale, crumbs, nextStep, more }: { region
 
   const text = region === "catalonia" ? textOf[locale] : boe[locale];
   const fresh = L(locale, {
-    ca: `Normes revisades ${on(RULES_AS_OF)} a ${text} (${law}, vigent ${since(profile.dates.consolidatedFrom)}) i a les pàgines de ${agency}. Per a donacions ${since(rules.giftsFrom)}. Es tornen a revisar ${from(RULES_UNTIL)}.`,
-    es: `Normas revisadas ${on(RULES_AS_OF)} en ${text} (${law}, vigente ${since(profile.dates.consolidatedFrom)}) y en las páginas de ${agency}. Para donaciones ${since(rules.giftsFrom)}. Se revisan de nuevo ${from(RULES_UNTIL)}.`,
-    en: `Rules checked ${on(RULES_AS_OF)} in ${text} (${law}, in force ${since(profile.dates.consolidatedFrom)}) and on the pages of ${agency}. For gifts ${since(rules.giftsFrom)}. Due for a fresh check ${from(RULES_UNTIL)}.`,
+    ca: `Normes revisades ${on(RULES_AS_OF)} a ${text} (${law}, vigent ${since(profile.dates.consolidatedFrom)}) i a les pàgines de ${agency}. Per a donacions ${since(rules.giftsFrom)}. Es tornen a revisar ${from(RULES_REVIEW_FROM)}.`,
+    es: `Normas revisadas ${on(RULES_AS_OF)} en ${text} (${law}, vigente ${since(profile.dates.consolidatedFrom)}) y en las páginas de ${agency}. Para donaciones ${since(rules.giftsFrom)}. Se revisan de nuevo ${from(RULES_REVIEW_FROM)}.`,
+    en: `Rules checked ${on(RULES_AS_OF)} in ${text} (${law}, in force ${since(profile.dates.consolidatedFrom)}) and on the pages of ${agency}. For gifts ${since(rules.giftsFrom)}. Due for a fresh check ${from(RULES_REVIEW_FROM)}.`,
   });
 
   const disclaimer = L(locale, {

@@ -7,22 +7,30 @@ import { CALC_COPY, type EpLocale } from "@/lib/programmatic/extra-pay/copy";
 import { calculateExtraPay, type ExtraPayInput, type SalaryMode, type WithholdingMode } from "@/lib/programmatic/extra-pay/engine";
 import { EXTRA_PAY_YEAR, type Accrual } from "@/lib/programmatic/extra-pay/rules";
 import { caDayArticle, dayMonthYear } from "@/lib/programmatic/holidays/format";
-import { money, parseAmount, percent, smiDeductionNote } from "@/lib/programmatic/net-salary/copy";
+import { money, parseAmount, percent, smiDeductionNote, smiWithholdingNote } from "@/lib/programmatic/net-salary/copy";
 import type { Contract, FamilySituation } from "@/lib/programmatic/net-salary/engine";
 import { REGIONS, regionById } from "@/lib/programmatic/net-salary/regions";
-import { FORAL_LINKS, SOCIAL_SECURITY } from "@/lib/programmatic/net-salary/rules-2026";
+import { FORAL_LINKS } from "@/lib/programmatic/net-salary/rules-2026";
+import { salaryRulesOn } from "@/lib/programmatic/net-salary/rules-2027";
+import { useMadridDay } from "@/components/programmatic/calculators/useMadridDay";
 
 /**
  * The Christmas extra pay calculator. Server-rendered with the page's
  * default example (30,000 € a year in 14 payments, the whole year worked),
  * so the result is in the HTML without JavaScript; in the browser every
  * change recomputes in place with extra-pay/engine.ts. Nothing is stored.
+ * From 1 January 2027 (Madrid, the browser's clock) it works out the
+ * Christmas 2027 pay with the 2027 rules that are official (rules-2027.ts).
  */
 
 const MAX_CHILDREN = 10;
 
-export function ExtraPayCalculator({ locale, initial }: { locale: EpLocale; initial: ExtraPayInput }) {
+export function ExtraPayCalculator({ locale, initial, serverToday }: { locale: EpLocale; initial: ExtraPayInput; serverToday: string }) {
   const t = CALC_COPY[locale];
+  const rules = salaryRulesOn(useMadridDay(serverToday));
+  const year = rules.year === 2026 ? EXTRA_PAY_YEAR : rules.year;
+  // The copy names the 2026 Christmas pay; from 2027 the calculator is about the 2027 one.
+  const y = (s: string) => (year === EXTRA_PAY_YEAR ? s : s.replaceAll(String(EXTRA_PAY_YEAR), String(year)));
   const id = useId();
   const [input, setInput] = useState<ExtraPayInput>(initial);
   const [salaryText, setSalaryText] = useState(() => String(initial.salary));
@@ -31,12 +39,12 @@ export function ExtraPayCalculator({ locale, initial }: { locale: EpLocale; init
 
   const update = (patch: Partial<ExtraPayInput>) => setInput((prev) => ({ ...prev, ...patch }));
 
-  const r = calculateExtraPay(input);
+  const r = calculateExtraPay(input, rules);
   const m = (v: number) => money(v, locale);
   const pc = (v: number) => percent(v, locale);
   const region = regionById(input.region);
   const foral = region?.regime === "foral" ? FORAL_LINKS[region.id as keyof typeof FORAL_LINKS] : null;
-  const smiNote = r.estimate && r.error === null ? smiDeductionNote(r.estimate, locale) : null;
+  const smiNote = r.estimate && r.error === null ? (smiDeductionNote(r.estimate, locale) ?? smiWithholdingNote(r.estimate, locale)) : null;
 
   // First result change by the visitor, once per session (lib/analytics/calculator-use.ts).
   const calcUse = useCalculatorUse("extra-pay", locale, r);
@@ -135,13 +143,13 @@ export function ExtraPayCalculator({ locale, initial }: { locale: EpLocale; init
         </p>
 
         <p className="ci-calc-row">
-          <label htmlFor={`${id}-start`}>{t.start}</label>
+          <label htmlFor={`${id}-start`}>{y(t.start)}</label>
           <input
             id={`${id}-start`}
             className="ci-field"
             type="date"
-            min={`${EXTRA_PAY_YEAR - 60}-01-01`}
-            max={`${EXTRA_PAY_YEAR}-12-31`}
+            min={`${year - 60}-01-01`}
+            max={`${year}-12-31`}
             value={input.start}
             aria-describedby={`${id}-start-hint`}
             onChange={(e) => update({ start: e.target.value })}
@@ -237,7 +245,7 @@ export function ExtraPayCalculator({ locale, initial }: { locale: EpLocale; init
         <h3 className="ci-calc-title mt-4">{t.results}</h3>
         {r.error ? (
           <div className="ci-calc-results">
-            <p className="ci-calc-note">{t.errors[r.error]}</p>
+            <p className="ci-calc-note">{y(t.errors[r.error])}</p>
             {r.error === "foral" && foral ? (
               <ul className="ci-calc-note">
                 {foral.map((l) => (
@@ -295,7 +303,7 @@ export function ExtraPayCalculator({ locale, initial }: { locale: EpLocale; init
             </dl>
             {r.newHire ? <p className="ci-calc-note">{t.newHire(`${locale === "ca" ? caDayArticle(r.input.start) : ""}${dayMonthYear(r.input.start, locale)}`, r.accrued.days, r.period.days, pc(r.accrued.share * 100))}</p> : null}
             {r.ss.capped || r.ss.alreadyPaid === null ? (
-              <p className="ci-calc-note">{t.ssCapped(m(SOCIAL_SECURITY.maxBaseMonthly))}</p>
+              <p className="ci-calc-note">{t.ssCapped(m(rules.ss.maxBaseMonthly))}</p>
             ) : (
               <p className="ci-calc-note">{t.ssNote(pc(r.ss.workerRate), m(r.gross), m(r.ss.alreadyPaid))}</p>
             )}

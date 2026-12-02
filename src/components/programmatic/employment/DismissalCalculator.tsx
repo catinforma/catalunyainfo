@@ -7,6 +7,9 @@ import { DISMISSAL_TYPES, compareDismissals, type DismissalResult, type Dismissa
 import { dateWords, money, num, parseAmount } from "@/lib/programmatic/employment/paths";
 import type { CalcLocale } from "@/lib/programmatic/calculators/paths";
 import { SMI_ANNUAL } from "@/lib/programmatic/employment/rules";
+import { rulesYearOn } from "@/lib/programmatic/calculators/rules-year";
+import { OFFICIAL_2027 as SMI_2027 } from "@/lib/programmatic/smi/rules";
+import { useMadridDay } from "@/components/programmatic/calculators/useMadridDay";
 import { useCalculatorUse } from "@/lib/analytics/use-calculator-use";
 
 import { caAl, caDel, capitalize } from "@/lib/programmatic/holidays/format";
@@ -92,7 +95,7 @@ const T: Record<CalcLocale, Copy> = {
     compareCols: ["Supuesto", "Días", "Importe"],
     invalidDates: "La fecha de fin tiene que ser igual o posterior a la de inicio.",
     invalidSalary: "Pon un salario mayor que cero.",
-    belowSmi: (smi) => `Es menos que el salario mínimo anual de 2026 a jornada completa (${smi}). Si trabajas a tiempo parcial es normal; si no, revisa la cifra.`,
+    belowSmi: (smi) => `Es menos que el salario mínimo anual de {year} a jornada completa (${smi}). Si trabajas a tiempo parcial es normal; si no, revisa la cifra.`,
     tempNote: "Si tu contrato temporal era en fraude de ley, el despido puede ser improcedente: compara con la primera fila.",
   },
   ca: {
@@ -131,7 +134,7 @@ const T: Record<CalcLocale, Copy> = {
     compareCols: ["Supòsit", "Dies", "Import"],
     invalidDates: "La data de fi ha de ser igual o posterior a la d'inici.",
     invalidSalary: "Posa un salari més gran que zero.",
-    belowSmi: (smi) => `És menys que el salari mínim anual del 2026 a jornada completa (${smi}). Si treballes a temps parcial és normal; si no, revisa la xifra.`,
+    belowSmi: (smi) => `És menys que el salari mínim anual del {year} a jornada completa (${smi}). Si treballes a temps parcial és normal; si no, revisa la xifra.`,
     tempNote: "Si el teu contracte temporal era en frau de llei, l'acomiadament pot ser improcedent: compara-ho amb la primera fila.",
   },
   en: {
@@ -170,12 +173,15 @@ const T: Record<CalcLocale, Copy> = {
     compareCols: ["Case", "Days", "Amount"],
     invalidDates: "The end date must be on or after the start date.",
     invalidSalary: "Enter a salary above zero.",
-    belowSmi: (smi) => `That is below the 2026 full-time minimum wage for a year (${smi}). Normal if you work part-time; otherwise check the figure.`,
+    belowSmi: (smi) => `That is below the {year} full-time minimum wage for a year (${smi}). Normal if you work part-time; otherwise check the figure.`,
     tempNote: "If your fixed-term contract was not lawful, the dismissal may be unfair: compare with the first row.",
   },
 };
 
-export function DismissalCalculator({ locale, initial }: { locale: CalcLocale; initial: DismissalInitial }) {
+export function DismissalCalculator({ locale, initial, serverToday }: { locale: CalcLocale; initial: DismissalInitial; serverToday: string }) {
+  // The annual SMI of the day (Madrid): RD 1013/2026's 18.004 € from 1 Jan 2027 (BOE-A-2026-24189, art. 3.1), with no new build.
+  const smiYear = rulesYearOn(useMadridDay(serverToday));
+  const smiAnnual = smiYear === 2027 ? SMI_2027!.annual : SMI_ANNUAL;
   const t = T[locale];
   const id = useId();
   const [s, setS] = useState<DismissalInitial>(initial);
@@ -269,7 +275,7 @@ export function DismissalCalculator({ locale, initial }: { locale: CalcLocale; i
 
       {r ? (
         <>
-          {s.salaryKind === "annual" && amount > 0 && amount < SMI_ANNUAL ? <p className="ci-calc-note">{t.belowSmi(money(SMI_ANNUAL, locale))}</p> : null}
+          {s.salaryKind === "annual" && amount > 0 && amount < smiAnnual ? <p className="ci-calc-note">{t.belowSmi(money(smiAnnual, locale)).replace("{year}", String(smiYear))}</p> : null}
           <ul className="mt-2 text-sm">
             {r.type === "temporary" ? (
               <li>{t.temporaryLine(r.serviceDays, num(r.days, locale))}</li>

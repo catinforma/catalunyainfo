@@ -39,7 +39,7 @@ import {
   KINSHIP_GROUP_I,
   QUOTE,
   RULES_AS_OF,
-  RULES_UNTIL,
+  RULES_REVIEW_FROM,
   SCALE,
   SCALE_FROM,
   SOURCES,
@@ -190,9 +190,9 @@ export function InheritanceTaxRoute({ locale }: { locale: IsdLocale }) {
     en: `In Catalonia each heir pays according to their relationship to the deceased, their age and what they receive. A 30-year-old son inheriting €120,000 pays ${M(son.toPay)}; a spouse gets a 99% rebate (a widow with a €107,600 base pays ${M(spouse.toPay)}); a brother inheriting €100,000 pays ${M(brother.toPay)}, with no rebate. These are the Catalan Tax Agency's own examples, and the calculator reproduces them step by step.`,
   });
   const fresh = L(locale, {
-    ca: `Normes revisades ${on(RULES_AS_OF)} al Codi tributari de Catalunya (llibre sisè, text consolidat vigent ${since(CODE_CONSOLIDATED_FROM)}) i a l'Agència Tributària de Catalunya. Es tornen a revisar ${from(RULES_UNTIL)}: les lleis de pressupostos solen canviar aquest impost.`,
-    es: `Normas revisadas ${on(RULES_AS_OF)} en el Código tributario de Cataluña (libro sexto, texto consolidado vigente ${since(CODE_CONSOLIDATED_FROM)}) y en la Agència Tributària de Catalunya. Se revisan de nuevo ${from(RULES_UNTIL)}: las leyes de presupuestos suelen cambiar este impuesto.`,
-    en: `Rules checked ${on(RULES_AS_OF)} in the Catalan Tax Code (book six, consolidated text in force ${since(CODE_CONSOLIDATED_FROM)}) and with the Agència Tributària de Catalunya. Due for a fresh check ${from(RULES_UNTIL)}: Catalan budget laws often change this tax.`,
+    ca: `Normes revisades ${on(RULES_AS_OF)} al Codi tributari de Catalunya (llibre sisè, text consolidat vigent ${since(CODE_CONSOLIDATED_FROM)}) i a l'Agència Tributària de Catalunya. Es tornen a revisar ${from(RULES_REVIEW_FROM)}: les lleis de pressupostos solen canviar aquest impost.`,
+    es: `Normas revisadas ${on(RULES_AS_OF)} en el Código tributario de Cataluña (libro sexto, texto consolidado vigente ${since(CODE_CONSOLIDATED_FROM)}) y en la Agència Tributària de Catalunya. Se revisan de nuevo ${from(RULES_REVIEW_FROM)}: las leyes de presupuestos suelen cambiar este impuesto.`,
+    en: `Rules checked ${on(RULES_AS_OF)} in the Catalan Tax Code (book six, consolidated text in force ${since(CODE_CONSOLIDATED_FROM)}) and with the Agència Tributària de Catalunya. Due for a fresh check ${from(RULES_REVIEW_FROM)}: Catalan budget laws often change this tax.`,
   });
   const disclaimer = L(locale, {
     ca: "Estimació orientativa per a un hereu. El càlcul oficial és la teva autoliquidació a l'Agència Tributària de Catalunya (model 650, amb el model 660 de tota l'herència), que valora els béns, comprova les reduccions i hi suma, si escau, l'aixovar, les donacions anteriors i els interessos. Si l'herència té usdefruits, empreses, finques rústiques o béns a l'estranger, consulta-ho a l'ATC o a un assessor.",
@@ -676,9 +676,9 @@ export function InheritanceTaxRoute({ locale }: { locale: IsdLocale }) {
                 </li>
                 <li>
                   {L(locale, {
-                    ca: `${capitalize(on(RULES_AS_OF))} encara no s'havia publicat cap canvi per al 2027. Ho tornarem a mirar ${from(RULES_UNTIL)}.`,
-                    es: `${capitalize(on(RULES_AS_OF))} aún no se había publicado ningún cambio para 2027. Lo volveremos a mirar ${from(RULES_UNTIL)}.`,
-                    en: `As of ${dayMonthYear(RULES_AS_OF, locale)} no change for 2027 had been published. We will check again ${from(RULES_UNTIL)}.`,
+                    ca: `${capitalize(on(RULES_AS_OF))} encara no s'havia publicat cap canvi per al 2027. Ho tornarem a mirar ${from(RULES_REVIEW_FROM)}.`,
+                    es: `${capitalize(on(RULES_AS_OF))} aún no se había publicado ningún cambio para 2027. Lo volveremos a mirar ${from(RULES_REVIEW_FROM)}.`,
+                    en: `As of ${dayMonthYear(RULES_AS_OF, locale)} no change for 2027 had been published. We will check again ${from(RULES_REVIEW_FROM)}.`,
                   })}
                 </li>
               </ul>

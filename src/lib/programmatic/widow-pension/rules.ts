@@ -9,7 +9,8 @@ import {
   type MinimumId,
 } from "@/lib/programmatic/pensions-2027/rules";
 import { QUOTE as SICK_LEAVE_QUOTE, RDL31_CHECKED, RDL31_CONVALIDATED, SOURCES as SICK_LEAVE_SOURCES } from "@/lib/programmatic/sick-leave/rules";
-import { SMI_2026, boeUrl as smiBoeUrl } from "@/lib/programmatic/smi/rules";
+import { rulesYearOn } from "@/lib/programmatic/calculators/rules-year";
+import { OFFICIAL_2027 as SMI_2027, SMI_2026, boeUrl as smiBoeUrl } from "@/lib/programmatic/smi/rules";
 
 /**
  * Every rule of "Pensión de viudedad: requisitos y cuánto se cobra"
@@ -99,7 +100,8 @@ import { SMI_2026, boeUrl as smiBoeUrl } from "@/lib/programmatic/smi/rules";
 
 export const RULES_AS_OF = "2026-11-18";
 /** From this day a test fails: the 2026 minimums, limits and SMI stop applying (re-read the 2027 revaluation norm). */
-export const RULES_UNTIL = "2027-01-01";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
+export const RULES_UNTIL = "2027-01-15";
 /** The year of the amounts below. */
 export const AMOUNTS_YEAR = 2026;
 
@@ -214,6 +216,22 @@ export const REMARRIAGE_MAIN_SHARE = 75;
 /** … and the couple's income is at most twice the SMI a year. */
 export const REMARRIAGE_SMI_TIMES = 2;
 export const REMARRIAGE_INCOME_LIMIT = SMI.annual * REMARRIAGE_SMI_TIMES;
+
+/**
+ * From 1 Jan 2027 the two SMI thresholds follow the 2027 SMI (RD 1013/2026, BOE-A-2026-24189: «1 286 euros/mes»,
+ * «18 004 euros»): 11.574 € and 36.008 €. Decreto 3158/1966 art. 31.2 («el 75 por 100 del salario mínimo
+ * interprofesional, excluida la parte proporcional de dos pagas extraordinarias») and Orden 13/02/1967 art. 11.1
+ * («dos veces el importe, en cómputo anual, del salario mínimo interprofesional, vigente en cada momento») re-read
+ * in the BOE on 2 Dec 2026. The minimums, the income limit and the caps stay 2026's until the 2027 revaluation
+ * norm (calculators/year-2027.ts, pensions2027).
+ */
+export const BURDEN_THRESHOLD_2027 = Math.round(SMI_2027!.monthly * 12 * BURDEN_SMI_SHARE) / 100;
+export const REMARRIAGE_INCOME_LIMIT_2027 = SMI_2027!.annual * REMARRIAGE_SMI_TIMES;
+
+/** The family-burdens threshold in force on a day (YYYY-MM-DD, Madrid). */
+export function burdenThresholdOn(day: string): number {
+  return rulesYearOn(day) === 2027 ? BURDEN_THRESHOLD_2027 : BURDEN_THRESHOLD;
+}
 
 /** DT 13ª: separations and divorces before this day may not need the compensatory pension. */
 export const DT13_BEFORE = "2008-01-01";

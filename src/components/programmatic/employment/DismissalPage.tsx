@@ -1,4 +1,5 @@
 import { SourceMethod } from "@/components/SourceMethod";
+import { madridDay } from "@/lib/seo/article-dates";
 import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
 import Link from "next/link";
 
@@ -218,7 +219,7 @@ export function DismissalRoute({ locale }: { locale: CalcLocale }) {
 
   return (
     <CalcLayout calcKey="dismissal" locale={locale} meta={DISMISSAL_META[locale]} lead={copy.lead} sources={["etArt56", "etDt11", "etArt53", "etArt49", "irpf", "lgss", "smi2026"]} faq={faqLd}>
-      <DismissalCalculator locale={locale} initial={DISMISSAL_EXAMPLE} />
+      <DismissalCalculator locale={locale} initial={DISMISSAL_EXAMPLE} serverToday={madridDay(new Date())} />
       <SourceMethod spec={calcSourceMethod("dismissal")} locale={locale} />
       <CalculatorNextStep current="dismissal" locale={locale} />
 

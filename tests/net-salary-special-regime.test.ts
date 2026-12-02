@@ -185,7 +185,7 @@ test("calculator words: the special regime in every locale, with the rule's figu
     assert.ok(t.differenceLess(money(10, l)).includes(money(10, l)));
   }
   const client = read("src/components/programmatic/net-salary/NetSalaryCalculator.tsx");
-  assert.match(client, /calculateSpecialRegime\(input\)/);
+  assert.match(client, /calculateSpecialRegime\(input, rules\)/);
   assert.match(client, /update\(\{ specialRegime: e\.target\.value === "special" \}\)/);
   assert.ok(!client.includes("SpecialRegimeSections"), "the page sections stay on the server");
 });

@@ -3,7 +3,9 @@ import { calcPath } from "@/lib/programmatic/calculators/paths";
 import { money, parseAmount, percent } from "@/lib/programmatic/net-salary/copy";
 
 import { bandFrom, type FlatRate, type Period, type SelfEmployedInput, type SelfEmployedResult } from "./engine";
-import { CORPORATE_LEGACY_PROVISIONAL_BASE, CORPORATE_MIN_BASE, FLAT_RATE, MAX_BASE, MIN_BASE, SMI_ANNUAL, TOTAL_RATE, type Band, type RateKey } from "./rules-2026";
+import { CORPORATE_LEGACY_PROVISIONAL_BASE, CORPORATE_MIN_BASE, FLAT_RATE, MAX_BASE, MIN_BASE, type Band, type RateKey } from "./rules-2026";
+import { SELF_EMPLOYED_RULES_2026, SELF_EMPLOYED_RULES_2027, type SelfEmployedRules } from "./rules-2027";
+import type { RulesYear } from "@/lib/programmatic/calculators/rules-year";
 
 /**
  * Paths and words of the self-employed contributions calculator, small
@@ -127,7 +129,15 @@ export interface CalculatorCopy {
 
 const m = (v: number, l: SeLocale) => money(v, l);
 
-export const CALC_COPY: Record<SeLocale, CalculatorCopy> = {
+/**
+ * The calculator's words for a year's rules (rules-2027.ts): the SMI and the
+ * total rate they quote, and the disclaimer saying which year's rules apply.
+ */
+function buildCalcCopy(rules: SelfEmployedRules): Record<SeLocale, CalculatorCopy> {
+  const SMI_ANNUAL = rules.smiAnnual;
+  const TOTAL_RATE = rules.totalRate;
+  const y2027 = rules.year === 2027;
+  return {
   es: {
     title: "Calcula tu cuota de autónomo 2026",
     intro: "Pon lo que prevés facturar y gastar en el año (o al mes). La calculadora saca tus rendimientos netos como los cuenta la Seguridad Social, tu tramo, la base mínima y máxima que puedes elegir y la cuota que pagarás.",
@@ -177,7 +187,7 @@ export const CALC_COPY: Record<SeLocale, CalculatorCopy> = {
     corporateNote: `Societario: base mínima de ${m(CORPORATE_MIN_BASE, "es")} al mes (la del grupo 7 del Régimen General). Si ya cotizabas en 2025 puedes mantener tu base provisional (no menos de ${m(CORPORATE_LEGACY_PROVISIONAL_BASE, "es")}), pero al regularizar se aplica ${m(CORPORATE_MIN_BASE, "es")}.`,
     clamped: `La base que has puesto está fuera de los límites legales (de ${m(MIN_BASE, "es")} a ${m(MAX_BASE, "es")}, o desde ${m(CORPORATE_MIN_BASE, "es")} si eres societario): calculamos con el límite más cercano.`,
     share: "El enlace de esta página guarda tus datos: cópialo para compartir el cálculo.",
-    disclaimer: `Estimación orientativa con las normas de 2026 (cuota = base × ${percent(TOTAL_RATE, "es")}). No es asesoramiento: tu cuota definitiva la fija la Tesorería General de la Seguridad Social con los rendimientos que le comunique Hacienda. Comprueba tu caso con el simulador oficial de Import@ss o con un profesional.`,
+    disclaimer: `Estimación orientativa ${y2027 ? "con lo ya oficial para 2027 (MEI de 1 punto, SMI de 2027) y, en lo que aún no se ha publicado (tramos, bases y demás tipos), las normas de 2026" : "con las normas de 2026"} (cuota = base × ${percent(TOTAL_RATE, "es")}). No es asesoramiento: tu cuota definitiva la fija la Tesorería General de la Seguridad Social con los rendimientos que le comunique Hacienda. Comprueba tu caso con el simulador oficial de Import@ss o con un profesional.`,
   },
   ca: {
     title: "Calcula la teva quota d'autònom 2026",
@@ -228,7 +238,7 @@ export const CALC_COPY: Record<SeLocale, CalculatorCopy> = {
     corporateNote: `Societari: base mínima de ${m(CORPORATE_MIN_BASE, "ca")} al mes (la del grup 7 del règim general). Si ja cotitzaves el 2025 pots mantenir la base provisional (no menys de ${m(CORPORATE_LEGACY_PROVISIONAL_BASE, "ca")}), però en regularitzar s'aplica ${m(CORPORATE_MIN_BASE, "ca")}.`,
     clamped: `La base que has posat és fora dels límits legals (de ${m(MIN_BASE, "ca")} a ${m(MAX_BASE, "ca")}, o des de ${m(CORPORATE_MIN_BASE, "ca")} si ets societari): calculem amb el límit més proper.`,
     share: "L'enllaç d'aquesta pàgina desa les teves dades: copia'l per compartir el càlcul.",
-    disclaimer: `Estimació orientativa amb les normes del 2026 (quota = base × ${percent(TOTAL_RATE, "ca")}). No és assessorament: la quota definitiva la fixa la Tresoreria General de la Seguretat Social amb els rendiments que li comuniqui Hisenda. Comprova el teu cas amb el simulador oficial d'Import@ss o amb un professional.`,
+    disclaimer: `Estimació orientativa ${y2027 ? "amb el que ja és oficial per al 2027 (MEI d'1 punt, SMI del 2027) i, en el que encara no s'ha publicat (trams, bases i la resta de tipus), les normes del 2026" : "amb les normes del 2026"} (quota = base × ${percent(TOTAL_RATE, "ca")}). No és assessorament: la quota definitiva la fixa la Tresoreria General de la Seguretat Social amb els rendiments que li comuniqui Hisenda. Comprova el teu cas amb el simulador oficial d'Import@ss o amb un professional.`,
   },
   en: {
     title: "Work out your 2026 self-employed contribution",
@@ -279,6 +289,15 @@ export const CALC_COPY: Record<SeLocale, CalculatorCopy> = {
     corporateNote: `Corporate: minimum base ${m(CORPORATE_MIN_BASE, "en")} a month (the General Regime's group 7 minimum). If you already paid in 2025 you can keep your provisional base (at least ${m(CORPORATE_LEGACY_PROVISIONAL_BASE, "en")}), but the year-end adjustment applies ${m(CORPORATE_MIN_BASE, "en")}.`,
     clamped: `The base you entered is outside the legal limits (${m(MIN_BASE, "en")} to ${m(MAX_BASE, "en")}, or from ${m(CORPORATE_MIN_BASE, "en")} if corporate): we use the nearest limit.`,
     share: "This page's link keeps your figures: copy it to share the result.",
-    disclaimer: `An estimate with the 2026 rules (contribution = base × ${percent(TOTAL_RATE, "en")}). Not advice: your final contribution is set by the Social Security Treasury (TGSS) from the earnings the Tax Agency reports. Check your case with the official Import@ss simulator or a professional.`,
+    disclaimer: `An estimate ${y2027 ? "with what is already official for 2027 (the 1-point MEI, the 2027 SMI) and, where 2027 is not published yet (bands, bases and the other rates), the 2026 rules" : "with the 2026 rules"} (contribution = base × ${percent(TOTAL_RATE, "en")}). Not advice: your final contribution is set by the Social Security Treasury (TGSS) from the earnings the Tax Agency reports. Check your case with the official Import@ss simulator or a professional.`,
   },
-};
+  };
+}
+
+export const CALC_COPY: Record<SeLocale, CalculatorCopy> = buildCalcCopy(SELF_EMPLOYED_RULES_2026);
+const CALC_COPY_2027: Record<SeLocale, CalculatorCopy> = buildCalcCopy(SELF_EMPLOYED_RULES_2027);
+
+/** The calculator's words for the rules year it applies. */
+export function calcCopyFor(year: RulesYear): Record<SeLocale, CalculatorCopy> {
+  return year === 2027 ? CALC_COPY_2027 : CALC_COPY;
+}

@@ -305,7 +305,7 @@ test("page: one static route per language, a 404 in the others, the tables, exam
   assert.match(page, /<MoreCalculators current="widow-pension" locale=\{locale\} \/>/);
   assert.match(page, /<CalculatorNextStep current="widow-pension" locale=\{locale\} \/>/);
   assert.match(page, /hubCrumb\(locale\)/);
-  assert.match(page, /<WidowPensionCalculator locale=\{locale\} initial=\{DEFAULT_INPUT\} asOf=\{RULES_AS_OF\} \/>/);
+  assert.match(page, /<WidowPensionCalculator locale=\{locale\} initial=\{DEFAULT_INPUT\} asOf=\{RULES_AS_OF\} serverToday=\{madridDay\(new Date\(\)\)\} \/>/);
   // Server-rendered: the percentages, minimums, partners and examples tables.
   assert.match(page, /pctRows\.map/);
   assert.match(page, /WIDOW_MINIMUM_IDS\.map/);

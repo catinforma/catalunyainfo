@@ -2,25 +2,29 @@
 
 import { useEffect, useId, useState } from "react";
 
-import { CALC_COPY, fillFigures, money, parseAmount, percent, readHash, smiDeductionNote, specialFigures, writeHash, type NetLocale } from "@/lib/programmatic/net-salary/copy";
+import { CALC_COPY, ageLabel, fillFigures, money, parseAmount, percent, readHash, smiDeductionNote, smiWithholdingNote, specialFigures, writeHash, type NetLocale } from "@/lib/programmatic/net-salary/copy";
 import { calculateNetSalary, calculateSpecialRegime, round2, type AgeBand, type Contract, type Disability, type FamilySituation, type SalaryInput } from "@/lib/programmatic/net-salary/engine";
 import { REGIONS, regionById } from "@/lib/programmatic/net-salary/regions";
 import { FORAL_LINKS } from "@/lib/programmatic/net-salary/rules-2026";
+import { salaryRulesOn } from "@/lib/programmatic/net-salary/rules-2027";
 import { SPECIAL_REGIME } from "@/lib/programmatic/net-salary/special-regime";
 import { useCalculatorUse } from "@/lib/analytics/use-calculator-use";
+import { useMadridDay } from "@/components/programmatic/calculators/useMadridDay";
 
 /**
  * The net salary calculator. Server-rendered with the page's default example
  * (30,000 € in Catalonia, single, no children), so the result is in the HTML
  * without JavaScript; in the browser every change recomputes in place
  * (`engine.ts`, well under a millisecond) and is written to the URL hash, so
- * a result can be shared.
+ * a result can be shared. The rules are the day's (Madrid): from 1 January
+ * 2027 the 2027 ones that are official (rules-2027.ts), with no new build.
  */
 
 const MAX_CHILDREN = 10;
 
-export function NetSalaryCalculator({ locale, initial }: { locale: NetLocale; initial: SalaryInput }) {
+export function NetSalaryCalculator({ locale, initial, serverToday }: { locale: NetLocale; initial: SalaryInput; serverToday: string }) {
   const t = CALC_COPY[locale];
+  const rules = salaryRulesOn(useMadridDay(serverToday));
   const id = useId();
   const [input, setInput] = useState<SalaryInput>(initial);
   const [grossText, setGrossText] = useState(() => String(initial.gross));
@@ -46,14 +50,14 @@ export function NetSalaryCalculator({ locale, initial }: { locale: NetLocale; in
     window.history.replaceState(null, "", writeHash(next));
   }
 
-  const r = calculateNetSalary(input);
+  const r = calculateNetSalary(input, rules);
   const region = regionById(input.region);
   const foral = region?.regime === "foral" ? FORAL_LINKS[region.id as keyof typeof FORAL_LINKS] : null;
   const p = r.input.payments;
   const f = (s: string) => fillFigures(s, locale);
-  const smiNote = smiDeductionNote(r, locale);
+  const smiNote = smiDeductionNote(r, locale) ?? smiWithholdingNote(r, locale);
   // The special regime for posted workers (art. 93 LIRPF), side by side with the standard result.
-  const special = r.input.specialRegime ? calculateSpecialRegime(input) : null;
+  const special = r.input.specialRegime ? calculateSpecialRegime(input, rules) : null;
   const sf = specialFigures(locale);
   const difference = special ? round2(special.net.annual - r.net.annual) : 0;
   const m = (v: number) => money(v, locale);
@@ -66,7 +70,7 @@ export function NetSalaryCalculator({ locale, initial }: { locale: NetLocale; in
       <h2 id={`${id}-title`} className="ci-calc-title">
         {t.title}
       </h2>
-      <p className="ci-calc-intro">{t.intro}</p>
+      <p className="ci-calc-intro">{rules.year === 2027 ? t.intro2027 : t.intro}</p>
       <noscript>
         <p className="ci-calc-note">{t.noscript}</p>
       </noscript>
@@ -129,7 +133,7 @@ export function NetSalaryCalculator({ locale, initial }: { locale: NetLocale; in
         </p>
 
         <p className="ci-calc-row">
-          <label htmlFor={`${id}-age`}>{t.age}</label>
+          <label htmlFor={`${id}-age`}>{ageLabel(locale, rules.year)}</label>
           <select id={`${id}-age`} className="ci-field" value={input.age} onChange={(e) => update({ age: e.target.value as AgeBand })}>
             {(Object.keys(t.ageOptions) as AgeBand[]).map((a) => (
               <option key={a} value={a}>

@@ -77,20 +77,84 @@ reach the BOE weeks after their own bulletin, so "no change found in the BOE" is
 
 ## What the pages do on 1 January 2027
 
-`Year2027Status` (inside `CalculatorNextStep`, under every tool) reads `CALC_2027`:
-- **yearly** tools (net salary, extra pay, self-employed, paro, subsidy, sick leave, widow, PNC, IPREM, bono social): from the module's
-  guard date the block becomes a warning: "Cifras de 2026: las de 2027 aún no están en esta calculadora", in force until 31 Dec 2026,
-  the pending items with their official links, then what is already official. Before that, only the tools with an official 2027
-  figure show "Ya oficial para 2027".
-- **law** tools (dismissal, settlement, paid leave, home-purchase taxes and costs, plusvalía, inheritance and gift tax ×9, lottery,
-  ITV): from 1 Jan 2027, while their rules were read before then, "Normas revisadas el …" and where a 2027 change would be published.
-- **self** tools (SMI, pensions 2027, retirement age, working days, Letras, rent, Euribor, mortgage, IPC, average salary, rent
-  zones, traffic fines) already switch on their own data or dates.
-The browser re-checks the date (`DateSwitch`), so a page built in December flips on 1 January without a new build.
-Titles, descriptions and leads are untouched (calculators review 17 Dec, `docs/SEO_EXPERIMENTS.md`).
+Since 2 Dec 2026 (worker 27A) the calculators pick their rules by the day, Madrid time (`calculators/rules-year.ts`:
+`rulesYearOn`, `madridToday`). The browser reads its own clock (`components/programmatic/calculators/useMadridDay.ts`,
+also behind `DateSwitch`), so at 00:00 on 1 January a page built in December computes with the 2027 rules and shows the
+2027 block without a deploy; the server HTML follows when the page is regenerated (runbook below).
 
-When a 2027 figure comes out: load it in the module, move its id from `PENDING` to `OFFICIAL` (or the tool to `self`), move the
-module's guard, and update this table. `tests/calculators-2027.test.ts` fails on each pending item's `recheckBy`.
+**Switch automatically on 1 Jan 2027** (engine + calculator, only what is official; everything else stays 2026's):
+
+| Calculator | From 1 Jan 2027 it applies | Still 2026's (the block says so) |
+|---|---|---|
+| net salary (`net-salary/rules-2027.ts`) | MEI 1 point, 0,17 % worker (LGSS DT 43.ª); RIRPF art. 85.3 cut of the withholding cuota: 1.033,58 € up to 18.004 €, tapering to 0 at 23.171,89 €, before the 43 % limit (art. 85.4); DA 61.ª 2027 wording; the embed widget too | AEAT algorithm (scale, reductions, minimums), bases, other rates, solidarity bands |
+| extra pay | the same rules; the Christmas **2027** pay (accrual period 2027); worker rate 6,52 % | as net salary |
+| self-employed (`self-employed/rules-2027.ts`) | MEI 1 point: 31,60 % total; 2027 SMI (18.004 €) for the flat-rate extension | bands and bases (RDL 3/2026 art. 3.4), other rates, 88,64 € flat rate |
+| unemployment subsidy | art. 275 limit 964,50 € (75 % of 1.286 €) in the checker and its words | IPREM amounts, IMV |
+| widow's pension | family-burdens threshold 11.574 € in the calculator | minimums, income limit, caps (revaluation) |
+| dismissal | "below the SMI" note with 18.004 € | — (law tool) |
+| SMI 2027 | already switched by itself (`smi/engine.ts currentYear`) | — |
+
+**Show "pending"** (yearly tools, block from 1 Jan: «<figure>: aún no se ha publicado; la calculadora usa … de 2026 (comprobado
+el 2 de diciembre de 2026). Lo fijará …», with the official link; `PENDING[*].meanwhile` and `read`): net salary and extra pay
+(aeat2027, cotizacion2027), self-employed (reta2027, cotizacion2027), paro (iprem2027, cotizacion2027), subsidy (iprem2027,
+pensions2027), sick leave (cotizacion2027), widow's pension (pensions2027), non-contributory pension (pensions2027, iprem2027),
+IPREM (iprem2027), bono social (bono2027: without an extension RD 897/2017 art. 6.3 gives 35 % / 50 %, which the calculator
+already shows; iprem2027). **Law** tools (dismissal, settlement, paid leave, home-purchase taxes and costs, plusvalía,
+inheritance and gift tax ×9, lottery, ITV) show "Normas revisadas el …" and where a change would be published, as before.
+**Self** tools need nothing.
+
+What does **not** switch: the explanatory sections, tables, worked examples and FAQs that say "2026" (they stay true
+statements about 2026), and every title, meta description, H1 and lead (28-day rule; inventory 6.3: "2027" goes in the
+title when the pending figures arrive). They move with the editorial 2027 update of each page.
+
+Guards: no calculator test fails on 1 Jan any more. The module guards that did (RULES_UNTIL, SALARY_RULES_UNTIL,
+EXTRA_PAY_RULES_UNTIL, SUBSIDY_RULES_UNTIL, RULES_VALID_UNTIL, IPREM_RECHECK_FROM, RENT_RULES_REVIEW_BY,
+SPECIAL_REGIME_RECHECK_BY, RGC_READ_BY, GENERALITAT_UNTIL) now fail on their pending figures' recheck day:
+bono social 5 Jan; net salary, extra pay, subsidy, widow, PNC, sick leave, IPREM, paro (14 Jan is its last valid day), law
+tools, rent update, Beckham, RGC, Generalitat line 15 Jan; self-employed 15 Feb (reta2027). `cotizacion2027` and
+`pensions2027` recheckBy moved to 15 Jan 2027 (were 15 Apr and 15 Feb). The tax pages still print "Se revisan de nuevo
+desde el 1 de enero de 2027" (`RULES_REVIEW_FROM`). `tests/calculators-2027-switch.test.ts` runs every switch on a fixed
+day (31 Dec 2026 and 1 Jan 2027) and holds the guards to the recheck days.
+
+When a 2027 figure comes out: load it in the module's `rules-2027.ts` (or the module), move its id from `PENDING` to
+`OFFICIAL` and add it to the tool's `applies`, move the guard, update this file, deploy, then run `calculadoras-2027`.
+
+## 1 Jan 2027 runbook
+
+Prerequisite: the branch with the date-aware rules (27A) deployed before 31 Dec 2026. No `revalidate` was lowered: 33
+calculators are static (`revalidate = false`), rent update, Euribor, mortgage, CPI and pensions 2027 regenerate every
+86 400 s, Letras every 10 800 s, the SMI page every 3 600 s.
+
+1. **00:00, nothing to run.** The browser switches the calculators and the 2027 block by its own clock (Madrid).
+2. **Morning of 1 Jan (any time; no deploy; not during an event in progress):** regenerate the server HTML of every
+   calculator (ca/es/en, 120 pages; purge Cloudflare; IndexNow):
+   `ops/vps/publish.sh calculadoras-2027` → expect `calculadoras-2027 -> 200`.
+3. **Check live** (www, gently):
+   - `curl -s https://www.catalunyainfo.com/es/calculadoras/sueldo-neto/ | grep -c "Desde el 1 de enero de 2027"` ≥ 1
+   - `curl -s https://www.catalunyainfo.com/es/calculadoras/subsidio-desempleo/ | grep -c "964,50"` ≥ 1
+   - `curl -s https://www.catalunyainfo.com/ca/calculadores/quota-autonoms/ | grep -c "31,60"` ≥ 1
+   - `curl -s https://www.catalunyainfo.com/en/calculators/spain-widows-pension/ | grep -c "11,574"` ≥ 1
+   - `curl -s https://www.catalunyainfo.com/es/calculadoras/iprem/ | grep -c "aún no se ha publicado"` ≥ 1
+   - `curl -sI https://www.catalunyainfo.com/ca/ | grep -ci x-robots-tag` = 0
+4. **BOE of 31 Dec / 1 Jan:** if a revaluation RDL, the bono social extension, an IPREM or contribution norm is out,
+   load it on 2 Jan (verify-official-source), deploy, then run `calculadoras-2027` again. Until then the pages say
+   which 2026 figures they use.
+5. **Other date guards of 1 Jan that are not calculators** (content; not changed here): `DECEMBER_SECTION_UNTIL`
+   (pay-dates), `MONTSERRAT_REREAD_BY`, `tests/monuments-reread.test.ts`; `EXTRA_PAY_LINE_UNTIL` and `NO_CUTOFF_UNTIL`
+   on 31 Dec (the latter is a fact, the end of the guarantee); `COMMUNITIES_REREAD_BY` on 2 Jan.
+
+## Re-read 2 Dec 2026 (worker 27A)
+
+BOE daily summaries 28 Nov–2 Dec 2026 (open-data API, every BOE-A title grepped): nothing new for any calculator figure.
+Seen: convalidation of RDL 37/2026, 38/2026 (already in), 39/2026 (ET: pay transparency and working conditions; no
+calculator figure), 40/2026 and 41/2026 (BOE 28 Nov); RD 1084/2026 and 1085/2026 (BOE 1 Dec: the Government ceases and
+stays in office in an acting capacity). Re-read with curl and a grep of the quote: RD 1013/2026 («1 286 euros/mes»,
+«18 004 euros»), RDL 38/2026 arts. 5-6, the consolidated RIRPF art. 85 in its version «en vigor a partir del 01/01/2027»
+(apartado 3 the cut, apartado 4 the 43 % limit "calculada de acuerdo con lo previsto en los apartados anteriores";
+fixture `tests/fixtures/boe-rirpf-art85-2027-20261202.txt`), LGSS DT 43.ª and art. 275, Decreto 3158/1966 art. 31.2,
+Orden 13-2-1967 art. 11.1, Ley 20/2007 art. 38 ter. Still pending: the AEAT page lists only «Ejercicio 2026»; the
+Seguridad Social bases page «Este contenido está en proceso de actualización» (Orden PJC/297/2026); SEPE «Cuantías
+anuales» still 2026 (IPREM, Ley 31/2022).
 
 ## Re-read 1 Dec 2026 (PLA-10K 6.1)
 
@@ -116,4 +180,5 @@ Pensions: NOVEMBER_FLASH = 4,1 % (INE, 27 Nov), so the page is in its "flash" st
 | ~~by 17–18 Dec~~ done 1 Dec | RDL 38/2026 convalidation (IRPF deduction 2027) | convalidated: Diputación Permanente 26 Nov, BOE 28 Nov, BOE-A-2026-25021 | done: caveat and `RDL38_CONVALIDATION_RECHECK_BY` removed, `RDL38_STATUS` = convalidated, the resolution is a second source |
 | late Dec | revaluation RDL (pensions, PNC, IMV, maybe IPREM), bono social extension, Catalan/regional budget or tax-measures acts, AEAT 2027 algorithm | BOE daily summary, DOGC/BOCM/BOJA/DOGV, AEAT | load what is out; the 1 Jan block warns about the rest |
 | 31 Dec | bono social 2026 discount and no-cut-off guarantee end | BOE | bono-social RULES_UNTIL |
-| 1 Jan | every RULES_UNTIL guard; the blocks switch | — | deploy after the updates (static pages show the new state server-side only after a build) |
+| 1 Jan | the calculators switch by themselves (2027 official figures, "pending" notices) | — | morning: `ops/vps/publish.sh calculadoras-2027` (runbook above); no deploy needed |
+| 15 Jan | calculator guards moved from 1 Jan (IPREM, contribution bases, revaluation, budget and tax-measures laws) | BOE, SEPE, Seguridad Social, AEAT, regional bulletins | load what is out; move each guard and PENDING recheckBy |

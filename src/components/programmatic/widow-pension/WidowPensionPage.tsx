@@ -1,4 +1,5 @@
 import { AdSlot } from "@/components/AdSlot";
+import { madridDay } from "@/lib/seo/article-dates";
 import { PageByline } from "@/components/PageByline";
 import { SourceMethod } from "@/components/SourceMethod";
 import { calcSourceMethod } from "@/lib/programmatic/calculators/source-method";
@@ -590,7 +591,7 @@ export function WidowPensionRoute({ locale }: { locale: WpLocale }) {
 
           <div className="ci-shell py-10">
             <div className="ci-prose">
-              <WidowPensionCalculator locale={locale} initial={DEFAULT_INPUT} asOf={RULES_AS_OF} />
+              <WidowPensionCalculator locale={locale} initial={DEFAULT_INPUT} asOf={RULES_AS_OF} serverToday={madridDay(new Date())} />
               <SourceMethod spec={calcSourceMethod("widow-pension")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">
                 {disclaimer} <A href={SOURCES.ssWidow.url}>{procedureLink}</A>.

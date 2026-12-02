@@ -5,13 +5,11 @@ import {
   GENERIC_EXPENSES,
   MAX_BASE,
   MIN_BASE,
-  RATES,
   RATE_KEYS,
-  SMI_ANNUAL,
-  TOTAL_RATE,
   type Band,
   type RateKey,
 } from "./rules-2026";
+import { SELF_EMPLOYED_RULES_2026, type SelfEmployedRules } from "./rules-2027";
 
 /**
  * Self-employed contributions (RETA) 2026: from expected income and expenses
@@ -31,6 +29,11 @@ import {
  * methods, pluriactivity refunds, the agrarian special system, sea workers,
  * collaborating family members, religious orders, artists' reduced base,
  * other reductions and bonuses (birth, care, Cuenca/Soria/Teruel).
+ *
+ * The rates and the SMI come from a `SelfEmployedRules` (rules-2027.ts):
+ * 2026's by default (the page's tables and examples, which say "2026"); the
+ * calculator passes the day's, so from 1 January 2027 it applies the 2027 MEI
+ * (1 point) and the 2027 SMI for the flat-rate extension, on the 2026 bands.
  */
 
 export type Period = "annual" | "monthly";
@@ -102,6 +105,8 @@ export interface SelfEmployedResult {
     /** Second period: earnings under the annual minimum wage. */
     eligible: boolean;
   };
+  /** The year of the rules applied (rules-2027.ts). */
+  rulesYear: SelfEmployedRules["year"];
   regularisation: {
     kind: RegularisationKind;
     /** The base the TGSS would settle on. */
@@ -130,12 +135,12 @@ export function bandFor(monthlyEarnings: number): Band {
 }
 
 /** Monthly contribution on a base at the full rate. */
-export function contribution(base: number): number {
-  return round2((base * TOTAL_RATE) / 100);
+export function contribution(base: number, rules: SelfEmployedRules = SELF_EMPLOYED_RULES_2026): number {
+  return round2((base * rules.totalRate) / 100);
 }
 
-export function contributionLines(base: number): ContributionLine[] {
-  return RATE_KEYS.map((key) => ({ key, rate: RATES[key], monthly: round2((base * RATES[key]) / 100) }));
+export function contributionLines(base: number, rules: SelfEmployedRules = SELF_EMPLOYED_RULES_2026): ContributionLine[] {
+  return RATE_KEYS.map((key) => ({ key, rate: rules.rates[key], monthly: round2((base * rules.rates[key]) / 100) }));
 }
 
 /** LGSS 308.1.c 2.ª: the earnings the bands are read on. */
@@ -146,7 +151,8 @@ export function computableEarnings(annualNet: number, corporate: boolean): { pct
   return { pct, deduction, computable: round2(net - deduction) };
 }
 
-export function calculateSelfEmployed(raw: SelfEmployedInput): SelfEmployedResult {
+export function calculateSelfEmployed(raw: SelfEmployedInput, rules: SelfEmployedRules = SELF_EMPLOYED_RULES_2026): SelfEmployedResult {
+  const contribution = (b: number) => contributionAt(b, rules);
   const input: SelfEmployedInput = { ...raw, income: clean(raw.income), expenses: clean(raw.expenses) };
   const k = input.period === "monthly" ? 12 : 1;
   const income = round2(input.income * k);
@@ -175,10 +181,10 @@ export function calculateSelfEmployed(raw: SelfEmployedInput): SelfEmployedResul
   const inRange = base >= range.min && base <= range.max;
 
   const monthly = contribution(base);
-  const full = { monthly, annual: round2(monthly * 12), lines: contributionLines(base) };
+  const full = { monthly, annual: round2(monthly * 12), lines: contributionLines(base, rules) };
   const bandMonthly = { min: contribution(range.min), max: contribution(range.max) };
 
-  const eligibleSecond = computable < SMI_ANNUAL;
+  const eligibleSecond = computable < rules.smiAnnual;
   const flatApplies = input.flatRate === "first" || (input.flatRate === "second" && eligibleSecond);
   const pay = flatApplies
     ? { monthly: FLAT_RATE.totalWithMei, annual: round2(FLAT_RATE.totalWithMei * 12), flatRate: true }
@@ -213,8 +219,11 @@ export function calculateSelfEmployed(raw: SelfEmployedInput): SelfEmployedResul
     pay,
     flat: { asked: input.flatRate, eligible: input.flatRate === "second" ? eligibleSecond : input.flatRate === "first" },
     regularisation,
+    rulesYear: rules.year,
   };
 }
+
+const contributionAt = contribution;
 
 /** Every band with its minimum and maximum contribution, for the page's table. */
 export function bandTable(): { band: Band; minMonthly: number; maxMonthly: number }[] {

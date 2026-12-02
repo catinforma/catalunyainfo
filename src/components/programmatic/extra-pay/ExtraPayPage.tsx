@@ -31,6 +31,8 @@ import { absoluteUrl } from "@/lib/site";
 import { ORGANIZATION_ID, breadcrumbSchema, graph } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
+import { madridDay } from "@/lib/seo/article-dates";
+
 import { ExtraPayCalculator } from "./ExtraPayCalculator";
 
 /**
@@ -382,7 +384,7 @@ export function ExtraPayRoute({ locale }: { locale: EpLocale }) {
                   </a>
                 </p>
               </aside>
-              <ExtraPayCalculator locale={locale} initial={DEFAULT_INPUT} />
+              <ExtraPayCalculator locale={locale} initial={DEFAULT_INPUT} serverToday={madridDay(new Date())} />
               <SourceMethod spec={calcSourceMethod("extra-pay")} locale={locale} />
               <CalculatorNextStep current="extra-pay" locale={locale} />
 

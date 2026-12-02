@@ -45,7 +45,8 @@ export const RULES_YEAR = 2026;
 /** When every source below was last read in full. */
 export const RULES_AS_OF = "2026-11-13";
 /** From this day the 2027 rules apply: a test fails until they are loaded (or the page says why not). */
-export const RULES_UNTIL = "2027-01-01";
+/** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
+export const RULES_UNTIL = "2027-02-15";
 /** Re-read the BOE for 2027 tables (a royal decree-law in late December is how 2026's came): a test fails from this day. */
 export const STATUS_2027_RECHECK_BY = "2026-12-15";
 
