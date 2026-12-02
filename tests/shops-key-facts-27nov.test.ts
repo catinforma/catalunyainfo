@@ -17,7 +17,6 @@ import {
   shopsFaq,
   shopsLead,
 } from "../src/lib/content/batch02/shops.ts";
-import { SHOPS_29N_HEADING } from "../src/lib/engagement/election-line.ts";
 import { LOCALES } from "../src/lib/i18n/config.ts";
 
 /**
@@ -34,6 +33,12 @@ import { LOCALES } from "../src/lib/i18n/config.ts";
  */
 
 const today = new Date().toISOString().slice(0, 10);
+/** The shops guide's "Sunday 29 November, election day" H2 (shops.ts electionTitle); it lived in lib/engagement/election-line.ts until that module was removed (3 Dec 2026). */
+const SHOPS_29N_HEADING: Record<string, string> = {
+  ca: "Diumenge 29 de novembre, dia d'eleccions: quines botigues obren",
+  es: "Domingo 29 de noviembre, día de elecciones: qué tiendas abren",
+  en: "Sunday 29 November, election day: which shops open",
+};
 const BEFORE = new Date("2026-11-28T12:00:00+01:00");
 const AFTER = new Date("2026-11-30T09:00:00+01:00");
 const OVER = new Date("2026-12-09T09:00:00+01:00");

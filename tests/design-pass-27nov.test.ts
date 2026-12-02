@@ -50,7 +50,7 @@ test("footer: two columns of links on a phone, the e-mail address on its own row
 });
 
 test("separator dots in the one-line link boxes stick to the link before them", () => {
-  for (const file of ["src/components/ElectionLine.tsx", "src/components/CalculatorLine.tsx", "src/components/HomeTools.tsx"]) {
+  for (const file of ["src/components/CalculatorLine.tsx", "src/components/HomeTools.tsx"]) {
     assert.match(read(file), /"\\u00a0· "/, file);
   }
 });

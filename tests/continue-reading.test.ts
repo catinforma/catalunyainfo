@@ -205,9 +205,9 @@ test("the template renders it in the place of the stored list, server-side, and 
   assert.match(entry, /storedRelated\(body, locale\)/);
   assert.match(entry, /replace: true, node: <ContinueReading /);
   // 29 Nov 2026 (ads batch): the top ad box goes through the same inserts (adInsert, lib/ads/placement.ts entryTopAdIndex).
-  assert.match(entry, /insert=\{\[bodyInsert, onwardInsert, adInsert\]\}/);
-  // The foot "next useful step" box never repeats the "keep it" block or the election line.
-  assert.match(entry, /withoutPaths\(step, \[\.\.\.ret\.links/);
+  assert.match(entry, /insert=\{\[bodyInsert, tocInsert, onwardInsert, adInsert\]\}/);
+  // The foot "next useful step" box never repeats the "keep it" block (the 29N election line went on 3 Dec 2026).
+  assert.match(entry, /withoutPaths\(step, ret\.links\.map/);
   const component = read("src/components/ContinueReading.tsx");
   assert.doesNotMatch(component, /"use client"/);
   assert.match(component, /data-ci-placement="continue_reading"/);

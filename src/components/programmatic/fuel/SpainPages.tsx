@@ -471,6 +471,8 @@ export function SpainHubPage({ locale, summary }: { locale: FuelHubLocale; summa
         <DriverGuides locale={locale} />
         <SpainSources locale={locale} />
         <TopicPhoto path={crumbPath(crumbs)} locale={locale} />
+        {/* Phones share from here: the compact bar is md-up only (ShareBar, batch 33A). */}
+        <ShareBar locale={locale} path={crumbPath(crumbs)} title={meta.h1} contentType="fuel_spain" variant="full" />
       </div>
     </article>
   );

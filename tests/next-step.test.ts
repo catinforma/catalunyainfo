@@ -277,7 +277,7 @@ test("templates render the box server-side, after the answer, with the placement
   // 25 Nov 2026: the strike and election pages show the "keep it" block (return-step.ts) in this place and the box lower down.
   assert.match(article, /<SummaryBox[^>]*\/>\s*\{ret \?[^]*?nextStepInSummary \? \(?\s*<NextStep/);
   // 29 Nov 2026 (ads batch): the top ad box is a third insert, never next to this one (lib/ads/placement.ts entryTopAdIndex).
-  assert.match(article, /<BlockRenderer body=\{body\} context=\{context\} insert=\{\[bodyInsert, onwardInsert, adInsert\]\} \/>/);
+  assert.match(article, /<BlockRenderer body=\{body\} context=\{context\} insert=\{\[bodyInsert, tocInsert, onwardInsert, adInsert\]\} \/>/);
   for (const [file, re] of [
     // Right after the first screen (answer, table, lead: holidays/first-screen.ts, 19 Nov 2026), before #avui.
     ["src/components/programmatic/holidays/MunicipalityPage.tsx", /\{firstScreenOrder\(locale\)\.map\([^]*?\{t\.lead\} \{t\.source\}\s*<\/p>\s*\),\s*\)\}\s*(?:<TownQuickLinks[^>]*\/>\s*)?\{\/\*[^*]*\*\/\}\s*<NextStep step=\{step\}[^]*?<h2 id="avui">/],

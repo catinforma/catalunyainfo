@@ -17,7 +17,7 @@ export function Breadcrumbs({ items, locale }: { items: Crumb[]; locale: Locale 
   if (items.length === 0) return null;
 
   return (
-    <nav aria-label={t.common.breadcrumb} className="mb-5 text-xs text-[var(--color-muted)]">
+    <nav aria-label={t.common.breadcrumb} className="mb-3 text-xs text-[var(--color-muted)] md:mb-5">
       <ol className="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

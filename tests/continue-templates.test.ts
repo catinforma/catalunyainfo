@@ -66,7 +66,7 @@ test("continueReading: a template's family replaces the content family, and the 
   assert.equal(spain.seasonal!.href, seasonalCandidates("spain", locale, "2026-11-27")[0]!.href);
 });
 
-test("date pages: one seasonal link, never a path of the next step, election line, calculator line, guides, notices or other dates", () => {
+test("date pages: one seasonal link, never a path of the next step, calculator line, guides, notices or other dates", () => {
   for (const iso of DATE_PAGES) {
     for (const locale of LOCALES) {
       for (const today of DAYS) {

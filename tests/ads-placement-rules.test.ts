@@ -166,8 +166,8 @@ test("article top box: in the body, never first, never next to the phone index, 
   assert.equal(blockKind({ type: "faq" }), "clickable");
   assert.equal(blockKind({ type: "list", items: ["plain", "text"] }), "quiet");
   const src = read("components/pages/EntryArticle.tsx");
-  assert.match(src, /const adAt = entryTopAdIndex\(body, \[bodyInsert, onwardInsert\]/);
-  assert.match(src, /insert=\{\[bodyInsert, onwardInsert, adInsert\]\}/);
+  assert.match(src, /const adAt = entryTopAdIndex\(body, \[bodyInsert, tocInsert, onwardInsert\]/);
+  assert.match(src, /insert=\{\[bodyInsert, tocInsert, onwardInsert, adInsert\]\}/);
 });
 
 test("home: the end box sits between two card grids, never above the footer, after the events list or next to the in-feed card", () => {

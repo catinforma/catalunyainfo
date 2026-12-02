@@ -312,6 +312,8 @@ export function ZbeCityPage({ locale, city }: { locale: ZbeLocale; city: ZbeCity
         </section>
 
         <Sources id="ci-zbe-sources" title={copy.sourcesTitle} sources={city.sources} locale={locale} />
+        {/* Phones share from here: the compact bar is md-up only (ShareBar, batch 33A). */}
+        <ShareBar locale={locale} path={crumbPath(crumbs)} title={meta.h1} contentType="zbe_city" variant="full" />
       </div>
     </article>
   );
@@ -433,6 +435,8 @@ export function ZbeHubPage({ locale }: { locale: ZbeLocale }) {
         </div>
 
         <Sources id="ci-zbe-sources" title={copy.sourcesTitle} sources={sources} locale={locale} />
+        {/* Phones share from here: the compact bar is md-up only (ShareBar, batch 33A). */}
+        <ShareBar locale={locale} path={crumbPath(crumbs)} title={meta.h1} contentType="zbe_hub" variant="full" />
       </div>
     </article>
   );

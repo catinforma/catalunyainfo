@@ -56,6 +56,6 @@ test("the template draws the summary above the photo and the top ad, as on the s
   const summary = page.indexOf("<SummaryBox summary={layout.summary}");
   const hero = page.indexOf("{layout?.summary && hero ?");
   // 29 Nov 2026 (ads batch): the top ad box is rendered inside the body, through BlockRenderer's inserts (adInsert).
-  const ad = page.indexOf("insert={[bodyInsert, onwardInsert, adInsert]}");
+  const ad = page.indexOf("insert={[bodyInsert, tocInsert, onwardInsert, adInsert]}");
   assert.ok(summary > 0 && summary < hero && hero < ad, "summary, then photo, then the top ad");
 });

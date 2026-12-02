@@ -110,6 +110,8 @@ export function RentHubPage({ locale }: { locale: RpLocale }) {
             <SourcesPolicyLink locale={locale} />
           </section>
         </div>
+        {/* Phones share from here: the compact bar is md-up only (ShareBar, batch 33A). */}
+        <ShareBar locale={locale} path={rentHubPath(locale)} title={v.h1} contentType="rent_prices_hub" variant="full" />
       </div>
     </article>
   );
