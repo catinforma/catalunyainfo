@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 
 import { ContactForm } from "@/components/ContactForm";
+import { Fold } from "@/components/Fold";
 import { Calculator } from "@/components/blocks/Calculator";
 import { CalendarBlock } from "@/components/blocks/CalendarBlock";
 import { ConditionsMap } from "@/components/blocks/ConditionsMap";
@@ -71,19 +72,53 @@ export interface BodyInsert {
  */
 export function BlockRenderer({ body, context, insert }: { body: Body; context: BlockContext; insert?: BodyInsert | readonly (BodyInsert | undefined)[] }) {
   const inserts = (Array.isArray(insert) ? insert : [insert]).filter((item): item is BodyInsert => Boolean(item));
+  const at = (index: number) => {
+    const here = inserts.filter((item) => item.at === index);
+    return {
+      nodes: here.map((item, i) => <Fragment key={`insert-${i}`}>{item.node}</Fragment>),
+      replaced: here.some((item) => item.replace),
+    };
+  };
+  // 3 Dec 2026 (lot 33B): `foldStart` … `foldEnd` render as one closed <details> (components/Fold.tsx).
+  // An insert (ad, next step, keep reading) whose place falls inside a fold goes before it: nothing
+  // the page adds is ever hidden in a closed fold.
+  const out: ReactNode[] = [];
+  for (let index = 0; index < body.length; index += 1) {
+    const block = body[index]!;
+    if (block.type === "foldStart") {
+      const end = body.findIndex((b, i) => i > index && b.type === "foldEnd");
+      const last = end < 0 ? body.length : end;
+      const lifted: ReactNode[] = [];
+      const inner: ReactNode[] = [];
+      for (let i = index; i <= Math.min(last, body.length - 1); i += 1) {
+        const here = at(i);
+        if (here.nodes.length > 0) lifted.push(<Fragment key={`lift-${i}`}>{here.nodes}</Fragment>);
+        const child = body[i]!;
+        if (i > index && i < last && !here.replaced) inner.push(<BlockView key={i} block={child} context={context} />);
+      }
+      out.push(
+        <Fragment key={index}>
+          {lifted}
+          <Fold summary={block.summary} id={block.id}>
+            {inner}
+          </Fold>
+        </Fragment>,
+      );
+      index = last;
+      continue;
+    }
+    if (block.type === "foldEnd") continue;
+    const here = at(index);
+    out.push(
+      <Fragment key={index}>
+        {here.nodes}
+        {here.replaced ? null : <BlockView block={block} context={context} />}
+      </Fragment>,
+    );
+  }
   return (
     <div className="ci-prose">
-      {body.map((block, index) => {
-        const here = inserts.filter((item) => item.at === index);
-        return (
-          <Fragment key={index}>
-            {here.map((item, i) => (
-              <Fragment key={`insert-${i}`}>{item.node}</Fragment>
-            ))}
-            {here.some((item) => item.replace) ? null : <BlockView block={block} context={context} />}
-          </Fragment>
-        );
-      })}
+      {out}
       {inserts
         .filter((item) => item.at >= body.length)
         .map((item, i) => (
@@ -497,6 +532,11 @@ function BlockView({ block, context }: { block: Block; context: BlockContext }) 
           ))}
         </>
       );
+
+    case "foldStart":
+    case "foldEnd":
+      // Grouped by BlockRenderer; a marker on its own draws nothing.
+      return null;
 
     case "railStrikeNext":
       // Server-rendered for the same reason; the nightly cron keeps the date.

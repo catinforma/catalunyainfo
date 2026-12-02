@@ -13,6 +13,7 @@ import {
   PAST_STRIKES_ID,
   callout,
   faq,
+  fold,
   h2,
   h3,
   keyFacts,
@@ -2335,6 +2336,32 @@ const PAST_TABLE: Record<Locale, { caption: string; headers: readonly string[]; 
   },
 };
 
+/**
+ * 3 Dec 2026 (lot 33B, docs/SEO_EXPERIMENTS.md): the hub was 43,000 px tall on a phone (~50 screens), 1.11 pages per
+ * session. The archive (past strikes), the legal background and the general questions fold into closed <details>
+ * (blocks.ts `foldStart`): every word stays in the HTML and in the FAQ markup; the answer sections stay open.
+ */
+export const STRIKES_FOLD: Record<Locale, { past: (n: number) => string; reference: string; referenceId: string; faqMore: (n: number) => string }> = {
+  ca: {
+    past: (n) => (n === 1 ? "La vaga anterior, amb els seus serveis mínims" : `Les ${n} vagues anteriors, amb els serveis mínims de cada una`),
+    reference: "Com es fixen els serveis mínims, quan es publiquen i on es consulten",
+    referenceId: "com-es-fixen-els-serveis-minims",
+    faqMore: (n) => `${n} preguntes més: qui fixa els serveis mínims, quan es publiquen, el metro i les escoles`,
+  },
+  es: {
+    past: (n) => (n === 1 ? "La huelga anterior, con sus servicios mínimos" : `Las ${n} huelgas anteriores, con los servicios mínimos de cada una`),
+    reference: "Cómo se fijan los servicios mínimos, cuándo se publican y dónde se consultan",
+    referenceId: "como-se-fijan-los-servicios-minimos",
+    faqMore: (n) => `${n} preguntas más: quién fija los servicios mínimos, cuándo se publican, el metro y los colegios`,
+  },
+  en: {
+    past: (n) => (n === 1 ? "The past strike, with its minimum services" : `The ${n} past strikes, with the minimum services of each`),
+    reference: "How minimum services are set, when they are published and where to check them",
+    referenceId: "how-minimum-services-are-set",
+    faqMore: (n) => `${n} more questions: who sets minimum services, when they are published, the metro and schools`,
+  },
+};
+
 const MS_PREFIX = /^(?:Serveis mínims|Servicios mínimos|Minimum services)(?: publicats| publicados| published)?(?: del Ministeri de Transports| del Ministerio de Transportes| from the Ministry of Transport)?:\s*/;
 
 /** Government, official gazette, then the operator: the first of a strike's own sources that is official. */
@@ -2484,23 +2511,34 @@ export function buildStrikesBody(locale: Locale, asOf: string = STRIKES_AS_OF, s
     // strike above the details: days, the strike and who called it, what it touched, its minimum services and its source.
     blocks.push(heading(2, t.pastHeading, PAST_STRIKES_ID[locale]));
     blocks.push(...paras(t.pastIntro));
-    blocks.push(table(PAST_TABLE[locale].caption, [...PAST_TABLE[locale].headers], pastStrikeRows(locale, asOf, strikes), PAST_TABLE[locale].note));
+    // 3 Dec 2026 (lot 33B): the table and each strike's details, folded under the visible heading and intro.
+    const archive: Block[] = [table(PAST_TABLE[locale].caption, [...PAST_TABLE[locale].headers], pastStrikeRows(locale, asOf, strikes), PAST_TABLE[locale].note)];
     for (const strike of past) {
       const days = strikeDays(strike, locale);
-      blocks.push(heading(3, `${cap(days)}: ${strike.title[locale]}`, strike.id));
-      blocks.push(list(...strike.facts[locale], `**${t.msLabel}:** ${strike.minimumServices.text[locale]}`, ...guideItem(strike)));
+      archive.push(heading(3, `${cap(days)}: ${strike.title[locale]}`, strike.id));
+      archive.push(list(...strike.facts[locale], `**${t.msLabel}:** ${strike.minimumServices.text[locale]}`, ...guideItem(strike)));
       // 12 Nov 2026: the city pages stay linked once the strike is past.
       // 28 Nov 2026: they were merged into the Spain hub, whose past-strikes section has them city by city.
-      if (strike.id === "vaga-general-2026-11-11") blocks.push(...paras(ELEVEN_N_ELSEWHERE[locale]));
+      if (strike.id === "vaga-general-2026-11-11") archive.push(...paras(ELEVEN_N_ELSEWHERE[locale]));
     }
+    blocks.push(...fold(STRIKES_FOLD[locale].past(past.length), archive));
   }
 
-  blocks.push(...h2(t.howHeading, ...t.how));
-  blocks.push(...h3(t.whenHeading, t.when));
-  blocks.push(...h2(t.refHeading, t.ref));
-  blocks.push(callout("warning", t.refWarningTitle, t.refWarning));
-  blocks.push(...h2(t.whereHeading));
-  blocks.push(table(t.tableCaption, t.tableHeaders, t.tableRows, t.tableNote));
+  // 3 Dec 2026 (lot 33B): the legal background in one fold, listed once in the index; the practical advice stays open.
+  blocks.push(
+    ...fold(
+      STRIKES_FOLD[locale].reference,
+      [
+        ...h2(t.howHeading, ...t.how),
+        ...h3(t.whenHeading, t.when),
+        ...h2(t.refHeading, t.ref),
+        callout("warning", t.refWarningTitle, t.refWarning),
+        ...h2(t.whereHeading),
+        table(t.tableCaption, t.tableHeaders, t.tableRows, t.tableNote),
+      ],
+      STRIKES_FOLD[locale].referenceId,
+    ),
+  );
   blocks.push(...h2(t.travelHeading));
   blocks.push(list(...t.travel));
   blocks.push(...h2(t.familiesHeading, ...t.families));
@@ -2518,9 +2556,10 @@ export function buildStrikesBody(locale: Locale, asOf: string = STRIKES_AS_OF, s
       question: t.faqMsQ(strikeWhen(strike, locale)),
       answer: strip(strike.minimumServices.text[locale]),
     })),
-    ...t.faqStatic,
   ];
   blocks.push(faq(faqItems));
+  // 3 Dec 2026 (lot 33B): the dated questions stay open; the general ones fold (still in the FAQ markup: jsonld.ts reads every faq block).
+  blocks.push(...fold(STRIKES_FOLD[locale].faqMore(t.faqStatic.length), [faq([...t.faqStatic])]));
   blocks.push(...paras(verifiedLine(locale, STRIKES_VERIFIED)));
   blocks.push(...b2Related([...RELATED], locale));
   return blocks;

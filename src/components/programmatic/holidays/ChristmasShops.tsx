@@ -1,7 +1,11 @@
 import Link from "next/link";
 
+import { Fold } from "@/components/Fold";
+
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { christmasShopsCopy, christmasShopsCopyEn, showChristmasShops, type ChristmasShopsCopy } from "@/lib/programmatic/holidays/christmas-shops";
+import { TOWN_FOLDS } from "@/lib/programmatic/holidays/folds";
+import type { DateLocale } from "@/lib/programmatic/holidays/format";
 import { GUIDES } from "@/lib/programmatic/holidays/links";
 import type { MuniLocale } from "@/lib/programmatic/holidays/paths";
 import type { SnapshotMunicipality } from "@/lib/programmatic/holidays/types";
@@ -15,16 +19,16 @@ import type { SnapshotMunicipality } from "@/lib/programmatic/holidays/types";
  */
 export function ChristmasShops({ m, locale, today = todayInCatalonia() }: { m: SnapshotMunicipality; locale: MuniLocale; today?: string }) {
   if (!showChristmasShops(today)) return null;
-  return <ShopsSection t={christmasShopsCopy(m, locale)} id="botigues-nadal" guideHref={GUIDES.shops[locale]} />;
+  return <ShopsSection t={christmasShopsCopy(m, locale)} id="botigues-nadal" guideHref={GUIDES.shops[locale]} locale={locale} />;
 }
 
 /** The English town pages' version (24 Nov 2026). */
 export function EnglishChristmasShops({ m, today = todayInCatalonia() }: { m: SnapshotMunicipality; today?: string }) {
   if (!showChristmasShops(today)) return null;
-  return <ShopsSection t={christmasShopsCopyEn(m)} id="christmas-shops" guideHref={GUIDES.shops.en} />;
+  return <ShopsSection t={christmasShopsCopyEn(m)} id="christmas-shops" guideHref={GUIDES.shops.en} locale="en" />;
 }
 
-function ShopsSection({ t, id, guideHref }: { t: ChristmasShopsCopy; id: string; guideHref: string }) {
+function ShopsSection({ t, id, guideHref, locale }: { t: ChristmasShopsCopy; id: string; guideHref: string; locale: DateLocale }) {
   return (
     <>
       <h2 id={id}>{t.title}</h2>
@@ -53,12 +57,15 @@ function ShopsSection({ t, id, guideHref }: { t: ChristmasShopsCopy; id: string;
           </tbody>
         </table>
       </div>
-      <p>{t.after}</p>
-      {t.council ? (
-        <p>
-          {t.council.text} <a href={t.council.href} rel="noopener" target="_blank">{t.council.label}</a>
-        </p>
-      ) : null}
+      {/* 3 Dec 2026 (lot 33B): the table is the answer; the exemptions and the council's own wording fold under it. */}
+      <Fold summary={TOWN_FOLDS[locale].christmasMore(Boolean(t.council))}>
+        <p>{t.after}</p>
+        {t.council ? (
+          <p>
+            {t.council.text} <a href={t.council.href} rel="noopener" target="_blank">{t.council.label}</a>
+          </p>
+        ) : null}
+      </Fold>
       <p className="text-sm">
         {t.source} <Link href={guideHref}>{t.guide}</Link>
       </p>
