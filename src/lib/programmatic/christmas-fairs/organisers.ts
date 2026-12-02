@@ -1268,6 +1268,22 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     replaces: "vm32:24032523",
   },
   {
+    // 2 Dec 2026 (worker 28A): the council's Christmas page now carries the 2026-2027 programme ("Nadal 2026-2027",
+    // lights "Divendres 27 de novembre", a Friday in 2026), read with curl that day. Was in UNCONFIRMED_FAIRS (25 Nov: still 2025-2026).
+    id: "org:sant-feliu-de-guixols-fira-de-nadal",
+    ine: "17160",
+    name: "Fira de Nadal",
+    start: "2026-12-05",
+    end: "2026-12-07",
+    place: "La Rambla",
+    url: "https://guixols.cat/nadal",
+    publisher: "Ajuntament de Sant Feliu de Guíxols",
+    readOn: "2026-12-02",
+    quote: "Fira de Nadal 5, 6 i 7 de desembre Parades de venda de productes artesanals i nadalencs a La Rambla. Tallers nadalencs a les carpes de tallers de La Rambla i al Mercat Cobert. L’horari dels 3 dies serà: de 10,30 a 14 h i de 16 a 20 h",
+    replaces: "vm32:24033508",
+    hours: { ca: "de 10.30 a 14 h i de 16 a 20 h", es: "de 10.30 a 14 h y de 16 a 20 h", en: "10:30 to 14:00 and 16:00 to 20:00" },
+  },
+  {
     id: "org:garriguella-mercat-de-nadal",
     ine: "17077",
     name: "6è Mercat de Nadal de Garriguella",
@@ -1682,17 +1698,6 @@ export const UNCONFIRMED_FAIRS: readonly UnconfirmedFair[] = [
       ca: "La pàgina de la fira encara és la del 2025 (6 i 7 de desembre de 2025).",
       es: "La página de la feria aún es la de 2025 (6 y 7 de diciembre de 2025).",
       en: "The fair's page still shows 2025 (6 and 7 December 2025).",
-    },
-  },
-  {
-    fairId: "vm32:24033508",
-    url: "https://guixols.cat/nadal",
-    publisher: "Ajuntament de Sant Feliu de Guíxols",
-    readOn: "2026-11-25",
-    shows: {
-      ca: "La pàgina de Nadal de l'Ajuntament encara és la del 2025-2026.",
-      es: "La página de Navidad del Ayuntamiento aún es la de 2025-2026.",
-      en: "The council's Christmas page still shows 2025-2026.",
     },
   },
   {

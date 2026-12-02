@@ -125,7 +125,8 @@ test("dates are coherent and every source is an official https link", () => {
     assert.ok(OFFICIAL_HOSTS.some((host) => new URL(r.order.url).hostname.endsWith(host)), `${r.slug} source: ${r.order.url}`);
     for (const p of r.provinces ?? []) assert.ok(OFFICIAL_HOSTS.some((host) => new URL(p.order.url).hostname.endsWith(host)), `${r.slug} ${p.name}`);
     assert.ok(r.order.url.startsWith("https://"), r.slug);
-    assert.equal(r.verifiedAt, "2026-11-06");
+    // Andalucía: the seven provincial resolutions re-read 2 Dec 2026 (worker 28A); Jaén still unpublished.
+    assert.equal(r.verifiedAt, r.slug === "andalucia" ? "2026-12-02" : "2026-11-06");
   }
 });
 
