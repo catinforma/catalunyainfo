@@ -22,6 +22,7 @@ import { resolveMunicipality, townRouteExists } from "../src/lib/programmatic/ho
 import { englishTownDataset, municipalityDataset } from "../src/lib/programmatic/holidays/structured.ts";
 import { MARKET_TOWN_SLUGS, marketsTownPath } from "../src/lib/programmatic/weekly-markets/paths.ts";
 import { RC_TOWN_SLUGS, rcTownPath } from "../src/lib/programmatic/recycling-centres/paths.ts";
+import { LT_TOWN_SLUGS, ltTownPath } from "../src/lib/programmatic/local-taxes/paths.ts";
 import { workingDaysPath } from "../src/lib/programmatic/working-days/copy.ts";
 import { townPlaceId } from "../src/lib/seo/jsonld.ts";
 import { isLowDemandPath } from "../src/lib/seo/low-demand.ts";
@@ -55,6 +56,8 @@ function allPages(): Page[] {
   for (const locale of ["ca", "es", "en"] as const) for (const slug of MARKET_TOWN_SLUGS) out.push({ family: "markets", locale, slug, path: marketsTownPath(locale, slug) });
   // 1 Dec 2026: the recycling-centre pilot (50 towns), every language.
   for (const locale of ["ca", "es", "en"] as const) for (const slug of RC_TOWN_SLUGS) out.push({ family: "recycling", locale, slug, path: rcTownPath(locale, slug) });
+  // 2 Dec 2026: the municipal-taxes pilot (IBI and road tax, 50 towns), every language.
+  for (const locale of ["ca", "es", "en"] as const) for (const slug of LT_TOWN_SLUGS) out.push({ family: "taxes", locale, slug, path: ltTownPath(locale, slug) });
   return out;
 }
 const PAGES = allPages();
@@ -70,6 +73,7 @@ function targetExists(path: string, locale: Locale, slug: string): TownFamily | 
   if (path === electionPath(locale, slug)) return resolveElectionPage(locale, locale, slug) ? "elections" : null;
   if (path === marketsTownPath(locale, slug)) return (MARKET_TOWN_SLUGS as readonly string[]).includes(slug) ? "markets" : null;
   if (path === rcTownPath(locale, slug)) return (RC_TOWN_SLUGS as readonly string[]).includes(slug) ? "recycling" : null;
+  if (path === ltTownPath(locale, slug)) return (LT_TOWN_SLUGS as readonly string[]).includes(slug) ? "taxes" : null;
   return null;
 }
 
@@ -136,7 +140,7 @@ test("the holiday page's own sections are reached through it, and the .ics feed 
   assert.equal(ca.title, "Mataró: tot el que hi ha a CatalunyaInfo");
   assert.deepEqual(
     ca.links.flatMap((l) => [l.href, ...(l.more ?? []).map((m) => m.href)]),
-    ["/ca/festius/mataro/", "/ca/festius/mataro/#festius-2027", "/ca/festius/mataro/#avui", "/ca/fires-de-nadal/mataro/", "/ca/mercats-setmanals/mataro/", "/ca/deixalleries/mataro/", "/ca/calculadores/dies-habils/#p=mataro", "/ca/festius/mataro/#afegeix-calendari"],
+    ["/ca/festius/mataro/", "/ca/festius/mataro/#festius-2027", "/ca/festius/mataro/#avui", "/ca/fires-de-nadal/mataro/", "/ca/mercats-setmanals/mataro/", "/ca/deixalleries/mataro/", "/ca/impostos-municipals/mataro/", "/ca/calculadores/dies-habils/#p=mataro", "/ca/festius/mataro/#afegeix-calendari"],
   );
   const en = townHub("barcelona", "en", "elections", TODAY)!;
   assert.ok(en.links.some((l) => l.more?.some((m) => m.href === "/en/holidays/barcelona/#holidays-2027")));

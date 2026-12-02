@@ -14,6 +14,7 @@ import { unlistedCopy } from "@/lib/programmatic/holidays/unlisted-copy";
 import { marketsTownH1 } from "@/lib/programmatic/weekly-markets/copy";
 import { hasMarketsPage, marketsTownPath } from "@/lib/programmatic/weekly-markets/paths";
 import { hasRecyclingPage, rcTownLinkLabel, rcTownPath } from "@/lib/programmatic/recycling-centres/paths";
+import { hasLocalTaxesPage, ltTownLinkLabel, ltTownPath } from "@/lib/programmatic/local-taxes/paths";
 import { workingDaysLinkFor, workingDaysPath } from "@/lib/programmatic/working-days/copy";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
 
@@ -47,7 +48,7 @@ import { isLowDemandPath } from "@/lib/seo/low-demand";
  *    test holds that against the elections family).
  */
 
-export type TownFamily = "holidays" | "fair" | "elections" | "markets" | "recycling";
+export type TownFamily = "holidays" | "fair" | "elections" | "markets" | "recycling" | "taxes";
 
 export interface TownHubLink {
   href: string;
@@ -154,6 +155,12 @@ export function townHub(slug: string, locale: Locale, current: TownFamily, today
   if (current !== "recycling" && hasRecyclingPage(slug)) {
     const path = rcTownPath(locale, slug);
     if (linkable(path)) links.push({ href: path, label: rcTownLinkLabel(name, locale), family: "recycling" });
+  }
+
+  // 2 Dec 2026 (PLA-10K 13.2): IBI and road tax of the 50 largest towns (/ca/impostos-municipals/<town>/), every language.
+  if (current !== "taxes" && hasLocalTaxesPage(slug)) {
+    const path = ltTownPath(locale, slug);
+    if (linkable(path)) links.push({ href: path, label: ltTownLinkLabel(name, locale), family: "taxes" });
   }
 
   if (current !== "elections" && hasElectionPage(slug, locale)) {
