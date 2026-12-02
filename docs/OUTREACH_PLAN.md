@@ -161,3 +161,37 @@ page. Status is the same for every row: **not contacted**.
 - Count `/embed/` requests by Referer origin in the Caddy access log (browsers send the host's origin only; no
   cookie, no analytics in the frame). This shows who embeds a widget even before Google counts the link.
 - Mentions without a link (radio, press) are still worth noting here: AI answers cite pages that mention us.
+
+## 2026-12-02 — First five, ready for the owner (worker 29B; NOTHING SENT)
+
+> **NOTHING SENT. Nobody contacted.** Five messages for the owner to approve one by one and send from their own
+> channel, to the generic contact page shown. Every page and contact URL was fetched on 2 Dec 2026 (all HTTP 200,
+> including our URLs with the UTM). Each message offers a page we already publish; none asks for a link.
+> Chosen for a real, current need seen on their page today. Send soon after approval: #4 is about December.
+
+| # | Recipient (list #) | Why them (seen 2 Dec) | Our page (answers on the first screen) | Contact |
+|---|---|---|---|---|
+| 1 | Ajuntament de Granollers (#1) | Page heading still «Calendari de festes pels anys 2025 i 2026»; 2027 only as a PDF | `/ca/festius/2027/al-teu-web/`: picker + paste code, 917 towns; Granollers 2027 = 7 May and 27 Aug (council-approved, pending DOGC) | https://www.granollers.cat/adreces/administratius/oficina-datencio-ciutadana-oac |
+| 2 | AFA Escola Les Acàcies, Barcelona (#30) | Their 2026-27 calendar says «14 de maig (el 16 de maig serà Segona Pasqua)»; Segona Pasqua 2027 is Monday 17 May (Barcelona local holiday, mayoral decree 4 Jun 2026); the 16th is a Sunday | `/ca/festius/barcelona/`: first lines give the 2027 local days (17 May, 24 Sep) with their source and "Afegeix … al teu calendari" (Google / iPhone / `.ics`, `/ics/ca/barcelona.ics`) | https://afa.escolalesacacies.cat/contacte/ |
+| 3 | Eix Diari, Penedès-Garraf (#28) | Wrote that Vilanova made Carnival Monday a 2027 local holiday | `/ca/festius/comarca/garraf/`: 2026 table per town (Ordre EMT/208/2025) and the 2027 days already approved by Vilanova (8 Feb, 5 Aug), Sitges, Cubelles and Olivella | https://www.eixdiari.cat/contactar.html |
+| 4 | UBCI, Unió de Botiguers Congrés-Indians (#32) | Merchants' association; links page has no opening calendar. Caveat: latest dated news Oct 2025 (may not answer) | `/ca/guies/botigues-obertes-festius-catalunya/`: first screen = December opening days in Barcelona (6, 8, 13, 20, 27) and compulsory closing (25, 26 Dec, 1 and 6 Jan); 2027 general calendar (Ordre EMT/89/2026) further down | https://www.ubci.cat/cat/contactar.html |
+| 5 | Consell Comarcal del Vallès Oriental (#20) | «Festes locals» link redirects to `FestiusLocals_2026_VOr_i_autonomics.pdf`; nothing for 2027 | `/ca/festius/comarca/valles-oriental/`: 2026 local days of the 34 towns with days in the order (Ordre EMT/208/2025), and 22 councils' 2027 days already approved | https://www.vallesoriental.cat/2028-el-consell/atencio-ciutadana |
+
+### Messages (Catalan, ≤90 words each; the owner signs)
+
+**1. Granollers.** «Bon dia. He vist que la pàgina "Calendari de festes" encara porta el títol "pels anys 2025 i 2026". Per si us estalvia l'edició de cada any: hem fet un calendari de festius gratuït que s'enganxa al web amb un codi, sense publicitat ni galetes. Hi surten els festius del 2027 de Granollers (7 de maig i 27 d'agost, aprovats per l'Ajuntament) amb la font, i passa sol a l'ordre del DOGC quan es publiqui. Es tria el municipi aquí: https://www.catalunyainfo.com/ca/festius/2027/al-teu-web/?utm_source=granollers.cat&utm_medium=referral&utm_campaign=outreach-2026-12 Gràcies.»
+
+**2. AFA Les Acàcies.** «Hola. Hem vist el calendari escolar 2026-2027 al vostre web. Un detall, per si us és útil: diu que "el 16 de maig serà Segona Pasqua", però el 2027 la Segona Pasqua, festa local de Barcelona, és el dilluns 17 de maig (el 16 és diumenge). A https://www.catalunyainfo.com/ca/festius/barcelona/?utm_source=afa.escolalesacacies.cat&utm_medium=referral&utm_campaign=outreach-2026-12 hi ha els festius de Barcelona del 2027 amb la font i un botó per afegir-los al calendari del mòbil, que s'actualitza sol. Gràcies per la feina que feu.»
+
+**3. Eix Diari.** «Bon dia. Arran de la vostra notícia sobre el dilluns de Carnaval com a festa local del 2027 a Vilanova: tenim una pàgina del Garraf amb els festius locals del 2026 de cada municipi (ordre del DOGC) i els del 2027 que ja han aprovat Vilanova, Sitges, Cubelles i Olivella, cadascun amb la seva font. Quan surti l'ordre del 2027 (la del 2026 va sortir el 17 de desembre), la pàgina la incorporarà. Per si us serveix de consulta: https://www.catalunyainfo.com/ca/festius/comarca/garraf/?utm_source=eixdiari.cat&utm_medium=referral&utm_campaign=outreach-2026-12»
+
+**4. UBCI.** «Bon dia. Per si és útil als comerços associats: hem recollit en una pàgina els diumenges i festius que les botigues poden obrir a Barcelona, amb la font oficial. Aquest desembre: diumenges 6, 13, 20 i 27 i dimarts 8; tancament obligatori el 25 i el 26. També hi ha el calendari general del 2027 i quines botigues poden obrir qualsevol dia. És gratuïta i sense registre: https://www.catalunyainfo.com/ca/guies/botigues-obertes-festius-catalunya/?utm_source=ubci.cat&utm_medium=referral&utm_campaign=outreach-2026-12 Gràcies, i bones vendes de Nadal.»
+
+**5. Consell Comarcal del Vallès Oriental.** «Bon dia. L'enllaç "Festes locals" del web del Consell porta al PDF del 2026. Per si us és útil mentre no surt l'ordre del 2027: tenim una pàgina del Vallès Oriental amb els festius locals del 2026 de 34 municipis (Ordre EMT/208/2025) i els del 2027 que ja han aprovat 22 ajuntaments, cadascun amb la seva font. Quan el DOGC publiqui l'ordre, la pàgina la incorporarà: https://www.catalunyainfo.com/ca/festius/comarca/valles-oriental/?utm_source=vallesoriental.cat&utm_medium=referral&utm_campaign=outreach-2026-12 Gràcies.»
+
+### Measuring (28 days from each send date)
+
+- **GA4** (property 554310792): sessions with `sessionCampaignName = outreach-2026-12`, split by `sessionSource` (granollers.cat, afa.escolalesacacies.cat, eixdiari.cat, ubci.cat, vallesoriental.cat), plus plain referral sessions from the same domains (a link pasted without the UTM). **Baseline 5 Nov–1 Dec 2026: 0 sessions from all five domains.** GA4 sees about 60 % of real visits (consent): read small numbers as "came / did not come".
+- **Search Console → Links**: new referring domain per site, monthly (UI only).
+- **Widget (#1)**: `/embed/` requests with Referer `granollers.cat` in the Caddy log.
+- Fill the tracker above (approved text and date, sent date, reply, link live). Review 28 days after each send; one follow-up at most, after 14 days, only with the owner's OK.

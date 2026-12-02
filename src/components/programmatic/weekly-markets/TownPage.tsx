@@ -149,7 +149,7 @@ export function TownPage({ town, locale, clock }: { town: MarketTown; locale: Mk
               {v.exceptions.map((ex) => (
                 <li key={ex.id}>
                   {ex.text}
-                  {ex.needsConfirmation ? <> {v.confirmNote}</> : null}
+                  {ex.needsConfirmation ? <> {ex.confirmNote ?? v.confirmNote}</> : null}
                 </li>
               ))}
             </ul>

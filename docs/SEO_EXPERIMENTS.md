@@ -17399,3 +17399,25 @@ All pages BLOCAT for their snippet (`seo_window.py --git`, 2 Dec): Letras until 
 **Tests.** New `tests/december-bridge-28a-2dec.test.ts` (7, incl. DATE GUARD 9 Dec for the fairs hub section). Pin updated: school-calendar-spain (Andalucía verifiedAt). Green: every test file importing the touched modules (92 files) + tsc.
 
 **Review.** 2026-12-09: remove the fairs hub section and the "open this long weekend" wording (guard), check the Spain window closed. 2026-12-29: CTR/position of the three pages against this baseline (confounder: the bridge peak itself).
+## 2026-12-02 — Vic weekly market: Mercat Medieval days moved to carrer de Jacint Verdaguer (council notice); decree 9099/2025 still unreadable (worker 29B, ci-fonts; body only; group `mercats-setmanals`) (review 2026-12-09 and 2026-12-30)
+
+**Decree 9099/2025 (the 8 and 26 Dec calendar) could NOT be read.** `seuelectronica.vic.cat/siac/Tablon_ver_doc.aspx?id=6234` answers 404 on 2 Dec 2026 with a browser user agent, cookies and the e-office as referer (also `/siac/` itself: the e-office now runs on esPublico Gestiona). Gestiona's `/board` lists current notices only; its search finds nothing for "9099", "mercat setmanal", "festius", "calendari" or "decret". Decree 9099 is not among the 420 decrees of 2025 published at vic.cat/ajuntament/accio-de-govern/decrets-dalcaldia/2025 (all pages read). No Wayback copy. So the 26 Dec move (to Thu 24 Dec) still rests on Vic Turisme only and keeps its "pendent de confirmar" note; the owner can open the id=6234 link from a browser.
+
+**New official fact found instead.** Council news of 27 Nov 2026, "Vic activa un dispositiu especial de mobilitat pel Mercat Medieval" (vic.cat, read 2 Dec): «Carrer Jacint Verdaguer: dissabte 7 de desembre i dimarts 8 de desembre, de 5 del matí a 6 de la tarda, tram tallat entre plaça de l’Estació i la rambla Hospital per ubicar-hi les parades del mercat setmanal, que es desplacen excepcionalment al carrer de Jacint Verdaguer.» (Mercat Medieval «del 5 al 8 de desembre de 2026»; Sunday 6 Dec market on Passeig de la Generalitat as usual.) 7 Dec 2026 is a Monday: the text carries a date error.
+
+**What changed** (`/ca/mercats-setmanals/vic/`, `/es/mercados-semanales/vic/`, `/en/weekly-markets/vic/`; title, description and H1 untouched; the lead is the computed next-session line):
+1. Tue 8 Dec: still held (Vic Turisme «mercat normal»), now at carrer de Jacint Verdaguer (between Plaça de l'Estació and Rambla Hospital), confirmed by the council notice: its "pendent de confirmar" notice is gone; answer line, table and exception say the place, "Canvi de lloc només aquest dia (avís de l'Ajuntament)".
+2. Sat 5 Dec: shown at carrer de Jacint Verdaguer **flagged as pending** ("Canvi de lloc pendent de confirmar amb l'Ajuntament"), with the notice's «dissabte 7 de desembre» quoted and a request to confirm with mercats@vic.cat.
+3. Mercat Medieval FAQ and block: no longer say the weekly market "follows its usual calendar"; the FAQ lists the two days and places.
+4. Model: `MarketException.place` (held elsewhere that day) and `confirmNote` (own reason to confirm); `Session.place/placeConfirmed`. Vic sources re-read 2 Dec (`scripts/check-weekly-markets.ts`: all Vic quotes ok), `checked` 2 Dec.
+5. 25 Dec: a new test holds that no Vic view (lead, exceptions, FAQ, table) ever names 25 Dec as a market day, ca/es/en, from 2 to 25 Dec.
+
+**Baseline (GSC 5 Nov-2 Dec, `mercats-setmanals/vic`):** 0 clicks, ~13 impressions/day at the end; "mercat de vic dissabte horari" 4 impr pos 9.5, "vic mercat setmanal" 4 / 12.0.
+
+**Tests.** `tests/weekly-markets.test.ts` 15/15 (2 new), town-hub, markets-context-links, llms-and-metadata, analytics-events-selectors green; `tsc` clean; `seo:body-dates` run.
+
+**Publish.** Group `mercats-setmanals`; IndexNow `/ca/mercats-setmanals/ /es/mercados-semanales/ /en/weekly-markets/`. Must be live before Sat 5 Dec to matter.
+
+**Review.** 2026-12-09: both Medieval exceptions lapse by themselves; check the council did not publish a correction for the Saturday. Before 24 Dec: retry decree 9099/2025 (or the owner's browser copy) to confirm or drop the 24 Dec move. 2026-12-30: impressions/CTR vs this baseline.
+
+**Outcome:** _pending_
