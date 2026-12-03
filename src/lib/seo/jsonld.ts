@@ -490,6 +490,8 @@ export interface TownEventInput {
   description?: string;
   /** The organiser, as its own page (or the official calendar) names it, and its page when there is one. */
   organizer?: { name: string; url?: string | null };
+  /** True only when an official source says entry is free (3 Dec 2026, Christmas fairs). */
+  isAccessibleForFree?: boolean;
 }
 
 /**
@@ -524,6 +526,7 @@ export function townEventSchema(input: TownEventInput): Json {
     ...(input.image && input.image.length > 0 ? { image: input.image } : {}),
     ...(input.description ? { description: input.description } : {}),
     ...(input.organizer ? { organizer: { "@type": "Organization", name: input.organizer.name, ...(input.organizer.url ? { url: input.organizer.url } : {}) } } : {}),
+    ...(input.isAccessibleForFree ? { isAccessibleForFree: true } : {}),
   };
 }
 

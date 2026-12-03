@@ -47,7 +47,7 @@ export interface FactsContext {
 }
 
 export interface FactRow {
-  key: "dates" | "hours" | "place" | "getThere" | "entry";
+  key: "dates" | "hours" | "place" | "stalls" | "getThere" | "entry";
   label: string;
   value: string;
   /** True when the organiser's own directions follow in the "how to get there" section. */
@@ -64,7 +64,7 @@ const COPY = {
   ca: {
     heading: "Dades clau",
     caption: (name: string) => `Dades clau: ${name}`,
-    labels: { dates: "Dates", hours: "Horari", place: "Lloc", getThere: "Com arribar-hi", entry: "Entrades i preus" },
+    labels: { dates: "Dates", hours: "Horari", place: "Lloc", stalls: "Parades", getThere: "Com arribar-hi", entry: "Entrades i preus" },
     train: (items: string) => `En tren: ${items}.`,
     directions: "Indicacions de l'organitzador: vegeu «Com arribar-hi» més avall.",
     unconfirmed: "dates del calendari oficial; l'organitzador encara no ha confirmat l'edició 2026",
@@ -83,7 +83,7 @@ const COPY = {
   es: {
     heading: "Datos clave",
     caption: (name: string) => `Datos clave: ${name}`,
-    labels: { dates: "Fechas", hours: "Horario", place: "Lugar", getThere: "Cómo llegar", entry: "Entradas y precios" },
+    labels: { dates: "Fechas", hours: "Horario", place: "Lugar", stalls: "Puestos", getThere: "Cómo llegar", entry: "Entradas y precios" },
     train: (items: string) => `En tren: ${items}.`,
     directions: "Indicaciones del organizador: véase «Cómo llegar» más abajo.",
     unconfirmed: "fechas del calendario oficial; el organizador aún no ha confirmado la edición 2026",
@@ -102,7 +102,7 @@ const COPY = {
   en: {
     heading: "Key facts",
     caption: (name: string) => `Key facts: ${name}`,
-    labels: { dates: "Dates", hours: "Hours", place: "Place", getThere: "Getting there", entry: "Tickets and prices" },
+    labels: { dates: "Dates", hours: "Hours", place: "Place", stalls: "Stalls", getThere: "Getting there", entry: "Tickets and prices" },
     train: (items: string) => `By train: ${items}.`,
     directions: "The organiser's directions: see \"Getting there\" below.",
     unconfirmed: "dates from the official calendar; the organiser has not confirmed the 2026 edition yet",
@@ -202,6 +202,8 @@ export function fairRows(fair: Fair, ctx: FactsContext, locale: FairsLocale): Fa
   const hours = hoursOf(fair, locale);
   if (hours) rows.push({ key: "hours", label: c.labels.hours, value: capitalize(hours) });
   if (fair.place) rows.push({ key: "place", label: c.labels.place, value: fair.place });
+  // 3 Dec 2026 (lot 35A): the stall count the organiser's pages give.
+  if (fair.details?.stalls) rows.push({ key: "stalls", label: c.labels.stalls, value: capitalize(plain(fair.details.stalls[locale])) });
   const own = accessPlain(fair, locale);
   const rail = railText(ctx.lines, locale, own);
   const directions = own.length > 0;

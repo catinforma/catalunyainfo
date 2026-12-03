@@ -438,6 +438,10 @@ export interface Labels {
   tickets: string;
   officialLinks: string;
   detailsFrom: (publisher: string, date: string) => string;
+  /** The day-by-day table (`FairDetails.days`, 3 Dec 2026). */
+  dayByDay: string;
+  dayCols: { day: string; hours: string; what: string };
+  dayCaption: (fair: string) => string;
   /** The hub's link to a town page's programme and directions. */
   programmeLink: string;
 }
@@ -484,6 +488,9 @@ export function labels(locale: FairsLocale): Labels {
       officialLinks: "Programa, plànol i horaris oficials",
       programmeLink: "programa i com arribar-hi",
       detailsFrom: (publisher, date) => `Programa i informació pràctica dels webs oficials de la fira (${publisher}), llegits ${caEl(date)}.`,
+      dayByDay: "Dia a dia",
+      dayCols: { day: "Dia", hours: "Horari", what: "Què hi ha" },
+      dayCaption: (fair) => `${fair}: horari i activitats de cada dia, segons el programa oficial`,
     };
   }
   if (locale === "es") {
@@ -527,6 +534,9 @@ export function labels(locale: FairsLocale): Labels {
       officialLinks: "Programa, plano y horarios oficiales",
       programmeLink: "programa y cómo llegar",
       detailsFrom: (publisher, date) => `Programa e información práctica de las webs oficiales de la feria (${publisher}), leídas el ${date}.`,
+      dayByDay: "Día a día",
+      dayCols: { day: "Día", hours: "Horario", what: "Qué hay" },
+      dayCaption: (fair) => `${fair}: horario y actividades de cada día, según el programa oficial`,
     };
   }
   return {
@@ -569,6 +579,9 @@ export function labels(locale: FairsLocale): Labels {
     officialLinks: "Official programme, map and timetables",
     programmeLink: "programme and getting there",
     detailsFrom: (publisher, date) => `Programme and practical information from the fair's official websites (${publisher}), read on ${date}.`,
+    dayByDay: "Day by day",
+    dayCols: { day: "Day", hours: "Hours", what: "What's on" },
+    dayCaption: (fair) => `${fair}: opening hours and activities each day, from the official programme`,
   };
 }
 

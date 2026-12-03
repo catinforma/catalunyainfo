@@ -5,7 +5,7 @@ import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 import { renderInline } from "@/lib/content/inline";
 import { attribution, fairShortName, guidance, guidanceShort, labels, townName } from "@/lib/programmatic/christmas-fairs/copy";
 import { comarcaOf, hasEnglish, SNAPSHOT, townByIne } from "@/lib/programmatic/christmas-fairs/data";
-import { capitalize, fullDate, rangeText, shortRange } from "@/lib/programmatic/christmas-fairs/format";
+import { capitalize, fullDate, rangeText, shortDay, shortRange, weekday } from "@/lib/programmatic/christmas-fairs/format";
 import { agendaActivityUrl, fairsHubPath, townPath, type FairsLocale } from "@/lib/programmatic/christmas-fairs/paths";
 import type { DatedFair } from "@/lib/programmatic/christmas-fairs/today";
 import type { Fair, PendingMarket } from "@/lib/programmatic/christmas-fairs/types";
@@ -151,6 +151,55 @@ export function FairProgramme({ fair, locale, heading }: { fair: Fair; locale: F
         ))}
       </ul>
       <p className="ci-agenda-meta">{t.detailsFrom(d.organizer?.name ?? fair.checked?.publisher ?? fair.organiser ?? "", fullDate(d.readOn, locale))}</p>
+    </section>
+  );
+}
+
+/**
+ * Day by day (3 Dec 2026, lot 35A): one row per day the organiser's pages give
+ * (`FairDetails.days`), with that day's hours and main items, right after the
+ * key facts: the answer to "what is on on Saturday" before the long programme.
+ * The hub's responsive table (`ci-table`, rows stack on phones with each
+ * cell's label). Static: nothing here reads the clock.
+ */
+export function FairDays({ fairs, locale }: { fairs: readonly Fair[]; locale: FairsLocale }) {
+  const withDays = fairs.filter((f) => (f.details?.days?.length ?? 0) > 0);
+  if (withDays.length === 0) return null;
+  const t = labels(locale);
+  return (
+    <section aria-labelledby="ci-xmas-days">
+      <h2 id="ci-xmas-days">{t.dayByDay}</h2>
+      {withDays.map((f) => (
+        <div key={f.id} className="ci-table-wrap mt-4">
+          <table className="ci-table" role="table">
+            <caption>{t.dayCaption(fairShortName(f, locale))}</caption>
+            <thead>
+              <tr role="row">
+                {([t.dayCols.day, t.dayCols.hours, t.dayCols.what] as const).map((h) => (
+                  <th key={h} scope="col" role="columnheader">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {f.details!.days!.map((d) => (
+                <tr key={d.date} role="row">
+                  <th scope="row" role="rowheader" className="font-normal whitespace-nowrap" data-label={t.dayCols.day}>
+                    <time dateTime={d.date}>{`${capitalize(weekday(d.date, locale))} ${shortDay(d.date, locale)}`}</time>
+                  </th>
+                  <td role="cell" data-label={t.dayCols.hours}>
+                    {d.hours[locale]}
+                  </td>
+                  <td role="cell" data-label={t.dayCols.what}>
+                    {d.what[locale]}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
     </section>
   );
 }
