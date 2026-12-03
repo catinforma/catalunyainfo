@@ -66,7 +66,10 @@ import { CITY_NOTE, SOURCE_PROSE, placeName } from "@/lib/programmatic/spain-202
 import { cityGridDays } from "@/lib/programmatic/spain-2027/year-grid";
 import { cityGridCopy } from "@/lib/programmatic/spain-2027/year-grid-copy";
 
+import { cityWorkingDays, provinceCities } from "@/lib/programmatic/spain-2027/city-today";
+
 import { CityGlance } from "./CityGlance";
+import { CityToday, ProvinceCitiesLine } from "./CityToday";
 import { KeptDayLink } from "./days";
 import { Header, SourceList, communityCrumbsIntl } from "./pages-intl";
 import { YEAR_GRID_ID, YearGrid } from "./YearGrid";
@@ -159,6 +162,10 @@ export function CityPageIntl({ c, locale }: { c: City; locale: Edition }) {
   const answer = cityAnswerIntl(c, locale);
   const layers = cityLayerLinesIntl(c, locale);
   const grid = cityGridCopy(c, locale);
+  // Lot 37C (3 Dec 2026): the live box, the year's working days and the province line (city-today.ts). The
+  // Catalan and English pages are not in the top-3 portfolio: nothing is held back here.
+  const workingDays = cityWorkingDays(c);
+  const provinceLine = provinceCities(c, isKept);
 
   return (
     <article>
@@ -233,6 +240,9 @@ export function CityPageIntl({ c, locale }: { c: City; locale: Edition }) {
                   : `${Name}'s 2 local holidays for ${YEAR} are still missing; they will be added once they are published.`}
             </p>
           ) : null}
+          {/* Lot 37C: other cities of the province with their days, then "is today a holiday here, and the next one". */}
+          <ProvinceCitiesLine c={c} cities={provinceLine} locale={locale} />
+          <CityToday c={c} locale={locale} />
           <LeavePlaceLink locale={locale} placeId={`${c.community.slug}/${c.slug}`} place={name} />
           {/* The working-days calculator, with this place picked. */}
           <WorkingDaysPlaceLink locale={locale} placeId={`${c.community.slug}/${c.slug}`} place={name} />
@@ -267,6 +277,14 @@ export function CityPageIntl({ c, locale }: { c: City; locale: Edition }) {
                     common.length === 1 ? tr(locale, "local pendent", "local still to come") : tr(locale, "locals pendents", "local still to come")
                   }`}
             </dd>
+            {workingDays !== null ? (
+              <>
+                <dt>{tr(locale, `Dies feiners ${YEAR}`, `Working days ${YEAR}`)}</dt>
+                <dd>
+                  {workingDays} <small>{tr(locale, "(de dilluns a divendres, sense festius)", "(Monday to Friday, holidays excluded)")}</small>
+                </dd>
+              </>
+            ) : null}
             <dt>{tr(locale, "Comunitat", "Community")}</dt>
             <dd>
               <Link href={editionCommunityPath(locale, c.region)}>{r.short}</Link>

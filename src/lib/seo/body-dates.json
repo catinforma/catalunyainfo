@@ -113,8 +113,8 @@
    "files": 13
   },
   "holidays": {
-   "date": "2026-12-02T23:47:10.000Z",
-   "fingerprint": "v1:757c392ba74c7451ba7c7076b108bc57",
+   "date": "2026-12-03T14:20:53.141Z",
+   "fingerprint": "v1:82c6853bc5c392fd375eecacbb45c916",
    "files": 59
   },
   "holidays-report": {
@@ -283,9 +283,9 @@
    "files": 12
   },
   "spain-2027": {
-   "date": "2026-12-03T11:35:46.349Z",
-   "fingerprint": "v1:20be485c73cf73fa5b75746d1d673fb4",
-   "files": 40
+   "date": "2026-12-03T14:20:53.141Z",
+   "fingerprint": "v1:ba7cd37d9bddde8b3db32051cc068ad1",
+   "files": 42
   },
   "spain-2027-days": {
    "date": "2026-12-03T11:35:46.349Z",
@@ -293,9 +293,9 @@
    "files": 28
   },
   "spain-2027-editions": {
-   "date": "2026-12-03T11:35:46.349Z",
-   "fingerprint": "v1:9cc1d5f369f93afa9a26ad91c2923189",
-   "files": 47
+   "date": "2026-12-03T14:20:53.141Z",
+   "fingerprint": "v1:13a2672217d2e6c6a96f9a8595e70638",
+   "files": 49
   },
   "today": {
    "date": "2026-12-02T09:26:51.802Z",
