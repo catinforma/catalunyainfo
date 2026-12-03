@@ -99,7 +99,8 @@ test("templates: the eve of 1 May and 11 September 2027 elide in Catalan, Spanis
 
 test("no Catalan \"fins al/des del\" + date, and no \"del/al/pel\" + a Catalan date call, outside caDel/caAl", () => {
   const ROOT = join(import.meta.dirname, "..", "src");
-  const DATE_CALL = "(?:dayMonth|dayMonthYear|bareDay|dateYear|dayDate|dmy|dm|day|d|D|shortDate|longDate|weekdayDay|dueCell|freeDay)\\(";
+  const DATE_CALL = "(?:dayMonth|dayMonthYear|bareDay|dateYear|dayDate|dmy|dm|day|d|D|shortDate|longDate|dueCell|freeDay)\\(";
+  // weekdayDay is not listed (3 Dec 2026): it always starts with the weekday name ("dimecres 2"), so "des del dimecres 2" is correct Catalan.
   // "fins al" and "des del" are only Catalan; "del"/"al"/"pel" are Spanish too, so only with an explicit "ca" argument.
   const ALWAYS = new RegExp(`(?:^|[^\\w'])(?:[Ff]ins al|[Dd]es del) \\$\\{${DATE_CALL}`);
   const WITH_CA = new RegExp(`(?:^|[^\\w'])(?:[Dd]el|al|pel) \\$\\{${DATE_CALL}[^()]*"ca"\\)`);
