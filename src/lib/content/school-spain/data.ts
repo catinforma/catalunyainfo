@@ -126,7 +126,7 @@ export const REGION_DATA: readonly RegionData[] = [
           bulletin: ANDALUCIA_PORTAL,
           number: null,
           date: "2026-05-21",
-          url: "https://www.juntadeandalucia.es/educacion/portales/documents/1197067/4486666/Resoluci%C3%B3n%20Calendario%20Escolar%202026_2027(F).pdf/92aee8f6-6e23-e2c8-0f0e-a118ecf2e271",
+          url: "https://www.juntadeandalucia.es/educacion/portales/documents/1197067/4486666/Resoluci%C3%B3n%20Calendario%20Escolar%202026_2027%28F%29.pdf/92aee8f6-6e23-e2c8-0f0e-a118ecf2e271",
         },
         levels: [{ levels: "Infantil (2.º ciclo), Primaria y Educación Especial", start: "2026-09-10", end: "2027-06-22" }],
         christmas: { from: "2026-12-23", to: "2027-01-07", note: "vacaciones del 23 de diciembre al 6 de enero y el 7 de enero no lectivo provincial" },
@@ -211,7 +211,7 @@ export const REGION_DATA: readonly RegionData[] = [
           bulletin: ANDALUCIA_PORTAL,
           number: null,
           date: "2026-05-28",
-          url: "https://www.juntadeandalucia.es/educacion/portales/documents/1176698/3340178/RESOL%20CALEND%2026_27(F).pdf/8c2fd440-3e04-a1c5-d497-2170af36e265?version=1.0",
+          url: "https://www.juntadeandalucia.es/educacion/portales/documents/1176698/3340178/RESOL%20CALEND%2026_27%28F%29.pdf/8c2fd440-3e04-a1c5-d497-2170af36e265?version=1.0",
         },
         levels: [{ levels: "Infantil (2.º ciclo), Primaria y Educación Especial", start: "2026-09-10", end: "2027-06-23" }],
         christmas: { from: "2026-12-24", to: "2027-01-08", note: "vacaciones del 24 de diciembre al 7 de enero y el 8 de enero no lectivo provincial" },
@@ -575,7 +575,11 @@ export const REGION_DATA: readonly RegionData[] = [
       bulletin: "web del Ministerio de Educación",
       number: null,
       date: null,
-      url: "https://www.educacionfpydeportes.gob.es/dam/jcr:a9cf685a-32f4-480f-8878-c06cae54fc37/26-158-01-calendario-escolar-26-27-v1-01.pdf",
+      // 3 Dec 2026: the 6 Nov file (".../26-158-01-calendario-escolar-26-27-v1-01.pdf") answers 404; the Dirección
+      // Provincial's page now links this version (PDF made 27 Nov 2026). Read the same day: every coloured day of the
+      // legend (start 8 and 10 Sep, holidays 2 Sep, 12 Oct, 8 Dec, 9 Mar, 17 May, free days 2-3 Nov, 7 Dec, 8 Jan,
+      // 12 Feb, 29 Mar-2 Apr, 18 May, Christmas 23 Dec-7 Jan, Easter 22-26 Mar, end 23 Jun) is the one transcribed here.
+      url: "https://www.educacionfpydeportes.gob.es/dam/jcr:a9cf685a-32f4-480f-8878-c06cae54fc37/26-070-01-calendario-escolar-26-27-v1-2.pdf",
       departmentUrl: "https://www.educacionfpydeportes.gob.es/contenidos/ba/ceuta-melilla/ceuta/portada.html",
     },
     levels: [

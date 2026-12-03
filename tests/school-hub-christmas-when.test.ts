@@ -48,14 +48,16 @@ test("hub compact table is pinned to the records: every community, province alte
   for (const locale of LOCALES) {
     const hub = buildHubBody(locale) as Box[];
     const table = hub.find((b) => b.type === "table")!;
-    assert.equal(table.headers!.length, 3);
+    // 3 Dec 2026 (lot 36B): one Christmas table, with the first day without class and the source's read date.
+    assert.equal(table.headers!.length, 5);
     assert.equal(table.rows!.length, hubRegions(locale).length + pendingRegions(locale).length);
     for (const r of hubRegions(locale)) {
       const row = table.rows!.find((x) => x[0]!.startsWith(`[${r.short}](`));
       assert.ok(row, `${locale} ${r.slug}: row`);
       const all = breakDaysAll(r, "christmas");
       assert.ok(row[1]!.startsWith(alternatives(all.map((x) => x.days.last), locale)), `${locale} ${r.slug}: last day`);
-      assert.ok(row[2]!.startsWith(alternatives(all.map((x) => x.days.back), locale)), `${locale} ${r.slug}: back`);
+      assert.ok(row[2]!.startsWith(alternatives(all.map((x) => x.days.first), locale)), `${locale} ${r.slug}: first day off`);
+      assert.ok(row[3]!.startsWith(alternatives(all.map((x) => x.days.back), locale)), `${locale} ${r.slug}: back`);
     }
     // Rows run from the earliest last day to the latest.
     const key = (row: string[]) => {
@@ -70,6 +72,7 @@ test("hub compact table is pinned to the records: every community, province alte
   const andalucia = es.rows!.find((r) => r[0]!.includes("calendario-escolar-andalucia"))!;
   assert.match(andalucia[1]!, /\(según la provincia\)$/);
   assert.match(andalucia[2]!, /\(según la provincia\)$/);
+  assert.match(andalucia[3]!, /\(según la provincia\)$/);
   assert.ok(es.rows!.every((r) => r.every((c) => c.length > 0)));
 });
 
@@ -85,6 +88,6 @@ test("hub: exactly one visible FAQ block, so one FAQPage whose questions are the
 });
 
 test("every community page's Spain-wide line links the hub with the query words", () => {
-  const link = "[vacaciones de Navidad 2026 en toda España](/es/guias/calendario-escolar-espana/)";
+  const link = "[vacaciones de Navidad 2026 en toda España](/es/guias/calendario-escolar-espana/#vacaciones-navidad)";
   for (const r of SPAIN_REGIONS) assert.ok(JSON.stringify(buildRegionBody(r)).includes(link), r.slug);
 });

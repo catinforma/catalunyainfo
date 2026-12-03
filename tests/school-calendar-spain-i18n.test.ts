@@ -131,7 +131,8 @@ test("each edition validates, keeps the Spanish one's external links and links o
       assert.ok(internal.length > 0, path);
       for (const href of internal) {
         assert.ok(href.startsWith(`/${locale}/`), `${locale} ${path}: ${href} crosses languages`);
-        assert.ok(family.has(href), `${locale} ${path}: ${href} is not a page of this family`);
+        // 3 Dec 2026 (lot 36B): the community pages link the hub's Christmas section (#vacances-nadal, #christmas-holidays).
+        assert.ok(family.has(href.split("#")[0]!), `${locale} ${path}: ${href} is not a page of this family`);
       }
       const esBlocks = [...es.values()][i]!;
       // Sorted: the hub lists the communities alphabetically in each language.
@@ -163,7 +164,10 @@ test("each edition is written in its own language", () => {
       assert.doesNotMatch(text, foreign[locale], `${locale} ${r.slug}`);
       for (const s of [regionTitle(l), regionSeoTitle(l), regionExcerpt(l)]) assert.doesNotMatch(s, foreign[locale], `${locale} ${r.slug}: ${s}`);
     }
-    const hubText = SPAIN_REGIONS.reduce((acc, r) => strip(r, acc), json(buildHubBody(locale))).replace(/\]\([^)]+\)/g, "]");
+    // The hub's Christmas quotes (christmas-quotes.ts) are the official texts word for word, «in their own language».
+    const hubText = SPAIN_REGIONS.reduce((acc, r) => strip(r, acc), json(buildHubBody(locale)))
+      .replace(/\]\([^)]+\)/g, "]")
+      .replace(/«[^»]*»/g, "«»");
     assert.doesNotMatch(hubText, foreign[locale], `${locale} hub`);
     for (const s of [hubTitle(locale), hubSeoTitle(locale), hubExcerpt(locale)]) assert.doesNotMatch(s, foreign[locale], s);
   }

@@ -31,6 +31,7 @@ import {
   theOrder,
   weekdayDay,
 } from "./logic";
+import { CHRISTMAS_QUOTES, christmasReadAt } from "./christmas-quotes";
 import { CATALONIA, HUB_PATH, HUB_PATHS, SPAIN_REGIONS, hubRegions, pendingRegions, regionPath } from "./regions";
 import type { LevelDates, Period, RegionCalendar, SchoolOrder } from "./types";
 
@@ -116,6 +117,18 @@ function scopeWords(locale: Locale): string {
 }
 
 /**
+ * 3 Dec 2026 (lot 36B): the id of the hub's Christmas section, so every
+ * community page, Catalonia's guide and any other page can send the reader
+ * straight to the table ("cuando dan las vacaciones de navidad 2026").
+ */
+export const CHRISTMAS_ANCHOR: Record<Locale, string> = { es: "vacaciones-navidad", ca: "vacances-nadal", en: "christmas-holidays" };
+
+/** "/es/guias/calendario-escolar-espana/#vacaciones-navidad". */
+export function christmasTableHref(locale: Locale): string {
+  return `${href(HUB_PATHS[locale], locale)}#${CHRISTMAS_ANCHOR[locale]}`;
+}
+
+/**
  * Spain at Christmas in one sentence, for Catalonia's own guide: the days the
  * last class falls on across the country and the window of return, with the
  * link to the table. Computed from the same records as the hub.
@@ -129,9 +142,9 @@ export function spainChristmasLine(locale: Locale): string {
   const year = regions[0]!.christmas.from.slice(0, 4);
   return t(
     locale,
-    `En toda España, el último día de clase antes de Navidad es el ${lasts}, según la comunidad, y se vuelve ${window}: las fechas de ${scopeWords(locale)}, con la orden de cada una, están en la tabla de [vacaciones de Navidad ${year} en toda España](${href(HUB_PATH)}).`,
-    `A tot Espanya, l'últim dia de classe abans de Nadal és ${caEl(lasts)}, segons la comunitat, i es torna ${window}: les dates de ${scopeWords(locale)}, amb el text oficial de cadascuna, són a la taula de [vacances de Nadal ${year} a tot Espanya](${href(HUB_PATHS.ca, "ca")}).`,
-    `Across Spain, the last day of class before Christmas is ${lasts}, depending on the region, and school resumes ${window}: the dates for ${scopeWords(locale)}, each with its official text, are in the table of [Christmas ${year} school holidays across Spain](${href(HUB_PATHS.en, "en")}).`,
+    `En toda España, el último día de clase antes de Navidad es el ${lasts}, según la comunidad, y se vuelve ${window}: las fechas de ${scopeWords(locale)}, con la orden de cada una, están en la tabla de [vacaciones de Navidad ${year} en toda España](${christmasTableHref("es")}).`,
+    `A tot Espanya, l'últim dia de classe abans de Nadal és ${caEl(lasts)}, segons la comunitat, i es torna ${window}: les dates de ${scopeWords(locale)}, amb el text oficial de cadascuna, són a la taula de [vacances de Nadal ${year} a tot Espanya](${christmasTableHref("ca")}).`,
+    `Across Spain, the last day of class before Christmas is ${lasts}, depending on the region, and school resumes ${window}: the dates for ${scopeWords(locale)}, each with its official text, are in the table of [Christmas ${year} school holidays across Spain](${christmasTableHref("en")}).`,
   );
 }
 
@@ -1224,6 +1237,48 @@ export function christmasWhenSentence(regions: RegionCalendar[]): string {
 /** The id of a community's row in the Christmas table (`#ccaa-andalucia`); the analytics listener reads the same prefix. */
 export const CCAA_ROW_PREFIX = "ccaa-";
 
+/** "3/12/2026" (es, ca) / "3 Dec 2026" (en): the day a source was read, short enough for a table cell. */
+function readDay(iso: string, L: Locale): string {
+  const [y, m, d] = iso.split("-").map(Number) as [number, number, number];
+  if (L !== "en") return `${d}/${m}/${y}`;
+  return `${d} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]} ${y}`;
+}
+
+/** "3 de diciembre de 2026" / "3 de desembre de 2026" / "3 December 2026". */
+function readDayLong(iso: string, L: Locale): string {
+  return `${dayMonth(iso, L)}${L === "en" ? " " : " de "}${iso.slice(0, 4)}`;
+}
+
+/** The Christmas table's source cell: the official text (or the provincial resolutions) and the day its words were read. */
+function christmasSourceCell(r: RegionCalendar, L: Locale): string {
+  const readAt = christmasReadAt(r.slug);
+  const provincial = new Set(breakDaysAll(r, "christmas").map((x) => `${x.days.last}${x.days.first}${x.days.back}`)).size > 1;
+  const read = provincial ? t(L, "leídas el", "llegides el", "read") : t(L, "leída el", "llegida el", "read");
+  return `${sourceCell(r, "christmas")}${readAt ? ` · ${read} ${readDay(readAt, L)}` : ""}`;
+}
+
+/**
+ * 3 Dec 2026 (lot 36B): under the table, folded, the sentence of each official
+ * text that sets the Christmas days, word for word (christmas-quotes.ts), with
+ * the document and the day it was read. Same order as the table.
+ */
+function christmasQuoteItems(rows: RegionCalendar[], L: Locale): string[] {
+  const items: string[] = [];
+  for (const r of rows) {
+    for (const q of CHRISTMAS_QUOTES[r.slug] ?? []) {
+      const name = q.where ? `${r.short}, ${q.where}` : r.short;
+      const label = q.url === r.order.url ? orderWhere(r.order, L) : q.where ? t(L, "resolución provincial", "resolució provincial", "provincial resolution") : t(L, "texto oficial", "text oficial", "official text");
+      const read = t(L, `leído el ${readDayLong(q.readAt, L)}`, `llegit el ${readDayLong(q.readAt, L)}`, `read ${readDayLong(q.readAt, L)}`);
+      const words = q.fragments.map((f) => `«${f}»`).join(" … ");
+      items.push(`**${name}** ([${label}](${q.url}), ${read}): ${words}${q.note ? ` (${q.note[L]})` : ""}`);
+    }
+    if (r.pendingProvinces?.length) {
+      items.push(`**${r.short}, ${joinList(r.pendingProvinces, L)}**: ${t(L, "resolución 2026-2027 no publicada todavía; por confirmar.", "resolució 2026-2027 encara no publicada; per confirmar.", "2026-2027 resolution not published yet; to be confirmed.")}`);
+    }
+  }
+  return items;
+}
+
 function christmasQuickBlocks(regions: RegionCalendar[], L: Locale): Block[] {
   const lastDay = (r: RegionCalendar) => breakDaysAll(r, "christmas").map((x) => x.days.last).sort()[0]!;
   const rows = [...regions].sort((a, b) => lastDay(a).localeCompare(lastDay(b)) || a.short.localeCompare(b.short, L));
@@ -1247,21 +1302,40 @@ function christmasQuickBlocks(regions: RegionCalendar[], L: Locale): Block[] {
       type: "heading",
       level: 2,
       text: t(L, `¿Cuándo dan las vacaciones de Navidad ${year} en España?`, `Quan són les vacances de Nadal ${year} a les escoles d'Espanya?`, `When do the ${year} Christmas school holidays start in Spain?`),
+      id: CHRISTMAS_ANCHOR[L],
     },
     { type: "paragraph", text: christmasWhenSentence(regions) },
     {
       type: "table",
-      caption: t(L, `Vacaciones de Navidad ${course} por comunidad`, `Vacances de Nadal ${course} per comunitat`, `Christmas ${course} school holidays by region`),
-      headers: t(L, ["Comunidad", "Último día de clase", "Vuelta a clase"], ["Comunitat", "Últim dia de classe", "Tornada a classe"], ["Region", "Last day of class", "Back to school"]),
+      caption: t(
+        L,
+        `Vacaciones de Navidad ${course} por comunidad autónoma`,
+        `Vacances de Nadal ${course} per comunitat autònoma`,
+        `Christmas ${course} school holidays by autonomous community`,
+      ),
+      // 3 Dec 2026 (lot 36B): one Christmas table, at the top, with the first day without class and the source
+      // read date; the full table that repeated it further down is gone.
+      headers: t(
+        L,
+        ["Comunidad", "Último día de clase", "Primer día sin clase", "Vuelta a clase", "Fuente (fecha de lectura)"],
+        ["Comunitat", "Últim dia de classe", "Primer dia sense classe", "Tornada a classe", "Font (data de lectura)"],
+        ["Region", "Last day of class", "First day off", "Back to school", "Source (date read)"],
+      ),
       rows: [
-        ...rows.map((r) => [link(r), breakCell(r, "christmas", "last", latest, L), breakCell(r, "christmas", "back", earliestWords, L)]),
-        ...pendingRows(3, L),
+        ...rows.map((r) => [
+          link(r),
+          breakCell(r, "christmas", "last", latest, L),
+          breakCell(r, "christmas", "first", latest, L),
+          breakCell(r, "christmas", "back", earliestWords, L),
+          christmasSourceCell(r, L),
+        ]),
+        ...pendingRows(5, L),
       ],
       note: t(
         L,
-        `Infantil y Primaria, según la orden o resolución de cada comunidad; la tabla de más abajo da también el primer día sin clase y el texto oficial.${pendingNote}`,
-        `Infantil i Primària, segons l'ordre o resolució de cada comunitat; la taula de més avall dona també el primer dia sense classe i el text oficial.${pendingNote}`,
-        `Infant and Primary, following each region's order or resolution; the table further down also gives the first day off and the official text.${pendingNote}`,
+        `Infantil y Primaria, según la orden o resolución de cada comunidad; no cuenta las fiestas locales ni los días que fije cada municipio o centro. Debajo, la frase de cada texto oficial.${pendingNote}`,
+        `Infantil i Primària, segons l'ordre o resolució de cada comunitat; no compta les festes locals ni els dies que fixi cada municipi o centre. A sota, la frase de cada text oficial.${pendingNote}`,
+        `Infant and Primary, following each region's order or resolution; local holidays and days set by each municipality or school are not counted. Below, the sentence of each official text.${pendingNote}`,
       ),
       stickyColumn: 0,
       // 25 Nov 2026: 19 stacked cards on a phone (about three per screen, sorted by date, not by name): a family
@@ -1269,6 +1343,18 @@ function christmasQuickBlocks(regions: RegionCalendar[], L: Locale): Block[] {
       rowIds: [...rows.map((r) => `${CCAA_ROW_PREFIX}${r.slug}`), ...pendingRegions(L).map((p) => `${CCAA_ROW_PREFIX}${p.slug}`)],
       jumpLabel: t(L, "Ve a tu comunidad", "Ves a la teva comunitat", "Go to your region"),
     },
+    {
+      type: "foldStart",
+      summary: t(
+        L,
+        "Qué dice cada texto oficial sobre la Navidad (cita y fecha de lectura)",
+        "Què diu cada text oficial sobre el Nadal (cita i data de lectura)",
+        "What each official text says about Christmas (quote and date read)",
+      ),
+      id: t(L, "citas-navidad", "cites-nadal", "christmas-quotes"),
+    },
+    { type: "list", ordered: false, items: christmasQuoteItems(rows, L) },
+    { type: "foldEnd" },
   ];
 }
 
@@ -1307,17 +1393,6 @@ export function buildHubBody(locale: Locale = "es"): Block[] {
     },
     ...christmasQuickBlocks(regions, L),
     { type: "spainSchoolCalendar", region: "espana" },
-    { type: "heading", level: 2, text: t(L, "Vacaciones de Navidad 2026 por comunidades", "Vacances de Nadal 2026 per comunitats", "Christmas holidays 2026 by region") },
-    {
-      type: "paragraph",
-      text: t(
-        L,
-        "Ordenadas de la comunidad que empieza antes a la que empieza más tarde. «Sin clase» va del primer al último día sin clase que da cada orden, ambos incluidos.",
-        "Ordenades de la comunitat que comença abans a la que comença més tard. «Sense classe» va del primer a l'últim dia sense classe que dona cada text oficial, tots dos inclosos.",
-        "Sorted from the region that starts first to the one that starts last. “No class” runs from the first to the last day without class in each official text, both included.",
-      ),
-    },
-    breakTable("christmas", L),
     { type: "heading", level: 2, text: t(L, "Semana Santa 2027 por comunidades", "Setmana Santa 2027 per comunitats", "Easter 2027 by region") },
     {
       type: "paragraph",
