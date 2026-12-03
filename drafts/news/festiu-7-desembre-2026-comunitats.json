@@ -1,0 +1,55 @@
+{
+  "id": "festiu-7-desembre-2026-comunitats",
+  "hub": {
+    "ca": "/ca/guies/pont-desembre-espanya/",
+    "es": "/es/guias/puente-diciembre-espana/"
+  },
+  "image": "/img/16x9/botigues-llums-nadal-barcelona.jpg",
+  "imageAlt": {
+    "ca": "Carrer de Barcelona amb els llums de Nadal encesos",
+    "es": "Calle de Barcelona con las luces de Navidad encendidas"
+  },
+  "hubLabel": {
+    "ca": "Festius del pont de desembre a cada comunitat autònoma",
+    "es": "Festivos del puente de diciembre en cada comunidad autónoma"
+  },
+  "sources": [
+    {
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667",
+      "publisher": "BOE",
+      "title": "Resolución de 17 de octubre de 2025, de la Dirección General de Trabajo, relación de fiestas laborales para el año 2026 (BOE núm. 259, 28.10.2025)",
+      "quote": "Lunes siguiente al Día de la Constitución Española.",
+      "readAt": "2026-12-04T00:07:45+01:00"
+    },
+    {
+      "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?documentId=1032232&type=01&language=ca_ES",
+      "publisher": "DOGC",
+      "title": "Ordre EMT/208/2025, d'11 de desembre, calendari de festes locals a Catalunya per al 2026 (DOGC núm. 9565, 17.12.2025)",
+      "quote": "Sant Boi de Llobregat, 20 de maig i 7 de desembre.",
+      "readAt": "2026-12-04T00:08:28+01:00"
+    },
+    {
+      "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?documentId=1013204&type=01&language=ca_ES",
+      "publisher": "DOGC",
+      "title": "Ordre EMT/66/2025, de 30 d'abril, calendari oficial de festes laborals a Catalunya per al 2026 (DOGC núm. 9406, 6.5.2025)",
+      "quote": "8 de desembre, dimarts",
+      "readAt": "2026-12-04T00:08:28+01:00"
+    }
+  ],
+  "ca": {
+    "title": "On és festiu el dilluns 7 de desembre de 2026: nou comunitats i Melilla, però no Catalunya",
+    "seoTitle": "On és festiu el 7 de desembre de 2026?",
+    "description": "El dilluns 7 de desembre és festiu a Andalusia, l'Aragó, Madrid i sis comunitats més i a Melilla. A Catalunya és feiner, menys en 43 municipis.",
+    "lead": "El dilluns 7 de desembre de 2026 és festiu a nou comunitats autònomes i a Melilla, perquè el dia de la Constitució cau en diumenge. A Catalunya és un dia feiner, excepte en 43 municipis que hi tenen la festa local, com Sant Boi de Llobregat, Castelldefels i Amposta. El dimarts 8 és festiu a tot Espanya.",
+    "body": "## On és festiu el dilluns 7\n\nEl 6 de desembre, dia de la Constitució, cau en diumenge. La relació oficial de festes laborals del 2026, publicada al BOE, posa el descans el dilluns 7 a:\n\n- Andalusia, l'Aragó, Astúries, Cantàbria, Castella i Lleó i Extremadura\n- la Comunitat de Madrid, la Regió de Múrcia i la Rioja\n- la ciutat autònoma de Melilla\n\n## On és feiner\n\nA **Catalunya**, les Illes Balears, les Canàries, Castella-la Manxa, Galícia, Navarra, el País Basc, la Comunitat Valenciana i Ceuta, el dilluns 7 no és festa autonòmica.\n\n## Els 43 municipis de Catalunya amb festa local\n\nL'Ordre EMT/208/2025 del DOGC fixa el 7 de desembre com una de les dues festes locals d'aquests municipis: Sant Boi de Llobregat, Castelldefels, Amposta, Santa Coloma de Cervelló, Roda de Berà, Porqueres, Olivella, Creixell, Camarles, Vilobí d'Onyar, Sant Joan les Fonts, Bellver de Cerdanya, Peralada, la Cellera de Ter, Vallmoll, Mont-ras, Masdenverge, Montesquiu, Garriguella, Vila-sacra, Miravet, Muntanyola, Montgai, Vilagrassa, Querol, Rajadell, Mas de Barberans, Fontanals de Cerdanya, Viladamat, la Tallada d'Empordà, Collsuspina, Espot, Alfara de Carles, Tagamanent, Vilanova de Sau, Aguilar de Segarra, la Guingueta d'Àneu, Das, Argençola, les Llosses, Gallifa, Santa Maria de Besora i Forès.\n\nA **Barcelona** el dilluns 7 és feiner: les seves festes locals del 2026 van ser el 25 de maig i el 24 de setembre.\n\n## El dimarts 8, festiu a tot arreu\n\nLa Immaculada, el dimarts 8 de desembre, és festa a totes les comunitats, Catalunya inclosa.\n\nEl [pont de desembre a cada comunitat](/ca/guies/pont-desembre-espanya/) té la taula de festius fins a Reis, i la pàgina [és festiu el 7 de desembre de 2026?](/ca/festius/dia/7-desembre-2026/) ho diu municipi per municipi.",
+    "slug": "on-es-festiu-7-desembre-2026"
+  },
+  "es": {
+    "title": "Dónde es festivo el lunes 7 de diciembre de 2026: nueve comunidades y Melilla, pero no Cataluña",
+    "seoTitle": "¿Dónde es festivo el 7 de diciembre de 2026?",
+    "description": "El lunes 7 de diciembre es festivo en Andalucía, Aragón, Madrid y seis comunidades más y en Melilla. En Cataluña es laborable, salvo en 43 municipios.",
+    "lead": "El lunes 7 de diciembre de 2026 es festivo en nueve comunidades autónomas y en Melilla, porque el día de la Constitución cae en domingo. En Cataluña es laborable, salvo en 43 municipios que tienen ese día su fiesta local, como Sant Boi de Llobregat, Castelldefels y Amposta. El martes 8 es festivo en toda España.",
+    "body": "## Dónde es festivo el lunes 7\n\nEl 6 de diciembre, día de la Constitución, cae en domingo. La relación oficial de fiestas laborales de 2026, publicada en el BOE, pasa el descanso al lunes 7 en:\n\n- Andalucía, Aragón, Asturias, Cantabria, Castilla y León y Extremadura\n- la Comunidad de Madrid, la Región de Murcia y La Rioja\n- la ciudad autónoma de Melilla\n\n## Dónde es laborable\n\nEn **Cataluña**, Illes Balears, Canarias, Castilla-La Mancha, Galicia, Navarra, el País Vasco, la Comunitat Valenciana y Ceuta, el lunes 7 no es fiesta autonómica.\n\n## Los 43 municipios de Cataluña con fiesta local\n\nLa Orden EMT/208/2025 del DOGC fija el 7 de diciembre como una de las dos fiestas locales de estos municipios: Sant Boi de Llobregat, Castelldefels, Amposta, Santa Coloma de Cervelló, Roda de Berà, Porqueres, Olivella, Creixell, Camarles, Vilobí d'Onyar, Sant Joan les Fonts, Bellver de Cerdanya, Peralada, La Cellera de Ter, Vallmoll, Mont-ras, Masdenverge, Montesquiu, Garriguella, Vila-sacra, Miravet, Muntanyola, Montgai, Vilagrassa, Querol, Rajadell, Mas de Barberans, Fontanals de Cerdanya, Viladamat, La Tallada d'Empordà, Collsuspina, Espot, Alfara de Carles, Tagamanent, Vilanova de Sau, Aguilar de Segarra, La Guingueta d'Àneu, Das, Argençola, Les Llosses, Gallifa, Santa Maria de Besora y Forès.\n\nEn **Barcelona** el lunes 7 es laborable: sus fiestas locales de 2026 fueron el 25 de mayo y el 24 de septiembre.\n\n## El martes 8, festivo en todas partes\n\nLa Inmaculada, el martes 8 de diciembre, es fiesta en todas las comunidades, Cataluña incluida.\n\nEl [puente de diciembre en cada comunidad](/es/guias/puente-diciembre-espana/) tiene la tabla de festivos hasta Reyes, y la página [¿es festivo el 7 de diciembre de 2026?](/es/festivos/dia/7-diciembre-2026/) lo dice municipio por municipio.",
+    "slug": "donde-es-festivo-7-diciembre-2026"
+  }
+}
