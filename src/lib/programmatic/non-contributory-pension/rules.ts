@@ -70,6 +70,23 @@ export const RULES_UNTIL = "2027-01-15";
 /** The year of the amounts below. */
 export const AMOUNTS_YEAR = 2026;
 
+/**
+ * The 2027 amount (lot 37B, 3 Dec 2026): the BOE daily summaries of 2 and 3 Dec 2026 (open-data API, every
+ * title grepped for "real decreto-ley", "revaloriz", "pensiones", "no contributiv") carry no revaluation norm, and
+ * pensions-2027 OFFICIAL_2027 is still null, so the page's key facts say "not in the BOE yet, checked on <day>".
+ * From PNC_2027_RECHECK_BY a test fails: re-read the BOE (last year's norm, RDL 3/2026, came on 4 Feb 2026; the one
+ * before, RDL 9/2024, on 24 Dec 2024) and either move both dates or load pensions-2027 OFFICIAL_2027.
+ */
+export const PNC_2027_CHECKED_ON = "2026-12-03";
+export const PNC_2027_RECHECK_BY = "2026-12-23";
+/**
+ * Generalitat, tràmit 7282 (prestació complementària), read 3 Dec 2026 with curl + grep (browser user agent),
+ * «Data d'actualització: 18.05.2026»: «L'import màxim és de 119,67 € euros al mes.» (QUOTE.gencatComplementAmount).
+ * Only quoted as the maximum: the page does not compute it (its income test is the Generalitat's own).
+ */
+export const GENCAT_COMPLEMENT_MAX_MONTHLY = 119.67;
+export const GENCAT_COMPLEMENT_READ = "2026-12-03";
+
 export function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
@@ -310,7 +327,7 @@ export const SOURCES = {
     url: `${TRAMITS}/Prestacio-complementaria-a-pensio-no-contributiva-per-invalidesa-o-jubilacio?moda=1`,
     publisher: "Generalitat de Catalunya, Departament de Drets Socials i Inclusió",
     ref: "data d'actualització 18.05.2026",
-    read: RULES_AS_OF,
+    read: GENCAT_COMPLEMENT_READ,
   },
   gencatLeaflet: {
     name: "Les pensions no contributives (PNC) 2026 (fulletó, PDF)",

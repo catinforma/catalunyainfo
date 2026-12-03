@@ -12,12 +12,19 @@ import { PNC_2026_ANNUAL, PNC_RENT_SUPPLEMENT_2026 } from "../src/lib/programmat
 import { widowPath } from "../src/lib/programmatic/widow-pension/copy.ts";
 import { CALC_COPY, NC_LOCALES, euros, ncEditions, ncPath, perMonth } from "../src/lib/programmatic/non-contributory-pension/copy.ts";
 import { calculate, calculateOk, checks, pncCase, rentOutcome, workCompatibility, type PncInput } from "../src/lib/programmatic/non-contributory-pension/engine.ts";
-import { DEFAULT_INPUT, examples, headline, ncFaq, ncMeta, ncSitemapEntries, workExamples } from "../src/lib/programmatic/non-contributory-pension/page.ts";
+import { DEFAULT_INPUT, examples, headline, ncFaq, ncKeyFacts, ncMeta, ncSitemapEntries, workExamples } from "../src/lib/programmatic/non-contributory-pension/page.ts";
+import { OFFICIAL_2027 } from "../src/lib/programmatic/pensions-2027/rules.ts";
+import { pensionPath } from "../src/lib/programmatic/pensions-2027/copy.ts";
+import { retirementPath } from "../src/lib/programmatic/retirement-age/copy.ts";
 import {
   FREE_INCOME,
+  GENCAT_COMPLEMENT_MAX_MONTHLY,
+  GENCAT_COMPLEMENT_READ,
   LGSS_ANCHOR,
   MINIMUM_ANNUAL,
   OFFICIAL_PROCEDURE,
+  PNC_2027_CHECKED_ON,
+  PNC_2027_RECHECK_BY,
   PNC_ANNUAL,
   PNC_PAYMENTS,
   QUOTE,
@@ -123,7 +130,7 @@ test("sources: official hosts over https, read on the as-of day; BOE ids and art
     const url = new URL(s.url);
     assert.equal(url.protocol, "https:", key);
     assert.ok(hosts.has(url.host), `${key}: ${url.host}`);
-    assert.equal(s.read, RULES_AS_OF, key);
+    assert.equal(s.read, key === "gencatComplement" ? GENCAT_COMPLEMENT_READ : RULES_AS_OF, key);
   }
   assert.match(SOURCES.lgss.url, /BOE-A-2015-11724$/);
   assert.match(SOURCES.lgss.ref, /11\/11\/2026/);
@@ -325,4 +332,36 @@ test("links in: the pensions-2027, widow's pension, IPREM, unemployment subsidy 
   ]) {
     assert.match(read(f), /calcPath\("non-contributory-pension", locale\)/, f);
   }
+});
+
+/* ------------------------------------------------- key facts (lot 37B) */
+
+test("key facts above the calculator: the 2026 amounts, the couple, rent, the Catalan complement and the 2027 status, all from the rules", () => {
+  const h = headline();
+  for (const l of NC_LOCALES) {
+    const facts = ncKeyFacts(l);
+    assert.equal(facts.length, 7, l);
+    const all = facts.map((f) => f.value).join(" ");
+    for (const m of [h.monthly, h.minMonthly, h.coupleMonthly, GENCAT_COMPLEMENT_MAX_MONTHLY]) assert.ok(all.includes(perMonth(m, l)), `${l}: ${m}`);
+    for (const e of [PNC_ANNUAL, RENT_SUPPLEMENT]) assert.ok(all.includes(euros(e, l)), `${l}: ${e}`);
+    assert.ok(all.includes("(#cataluna)"), `${l}: jump to the Catalonia section`);
+    assert.ok(all.includes(`(${retirementPath(l)})`), `${l}: link to the retirement-age calculator`);
+    if (OFFICIAL_2027?.pncAnnual == null) assert.ok(all.includes(`(${pensionPath(l)})`), `${l}: the pending 2027 line links the revaluation page`);
+    assert.doesNotMatch(all, /undefined|NaN|null/, l);
+  }
+  // The Generalitat's own words carry the figure printed in the facts.
+  assert.match(QUOTE.gencatComplementAmount, /119,67 €/);
+  assert.equal(euros(GENCAT_COMPLEMENT_MAX_MONTHLY, "es"), "119,67 €");
+  assert.ok(GENCAT_COMPLEMENT_READ <= today());
+  assert.equal(SOURCES.gencatComplement.read, GENCAT_COMPLEMENT_READ);
+  assert.match(read("src/components/programmatic/non-contributory-pension/NcPensionPage.tsx"), /<KeyFacts [^]*ncKeyFacts\(locale\)[^]*<NcPensionCalculator/);
+});
+
+test(`date guard: the 2027 PNC line says "not in the BOE yet, checked ${PNC_2027_CHECKED_ON}"; re-read the BOE before ${PNC_2027_RECHECK_BY}`, () => {
+  assert.ok(PNC_2027_CHECKED_ON <= today());
+  if (OFFICIAL_2027?.pncAnnual != null) return;
+  assert.ok(
+    today() < PNC_2027_RECHECK_BY,
+    "Non-contributory pension key facts: the 2027 line says the amount is not in the BOE yet. Re-read the BOE daily summaries since PNC_2027_CHECKED_ON for the revaluation norm (pensions, PNC). If it is out, load pensions-2027 OFFICIAL_2027 (pncAnnual); if not, move PNC_2027_CHECKED_ON to today and PNC_2027_RECHECK_BY on (a week or two).",
+  );
 });

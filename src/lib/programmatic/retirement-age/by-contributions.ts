@@ -176,3 +176,78 @@ export function byContributionCopy(locale: RaLocale): ByContributionCopy {
     ],
   };
 }
+
+/* -------------------------------------------------------------------------- */
+/* By year of birth (lot 37B, 3 Dec 2026)                                      */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * "tabla de jubilacion por edad", "jubilacion 66 años y 6 meses", "tabla edad jubilación año de nacimiento"
+ * (GSC 28 days to 3 Dec 2026, positions 27-48; the top results print a birth-year table that takes the row of
+ * the year you turn 65, which is wrong for part of each year). Here, for each birth year 1958-1962 (1962 = every
+ * later year: the final row), the contribution that gives 65 (the row of the year you turn 65, checked by the
+ * engine) and the full age for someone far below it (LOW_AT_65 at 65, still under the threshold at the full
+ * age), split by date of birth where the row of the year the age is REACHED changes. The years are fixed by the
+ * law (DT 7ª), so nothing goes stale. Pure.
+ */
+export const BIRTH_YEAR_ROWS = [1958, 1959, 1960, 1961, 1962] as const;
+/** Contributions at 65 that stay below every threshold until the full age (30 years at 65: at most 32 at 67). */
+export const LOW_AT_65: YM = ym(30);
+
+export interface BirthYearRow {
+  year: number;
+  /** The year of the 65th birthday. */
+  turns65: number;
+  /** Contributed on the 65th birthday to retire at 65: the threshold of that year's row. */
+  at65For65: YM;
+  /** The full age without that contribution, by date of birth. */
+  full: BirthSpan[];
+}
+
+export function byBirthYearRows(): BirthYearRow[] {
+  return BIRTH_YEAR_ROWS.map((year) => ({
+    year,
+    turns65: year + 65,
+    at65For65: phaseInRow(year + 65).threshold,
+    full: birthSpans(year, LOW_AT_65),
+  }));
+}
+
+export interface BirthYearCopy {
+  title: string;
+  intro: string;
+  caption: string;
+  cols: [string, string, string];
+  /** The first column's label for a row: "1960", or "1962 o después" for the last. */
+  yearLabel: (year: number) => string;
+}
+
+export function birthYearCopy(locale: RaLocale): BirthYearCopy {
+  const last = BIRTH_YEAR_ROWS[BIRTH_YEAR_ROWS.length - 1]!;
+  const Y = (p: YM) => ymText(p, locale);
+  if (locale === "es") {
+    return {
+      title: "Edad de jubilación según el año de nacimiento",
+      intro: `Para jubilarte a los 65 cuenta lo cotizado el día que los cumples (la fila del año en que cumples 65). Si no llegas, la edad completa es la de la fila del año en que la alcanzas, no la del año en que cumples 65: por eso un mismo año de nacimiento puede partirse en dos. Calculado con la misma función que la calculadora, para alguien con ${Y(LOW_AT_65)} cotizados a los 65 que sigue cotizando.`,
+      caption: "Edad ordinaria de jubilación por año de nacimiento (disposición transitoria séptima de la Ley General de la Seguridad Social)",
+      cols: ["Año de nacimiento", "Para jubilarte a los 65, cotizado al cumplirlos", "Si no llegas: edad completa"],
+      yearLabel: (y) => (y === last ? `${y} o después` : String(y)),
+    };
+  }
+  if (locale === "ca") {
+    return {
+      title: "Edat de jubilació segons l'any de naixement",
+      intro: `Per jubilar-te als 65 compta el que has cotitzat el dia que els fas (la fila de l'any en què fas 65 anys). Si no hi arribes, l'edat completa és la de la fila de l'any en què l'assoleixes, no la de l'any en què fas 65 anys: per això un mateix any de naixement es pot partir en dos. Calculat amb la mateixa funció que la calculadora, per a algú amb ${Y(LOW_AT_65)} cotitzats als 65 que continua cotitzant.`,
+      caption: "Edat ordinària de jubilació per any de naixement (disposició transitòria setena de la Llei general de la Seguretat Social)",
+      cols: ["Any de naixement", "Per jubilar-te als 65, cotitzat en fer-los", "Si no hi arribes: edat completa"],
+      yearLabel: (y) => (y === last ? `${y} o després` : String(y)),
+    };
+  }
+  return {
+    title: "Retirement age by year of birth",
+    intro: `To retire at 65, what counts is what you have contributed on your 65th birthday (the row of the year you turn 65). If you fall short, the full age is the one in the row of the year you reach it, not the year you turn 65, so one birth year can split in two. Computed with the calculator's own function, for someone with ${Y(LOW_AT_65)} contributed at 65 who keeps contributing.`,
+    caption: "Ordinary retirement age by year of birth (seventh transitional provision of the General Social Security Act)",
+    cols: ["Year of birth", "To retire at 65, contributed on turning 65", "If you fall short: full age"],
+    yearLabel: (y) => (y === last ? `${y} or later` : String(y)),
+  };
+}

@@ -328,3 +328,48 @@ test("links both ways: the pay-dates guide and the 2027 pension page link the ca
   for (const l of RA_LOCALES) assert.ok(JSON.stringify(PAY_DATES.editions[l].blocks).includes(`](${retirementPath(l)})`), l);
   assert.match(read("src/components/programmatic/pensions-2027/PensionPage.tsx"), /calcPath\("retirement-age", locale\)/);
 });
+
+/* ------------------------------------------------- by year of birth (lot 37B) */
+
+test("by year of birth (37B): the 65 threshold is the row of the 65th birthday, the full age splits by the year it is reached, from the engine", async () => {
+  const { BIRTH_YEAR_ROWS, LOW_AT_65, birthYearCopy, byBirthYearRows, cellLines, ordinaryAt65 } = await import("../src/lib/programmatic/retirement-age/by-contributions.ts");
+  const { phaseInRow, toMonths, FINAL_YEAR } = await import("../src/lib/programmatic/retirement-age/rules.ts");
+  const rows = byBirthYearRows();
+  assert.deepEqual(rows.map((r) => r.year), [...BIRTH_YEAR_ROWS]);
+  for (const r of rows) {
+    // With the threshold on the 65th birthday, the engine retires them at 65 (any day of the year).
+    for (const d of ["01-01", "06-15", "12-31"]) {
+      const res = ordinaryAt65(`${r.year}-${d}`, r.at65For65);
+      assert.equal(toMonths(res.age), 65 * 12, `${r.year}-${d}`);
+      assert.equal(res.row.year, Math.min(r.turns65, FINAL_YEAR), `${r.year}-${d}`);
+    }
+    // LOW_AT_65 never reaches any threshold first: every span is the full age of the row it lands in.
+    for (const s of r.full) {
+      assert.equal(s.result.via, "full", `${r.year} ${s.from}`);
+      assert.equal(toMonths(s.result.age), toMonths(phaseInRow(s.result.row.year).age), `${r.year} ${s.from}`);
+      assert.ok(toMonths(LOW_AT_65) + (toMonths(s.result.age) - 65 * 12) < toMonths(phaseInRow(s.result.row.year).threshold));
+    }
+    // The spans cover the whole year with no gap.
+    assert.equal(r.full[0]!.from, `${r.year}-01-01`);
+    assert.equal(r.full[r.full.length - 1]!.to, `${r.year}-12-31`);
+  }
+  // The known split: born 1 Jan-29 Feb 1960 reach 66 y 10 m within 2026; from 1 Mar 1960 they need 67 (2027 row).
+  const y1960 = rows.find((r) => r.year === 1960)!;
+  assert.deepEqual(y1960.full.map((s) => [s.from, s.to, toMonths(s.result.age)]), [
+    ["1960-01-01", "1960-02-29", 66 * 12 + 10],
+    ["1960-03-01", "1960-12-31", 67 * 12],
+  ]);
+  // The last row stands for every later year: the final row.
+  const last = rows[rows.length - 1]!;
+  assert.equal(last.turns65, FINAL_YEAR);
+  assert.equal(last.full.length, 1);
+  for (const l of RA_LOCALES) {
+    const c = birthYearCopy(l);
+    assert.equal(c.cols.length, 3, l);
+    assert.match(c.yearLabel(last.year), /1962 (o después|o després|or later)/, l);
+    for (const r of rows) for (const line of cellLines(r.full, l)) assert.doesNotMatch(line, /undefined|NaN/, l);
+  }
+  const page = read("src/components/programmatic/retirement-age/RetirementAgePage.tsx");
+  assert.ok(page.indexOf('<h2 id="segun-nacimiento">') < page.indexOf('<h2 id="segun-cotizado">'));
+  assert.ok(page.indexOf('<h2 id="tabla">') < page.indexOf('<h2 id="segun-nacimiento">'));
+});
