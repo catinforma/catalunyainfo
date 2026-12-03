@@ -1,0 +1,62 @@
+{
+  "id": "esqui-pont-desembre-2026-pistes-obertes",
+  "hub": {
+    "ca": "/ca/guies/estacions-esqui-catalunya/",
+    "es": "/es/guias/estaciones-esqui-cataluna/"
+  },
+  "image": "/img/16x9/esqui-la-molina-pista.jpg",
+  "imageAlt": {
+    "ca": "Esquiadors al peu de les pistes de la Molina amb neu als teulats",
+    "es": "Esquiadores al pie de las pistas de La Molina con nieve en los tejados"
+  },
+  "hubLabel": {
+    "ca": "Estacions d'esquí de Catalunya: obertura, preus i com arribar",
+    "es": "Estaciones de esquí de Cataluña: apertura, precios y cómo llegar"
+  },
+  "sources": [
+    {
+      "url": "https://govern.cat/salapremsa/notes-premsa/899768/pirineu365-obre-seves-estacions-amplia-oferta-turistica-ludica-familiar",
+      "publisher": "Ferrocarrils de la Generalitat de Catalunya (FGC)",
+      "title": "Pirineu365 obre les seves estacions amb una àmplia oferta turística, lúdica i familiar (nota de premsa, 2 de desembre de 2026)",
+      "quote": "Boí Taüll i La Molina son les úniques estacions de Pirineu365 que preveuen iniciar parcialment l’activitat d’esquí",
+      "readAt": "2026-12-03T16:18:17+01:00"
+    },
+    {
+      "url": "https://pirineu365.cat/noticia/les-estacions-de-pirineu365-obren-les-seves-portes-aquest-divendres-4-de-desembre/",
+      "publisher": "FGC (PIRINEU365)",
+      "title": "Les estacions de Pirineu365 obren les seves portes aquest divendres, 4 de desembre (2 de desembre de 2026)",
+      "quote": "L’obertura serà exclusiva per a tothom qui tingui forfets de temporada i serà amb aforament limitat.",
+      "readAt": "2026-12-03T16:18:17+01:00"
+    },
+    {
+      "url": "https://www.baqueira.es/es/noticia/planes-servicios-operativos-y-agenda-familiar-en-baqueira-beret-y-la-val-daran-para-el",
+      "publisher": "Baqueira Beret",
+      "title": "Planes, servicios operativos y agenda familiar en Baqueira Beret y la Val d’Aran para el puente de diciembre (3 de diciembre de 2026)",
+      "quote": "Aunque las pistas y remontes permanecerán cerrados a la espera de que las condiciones meteorológicas permitan iniciar la temporada 2026-2027",
+      "readAt": "2026-12-03T16:18:19+01:00"
+    },
+    {
+      "url": "https://www.masella.com/",
+      "publisher": "Masella",
+      "title": "Portada del web de l'estació",
+      "quote": "NO HI HA PREVISIÓ D'OBERTURA PEL PONT DE LA PURÍSSIMA",
+      "readAt": "2026-12-03T16:18:20+01:00"
+    }
+  ],
+  "ca": {
+    "title": "Esquí al pont del 8 de desembre: Boí Taüll i la Molina obren pistes; Baqueira i Masella, no",
+    "seoTitle": "Pistes d'esquí obertes al pont del 8 de desembre",
+    "description": "Boí Taüll obre de 3 a 5 km el 4 de desembre i la Molina, una pista per a abonats el 5. Baqueira i Masella no obren pistes. Què fa cada estació el pont.",
+    "lead": "Només dues estacions catalanes preveuen esquiar aquest pont, i de manera parcial: Boí Taüll des de divendres 4 de desembre, amb entre 3 i 5 km, i la Molina des de dissabte 5, amb una pista només per als abonats de temporada. Baqueira Beret i Masella no obriran les pistes.",
+    "body": "## On es pot esquiar\n\n- **Boí Taüll:** des de divendres 4, entre 3 i 5 km amb el remuntador de Mulleres i les cintes de debutants, segons FGC. Si el fred ho permet, ampliarà el domini.\n- **La Molina:** des de dissabte 5, la pista Dues Estacions, a la zona d'Alp 2500, amb el segon tram del telecabina Cadí-Moixeró. Segons PIRINEU365, l'obertura és només per a qui tingui forfet de temporada i amb aforament limitat.\n\n## Obertes, però sense esquí\n\nLes altres quatre estacions d'FGC obren des del dia 4 amb activitats, però la nota d'FGC no hi anuncia pistes:\n\n- **Vall de Núria:** cremallera, Parc Lúdic i telefèric de la Coma del Clot.\n- **Vallter:** del 4 al 8 de desembre, de 10 a 15 h, amb circuits i tallers per a famílies.\n- **Espot:** telecadira de la Roca fins a la cota 2.000 i Parc Lúdic.\n- **Port Ainé:** Parc Lúdic, tirolina i sortides amb raquetes de neu.\n\nFGC diu que l'obertura de pistes depèn del fred i de la neu, i que ho anunciarà a les webs i xarxes de cada estació.\n\n## Baqueira Beret i Masella\n\n**Baqueira Beret** manté les pistes i els remuntadors tancats. Obre l'oficina d'informació de Baqueira 1500 i les botigues de Ruda i 1500 del dissabte 5 al dilluns 7 de 10 a 18 h i dimarts 8 de 10 a 15 h. **Masella** avisa a la portada del seu web que no hi ha previsió d'obertura pel pont.\n\n## Abans de pujar\n\nTrànsit vigilarà sobretot la C-17, l'N-260 i l'AP-7, per on passaran bona part dels viatges cap a la muntanya. Comprova l'estat de les carreteres als [avisos de trànsit](/ca/avisos/) i la neu a [neu al Pirineu avui](/ca/guies/neu-pirineu-avui/).",
+    "slug": "pistes-esqui-obertes-pont-desembre-2026"
+  },
+  "es": {
+    "title": "Esquí en el puente del 8 de diciembre: Boí Taüll y La Molina abren pistas; Baqueira y Masella, no",
+    "seoTitle": "Pistas de esquí abiertas el puente del 8 de diciembre",
+    "description": "Boí Taüll abre de 3 a 5 km el 4 de diciembre y La Molina, una pista para abonados el 5. Baqueira y Masella no abren pistas. Qué hace cada estación.",
+    "lead": "Solo dos estaciones catalanas prevén esquiar este puente, y de forma parcial: Boí Taüll desde el viernes 4 de diciembre, con entre 3 y 5 km, y La Molina desde el sábado 5, con una pista solo para los abonados de temporada. Baqueira Beret y Masella no abrirán las pistas.",
+    "body": "## Dónde se puede esquiar\n\n- **Boí Taüll:** desde el viernes 4, entre 3 y 5 km con el remonte de Mulleres y las cintas de debutantes, según FGC. Si el frío lo permite, ampliará el dominio.\n- **La Molina:** desde el sábado 5, la pista Dues Estacions, en la zona de Alp 2500, con el segundo tramo del telecabina Cadí-Moixeró. Según PIRINEU365, la apertura es solo para quien tenga forfait de temporada y con aforo limitado.\n\n## Abiertas, pero sin esquí\n\nLas otras cuatro estaciones de FGC abren desde el día 4 con actividades, pero la nota de FGC no anuncia pistas en ellas:\n\n- **Vall de Núria:** cremallera, Parc Lúdic y teleférico de la Coma del Clot.\n- **Vallter:** del 4 al 8 de diciembre, de 10 a 15 h, con circuitos y talleres para familias.\n- **Espot:** telesilla de la Roca hasta la cota 2.000 y Parc Lúdic.\n- **Port Ainé:** Parc Lúdic, tirolina y salidas con raquetas de nieve.\n\nFGC dice que la apertura de pistas depende del frío y de la nieve, y que lo anunciará en las webs y redes de cada estación.\n\n## Baqueira Beret y Masella\n\n**Baqueira Beret** mantiene las pistas y los remontes cerrados. Abre la oficina de información de Baqueira 1500 y las tiendas de Ruda y 1500 del sábado 5 al lunes 7 de 10 a 18 h y el martes 8 de 10 a 15 h. **Masella** avisa en la portada de su web de que no prevé abrir en el puente de la Purísima.\n\n## Antes de subir\n\nTrànsit vigilará sobre todo la C-17, la N-260 y la AP-7, por donde pasará buena parte de los viajes hacia la montaña. Consulta el estado de las carreteras en los [avisos de tráfico](/es/avisos/) y la nieve en [nieve en el Pirineo hoy](/es/guias/nieve-pirineo-hoy/).",
+    "slug": "pistas-esqui-abiertas-puente-diciembre-2026"
+  }
+}
