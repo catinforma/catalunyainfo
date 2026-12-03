@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { dayMonthYear, longDate, weekdayName, type DateLocale } from "@/lib/programmatic/holidays/format";
-import { statusFor, todayInMadrid, type Coverage, type DayAnswer, type DayInfo, type Status } from "@/lib/programmatic/holidays/status";
+import { statusFor, todayInZone, type Coverage, type DayAnswer, type DayInfo, type Status } from "@/lib/programmatic/holidays/status";
 
 /**
  * "Is today a holiday here?", answered in the browser.
@@ -63,21 +63,24 @@ export function HolidayStatus({
   coverage,
   locale,
   labels,
+  timeZone = "Europe/Madrid",
 }: {
   place: string;
   days: DayInfo[];
   coverage: Coverage;
   locale: DateLocale;
   labels: StatusLabels;
+  /** The place's own zone: "Atlantic/Canary" on a Canary Islands page, where the day turns an hour later. */
+  timeZone?: string;
 }) {
   const [status, setStatus] = useState<{ today: string; value: Status } | null>(null);
 
   useEffect(() => {
-    const today = todayInMadrid(new Date());
+    const today = todayInZone(new Date(), timeZone);
     // One state update after mount: the server render stays date-free.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setStatus({ today, value: statusFor(today, days, coverage) });
-  }, [days, coverage]);
+  }, [days, coverage, timeZone]);
 
   if (!status) {
     /*

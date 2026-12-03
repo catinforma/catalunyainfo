@@ -17867,3 +17867,25 @@ Top 3 (carnaval 2027 Cataluña fechas, es, 2026-12-03): femturisme.cat/es – as
 
 **Review 17 Dec (day 14) and 31 Dec (day 28).** Position and CTR of the winter queries above (target ≤ 3 by the 15-22 Dec peak) and of "carnestoltes 2027" / "quan es carnestoltes 2027" (P3 reads 16 and 30 Dec).
 **Outcome:** _pending_
+
+## 2026-12-03 — Lot 37C: 2027 Spanish city pages template (body only: live "today / next holiday" box, working days, province line)
+
+**URLs.** Every city page of the 2027 Spain template: `/es/festivos/2027/<comunidad>/<ciudad>/`, `/ca/festius/2027/<comunitat>/<ciutat>/`, `/en/holidays/2027/<community>/<city>/` (572 cities × 3). Titles, meta, H1, answer paragraph and lead untouched (locked to 25 Dec). **Not changed until 30 Dec:** the four P1/P2 portfolio URLs (`/es/festivos/2027/andalucia/marbella/`, `/madrid/alcobendas/`, `/cantabria/torrelavega/`, `/madrid/valdemoro/`): `bodyFrozen()` in `city-today.ts`, held to `config/top3-portfolio.json` by a test; the first `calendario-2027-espana` publish after 30 Dec adds the blocks there.
+
+**Baseline (GSC, 20 Nov–3 Dec, pages containing `festivos/2027/`).** 396 clicks, 45,075 impressions, CTR 0.88%, position 8.1. Examples (28 d): "calendario laboral marbella 2027" 246 impr @8.4; "festivos alcorcón 2027" 100 @10.1; "hoy es fiesta en alcorcon" 102 @36.0; "calendario laboral parla 2027" 127 @9.0; "calendario laboral benidorm 2027" 109 @9.8.
+
+Top 3 (festivos marbella 2027, es, 2026-12-03): cuestioneslaborales.es – H1 + "14 días festivos: 12 + 2 locales", month grid with print button, table by scope, BOE + BOJA cited, no names for local days, no bridges, no next holiday, no other towns; diainternacionalde.com – only the 2026 page ranks: static "próximo festivo", list of 14, 12 month tables, links to 18 Andalusian towns, no sources, no date; euroweeklynews.com – Málaga city only (inconsistent dates), long weekends in prose, no Marbella days → we already had both local days with bulletin, 14-row table, bridges, printable grid and .ics; added a live "¿es festivo hoy? / próximo festivo" box and the year's working days.
+Top 3 (festivos alcorcon 2027, es, 2026-12-03): cuestioneslaborales.es – 12 days, "todavía no las tenemos", no read date; comunidad.madrid (BOCM 12.12.2025 PDF, 2026 list) – official but 2026; laadministracionaldia.inap.es – bulletin digests, conflicting 2026 dates → ours already says pending with the last BOCM issue read and the 2026 days as reference; added the live box (hedges "hoy" while the 2027 local days are pending) and a province line of 4 Madrid cities with their status (council-approved days marked).
+Top 3 (festivos benidorm 2027, es, 2026-12-03): cuestioneslaborales.es – says local days not published (they are: BOP Alicante, 15 and 16 Nov), month grid + print; benidorm.org – Sant Antoni festival news, no calendar; diainternacionalde.com – 2026 page only → ours has both 2027 local days with source; added working days (250) and the live box.
+Top 3 (calendario laboral parla 2027, es, 2026-12-03): laadministracionaldia.inap.es – BOCM digests, no 2027 Parla days; sede.comunidad.madrid días inhábiles – 2026 list; payfit.com – national list by month, no municipalities, "sincronizar" button → ours has the Pleno's two days (labelled council-approved, pending BOCM); added the live box and the province line.
+
+**Changes.**
+- New `src/lib/programmatic/spain-2027/city-today.ts` + `src/components/programmatic/spain-2027/CityToday.tsx`: the Catalan town pages' `HolidayStatus` box (browser clock, `data-nosnippet`, date-free static HTML) under the calendar table, H2 "¿Es festivo hoy en X? Próximo festivo" (ca/en equivalents). Days: BOE 2026 rows from 1 Dec 2026 (+ Navarra's 3 Dec), the 2026 local days the page holds, then `officialCalendar` 2027 (council days not counted until the bulletin) and zone days named by area. Where the page lacks a year's local days the box says so ("aún no están en el boletín oficial" for pending 2027; "esta página no recoge las fiestas locales de 2026" for the 537 published cities) instead of "no es festivo". Canary pages use Atlantic/Canary time.
+- `status.ts`: optional `Coverage.localFrom` and `todayInZone`; `HolidayStatus` optional `timeZone` (Catalan pages unchanged).
+- Facts list: "Días laborables 2027: N (de lunes a viernes, sin festivos)" where the month grid prints them (bulletin list, one area).
+- Under the calendar table: "Fiestas locales de 2027 en otras ciudades de la provincia de X: …" (4 indexable cities, closest population, their days or "pendientes"; tops up from the community).
+
+**Publish.** Deploy, then `publish.sh calendario-2027-espana`. IndexNow: `/es/festivos/2027/ /ca/festius/2027/ /en/holidays/2027/`.
+
+**Review 17 Dec (day 14) and 31 Dec (day 28).** Family `/es/festivos/2027/` CTR and position vs baseline; "hoy es fiesta en <ciudad>" / "próximo festivo <ciudad>" queries; P1/P2 unaffected (frozen). After 2 Jan 2027: empty `TOP3_FROZEN_PATHS` and republish (date-guard test fails on 9 Jan).
+**Outcome:** _pending_

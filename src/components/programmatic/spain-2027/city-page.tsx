@@ -53,7 +53,11 @@ import { cityGridCopy } from "@/lib/programmatic/spain-2027/year-grid-copy";
 import { top3Compare, top3CompareCopy, type CityCompare } from "@/lib/programmatic/spain-2027/top3-compare";
 import { renderInline } from "@/lib/content/inline";
 
+import { isLowDemandPath } from "@/lib/seo/low-demand";
+import { bodyFrozen, cityWorkingDays, provinceCities } from "@/lib/programmatic/spain-2027/city-today";
+
 import { CityGlance } from "./CityGlance";
+import { CityToday, ProvinceCitiesLine } from "./CityToday";
 import { DayDateLink } from "./days";
 import { Header, SourceList, communityCrumbs } from "./pages";
 import { YEAR_GRID_ID, YearGrid } from "./YearGrid";
@@ -179,6 +183,11 @@ export function CityPage({ c }: { c: City }) {
   const layers = cityLayerLines(c);
   const grid = cityGridCopy(c, "es");
   const top3 = top3Compare(c);
+  // Lot 37C (3 Dec 2026): the live box, the year's working days and the province line; the P1/P2 portfolio pages
+  // keep their 2 Dec body until the read window closes (city-today.ts).
+  const frozen = bodyFrozen(cityPath(c), todayInCatalonia());
+  const workingDays = frozen ? null : cityWorkingDays(c);
+  const provinceLine = frozen ? [] : provinceCities(c, (x) => !isLowDemandPath(cityPath(x)));
 
   return (
     <article>
@@ -242,6 +251,9 @@ export function CityPage({ c }: { c: City }) {
               {common.length ? `Falta la fiesta local propia de ${c.name} en ${YEAR}` : `Faltan las 2 fiestas locales de ${c.name} en ${YEAR}`}, que se añadirá{common.length ? "" : "n"} cuando se publique{common.length ? "" : "n"}.
             </p>
           ) : null}
+          {/* Lot 37C: other cities of the province with their days, then "is today a holiday here, and the next one". */}
+          <ProvinceCitiesLine c={c} cities={provinceLine} locale="es" />
+          {frozen ? null : <CityToday c={c} locale="es" />}
           <LeavePlaceLink locale="es" placeId={`${c.community.slug}/${c.slug}`} place={c.name} />
           {/* The working-days calculator, with this place picked. */}
           <WorkingDaysPlaceLink locale="es" placeId={`${c.community.slug}/${c.slug}`} place={c.name} />
@@ -260,6 +272,14 @@ export function CityPage({ c }: { c: City }) {
             <dd>{list ? cityListLine(c) : common.length ? `${compactDates(common.map((d) => d.date))} (común); la otra, sin publicar` : "Aún sin publicar"}</dd>
             <dt>Festivos {YEAR} en total</dt>
             <dd>{list ? holidayCount(c) : `${holidayCount(c)} + ${2 - common.length} ${common.length === 1 ? "local pendiente" : "locales pendientes"}`}</dd>
+            {workingDays !== null ? (
+              <>
+                <dt>Días laborables {YEAR}</dt>
+                <dd>
+                  {workingDays} <small>(de lunes a viernes, sin festivos)</small>
+                </dd>
+              </>
+            ) : null}
             <dt>Comunidad</dt>
             <dd>
               <Link href={communityPath(c.community)}>{c.community.short}</Link>
