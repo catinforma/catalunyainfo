@@ -212,7 +212,7 @@ test("Christmas answered first: each community's lead, the hub's table with one 
     assert.match(lead, /^\*\*Vacaciones de Navidad 2026-27 /, r.slug);
     assert.match(lead, /[Vv]uelta a clase/, r.slug);
     // The hub link sits right under the Christmas section, before Easter.
-    const hubLink = body.findIndex((b) => b.type === "paragraph" && JSON.stringify(b).includes("(/es/guias/calendario-escolar-espana/)"));
+    const hubLink = body.findIndex((b) => b.type === "paragraph" && JSON.stringify(b).includes("(/es/guias/calendario-escolar-espana/#vacaciones-navidad)"));
     const easter = body.findIndex((b) => b.type === "heading" && /Semana Santa/.test((b as { text: string }).text));
     assert.ok(hubLink > 0 && hubLink < easter, r.slug);
   }
@@ -227,7 +227,7 @@ test("Christmas answered first: each community's lead, the hub's table with one 
   // Hub: one row per community, Catalonia included, each with its official text.
   const hub = buildHubBody();
   const table = hub.find((b) => b.type === "table" && b.headers.length === 5) as { headers: string[]; rows: string[][] };
-  assert.deepEqual(table.headers, ["Comunidad", "Último día de clase", "Primer día sin clase", "Vuelta a clase", "Fuente"]);
+  assert.deepEqual(table.headers, ["Comunidad", "Último día de clase", "Primer día sin clase", "Vuelta a clase", "Fuente (fecha de lectura)"]);
   assert.equal(table.rows.length, hubRegions().length + pendingRegions().length);
   for (const row of table.rows) assert.match(row[4]!, /\]\(https:\/\//, row[0]);
   const row = (slug: string) => table.rows.find((r) => r[0]!.includes(`/${slug}/`))!;
@@ -251,7 +251,8 @@ test("Christmas answered first: each community's lead, the hub's table with one 
 });
 
 test("Catalonia's guide hands the Spain-wide Christmas question to the hub from its Christmas box, in each language", () => {
-  const hubs = { ca: "/ca/guies/calendari-escolar-espanya/", es: "/es/guias/calendario-escolar-espana/", en: "/en/guides/spain-school-calendar/" } as const;
+  // 3 Dec 2026 (lot 36B): straight to the hub's Christmas table.
+  const hubs = { ca: "/ca/guies/calendari-escolar-espanya/#vacances-nadal", es: "/es/guias/calendario-escolar-espana/#vacaciones-navidad", en: "/en/guides/spain-school-calendar/#christmas-holidays" } as const;
   for (const locale of ["ca", "es", "en"] as const) {
     const callout = buildCatalanBody(locale).find((b) => b.type === "callout") as { text: string } | undefined;
     // The line is for the 2026-2027 year only; from summer 2027 the guide shows the next year without it.
