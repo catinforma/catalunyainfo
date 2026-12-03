@@ -34,7 +34,7 @@ test("Tibidabo: no 'only at weekends and holidays in autumn' line once the Decem
 });
 
 test("date guard: the Boqueria 2026-27 Christmas openings are looked up again", () => {
-  assert.ok(today() < BOQUERIA_CHRISTMAS_REREAD_BY, `From ${BOQUERIA_CHRISTMAS_REREAD_BY}: the 2026-27 days (8, 20, 27 Dec, 3 Jan) came out on 27 Nov (boqueria.barcelona/noticies, n-383, read 2 Dec); re-read it and the IMMB page for hours or changes before 8 Dec (then 4 Jan for the past tense), update family-markets.ts, then move BOQUERIA_CHRISTMAS_REREAD_BY.`);
+  assert.ok(today() < BOQUERIA_CHRISTMAS_REREAD_BY, `From ${BOQUERIA_CHRISTMAS_REREAD_BY}: the 2026-27 days (8, 20, 27 Dec, 3 Jan) came out on 27 Nov (boqueria.barcelona/noticies, n-383, read 2 Dec); hours 8:00-20:30 from the IMMB page (read 4 Dec). From 4 Jan 2027 the Christmas days are past: put them in the past tense in family-markets.ts and move BOQUERIA_CHRISTMAS_REREAD_BY to the next season's announcement.`);
 });
 
 test("Tibidabo: free entry for Targeta Rosa holders, the TibiClub prices and the family row, in ca/es/en", () => {
