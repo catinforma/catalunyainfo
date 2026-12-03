@@ -123,7 +123,8 @@ test("internal links stay in their language, end in a slash and point at a publi
       const json = JSON.stringify(article.editions[locale].blocks);
       assert.ok(!/aerobusbcn/i.test(json));
       for (const match of json.matchAll(/\]\((\/[^)]*)\)/g)) {
-        const href = match[1] ?? "";
+        // 3 Dec 2026: a link may land on a section ("#barcelona-al-desembre"); the path is what must exist.
+        const href = (match[1] ?? "").split("#")[0]!;
         assert.ok(href.startsWith(`/${locale}/`), `${article.key}/${locale} links to ${href}`);
         assert.ok(href.endsWith("/"), href);
         assert.ok(published.has(href), `${article.key}/${locale}: ${href} is not a published path`);

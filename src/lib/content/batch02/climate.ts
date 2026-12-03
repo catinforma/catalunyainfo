@@ -4,12 +4,14 @@ import type { Locale } from "@/lib/i18n/config";
 import { reservoirsSentence } from "@/lib/content/audit-links";
 import { PATHS as TOOL_PATHS } from "@/lib/content/home-tools";
 
-import { SUN_COPY, SUN_SOURCES, SUN_VERIFIED, daylightText, monthExtras, sunMonth, sunRows } from "./climate-months";
+import { CLIMATE_MONTHS, monthAnchor, monthHeading } from "./climate-anchors";
+import { SUN_COPY, SUN_SOURCES, SUN_VERIFIED, daylightLine, daylightText, eventsLine, packLine, sunMonth, sunRows } from "./climate-months";
 import {
   b2Related,
   b2link,
   callout,
   faq,
+  fold,
   h2,
   lead,
   list,
@@ -58,7 +60,10 @@ import {
 // T/TM/Tm/R/H/DR/I values; the help text still reads "periodo 1981-2010 de un
 // conjunto de observatorios" (no 1991-2020 station table). The day counts
 // DN, DT, DH and DD below were added from the same table.
-const VERIFIED = "2026-11-27";
+// 3 Dec 2026 (lot 35B): the 0076 page re-read with curl at 11:06 CET: "Periodo : 1981-2010",
+// "Enero 9.2 13.6 4.7 37 70 3.7 … Agosto 24.4 28.5 20.2 62 68 4.5 … Año 16.1 20.3 11.8 588 69 53.3",
+// every T/TM/Tm/R/H/DR/DN/DT/DH/DD/I value as below; still no 1991-2020 table for the station.
+const VERIFIED = "2026-12-03";
 
 const SOURCES: B2Source[] = [
   { name: "Valores climatológicos normales: Barcelona Aeropuerto", url: "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=0076&k=cat", publisher: "AEMET" },
@@ -128,9 +133,12 @@ const NORMALS: [number, number, number, number, number, number | null][] = [
 ];
 /** AEMET 0076's "Año" row; sunshine is "-" for the year. */
 const YEAR: [number, number, number, number, number] = [16.1, 20.3, 11.8, 588, 53.3];
-/** AEMET 0076, 1981-2010: mean relative humidity (%) per month, then the year (column H). */
+/**
+ * AEMET 0076, 1981-2010: mean relative humidity (%) per month (column H; the
+ * year is 69 %, quoted in the FAQ). Since 3 Dec 2026 in each month's fold,
+ * not a column of the 12-month table.
+ */
 const HUMIDITY = [70, 70, 70, 69, 70, 68, 67, 68, 70, 73, 71, 69] as const;
-const HUMIDITY_YEAR = 69;
 
 /**
  * AEMET 0076, 1981-2010, same table (read 27 Nov 2026): average number of days
@@ -216,11 +224,7 @@ export function climateMonth(index: number) {
 /** Astronomical winter 2026-27, peninsular official time (IGN, read 28 Oct 2026). */
 export const WINTER_START = { date: "2026-12-21", time: "21:50" } as const;
 
-const MONTHS: Record<Locale, string[]> = {
-  ca: ["Gener", "Febrer", "Març", "Abril", "Maig", "Juny", "Juliol", "Agost", "Setembre", "Octubre", "Novembre", "Desembre"],
-  es: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
-  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-};
+const MONTHS = CLIMATE_MONTHS;
 
 const fmt = (locale: Locale, value: number) =>
   locale === "en" ? value.toFixed(1) : value.toFixed(1).replace(".", ",");
@@ -234,19 +238,8 @@ function onDay(locale: Locale, [d, m, y]: Day): string {
   return `${article}${d} ${/^[ao]/.test(month) ? "d'" : "de "}${month} del ${y}`;
 }
 
-/** Heading for each month: "Barcelona al gener" / "Barcelona en enero" / "Barcelona in January". */
-function monthHeading(locale: Locale, i: number): string {
-  const month = MONTHS[locale][i] ?? "";
-  if (locale === "en") return `Barcelona in ${month}`;
-  if (locale === "es") return `Barcelona en ${month.toLowerCase()}`;
-  const lower = month.toLowerCase();
-  return `Barcelona ${/^[ao]/.test(lower) ? "a l'" : "al "}${lower}`;
-}
-
-/** The anchor id of month `i`'s heading in the weather guide, per language (for links into it from other guides). */
-export function monthAnchor(locale: Locale, i: number): string {
-  return slugifyAnchor(monthHeading(locale, i));
-}
+/** The month anchors live in climate-anchors.ts (3 Dec 2026) so other guides can link a month without a cycle. */
+export { monthAnchor };
 
 /**
  * The month H3 in the query's words (19 Nov 2026 plan, docs/SEO_EXPERIMENTS.md
@@ -311,28 +304,54 @@ function daysSentence(locale: Locale, i: number): string {
   return `${W.open}${list}.`;
 }
 
-function monthText(locale: Locale, i: number): string {
-  const [mean, high, low, rain, , sun] = NORMALS[i]!;
-  const [cHigh, cLow, , tropical] = RAVAL[i]!;
-  const [rMax, dMax, rMin, dMin] = RECORDS[i]!;
-  const f = (v: number) => fmt(locale, v);
+/**
+ * The visible part of a month section (3 Dec 2026, lot 35B): the one-line
+ * answer, what singles the month out, and its rain and sunshine, in two or
+ * three sentences from the AEMET row. The rest folds (monthDetail).
+ */
+function monthAnswer(locale: Locale, i: number): string {
+  const [, , , rain, , sun] = NORMALS[i]!;
   const note = MONTH_NOTE[locale][i];
   const lead = note ? `${note} ` : "";
   const summary = monthSummary(locale, i);
-  const counts = daysSentence(locale, i);
   if (locale === "en") {
-    const sunPart = sun === null ? " (AEMET gives no sunshine figure for September)" : `; sunshine: ${sun} hours`;
-    const trop = tropical >= 1 ? ` El Raval averages ${f(tropical)} tropical nights (lows above 20 °C).` : "";
-    return `${summary} ${lead}At the airport the average high is ${f(high)} °C, the low ${f(low)} °C and the mean ${f(mean)} °C (${toF(mean)} °F); in el Raval, in the centre, ${f(cHigh)} and ${f(cLow)} °C (${toF(cHigh)} and ${toF(cLow)} °F). Rain: ${rain} mm${sunPart}; humidity ${HUMIDITY[i]} %. ${counts}${trop} Records for the month at the airport: ${f(rMax)} °C (${toF(rMax)} °F) ${onDay(locale, dMax)} and ${f(rMin)} °C (${toF(rMin)} °F) ${onDay(locale, dMin)}.`;
+    const rest = sun === null ? `Rain: ${rain} mm (AEMET gives no sunshine figure for September).` : `Rain: ${rain} mm; sunshine: ${sun} hours.`;
+    return `${summary} ${lead}${rest}`;
   }
   if (locale === "es") {
-    const sunPart = sun === null ? " (la AEMET no da horas de sol para septiembre)" : `, y hay ${sun} horas de sol`;
-    const trop = tropical >= 1 ? ` El Raval suma de media ${f(tropical)} noches tropicales (mínimas por encima de 20 °C).` : "";
-    return `${summary} ${lead}Máxima media de ${f(high)} °C y mínima de ${f(low)} °C en el aeropuerto (media de ${f(mean)} °C); en el Raval, en el centro, ${f(cHigh)} y ${f(cLow)} °C. Caen ${rain} mm de lluvia${sunPart}. ${counts}${trop} Récords del mes en el aeropuerto: ${f(rMax)} °C ${onDay(locale, dMax)} y ${f(rMin)} °C ${onDay(locale, dMin)}.`;
+    const rest = sun === null ? `Caen ${rain} mm de lluvia (la AEMET no da horas de sol para septiembre).` : `Caen ${rain} mm de lluvia y hay ${sun} horas de sol.`;
+    return `${summary} ${lead}${rest}`;
   }
-  const sunPart = sun === null ? " (l'AEMET no dona hores de sol per al setembre)" : `, i hi ha ${sun} hores de sol`;
+  const rest = sun === null ? `Hi cauen ${rain} mm de pluja (l'AEMET no dona hores de sol per al setembre).` : `Hi cauen ${rain} mm de pluja i hi ha ${sun} hores de sol.`;
+  return `${summary} ${lead}${rest}`;
+}
+
+/** The folded figures of a month: mean, humidity, el Raval, AEMET day counts, tropical nights and the month's records. */
+function monthDetail(locale: Locale, i: number): string {
+  const [mean] = NORMALS[i]!;
+  const [cHigh, cLow, , tropical] = RAVAL[i]!;
+  const [rMax, dMax, rMin, dMin] = RECORDS[i]!;
+  const f = (v: number) => fmt(locale, v);
+  const counts = daysSentence(locale, i);
+  if (locale === "en") {
+    const trop = tropical >= 1 ? ` El Raval averages ${f(tropical)} tropical nights (lows above 20 °C).` : "";
+    return `At the airport the mean is ${f(mean)} °C (${toF(mean)} °F) and humidity ${HUMIDITY[i]} %; in el Raval, in the centre, the average high is ${f(cHigh)} °C and the low ${f(cLow)} °C (${toF(cHigh)} and ${toF(cLow)} °F). ${counts}${trop} Records for the month at the airport: ${f(rMax)} °C (${toF(rMax)} °F) ${onDay(locale, dMax)} and ${f(rMin)} °C (${toF(rMin)} °F) ${onDay(locale, dMin)}.`;
+  }
+  if (locale === "es") {
+    const trop = tropical >= 1 ? ` El Raval suma de media ${f(tropical)} noches tropicales (mínimas por encima de 20 °C).` : "";
+    return `En el aeropuerto la media es de ${f(mean)} °C y la humedad, del ${HUMIDITY[i]} %; en el Raval, en el centro, máxima media de ${f(cHigh)} °C y mínima de ${f(cLow)} °C. ${counts}${trop} Récords del mes en el aeropuerto: ${f(rMax)} °C ${onDay(locale, dMax)} y ${f(rMin)} °C ${onDay(locale, dMin)}.`;
+  }
   const trop = tropical >= 1 ? ` El Raval suma de mitjana ${f(tropical)} nits tropicals (mínimes per sobre de 20 °C).` : "";
-  return `${summary} ${lead}Màxima mitjana de ${f(high)} °C i mínima de ${f(low)} °C a l'aeroport (mitjana de ${f(mean)} °C); al Raval, al centre, ${f(cHigh)} i ${f(cLow)} °C. Hi cauen ${rain} mm de pluja${sunPart}. ${counts}${trop} Rècords del mes a l'aeroport: ${f(rMax)} °C ${onDay(locale, dMax)} i ${f(rMin)} °C ${onDay(locale, dMin)}.`;
+  return `A l'aeroport la mitjana és de ${f(mean)} °C i la humitat, del ${HUMIDITY[i]} %; al Raval, al centre, màxima mitjana de ${f(cHigh)} °C i mínima de ${f(cLow)} °C. ${counts}${trop} Rècords del mes a l'aeroport: ${f(rMax)} °C ${onDay(locale, dMax)} i ${f(rMin)} °C ${onDay(locale, dMin)}.`;
+}
+
+/** The fold's summary: "More January figures: city centre, records, daylight". */
+function monthFoldSummary(locale: Locale, i: number): string {
+  const month = MONTHS[locale][i] ?? "";
+  const lower = month.toLowerCase();
+  if (locale === "en") return `More ${month} figures: city centre, records, daylight`;
+  if (locale === "es") return `Más datos de ${lower}: centro de la ciudad, récords y horas de luz`;
+  return `Més dades ${/^[aeiou]/.test(lower) ? "de l'" : "del "}${lower}: centre de la ciutat, rècords i hores de llum`;
 }
 
 type T = {
@@ -402,9 +421,9 @@ const COPY: Record<Locale, T> = {
     note: "Les mitjanes mensuals són les de l'estació de l'AEMET a l'aeroport del Prat per al període 1981-2010: és el període de referència que l'AEMET publica al seu web, que no té cap taula 1991-2020 per a l'estació, i el Meteocat encara elabora les seves climatologies 1991-2020. Per al centre, l'estació del Meteocat al Raval (2010-2025).",
     tableTitle: "Clima de Barcelona per mesos",
     tableCaption: "Clima de Barcelona per mesos (AEMET, Barcelona Aeroport, 1981-2010)",
-    tableHeaders: ["Mes", "Mitjana", "Màxima mitjana", "Mínima mitjana", "Pluja", "Dies de pluja", "Humitat", "Hores de sol"],
+    tableHeaders: ["Mes", "Màxima", "Mínima", "Mitjana", "Dies de pluja", "Pluja (mm)", "Hores de sol"],
     yearLabel: "Any",
-    tableNote: "Temperatures en °C. Pluja en mm. Dies de pluja: amb 1 mm o més. Humitat: humitat relativa mitjana, en %. L'AEMET no dona hores de sol per al setembre ni per a l'any.",
+    tableNote: "Temperatures en °C. Màxima i mínima: la mitjana de les màximes i de les mínimes de cada dia. Dies de pluja: amb 1 mm o més. L'AEMET no dona hores de sol per al setembre ni per a l'any.",
     noValue: "—",
     monthsTitle: "El temps a Barcelona cada mes",
     monthsIntro: "Mes per mes, les mitjanes de l'aeroport (AEMET, 1981-2010), les del centre (Meteocat, el Raval, 2010-2025) i els rècords del mes a l'aeroport des del 1924 (AEMET, actualitzats el 30 de setembre de 2026).",
@@ -437,11 +456,6 @@ const COPY: Record<Locale, T> = {
       { question: "Quina és la temperatura mitjana de Barcelona?", answer: "16,1 °C l'any a l'aeroport (AEMET, 1981-2010), amb 588 mm de pluja en 53,3 dies. Al Raval, al centre, la mitjana anual va ser de 18,2 °C entre el 2010 i el 2025." },
       { question: "Quan comencen a baixar les temperatures a Barcelona?", answer: "Al setembre: la màxima mitjana passa de 28,5 °C a l'agost a 26,0 °C al setembre, 22,1 °C a l'octubre i 17,3 °C al novembre (AEMET, aeroport, 1981-2010). La baixada més gran és entre l'octubre i el novembre, gairebé 5 graus." },
       { question: "Quina temperatura fa a Barcelona a l'hivern?", answer: "De desembre a febrer, màximes mitjanes de 13,6 a 14,3 °C i mínimes de 4,7 a 5,7 °C a l'aeroport (AEMET, 1981-2010). Al centre, al Raval, les mínimes mitjanes van de 8,6 a 9,8 °C (2010-2025)." },
-      { question: "Quin temps fa a Barcelona al gener?", answer: "Màximes mitjanes de 13,6 °C i mínimes de 4,7 °C, amb 37 mm de pluja en uns quatre dies i 151 hores de sol, segons l'AEMET." },
-      { question: "Quin temps fa a Barcelona a l'agost?", answer: "Màximes mitjanes de 28,5 °C i mínimes de 20,2 °C a l'aeroport, amb 62 mm de pluja, sovint en tempestes, i 278 hores de sol (AEMET). Al Raval les mínimes mitjanes són de 23,6 °C i gairebé totes les nits són tropicals." },
-      { question: "Quin temps fa a Barcelona a l'octubre?", answer: "Màximes mitjanes de 22,1 °C i mínimes de 13,5 °C. És el mes més plujós, amb 91 mm en uns sis dies, i té 182 hores de sol, segons l'AEMET." },
-      { question: "Quin temps fa a Barcelona al novembre?", answer: "Màximes mitjanes de 17,3 °C i mínimes de 8,6 °C, amb 59 mm de pluja en uns cinc dies, segons l'AEMET." },
-      { question: "Quin temps fa a Barcelona al desembre?", answer: "Màximes mitjanes de 14,3 °C i mínimes de 5,7 °C a l'aeroport, amb 40 mm de pluja en uns quatre dies i 141 hores de sol, el mínim de l'any (AEMET). Al Raval la mínima mitjana és de 9,8 °C." },
       { question: "Quan comença l'hivern a Barcelona?", answer: "L'hivern astronòmic 2026-27 comença el 21 de desembre de 2026 a les 21:50, hora oficial peninsular, segons l'Institut Geogràfic Nacional. Climàticament, desembre, gener i febrer són els mesos més freds." },
       { question: "Neva a Barcelona?", answer: "Molt poc: l'AEMET compta 0,4 dies de neu l'any de mitjana a l'aeroport." },
       { question: "Barcelona és humida?", answer: "Moderadament, tot l'any: la humitat relativa mitjana a l'aeroport va del 67 % (juliol) al 73 % (octubre), i és del 69 % de mitjana anual (AEMET, 1981-2010). L'estiu es fa xafogós per les nits càlides, no perquè la humitat pugi." },
@@ -453,9 +467,9 @@ const COPY: Record<Locale, T> = {
     note: "Las medias mensuales son las de la estación de la AEMET en el aeropuerto de El Prat para el periodo 1981-2010: es el periodo de referencia que la AEMET publica en su web, que no tiene tabla 1991-2020 para la estación, y el Meteocat aún elabora sus climatologías 1991-2020. Para el centro, la estación del Meteocat en el Raval (2010-2025).",
     tableTitle: "Clima de Barcelona por meses",
     tableCaption: "Clima de Barcelona por meses (AEMET, Barcelona Aeropuerto, 1981-2010)",
-    tableHeaders: ["Mes", "Media", "Máxima media", "Mínima media", "Lluvia", "Días de lluvia", "Humedad", "Horas de sol"],
+    tableHeaders: ["Mes", "Máxima", "Mínima", "Media", "Días de lluvia", "Lluvia (mm)", "Horas de sol"],
     yearLabel: "Año",
-    tableNote: "Temperaturas en °C. Lluvia en mm. Días de lluvia: con 1 mm o más. Humedad: humedad relativa media, en %. La AEMET no da horas de sol para septiembre ni para el año.",
+    tableNote: "Temperaturas en °C. Máxima y mínima: la media de las máximas y de las mínimas de cada día. Días de lluvia: con 1 mm o más. La AEMET no da horas de sol para septiembre ni para el año.",
     noValue: "—",
     monthsTitle: "El tiempo en Barcelona cada mes",
     monthsIntro: "Mes a mes, las medias del aeropuerto (AEMET, 1981-2010), las del centro (Meteocat, el Raval, 2010-2025) y los récords del mes en el aeropuerto desde 1924 (AEMET, actualizados el 30 de septiembre de 2026).",
@@ -488,11 +502,6 @@ const COPY: Record<Locale, T> = {
       { question: "¿Cuál es la temperatura media de Barcelona?", answer: "16,1 °C al año en el aeropuerto (AEMET, 1981-2010), con 588 mm de lluvia en 53,3 días. En el Raval, en el centro, la media anual fue de 18,2 °C entre 2010 y 2025." },
       { question: "¿Cuándo empiezan a bajar las temperaturas en Barcelona?", answer: "En septiembre: la máxima media pasa de 28,5 °C en agosto a 26,0 °C en septiembre, 22,1 °C en octubre y 17,3 °C en noviembre (AEMET, aeropuerto, 1981-2010). La bajada más grande es entre octubre y noviembre, casi 5 grados." },
       { question: "¿Qué temperatura hace en Barcelona en invierno?", answer: "De diciembre a febrero, máximas medias de 13,6 a 14,3 °C y mínimas de 4,7 a 5,7 °C en el aeropuerto (AEMET, 1981-2010). En el centro, en el Raval, las mínimas medias van de 8,6 a 9,8 °C (2010-2025)." },
-      { question: "¿Qué tiempo hace en Barcelona en enero?", answer: "Máximas medias de 13,6 °C y mínimas de 4,7 °C, con 37 mm de lluvia en unos cuatro días y 151 horas de sol, según la AEMET." },
-      { question: "¿Qué tiempo hace en Barcelona en agosto?", answer: "Máximas medias de 28,5 °C y mínimas de 20,2 °C en el aeropuerto, con 62 mm de lluvia, a menudo en tormentas, y 278 horas de sol (AEMET). En el Raval las mínimas medias son de 23,6 °C y casi todas las noches son tropicales." },
-      { question: "¿Qué clima hace en Barcelona en octubre?", answer: "Máximas medias de 22,1 °C y mínimas de 13,5 °C. Es el mes más lluvioso, con 91 mm en unos seis días, y tiene 182 horas de sol, según la AEMET." },
-      { question: "¿Qué tiempo hace en Barcelona en noviembre?", answer: "Máximas medias de 17,3 °C y mínimas de 8,6 °C, con 59 mm de lluvia en unos cinco días, según la AEMET." },
-      { question: "¿Qué tiempo hace en Barcelona en diciembre?", answer: "Máximas medias de 14,3 °C y mínimas de 5,7 °C en el aeropuerto, con 40 mm de lluvia en unos cuatro días y 141 horas de sol, el mínimo del año (AEMET). En el Raval la mínima media es de 9,8 °C." },
       { question: "¿Cuándo empieza el invierno en Barcelona?", answer: "El invierno astronómico 2026-27 empieza el 21 de diciembre de 2026 a las 21:50, hora oficial peninsular, según el Instituto Geográfico Nacional. En el clima, diciembre, enero y febrero son los meses más fríos." },
       { question: "¿Nieva en Barcelona?", answer: "Muy poco: la AEMET cuenta 0,4 días de nieve al año de media en el aeropuerto." },
       { question: "¿Es húmeda Barcelona?", answer: "Moderadamente, todo el año: la humedad relativa media en el aeropuerto va del 67 % (julio) al 73 % (octubre), y es del 69 % de media anual (AEMET, 1981-2010). El verano resulta bochornoso por las noches cálidas, no porque suba la humedad." },
@@ -504,9 +513,9 @@ const COPY: Record<Locale, T> = {
     note: "The monthly averages are from AEMET's station at El Prat airport for 1981-2010: that is the reference period AEMET publishes on its website, which has no 1991-2020 table for the station, and Meteocat is still preparing its 1991-2020 climatologies. For the city centre, Meteocat's el Raval station (2010-2025).",
     tableTitle: "Barcelona temperature and rainfall by month",
     tableCaption: "Barcelona weather by month (AEMET, Barcelona airport, 1981-2010)",
-    tableHeaders: ["Month", "Mean °C (°F)", "Average high °C (°F)", "Average low °C (°F)", "Rain (mm)", "Rain days", "Humidity", "Sunshine hours"],
+    tableHeaders: ["Month", "High °C (°F)", "Low °C (°F)", "Mean °C (°F)", "Rain days", "Rain (mm)", "Sunshine (hours)"],
     yearLabel: "Year",
-    tableNote: "Temperatures in °C, with °F in brackets (rounded). Rain days: 1 mm or more. Humidity: average relative humidity, %. AEMET gives no sunshine figure for September or for the year.",
+    tableNote: "Temperatures in °C, with °F in brackets (rounded). High and low: the average of each day's maximum and minimum. Rain days: 1 mm or more. AEMET gives no sunshine figure for September or for the year.",
     noValue: "—",
     monthsTitle: "Barcelona weather month by month",
     monthsIntro: "Month by month: the airport averages (AEMET, 1981-2010), the city-centre ones (Meteocat, el Raval, 2010-2025) and each month's records at the airport since 1924 (AEMET, updated 30 September 2026).",
@@ -539,11 +548,6 @@ const COPY: Record<Locale, T> = {
       { question: "What is the average temperature in Barcelona?", answer: "16.1 °C over the year at the airport (AEMET, 1981-2010), with 588 mm of rain on 53.3 days. In el Raval, in the centre, the annual mean was 18.2 °C between 2010 and 2025." },
       { question: "When does it start to cool down in Barcelona?", answer: "In September: the average high goes from 28.5 °C in August to 26.0 °C in September, 22.1 °C in October and 17.3 °C in November (AEMET, airport, 1981-2010). The biggest drop is between October and November, almost 5 degrees." },
       { question: "What is the temperature in Barcelona in winter?", answer: "From December to February, average highs of 13.6 to 14.3 °C and lows of 4.7 to 5.7 °C at the airport (AEMET, 1981-2010). In the centre, el Raval's average lows run from 8.6 to 9.8 °C (2010-2025)." },
-      { question: "What is the weather like in Barcelona in January?", answer: "Average highs of 13.6 °C (56 °F) and lows of 4.7 °C (40 °F), with 37 mm of rain over about four days and 151 hours of sunshine, according to AEMET. Frost is possible at the airport (1.4 days in January on average) but not in the centre." },
-      { question: "What is the weather like in Barcelona in August?", answer: "Average highs of 28.5 °C (83 °F) and lows of 20.2 °C (68 °F) at the airport, a mean of 24.4 °C (76 °F), with 62 mm of rain, often in storms, and 278 hours of sunshine (AEMET). In el Raval the average low is 23.6 °C (74 °F) and nearly every night is tropical." },
-      { question: "What is the weather like in Barcelona in October?", answer: "Average highs of 22.1 °C and lows of 13.5 °C. It is the wettest month, with 91 mm over about six days, and has 182 hours of sunshine, according to AEMET." },
-      { question: "What is the weather like in Barcelona in November?", answer: "Average highs of 17.3 °C (63 °F) and lows of 8.6 °C (47 °F), with 59 mm of rain over about five days and 145 hours of sunshine, according to AEMET." },
-      { question: "What is the weather like in Barcelona in December?", answer: "Average highs of 14.3 °C (58 °F) and lows of 5.7 °C (42 °F) at the airport, with 40 mm of rain over about four days and 141 hours of sunshine, the least of the year (AEMET). In el Raval the average low is 9.8 °C." },
       { question: "When does winter start in Barcelona?", answer: "Astronomical winter 2026-27 begins on 21 December 2026 at 21:50, Spanish mainland time, according to Spain's National Geographic Institute. By climate, December, January and February are the coldest months." },
       { question: "Does it snow in Barcelona?", answer: "Hardly ever: AEMET counts 0.4 snow days a year on average at the airport." },
       { question: "Is Barcelona humid?", answer: "Moderately, all year: average relative humidity at the airport stays between 67 % (July) and 73 % (October), 69 % over the year (AEMET, 1981-2010). Summer feels muggier because of the warm nights, not because humidity rises." },
@@ -579,24 +583,14 @@ function searcherFaq(locale: Locale): { question: string; answer: string }[] {
     const [snow, storm, frost] = DAY_COUNTS[i]!;
     return { high, low, rain, days, sun, snow, storm, frost, cityLow: RAVAL[i]![1] };
   };
-  const [jan, feb, mar, apr, jun, sep, oct, jul, dec] = [m(0), m(1), m(2), m(3), m(5), m(8), m(9), m(6), m(11)];
+  const [jan, feb, sep, oct, jul, dec] = [m(0), m(1), m(8), m(9), m(6), m(11)];
   const yearSnow = f(DAY_COUNTS_YEAR[0]);
-  const month = (i: number) => (locale === "en" ? MONTHS.en[i] : (MONTHS[locale][i] ?? "").toLowerCase());
-  const plain = (i: number, x: ReturnType<typeof m>) =>
-    ({
-      ca: `Màximes mitjanes de ${temp(x.high)} i mínimes de ${temp(x.low)} a l'aeroport, amb ${x.rain} mm de pluja en ${f(x.days)} dies i ${x.sun} hores de sol (AEMET, 1981-2010).`,
-      es: `Máximas medias de ${temp(x.high)} y mínimas de ${temp(x.low)} en el aeropuerto, con ${x.rain} mm de lluvia en ${f(x.days)} días y ${x.sun} horas de sol (AEMET, 1981-2010).`,
-      en: `Average highs of ${temp(x.high)} and lows of ${temp(x.low)} at the airport, with ${x.rain} mm of rain over ${f(x.days)} days and ${x.sun} hours of sunshine in ${month(i)} (AEMET, 1981-2010).`,
-    })[locale];
   if (locale === "en") {
     return [
       { question: "Is it cold in Barcelona in February?", answer: `Cool rather than cold: average highs of ${temp(feb.high)} and lows of ${temp(feb.low)} at the airport, with frost on ${f(feb.frost)} days and snow on ${f(feb.snow)} days in the month on average (AEMET, 1981-2010). In el Raval, in the centre, the average February low is ${temp(feb.cityLow)} (Meteocat, 2010-2025).` },
       { question: "What is the weather like in Barcelona in December and January?", answer: `December: highs of ${temp(dec.high)} and lows of ${temp(dec.low)}, ${f(dec.days)} rainy days and ${dec.sun} hours of sunshine. January, the coldest month: ${temp(jan.high)} and ${temp(jan.low)}, ${f(jan.days)} rainy days and ${jan.sun} hours of sunshine (AEMET, airport, 1981-2010). A coat and layers for the evenings are enough.` },
       { question: "When is the rainy season in Barcelona?", answer: `Autumn. October is the wettest month (${oct.rain} mm on ${f(oct.days)} days) and September the second (${sep.rain} mm on ${f(sep.days)} days), with thunderstorms on ${f(oct.storm)} days in October and ${f(sep.storm)} in September. July is the driest, with ${jul.rain} mm (AEMET, airport, 1981-2010).` },
       { question: "Does it snow in Barcelona in December?", answer: `Almost never. AEMET's average at the airport is ${f(dec.snow)} days of snow in December, ${f(jan.snow)} in January and ${f(feb.snow)} in February: ${yearSnow} a year (1981-2010).` },
-      { question: "What is the weather like in Barcelona in March?", answer: plain(2, mar) },
-      { question: "What is the weather like in Barcelona in April?", answer: plain(3, apr) },
-      { question: "What is the weather like in Barcelona in June?", answer: plain(5, jun) },
     ];
   }
   if (locale === "es") {
@@ -605,9 +599,6 @@ function searcherFaq(locale: Locale): { question: string; answer: string }[] {
       { question: "¿Qué tiempo hace en Barcelona en diciembre y enero?", answer: `Diciembre: máximas de ${temp(dec.high)} y mínimas de ${temp(dec.low)}, ${f(dec.days)} días de lluvia y ${dec.sun} horas de sol. Enero, el mes más frío: ${temp(jan.high)} y ${temp(jan.low)}, ${f(jan.days)} días de lluvia y ${jan.sun} horas de sol (AEMET, aeropuerto, 1981-2010). Basta con un abrigo y capas para la noche.` },
       { question: "¿Cuándo es la época de lluvias en Barcelona?", answer: `En otoño. Octubre es el mes más lluvioso (${oct.rain} mm en ${f(oct.days)} días) y septiembre el segundo (${sep.rain} mm en ${f(sep.days)} días), con tormenta ${f(oct.storm)} días en octubre y ${f(sep.storm)} en septiembre. Julio es el más seco, con ${jul.rain} mm (AEMET, aeropuerto, 1981-2010).` },
       { question: "¿Nieva en Barcelona en diciembre?", answer: `Casi nunca. La media de la AEMET en el aeropuerto es de ${f(dec.snow)} días de nieve en diciembre, ${f(jan.snow)} en enero y ${f(feb.snow)} en febrero: ${yearSnow} al año (1981-2010).` },
-      { question: "¿Qué tiempo hace en Barcelona en marzo?", answer: plain(2, mar) },
-      { question: "¿Qué tiempo hace en Barcelona en abril?", answer: plain(3, apr) },
-      { question: "¿Qué tiempo hace en Barcelona en junio?", answer: plain(5, jun) },
     ];
   }
   return [
@@ -615,69 +606,65 @@ function searcherFaq(locale: Locale): { question: string; answer: string }[] {
     { question: "Quin temps fa a Barcelona al desembre i al gener?", answer: `Desembre: màximes de ${temp(dec.high)} i mínimes de ${temp(dec.low)}, ${f(dec.days)} dies de pluja i ${dec.sun} hores de sol. Gener, el mes més fred: ${temp(jan.high)} i ${temp(jan.low)}, ${f(jan.days)} dies de pluja i ${jan.sun} hores de sol (AEMET, aeroport, 1981-2010). N'hi ha prou amb un abric i capes per al vespre.` },
     { question: "Quan és l'època de pluges a Barcelona?", answer: `A la tardor. L'octubre és el mes més plujós (${oct.rain} mm en ${f(oct.days)} dies) i el setembre el segon (${sep.rain} mm en ${f(sep.days)} dies), amb tempesta ${f(oct.storm)} dies a l'octubre i ${f(sep.storm)} al setembre. El juliol és el més sec, amb ${jul.rain} mm (AEMET, aeroport, 1981-2010).` },
     { question: "Neva a Barcelona al desembre?", answer: `Gairebé mai. La mitjana de l'AEMET a l'aeroport és de ${f(dec.snow)} dies de neu al desembre, ${f(jan.snow)} al gener i ${f(feb.snow)} al febrer: ${yearSnow} l'any (1981-2010).` },
-    { question: "Quin temps fa a Barcelona al març?", answer: plain(2, mar) },
-    { question: "Quin temps fa a Barcelona a l'abril?", answer: plain(3, apr) },
-    { question: "Quin temps fa a Barcelona al juny?", answer: plain(5, jun) },
   ];
 }
 
 function extraFaq(locale: Locale): { question: string; answer: string }[] {
-  const f = (v: number) => fmt(locale, v);
-  const temp = (v: number) => (locale === "en" ? `${f(v)} °C (${toF(v)} °F)` : `${f(v)} °C`);
-  const m = (i: number) => {
-    const [, high, low, rain, days, sun] = NORMALS[i]!;
-    return { high, low, rain, days, sun };
-  };
-  const may = m(4);
-  const jul = m(6);
-  const sep = m(8);
   const dec = sunMonth(11);
   const jun = sunMonth(5);
   const more = searcherFaq(locale);
   if (locale === "en") {
     return [
       ...more,
-      { question: "What is the weather like in Barcelona in May?", answer: `Average highs of ${temp(may.high)} and lows of ${temp(may.low)} at the airport, with ${may.rain} mm of rain over about ${f(may.days)} days and ${may.sun} hours of sunshine (AEMET, 1981-2010).` },
-      { question: "What is the weather like in Barcelona in July?", answer: `Average highs of ${temp(jul.high)} and lows of ${temp(jul.low)} at the airport. It is the driest month, with ${jul.rain} mm of rain, and the sunniest, with ${jul.sun} hours (AEMET, 1981-2010).` },
-      { question: "What is the weather like in Barcelona in September?", answer: `Average highs of ${temp(sep.high)} and lows of ${temp(sep.low)} at the airport, with ${sep.rain} mm of rain over about ${f(sep.days)} days, the second-wettest month (AEMET, 1981-2010). AEMET gives no sunshine figure for September.` },
       { question: "How many hours of daylight does Barcelona get in winter and summer?", answer: `On 15 December 2027 the sun rises at ${dec.sunrise} and sets at ${dec.sunset}: ${daylightText(11)} of daylight. On 15 June it rises at ${jun.sunrise} and sets at ${jun.sunset}: ${daylightText(5)} (official time, Instituto Geográfico Nacional).` },
     ];
   }
   if (locale === "es") {
     return [
       ...more,
-      { question: "¿Qué tiempo hace en Barcelona en mayo?", answer: `Máximas medias de ${temp(may.high)} y mínimas de ${temp(may.low)} en el aeropuerto, con ${may.rain} mm de lluvia en unos ${f(may.days)} días y ${may.sun} horas de sol (AEMET, 1981-2010).` },
-      { question: "¿Qué tiempo hace en Barcelona en julio?", answer: `Máximas medias de ${temp(jul.high)} y mínimas de ${temp(jul.low)} en el aeropuerto. Es el mes más seco, con ${jul.rain} mm de lluvia, y el más soleado, con ${jul.sun} horas (AEMET, 1981-2010).` },
-      { question: "¿Qué tiempo hace en Barcelona en septiembre?", answer: `Máximas medias de ${temp(sep.high)} y mínimas de ${temp(sep.low)} en el aeropuerto, con ${sep.rain} mm de lluvia en unos ${f(sep.days)} días, el segundo mes más lluvioso (AEMET, 1981-2010). La AEMET no da horas de sol para septiembre.` },
       { question: "¿Cuántas horas de luz hay en Barcelona en invierno y en verano?", answer: `El 15 de diciembre de 2027 el sol sale a las ${dec.sunrise} y se pone a las ${dec.sunset}: ${daylightText(11)} de luz. El 15 de junio sale a las ${jun.sunrise} y se pone a las ${jun.sunset}: ${daylightText(5)} (hora oficial, Instituto Geográfico Nacional).` },
     ];
   }
   return [
     ...more,
-    { question: "Quin temps fa a Barcelona al maig?", answer: `Màximes mitjanes de ${temp(may.high)} i mínimes de ${temp(may.low)} a l'aeroport, amb ${may.rain} mm de pluja en uns ${f(may.days)} dies i ${may.sun} hores de sol (AEMET, 1981-2010).` },
-    { question: "Quin temps fa a Barcelona al juliol?", answer: `Màximes mitjanes de ${temp(jul.high)} i mínimes de ${temp(jul.low)} a l'aeroport. És el mes més sec, amb ${jul.rain} mm de pluja, i el més assolellat, amb ${jul.sun} hores (AEMET, 1981-2010).` },
-    { question: "Quin temps fa a Barcelona al setembre?", answer: `Màximes mitjanes de ${temp(sep.high)} i mínimes de ${temp(sep.low)} a l'aeroport, amb ${sep.rain} mm de pluja en uns ${f(sep.days)} dies, el segon mes més plujós (AEMET, 1981-2010). L'AEMET no dona hores de sol per al setembre.` },
     { question: "Quantes hores de llum hi ha a Barcelona a l'hivern i a l'estiu?", answer: `El 15 de desembre del 2027 el sol surt a les ${dec.sunrise} i es pon a les ${dec.sunset}: ${daylightText(11)} de llum. El 15 de juny surt a les ${jun.sunrise} i es pon a les ${jun.sunset}: ${daylightText(5)} (hora oficial, Instituto Geográfico Nacional).` },
   ];
 }
 
+/** 3 Dec 2026 (lot 35B): the two reference tables fold under their sections' text. */
+const TABLE_FOLDS: Record<Locale, { city: string; sun: string }> = {
+  ca: { city: "La taula del centre mes a mes (Meteocat, el Raval, 2010-2025)", sun: "La taula de sortida i posta del sol mes a mes (IGN, 2027)" },
+  es: { city: "La tabla del centro mes a mes (Meteocat, el Raval, 2010-2025)", sun: "La tabla de salida y puesta del sol mes a mes (IGN, 2027)" },
+  en: { city: "The city-centre table, month by month (Meteocat, el Raval, 2010-2025)", sun: "The sunrise and sunset table, month by month (IGN, 2027)" },
+};
+
+/**
+ * 3 Dec 2026 (lot 35B, owner: "fes tot per a que pugem la posició, el CTR"):
+ * the page was 5,600 words and 21 minutes long, and on a phone its 8-column
+ * table stacked into 13 tall cards. Now: the 12-month table sits right under
+ * the lead and stays a grid on a phone (`compact`), each month name linking
+ * its section; the method note follows the table; the month sections come
+ * next, each with its answer, what to wear and what's on in view and the
+ * reference figures (el Raval, humidity, day counts, records, daylight) in a
+ * fold; the city-centre and sunrise tables fold under their text; the twelve
+ * month FAQs that repeated the month sections are gone. No figure changed.
+ */
 function body(locale: Locale) {
   const t = COPY[locale];
   const f = (v: number) => fmt(locale, v);
   // English readers search in °F as often as °C: the conversion sits beside each temperature.
   const temp = (v: number) => (locale === "en" ? cf(v) : f(v));
   const rows = NORMALS.map(([mean, high, low, rain, days, sun], i) => [
-    MONTHS[locale][i] ?? "",
-    temp(mean),
+    `[${MONTHS[locale][i] ?? ""}](#${monthAnchor(locale, i)})`,
     temp(high),
     temp(low),
-    String(rain),
+    temp(mean),
     f(days),
-    `${HUMIDITY[i]} %`,
+    String(rain),
     sun === null ? t.noValue : String(sun),
   ]);
   const [yMean, yHigh, yLow, yRain, yDays] = YEAR;
-  rows.push([t.yearLabel, temp(yMean), temp(yHigh), temp(yLow), String(yRain), f(yDays), `${HUMIDITY_YEAR} %`, t.noValue]);
+  rows.push([t.yearLabel, temp(yHigh), temp(yLow), temp(yMean), f(yDays), String(yRain), t.noValue]);
   const cityRows = RAVAL.map(([high, low, rain, tropical], i) => [
     MONTHS[locale][i] ?? "",
     f(high),
@@ -690,23 +677,26 @@ function body(locale: Locale) {
   return [
     lead(t.lead),
     ...paras(monthJumpLine(locale)),
-    callout("official", verifiedLine(locale, VERIFIED), t.note),
     ...h2(t.tableTitle),
-    table(t.tableCaption, t.tableHeaders, rows, t.tableNote),
-    ...h2(t.cityTitle, ...t.city),
-    table(t.cityCaption, t.cityHeaders, cityRows, t.cityNote),
-    ...h2(SUN_COPY[locale].title, SUN_COPY[locale].intro),
-    table(SUN_COPY[locale].caption, SUN_COPY[locale].headers, sunRows(MONTHS[locale]), `${SUN_COPY[locale].note} ${verifiedLine(locale, SUN_VERIFIED)}`),
+    { ...table(t.tableCaption, t.tableHeaders, rows, t.tableNote), compact: true } as Block,
+    callout("official", verifiedLine(locale, VERIFIED), t.note),
     ...h2(t.monthsTitle, t.monthsIntro),
     ...MONTHS[locale].flatMap((_, i) => [
       monthQueryHeading(locale, i),
-      ...paras(monthText(locale, i), ...monthExtras(locale, i, monthFigures(i))),
+      ...paras(monthAnswer(locale, i), packLine(locale, i, monthFigures(i)), eventsLine(locale, i)),
       ...(i === 0 ? paras(JANUARY_LINK[locale]) : []),
       ...(i === 1 ? paras(WINTER_LINK[locale]) : []),
       ...(i === 11 ? paras(`${DECEMBER_LINK[locale]} ${WINTER_START_LINK[locale]}`) : []),
+      ...fold(monthFoldSummary(locale, i), paras(monthDetail(locale, i), daylightLine(locale, i))),
     ]),
     ...h2(t.seasonsTitle),
     list(...t.seasons),
+    ...h2(t.cityTitle, ...t.city),
+    ...fold(TABLE_FOLDS[locale].city, [table(t.cityCaption, t.cityHeaders, cityRows, t.cityNote)]),
+    ...h2(SUN_COPY[locale].title, SUN_COPY[locale].intro),
+    ...fold(TABLE_FOLDS[locale].sun, [
+      table(SUN_COPY[locale].caption, SUN_COPY[locale].headers, sunRows(MONTHS[locale]), `${SUN_COPY[locale].note} ${verifiedLine(locale, SUN_VERIFIED)}`),
+    ]),
     ...h2(t.recordsTitle, ...t.records),
     ...h2(t.seaTitle, t.sea),
     ...paras(reservoirsSentence(locale)),

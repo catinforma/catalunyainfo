@@ -236,9 +236,10 @@ test("the weather figures are the climate guide's December row and its source pe
   const w = climateMonth(11);
   const climate = CLIMATE.editions.ca.blocks.find((b) => b.type === "table") as { rows: string[][] };
   const december = climate.rows[11]!;
-  assert.equal(december[0], "Desembre");
+  // 3 Dec 2026 (lot 35B): the compact table links each month to its section; columns high, low, mean, rain days, rain, sun.
+  assert.equal(december[0], "[Desembre](#barcelona-al-desembre)");
   const c = (v: number) => v.toFixed(1).replace(".", ",");
-  assert.deepEqual(december.slice(1), [c(w.mean), c(w.high), c(w.low), String(w.rain), c(w.rainDays), `${w.humidity} %`, String(w.sun)]);
+  assert.deepEqual(december.slice(1), [c(w.high), c(w.low), c(w.mean), c(w.rainDays), String(w.rain), String(w.sun)]);
   assert.ok(text(CLIMATE.editions.ca.blocks).includes(`21 de desembre de 2026 a les ${WINTER_START.time}`), "winter start is the climate guide's");
   for (const locale of LOCALES) {
     const f = (v: number) => (locale === "en" ? v.toFixed(1) : v.toFixed(1).replace(".", ","));

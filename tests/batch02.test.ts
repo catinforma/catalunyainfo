@@ -1011,14 +1011,17 @@ test("climate: humidity column from AEMET, °F in English, the answer in the EN 
   for (const locale of ["ca", "es", "en"] as const) {
     const blocks = CLIMATE.editions[locale].blocks as { type: string; headers?: string[]; rows?: string[][] }[];
     const airport = blocks.find((b) => b.type === "table");
-    assert.equal(airport?.headers?.length, 8, `${locale}: humidity column`);
-    assert.equal(airport?.rows?.[9]?.[6], "73 %", `${locale}: October humidity 73 %`);
-    assert.equal(airport?.rows?.[12]?.[6], "69 %", `${locale}: annual humidity 69 %`);
+    // 3 Dec 2026 (lot 35B): the 12-month table is the compact 7-column one (high, low, mean, rain days, rain, sun);
+    // humidity moved into each month's fold.
+    assert.equal(airport?.headers?.length, 7, `${locale}: compact 12-month table`);
+    const text = bodyToPlainText(CLIMATE.editions[locale].blocks);
+    assert.match(text, /73 %/, `${locale}: October humidity 73 % in the month fold`);
+    assert.match(text, /69 %/, `${locale}: annual humidity 69 % in the FAQ`);
   }
   const en = CLIMATE.editions.en;
   const airport = (en.blocks as { type: string; rows?: string[][] }[]).find((b) => b.type === "table");
-  assert.equal(airport?.rows?.[0]?.[2], "13.6 (56)", "January high in °C (°F)");
-  assert.equal(airport?.rows?.[7]?.[2], "28.5 (83)", "August high in °C (°F)");
+  assert.equal(airport?.rows?.[0]?.[1], "13.6 (56)", "January high in °C (°F)");
+  assert.equal(airport?.rows?.[7]?.[1], "28.5 (83)", "August high in °C (°F)");
   assert.ok(en.seoTitle.length <= 60 && en.seoDescription.length <= 155);
   // 11 Nov 2026 (CTR retitles, docs/SEO_EXPERIMENTS.md): the answer-only
   // snippet (coldest, warmest, wettest) took 0.2-0.5 % at 7-8; the title now
@@ -1028,7 +1031,7 @@ test("climate: humidity column from AEMET, °F in English, the answer in the EN 
   assert.match(en.seoDescription, /^Month by month: .*January highs of 13\.6 °C \(56 °F\), August 28\.5 °C \(83 °F\)/);
   const first = bodyToPlainText(en.blocks).slice(0, 220);
   assert.match(first, /January.*coldest.*13\.6 °C \(56 °F\)/, "answer in the first lines");
-  assert.equal(CLIMATE.verifiedAt, "2026-11-27"); // AEMET 0076 re-read in batch 8G (same values)
+  assert.equal(CLIMATE.verifiedAt, "2026-12-03"); // AEMET 0076 re-read in lot 35B (same values)
 });
 
 /**

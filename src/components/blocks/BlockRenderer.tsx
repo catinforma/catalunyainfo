@@ -247,7 +247,7 @@ function BlockView({ block, context }: { block: Block; context: BlockContext }) 
       return (
         <>
         {block.jumpLabel && block.rowIds ? <TableJumpList label={block.jumpLabel} rows={block.rows} ids={block.rowIds} /> : null}
-        <div className="ci-table-wrap">
+        <div className={block.compact ? "ci-table-wrap ci-table-wrap--grid" : "ci-table-wrap"}>
           {/*
             Explicit ARIA roles are set even though this is a real <table>.
             Below 40rem the CSS restyles the rows as stacked cards, and changing
@@ -256,7 +256,7 @@ function BlockView({ block, context }: { block: Block; context: BlockContext }) 
             every width. `data-label` carries the column name into the stacked
             layout, where the header row is hidden.
           */}
-          <table className={block.tapLinks ? "ci-table ci-table--taplinks" : "ci-table"} role="table">
+          <table className={["ci-table", block.tapLinks ? "ci-table--taplinks" : "", block.compact ? "ci-table--grid" : ""].filter(Boolean).join(" ")} role="table">
             {block.caption ? <caption>{block.caption}</caption> : null}
             <thead>
               <tr role="row">

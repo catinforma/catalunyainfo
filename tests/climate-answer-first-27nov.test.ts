@@ -65,9 +65,9 @@ test("weather guide: January links the Jan-Feb hub, December the winter-start gu
 
 test("weather guide: FAQs in the searchers' words, figures from the tables", () => {
   const q: Record<(typeof LOCALES)[number], string[]> = {
-    ca: ["Fa fred a Barcelona al febrer?", "Quin temps fa a Barcelona al desembre i al gener?", "Quan és l'època de pluges a Barcelona?", "Neva a Barcelona al desembre?", "Quin temps fa a Barcelona al març?", "Quin temps fa a Barcelona a l'abril?", "Quin temps fa a Barcelona al juny?"],
-    es: ["¿Hace frío en Barcelona en febrero?", "¿Qué tiempo hace en Barcelona en diciembre y enero?", "¿Cuándo es la época de lluvias en Barcelona?", "¿Nieva en Barcelona en diciembre?", "¿Qué tiempo hace en Barcelona en marzo?", "¿Qué tiempo hace en Barcelona en abril?", "¿Qué tiempo hace en Barcelona en junio?"],
-    en: ["Is it cold in Barcelona in February?", "What is the weather like in Barcelona in December and January?", "When is the rainy season in Barcelona?", "Does it snow in Barcelona in December?", "What is the weather like in Barcelona in March?", "What is the weather like in Barcelona in April?", "What is the weather like in Barcelona in June?"],
+    ca: ["Fa fred a Barcelona al febrer?", "Quin temps fa a Barcelona al desembre i al gener?", "Quan és l'època de pluges a Barcelona?", "Neva a Barcelona al desembre?"],
+    es: ["¿Hace frío en Barcelona en febrero?", "¿Qué tiempo hace en Barcelona en diciembre y enero?", "¿Cuándo es la época de lluvias en Barcelona?", "¿Nieva en Barcelona en diciembre?"],
+    en: ["Is it cold in Barcelona in February?", "What is the weather like in Barcelona in December and January?", "When is the rainy season in Barcelona?", "Does it snow in Barcelona in December?"],
   };
   for (const locale of LOCALES) {
     const faq = blocksOf(locale).find((b) => b.type === "faq")!;
