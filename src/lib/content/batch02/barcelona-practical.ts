@@ -211,6 +211,82 @@ function versusBlocks(locale: "ca" | "es" | "en"): Block[] {
 }
 
 /**
+ * 3 Dec 2026 (lot 35C, owner: "fes tot per a que pugem la posició, el CTR"): GSC 6 Nov-3 Dec has
+ * "t-usual vs t-casual barcelona 2026 which barcelona metro card should you buy" and the ES page's
+ * "t casual precio" (45 at 8.2), "precio t casual 2026" (38 at 8.3). Top 3 read 3 Dec 2026 (ES "t casual
+ * precio": redtransporte.com, mapametrobarcelona.com, mesto-barcelona.cz; EN "t casual barcelona":
+ * tmb.cat, barcelona-tourist-guide.com, mesto-barcelona.cz): they list the prices (redtransporte's zone
+ * columns are shifted one place for T-usual, T-dia, T-grup and T-familiar) but none says which pass pays
+ * off for someone who travels every week, none names the official source, none dates the fares.
+ *
+ * So: one table computed from CURRENT_FARES (zone 1, four weeks, the T-usual's 30 days cover them),
+ * the T-casual counted at a tenth of its price per journey, and the T-usual's break-even per zone.
+ * No figure is typed: the drift test (tests/transport-fares.test.ts) allows exactly these products.
+ * T-jove from the same TMB table and ATM's T-jove page (read 3 Dec 2026, see FARES_2026.tJove).
+ */
+export const WEEKLY_JOURNEYS = [2, 4, 5, 10, 14] as const;
+export const WEEKS = 4;
+
+/** Journeys in 30 days from which the T-usual costs less than the T-casual, per zone. */
+export function usualBreakEven(zone: "1" | "2" | "3"): number {
+  const z = CURRENT_FARES.zones[zone];
+  return Math.floor(z.tUsual / (z.tCasual / 10)) + 1;
+}
+
+const WHICH_COPY = {
+  ca: {
+    title: "Quina surt a compte si fas trajectes cada setmana?",
+    caption: (year: number) => `Una zona, quatre setmanes, preus del ${year}`,
+    headers: ["Viatges per setmana", "En 4 setmanes", "Bitllets senzills", "T-casual", "T-usual (30 dies)", "Més barata"],
+    note: "La T-casual, comptada al preu de cada viatge (una desena part de la targeta); es compra de deu en deu viatges.",
+    text: (b1: number, b2: number, b3: number) =>
+      `Amb els preus oficials, la **T-usual** surt més barata que la T-casual a partir de **${b1} viatges en 30 dies** en una zona (unes quatre o cinc per setmana), ${b2} en dues zones i ${b3} en tres. Per sota d'aquesta xifra, la T-casual.`,
+    jove: (jove: string, usual: string) =>
+      `**Menys de 30 anys:** la **T-jove** costa **${jove}** per 90 dies il·limitats a les set zones, menys que tres T-usual d'una zona (3 × ${usual}), i val a les estacions Aeroport T1 i T2 (ATM).`,
+  },
+  es: {
+    title: "¿Qué tarjeta compensa si viajas cada semana?",
+    caption: (year: number) => `Una zona, cuatro semanas, precios de ${year}`,
+    headers: ["Viajes por semana", "En 4 semanas", "Billetes sencillos", "T-casual", "T-usual (30 días)", "Más barata"],
+    note: "La T-casual, contada al precio de cada viaje (una décima parte de la tarjeta); se compra de diez en diez viajes.",
+    text: (b1: number, b2: number, b3: number) =>
+      `Con los precios oficiales, la **T-usual** sale más barata que la T-casual a partir de **${b1} viajes en 30 días** en una zona (unos cuatro o cinco por semana), ${b2} en dos zonas y ${b3} en tres. Por debajo de esa cifra, la T-casual.`,
+    jove: (jove: string, usual: string) =>
+      `**Menores de 30 años:** la **T-jove** cuesta **${jove}** por 90 días ilimitados en las siete zonas, menos que tres T-usual de una zona (3 × ${usual}), y vale en las estaciones Aeroport T1 y T2 (ATM).`,
+  },
+  en: {
+    title: "Which pass pays off if you travel every week?",
+    caption: (year: number) => `One zone, four weeks, ${year} fares`,
+    headers: ["Journeys a week", "In 4 weeks", "Single tickets", "T-casual", "T-usual (30 days)", "Cheapest"],
+    note: "The T-casual is counted at the price of each journey (a tenth of the card); it is sold ten journeys at a time.",
+    text: (b1: number, b2: number, b3: number) =>
+      `On the official fares, the **T-usual** costs less than the T-casual from **${b1} journeys in 30 days** in one zone (about four or five a week), from ${b2} in two zones and ${b3} in three. Below that, the T-casual.`,
+    jove: (jove: string, usual: string) =>
+      `**Under 30:** the **T-jove** costs **${jove}** for 90 days of unlimited travel in all seven zones, less than three one-zone T-usuals (3 × ${usual}), and it is valid at the Aeroport T1 and T2 stations (ATM).`,
+  },
+} as const;
+
+function whichPassBlocks(locale: "ca" | "es" | "en"): Block[] {
+  const t = WHICH_COPY[locale];
+  const z = CURRENT_FARES.zones["1"];
+  const perJourney = z.tCasual / 10;
+  const rows = WEEKLY_JOURNEYS.map((weekly) => {
+    const n = weekly * WEEKS;
+    const casual = Math.round(n * perJourney * 100) / 100;
+    const single = Math.round(n * z.single * 100) / 100;
+    return [String(weekly), String(n), euros(single, locale), euros(casual, locale), euros(z.tUsual, locale), casual <= z.tUsual ? "T-casual" : "T-usual"];
+  });
+  return [
+    ...h2(t.title),
+    table(t.caption(CURRENT_FARES.year), [...t.headers], rows, t.note),
+    ...paras(
+      t.text(usualBreakEven("1"), usualBreakEven("2"), usualBreakEven("3")),
+      t.jove(euros(CURRENT_FARES.tJove, locale), euros(z.tUsual, locale)),
+    ),
+  ];
+}
+
+/**
  * 25 Nov 2026 (GSC 28 d, EN: "t casual barcelona" 142 impressions at 9.0,
  * "barcelona travel pass cost 24hrs" 74 at 6.8, "t-dia barcelona", "barcelona
  * metro tickets price"): price, coverage and where to buy in one compact table
@@ -396,7 +472,7 @@ export const TRANSPORT: B2Article = {
         ),
         table("Preus de TMB per zones, 2026", ["Zones", "Bitllet senzill", "T-casual (10 viatges)", "T-dia (24 h)", "T-usual (30 dies)"], ZONE_FARES, "Font: TMB, preus vigents des del 15 de gener de 2026; la T-usual porta la bonificació del 50 % aprovada per l'ATM amb aportació de l'Estat (TMB cita el Reial decret llei 17/2025). Barcelona i el Prat de Llobregat són a la zona 1."),
         ...paras(
-          `Aquests preus valen fins al pròxim canvi de tarifes de l'ATM; a 25 de novembre de 2026 ni l'ATM ni TMB no han publicat els del 2027 (l'any passat l'ATM els va aprovar el 19 de desembre). Les ajudes estatals del 2027 i la T-usual, més amunt a «Fins quan valen».`,
+          `Aquests preus valen fins al pròxim canvi de tarifes de l'ATM; a ${dayMonthYear(FARES_AS_OF, "ca")} ni l'ATM ni TMB no han publicat els del 2027 (l'any passat l'ATM els va aprovar el 19 de desembre). Les ajudes estatals del 2027 i la T-usual, més amunt a «Fins quan valen».`,
           "**Quantes zones necessites?** Compta el sector tarifari d'on surts i el d'arribada: per anar de Barcelona (zona 1) a Sabadell (zona 2C) cal un títol de 2 zones, segons TMB. Badalona i Montgat són a la zona 1; el Masnou (amb Ocata) i Premià de Mar, a la zona 2. Cada viatge permet fins a 3 transbordaments en 75 minuts en una zona, 15 minuts més per cada zona addicional. La T-casual en targeta de cartró T-mobilitat costa 1 € més.",
           `Per anar a Sitges amb títols integrats de l'ATM calen 3 zones (T-casual de 3 zones, 34,70 €); ho detallem a ${b2link("sitges", "ca", "el tren de Barcelona a Sitges")}.`,
           `L'R5 de Plaça Espanya a Montserrat són 4 zones, però el cremallera i l'Aeri no accepten la T-casual: ${b2link("montserratFree", "ca", "quin bitllet comprar per al cremallera o l'Aeri de Montserrat")}.`,
@@ -442,6 +518,7 @@ export const TRANSPORT: B2Article = {
         ),
         ...daysBlocks("ca"),
         ...versusBlocks("ca"),
+        ...whichPassBlocks("ca"),
         ...h2("Quina triaria segons el viatge?"),
         table(
           "Per on començar a mirar segons el tipus de viatge",
@@ -463,6 +540,7 @@ export const TRANSPORT: B2Article = {
         ]),
         ...paras(
           `Per saber fins a quina hora pots fer servir la targeta cada nit, mira ${b2link("hours", "ca", "l'horari del metro, el tramvia i el NitBus")}; per arribar des de l'aeroport, ${b2link("airport", "ca", "l'autobús, el metro i el tren de l'aeroport al centre")}.`,
+          `Per Nadal i Cap d'Any l'horari del metro canvia algunes nits (segons l'horari general de TMB, el 24 de desembre tanca a les 23:00 i el 31 no tanca): ${b2link("christmasTransport", "ca", "metro, bus i trens per Nadal i Cap d'Any")}.`,
           `Si has vingut amb cotxe, mira també ${b2link("zbe", "ca", "què cal fer amb un vehicle estranger a la ZBE")} i ${b2link("parking", "ca", "com funcionen la zona blava i la verda")}.`,
           `Si hi ha una vaga convocada, consulta ${b2link("strikes", "ca", "què funciona els dies de vaga")}: hi afegim els serveis mínims oficials de metro, bus i Rodalies quan es publiquen.`,
           `Abans d'agafar un tren de Rodalies, mira [les incidències de Rodalies avui, línia per línia](${rodaliesHub("ca")}).`,
@@ -502,7 +580,7 @@ export const TRANSPORT: B2Article = {
         ),
         table("Precios de TMB por zonas, 2026", ["Zonas", "Billete sencillo", "T-casual (10 viajes)", "T-dia (24 h)", "T-usual (30 días)"], ZONE_FARES, "Fuente: TMB, precios vigentes desde el 15 de enero de 2026; la T-usual lleva la bonificación del 50 % aprobada por la ATM con aportación del Estado (TMB cita el Real Decreto-ley 17/2025). Barcelona y El Prat de Llobregat están en la zona 1."),
         ...paras(
-          `Estos precios valen hasta el próximo cambio de tarifas de la ATM; a 25 de noviembre de 2026 ni la ATM ni TMB han publicado los de 2027 (el año pasado la ATM los aprobó el 19 de diciembre). Las ayudas estatales de 2027 y la T-usual, más arriba en «Hasta cuándo valen».`,
+          `Estos precios valen hasta el próximo cambio de tarifas de la ATM; a ${dayMonthYear(FARES_AS_OF, "es")} ni la ATM ni TMB han publicado los de 2027 (el año pasado la ATM los aprobó el 19 de diciembre). Las ayudas estatales de 2027 y la T-usual, más arriba en «Hasta cuándo valen».`,
           "**¿Cuántas zonas necesitas?** Cuenta el sector tarifario de salida y el de llegada: para ir de Barcelona (zona 1) a Sabadell (zona 2C) hace falta un título de 2 zonas, según TMB. Badalona y Montgat están en la zona 1; El Masnou (con Ocata) y Premià de Mar, en la zona 2. Cada viaje permite hasta 3 transbordos en 75 minutos en una zona, 15 minutos más por cada zona adicional. La T-casual en tarjeta de cartón T-mobilitat cuesta 1 € más.",
           `Para ir a Sitges con títulos integrados de la ATM hacen falta 3 zonas (T-casual de 3 zonas, 34,70 €); lo detallamos en ${b2link("sitges", "es", "el tren de Barcelona a Sitges")}.`,
           `La R5 de Plaça Espanya a Montserrat son 4 zonas, pero el cremallera y el teleférico no aceptan la T-casual: ${b2link("montserratFree", "es", "qué billete comprar para el cremallera o el teleférico de Montserrat")}.`,
@@ -541,6 +619,7 @@ export const TRANSPORT: B2Article = {
         ),
         ...daysBlocks("es"),
         ...versusBlocks("es"),
+        ...whichPassBlocks("es"),
         ...h2("Qué miraría según el viaje"),
         table(
           "Por dónde empezar a mirar según el tipo de viaje",
@@ -562,6 +641,7 @@ export const TRANSPORT: B2Article = {
         ]),
         ...paras(
           `Para saber hasta qué hora puedes usar la tarjeta cada noche, mira ${b2link("hours", "es", "el horario del metro, el tranvía y el NitBus")}; para llegar desde el aeropuerto, ${b2link("airport", "es", "el autobús, el metro y el tren del aeropuerto al centro")}.`,
+          `En Navidad y Nochevieja el horario del metro cambia algunas noches (según el horario general de TMB, el 24 de diciembre cierra a las 23:00 y el 31 no cierra): ${b2link("christmasTransport", "es", "metro, bus y trenes en Navidad y Nochevieja")}.`,
           `Si has venido en coche, mira también ${b2link("zbe", "es", "qué hacer con un vehículo extranjero en la ZBE")} y ${b2link("parking", "es", "cómo funcionan la zona azul y la verde")}.`,
           `Si hay una huelga convocada, consulta ${b2link("strikes", "es", "qué funciona los días de huelga")}: añadimos los servicios mínimos oficiales de metro, bus y Rodalies cuando se publican.`,
           `Antes de coger un tren de Rodalies, mira [las incidencias de Rodalies hoy, línea por línea](${rodaliesHub("es")}).`,
@@ -601,7 +681,7 @@ export const TRANSPORT: B2Article = {
         ),
         table("TMB fares by zone, 2026", ["Zones", "Single ticket", "T-casual (10 journeys)", "T-dia (24 h)", "T-usual (30 days)"], ZONE_FARES_EN, "Source: TMB, prices in force from 15 January 2026; the T-usual carries the 50% reduction approved by ATM with State funding (TMB cites Royal Decree-Law 17/2025). Barcelona and El Prat de Llobregat are in zone 1."),
         ...paras(
-          `These prices apply until ATM's next fare change; as of 25 November 2026 neither ATM nor TMB had published the 2027 fares (last year ATM approved them on 19 December). State aid for 2027 and the T-usual: see "Valid until" above.`,
+          `These prices apply until ATM's next fare change; as of ${dayMonthYear(FARES_AS_OF, "en")} neither ATM nor TMB had published the 2027 fares (last year ATM approved them on 19 December). State aid for 2027 and the T-usual: see "Valid until" above.`,
           "**How many zones do you need?** Count the fare sector you leave from and the one you arrive in: Barcelona (zone 1) to Sabadell (zone 2C) needs a 2-zone ticket, according to TMB. Badalona and Montgat are in zone 1; El Masnou (with Ocata) and Premià de Mar in zone 2. Each journey allows up to 3 transfers within 75 minutes in one zone, plus 15 minutes for each extra zone. A T-casual on a cardboard T-mobilitat card costs €1 more.",
           `Sitges is 3 zones on ATM integrated tickets (a 3-zone T-casual is €34.70): see ${b2link("sitges", "en", "the Barcelona to Sitges train")}.`,
           `The R5 from Plaça Espanya to Montserrat is 4 zones, but the rack railway and the cable car do not take the T-casual: ${b2link("montserratFree", "en", "which ticket to buy for the Montserrat cable car or rack railway")}.`,
@@ -640,6 +720,7 @@ export const TRANSPORT: B2Article = {
         ),
         ...daysBlocks("en"),
         ...versusBlocks("en"),
+        ...whichPassBlocks("en"),
         ...h2("Which pass should you buy?"),
         table(
           "A starting point, not a ranking",
@@ -664,6 +745,7 @@ export const TRANSPORT: B2Article = {
         ]),
         ...paras(
           `To know how late you can use your pass each night, see ${b2link("hours", "en", "Barcelona metro hours and night buses")}; from the airport, see ${b2link("airport", "en", "the bus, metro and train from the airport to the centre")}.`,
+          `Over Christmas and New Year the metro's hours change on a few nights (on TMB's standing timetable it closes at 23:00 on 24 December and runs all night on the 31st): ${b2link("christmasTransport", "en", "metro, buses and trains at Christmas and New Year")}.`,
           `Driving in? See ${b2link("zbe", "en", "what foreign-registered cars must do first")} and ${b2link("parking", "en", "how the blue and green parking zones work")}.`,
           `If a strike has been called, check ${b2link("strikes", "en", "what runs on strike days")}: we add the official minimum services for the metro, buses and Rodalies as they are published.`,
           `Before you take a Rodalies train, check [Rodalies disruptions today](${rodaliesHub("en")}).`,

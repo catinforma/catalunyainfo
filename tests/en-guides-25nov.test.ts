@@ -47,7 +47,7 @@ test("transport: a price table sits under the card-price H2, before the selector
     assert.doesNotMatch(after, /no extension|cap pròrroga|ninguna prórroga|todavía no hay prórroga/i, `${locale}: no stale "no extension"`);
     assert.ok(after.includes(FARES_AS_OF.slice(8).replace(/^0/, "")), `${locale}: read date ${FARES_AS_OF}`);
   }
-  assert.equal(FARES_AS_OF, "2026-11-25");
+  assert.equal(FARES_AS_OF, "2026-12-03"); // ATM and TMB re-read 3 Dec 2026 (lot 35C)
 });
 
 test("the aid text keeps the decree-law's limits: the T-usual's 50% is ATM's, the 20% from 1 July 2027 is conditional", () => {

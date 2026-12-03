@@ -101,3 +101,62 @@ test("metro hours: the EN snippet and every lead give the last-metro answer firs
   }
   assert.equal(HOURS.verifiedAt, "2026-10-30");
 });
+
+/* -------------------------------------------------------------------------- */
+/* Lot 35C (3 Dec 2026): the next seven days, and Christmas 2026-27           */
+/* -------------------------------------------------------------------------- */
+
+test("the week fold: seven days from today, TMB's rules, holidays marked", async () => {
+  const { metroWeek } = await import("../src/lib/content/metro/tonight.ts");
+  const ca = metroWeek("2026-12-03", "ca");
+  assert.equal(ca.rows.length, 7);
+  assert.deepEqual(ca.rows.map((r) => r.hours), [
+    "5:00 – 24:00", // Thu 3
+    "5:00 – 2:00", // Fri 4
+    "5:00 – tota la nit", // Sat 5
+    "obert des de la nit anterior – 24:00", // Sun 6
+    "5:00 – 2:00", // Mon 7, eve of 8 Dec
+    "5:00 – 24:00", // Tue 8, Immaculate Conception
+    "5:00 – 24:00",
+  ]);
+  assert.equal(ca.rows[5]?.holiday, true);
+  assert.equal(ca.rows[0]?.day, "dijous 3 de desembre");
+  assert.equal(metroWeek("2026-12-03", "en").rows[1]?.day, "Friday 4 December");
+});
+
+test("Christmas 2026-27 table: standing rules on this season's days, last season beside them, in a window", async () => {
+  const { christmasMetroRows, bridgeLine } = await import("../src/lib/content/batch02/hours.ts");
+  const en = christmasMetroRows("en");
+  assert.deepEqual(en.map((r) => r[1]), [
+    "until 23:00 (standing timetable)", // Thu 24 Dec
+    "until 2:00 (standing timetable)", // Fri 25 Dec
+    "all night (standing timetable)", // Sat 26 Dec
+    "all night (standing timetable)", // Thu 31 Dec
+    "until 2:00 (standing timetable)", // Fri 1 Jan
+    "until 2:00 (standing timetable)", // Tue 5 Jan, eve of Epiphany
+    "until midnight (standing timetable)", // Wed 6 Jan
+  ]);
+  assert.match(en[1]?.[2] ?? "", /\(2025\)$/);
+  assert.equal(bridgeLine("es"), "**Puente de diciembre:** sábado 5 de diciembre, toda la noche; domingo 6 de diciembre, hasta medianoche; lunes 7 de diciembre, hasta las 2:00; martes 8 de diciembre, hasta medianoche.");
+  for (const locale of ["ca", "es", "en"] as const) {
+    const windows = HOURS.editions[locale].blocks.filter((b) => b.type === "dateWindow") as unknown as { until: string; on: { type: string }[] }[];
+    assert.equal(windows.length, 2, `${locale}: Christmas section and bridge line`);
+    assert.equal(windows[0]?.until, "2027-01-07T00:00:00+01:00");
+    assert.equal(windows[1]?.until, "2026-12-09T00:00:00+01:00");
+    assert.ok(windows[0]?.on.some((b) => b.type === "table"), `${locale}: the table is inside the window`);
+  }
+});
+
+test("date guard: TMB's Christmas 2026-27 notice is re-read by 7, 23 and 30 December", async () => {
+  const { METRO_XMAS_AS_OF, metroXmasRereadDue } = await import("../src/lib/content/batch02/hours.ts");
+  assert.equal(metroXmasRereadDue("2026-12-06", "2026-12-03"), null);
+  assert.equal(metroXmasRereadDue("2026-12-07", "2026-12-03"), "2026-12-07");
+  assert.equal(metroXmasRereadDue("2026-12-23", "2026-12-08"), "2026-12-23");
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const due = metroXmasRereadDue(today);
+  assert.equal(
+    due,
+    null,
+    `On ${today} the metro guide's Christmas section was last read on ${METRO_XMAS_AS_OF}, before the ${due} re-read. Read TMB's press room (https://noticies.tmb.cat/sala-de-premsa) and ATM's notes (https://www.atm.cat/comunicacio/sala-de-premsa/notes-de-premsa). If TMB has published its Christmas 2026-27 hours, fill ANNOUNCED_2026_27.metro in src/lib/content/batch02/christmas-transport.ts (the table follows). Then move METRO_XMAS_AS_OF in src/lib/content/batch02/hours.ts and publish the \`hours\` group.`,
+  );
+});

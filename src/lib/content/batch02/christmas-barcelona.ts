@@ -691,7 +691,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
       metroTable("ca"),
       ...paras(
         "**Autobusos:** el 24 de desembre els autobusos de TMB fan l'última sortida des de la parada d'origen a les 22:00, «com cada any», segons TMB el 2025. Per a la temporada 2025-26, TMB va avisar que el Barcelona Bus Turístic no circularia el dia de Nadal ni el d'Any Nou.",
-        `Per als autobusos nocturns i el detall de cada nit, mira ${b2link("hours", "ca", "l'horari del metro i del NitBus")}. La nit de Cap d'Any, el metro no tanca: l'espectacle, els accessos i les estacions són a ${b2link("newYear", "ca", "la guia de Cap d'Any a Barcelona")}.`,
+        `Per als autobusos nocturns i el detall de cada nit, mira ${b2link("hours", "ca", "l'horari del metro i del NitBus")}. La nit de Cap d'Any, el metro no tanca: l'espectacle, els accessos i les estacions són a ${b2link("newYear", "ca", "la guia de Cap d'Any a Barcelona")}. Per moure't aquests dies, ${b2link("transport", "ca", "quina targeta surt a compte: T-casual, T-dia o Hola Barcelona")}.`,
         `Si hi vas en cotxe: el diumenge, fora de la platja, la zona blava i la verda no es paguen; el dissabte, la blava del centre sí. Preus i horaris a ${b2link("parking", "ca", "zona blava i verda de Barcelona")}.`,
       ),
       ...h2(
@@ -811,7 +811,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
       metroTable("es"),
       ...paras(
         "**Autobuses:** el 24 de diciembre los autobuses de TMB hacen la última salida desde la parada de origen a las 22:00, «como cada año», según TMB en 2025. Para la temporada 2025-26, TMB avisó de que el Barcelona Bus Turístic no circularía el día de Navidad ni el de Año Nuevo.",
-        `Para los autobuses nocturnos y el detalle de cada noche, mira ${b2link("hours", "es", "el horario del metro y del NitBus")}. En Nochevieja el metro no cierra: el espectáculo, los accesos y las estaciones están en ${b2link("newYear", "es", "la guía de Nochevieja en Barcelona")}.`,
+        `Para los autobuses nocturnos y el detalle de cada noche, mira ${b2link("hours", "es", "el horario del metro y del NitBus")}. En Nochevieja el metro no cierra: el espectáculo, los accesos y las estaciones están en ${b2link("newYear", "es", "la guía de Nochevieja en Barcelona")}. Para moverte estos días, ${b2link("transport", "es", "qué tarjeta compensa: T-casual, T-dia o Hola Barcelona")}.`,
         `Si vas en coche: el domingo, fuera de la playa, la zona azul y la verde no se pagan; el sábado, la azul del centro sí. Precios y horarios en ${b2link("parking", "es", "zona azul y verde de Barcelona")}.`,
       ),
       ...h2(
@@ -930,7 +930,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
     metroTable("en"),
     ...paras(
       "**Buses:** on 24 December TMB buses make their last departures from the first stop at 22:00, \"as every year\", TMB said in 2025. For the 2025-26 season TMB said the Barcelona Bus Turístic would not run on Christmas Day or New Year's Day.",
-      `For night buses and each night's details, see ${b2link("hours", "en", "Barcelona metro hours and night buses")}. On New Year's Eve the metro does not close: the show, the entry points and the nearest stations are in ${b2link("newYear", "en", "New Year's Eve in Barcelona")}.`,
+      `For night buses and each night's details, see ${b2link("hours", "en", "Barcelona metro hours and night buses")}. On New Year's Eve the metro does not close: the show, the entry points and the nearest stations are in ${b2link("newYear", "en", "New Year's Eve in Barcelona")}. To get around those days, see ${b2link("transport", "en", "which pass is worth it: T-casual, T-dia or Hola Barcelona")}.`,
     ),
     ...h2(
       "Catalan Christmas traditions, briefly",
