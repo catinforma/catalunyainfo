@@ -1,0 +1,55 @@
+{
+  "id": "botigues-obertes-6-8-desembre-2026",
+  "hub": {
+    "ca": "/ca/guies/botigues-obertes-festius-catalunya/",
+    "es": "/es/guias/tiendas-abiertas-festivos-cataluna/"
+  },
+  "image": "/img/16x9/botigues-carrer-llums-nadal.jpg",
+  "imageAlt": {
+    "ca": "Carrer comercial amb els llums de Nadal encesos",
+    "es": "Calle comercial con las luces de Navidad encendidas"
+  },
+  "hubLabel": {
+    "ca": "Botigues obertes en diumenges i festius a Catalunya, municipi per municipi",
+    "es": "Tiendas abiertas en domingos y festivos en Cataluña, municipio por municipio"
+  },
+  "sources": [
+    {
+      "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?documentId=1030324&type=01&language=ca_ES",
+      "publisher": "DOGC",
+      "title": "Resolució EMT/4342/2025, dies festius d'obertura comercial dels municipis per al 2026 (DOGC núm. 9551, 27.11.2025)",
+      "quote": "Barcelona 4 i 11 de gener. 15 d'agost. 12 d'octubre. 29 de novembre. 6, 8, 13, 20 i 27 de desembre.",
+      "readAt": "2026-12-03T16:18:09+01:00"
+    },
+    {
+      "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?documentId=1015009&type=01&language=ca_ES",
+      "publisher": "DOGC",
+      "title": "Ordre EMT/77/2025, calendari d'obertura comercial en diumenges i festius per al 2026 (DOGC núm. 9421, 27.5.2025)",
+      "quote": "s'entenen com a dates aplicables als seus municipis el dia 11 de gener i el dia 8 de desembre per a l'any 2026",
+      "readAt": "2026-12-03T16:18:15+01:00"
+    },
+    {
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-11320",
+      "publisher": "BOE",
+      "title": "Ley 18/2017, de 1 de agosto, de comercio, servicios y ferias (artículos 36 y 37)",
+      "quote": "Los establecimientos comerciales deben permanecer cerrados con carácter general en los días 1 y 6 de enero, el domingo y el lunes de Pascua, 1 de mayo, 24 de junio, 11 de septiembre y los días 25 y 26 de diciembre.",
+      "readAt": "2026-12-03T16:18:16+01:00"
+    }
+  ],
+  "ca": {
+    "title": "Botigues obertes el diumenge 6 i el dimarts 8 de desembre: on poden obrir a Catalunya",
+    "seoTitle": "Botigues obertes el 6 i el 8 de desembre a Catalunya",
+    "description": "El 6 de desembre poden obrir a tot Catalunya menys Terrassa i Riells i Viabrea. El 8, a Barcelona sí, però no a Badalona, Manresa i 19 municipis més.",
+    "lead": "Les botigues amb horari general poden obrir el diumenge 6 de desembre a tot Catalunya excepte a Terrassa i Riells i Viabrea. El dimarts 8, la Puríssima, poden obrir a Barcelona i a la resta de municipis que no l'han canviat, però no a 21, entre els quals Badalona, Manresa i Santa Coloma de Gramenet.",
+    "body": "## Diumenge 6 de desembre\n\nÉs un dels vuit dies d'obertura que la Generalitat fixa per a tot Catalunya el 2026. Només **Terrassa** i **Riells i Viabrea** l'han canviat per un altre dia: allà, les botigues amb horari general no obren el 6, però sí el 8.\n\n## Dimarts 8 de desembre\n\nÉs el dia d'obertura per defecte dels municipis que no n'han triat cap altre, i Barcelona l'ha triat expressament (6, 8, 13, 20 i 27 de desembre). **No poden obrir-hi** les botigues amb horari general d'aquests 21 municipis, que han triat altres dies:\n\nArgentona, Artés, Badalona, Caldes de Montbui, Cardedeu, Cassà de la Selva, Celrà, Centelles, Gavà, Manlleu, Manresa, Mollet del Vallès, Montcada i Reixac, Olèrdola, Sallent, Sant Esteve Sesrovires, Sant Jordi Desvalls, Sant Vicenç de Castellet, Santa Coloma de Gramenet, la Selva del Camp i Ulldecona.\n\n**Sant Boi de Llobregat** té, a més, el dilluns 7 com a dia d'obertura.\n\n## Qui pot obrir igualment\n\nLa llei de comerç deixa obrir qualsevol dia, entre d'altres, les botigues d'alimentació de fins a 300 m², les de pimes de fins a 300 m², les de conveniència, les fleques i pastisseries i, amb condicions, les dels municipis turístics.\n\n## Els propers dies\n\nEls diumenges 13, 20 i 27 de desembre també són dies d'obertura a la majoria de municipis. El divendres 25 i el dissabte 26 les botigues amb horari general han de tancar.\n\nAl [calendari de botigues obertes en festius](/ca/guies/botigues-obertes-festius-catalunya/) hi ha els dies de cada municipi.",
+    "slug": "botigues-obertes-6-8-desembre-2026-catalunya"
+  },
+  "es": {
+    "title": "Tiendas abiertas el domingo 6 y el martes 8 de diciembre: dónde pueden abrir en Cataluña",
+    "seoTitle": "Tiendas abiertas el 6 y el 8 de diciembre en Cataluña",
+    "description": "El 6 de diciembre pueden abrir en toda Cataluña salvo Terrassa y Riells i Viabrea. El 8, en Barcelona sí, pero no en Badalona, Manresa y 19 municipios más.",
+    "lead": "Las tiendas con horario general pueden abrir el domingo 6 de diciembre en toda Cataluña salvo en Terrassa y Riells i Viabrea. El martes 8, la Inmaculada, pueden abrir en Barcelona y en el resto de municipios que no lo han cambiado, pero no en 21, entre ellos Badalona, Manresa y Santa Coloma de Gramenet.",
+    "body": "## Domingo 6 de diciembre\n\nEs uno de los ocho días de apertura que la Generalitat fija para toda Cataluña en 2026. Solo **Terrassa** y **Riells i Viabrea** lo han cambiado por otro día: allí, las tiendas con horario general no abren el 6, pero sí el 8.\n\n## Martes 8 de diciembre\n\nEs el día de apertura por defecto de los municipios que no han elegido otro, y Barcelona lo ha elegido expresamente (6, 8, 13, 20 y 27 de diciembre). **No pueden abrir** las tiendas con horario general de estos 21 municipios, que han elegido otros días:\n\nArgentona, Artés, Badalona, Caldes de Montbui, Cardedeu, Cassà de la Selva, Celrà, Centelles, Gavà, Manlleu, Manresa, Mollet del Vallès, Montcada i Reixac, Olèrdola, Sallent, Sant Esteve Sesrovires, Sant Jordi Desvalls, Sant Vicenç de Castellet, Santa Coloma de Gramenet, La Selva del Camp y Ulldecona.\n\n**Sant Boi de Llobregat** tiene, además, el lunes 7 como día de apertura.\n\n## Quién puede abrir igualmente\n\nLa ley catalana de comercio deja abrir cualquier día, entre otros, a las tiendas de alimentación de hasta 300 m², las de pymes de hasta 300 m², las de conveniencia, las panaderías y pastelerías y, con condiciones, las de los municipios turísticos.\n\n## Los próximos días\n\nLos domingos 13, 20 y 27 de diciembre también son días de apertura en la mayoría de municipios. El viernes 25 y el sábado 26 las tiendas con horario general deben cerrar.\n\nEn el [calendario de tiendas abiertas en festivos](/es/guias/tiendas-abiertas-festivos-cataluna/) están los días de cada municipio.",
+    "slug": "tiendas-abiertas-6-8-diciembre-2026-cataluna"
+  }
+}

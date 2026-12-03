@@ -1,0 +1,48 @@
+{
+  "id": "transit-pont-desembre-2026-operacio-sortida",
+  "hub": {
+    "ca": "/ca/guies/pont-desembre-catalunya/",
+    "es": "/es/guias/puente-diciembre-cataluna/"
+  },
+  "image": "/img/16x9/b2-zbe-gran-via-barcelona.jpg",
+  "imageAlt": {
+    "ca": "Trànsit a la Gran Via de les Corts Catalanes, a Barcelona",
+    "es": "Tráfico en la Gran Via de les Corts Catalanes, en Barcelona"
+  },
+  "hubLabel": {
+    "ca": "Pont de desembre a Catalunya: festius, dies i trànsit",
+    "es": "Puente de diciembre en Cataluña: festivos, días y tráfico"
+  },
+  "sources": [
+    {
+      "url": "https://govern.cat/salapremsa/notes-premsa/900464/dispositiu-especial-transit-del-pont-desembre",
+      "publisher": "Servei Català de Trànsit (Generalitat de Catalunya)",
+      "title": "Dispositiu especial de trànsit del pont de desembre (nota de premsa, 3 de desembre de 2026, 10.41 h)",
+      "quote": "El Servei Català de Trànsit (SCT), en col·laboració amb els Mossos d’Esquadra, posa en marxa aquest divendres 4 de desembre, a partir de les 12.00 h del migdia, el dispositiu especial de circulació, ordenació i regulació del trànsit del pont de desembre amb motiu de les festivitats de la Constitució i la Immaculada.",
+      "readAt": "2026-12-03T16:18:21+01:00"
+    },
+    {
+      "url": "https://transit.gencat.cat/web/.content/documents/informacio-viaria/d-2026-calendari-operacions-especials-proves-esportives-i-esdeveniments.pdf",
+      "publisher": "Servei Català de Trànsit",
+      "title": "Calendari d'operacions especials de circulació 2026",
+      "quote": "Operació Especial LA CONSTITUCIÓ - IMMACULADA",
+      "readAt": "2026-12-03T16:18:22+01:00"
+    }
+  ],
+  "ca": {
+    "title": "Pont de desembre: Trànsit preveu 560.000 vehicles de sortida des del 4 de desembre a les 12 h",
+    "seoTitle": "Operació sortida del 4 de desembre: 560.000 vehicles",
+    "description": "Hores punta, vies amb més problemes previstos, carrils addicionals a l'AP-7 i restriccions als camions al pont, del 4 al 8 de desembre.",
+    "lead": "El Servei Català de Trànsit activa divendres 4 de desembre a les 12 h el dispositiu del pont de la Constitució i la Immaculada, vigent fins a la mitjanit de dimarts 8. Preveu que 560.000 vehicles surtin de l'àrea metropolitana de Barcelona fins dissabte a les 15 h i un retorn de 250.000 vehicles dimarts, entre les 12 i les 24 h.",
+    "body": "## Quan hi haurà més trànsit\n\n- **Sortida:** de divendres 4 a les 12 h fins a dissabte 5 a les 15 h, uns 560.000 vehicles des de l'àrea metropolitana de Barcelona.\n- **Retorn:** dimarts 8, de 12 a 24 h, uns 250.000 vehicles. Trànsit creu que el retorn es pot avançar respecte a altres anys, entre altres motius pel partit Barça - Manchester City de les 21 h.\n\n## Les vies que poden tenir més problemes\n\nL'AP-7, l'A-2, la C-14, la C-16, la C-17 i, cap a Andorra, l'N-145 i l'N-260: és el primer pont amb desplaçaments d'hivern cap a la muntanya i les estacions d'esquí. Per la Fira de l'Avet d'Espinelves i el Mercat Medieval de Vic, també la C-17 i la C-25 (Eix Transversal).\n\n## Carrils i restriccions\n\n- **Dimarts 8:** carrils addicionals en sentit contrari a l'AP-7 entre Llinars del Vallès i Montornès del Vallès (sentit sud) i entre Vilafranca del Penedès i Molins de Rei (sentit nord).\n- **Sortida i retorn:** un carril menys a la C-16 entre Berga i Cercs, un carril addicional a la C-17 a Ripoll i el carril bus-VAO de la C-58 entre Ripollet i Barcelona obert a tots els vehicles, en tots dos sentits.\n- **Camions:** els vehicles de mercaderies no poden circular per l'AP-7 entre Maçanet de la Selva i l'Hospitalet de l'Infant, en tots dos sentits, divendres 4 de 17 a 22 h, dissabte 5 de 10 a 14 h i dimarts 8 de 17 a 22 h. Hi haurà restriccions també a l'A-2, la C-31, la C-32 i la B-23 i, el dia 8, a l'N-230 i la C-28.\n\n## Controls i informació\n\nEls Mossos d'Esquadra faran 1.187 controls, 297 d'alcohol i drogues. L'estat de les carreteres es pot consultar al 012, al [web de Trànsit](https://transit.gencat.cat/ca/) i als nostres [avisos de trànsit](/ca/avisos/).",
+    "slug": "operacio-sortida-pont-desembre-2026-transit"
+  },
+  "es": {
+    "title": "Puente de diciembre: Trànsit prevé 560.000 vehículos de salida desde el 4 de diciembre a las 12 h",
+    "seoTitle": "Operación salida 4 de diciembre en Cataluña: 560.000 coches",
+    "description": "Horas punta, vías con más problemas previstos, carriles adicionales en la AP-7 y restricciones a camiones en el puente, del 4 al 8 de diciembre en Cataluña.",
+    "lead": "El Servei Català de Trànsit activa el viernes 4 de diciembre a las 12 h el dispositivo del puente de la Constitución y la Inmaculada, vigente hasta la medianoche del martes 8. Prevé que 560.000 vehículos salgan del área metropolitana de Barcelona hasta el sábado a las 15 h y un retorno de 250.000 vehículos el martes, entre las 12 y las 24 h.",
+    "body": "## Cuándo habrá más tráfico\n\n- **Salida:** del viernes 4 a las 12 h al sábado 5 a las 15 h, unos 560.000 vehículos desde el área metropolitana de Barcelona.\n- **Retorno:** martes 8, de 12 a 24 h, unos 250.000 vehículos. Trànsit cree que el retorno puede adelantarse respecto a otros años, entre otros motivos por el partido Barça - Manchester City de las 21 h.\n\n## Las vías que pueden tener más problemas\n\nLa AP-7, la A-2, la C-14, la C-16, la C-17 y, hacia Andorra, la N-145 y la N-260: es el primer puente con desplazamientos de invierno hacia la montaña y las estaciones de esquí. Por la Fira de l'Avet de Espinelves y el Mercat Medieval de Vic, también la C-17 y la C-25 (Eix Transversal).\n\n## Carriles y restricciones\n\n- **Martes 8:** carriles adicionales en sentido contrario en la AP-7 entre Llinars del Vallès y Montornès del Vallès (sentido sur) y entre Vilafranca del Penedès y Molins de Rei (sentido norte).\n- **Salida y retorno:** un carril menos en la C-16 entre Berga y Cercs, un carril adicional en la C-17 en Ripoll y el carril bus-VAO de la C-58 entre Ripollet y Barcelona abierto a todos los vehículos, en ambos sentidos.\n- **Camiones:** los vehículos de mercancías no pueden circular por la AP-7 entre Maçanet de la Selva y L'Hospitalet de l'Infant, en ambos sentidos, el viernes 4 de 17 a 22 h, el sábado 5 de 10 a 14 h y el martes 8 de 17 a 22 h. También habrá restricciones en la A-2, la C-31, la C-32 y la B-23 y, el día 8, en la N-230 y la C-28.\n\n## Controles e información\n\nLos Mossos d'Esquadra harán 1.187 controles, 297 de alcohol y drogas. El estado de las carreteras se puede consultar en el 012, en la [web de Trànsit](https://transit.gencat.cat/ca/) y en nuestros [avisos de tráfico](/es/avisos/).",
+    "slug": "operacion-salida-puente-diciembre-2026-cataluna"
+  }
+}
