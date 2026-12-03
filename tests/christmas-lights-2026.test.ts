@@ -104,7 +104,7 @@ test("twenty-four of the 27 towns published their 2026 switch-on on their own si
   });
   assert.equal(LIGHTS_TOWNS.length, 27);
   for (const t of LIGHTS_TOWNS) assert.deepEqual(switchOnProblems(t, 2026), [], t.key);
-  assert.equal(LIGHTS_TOWNS_AS_OF, "2026-11-29");
+  assert.equal(LIGHTS_TOWNS_AS_OF, "2026-12-04");
   // The ones with no 2026 switch-on on their news pages on 29 Nov.
   for (const key of ["cornella", "vilanova", "santa-coloma"]) assert.equal(LIGHTS_TOWNS.find((t) => t.key === key)?.y2026, null, key);
   // Only Santa Coloma's site (403) could not be read: it keeps its last reading, printed under the table.

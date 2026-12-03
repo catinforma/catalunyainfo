@@ -109,7 +109,12 @@ import type { B2Key } from "./shared";
  * again unchanged (Cerdanyola with its certificate chain not verifiable from this server). Cornellà and Vilanova: no 2026 switch-on on their news
  * pages. Santa Coloma still 403.
  */
-export const LIGHTS_TOWNS_AS_OF = "2026-11-29";
+/**
+ * Re-read on 4 Dec 2026, 01:00 CET (head, curl with a browser user agent): Tarragona's switch-on of Thursday 3 Dec took place as announced. The
+ * council's note dated 03/12/2026 («Tarragona dona la benvinguda al Nadal amb l'encesa de llums a la plaça de la Font») reads «Tarragona ha encès
+ * aquest dijous els llums de Nadal amb un espectacle familiar a la plaça de la Font». Tortosa's (Fri 4 Dec, 18.00 h) is re-read on 5 Dec.
+ */
+export const LIGHTS_TOWNS_AS_OF = "2026-12-04";
 
 /** Towns whose council site could not be read at LIGHTS_TOWNS_AS_OF, with the day they last were. */
 export const LIGHTS_TOWNS_NOT_REREAD: readonly { key: string; read: string }[] = [{ key: "santa-coloma", read: "2026-11-04" }];
@@ -290,7 +295,7 @@ export const LIGHTS_TOWNS: readonly LightsTown[] = [
     hosts: /(^|\.)tarragona\.cat$/,
     watch: "https://www.tarragona.cat/comerc/noticies/noticies-2026",
     // Council note of 25 Nov 2026 (read 27 Nov), "L'encesa de llums de Nadal repetirà escenari a la plaça de la Font el 3 de desembre": "L'arrencada de la programació s'iniciarà el proper dijous 3 de desembre amb l'encesa de llums a la plaça de la Font a les 18.30h."
-    y2026: { date: "2026-12-03", time: "18:30", place: "plaça de la Font", url: "https://www.tarragona.cat/comerc/noticies/noticies-2026/lencesa-de-llums-de-nadal-repetira-escenari-a-la-placa-de-la-font-el-3-de-desembre", read: READ_29NOV },
+    y2026: { date: "2026-12-03", time: "18:30", place: "plaça de la Font", url: "https://www.tarragona.cat/comerc/noticies/noticies-2026/lencesa-de-llums-de-nadal-repetira-escenari-a-la-placa-de-la-font-el-3-de-desembre", read: "2026-12-04" },
     // "L'arrencada de la programació s'iniciarà el proper divendres 28 de novembre a partir de les 18.30 hores des de la Plaça de la Font on enguany tindrà lloc la festa de l'encesa." (20 Nov 2025)
     y2025: { date: "2025-11-28", time: "18:30", place: "plaça de la Font", url: "https://www.tarragona.cat/comerc/noticies/noticies-2025/lencesa-de-llums-de-nadal-de-tarragona-se-celebrara-el-28-de-novembre-des-de-la-placa-de-la-font", read: READ },
     guide: "tarragona",
