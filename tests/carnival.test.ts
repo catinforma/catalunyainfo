@@ -244,12 +244,25 @@ test("carnival: the parades table says what each town has published, never 2026 
   for (const locale of LOCALES) {
     const table = CARNIVAL_GUIDE.editions[locale].blocks.find((b) => b.type === "table" && /2027/.test((b as { caption: string }).caption) && /(rues|rúas|parades)/i.test((b as { caption: string }).caption)) as { rows: string[][] } | undefined;
     assert.ok(table, `${locale}: parades table`);
-    assert.equal(table.rows.length, 5);
+    assert.equal(table.rows.length, 6);
+    assert.ok(table.rows.every((r) => r.length === 3), `${locale}: town, 2027 dates, programme`);
     const flat = table.rows.map((r) => r.join(" | "));
     assert.match(flat[0]!, /7/);
     assert.match(flat[0]!, /9/);
-    for (const row of flat.slice(1)) assert.match(row, /2026|25|novembre|noviembre|November/, `${locale}: states the read date`);
+    for (const row of flat.slice(1)) assert.match(row, /3 (de )?(desembre|diciembre|December) (de )?2026/, `${locale}: states the read date`);
+    assert.ok(!flat.some((r) => /6 al 17|6-17|6 to 17/.test(r)), `${locale}: Tarragona's 2026 dates are not printed`);
+    // 3 Dec 2026 (36A): the table sits at the top of the body, after the calendar block and before the planning block.
+    const blocks = CARNIVAL_GUIDE.editions[locale].blocks;
+    const at = blocks.indexOf(table as unknown as Block);
+    const calendar = blocks.findIndex((b) => b.type === "calendar");
+    const plan = blocks.findIndex((b) => b.type === "heading" && /(aprofitar|aprovechar|make the most of)/i.test((b as { text?: string }).text ?? ""));
+    assert.ok(calendar < at && at < plan, `${locale}: table between the calendar and the planning block (${calendar} < ${at} < ${plan})`);
     assert.ok(!flat.slice(1).some((r) => /14 de febrer|14 de febrero|14 February/.test(r)), `${locale}: no 2026 parade date`);
     assert.ok(table.rows[0]![0]!.includes("/sitges"), `${locale}: Sitges linked`);
   }
+});
+
+test("carnival (3 Dec 2026): the 2027 work-calendar hub links the guide from its Easter section, in the three languages", () => {
+  const copy = readFileSync(new URL("../src/lib/content/holidays/copy.ts", import.meta.url), "utf8");
+  for (const locale of LOCALES) assert.ok(copy.includes(`](${b2href("carnival", locale)})`), `${locale}: holidays hub links ${b2href("carnival", locale)}`);
 });

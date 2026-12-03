@@ -6,8 +6,15 @@ import { bodySchema, bodyToPlainText, wordCount, type Block } from "../src/lib/c
 import { WINTER_START } from "../src/lib/content/batch02/climate.ts";
 import { B2_PATHS, b2href } from "../src/lib/content/batch02/shared.ts";
 import {
+  AEMET_DJF_2026,
+  AEMET_OUTLOOK_REREAD_BY,
+  ANUARIO_2027_UT,
   BARCELONA_DAYS,
   BARCELONA_FLAT,
+  SPRING_2027,
+  WINTER_2027,
+  canaryTime,
+  utToPeninsular,
   EARLY_LATE,
   GEMINIDS_2026,
   SEASONS,
@@ -41,10 +48,43 @@ test("winter start: IGN dates, weekdays and the clock rule", () => {
   assert.deepEqual({ date: WINTER_START.date, time: WINTER_START.time }, { date: WINTER_2026.start, time: WINTER_2026.time }, "same start as the weather guide");
   assert.equal(changesInYear(2026)[1]!.date, "2026-10-25");
   assert.equal(changesInYear(2027)[0]!.date, "2027-03-28");
-  assert.equal(SEASONS.at(-1)!.time, null, "IGN has not published the hour of spring 2027");
-  assert.equal(SEASONS.at(-1)!.date, WINTER_2026.end);
+  assert.equal(SPRING_2027.date, WINTER_2026.end, "winter 2026-27 ends when spring 2027 begins");
   const winter = SEASONS.find((s) => s.key === "winter")!;
-  assert.deepEqual([winter.date, winter.time, winter.days, winter.hours], [WINTER_2026.start, WINTER_2026.time, WINTER_2026.days, WINTER_2026.hours]);
+  assert.deepEqual([winter.date, winter.time, winter.length], [WINTER_2026.start, WINTER_2026.time, { days: WINTER_2026.days, hours: WINTER_2026.hours }]);
+});
+
+test("winter start (3 Dec): Anuario 2027 instants moved from UT to official time, Canary time one hour behind", () => {
+  // Anuario 2027, p. 20 (TU) and p. 107 (UTC+1 in winter time, UTC+2 in summer time; Canaries one hour less).
+  assert.deepEqual(utToPeninsular("2027-03-20", "20:25"), { date: "2027-03-20", time: "21:25" }, "spring: before 28 March, winter time");
+  assert.deepEqual(utToPeninsular("2027-06-21", "14:11"), { date: "2027-06-21", time: "16:11" }, "summer time");
+  assert.deepEqual(utToPeninsular("2027-09-23", "06:02"), { date: "2027-09-23", time: "8:02" });
+  assert.deepEqual(utToPeninsular("2027-12-22", "02:42"), { date: "2027-12-22", time: "3:42" });
+  assert.deepEqual(utToPeninsular("2026-12-21", "20:50"), { date: "2026-12-21", time: WINTER_2026.time }, "IGN's 21:50 is 20:50 UT");
+  assert.deepEqual(ANUARIO_2027_UT.map((s) => s.lengthDays), ["92,74", "93,66", "89,86", "88,98"]);
+  assert.deepEqual([SPRING_2027.time, WINTER_2027.date, WINTER_2027.time], ["21:25", "2027-12-22", "3:42"]);
+  assert.equal(weekdayIndex(WINTER_2027.date), 3, "22 December 2027 is a Wednesday");
+  assert.equal(canaryTime("21:50"), "20:50");
+  assert.equal(canaryTime("0:30"), "23:30");
+  assert.equal(SEASONS.length, 8);
+  for (const L of LOCALES) {
+    const t = text(L);
+    assert.match(t, /20:50/, `${L}: Canary time`);
+    assert.match(t, /21:25/, `${L}: end of winter`);
+    assert.match(t, /3:42/, `${L}: winter 2027`);
+    assert.match(json(L), /Anuario2027\.pdf/, `${L}: Anuario linked`);
+    assert.match(json(L), /aemet\.es\/(ca|es|en)\/serviciosclimaticos\/prediccion_estacional/, `${L}: AEMET outlook linked`);
+    assert.match(json(L), /Est_invierno_25_26\.pdf/, `${L}: AEMET meteorological winter`);
+    assert.match(t, new RegExp(`${AEMET_DJF_2026.warm} ?%`), `${L}: outlook probability`);
+    // The facts box (the answer) is right after the lead and open; the folds hold only reference sections.
+    const blocks = WINTER_START_GUIDE.editions[L].blocks as Block[];
+    assert.equal(blocks[1]!.type, "keyFacts");
+    assert.ok(blocks.filter((b) => b.type === "foldStart").length === 2);
+    assert.ok(blocks.findIndex((b) => b.type === "foldStart") > blocks.findIndex((b) => (b as { id?: string }).id === "shortest-day"));
+  }
+});
+
+test("winter start: AEMET's December-February outlook is re-read before the next one replaces it", () => {
+  assert.ok(today < AEMET_OUTLOOK_REREAD_BY, `AEMET has issued a new seasonal outlook (25th-30th of each month): re-read aemet.es/es/serviciosclimaticos/prediccion_estacional, update AEMET_DJF_2026 and the outlook paragraph (or drop it), then move AEMET_OUTLOOK_REREAD_BY (was ${AEMET_OUTLOOK_REREAD_BY})`);
 });
 
 test("winter start: the sun tables agree with each other and with IGN's Madrid sentence", () => {
@@ -97,7 +137,7 @@ test("winter start: three editions render, valid, same shape, year-free paths", 
 });
 
 test("winter start: official sources only, hero exists", () => {
-  for (const s of WINTER_SOURCES) assert.match(s.url, /^https:\/\/(astronomia\.ign\.es|cdn\.mitma\.gob\.es)\//, s.url);
+  for (const s of WINTER_SOURCES) assert.match(s.url, /^https:\/\/(astronomia\.ign\.es|cdn\.mitma\.gob\.es|www\.ign\.es|www\.aemet\.es)\//, s.url);
   assert.ok(IMAGES.some((image) => image.key === WINTER_START_GUIDE.heroKey));
   assert.equal(WINTER_START_GUIDE.verifiedAt, WINTER_AS_OF);
 });
@@ -110,6 +150,8 @@ test("winter start: published by its own group, linked from the weather, clock-c
   for (const file of ["clock-change.ts", "barcelona-december.ts", "barcelona-winter.ts"]) {
     assert.ok(read(`src/lib/content/batch02/${file}`).includes('"winterStart"'), file);
   }
+  // 3 Dec 2026: Barcelona in December's 21 December row links the guide in its body text.
+  assert.match(read("src/lib/content/batch02/barcelona-december.ts"), /b2link\("winterStart", "ca", "l'hivern astronòmic"\)/);
 });
 
 test("winter start: re-read IGN before the page goes stale (spring 2027 hour, next winter)", () => {

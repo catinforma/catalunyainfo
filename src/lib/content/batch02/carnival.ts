@@ -10,7 +10,7 @@ import type { SnapshotMunicipality } from "@/lib/programmatic/holidays/types";
 
 import { FREE_DAYS_AS_OF, FREE_DAYS_TOWNS, joinNames, nameIn, type FreeDaysTown } from "./school-free-days-towns";
 import { runWords, type Run } from "./december-bridge";
-import { B2_PATHS, b2Related, b2link, callout, faq, h2, h3, keyFacts, lead, list, paras, table, verifiedLine, type B2Article, type B2Source } from "./shared";
+import { B2_PATHS, b2Related, b2link, callout, faq, fold, h2, h3, keyFacts, lead, list, paras, table, verifiedLine, type B2Article, type B2Source } from "./shared";
 import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
@@ -189,7 +189,7 @@ function mondaySchoolNames(L: Locale): string {
 /* The 2027 programmes, filled when each organiser publishes                  */
 /* -------------------------------------------------------------------------- */
 
-export type CarnivalTown = "sitges" | "vilanova" | "solsona" | "platjaDaro" | "barcelona";
+export type CarnivalTown = "sitges" | "vilanova" | "solsona" | "platjaDaro" | "barcelona" | "tarragona";
 
 export interface ProgrammeNotice {
   /** ISO date of the organiser's post with the 2027 programme or dates. */
@@ -208,6 +208,8 @@ export const PROGRAMMES_2027: Record<CarnivalTown, ProgrammeNotice | null> = {
   solsona: null,
   platjaDaro: null,
   barcelona: null,
+  // 3 Dec 2026 (36A): Tarragona Turisme (Patronat Municipal, Ajuntament de Tarragona) still shows the 2026 edition.
+  tarragona: null,
 };
 
 export const PROGRAMME_HOSTS: Record<CarnivalTown, string[]> = {
@@ -216,6 +218,7 @@ export const PROGRAMME_HOSTS: Record<CarnivalTown, string[]> = {
   solsona: ["carnavalsolsona.com", "www.carnavalsolsona.com", "www.solsona.cat"],
   platjaDaro: ["www.platjadaro.com", "platjadaro.com", "ciutada.platjadaro.com", "agenda.platjadaro.com"],
   barcelona: ["www.barcelona.cat", "ajuntament.barcelona.cat"],
+  tarragona: ["www.tarragona.cat", "tarragona.cat", "www.tarragonaturisme.cat", "tarragonaturisme.cat"],
 };
 
 /** Reasons a programme notice must not be printed; empty when it is fine. */
@@ -250,6 +253,7 @@ export const CARNIVAL_URLS = {
   bcnCa: "https://www.barcelona.cat/culturapopular/ca/festes-i-tradicions/carnaval-de-barcelona",
   bcnEs: "https://www.barcelona.cat/culturapopular/es/fiestas-y-tradiciones/carnaval-de-barcelona",
   bcnEn: "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/barcelona-carnival",
+  tarragona: { ca: "https://www.tarragonaturisme.cat/ca/esdeveniments/carnaval", es: "https://www.tarragonaturisme.cat/es/eventos/carnaval", en: "https://www.tarragonaturisme.cat/en/events/carnival" },
 } as const;
 
 export function carnivalSources(): B2Source[] {
@@ -260,6 +264,7 @@ export function carnivalSources(): B2Source[] {
     { name: "Història del Carnaval de Solsona", url: CARNIVAL_URLS.solsona, publisher: "Associació de Festes del Carnaval de Solsona" },
     { name: "Carnaval de Platja d'Aro 2026", url: CARNIVAL_URLS.platjaDaro, publisher: "Ajuntament de Castell d'Aro, Platja d'Aro i S'Agaró" },
     { name: "Carnaval de Barcelona", url: CARNIVAL_URLS.bcnCa, publisher: "Ajuntament de Barcelona (Cultura Popular)" },
+    { name: "Carnaval de Tarragona", url: CARNIVAL_URLS.tarragona.ca, publisher: "Tarragona Turisme (Patronat Municipal de Turisme, Ajuntament de Tarragona)" },
   ];
   const seen = new Set(fixed.map((s) => s.url));
   const councils: B2Source[] = [];
@@ -293,23 +298,33 @@ const dayLabel = (iso: string, L: Locale) => day(iso, L);
 /* -------------------------------------------------------------------------- */
 
 /**
- * Read 25 Nov 2026 (ci-fonts, opportunity O8). Quotes, all read that day:
- *  - Sitges (VisitSitges): «el Arribo de S. M. Carnestoltes, el jueves 4 de febrero;
- *    la Rua de la Disbauxa, el domingo 7; la Rua de l'Extermini, el martes 9».
- *  - Solsona (carnavalsolsona.com, home): «El Carnaval més boig del 4 al 10 de
- *    febrer»; /programa/: «Programa 2027 ... Encara no hi ha cap acte publicat al programa».
- *  - Vilanova (carnavaldevilanova.cat, home): «El Carnaval 2026 s'ha acabat... Ens veiem
- *    el 2027»; no 2027 programme. Monday 8 local day: see the local-days table.
- *  - Platja d'Aro (ciutada.platjadaro.com): only the 2026 edition page; no 2027 notice.
- *  - Barcelona (barcelona.cat/culturapopular, ca): «les rues de carnaval barcelonines,
- *    que normalment s'organitzen el dissabte a la tarda»; no 2027 programme.
- *  Not listed: Badalona (site blocks automated reads), Tarragona, Torelló, Sallent,
- *  Sabadell: no council page with 2027 Carnival dates found on 25 Nov.
- * Re-read in mid-January: the test fails after 2027-01-15 until this date moves.
+ * "Carnival 2027 town by town" (first read 25 Nov 2026, ci-fonts O8; re-read and
+ * moved to the top of the body on 3 Dec 2026, worker 36A, for "carnestoltes
+ * 2027" at position ~9). Quotes, all read with curl on 3 Dec 2026:
+ *  - Sitges (VisitSitges, "Carnaval de Sitges 2027"): «se celebrará del 4 al 10 de
+ *    febrero», «el Arribo de S. M. Carnestoltes, el jueves 4 de febrero; la Rua de la
+ *    Disbauxa, el domingo 7; la Rua de l'Extermini, el martes 9, y el Entierro de S. M.
+ *    Carnestoltes, el miércoles 10 de febrero». (The agenda's 19:00/20:00 start and end
+ *    fields are not a programme: not printed.)
+ *  - Solsona (carnavalsolsona.com): home title «El Carnaval més boig del 4 al 10 de
+ *    febrer»; /programa/: «Programa 2027 Encara no hi ha cap acte publicat al programa»;
+ *    news of 20 Oct 2026 «El Carnaval 2027 segueix prenent forma!» (no dates).
+ *  - Vilanova (carnavaldevilanova.cat): «El Carnaval 2026 s'ha acabat... Ens veiem el
+ *    2027»; no 2027 programme. Monday 8 local day: council act (local-days table).
+ *  - Platja d'Aro (ciutada.platjadaro.com news, agenda.platjadaro.com): nothing on the
+ *    2027 Carnival; Thursday 4 local day: council act.
+ *  - Barcelona (barcelona.cat/culturapopular): «les rues de carnaval barcelonines, que
+ *    normalment s'organitzen el dissabte a la tarda»; no 2027 date.
+ *  - Tarragona (tarragonaturisme.cat, Patronat Municipal de Turisme): the Carnival page
+ *    still shows «Del 6 al 17 de febrer de 2026» (not printed: last year's);
+ *    www.tarragona.cat answers 403 to automated reads.
+ *  Not listed: Badalona, Torelló, Sallent, Sabadell (no official 2027 page on 25 Nov).
+ * Re-read in mid-January: the test fails after 2027-01-15 until this date moves, and
+ * PROGRAMMES_2027 fails from 25 Jan while any town is still null.
  */
-export const CARNIVAL_TABLE_READ = "2026-11-25";
+export const CARNIVAL_TABLE_READ = "2026-12-03";
 
-const PARADES_SLUGS = ["sitges", "vilanova-i-la-geltru", "solsona", "castell-d-aro-platja-d-aro-i-s-agaro", "barcelona"] as const;
+const PARADES_SLUGS = ["sitges", "vilanova-i-la-geltru", "solsona", "castell-d-aro-platja-d-aro-i-s-agaro", "tarragona", "barcelona"] as const;
 type ParadeSlug = (typeof PARADES_SLUGS)[number];
 
 function paradeTownLink(slug: ParadeSlug, name: string, L: Locale): string {
@@ -317,34 +332,40 @@ function paradeTownLink(slug: ParadeSlug, name: string, L: Locale): string {
   return a(municipalityPath(L, slug), name);
 }
 
+/** Town | 2027 dates | what the organiser has published (with the read date). */
 function paradesRows(L: Locale): string[][] {
   const read = shortDate(CARNIVAL_TABLE_READ, L);
+  const y = CARNIVAL_TABLE_READ.slice(0, 4);
+  const readOn = { ca: `llegit ${caEl(read)} de ${y}`, es: `leído el ${read} de ${y}`, en: `read ${read} ${y}` }[L];
   const t = {
     ca: {
-      sitges: `Rua de la Disbauxa, diumenge 7 de febrer; Rua de l'Extermini, dimarts 9 (${a(CARNIVAL_URLS.sitges2027, "VisitSitges")})`,
-      vilanova: `Programa del 2027 no anunciat (llegit ${caEl(read)}): la web de la Federació diu «Ens veiem el 2027». El dilluns 8 és festa local. ${a(CARNIVAL_URLS.vilanova, "Federació")}`,
-      solsona: `Carnaval del 4 al 10 de febrer; programa del 2027 no publicat: «Encara no hi ha cap acte publicat al programa» (llegit ${caEl(read)}). ${a("https://carnavalsolsona.com/programa/", "Associació de Festes")}`,
-      platja: `Programa del 2027 no anunciat (llegit ${caEl(read)}): l'Ajuntament només té la pàgina del 2026. El dijous 4 és festa local. ${a(CARNIVAL_URLS.platjaDaro, "Ajuntament")}`,
-      bcn: `Normalment, rues als barris el dissabte a la tarda, segons l'Ajuntament; dates del 2027 no anunciades (llegit ${caEl(read)}). ${a(CARNIVAL_URLS.bcnCa, "Cultura Popular")}`,
+      sitges: ["Del 4 al 10 de febrer: Arribo dijous 4, **Rua de la Disbauxa diumenge 7**, **Rua de l'Extermini dimarts 9**, Enterrament dimecres 10", `Publicat: ${a(CARNIVAL_URLS.sitges2027, "VisitSitges")}`],
+      vilanova: ["**Dilluns 8: festa local.** Programa per anunciar", `Pendent: la Federació diu «Ens veiem el 2027» (${readOn}). ${a(CARNIVAL_URLS.vilanova, "Federació")}`],
+      solsona: ["Del 4 al 10 de febrer. Actes per anunciar", `Pendent: «Encara no hi ha cap acte publicat al programa» (${readOn}). ${a("https://carnavalsolsona.com/programa/", "Associació de Festes")}`],
+      platja: ["**Dijous 4: festa local.** Rues per anunciar", `Pendent: l'Ajuntament encara no ha publicat res del 2027 (${readOn}). ${a(CARNIVAL_URLS.platjaDaro, "Ajuntament")}`],
+      tarragona: ["Per anunciar", `Pendent: la web de turisme de l'Ajuntament encara mostra l'edició del 2026 (${readOn}). ${a(CARNIVAL_URLS.tarragona.ca, "Tarragona Turisme")}`],
+      bcn: ["Rues als barris, normalment el dissabte de Carnaval a la tarda. Dates per anunciar", `Pendent (${readOn}). ${a(CARNIVAL_URLS.bcnCa, "Cultura Popular")}`],
     },
     es: {
-      sitges: `Rua de la Disbauxa, domingo 7 de febrero; Rua de l'Extermini, martes 9 (${a(CARNIVAL_URLS.sitges2027, "VisitSitges")})`,
-      vilanova: `Programa de 2027 no anunciado (leído el ${read}): la web de la Federació dice «Ens veiem el 2027». El lunes 8 es fiesta local. ${a(CARNIVAL_URLS.vilanova, "Federació")}`,
-      solsona: `Carnaval del 4 al 10 de febrero; programa de 2027 no publicado: «Encara no hi ha cap acte publicat al programa» (leído el ${read}). ${a("https://carnavalsolsona.com/programa/", "Associació de Festes")}`,
-      platja: `Programa de 2027 no anunciado (leído el ${read}): el Ayuntamiento solo tiene la página de 2026. El jueves 4 es fiesta local. ${a(CARNIVAL_URLS.platjaDaro, "Ayuntamiento")}`,
-      bcn: `Normalmente, rúas en los barrios el sábado por la tarde, según el Ayuntamiento; fechas de 2027 no anunciadas (leído el ${read}). ${a(CARNIVAL_URLS.bcnEs, "Cultura Popular")}`,
+      sitges: ["Del 4 al 10 de febrero: Arribo jueves 4, **Rua de la Disbauxa domingo 7**, **Rua de l'Extermini martes 9**, Entierro miércoles 10", `Publicado: ${a(CARNIVAL_URLS.sitges2027, "VisitSitges")}`],
+      vilanova: ["**Lunes 8: fiesta local.** Programa por anunciar", `Pendiente: la Federació dice «Ens veiem el 2027» (${readOn}). ${a(CARNIVAL_URLS.vilanova, "Federació")}`],
+      solsona: ["Del 4 al 10 de febrero. Actos por anunciar", `Pendiente: «Encara no hi ha cap acte publicat al programa» (${readOn}). ${a("https://carnavalsolsona.com/programa/", "Associació de Festes")}`],
+      platja: ["**Jueves 4: fiesta local.** Rúas por anunciar", `Pendiente: el Ayuntamiento aún no ha publicado nada de 2027 (${readOn}). ${a(CARNIVAL_URLS.platjaDaro, "Ayuntamiento")}`],
+      tarragona: ["Por anunciar", `Pendiente: la web de turismo del Ayuntamiento aún muestra la edición de 2026 (${readOn}). ${a(CARNIVAL_URLS.tarragona.es, "Tarragona Turisme")}`],
+      bcn: ["Rúas en los barrios, normalmente el sábado de Carnaval por la tarde. Fechas por anunciar", `Pendiente (${readOn}). ${a(CARNIVAL_URLS.bcnEs, "Cultura Popular")}`],
     },
     en: {
-      sitges: `Rua de la Disbauxa, Sunday 7 February; Rua de l'Extermini, Tuesday 9 (${a(CARNIVAL_URLS.sitges2027, "VisitSitges")})`,
-      vilanova: `2027 programme not announced (read ${read}): the Federation's site says «Ens veiem el 2027» (see you in 2027). Monday 8 is a local holiday. ${a(CARNIVAL_URLS.vilanova, "Federation")}`,
-      solsona: `Carnival 4 to 10 February; 2027 programme not published: «Encara no hi ha cap acte publicat al programa» (no event listed yet; read ${read}). ${a("https://carnavalsolsona.com/programa/", "Carnival association")}`,
-      platja: `2027 programme not announced (read ${read}): the council only has the 2026 page. Thursday 4 is a local holiday. ${a(CARNIVAL_URLS.platjaDaro, "Council")}`,
-      bcn: `Usually neighbourhood parades on a Saturday afternoon, per the council; 2027 dates not announced (read ${read}). ${a(CARNIVAL_URLS.bcnEn, "Popular Culture")}`,
+      sitges: ["4 to 10 February: Arribo Thursday 4, **Rua de la Disbauxa Sunday 7**, **Rua de l'Extermini Tuesday 9**, burial Wednesday 10", `Published: ${a(CARNIVAL_URLS.sitges2027, "VisitSitges")}`],
+      vilanova: ["**Monday 8: local holiday.** Programme to be announced", `Pending: the federation says «Ens veiem el 2027» (see you in 2027; ${readOn}). ${a(CARNIVAL_URLS.vilanova, "Federation")}`],
+      solsona: ["4 to 10 February. Events to be announced", `Pending: «Encara no hi ha cap acte publicat al programa» (no event listed yet; ${readOn}). ${a("https://carnavalsolsona.com/programa/", "Carnival association")}`],
+      platja: ["**Thursday 4: local holiday.** Parades to be announced", `Pending: the council has published nothing on 2027 yet (${readOn}). ${a(CARNIVAL_URLS.platjaDaro, "Council")}`],
+      tarragona: ["To be announced", `Pending: the council's tourism site still shows the 2026 edition (${readOn}). ${a(CARNIVAL_URLS.tarragona.en, "Tarragona Turisme")}`],
+      bcn: ["Neighbourhood parades, usually on the Carnival Saturday afternoon. Dates to be announced", `Pending (${readOn}). ${a(CARNIVAL_URLS.bcnEn, "Popular Culture")}`],
     },
   }[L];
-  const names: Record<ParadeSlug, string> = { sitges: "Sitges", "vilanova-i-la-geltru": "Vilanova i la Geltrú", solsona: "Solsona", "castell-d-aro-platja-d-aro-i-s-agaro": "Platja d'Aro", barcelona: "Barcelona" };
-  const keyOf: Record<ParadeSlug, keyof typeof t> = { sitges: "sitges", "vilanova-i-la-geltru": "vilanova", solsona: "solsona", "castell-d-aro-platja-d-aro-i-s-agaro": "platja", barcelona: "bcn" };
-  return PARADES_SLUGS.map((slug) => [paradeTownLink(slug, names[slug], L), t[keyOf[slug]]]);
+  const names: Record<ParadeSlug, string> = { sitges: "Sitges", "vilanova-i-la-geltru": "Vilanova i la Geltrú", solsona: "Solsona", "castell-d-aro-platja-d-aro-i-s-agaro": "Platja d'Aro", tarragona: "Tarragona", barcelona: "Barcelona" };
+  const keyOf: Record<ParadeSlug, keyof typeof t> = { sitges: "sitges", "vilanova-i-la-geltru": "vilanova", solsona: "solsona", "castell-d-aro-platja-d-aro-i-s-agaro": "platja", tarragona: "tarragona", barcelona: "bcn" };
+  return PARADES_SLUGS.map((slug) => [paradeTownLink(slug, names[slug], L), ...t[keyOf[slug]]]);
 }
 
 function townName(town: SnapshotMunicipality, L: Locale): string {
@@ -600,7 +621,7 @@ export function buildCarnivalBody(L: Locale): Block[] {
   const free = b2link("schoolFreeDays", L, { ca: "dies de lliure disposició municipi per municipi", es: "días de libre disposición municipio por municipio", en: "school free days town by town" }[L]);
   const bcnCulture = L === "es" ? CARNIVAL_URLS.bcnEs : L === "en" ? CARNIVAL_URLS.bcnEn : CARNIVAL_URLS.bcnCa;
   const d = (iso: string) => day(iso, L);
-  const notYet = { ca: "Programa del 2027: encara no publicat (13 de novembre de 2026).", es: "Programa de 2027: aún no publicado (13 de noviembre de 2026).", en: "2027 programme: not published yet (13 November 2026)." }[L];
+  const notYet = { ca: "Programa del 2027: encara no publicat (3 de desembre de 2026).", es: "Programa de 2027: aún no publicado (3 de diciembre de 2026).", en: "2027 programme: not published yet (3 December 2026)." }[L];
 
   const t = {
     ca: {
@@ -642,9 +663,10 @@ export function buildCarnivalBody(L: Locale): Block[] {
       ],
       schoolCaption: "Dies de lliure disposició escolar la setmana de Carnaval del 2027",
       schoolHead: ["Municipi", "Dia sense classe", "Tipus"],
-      paradesH: 'Principals rues de Carnaval 2027',
-      paradesIntro: "Poble per poble, amb la font de cada dada. Només hi ha dates del 2027 on l'organitzador les ha publicat; on no, ho diem. Badalona, Tarragona, Torelló, Sallent i Sabadell no hi són: no hem trobat cap pàgina oficial amb dates del Carnaval 2027 (llegit el 25 de novembre). Ho tornarem a llegir a mitjan gener.",
-      paradesHead: ['Població', 'Rua i programa del 2027'],
+      paradesH: "Carnaval 2027 poble a poble: rues i programes",
+      paradesIntro: "Les dates del 2027 que ja ha publicat cada organitzador, i les que falten. Badalona, Torelló, Sallent i Sabadell no hi són: no hem trobat cap pàgina oficial amb dates del Carnaval 2027 (llegit el 25 de novembre). Ho tornarem a llegir a mitjan gener.",
+      paradesHead: ["Població", "Dates del 2027", "Programa"],
+      foldBig: "Els grans carnavals: Sitges, Vilanova, Solsona, Platja d'Aro i Barcelona",
       bigH: "Els grans carnavals",
       sitgesH: "Sitges",
       sitges: [`Del 4 al 10 de febrer de 2027, amb un any especial pels 150 anys del Casino Prado Suburense, que organitza les figures de Carnestoltes i de la Reina. Els dies marcats: l'Arribo de Carnestoltes el dijous 4, la **Rua de la Disbauxa el diumenge 7**, la **Rua de l'Extermini el dimarts 9** i l'enterrament de Carnestoltes el dimecres 10. Font: ${a(CARNIVAL_URLS.sitges2027, "VisitSitges")}. Si hi vas des de Barcelona en tren, ${b2link("sitges", "ca", "la guia de Sitges")} té la línia i els bitllets.`],
@@ -705,9 +727,10 @@ export function buildCarnivalBody(L: Locale): Block[] {
       ],
       schoolCaption: "Días de libre disposición escolar en la semana de Carnaval de 2027",
       schoolHead: ["Municipio", "Día sin clase", "Tipo"],
-      paradesH: 'Principales rúas de Carnaval 2027',
-      paradesIntro: 'Pueblo por pueblo, con la fuente de cada dato. Solo hay fechas de 2027 donde el organizador las ha publicado; donde no, lo decimos. Badalona, Tarragona, Torelló, Sallent y Sabadell no están: no hemos encontrado ninguna página oficial con fechas del Carnaval 2027 (leído el 25 de noviembre). Lo volveremos a leer a mediados de enero.',
-      paradesHead: ['Población', 'Rúa y programa de 2027'],
+      paradesH: "Carnaval 2027 pueblo a pueblo: rúas y programas",
+      paradesIntro: "Las fechas de 2027 que ya ha publicado cada organizador, y las que faltan. Badalona, Torelló, Sallent y Sabadell no están: no hemos encontrado ninguna página oficial con fechas del Carnaval 2027 (leído el 25 de noviembre). Lo volveremos a leer a mediados de enero.",
+      paradesHead: ["Población", "Fechas de 2027", "Programa"],
+      foldBig: "Los grandes carnavales: Sitges, Vilanova, Solsona, Platja d'Aro y Barcelona",
       bigH: "Los grandes carnavales",
       sitgesH: "Sitges",
       sitges: [`Del 4 al 10 de febrero de 2027, con un año especial por los 150 años del Casino Prado Suburense, que organiza las figuras de Carnestoltes y de la Reina. Los días marcados: el Arribo de Carnestoltes el jueves 4, la **Rua de la Disbauxa el domingo 7**, la **Rua de l'Extermini el martes 9** y el entierro de Carnestoltes el miércoles 10. Fuente: ${a(CARNIVAL_URLS.sitges2027, "VisitSitges")}. Si vas desde Barcelona en tren, ${b2link("sitges", "es", "la guía de Sitges")} tiene la línea y los billetes.`],
@@ -768,9 +791,10 @@ export function buildCarnivalBody(L: Locale): Block[] {
       ],
       schoolCaption: "School free days in Carnival week 2027",
       schoolHead: ["Town", "Day without classes", "Type"],
-      paradesH: 'Main Carnival parades 2027',
-      paradesIntro: 'Town by town, with the source of each fact. 2027 dates appear only where the organiser has published them; where not, we say so. Badalona, Tarragona, Torelló, Sallent and Sabadell are not listed: we found no official page with 2027 Carnival dates (read 25 November). We will read them again in mid-January.',
-      paradesHead: ['Town', '2027 parade and programme'],
+      paradesH: "Carnival 2027 town by town: parades and programmes",
+      paradesIntro: "The 2027 dates each organiser has published so far, and what is still missing. Badalona, Torelló, Sallent and Sabadell are not listed: we found no official page with 2027 Carnival dates (read 25 November). We will read them again in mid-January.",
+      paradesHead: ["Town", "2027 dates", "Programme"],
+      foldBig: "The big carnivals: Sitges, Vilanova, Solsona, Platja d'Aro and Barcelona",
       bigH: "The big carnivals",
       sitgesH: "Sitges",
       sitges: [`4 to 10 February 2027, a special year for the 150th anniversary of the Casino Prado Suburense, which stages both King Carnestoltes and the Carnival Queen. The dated events: the Arribo of Carnestoltes on Thursday 4, the **Rua de la Disbauxa on Sunday 7**, the **Rua de l'Extermini on Tuesday 9** and the burial of Carnestoltes on Wednesday 10. Source: ${a(CARNIVAL_URLS.sitges2027, "VisitSitges")}. Going by train from Barcelona? ${b2link("sitges", "en", "Our Sitges guide")} has the line and the tickets.`],
@@ -799,6 +823,9 @@ export function buildCarnivalBody(L: Locale): Block[] {
     keyFacts(t.factsTitle, t.facts),
     // Top-3 portfolio P3 (2 Dec 2026): calendar file and the move from 2026, right under the glance box.
     ...carnivalCalendarBlocks(L),
+    // 3 Dec 2026 (36A): the town-by-town table moved up from the end of the body, compact (town, 2027 dates, programme).
+    ...h2(t.paradesH, t.paradesIntro),
+    table(t.paradesH, t.paradesHead, paradesRows(L)),
     ...planBlocks(L, school, localTowns),
     ...h2(t.whenH, ...t.when),
     table(t.weekCaption, t.weekHead, t.week.map(([dd, what]) => [cap(dd!), what!]), t.weekNote),
@@ -806,14 +833,15 @@ export function buildCarnivalBody(L: Locale): Block[] {
     table(t.holCaption, t.holHead, localRows(L)),
     ...h2(t.schoolH, ...t.schoolP),
     table(t.schoolCaption, t.schoolHead, schoolRows(L), { ca: `Dies llegits a la pàgina de cada ajuntament o consell escolar (última lectura: ${shortDate(FREE_DAYS_AS_OF, "ca")}).`, es: `Días leídos en la página de cada ayuntamiento o consejo escolar (última lectura: ${shortDate(FREE_DAYS_AS_OF, "es")}).`, en: `Days read on each council's or school council's page (last read ${shortDate(FREE_DAYS_AS_OF, "en")}).` }[L]),
-    ...h2(t.paradesH, t.paradesIntro),
-    table(t.paradesH, t.paradesHead, paradesRows(L)),
-    { type: "heading", level: 2, text: t.bigH } as Block,
-    ...h3(t.sitgesH, ...t.sitges),
-    ...h3(t.vilanovaH, ...t.vilanova),
-    ...h3(t.solsonaH, ...t.solsona),
-    ...h3(t.platjaH, ...t.platja),
-    ...h3(t.bcnH, ...t.bcn),
+    // Background on each carnival, folded (docs/DESIGN.md): the dates are in the table above.
+    ...fold(t.foldBig, [
+      { type: "heading", level: 2, text: t.bigH } as Block,
+      ...h3(t.sitgesH, ...t.sitges),
+      ...h3(t.vilanovaH, ...t.vilanova),
+      ...h3(t.solsonaH, ...t.solsona),
+      ...h3(t.platjaH, ...t.platja),
+      ...h3(t.bcnH, ...t.bcn),
+    ], "big-carnivals"),
     { type: "heading", level: 2, text: t.faqH } as Block,
     faq(t.faq),
     callout("official", verifiedLine(L, CARNIVAL_AS_OF), {
