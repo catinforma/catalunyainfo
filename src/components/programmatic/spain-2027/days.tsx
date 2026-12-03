@@ -55,6 +55,8 @@ import {
 } from "@/lib/programmatic/spain-2027/day-copy-intl";
 import { BRIDGES_INTL, HUB_INTL } from "@/lib/programmatic/spain-2027/copy-intl";
 import { DAY_CITIES_HEAD, DAY_CITIES_UI, dayCityRows } from "@/lib/programmatic/spain-2027/day-cities";
+import { reyesEve } from "@/lib/programmatic/spain-2027/day-reyes";
+import { dayWhereLine, regionalHolders } from "@/lib/programmatic/spain-2027/day-where-line";
 import { DAY_LIST_UI, DAY_WHERE_HEAD, dayHolidayLabel, dayPlaceLabel, dayWhereCaption, dayWhereRows, printedDayFaq } from "@/lib/programmatic/spain-2027/day-faq";
 import { DAY_PAGES, SPAIN_DAYS, change2026, dayRuns, hasDayPage, isWeekend, neighbours, spainDay, type SpainDay } from "@/lib/programmatic/spain-2027/days";
 import { editionBridgesPath, editionCommunityPath } from "@/lib/programmatic/spain-2027/editions";
@@ -163,6 +165,7 @@ const UI = {
     decemberBack: "Pont de desembre del 2026 a Espanya",
     reis: "La vigília, les cavalcades de Barcelona i altres ciutats de Catalunya: el que ja han publicat els ajuntaments, a",
     reisLink: "Cavalcada de Reis 2027 a Barcelona i Catalunya",
+    citiesJump: "Totes les ciutats, a la taula.",
     nav: "Festius anterior i següent",
     others: (year: string) => `Altres festius del ${year} a Espanya, dia a dia`,
     hub: `${HUB_INTL.ca.breadcrumb}: festius per comunitat`,
@@ -183,6 +186,7 @@ const UI = {
     decemberBack: "Puente de diciembre 2026 en España",
     reis: "La víspera, las cabalgatas de Barcelona y otras ciudades de Cataluña: lo que ya han publicado los ayuntamientos, en",
     reisLink: "Cabalgata de Reyes 2027 en Barcelona y Cataluña",
+    citiesJump: "Todas las ciudades, en la tabla.",
     nav: "Festivos anterior y siguiente",
     others: (year: string) => `Otros festivos de ${year}, día a día`,
     hub: `${HUB.breadcrumb}: festivos por comunidad`,
@@ -203,6 +207,7 @@ const UI = {
     decemberBack: "December 2026 holidays in Spain",
     reis: "The parades on the eve in Barcelona and other Catalan towns: what the councils have published so far, in",
     reisLink: "Three Kings Parade 2027 in Barcelona and Catalonia",
+    citiesJump: "Every city, in the table.",
     nav: "Previous and next holidays",
     others: (year: string) => `Other ${year} holidays in Spain, day by day`,
     hub: `${HUB_INTL.en.breadcrumb}, region by region`,
@@ -232,6 +237,8 @@ interface Source {
 function daySources(day: SpainDay): Source[] {
   const out: Source[] = [BOE_REF];
   for (const h of day.holders) if (h.source) out.push(h.source);
+  // 3 Dec 2026 (36C): the community's own 2027 calendar text, named in the "where" line under the lead.
+  for (const r of regionalHolders(day)) out.push(r.text);
   for (const h of day.holders) {
     const d = SOURCES[h.region].decree;
     if (h.movedFrom && d.status === "published") out.push(d.text);
@@ -451,6 +458,7 @@ export function SpainDayPage({ iso, locale = "es" }: { iso: string; locale?: Dat
   // Plan 2.3: the day's own re-reading four weeks before the date, when later than the family's reading.
   const readOn = dayReadOn(iso, SOURCES_READ_ON);
   const shape = dayShape(day);
+  const where = dayWhereLine(day, locale);
   const december = b2href("decemberBridgeSpain", locale);
   // The year's main page in this language (main-urls.ts): every day page links it, in the breadcrumb and below.
   const lastLink = SPAIN_MAIN[locale];
@@ -476,8 +484,22 @@ export function SpainDayPage({ iso, locale = "es" }: { iso: string; locale?: Dat
           {/* Plan 2.4 (1 Dec 2026): once the date has gone by, the next day page (rebuilt nightly, past-day.ts). */}
           <PastDayNotice next={spainNextAfterPast(iso, todayInCatalonia(), locale, w.question)} />
           <p className="ci-lead">{w.lead(day)}</p>
+          {/* 3 Dec 2026 (36C): where, in one line, before the table: the decree's words and the cities (day-where-line.ts). */}
+          {where ? (
+            <p>
+              {where.text}
+              {where.cities.length > 0 ? (
+                <>
+                  {" "}
+                  <a href="#ci-dia-ciudades">{ui.citiesJump}</a>
+                </>
+              ) : null}
+            </p>
+          ) : null}
           {iso === "2027-01-06" ? (
             <>
+              {/* 3 Dec 2026 (36C): the eve and the parade times already published (day-reyes.ts). */}
+              <p>{reyesEve(locale).text}</p>
               <p>
                 {ui.december} <Link href={december}>{ui.decemberLink}</Link>.
               </p>

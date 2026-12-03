@@ -1,4 +1,4 @@
-import { holidayOn, isCovered, longDate, weekdayIndex } from "@/lib/content/holidays/calendar";
+import { addDays, holidayOn, isCovered, longDate, shortDate, weekdayIndex } from "@/lib/content/holidays/calendar";
 import type { Locale } from "@/lib/i18n/config";
 
 import { BLUE_ROWS, GREEN_ROWS } from "./barcelona-practical";
@@ -278,4 +278,132 @@ export function parkingTodayLines(today: string, locale: Locale): ParkingTodayLi
     ],
     note: c.note,
   };
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3 Dec 2026 (worker 36C): the next fourteen days, one row each               */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * "¿Se paga la zona azul el 7 / 8 de diciembre?", "¿y el 24 o el 31?": the
+ * readers of "horario zona azul barcelona" (212 impressions at 10.4, GSC 28
+ * days to 3 Dec 2026) and "zona verde barcelona domingos" ask about a day,
+ * often not today. The block's headline answers today only; these rows give
+ * the same answer for each of the next 14 days, with the same rules and the
+ * same sources as the headline (AREA's pages re-read 3 Dec 2026, unchanged:
+ * blue «De lunes a viernes, de 9:00 a 20:00 h, de manera ininterrumpida [...]
+ * En el centro de la ciudad, también los sábados. En la zona de playas,
+ * también los domingos y festivos.»; green «No residentes: de lunes a viernes
+ * o de lunes a sábado, de 8:00 a 20:00 h o de 8:00 a 22:00 h, según la
+ * zona.»). Holidays are the Generalitat's (`holidayOn`): a Catalonia-wide
+ * holiday on a weekday says what the headline says, "AREA publishes no
+ * general rule: the sign decides". A weekday that is not a holiday (7, 24 and
+ * 31 December 2026, 5 January 2027) is a normal paying day under AREA's
+ * general hours. Barcelona's own two local days are not in `holidayOn`; the
+ * block's note already covers them.
+ */
+export const NEXT_DAYS = 14;
+
+export interface ParkingDayRow {
+  date: string;
+  /** "lun 7 dic" style label with the holiday's name, if any. */
+  label: string;
+  blue: string;
+  green: string;
+  /** Neither zone charged under AREA's general hours (Sunday, beach aside). */
+  free: boolean;
+  /** A Catalonia-wide holiday: AREA states no general rule. */
+  holiday: boolean;
+}
+
+const ROW_WORDS: Record<
+  Locale,
+  {
+    weekdays: readonly string[];
+    caption: string;
+    head: { day: string; blue: string; green: string };
+    blueWeekday: string;
+    greenWeekday: string;
+    blueSaturday: (beach: boolean) => string;
+    greenSaturday: string;
+    blueSunday: (beach: boolean) => string;
+    greenSunday: string;
+    blueHoliday: (beach: boolean) => string;
+    greenHoliday: string;
+  }
+> = {
+  ca: {
+    weekdays: ["dg.", "dl.", "dt.", "dc.", "dj.", "dv.", "ds."],
+    caption: "Els propers 14 dies: es paga o no, dia a dia",
+    head: { day: "Dia", blue: "Zona blava", green: "Zona verda (no residents)" },
+    blueWeekday: "Sí, de 9.00 a 20.00 h",
+    greenWeekday: "Sí, de 8.00 a 20.00 h o 22.00 h",
+    blueSaturday: (b) => (b ? "Només al centre i a l'avinguda Litoral" : "Només al centre (platja: mira el senyal)"),
+    greenSaturday: "Només a les zones de dilluns a dissabte",
+    blueSunday: (b) => (b ? "No (tret de l'avinguda Litoral)" : "No (platja: mira el senyal)"),
+    greenSunday: "No",
+    blueHoliday: (b) => (b ? "Festiu: a l'avinguda Litoral, sí; a la resta, mana el senyal" : "Festiu: mana el senyal"),
+    greenHoliday: "Festiu: mana el senyal",
+  },
+  es: {
+    weekdays: ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"],
+    caption: "Los próximos 14 días: se paga o no, día a día",
+    head: { day: "Día", blue: "Zona azul", green: "Zona verde (no residentes)" },
+    blueWeekday: "Sí, de 9:00 a 20:00",
+    greenWeekday: "Sí, de 8:00 a 20:00 o 22:00",
+    blueSaturday: (b) => (b ? "Solo en el centro y en la avenida Litoral" : "Solo en el centro (playa: mira la señal)"),
+    greenSaturday: "Solo en las zonas de lunes a sábado",
+    blueSunday: (b) => (b ? "No (salvo en la avenida Litoral)" : "No (playa: mira la señal)"),
+    greenSunday: "No",
+    blueHoliday: (b) => (b ? "Festivo: en la avenida Litoral, sí; en el resto, manda la señal" : "Festivo: manda la señal"),
+    greenHoliday: "Festivo: manda la señal",
+  },
+  en: {
+    weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    caption: "The next 14 days: charged or not, day by day",
+    head: { day: "Day", blue: "Blue zone", green: "Green zone (non-residents)" },
+    blueWeekday: "Yes, 9:00 to 20:00",
+    greenWeekday: "Yes, 8:00 to 20:00 or 22:00",
+    blueSaturday: (b) => (b ? "Only in the centre and on Avinguda Litoral" : "Only in the centre (beach: check the sign)"),
+    greenSaturday: "Only in Monday-to-Saturday zones",
+    blueSunday: (b) => (b ? "No (except Avinguda Litoral)" : "No (beach: check the sign)"),
+    greenSunday: "No",
+    blueHoliday: (b) => (b ? "Holiday: yes on Avinguda Litoral; elsewhere the sign decides" : "Holiday: the sign decides"),
+    greenHoliday: "Holiday: the sign decides",
+  },
+};
+
+export function parkingNextDaysWords(locale: Locale) {
+  const w = ROW_WORDS[locale];
+  return { caption: w.caption, head: w.head };
+}
+
+/** One row per day from `today` (included), `days` rows. */
+export function parkingNextDays(today: string, locale: Locale, days: number = NEXT_DAYS): ParkingDayRow[] {
+  const w = ROW_WORDS[locale];
+  const rows: ParkingDayRow[] = [];
+  for (let i = 0; i < days; i += 1) {
+    const date = addDays(today, i);
+    const kind = parkingDayKind(date);
+    const name = isCovered(date) ? (holidayOn(date)?.name[locale] ?? null) : null;
+    const beach = date < PARKING_TODAY_REREAD_BY;
+    const label = `${w.weekdays[weekdayIndex(date)]} ${shortDate(date, locale)}${name ? ` (${name})` : ""}`;
+    let blue: string;
+    let green: string;
+    if (name && kind !== "sunday") {
+      blue = w.blueHoliday(beach);
+      green = w.greenHoliday;
+    } else if (kind === "weekday") {
+      blue = w.blueWeekday;
+      green = w.greenWeekday;
+    } else if (kind === "saturday") {
+      blue = w.blueSaturday(beach);
+      green = w.greenSaturday;
+    } else {
+      blue = w.blueSunday(beach);
+      green = w.greenSunday;
+    }
+    rows.push({ date, label, blue, green, free: kind === "sunday", holiday: name !== null });
+  }
+  return rows;
 }

@@ -18,6 +18,8 @@ import {
   workingInIntl,
 } from "./day-copy-intl";
 import { dayRuns, isCity, type SpainDay } from "./days";
+import { reyesEve } from "./day-reyes";
+import { dayWhereLine } from "./day-where-line";
 
 /**
  * The Spain-wide day pages (/es/festivos/2027/dia/…, /ca/festius/2027/dia/…,
@@ -155,7 +157,9 @@ export function dayBridgeLines(day: SpainDay, locale: DateLocale): string[] {
  */
 export function printedDayFaq(day: SpainDay, locale: DateLocale): Faq[] {
   const h1 = locale === "es" ? dayH1(day.date) : dayH1Intl(day.date, locale);
-  const lead = locale === "es" ? [dayLead(day), ...dayNotes(day)] : [dayLeadIntl(day, locale), ...dayNotesIntl(day, locale)];
+  // 3 Dec 2026 (36C): the lines printed under the lead (day-where-line.ts; on 6 January, day-reyes.ts) close the first answer.
+  const under = [dayWhereLine(day, locale)?.text, day.date === "2027-01-06" ? reyesEve(locale).text : undefined].filter((t): t is string => Boolean(t));
+  const lead = locale === "es" ? [dayLead(day), ...under, ...dayNotes(day)] : [dayLeadIntl(day, locale), ...under, ...dayNotesIntl(day, locale)];
   const sections = locale === "es" ? daySections(day) : daySectionsIntl(day, locale);
   return [
     { question: h1, answer: lead.join(" ") },

@@ -19,6 +19,8 @@ const { DAY_PAGES, spainDay } = await import("../src/lib/programmatic/spain-2027
 const { dayH1, dayLead, dayNotes, daySections } = await import("../src/lib/programmatic/spain-2027/day-copy.ts");
 const { dayH1Intl, dayLeadIntl, dayNotesIntl, daySectionsIntl } = await import("../src/lib/programmatic/spain-2027/day-copy-intl.ts");
 const { printedDayFaq, dayWhereLines, dayBridgeLines } = await import("../src/lib/programmatic/spain-2027/day-faq.ts");
+const { dayWhereLine } = await import("../src/lib/programmatic/spain-2027/day-where-line.ts");
+const { reyesEve } = await import("../src/lib/programmatic/spain-2027/day-reyes.ts");
 const { faqSchema } = await import("../src/lib/seo/jsonld.ts");
 const { DATE_PAGES, sameDayIn2026 } = await import("../src/lib/programmatic/holidays/paths.ts");
 const { dateContent } = await import("../src/lib/programmatic/holidays/dates.ts");
@@ -43,7 +45,9 @@ test("Spain day pages: FAQPage is the H1 and each H2 with exactly the text print
     for (const locale of LOCALES) {
       const sections = locale === "es" ? daySections(day) : daySectionsIntl(day, locale);
       const h1 = locale === "es" ? dayH1(iso) : dayH1Intl(iso, locale);
-      const lead = locale === "es" ? [dayLead(day), ...dayNotes(day)] : [dayLeadIntl(day, locale), ...dayNotesIntl(day, locale)];
+      // 3 Dec 2026 (36C): the "where" line and, on 6 January, the eve line, printed between the lead and the notes.
+      const under = [dayWhereLine(day, locale)?.text, iso === "2027-01-06" ? reyesEve(locale).text : undefined].filter((t): t is string => Boolean(t));
+      const lead = locale === "es" ? [dayLead(day), ...under, ...dayNotes(day)] : [dayLeadIntl(day, locale), ...under, ...dayNotesIntl(day, locale)];
       // What SpainDayPage renders, block by block: the lead and notes, then each section's line and lists.
       const rendered = [
         { question: h1, answer: lead.join(" ") },
