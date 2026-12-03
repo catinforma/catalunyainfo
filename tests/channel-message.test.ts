@@ -177,7 +177,7 @@ test("channel post: a normal day says so and links a seasonal page, not invented
   assert.match(m.text, /^💡 Títol \w+\. Descripció de \w+$/m);
   const seasonal = SEASONAL.filter((s) => inSeason("2026-11-13", s.from, s.to)).map((s) => `/ca/${TOOL_PATHS[s.key].ca}/`);
   assert.ok(seasonal.some((path) => m.link === `${ORIGIN}${path}?${channelUtm("2026-11-13")}`), m.link);
-  assert.doesNotMatch(m.text, /🗓️/, "a Friday has no weekend line");
+  assert.doesNotMatch(m.text, /Cap de setmana/, "a Friday has no weekend line");
   // With nothing on the strike list at all, one plain line says both.
   const calm = buildChannelMessage(input("2026-11-13", { strikes: [] }));
   assert.match(calm.text, /Avui no és festiu a Catalunya i no hi ha cap vaga a la nostra llista\./);
@@ -187,12 +187,20 @@ test("channel post: Thursdays add the weekend, on the weekend agenda's dates, wi
   const m = buildChannelMessage(input("2026-11-26"));
   assertShape(m.text, m.lines);
   const weekend = m.lines.at(-1)!;
-  assert.match(weekend, /^🗓️ Cap de setmana \(divendres 27 – diumenge 29 de novembre\): fires i mercats per zones /);
+  assert.match(weekend, /^Cap de setmana \(divendres 27 – diumenge 29 de novembre\): fires i mercats per zones /);
   assert.ok(weekend.endsWith(`${ORIGIN}/ca/cap-de-setmana/?${channelUtm("2026-11-26")}&utm_content=weekend`), weekend);
   // A holiday on the Friday makes it a long weekend.
   const long = buildChannelMessage(input("2026-12-24"));
-  assert.match(long.text, /🗓️ Cap de setmana llarg \(divendres 25 – diumenge 27 de desembre\)/);
+  assert.match(long.text, /Cap de setmana llarg \(divendres 25 – diumenge 27 de desembre\)/);
   assert.match(long.text, /Demà és festiu a tot Catalunya: Nadal\./);
+});
+
+test("channel post: a Thursday stays within the 2-emoji rule of scripts/wa_daily_check.py (3 Dec 2026 fallback had 3)", () => {
+  for (const day of ["2026-11-26", "2026-12-03", "2026-12-24"]) {
+    const m = buildChannelMessage(input(day));
+    const n = (m.text.match(/\p{Extended_Pictographic}/gu) ?? []).length;
+    assert.ok(n <= 2, `${day}: ${n} emojis`);
+  }
 });
 
 test("channel post: a strike list older than a week is not used at all, and the owner is told", () => {

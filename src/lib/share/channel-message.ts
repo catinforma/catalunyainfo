@@ -357,7 +357,8 @@ export function buildChannelMessage(input: ChannelInput): ChannelMessage {
   if (weekday(date) === 4) {
     const span = weekendFor(date, holidays);
     const range = formatRange(span.from, span.to, "ca");
-    tail.push(`🗓️ Cap de setmana${span.long ? " llarg" : ""} (${range}): fires i mercats per zones ${channelUrl(input.links.weekendHub, date, "weekend")}`);
+    // 3 Dec 2026: no emoji here, so a Thursday post stays within the 2-emoji rule (wa_daily_check); the fallback had 3.
+    tail.push(`Cap de setmana${span.long ? " llarg" : ""} (${range}): fires i mercats per zones ${channelUrl(input.links.weekendHub, date, "weekend")}`);
   }
 
   const room = Math.max(0, MAX_LINES - 1 - tail.length);

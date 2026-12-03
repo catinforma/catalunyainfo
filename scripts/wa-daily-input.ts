@@ -121,7 +121,7 @@ process.stdout.write(
       weekday: weekdayDayMonth(date, "ca"),
       theme: THEMES[dow],
       header: `*Avui a Catalunya* · ${weekdayDayMonth(date, "ca")}`,
-      todayFacts: base.lines.slice(1).filter((l) => !l.startsWith("👉") && !l.startsWith("💡") && !l.startsWith("🗓️")),
+      todayFacts: base.lines.slice(1).filter((l) => !l.startsWith("👉") && !l.startsWith("💡") && !l.startsWith("🗓️") && !l.startsWith("Cap de setmana")),
       mainLink: base.notable ? { path: base.link.replace(/^https:\/\/www\.catalunyainfo\.com/, "").split("?")[0], why: "el fet principal del dia" } : null,
       upcoming14: upcoming,
       datedFacts: dated,

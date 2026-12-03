@@ -11,7 +11,7 @@ REGLES (obligatòries):
 6. NO repeteixis cap línia ni cap enllaç dels missatges de "history". La vaga indefinida i el «proper festiu» només si són a 3 dies o menys, o si és dilluns.
 7. Si "mainLink" no és null, l'enllaç final ha de ser mainLink.path. Si és null, tria UNA pàgina de linkPool que no aparegui a history (prioritza "seasonal": true) i escriu-ne una línia que expliqui què hi trobarà el lector, a partir del seu "desc".
 8. Els "datedFacts" són fets amb data i porten la seva pàgina: fes-los servir per variar el missatge i, si en tries un com a fet principal, el seu "path" pot ser l'enllaç final. Mai diguis «no és un cap de setmana llarg» ni frases sense informació.
-9. Dijous, si hi ha "weekend", afegeix una línia del cap de setmana amb l'enllaç /ca/cap-de-setmana/.
+9. Dijous, si hi ha "weekend", afegeix una línia del cap de setmana amb l'enllaç /ca/cap-de-setmana/, sense emoji (el total del missatge continua sent 2 com a màxim).
 10. Escriu els enllaços com a camins relatius tal com surten al JSON (per exemple /ca/avui/). No hi posis el domini ni paràmetres: s'hi afegeixen després.
 11. To: clar, directe, sense exclamacions ni clickbait. Com a màxim 2 emojis en tot el missatge. No demanis mai que la gent cliqui anuncis ni compateixi res.
 
