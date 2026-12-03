@@ -18,6 +18,7 @@ import { hasEnglishPage } from "@/lib/programmatic/holidays/english";
 import { longDate, type DateLocale } from "@/lib/programmatic/holidays/format";
 import { esName } from "@/lib/programmatic/holidays/names";
 import { datePageDataDate, datePath, hubPath, municipalityPath, sameDayIn2026, sameDayIn2027, type DatePage as DatePageIso } from "@/lib/programmatic/holidays/paths";
+import { dec7SpainBlock, type Dec7SpainBlock } from "@/lib/programmatic/holidays/dec7-spain";
 import { cataloniaNextAfterPast } from "@/lib/programmatic/holidays/past-day";
 import { top3DayBlock, type Top3DayBlock } from "@/lib/programmatic/holidays/top3-day";
 import { restOfSpainLabel } from "@/lib/programmatic/spain-2027/day-copy";
@@ -125,10 +126,53 @@ function Top3Day({ b }: { b: Top3DayBlock }) {
   );
 }
 
+/** 4 Dec 2026 (39C, lib/programmatic/holidays/dec7-spain.ts): 7 December 2026 only, where in Spain it is a holiday, with each bulletin. */
+function Dec7Spain({ b }: { b: Dec7SpainBlock }) {
+  return (
+    <section aria-labelledby="donde-es-festivo-7-diciembre">
+      <h2 id="donde-es-festivo-7-diciembre">{b.heading}</h2>
+      <p>{b.intro}</p>
+      <div className="ci-table-scroll mt-4">
+        <table className="ci-local-table">
+          <caption className="pb-2 text-left text-sm text-[var(--color-muted)]">{b.caption}</caption>
+          <thead>
+            <tr>
+              {b.head.map((h) => (
+                <th key={h} scope="col">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {b.rows.map((r) => (
+              <tr key={r.place}>
+                <th scope="row" className="font-normal">
+                  {r.place}
+                </th>
+                <td>
+                  <a href={r.text.href} rel="noopener">
+                    {r.text.label}
+                  </a>
+                  {r.silentNote ? ` (${r.silentNote})` : null}
+                </td>
+                <td>{r.bulletin}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>{b.working}</p>
+      <p className="text-sm text-[var(--color-muted)]">{b.note}</p>
+    </section>
+  );
+}
+
 export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLocale }) {
   const ui = DATE_UI[locale];
   const content = dateContent(iso, locale);
   const top3 = top3DayBlock(iso, locale);
+  const dec7Spain = dec7SpainBlock(iso, locale);
   const year = iso.slice(0, 4);
   // Tranche 4 (2027): the order, the BOE's national list, the 2027 shop calendar, the retail law and the
   // school order; then each council whose days are listed, or the DOGC order once it is out.
@@ -221,6 +265,7 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
           {/* Top-3 portfolio P4 (2 Dec 2026, lib/programmatic/holidays/top3-day.ts): 17 May 2027 outside Catalonia, es and
               en only; the Catalan page is the experiment's control and renders nothing here. */}
           {top3 ? <Top3Day b={top3} /> : null}
+          {dec7Spain ? <Dec7Spain b={dec7Spain} /> : null}
           {/* 25 Nov 2026: 7 and 8 December 2026 link the same day of 2027 (the 2027 page links back to this one). */}
           {sameDay2027 ? (
             <p>

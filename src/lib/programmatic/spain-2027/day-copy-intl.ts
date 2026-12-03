@@ -7,6 +7,7 @@ import { joinList } from "@/lib/programmatic/holidays/names";
 
 import { YEAR } from "./calendar";
 import { DESCRIPTION_LIMIT, TITLE_LIMIT } from "./copy";
+import { corpusLine } from "./corpus-2027";
 import { withCataloniaSections } from "./day-catalonia";
 import type { DaySection } from "./day-copy";
 import { change2026, dayRuns, isCity, isWeekend, movableName, type DayHolder, type SpainDay } from "./days";
@@ -415,6 +416,9 @@ export function celebrateLineIntl(day: SpainDay, L: IntlLocale): string {
     const each = boeNames.map((n) => `${boeAndOurs(n, L)} ${inList(boe.filter((h) => h.name === n).map((h) => h.region), L)}`);
     sentences.push(ca ? `Al BOE es diu ${joinList(each, L)}.` : `In the BOE it is called ${joinList(each, L)}.`);
   }
+  // 4 Dec 2026 (39C, corpus-2027.ts): how the Corpus date moves and 2026's, from the two BOE tables.
+  const corpus = corpusLine(day.date, L);
+  if (corpus) sentences.push(corpus);
   for (const h of local) {
     const place = regionName(h.region, L);
     const what = isCity(h.region)

@@ -8,6 +8,7 @@ import { joinList } from "@/lib/programmatic/holidays/names";
 import { YEAR } from "./calendar";
 import { names } from "./communities";
 import { DESCRIPTION_LIMIT, TITLE_LIMIT, rangeWords, runLine, territoryCount, weekdayDate } from "./copy";
+import { corpusLine } from "./corpus-2027";
 import { withCataloniaSections } from "./day-catalonia";
 import { change2026, dayRuns, isCity, isWeekend, movableName, type DayHolder, type SpainDay } from "./days";
 
@@ -271,6 +272,9 @@ export function celebrateLine(day: SpainDay): string {
   const boeNames = distinctNames(boe);
   if (boeNames.length === 1 && EVERYDAY_SENTENCE[boeNames[0]!]) sentences.push(EVERYDAY_SENTENCE[boeNames[0]!]!);
   if (boeNames.length === 1) sentences.push(`En el BOE, esta fiesta se llama «${boeNames[0]}».`);
+  // 4 Dec 2026 (39C, corpus-2027.ts): "corpus christi 2027" — how the date moves and 2026's, from the two BOE tables.
+  const corpus = corpusLine(day.date, "es");
+  if (corpus) sentences.push(corpus);
   else if (boeNames.length > 1) {
     sentences.push(
       `En el BOE se llama ${joinList(
