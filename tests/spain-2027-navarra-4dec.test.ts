@@ -6,7 +6,7 @@ import { cityAnswer } from "../src/lib/programmatic/spain-2027/city-copy.ts";
 import { cityAnswerIntl } from "../src/lib/programmatic/spain-2027/city-copy-intl.ts";
 import { LIST_READ_ON, WAITING_TOWNS } from "../src/lib/programmatic/spain-2027/cities-more.ts";
 import { TEN_K_LIST_READ_ON, TEN_K_WAITING } from "../src/lib/programmatic/spain-2027/cities-10k.ts";
-import { PENDING_CHECKS, SOURCES } from "../src/lib/programmatic/spain-2027/sources.ts";
+import { NAVARRA_CORRECTION_RECHECK_BY, PENDING_CHECKS, SOURCES } from "../src/lib/programmatic/spain-2027/sources.ts";
 
 /**
  * 4 Dec 2026 (worker 39B, docs/SEO_EXPERIMENTS.md): Navarra's 2027 local list came out in BON núm. 243
@@ -65,4 +65,12 @@ test("Pamplona's answer gives both days, from the BON (es, ca, en)", () => {
   assert.match(cityAnswer(p).rest, /BON núm\. 243, de 4\.12\.2026/);
   assert.match(cityAnswerIntl(p, "ca").strong, /29 de novembre/);
   assert.match(cityAnswerIntl(p, "en").strong, /29 November/);
+});
+
+test("date guard: the BON searched for a correction of Resolución 584/2026 (five working days for councils' errors)", () => {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+  assert.ok(
+    today < NAVARRA_CORRECTION_RECHECK_BY,
+    "Search the BON (bon.navarra.es, sumario of every issue since núm. 243) for a resolution correcting Resolución 584/2026; fix the Navarra rows in cities-data.ts, cities-more.ts and cities-10k.ts if one is out, then move NAVARRA_CORRECTION_RECHECK_BY (in 2026 the correction came on 2 Jan).",
+  );
 });

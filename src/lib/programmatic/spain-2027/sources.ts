@@ -66,6 +66,13 @@ export const STATUS_RECHECK_BY = "2026-12-09";
  */
 export const PENDING_READ_ON = "2026-12-04";
 
+/**
+ * Navarra's 2027 list (BON núm. 243, de 4.12.2026) gives councils «un plazo improrrogable de cinco días hábiles» to
+ * report errors; in 2026 a correcting resolution followed (Resolución 765/2025, BON núm. 1, de 2.1.2026). A test fails
+ * from this day until the BON is searched for a correction of Resolución 584/2026 and the Navarra rows re-checked.
+ */
+export const NAVARRA_CORRECTION_RECHECK_BY = "2026-12-15";
+
 export const PENDING_CHECKS = {
   CM: { through: "DOCM núm. 233, de 4.12.2026", date: PENDING_READ_ON },
   MD: { through: "BOCM núm. 290, de 3.12.2026", date: PENDING_READ_ON },

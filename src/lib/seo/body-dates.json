@@ -53,8 +53,8 @@
    "files": 7
   },
   "christmas-fairs": {
-   "date": "2026-12-03T10:25:09.990Z",
-   "fingerprint": "v1:8244b8f6c3fa44c599ec2afa7461db12",
+   "date": "2026-12-03T23:15:07.000Z",
+   "fingerprint": "v1:d6347ca92f0a37d984d0c04bdcc7de70",
    "files": 28
   },
   "deixalleries": {
@@ -183,8 +183,8 @@
    "files": 12
   },
   "lottery-tax": {
-   "date": "2026-12-03T14:18:51.235Z",
-   "fingerprint": "v1:9fcb7e698453137748dfcd162693a53e",
+   "date": "2026-12-03T14:39:56.000Z",
+   "fingerprint": "v1:664fc83d94c9d17a7f7b00bc068a05f9",
    "files": 9
   },
   "mercats-setmanals": {
@@ -278,23 +278,23 @@
    "files": 9
   },
   "smi": {
-   "date": "2026-12-02T09:26:51.802Z",
-   "fingerprint": "v1:0d0deccb91dc70b9dd139c6e969bb93e",
+   "date": "2026-12-03T23:32:04.000Z",
+   "fingerprint": "v1:6bad58d57a75309096576b7f9405a4fd",
    "files": 12
   },
   "spain-2027": {
-   "date": "2026-12-03T14:20:53.141Z",
-   "fingerprint": "v1:ba7cd37d9bddde8b3db32051cc068ad1",
+   "date": "2026-12-03T23:34:30.655Z",
+   "fingerprint": "v1:76ecd53f1ee80635cc02b85a9f3fd6d2",
    "files": 42
   },
   "spain-2027-days": {
-   "date": "2026-12-03T11:35:46.349Z",
-   "fingerprint": "v1:039e34fc9eca667bd37d2ec817d29a33",
+   "date": "2026-12-03T23:34:30.655Z",
+   "fingerprint": "v1:0c1d9e89c2597e52e24434aef00b5e56",
    "files": 28
   },
   "spain-2027-editions": {
-   "date": "2026-12-03T14:20:53.141Z",
-   "fingerprint": "v1:13a2672217d2e6c6a96f9a8595e70638",
+   "date": "2026-12-03T23:34:30.655Z",
+   "fingerprint": "v1:11d3db26cc6a2199f459f1c00ef1250d",
    "files": 49
   },
   "today": {
