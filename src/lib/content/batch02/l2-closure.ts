@@ -86,7 +86,14 @@ import { caAl, caDel, caEl, capitalize } from "@/lib/programmatic/holidays/forma
 
 /** The day the page was last brought up to date. Every "checked" line reads this, never the clock. */
 // 25 Nov 2026: TMB notice re-read in ca and en (tmb.cat/en/-/avis-tall-l2): "Until 3 December inclusive, no service between La Pau and Gorg"; "From November 2, until the end of service on December 3, 2026, the section of L2 between La Pau and Gorg will be out of service"; shuttle bus with the metro timetable, no need to validate: unchanged.
-export const L2_CLOSURE_AS_OF = "2026-11-25";
+// 3 Dec 2026, 10:28 UTC (lot 35C, factual correction): TMB press note of 30 Nov 2026 re-read
+// (https://noticies.tmb.cat/sala-de-premsa/ll2-de-metro-recupera-normalitat-entre-pau-gorg-aquest-dimecres-dos-dies-abans):
+// "L'L2 de metro recupera la normalitat entre La Pau i Gorg aquest dimecres, dos dies abans del previst", "el servei es
+// restablirà a les 5 de la matinada del 2 de desembre", "Reobren les estacions de Verneda, Artigues / Sant Adrià i Sant
+// Roc", "avançant la data de reobertura prevista inicialment per al 4 de desembre", "deixarà de prestar servei el
+// dispositiu especial d'autobusos llançadora". TMB's service notice (tmb.cat/ca/-/avis-tall-l2) now reads "Des del 2 de
+// novembre, i fins a la finalització del servei de l'1 de desembre de 2026": the last day without trains was 1 December.
+export const L2_CLOSURE_AS_OF = "2026-12-03";
 
 /** The facts were re-read on the sources on the as-of day: one constant to move. */
 export const L2_CLOSURE_VERIFIED = L2_CLOSURE_AS_OF;
@@ -182,13 +189,20 @@ export interface L2Reopening {
   url: string;
   /** The day it was read. */
   read: string;
+  /** The day the official note was published, when it says so. */
+  published?: string;
 }
 
 /**
  * Fill when TMB confirms the trains are back (see HOW TO UPDATE). Cast so the
  * compiler keeps the full type: a bare `null` would narrow every use to never.
  */
-export const L2_REOPENED = null as L2Reopening | null;
+export const L2_REOPENED = {
+  date: "2026-12-02",
+  url: "https://noticies.tmb.cat/sala-de-premsa/ll2-de-metro-recupera-normalitat-entre-pau-gorg-aquest-dimecres-dos-dies-abans",
+  read: "2026-12-03",
+  published: "2026-11-30",
+} as L2Reopening | null;
 
 export const OFFICIAL_HOSTS = /(^|\.)(tmb\.cat|barcelona\.cat)$/;
 
@@ -693,10 +707,13 @@ function reopenedBody(locale: Locale, reopened: L2Reopening): Block[] {
   const source = link(new URL(reopened.url).host.endsWith("tmb.cat") ? "TMB" : council, reopened.url);
   const [wa, wb] = SHUTTLE.minutes.weekdays;
   const notices = L2_URLS.serviceNotices[locale];
+  // Back before the planned day (TMB, 30 Nov 2026: 2 Dec instead of 4 Dec).
+  const early = reopened.date < c.back;
+  const planned = dayDate(c.back, locale);
 
   const t = {
     ca: {
-      lead: `L'**L2 de metro** torna a circular entre **La Pau i Gorg** des del **${day}** (${source}). El tall per obres, que va deixar sense metro **${STATIONS.ca}**, va anar ${caDel(fromDay)} ${caAl(lastDay)}.`,
+      lead: `L'**L2 de metro** torna a circular entre **La Pau i Gorg** des del **${day}** (${source}). El tall per obres, que va deixar sense metro **${STATIONS.ca}**, va anar ${caDel(fromDay)} ${caAl(lastDay)}.${early ? ` TMB va avançar la reobertura: la preveia per ${caAl(planned)}.` : ""}`,
       factsTitle: "L'essencial",
       facts: [
         { label: "Servei restablert", value: cap(day) },
@@ -718,7 +735,7 @@ function reopenedBody(locale: Locale, reopened: L2Reopening): Block[] {
       ],
     },
     es: {
-      lead: `La **L2 de metro** vuelve a circular entre **La Pau y Gorg** desde el **${day}** (${source}). El corte por obras, que dejó sin metro **${STATIONS.es}**, fue del ${fromDay} al ${lastDay}.`,
+      lead: `La **L2 de metro** vuelve a circular entre **La Pau y Gorg** desde el **${day}** (${source}). El corte por obras, que dejó sin metro **${STATIONS.es}**, fue del ${fromDay} al ${lastDay}.${early ? ` TMB adelantó la reapertura: la preveía para el ${planned}.` : ""}`,
       factsTitle: "Lo esencial",
       facts: [
         { label: "Servicio restablecido", value: cap(day) },
@@ -740,7 +757,7 @@ function reopenedBody(locale: Locale, reopened: L2Reopening): Block[] {
       ],
     },
     en: {
-      lead: `**Metro line L2** is running again between **La Pau and Gorg** from **${day}** (${source}). The works closure, which left **${STATIONS.en}** without metro, ran from ${fromDay} to ${lastDay}.`,
+      lead: `**Metro line L2** is running again between **La Pau and Gorg** from **${day}** (${source}). The works closure, which left **${STATIONS.en}** without metro, ran from ${fromDay} to ${lastDay}.${early ? ` TMB brought the reopening forward: it had planned it for ${planned}.` : ""}`,
       factsTitle: "At a glance",
       facts: [
         { label: "Service restored", value: day },

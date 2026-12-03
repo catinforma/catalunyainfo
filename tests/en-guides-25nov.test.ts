@@ -100,8 +100,8 @@ test("Christmas in Barcelona: the plan section reconciles 130 km (July plan) wit
   assert.match(String(CHRISTMAS_BARCELONA.editions.ca.blocks.map((b) => (b as B).text).join(" ")), /prop de 140 km/);
 });
 
-test("L2 closure: TMB notice re-read on 25 Nov (until 3 December inclusive)", () => {
-  assert.equal(L2_CLOSURE_AS_OF, "2026-11-25");
+test("L2: TMB re-read on 3 Dec 2026 (service restored on 2 December, note of 30 Nov)", () => {
+  assert.equal(L2_CLOSURE_AS_OF, "2026-12-03");
 });
 
 test("tourist tax: the 'from 1 April 2027' Barcelona regional rate is cited to Llei 2/2026 (open-ended), never assumed", () => {

@@ -17711,3 +17711,18 @@ Top 3 (barcelona metro hours, en, 2026-12-03): tmb.cat (official rules, no "toda
 **Publish.** Deploy (MetroTonight component), then `publish.sh hours transport christmas-bcn`. IndexNow: `/ca/guies/horaris-metro-barcelona/ /es/guias/horarios-metro-barcelona/ /en/guides/barcelona-metro-hours/ /ca/guies/targetes-transport-barcelona/ /es/guias/tarjetas-transporte-barcelona/ /en/guides/barcelona-transport-passes/ /ca/guies/nadal-a-barcelona/ /es/guias/navidad-en-barcelona/ /en/guides/christmas-in-barcelona/`.
 
 **Review 17 Dec (day 14) and 31 Dec (day 28).** Position and CTR of "t casual precio", "t casual barcelona", "a que hora cierra el metro hoy", "barcelona metro hours", "tomorrow metro timings"; impressions of Christmas-night metro queries on the metro pages.
+
+## 3 Dec 2026 — Factual correction: metro L2 La Pau–Gorg running again since 2 December (worker 35C, head's order)
+
+**Source.** TMB press note of 30 Nov 2026, re-read 3 Dec 2026 10:28 UTC (https://noticies.tmb.cat/sala-de-premsa/ll2-de-metro-recupera-normalitat-entre-pau-gorg-aquest-dimecres-dos-dies-abans): "L'L2 de metro recupera la normalitat entre La Pau i Gorg aquest dimecres, dos dies abans del previst"; "el servei es restablirà a les 5 de la matinada del 2 de desembre"; "Reobren les estacions de Verneda, Artigues / Sant Adrià i Sant Roc". TMB's service notice (tmb.cat/ca/-/avis-tall-l2) now says "fins a la finalització del servei de l'1 de desembre de 2026".
+
+**URLs and what changed.**
+- `/ca/guies/l2-metro-tall-la-pau-gorg/`, `/es/guias/l2-metro-cortada-la-pau-gorg/`, `/en/guides/barcelona-metro-l2-closure/`: `L2_REOPENED` filled (2 Dec, TMB note, read 3 Dec), so the page switches to its prepared "reopened" version: **title, meta description, H1, excerpt and lead change** (factual correction: they stated the closure "until 3 December"). New titles: "L2 La Pau–Gorg reoberta el 2 de desembre: torna el metro" / "L2 La Pau–Gorg reabierta el 2 de diciembre: vuelve el metro" / "Barcelona metro L2 La Pau–Gorg reopened on 2 December". The lead keeps a dated record: closure 2 Nov–1 Dec 2026, reopening brought forward from 4 Dec.
+- Metro hours and tickets guides (`hours`, `cards`): the L2 sentence now says trains are back since 2 December (it read l2-closure.ts). Related-rail label for the L2 page (every guide that lists it): "L2 entre La Pau i Gorg: metro restablert des del 2 de desembre" (ca/es/en).
+- Barcelona in December (`/ca/guies/barcelona-al-desembre/` and es/en): the day-by-day row "L2 still closed, back 4 Dec" became "L2 running again from Wednesday 2" (TMB, 30 Nov 2026), and the transport paragraph says the same, citing TMB and linking the L2 page.
+
+**Tests.** tests/l2-closure.test.ts rewritten for the reopened state (no closed-state assertion, no guard waiting for 4 Dec); barcelona-december and en-guides-25nov follow.
+
+**Publish.** `publish.sh l2-closure hours cards barcelona-december` (plus the lot's `transport christmas-bcn`). IndexNow: the three L2 URLs, the three metro-hours URLs, the cards guide and Barcelona in December (ca/es/en).
+
+**Review 31 Dec.** Impressions of the L2 page should fall away (event over); if they stay, check the queries.
