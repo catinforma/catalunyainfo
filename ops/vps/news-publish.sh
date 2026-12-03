@@ -10,8 +10,16 @@
 # publishes the same piece with the same publication time.
 set -Eeuo pipefail
 action=publish
-if [[ ${1:-} == --check ]]; then action=check; shift; fi
-id=${1:-}
+id=
+# --check is accepted before or after the id (4 Dec 2026: "<id> --check" used to
+# publish for real because only the first argument was looked at).
+for arg in "$@"; do
+  case $arg in
+    --check) action=check ;;
+    -*) echo "unknown option: $arg" >&2; exit 1 ;;
+    *) [[ -z $id ]] || { echo "only one id" >&2; exit 1; }; id=$arg ;;
+  esac
+done
 [[ $id =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "usage: news-publish.sh [--check] <id>   (id: lowercase, digits, hyphens)" >&2; exit 1; }
 secret=$(sudo -n cat /srv/catalunyainfo/shared/.env.production | sed -n 's/^CRON_SECRET=//p' | head -1)
 [[ -n $secret ]] || { echo "CRON_SECRET missing in the env file" >&2; exit 1; }
