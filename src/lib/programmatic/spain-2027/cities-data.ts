@@ -44,15 +44,16 @@ import { SOURCES, type OfficialText } from "./sources";
 /** The day the rows without a `readOn` of their own were transcribed from their bulletins. */
 export const CITIES_AS_OF = "2026-11-06";
 /**
- * The last day every "pending" and "missing" row was read again (2 Dec
- * 2026; before, 1 Dec and 27 Nov, when Aragón's list came out, BOA núm. 230): the
+ * The last day every "pending" and "missing" row was read again (4 Dec
+ * 2026, when Navarra's list came out, BON núm. 243; before, 2 Dec, 1 Dec and 27 Nov,
+ * when Aragón's list came out, BOA núm. 230): the
  * pending communities' bulletins (`PENDING_CHECKS`, sources.ts), and, for Burgos and
  * Valladolid, the Junta de Castilla y León's "Calendario laboral" page, which
  * still links the same nine provincial lists (BOP de Burgos núm. 145 and BOP
  * de Valladolid núm. 129) and no later one. Moving it does not move the
  * day a published row was read.
  */
-export const CITIES_STATUS_READ_ON = "2026-12-02";
+export const CITIES_STATUS_READ_ON = "2026-12-04";
 export const CITIES_RECHECK_DAYS = 21;
 
 /** The official population figures every row's `population` comes from. */
@@ -156,6 +157,7 @@ const BORM = list2027("MC");
 const BOR = list2027("RI");
 const BOC_CB = list2027("CB");
 const BOA = list2027("AR");
+const BON = list2027("NC");
 
 /** Castilla y León's open data (CC BY 4.0, Junta de Castilla y León): the 2026 days of the cities the 2027 lists leave out. */
 const JCYL_OPEN_DATA: OfficialText = {
@@ -545,9 +547,13 @@ const MADRID: CityRow[] = [
   pending("MD", "Madrid", { ine: "28903", slug: "tres-cantos", name: "Tres Cantos", ineName: "Tres Cantos", population: 54592, ineTable: 2881, capital: false }, [d("2026-03-21", null), d("2026-06-24", null)]),
 ];
 
+/** Navarra's 2027 list came out on 4 Dec 2026 (BON núm. 243, Resolución 584/2026); its rows were read that day. */
+export const NAVARRA_READ_ON = "2026-12-04";
+
 const NAVARRA: CityRow[] = [
-  // BON núm. 241, de 2.12.2025: Pamplona's own day; 3 December is common to all Navarra (Resolución 390/2025).
-  pending("NC", "Navarra", { ine: "31201", slug: "pamplona", name: "Pamplona", ineName: "Pamplona/Iruña", population: 209094, ineTable: 2884, capital: true }, [d("2026-11-30", null), d("2026-12-03", "San Francisco Javier, Día de Navarra", { note: "común a toda Navarra" })]),
+  // BON núm. 243, de 4.12.2026, annex «LOCALIDAD / FESTIVIDAD 2027»: «PAMPLONA 29 de noviembre». 3 December is common to
+  // all Navarra (Resolución 232/2026, BON núm. 103, de 28.5.2026), as the resolution recalls.
+  published("NC", "Navarra", { ine: "31201", slug: "pamplona", name: "Pamplona", ineName: "Pamplona/Iruña", population: 209094, ineTable: 2884, capital: true }, y27(BON, [d("2027-11-29", null), d("2027-12-03", "San Francisco Javier, Día de Navarra", { note: "común a toda Navarra" })]), { readOn: NAVARRA_READ_ON }),
 ];
 
 /**

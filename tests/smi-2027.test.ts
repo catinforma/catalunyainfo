@@ -10,7 +10,7 @@ import { DEFAULT_INPUT as NET_DEFAULT } from "../src/lib/programmatic/net-salary
 import { boeNumber, currentYear, domesticFor, findSmiDecree, increaseOn, isSmiDecreeTitle, officialYears, parseSmiDecree, prorated12, smi2027Status, smiFor, type LiveBoe } from "../src/lib/programmatic/smi/engine.ts";
 import { HOWTO_DOMESTIC_HOURS, HOWTO_PART_TIME, smiHowTo } from "../src/lib/programmatic/smi/howto.ts";
 import { freshnessText, leadText, smiMeta, smiSitemapEntries } from "../src/lib/programmatic/smi/page.ts";
-import { DRAFT_2027, NORMS, OFFICIAL_2027, OFFICIAL_2027_DUE, QUOTE, SMI_2026, SMI_HISTORY, SMI_HOWTO_READ, SMI_HOWTO_REREAD_BY, SMI_RULES_AS_OF, STATUS_RECHECK_BY, boeUrl } from "../src/lib/programmatic/smi/rules.ts";
+import { DRAFT_2027, NORMS, OFFICIAL_2027, OFFICIAL_2027_DUE, QUOTE, SMI_2026, SMI_HISTORY, SMI_HOWTO_READ, SMI_HOWTO_REREAD_BY, SMI_RULES_AS_OF, boeUrl } from "../src/lib/programmatic/smi/rules.ts";
 import { loadSmiBoe, searchUrl, summaryUrl, xmlUrl, type Fetcher } from "../src/lib/programmatic/smi/boe.ts";
 
 /**
@@ -68,12 +68,8 @@ test("2027: OFFICIAL_2027 is RD 1013/2026 as the parser reads it from the BOE's 
   assert.equal(smi2027Status(null).kind, "official", "the page no longer depends on the live BOE answer");
 });
 
-test(`date guard: the 2027 status (draft, hearing, Council of Ministers) is re-read by ${STATUS_RECHECK_BY}`, () => {
-  if (OFFICIAL_2027 !== null) return;
-  assert.ok(
-    today() <= STATUS_RECHECK_BY,
-    "Re-read the SMI 2027 status on official sources only (expinterweb.mites.gob.es/participa, Consejo de Ministros references at lamoncloa.gob.es, the BOE) and update DRAFT_2027 / the status rows in SmiPage.tsx, SMI_RULES_AS_OF and STATUS_RECHECK_BY.",
-  );
+test("the 2027 decree is in: the draft-status guard is retired (4 Dec 2026)", () => {
+  assert.ok(OFFICIAL_2027 !== null, "OFFICIAL_2027 is set, so no draft/hearing status needs re-reading");
 });
 
 /* -------------------------------------------------------------------------- */

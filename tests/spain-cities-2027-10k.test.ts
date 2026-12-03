@@ -38,7 +38,7 @@ const PROVINCE_REGION: Record<string, Region> = {
   "49": "CL", "50": "AR",
 };
 // Aragón left this list on 27 Nov 2026 (BOA núm. 230): its 11 towns are rows, read that day (TEN_K_LIST_READ_ON).
-const PENDING: Region[] = ["CM", "MD", "NC"];
+const PENDING: Region[] = ["CM", "MD"];
 const WEEKDAY = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 const weekday = (date: string) => WEEKDAY[new Date(`${date}T12:00:00Z`).getUTCDay()]!;
 
@@ -84,9 +84,11 @@ test("left out: each with the bulletin's reason; Benissa's printed weekdays cont
 
 test("rows: each from its community's official 2027 list, read on TEN_K_READ_ON (or the day a later list came out), two days per area off the BOE ones", () => {
   assert.equal(TEN_K_READ_ON, "2026-11-24");
-  assert.deepEqual({ ...TEN_K_LIST_READ_ON }, { AR: "2026-11-27" });
+  assert.deepEqual({ ...TEN_K_LIST_READ_ON }, { AR: "2026-11-27", NC: "2026-12-04" });
   assert.equal(TEN_K_LIST_READ_ON.AR, SOURCES.AR.local.y2027?.date);
+  assert.equal(TEN_K_LIST_READ_ON.NC, SOURCES.NC.local.y2027?.date);
   assert.equal(TEN_K_CITY_ROWS.filter((r) => r.region === "AR").length, 11);
+  assert.equal(TEN_K_CITY_ROWS.filter((r) => r.region === "NC").length, 7);
   for (const r of TEN_K_CITY_ROWS) {
     const s = SOURCES[r.region].local;
     assert.equal(r.status2027, "published", r.slug);

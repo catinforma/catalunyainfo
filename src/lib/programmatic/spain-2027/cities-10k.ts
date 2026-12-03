@@ -60,7 +60,6 @@ export const TEN_K_RECHECK_BY = WAITING_RECHECK_BY;
 export const TEN_K_PENDING_READ: Partial<Record<Region, string>> = {
   CM: "DOCM núm. 225, de 24.11.2026",
   MD: "BOCM núm. 282, de 24.11.2026",
-  NC: "BON núm. 234, de 24.11.2026",
 };
 
 function list2027(region: Region): OfficialText {
@@ -84,7 +83,7 @@ type Base = Omit<CityRow, "status2027" | "local2027" | "local2026" | "region" | 
  * Communities whose 2027 list came out after `TEN_K_READ_ON`: the day their
  * rows were transcribed (Aragón: BOA núm. 230, de 27.11.2026, read that day).
  */
-export const TEN_K_LIST_READ_ON: Partial<Record<Region, string>> = { AR: "2026-11-27" };
+export const TEN_K_LIST_READ_ON: Partial<Record<Region, string>> = { AR: "2026-11-27", NC: "2026-12-04" };
 
 function row(region: Region, province: string, base: Base, local: LocalList): CityRow {
   return { ...base, region, province, status2027: "published", local2027: local, local2026: null, readOn: TEN_K_LIST_READ_ON[region] ?? TEN_K_READ_ON };
@@ -96,6 +95,7 @@ const BOIB = list2027("IB");
 const BOC_CANARIAS = list2027("CN");
 const BOC_CB = list2027("CB");
 const BOA = list2027("AR");
+const BON = list2027("NC");
 const BOP_LEON = part("CL", "León");
 const BOP_SALAMANCA = part("CL", "Salamanca");
 const BOP_SEGOVIA = part("CL", "Segovia");
@@ -249,6 +249,28 @@ const ANDALUCIA: CityRow[] = [
   row("AN", "Córdoba", { ine: "14052", slug: "penarroya-pueblonuevo", name: "Peñarroya-Pueblonuevo", ineName: "Peñarroya-Pueblonuevo", population: 10244, ineTable: 2901, capital: false }, y27(BOJA, [d("2027-10-07", null), d("2027-12-04", null)])),
   // BOJA: «JAÉN > ALCAUDETE 16 DE SEPTIEMBRE 17 DE SEPTIEMBRE»
   row("AN", "Jaén", { ine: "23003", slug: "alcaudete", name: "Alcaudete", ineName: "Alcaudete", population: 10129, ineTable: 2876, capital: false }, y27(BOJA, [d("2027-09-16", null), d("2027-09-17", null)])),
+];
+
+/**
+ * BON núm. 243, de 4.12.2026 (Resolución 584/2026), read on `TEN_K_LIST_READ_ON.NC`: one day per locality, plus
+ * 3 December, common to all Navarra (Resolución 232/2026).
+ */
+const NAVARRA: CityRow[] = [
+  // BON: «BARAÑÁIN 27 de diciembre»
+  row("NC", "Navarra", { ine: "31901", slug: "baranain", name: "Barañáin", ineName: "Barañáin/Barañain", population: 19642, ineTable: 2884, capital: false }, y27(BON, [d("2027-12-03", "San Francisco Javier, Día de Navarra", { note: "común a toda Navarra" }), d("2027-12-27", null)])),
+  // BON: «ZIZUR MAYOR 30 de noviembre»
+  row("NC", "Navarra", { ine: "31907", slug: "zizur-mayor", name: "Zizur Mayor", ineName: "Zizur Mayor/Zizur Nagusia", population: 16510, ineTable: 2884, capital: false }, y27(BON, [d("2027-11-30", null), d("2027-12-03", "San Francisco Javier, Día de Navarra", { note: "común a toda Navarra" })])),
+  // BON: «ESTELLA-LIZARRA 25 de mayo»
+  row("NC", "Navarra", { ine: "31097", slug: "estella-lizarra", name: "Estella-Lizarra", ineName: "Estella-Lizarra", population: 14317, ineTable: 2884, capital: false }, y27(BON, [d("2027-05-25", null), d("2027-12-03", "San Francisco Javier, Día de Navarra", { note: "común a toda Navarra" })])),
+  // BON: «ARANGUREN 25 de junio»; the valley's other localities in the annex have the same day: «ILUNDÁIN», «LABIANO»,
+  // «LAQUIDAIN (Aranguren)», «MUTILVA», «TAJONAR», «ZOLINA», each «25 de junio».
+  row("NC", "Navarra", { ine: "31023", slug: "aranguren", name: "Aranguren", ineName: "Aranguren", population: 13216, ineTable: 2884, capital: false }, y27(BON, [d("2027-06-25", null), d("2027-12-03", "San Francisco Javier, Día de Navarra", { note: "común a toda Navarra" })])),
+  // BON: «BERRIOZAR 27 de diciembre»
+  row("NC", "Navarra", { ine: "31903", slug: "berriozar", name: "Berriozar", ineName: "Berriozar", population: 11361, ineTable: 2884, capital: false }, y27(BON, [d("2027-12-03", "San Francisco Javier, Día de Navarra", { note: "común a toda Navarra" }), d("2027-12-27", null)])),
+  // BON: «TAFALLA 20 de enero»
+  row("NC", "Navarra", { ine: "31227", slug: "tafalla", name: "Tafalla", ineName: "Tafalla", population: 10854, ineTable: 2884, capital: false }, y27(BON, [d("2027-01-20", null), d("2027-12-03", "San Francisco Javier, Día de Navarra", { note: "común a toda Navarra" })])),
+  // BON: «ANSOÁIN Viernes anterior al tercer domingo de septiembre»: the third Sunday of September 2027 is the 19th, so the 17th.
+  row("NC", "Navarra", { ine: "31016", slug: "ansoain", name: "Ansoáin", ineName: "Ansoáin/Antsoain", population: 10663, ineTable: 2884, capital: false }, y27(BON, [d("2027-09-17", null, { note: "el BON lo fija como «viernes anterior al tercer domingo de septiembre»" }), d("2027-12-03", "San Francisco Javier, Día de Navarra", { note: "común a toda Navarra" })])),
 ];
 
 /**
@@ -648,6 +670,7 @@ export const TEN_K_CITY_ROWS: readonly CityRow[] = [
   ...EXTREMADURA,
   ...GALICIA,
   ...MURCIA,
+  ...NAVARRA,
   ...PAIS_VASCO,
   ...LA_RIOJA,
   ...VALENCIANA,
@@ -712,13 +735,6 @@ export const TEN_K_WAITING: readonly TenKTown[] = [
   town("MD", "Madrid", "28053", "Daganzo de Arriba", 10764, 2881),
   town("MD", "Madrid", "28149", "Torrejón de la Calzada", 10653, 2881),
   town("MD", "Madrid", "28004", "Álamo, El", 10594, 2881),
-  town("NC", "Navarra", "31901", "Barañáin/Barañain", 19642, 2884),
-  town("NC", "Navarra", "31907", "Zizur Mayor/Zizur Nagusia", 16510, 2884),
-  town("NC", "Navarra", "31097", "Estella-Lizarra", 14317, 2884),
-  town("NC", "Navarra", "31023", "Aranguren", 13216, 2884),
-  town("NC", "Navarra", "31903", "Berriozar", 11361, 2884),
-  town("NC", "Navarra", "31227", "Tafalla", 10854, 2884),
-  town("NC", "Navarra", "31016", "Ansoáin/Antsoain", 10663, 2884),
 ];
 
 /**
