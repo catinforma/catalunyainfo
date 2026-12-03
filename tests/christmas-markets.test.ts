@@ -216,7 +216,10 @@ test("the count of fairs with an official date is the hub's, and the ca/es snipp
     assert.ok(leadBlock.text.includes(`](${fairsHubPath(locale)})`), `${locale}: the lead links the hub`);
     assert.match(leadBlock.text, /Fira de Santa Llúcia 2026/, `${locale}: Santa Llúcia still answered in the lead`);
     const faqBlock = edition.blocks.find((b) => b.type === "faq") as { items: { question: string; answer: string }[] };
-    assert.match(faqBlock.items[0]!.question, /^(Quines fires de Nadal hi ha a Catalunya el 2026\?|¿Qué ferias de Navidad hay en Cataluña en 2026\?)$/, locale);
+    // 3 Dec 2026 (worker 34A, cannibalisation with the fairs hub): the guide's first question is about the big
+    // markets, not the town-by-town list ("fires de nadal catalunya 2026" is the hub's), and points to the hub.
+    assert.match(faqBlock.items[0]!.question, /^(Quins són els mercats de Nadal més grans de Catalunya\?|¿Cuáles son los mercados de Navidad más grandes de Cataluña\?)$/, locale);
+    assert.ok(!/^(Quines fires de Nadal hi ha|¿Qué ferias de Navidad hay)/.test(faqBlock.items[0]!.question), locale);
     assert.ok(faqBlock.items[0]!.answer.includes(String(FAMILY.fairs)), locale);
   }
 });

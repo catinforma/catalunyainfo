@@ -10,7 +10,7 @@ import { seasonalRefreshPaths } from "@/lib/engagement/seasonal-refresh";
 import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { holidayRefreshPaths } from "@/lib/programmatic/holidays/routing";
 import { pastDayRefreshPaths } from "@/lib/programmatic/holidays/past-day";
-import { snippetRefreshPaths } from "@/lib/programmatic/christmas-fairs/snippet-refresh";
+import { eventEndRefreshPaths, snippetRefreshPaths } from "@/lib/programmatic/christmas-fairs/snippet-refresh";
 import { weekendRefreshPaths } from "@/lib/programmatic/weekend/routing";
 import { weeklyMarketsRefreshPaths } from "@/lib/programmatic/weekly-markets/routing";
 import { purgeCdnPaths, type PurgeResult } from "@/lib/cdn/purge";
@@ -75,6 +75,9 @@ export async function GET(request: Request) {
   // (Barcelona: Santa Llúcia snippet 2-23 Dec): rebuilt on their switch nights only.
   const fairSnippetPaths = snippetRefreshPaths(todayInCatalonia());
   for (const path of fairSnippetPaths) revalidate(path);
+  // Christmas fair towns whose fair ended yesterday: its Event markup comes off (christmas-fairs/structured.ts).
+  const fairEventPaths = eventEndRefreshPaths(todayInCatalonia());
+  for (const path of fairEventPaths) revalidate(path);
 
   const db = getDb();
   if (!db) {
@@ -139,6 +142,7 @@ export async function GET(request: Request) {
     weeklyMarketPagesRefreshed: marketPaths.length,
     seasonalPagesRefreshed: seasonalPaths.length,
     fairSnippetPagesRefreshed: fairSnippetPaths.length,
+    fairEventPagesRefreshed: fairEventPaths.length,
     flaggedForUpdate: stale.length,
     sessionsPruned,
     cdnPurge,

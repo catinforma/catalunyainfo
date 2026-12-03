@@ -592,7 +592,7 @@ test("Canyelles (20 Nov 2026): hours, programme, shuttle buses and parking from 
   // The title test (13 Nov) keeps its dated title.
   assert.equal(townTitle(town, "ca"), "Fira de Santa Llúcia de Canyelles 2026: 21 i 22 de novembre");
   // Event: the day's times (winter time), the organiser, a description.
-  const event = christmasFairEvents(town.fairs, townPath("es", town.slug), "es")[0] as Record<string, unknown>;
+  const event = christmasFairEvents(town.fairs, townPath("es", town.slug), "es", { today: "2026-11-20" })[0] as Record<string, unknown>;
   assert.equal(event.startDate, "2026-11-21T09:00:00+01:00");
   assert.equal(event.endDate, "2026-11-22T21:00:00+01:00");
   assert.equal((event.organizer as { name: string }).name, "Ajuntament de Canyelles");
@@ -935,7 +935,7 @@ test("guidance: trains, holidays, shops and the weekend zone come from the other
 
 test("structured data: one Event per dated fair, on its town page only", () => {
   const vic = townBySlug("vic")!;
-  const events = christmasFairEvents(vic.fairs, townPath("en", vic.slug), "en") as Record<string, unknown>[];
+  const events = christmasFairEvents(vic.fairs, townPath("en", vic.slug), "en", { today: "2026-11-01" }) as Record<string, unknown>[];
   assert.equal(events.length, 1);
   assert.equal(events[0]!["@type"], "Event");
   // With the organiser's hours read (24 Nov 2026): 10 to 21 h on its open days.
@@ -945,10 +945,10 @@ test("structured data: one Event per dated fair, on its town page only", () => {
   assert.ok(String(events[0]!["@id"]).startsWith(`${absoluteUrl("/en/christmas-markets/vic/")}#event-org-vic-`), String(events[0]!["@id"]));
   // A council homepage standing in for a dead organiser website is not the event's URL.
   const asco = townBySlug("asco")!;
-  assert.equal((christmasFairEvents(asco.fairs, townPath("ca", "asco"), "ca")[0] as Record<string, unknown>).url, undefined);
+  assert.equal((christmasFairEvents(asco.fairs, townPath("ca", "asco"), "ca", { today: "2026-11-01" })[0] as Record<string, unknown>).url, undefined);
   // Dates to confirm: no Event.
   const unsure = { ...vic.fairs[0]!, toConfirm: true };
-  assert.deepEqual(christmasFairEvents([unsure], "/ca/fires-de-nadal/vic/", "ca"), []);
+  assert.deepEqual(christmasFairEvents([unsure], "/ca/fires-de-nadal/vic/", "ca", { today: "2026-11-01" }), []);
   // The hub carries no Event markup (each fair is described by its town page).
   const routes = readFileSync(join(ROOT, "src/components/programmatic/christmas-fairs/routes.tsx"), "utf8");
   const hubRoute = routes.slice(routes.indexOf("export function HubRoute"), routes.indexOf("export function townMetadata"));
@@ -1028,6 +1028,11 @@ test("deterministic: no clock in the server code of the family", () => {
       const snippet = /title: townTitle\(town, locale, todayInCatalonia\(\)\),\s*description: townDescription\(town, locale, todayInCatalonia\(\)\),/;
       assert.match(source, snippet, "the dated snippet's clock");
       source = source.replace(snippet, "");
+      // The third (3 Dec 2026, worker 34A): a fair that has ended loses its Event markup, and the nightly cron
+      // rebuilds its town the night after (snippet-refresh.ts eventEndRefreshPaths, tests/christmas-fairs-event.test.ts).
+      const events = /locale, \{ today: todayInCatalonia\(\), image: fairEventImages\(town\.slug\) \}\)/;
+      assert.match(source, events, "the Event markup's clock");
+      source = source.replace(events, "");
     }
     assert.ok(!/new Date\(\)|Date\.now\(\)|todayInCatalonia\(\)/.test(source), file);
   }

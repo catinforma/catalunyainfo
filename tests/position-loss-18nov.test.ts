@@ -49,9 +49,27 @@ test("bridge page: the first Sunday of December links the free-museums guide", (
 test("Christmas markets guide hands the town-by-town list to the fairs hub before the list", () => {
   for (const locale of LOCALES) {
     const blocks = CHRISTMAS.editions[locale]!.blocks;
-    const i = blocks.findIndex((b) => b.type === "heading" && /Fires de Nadal dels pobles|Ferias de Navidad de los pueblos|Town Christmas fairs/.test((b as { text: string }).text));
+    const i = blocks.findIndex((b) => b.type === "heading" && /^(Altres pobles amb data publicada pel seu ajuntament|Otros pueblos con fecha publicada por su ayuntamiento|Other towns whose council has published a date)$/.test((b as { text: string }).text));
     assert.ok(i > 0, `${locale}: no town-fairs heading`);
     const intro = JSON.stringify(blocks[i + 1]);
     assert.ok(intro.includes(`](${fairsHubPath(locale)})`), `${locale}: the hub is not linked right under the heading`);
+  }
+});
+
+test("Christmas markets guide vs fairs hub (3 Dec 2026): the hub owns the list query, the guide links it on the first screen", () => {
+  // "fires de nadal catalunya 2026" (1,083 impr. on the guide at 8.2, 249 on the hub at 5.7, GSC 28 d to 1 Dec).
+  const LIST_QUERY = /fires de nadal|ferias de navidad|mercados navideños|christmas fairs/i;
+  const HUB_LINE = { ca: "Totes les fires de Nadal 2026 per municipi", es: "Todas las ferias de Navidad 2026 por municipio", en: "All 2026 Christmas fairs by town" } as const;
+  for (const locale of LOCALES) {
+    const blocks = CHRISTMAS.editions[locale]!.blocks;
+    // Right under the lead: the bold link to the hub, in the list query's words.
+    assert.ok((blocks[0] as { lead?: boolean }).lead, locale);
+    const second = JSON.stringify(blocks[1]);
+    assert.ok(second.includes(`**[${HUB_LINE[locale]}](${fairsHubPath(locale)})**`), `${locale}: ${second.slice(0, 160)}`);
+    // No body heading or FAQ question competes for the list query.
+    for (const b of blocks) {
+      if (b.type === "heading") assert.ok(!LIST_QUERY.test((b as { text: string }).text), `${locale}: heading «${(b as { text: string }).text}»`);
+      if (b.type === "faq") for (const q of (b as { items: { question: string }[] }).items) assert.ok(!/^(quines fires de nadal hi ha a catalunya|¿qué ferias de navidad hay en cataluña)/i.test(q.question), `${locale}: «${q.question}»`);
+    }
   }
 });
