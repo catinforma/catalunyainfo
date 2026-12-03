@@ -1,8 +1,9 @@
 import { addDays } from "@/lib/content/holidays/calendar";
 
 import { LIVE_SNIPPETS, SNIPPET_HOLDS } from "./copy";
-import { hasEnglish, townByIne } from "./data";
+import { hasEnglish, townByIne, towns } from "./data";
 import { FAIRS_LOCALES, townPath } from "./paths";
+import { fairHasEvent } from "./structured";
 
 /**
  * The nightly re-render of the fair town pages whose search snippet changes
@@ -35,6 +36,25 @@ export function snippetRefreshPaths(today: string): string[] {
     if (!snippetSwitchNights(ine).includes(today)) continue;
     const town = townByIne(ine);
     if (!town) continue;
+    for (const locale of FAIRS_LOCALES) {
+      if (locale === "en" && !hasEnglish(town)) continue;
+      paths.push(townPath(locale, town.slug).replace(/\/$/, ""));
+    }
+  }
+  return paths;
+}
+
+/**
+ * The town pages whose Event markup changes on `today`'s 00:05 run (3 Dec
+ * 2026): a fair that ended yesterday drops its Event (structured.ts
+ * `fairHasEvent`), so its town's ca/es/en pages are re-rendered that night.
+ * Only towns with such a fair; most nights the list is empty.
+ */
+export function eventEndRefreshPaths(today: string): string[] {
+  const yesterday = addDays(today, -1);
+  const paths: string[] = [];
+  for (const town of towns()) {
+    if (!town.fairs.some((f) => f.end === yesterday && fairHasEvent(f, yesterday))) continue;
     for (const locale of FAIRS_LOCALES) {
       if (locale === "en" && !hasEnglish(town)) continue;
       paths.push(townPath(locale, town.slug).replace(/\/$/, ""));

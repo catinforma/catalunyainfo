@@ -449,7 +449,7 @@ function body(locale: Locale) {
       ),
       marketTable("ca"),
       ...h2(
-        "Fires de Nadal dels pobles: on és la llista sencera",
+        "Altres pobles amb data publicada pel seu ajuntament",
         `Aquesta guia segueix els grans mercats. La llista de totes les fires amb data oficial, ordenada per dia i amb el lloc de cada una, és a [totes les fires de Nadal del 2026 per data i municipi](${fairsHubPath("ca")}). Algunes de les que els ajuntaments ja han publicat:`,
       ),
       list(...CONFIRMED.ca.map((item) => linkLeadingTown(item, "ca"))),
@@ -493,8 +493,8 @@ function body(locale: Locale) {
       ),
       faq([
         {
-          question: "Quines fires de Nadal hi ha a Catalunya el 2026?",
-          answer: `A ${dateYear(FAMILY.checked, "ca")}, ${FAMILY.fairs} fires i mercats de Nadal tenen data oficial del 2026, a ${FAMILY.towns} municipis: entre d'altres, la Fira de Santa Llúcia de Barcelona (${slRange("ca")}), la Fira de l'Avet d'Espinelves (del 28 de novembre al 8 de desembre), el Mercat de Nadal de Figueres (del 27 de novembre al 24 de desembre) i la Fira de Santa Llúcia de Manresa (12 i 13 de desembre). La llista completa és a la pàgina de fires de Nadal per municipi. La Fira de Nadal de la Sagrada Família es fa ${sfRange("ca")}.`,
+          question: "Quins són els mercats de Nadal més grans de Catalunya?",
+          answer: `La Fira de Santa Llúcia de Barcelona (${slRange("ca")}), la Fira de Nadal de la Sagrada Família (${sfRange("ca")}), el Mercat de Nadal de Girona (${gironaRange("ca")}), el de Figueres (del 27 de novembre al 24 de desembre), la Fira de l'Avet d'Espinelves (del 28 de novembre al 8 de desembre) i la Fira de Santa Llúcia de Manresa (12 i 13 de desembre). Les ${FAMILY.fairs} fires amb data oficial del 2026, a ${FAMILY.towns} municipis (${caEl(dateYear(FAMILY.checked, "ca"))}), són poble a poble a la pàgina de fires de Nadal per municipi.`,
         },
         {
           question: "Quan és la Fira de Santa Llúcia 2026?",
@@ -536,7 +536,7 @@ function body(locale: Locale) {
       ),
       marketTable("es"),
       ...h2(
-        "Ferias de Navidad de los pueblos: dónde está la lista completa",
+        "Otros pueblos con fecha publicada por su ayuntamiento",
         `Esta guía sigue los grandes mercados. La lista de todas las ferias con fecha oficial, ordenada por día y con el lugar de cada una, está en [todas las ferias de Navidad de 2026 por fecha y municipio](${fairsHubPath("es")}). Algunas de las que los ayuntamientos ya han publicado:`,
       ),
       list(...CONFIRMED.es.map((item) => linkLeadingTown(item, "es"))),
@@ -580,8 +580,8 @@ function body(locale: Locale) {
       ),
       faq([
         {
-          question: "¿Qué ferias de Navidad hay en Cataluña en 2026?",
-          answer: `A ${dateYear(FAMILY.checked, "es")}, ${FAMILY.fairs} ferias y mercados de Navidad tienen fecha oficial de 2026, en ${FAMILY.towns} municipios: entre otros, la Fira de Santa Llúcia de Barcelona (${slRange("es")}), la Fira de l'Avet de Espinelves (del 28 de noviembre al 8 de diciembre), el Mercat de Nadal de Figueres (del 27 de noviembre al 24 de diciembre) y la Fira de Santa Llúcia de Manresa (12 y 13 de diciembre). La lista completa está en la página de ferias de Navidad por municipio. La Fira de Nadal de la Sagrada Família se celebra ${sfRange("es")}.`,
+          question: "¿Cuáles son los mercados de Navidad más grandes de Cataluña?",
+          answer: `La Fira de Santa Llúcia de Barcelona (${slRange("es")}), la Fira de Nadal de la Sagrada Família (${sfRange("es")}), el Mercat de Nadal de Girona (${gironaRange("es")}), el de Figueres (del 27 de noviembre al 24 de diciembre), la Fira de l'Avet de Espinelves (del 28 de noviembre al 8 de diciembre) y la Fira de Santa Llúcia de Manresa (12 y 13 de diciembre). Las ${FAMILY.fairs} ferias con fecha oficial de 2026, en ${FAMILY.towns} municipios (a ${dateYear(FAMILY.checked, "es")}), están pueblo a pueblo en la página de ferias de Navidad por municipio.`,
         },
         {
           question: "¿Cuándo es la Fira de Santa Llúcia 2026?",
@@ -622,7 +622,7 @@ function body(locale: Locale) {
     ),
     marketTable("en"),
     ...h2(
-      "Town Christmas fairs: where the full list is",
+      "Other towns whose council has published a date",
       `This guide follows the big markets. Every fair with an official date, in date order and with its venue, is in [all 2026 Christmas fairs by date and town](${fairsHubPath("en")}): ${FAMILY.fairs} of them in ${FAMILY.towns} towns as of ${dateYear(FAMILY.checked, "en")}. Some of those their councils have already published:`,
     ),
     list(...CONFIRMED.en.map((item) => linkLeadingTown(item, "en"))),

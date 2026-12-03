@@ -477,19 +477,27 @@ export interface TownEventInput {
   url?: string | null;
   /** `townPlaceId` of the municipality, so the location is the same Place the town's other pages describe. */
   placeId?: string;
+  /**
+   * The venue as the official source writes it ("Plaça Major"), when it gives
+   * one: the Place's name (Google: `location.name`, "the place or venue"), and
+   * the municipality's Place becomes its `containedInPlace`. The address stays
+   * at the municipality: no street address is made up from it.
+   */
+  venue?: string | null;
   /** Absolute URLs of a licensed photograph of the event itself (its crops); never a picture of something else. */
   image?: string[];
   /** One plain sentence on the event, from the organiser's own page (no Markdown). */
   description?: string;
-  /** The organiser, as its own page names it, and that page. */
-  organizer?: { name: string; url: string };
+  /** The organiser, as its own page (or the official calendar) names it, and its page when there is one. */
+  organizer?: { name: string; url?: string | null };
 }
 
 /**
  * An event from an official calendar that gives a name, dates and the
  * municipality. Google requires name, startDate and location with an
  * address; the address is the municipality, because that is all the source
- * says, and nothing (venue, organiser, price) is filled in beyond it.
+ * says. A venue, organiser, description or image is added only when the
+ * caller's source gives it (`venue`, `organizer`…); never a price.
  */
 export function townEventSchema(input: TownEventInput): Json {
   return {
@@ -502,8 +510,9 @@ export function townEventSchema(input: TownEventInput): Json {
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
       "@type": "Place",
-      ...(input.placeId ? { "@id": input.placeId } : {}),
-      name: input.town,
+      ...(input.venue
+        ? { name: input.venue, ...(input.placeId ? { containedInPlace: { "@id": input.placeId } } : {}) }
+        : { ...(input.placeId ? { "@id": input.placeId } : {}), name: input.town }),
       address: {
         "@type": "PostalAddress",
         addressLocality: input.town,
@@ -514,7 +523,7 @@ export function townEventSchema(input: TownEventInput): Json {
     ...(input.url ? { url: input.url } : {}),
     ...(input.image && input.image.length > 0 ? { image: input.image } : {}),
     ...(input.description ? { description: input.description } : {}),
-    ...(input.organizer ? { organizer: { "@type": "Organization", name: input.organizer.name, url: input.organizer.url } } : {}),
+    ...(input.organizer ? { organizer: { "@type": "Organization", name: input.organizer.name, ...(input.organizer.url ? { url: input.organizer.url } : {}) } } : {}),
   };
 }
 

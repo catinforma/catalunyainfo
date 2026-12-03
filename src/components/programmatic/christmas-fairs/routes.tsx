@@ -79,7 +79,8 @@ export function TownRoute({ locale, town }: { locale: FairsLocale; town: Town })
         json={graph([
           breadcrumbSchema(townCrumbs(town, locale)),
           // `image` only when the photograph shows the fair itself, never a picture of the town.
-          ...christmasFairEvents(town.fairs, townPath(locale, town.slug), locale, fairEventImages(town.slug)),
+          // Fairs that ended before the render day get no Event (the cron re-renders the town the night after: snippet-refresh.ts).
+          ...christmasFairEvents(town.fairs, townPath(locale, town.slug), locale, { today: todayInCatalonia(), image: fairEventImages(town.slug) }),
           photoImageObject(fairPagePhoto(town.slug, locale), townPath(locale, town.slug)),
           faqNode(townFaqFor(town, locale)),
         ])}

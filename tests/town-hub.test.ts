@@ -241,10 +241,11 @@ test("one Place per town: the holiday, election and fair pages share its @id, an
     const ele = electionDataset(e, locale, "x") as { spatialCoverage: Record<string, string> } | null;
     assert.equal(hol.spatialCoverage["@id"], id);
     if (ele) assert.equal(ele.spatialCoverage["@id"], id);
-    const events = christmasFairEvents(fairTown.fairs, townPath(locale, fairTown.slug), locale) as { location: Record<string, unknown> }[];
+    const events = christmasFairEvents(fairTown.fairs, townPath(locale, fairTown.slug), locale, { today: "2026-11-01" }) as { location: Record<string, unknown> }[];
     assert.ok(events.length > 0);
     for (const ev of events) {
-      assert.equal(ev.location["@id"], id);
+      // The municipality's Place, or the venue inside it (christmas-fairs/structured.ts).
+      assert.equal(ev.location["@id"] ?? (ev.location.containedInPlace as { "@id": string } | undefined)?.["@id"], id);
       // Nothing invented: no coordinates, no population.
       assert.equal(ev.location.geo, undefined);
     }
