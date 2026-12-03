@@ -630,7 +630,12 @@ function fixedEntries(locale: Locale, facts: Announcements, drawTime: DrawTime |
   });
   out.push({
     from: WINTER_START.date,
-    text: L({ ca: `Comença l'hivern astronòmic, a les ${WINTER_START.time}.`, es: `Empieza el invierno astronómico, a las ${WINTER_START.time}.`, en: `Astronomical winter begins, at ${WINTER_START.time}.` }),
+    // 3 Dec 2026 (36A): the row links the winter guide (Canary time, winter 2027, shortest day).
+    text: L({
+      ca: `Comença ${b2link("winterStart", "ca", "l'hivern astronòmic")}, a les ${WINTER_START.time} (a Canàries, una hora menys).`,
+      es: `Empieza ${b2link("winterStart", "es", "el invierno astronómico")}, a las ${WINTER_START.time} (en Canarias, una hora menos).`,
+      en: `${b2link("winterStart", "en", "Astronomical winter")} begins, at ${WINTER_START.time} (one hour earlier in the Canary Islands).`,
+    }),
     source: L(SRC.ign),
   });
 

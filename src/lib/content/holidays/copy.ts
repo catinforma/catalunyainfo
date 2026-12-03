@@ -215,7 +215,7 @@ export const COPY: Record<Locale, HolidayCopy> = {
     easterClockChange:
       "La matinada del Diumenge de Pasqua també hi ha el [canvi d'hora](/ca/guies/canvi-hora-catalunya/): a les 2 seran les 3, i es dorm una hora menys enmig del pont.",
     easterGuide:
-      "Les botigues, el metro, les festes locals que hi toquen i els ponts de Setmana Santa són a [Setmana Santa 2027 a Catalunya](/ca/guies/setmana-santa-2027-catalunya/).",
+      "Les botigues, el metro, les festes locals que hi toquen i els ponts de Setmana Santa són a [Setmana Santa 2027 a Catalunya](/ca/guies/setmana-santa-2027-catalunya/). El Carnaval també es mou amb la Pasqua: el 2027 va del dijous 4 al dimecres 10 de febrer i no és festiu a Catalunya, però sí festa local en alguns municipis: [Carnestoltes 2027 a Catalunya](/ca/tradicions/carnaval-catalunya/).",
 
     localTitle: "Festes locals del 2027 de les grans ciutats",
     local: [
@@ -357,7 +357,7 @@ export const COPY: Record<Locale, HolidayCopy> = {
     easterClockChange:
       "La madrugada del Domingo de Pascua también es el [cambio de hora](/es/guias/cambio-hora-espana/): a las 2 serán las 3, y se duerme una hora menos en pleno puente.",
     easterGuide:
-      "Las tiendas, el metro, las fiestas locales que caen junto a ella y los puentes de Semana Santa están en [Semana Santa 2027 en Cataluña](/es/guias/semana-santa-2027-cataluna/).",
+      "Las tiendas, el metro, las fiestas locales que caen junto a ella y los puentes de Semana Santa están en [Semana Santa 2027 en Cataluña](/es/guias/semana-santa-2027-cataluna/). El Carnaval también se mueve con la Pascua: en 2027 va del jueves 4 al miércoles 10 de febrero y no es festivo en Cataluña, pero sí fiesta local en algunos municipios: [Carnaval 2027 en Cataluña](/es/tradiciones/carnaval-cataluna/).",
 
     localTitle: "Fiestas locales 2027 de las grandes ciudades",
     local: [
@@ -499,7 +499,7 @@ export const COPY: Record<Locale, HolidayCopy> = {
     easterClockChange:
       "Easter Sunday is also the night the [clocks change in Spain](/en/guides/clock-change-spain/): at 02:00 they go forward to 03:00, so you lose an hour in the middle of the long weekend.",
     easterGuide:
-      "Shops, the metro, the local holidays next to Easter and the long weekends are in [Easter 2027 in Catalonia](/en/guides/easter-2027-catalonia/).",
+      "Shops, the metro, the local holidays next to Easter and the long weekends are in [Easter 2027 in Catalonia](/en/guides/easter-2027-catalonia/). Carnival moves with Easter too: in 2027 it runs from Thursday 4 to Wednesday 10 February and is not a public holiday in Catalonia, though some towns make it a local one: [Carnival 2027 in Catalonia](/en/traditions/carnival-catalonia/).",
 
     localTitle: "Local holidays 2027 in the largest towns",
     local: [
