@@ -117,7 +117,8 @@ test("guide: Sundays first (16 Nov H2 kept), then today, then the date table; ti
     assert.match(h2[1]!.text, /^(Quan obren les botigues els diumenges\?|¿Cuándo abren las tiendas los domingos\?|When are shops open on Sundays\?)/, locale);
     assert.match(h2[2]!.text, /^(Obren avui les botigues a Barcelona\?|¿Abren hoy las tiendas en Barcelona\?|Are shops open today in Barcelona\?)/, locale);
     const today = blocks.findIndex((b) => b.type === "shopsToday");
-    const firstTable = blocks.findIndex((b) => b.type === "table");
+    // 3 Dec 2026 (lot 34B): the rest-of-Spain table (spainSundaysTable) sits in the Sundays section, above these; skip it.
+    const firstTable = blocks.findIndex((b) => b.type === "table" && !/resto de España|resta d'Espanya|rest of Spain/.test((b as { caption?: string }).caption ?? ""));
     assert.ok(today > 0 && today < firstTable, `${locale}: the today block sits before the date table`);
     assert.equal(blocks.filter((b) => b.type === "shopsToday").length, 1);
     // The Spain-wide answer, in the Sundays section, with the Spain page link.
@@ -145,7 +146,8 @@ test("malls: the Barcelona-area towns with their days from the per-town table, n
       assert.equal(open, compactDays(row!.open, locale), `${locale} ${town}`);
       assert.equal(swapped, compactDays(row!.swapped, locale), `${locale} ${town}`);
     }
-    const tables = SHOPS.editions[locale].blocks.filter((b) => b.type === "table") as { rows: string[][]; caption: string }[];
+    // 3 Dec 2026 (lot 34B): the rest-of-Spain table (spainSundaysTable) sits in the Sundays section, above these; skip it.
+    const tables = SHOPS.editions[locale].blocks.filter((b) => b.type === "table" && !/resto de España|resta d'Espanya|rest of Spain/.test((b as { caption?: string }).caption ?? "")) as { rows: string[][]; caption: string }[];
     // Tables 0 (dates) and 1 (the 30 towns) keep their places for the older tests.
     assert.equal(tables[1]!.rows.length, TOWNS_NOV_DEC.length);
     const area = tables.find((t) => t.rows.length === MALL_AREA_TOWNS.length && /Barcelona/.test(t.caption))!;

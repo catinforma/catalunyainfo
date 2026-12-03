@@ -8,6 +8,7 @@ import { READ_AT } from "@/lib/content/mushrooms/conditions";
 import { holidayLiveHref } from "@/lib/content/home-holiday-link";
 import { HOME_TODAY_LABEL, homeTodayLinks } from "@/lib/content/home-today";
 import { HOME_CALCULATORS_COPY, TOP_TOOLS, homeCalculatorLinks, type ToolKey } from "@/lib/content/home-tools";
+import { HOME_SEARCHES_LEAD, homeSearchLinks } from "@/lib/content/home-searches";
 import { MENU_LABELS, MENU_PATHS } from "@/lib/nav/menu";
 import { getMessages } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
@@ -58,6 +59,32 @@ export function HomeCalculators({ locale }: { locale: Locale }) {
           </Fragment>
         ))}
         <IntentLink href={calculatorsHubPath(locale)}>{t.all}</IntentLink>
+      </p>
+    </nav>
+  );
+}
+
+/**
+ * One line under the homepage's today/tomorrow row, above the search: the
+ * answers each edition's readers search for most where Google shows us at
+ * positions 4-10 (lib/content/home-searches.ts, 3 Dec 2026, lot 34B), with the
+ * searchers' words as anchors. Server-rendered text links, like the
+ * calculators line. `data-ci-placement="home_searches"`.
+ */
+export function HomeSearches({ locale }: { locale: Locale }) {
+  const links = homeSearchLinks(locale, todayInCatalonia());
+  if (links.length === 0) return null;
+  const lead = HOME_SEARCHES_LEAD[locale];
+  return (
+    <nav aria-label={lead.replace(/:$/, "")} className="ci-measure mt-4 text-sm" data-ci-placement="home_searches">
+      <p className="m-0">
+        <strong>{lead}</strong>{" "}
+        {links.map((link, i) => (
+          <Fragment key={link.href}>
+            <IntentLink href={link.href}>{link.label}</IntentLink>
+            {i < links.length - 1 ? "\u00a0· " : null}
+          </Fragment>
+        ))}
       </p>
     </nav>
   );

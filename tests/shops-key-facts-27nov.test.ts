@@ -135,7 +135,8 @@ test("shops: the general Sundays section comes right after the Christmas answer 
   for (const locale of LOCALES) {
     const blocks = at(locale, BEFORE);
     const h = blocks.findIndex((b) => b.type === "heading" && b.text === SUNDAYS_YEAR_TITLE[locale]);
-    assert.equal(blocks[h - 1]!.type, "shopsSundays", locale);
+    // 3 Dec 2026 (lot 34B): the rest-of-Spain table and its exempt-shops paragraph follow the Spain paragraph.
+    assert.deepEqual(blocks.slice(h - 3, h).map((b) => b.type), ["shopsSundays", "table", "paragraph"], locale);
     assert.ok(h < blocks.findIndex((b) => b.type === "shopsToday"), `${locale}: before today`);
     assert.ok(blocks.slice(h, h + 6).some((b) => b.type === "paragraph" && b.text === WHY_TEN[locale]), `${locale}: why ten`);
     assert.match(WHY_TEN[locale], /1\/2004, (article|artículo) 4/);

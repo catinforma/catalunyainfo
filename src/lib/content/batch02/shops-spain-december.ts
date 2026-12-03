@@ -287,6 +287,72 @@ export function christmasSundaysParagraph(L: Locale, withCatalonia = true, today
   return `**Sunday 29 November** ${v(29)} the first Christmas Sunday opening in ${j(at29)}, and on ${j(islands29)}. ${rest}. On the other Canary Islands ${islText}. In Madrid each shop decides which days it opens, and the Basque Country has no regional opening calendar.`;
 }
 
+/**
+ * 3 Dec 2026 (lot 34B, docs/SEO_EXPERIMENTS.md): "cuando abren las tiendas los
+ * domingos" (1,933 impressions at 10.4 in 28 days) and "cuando empiezan a abrir
+ * las tiendas los domingos" (1,590 at 7.7) land on the Catalan guide with no
+ * region in the query. Their top three (barcelonaurbana.com, Barcelona only;
+ * diarimes.com, Tarragona and Reus; the Ministry's 14-page PDF) give no
+ * one-screen answer for the rest of Spain. This table does it, for every
+ * region but Catalonia (the guide answers it town by town just above): whether
+ * 29 November was an opening Sunday and every December day of authorised
+ * opening, from DECEMBER_2026 and NOVEMBER_29_2026. Ministry PDF re-downloaded
+ * on 3 Dec 2026: byte-identical to the 9 and 23 Nov copies (sha256 4e694a78…5e2fb).
+ */
+export const SPAIN_SUNDAYS_TABLE_CHECKED = "2026-12-03";
+
+const SPAIN_SUNDAYS_TABLE_COPY: Record<Locale, { caption: string; headers: string[]; yes: string; no: string; free: string; none: string; note: string; exempt: string; islands: { all: (days: string) => string; some: (day: string, islands: string) => string } }> = {
+  es: {
+    caption: "¿Cuándo abren las tiendas los domingos en Navidad en el resto de España? Días de apertura autorizada, por comunidad",
+    headers: ["Comunidad", "Domingo 29 de noviembre", "Diciembre de 2026"],
+    yes: "Sí",
+    no: "No",
+    free: "Cada comercio decide",
+    none: "—",
+    note: "Calendario de domingos y festivos de apertura comercial autorizada para 2026 del Ministerio de Economía, Comercio y Empresa (releído el 3 de diciembre de 2026). Poder abrir no obliga a abrir: cada tienda decide.",
+    exempt: "Fuera de estos días, cualquier domingo pueden abrir, en toda España, las panaderías, pastelerías, floristerías, prensa, tiendas de conveniencia, las de estaciones y zonas de gran afluencia turística y las de menos de 300 m² que no sean de grandes grupos (Ley 1/2004, artículo 5).",
+    islands: { all: (days) => `Según la isla: ${days} en todas`, some: (day, islands) => `${day} en ${islands}` },
+  },
+  ca: {
+    caption: "Quan obren les botigues els diumenges per Nadal a la resta d'Espanya? Dies d'obertura autoritzada, per comunitat",
+    headers: ["Comunitat", "Diumenge 29 de novembre", "Desembre de 2026"],
+    yes: "Sí",
+    no: "No",
+    free: "Cada comerç decideix",
+    none: "—",
+    note: "Calendari de diumenges i festius d'obertura comercial autoritzada per al 2026 del Ministeri d'Economia, Comerç i Empresa (rellegit el 3 de desembre de 2026). Poder obrir no obliga a obrir: cada botiga decideix.",
+    exempt: "Fora d'aquests dies, qualsevol diumenge poden obrir, a tot Espanya, les fleques, pastisseries, floristeries, premsa, botigues de conveniència, les d'estacions i zones de gran afluència turística i les de menys de 300 m² que no siguin de grans grups (Llei estatal 1/2004, article 5).",
+    islands: { all: (days) => `Segons l'illa: ${days} a totes`, some: (day, islands) => `${day} a ${islands}` },
+  },
+  en: {
+    caption: "When do shops open on Sundays at Christmas in the rest of Spain? Days of authorised opening, by region",
+    headers: ["Region", "Sunday 29 November", "December 2026"],
+    yes: "Yes",
+    no: "No",
+    free: "Each shop decides",
+    none: "—",
+    note: "Calendar of Sundays and public holidays with authorised shop opening for 2026, Ministry of Economy, Trade and Business (re-read on 3 December 2026). Being allowed to open does not oblige any shop to open.",
+    exempt: "Outside these days, on any Sunday, anywhere in Spain, bakeries, pastry shops, florists, newsagents, convenience stores, shops in stations and in areas of high tourist footfall, and shops under 300 m² that do not belong to large groups may open (Ley 1/2004, article 5).",
+    islands: { all: (days) => `By island: ${days} on all of them`, some: (day, islands) => `${day} on ${islands}` },
+  },
+};
+
+/** The rest-of-Spain table for the Catalan shops guide, under the paragraph that already links the full Spain page, then the shops any Sunday may open (no link in either). */
+export function spainSundaysTable(L: Locale): Block[] {
+  const c = SPAIN_SUNDAYS_TABLE_COPY[L];
+  // Canarias: the days every island shares, then each other day with its islands (no islands table on the guide).
+  const common = CANARY_ISLANDS[0]!.days.filter((d) => CANARY_ISLANDS.every((i) => i.days.includes(d)));
+  const others = [...new Set(CANARY_ISLANDS.flatMap((i) => i.days))].filter((d) => !common.includes(d)).sort((a, b) => a - b);
+  const canary = `${c.islands.all(joinList(common.map((d) => day(d, L)), L))}; ${others.map((d) => c.islands.some(day(d, L), joinList(CANARY_ISLANDS.filter((i) => i.days.includes(d)).map((i) => i.name), L))).join("; ")}`;
+  const rows = DECEMBER_2026.filter((r) => r.name !== "Cataluña").map((r) => {
+    const note = noteOf(r, L);
+    const days = r.name === "Canarias" ? canary : r.days.length ? joinList(r.days.map((d) => day(d, L)), L) + (note ? ` (${note.charAt(0).toLowerCase()}${note.slice(1)})` : "") : (note ?? c.none);
+    const at29 = r.name === "Madrid" ? c.free : r.name === "Canarias" ? `${c.yes}: ${joinList(CANARY_ISLANDS.filter((i) => NOVEMBER_29_2026.has(i.name)).map((i) => i.name), L)}` : NOVEMBER_29_2026.has(r.name) ? c.yes : r.days.length ? c.no : c.none;
+    return [cellName(r, L), at29, days];
+  });
+  return [table(c.caption, c.headers, rows, c.note), ...paras(c.exempt)];
+}
+
 interface ShopsCopy {
   yes: string;
   yesFree: string;
