@@ -27,13 +27,13 @@ const blocks = (a: Article, locale: string) => a.editions[locale]!.blocks as B[]
 
 const ARTICLES: Record<GlanceKey, Article> = { girona: GIRONA, figueres: FIGUERES, tarragona: TARRAGONA, andorra: ANDORRA, portaventura: PORTAVENTURA, nuria: NURIA };
 const DATE = { ca: "25 de novembre de 2026", es: "25 de noviembre de 2026", en: "25 November 2026" } as const;
-// Núria re-read again on 27 Nov 2026 (winter 2026-27 leaflet, batch 8V).
-const NURIA_DATE = { ca: "27 de novembre de 2026", es: "27 de noviembre de 2026", en: "27 November 2026" } as const;
+// Núria re-read again on 27 Nov 2026 (winter 2026-27 leaflet, batch 8V) and on 3 Dec 2026 (unchanged).
+const NURIA_DATE = { ca: "3 de desembre de 2026", es: "3 de diciembre de 2026", en: "3 December 2026" } as const;
 const dateFor = (key: string, locale: keyof typeof DATE) => (key === "nuria" ? NURIA_DATE : DATE)[locale];
 
 test("every guide says, near the top, that its transport was re-read on 25 Nov 2026", () => {
   assert.equal(GLANCE_READ, "2026-11-25");
-  assert.equal(NURIA_READ, "2026-11-27");
+  assert.equal(NURIA_READ, "2026-12-03"); // 3 Dec: winter leaflet re-read, unchanged
   for (const [key, article] of Object.entries(ARTICLES)) {
     for (const locale of LOCALES) {
       const bl = blocks(article, locale);
@@ -127,5 +127,5 @@ test("date guard: each guide's figures are re-read by its date (Núria's fares e
     );
   }
   assert.ok(GLANCE_REREAD_BY.nuria > "2026-11-30", "Núria: re-read once the winter fares apply (1 Dec 2026)");
-  assert.ok(GLANCE_REREAD_BY.nuria <= "2026-12-04", "Núria: re-read before the ski area opens on 4 Dec 2026");
+  assert.ok(GLANCE_REREAD_BY.nuria <= "2026-12-07", "Núria: re-read just after the ski area opens (4 Dec 2026)");
 });

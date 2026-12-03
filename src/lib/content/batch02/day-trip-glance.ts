@@ -71,7 +71,7 @@ export const GLANCE_READ = "2026-11-25";
  * shop (still 34 EUR) disagree with the leaflet until they switch; the copy
  * prints the leaflet. Rodalies' R3 notice re-read the same day, unchanged.
  */
-export const NURIA_READ = "2026-11-27";
+export const NURIA_READ = "2026-12-03";
 
 /**
  * Each guide's own re-read date: a test fails from that day. Núria: re-read on
@@ -81,7 +81,8 @@ export const NURIA_READ = "2026-11-27";
  * Christmas hours and the RT2 timetable change in early December.
  */
 export const GLANCE_REREAD_BY: Record<GlanceKey, string> = {
-  nuria: "2026-12-03",
+  // 3 Dec 2026: FGC winter leaflet re-read (35,50 / 32,50 / 23 / 21 €, "vigents fins a 30 de novembre" 2027) and the R3 notice (50%, Sant Martí de Centelles): unchanged.
+  nuria: "2026-12-07",
   // 27 Nov re-read: calendar to 6 Jan and trains to 19 Dec unchanged, online
   // prices changed (39 / 35). Next: before the Christmas holidays.
   portaventura: "2026-12-15",
@@ -124,9 +125,9 @@ const NOTE: Record<GlanceKey, Copy> = {
     en: "Re-read on 25 November 2026: the official calendar now publishes the hours for February to May 2027 (see the opening-times table). Re-read on 27 November: the calendar to 6 January and the R17 and RT2 trains to 19 December are unchanged; a one-day ticket is now €39 online (from €43).",
   },
   nuria: {
-    ca: "Tornats a llegir a FGC el 27 de novembre de 2026: el fullet d'hivern 2026-2027 puja el cremallera a 35,50 € d'anada i tornada des de Ribes des de l'1 de desembre (34 € fins al 30 de novembre) i manté la pujada d'uns 40 minuts; l'avís de l'R3 de Rodalies, llegit el mateix dia, no canvia.",
-    es: "Releídos en FGC el 27 de noviembre de 2026: el folleto de invierno 2026-2027 sube el cremallera a 35,50 € de ida y vuelta desde Ribes desde el 1 de diciembre (34 € hasta el 30 de noviembre) y mantiene la subida de unos 40 minutos; el aviso de la R3 de Rodalies, leído el mismo día, no cambia.",
-    en: "Re-read on FGC on 27 November 2026: the winter 2026-27 leaflet raises the rack railway to €35.50 return from Ribes from 1 December (€34 until 30 November) and keeps the climb at about 40 minutes; Rodalies' R3 notice, read the same day, is unchanged.",
+    ca: "Tornats a llegir a FGC el 3 de desembre de 2026: el fullet d'hivern 2026-2027 puja el cremallera a 35,50 € d'anada i tornada des de Ribes des de l'1 de desembre (34 € fins al 30 de novembre) i manté la pujada d'uns 40 minuts; l'avís de l'R3 de Rodalies, llegit el mateix dia, no canvia.",
+    es: "Releídos en FGC el 3 de diciembre de 2026: el folleto de invierno 2026-2027 sube el cremallera a 35,50 € de ida y vuelta desde Ribes desde el 1 de diciembre (34 € hasta el 30 de noviembre) y mantiene la subida de unos 40 minutos; el aviso de la R3 de Rodalies, leído el mismo día, no cambia.",
+    en: "Re-read on FGC on 3 December 2026: the winter 2026-27 leaflet raises the rack railway to €35.50 return from Ribes from 1 December (€34 until 30 November) and keeps the climb at about 40 minutes; Rodalies' R3 notice, read the same day, is unchanged.",
   },
 };
 
@@ -159,7 +160,7 @@ const TABLES: Partial<Record<GlanceKey, Record<Locale, GlanceTable>>> = {
         ["Cremallera de Núria, de Ribes-Enllaç a la Vall de Núria", "Uns 40 minuts", "Des de l'1 de desembre, 35,50 € d'anada i tornada des de Ribes i 32,50 € des de Queralbs (adult); infants de 4 a 13 anys, 23 i 21 €; fins a 3 anys, gratis. Fins al 30 de novembre de 2026, 34 i 31 €", `[FGC, fullet d'hivern 2026-2027](${FGC_WINTER})`],
         ["R3 de Rodalies fins a Ribes-Enllaç", "Més llarg que l'habitual: l'R3 circula amb el 50 % dels trens d'abans del 20 de gener i, des del 16 de novembre, els trens surten de Sant Martí de Centelles (obres entre la Garriga i Figaró)", "Consulta el cercador de Rodalies", `[Rodalies, avís de l'R3](${R3})`],
       ],
-      note: "Llegit el 27 de novembre de 2026 (fullet d'hivern 2026-2027 d'FGC). Rodalies no publica una durada de Barcelona a Ribes-Enllaç mentre duren les obres: consulta'n els horaris el mateix dia.",
+      note: "Llegit el 3 de desembre de 2026 (fullet d'hivern 2026-2027 d'FGC). Rodalies no publica una durada de Barcelona a Ribes-Enllaç mentre duren les obres: consulta'n els horaris el mateix dia.",
     },
     es: {
       caption: "Cómo llegar a la Vall de Núria desde Barcelona",
@@ -168,7 +169,7 @@ const TABLES: Partial<Record<GlanceKey, Record<Locale, GlanceTable>>> = {
         ["Cremallera de Núria, de Ribes-Enllaç a la Vall de Núria", "Unos 40 minutos", "Desde el 1 de diciembre, 35,50 € de ida y vuelta desde Ribes y 32,50 € desde Queralbs (adulto); niños de 4 a 13 años, 23 y 21 €; hasta 3 años, gratis. Hasta el 30 de noviembre de 2026, 34 y 31 €", `[FGC, folleto de invierno 2026-2027](${FGC_WINTER})`],
         ["R3 de Rodalies hasta Ribes-Enllaç", "Más largo de lo habitual: la R3 circula con el 50 % de los trenes de antes del 20 de enero y, desde el 16 de noviembre, los trenes salen de Sant Martí de Centelles (obras entre La Garriga y Figaró)", "Consulta el buscador de Rodalies", `[Rodalies, aviso de la R3](${R3})`],
       ],
-      note: "Leído el 27 de noviembre de 2026 (folleto de invierno 2026-2027 de FGC). Rodalies no publica una duración de Barcelona a Ribes-Enllaç mientras duran las obras: consulta los horarios el mismo día.",
+      note: "Leído el 3 de diciembre de 2026 (folleto de invierno 2026-2027 de FGC). Rodalies no publica una duración de Barcelona a Ribes-Enllaç mientras duran las obras: consulta los horarios el mismo día.",
     },
     en: {
       caption: "How to get to the Vall de Núria from Barcelona",
@@ -177,7 +178,7 @@ const TABLES: Partial<Record<GlanceKey, Record<Locale, GlanceTable>>> = {
         ["Núria rack railway, Ribes-Enllaç to the Vall de Núria", "About 40 minutes", "From 1 December, €35.50 return from Ribes and €32.50 from Queralbs (adult); children 4 to 13, €23 and €21; under 4, free. Until 30 November 2026, €34 and €31", `[FGC winter 2026-27 leaflet](${FGC_WINTER})`],
         ["Rodalies R3 to Ribes-Enllaç", "Longer than usual: the R3 runs 50% of the trains it had before 20 January and, since 16 November, its trains start at Sant Martí de Centelles (works between La Garriga and Figaró)", "Check Rodalies' journey planner", `[Rodalies, R3 notice](${R3})`],
       ],
-      note: "Read on 27 November 2026 (FGC's winter 2026-27 leaflet). Rodalies publishes no journey time from Barcelona to Ribes-Enllaç while the works last: check the timetable on the day.",
+      note: "Read on 3 December 2026 (FGC's winter 2026-27 leaflet). Rodalies publishes no journey time from Barcelona to Ribes-Enllaç while the works last: check the timetable on the day.",
     },
   },
   portaventura: {
