@@ -581,8 +581,11 @@ const ARBUCIES_DETAILS: FairDetails = {
 // Thermalia … records de la festa major calderina"; "EXPOSICIÓ PINTURA de Planas Doria Sala Delger"; "De Tió en
 // Tió... TROBEU 10 TIONS I TINDREU PREMI* Més informació a l'Oficina de Turisme. *Fins exhaurir existències."
 // visiteucaldes.cat/04-fires/fires/ and "Com arribar" re-read the same day: unchanged.
+// 4 Dec 2026 (worker 39B), 00:08 CET: the programme PDF re-fetched (Last-Modified still Wed, 04 Nov 2026 09:46:55 GMT)
+// and visiteucaldes.cat/04-fires/fires/ re-read: unchanged ("MERCAT DE NADAL 4 de desembre de 18 a 20h. Obertura. Només
+// Plaça Font del Lleó. 5, 6, 7 i 8 de desembre de 10 a 20h. Centre Històric.").
 const CALDES_DETAILS: FairDetails = {
-  readOn: "2026-12-03",
+  readOn: "2026-12-04",
   days: [
     {
       date: "2026-12-04",
@@ -715,8 +718,11 @@ const CALDES_DETAILS: FairDetails = {
 // RAMON AUTET Al carrer de les escoles 45 ANYS DE LA FIRA DE L'AVET". The council's notice (espinelves.cat) the same
 // day: "Del 28 de novembre al 8 de desembre de 2026", nothing for visitors beyond the dates. No bus, shuttle, parking
 // price or entry price on either page. (Top 3 on 3 Dec: an aggregator gives "5-13 December": the official dates end on 8.)
+// 4 Dec 2026 (worker 39B), 00:08 CET: firadelavet.cat re-read, still "modified 12 Nov 2026", same hours ("Dissabtes,
+// festius i dilluns 7 de desembre: de 10h a 20h Feiners: de 10h a 18h"), same bands for 5-8 Dec and "Dia 8 de desembre a
+// les 19:00h A la plaça de l'església CURSA DE L'AVET"; the council's notice still "Del 28 de novembre al 8 de desembre de 2026".
 const ESPINELVES_DETAILS: FairDetails = {
-  readOn: "2026-12-03",
+  readOn: "2026-12-04",
   why: {
     ca: "La fira acaba el dimarts 8 de desembre: el web oficial dona «del 28 de novembre al 8 de desembre de 2026» (algun directori l'allarga fins al 13 de desembre).",
     es: "La feria termina el martes 8 de diciembre: la web oficial da «del 28 de novembre al 8 de desembre de 2026» (algún directorio la alarga hasta el 13 de diciembre).",
@@ -897,8 +903,11 @@ const VIC_FIRES = "https://www.vicfires.cat";
 // les 12 h i a les 16 h Durada aproximada: 1 hora Entrades: a partir de 8 €, places limitades" (the programme PDF
 // says Parc de les Clotes: the page gives both). "Com arribar": "Sempre que sigui possible, et recomanem arribar al
 // Mercat Medieval en tren o autobús".
+// 4 Dec 2026 (worker 39B), 00:08 CET: the fair's page and the Mercat Medieval's page re-read, unchanged ("Dies 5, 6, 7,
+// 8, 12, 13, 19, 20, 21, 22, 23 i 24 de desembre i 2, 3 i 4 de gener: de 10 a 21 h"; "trentena de parades"; "MERCAT
+// MEDIEVAL VIC 2026 del 5 al 8 de desembre 2026 HORARI : Cada dia de 10h a 20h"). No notice of changes or cancellations.
 const VIC_DETAILS: FairDetails = {
-  readOn: "2026-12-03",
+  readOn: "2026-12-04",
   stalls: { ca: "una trentena, d'artesania", es: "una treintena, de artesanía", en: "around thirty, all crafts" },
   days: [
     { date: "2026-12-05", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira a la plaça Major i Mercat Medieval (10 a 20 h): Torneig dels Prínceps a les 12 i a les 16 h (de pagament), espectacle de foc Drania i mapping al Temple Romà a les 19 h", es: "Feria en la plaza Major y Mercat Medieval (10 a 20 h): Torneig dels Prínceps a las 12 y a las 16 h (de pago), espectáculo de fuego Drania y mapping en el Temple Romà a las 19 h", en: "Fair on Plaça Major plus the Medieval Market (10:00-20:00): the Princes' Tournament at 12:00 and 16:00 (ticketed), Drania fire show and mapping on the Roman temple at 19:00" } },
@@ -1014,8 +1023,14 @@ const OLOT_NEWS = "https://www.olot.cat/ajuntament/comunicacio/actualitat/pln217
 // "MERCAT DE NADAL – Carrer Ferrarons, Carrer Bellaire, Carrer Alfons V, Plaça de la Pia Almoina, Carrer Major, Carrer
 // Verge del Carme, Plaça Verge del Carme"; "PISTA DE GEL - Plaça Major"; "MERCAT DE COL·LECCIONISME I ANDRÒMINES – Plaça
 // de l'Hospital".
+// 4 Dec 2026 (worker 39B), 00:08 CET: the fair's page re-read (Last-Modified 3 Dec 2026 22:12 GMT): the same dates and
+// hours ("Dates Del 5 al 7 de desembre Horaris Dissabte i diumenge de 10 a 20 h Dilluns de 10 a 19 h On De Sant Esteve a
+// la plaça del Carme") and every act quoted above still there at the same time and place (flabiols at 12 h on Saturday,
+// "Me’n vaig de rumba" 12.30 h Sunday, "Crazy Christmas Trio" 12.30 h Monday, "16.30 h Cercavila del gegantó Tió"). The
+// day's concert lists add Pastorets Music (Saturday 17.30 h, itinerant) and Los boozan dukes (Sunday 17.30 h): the day
+// table's "concerts from" times stand.
 const OLOT_DETAILS: FairDetails = {
-  readOn: "2026-12-03",
+  readOn: "2026-12-04",
   days: [
     {
       date: "2026-12-05",
@@ -1411,8 +1426,8 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     place: null,
     url: "https://espinelves.cat/%f0%9f%8c%b2fira-de-lavet-2025-sollicituds-i-reglament-de-participacio/",
     publisher: "Ajuntament d'Espinelves",
-    // Re-read 24 and 26 Nov 2026: the quoted text is unchanged.
-    readOn: "2026-12-03",
+    // Re-read 24 and 26 Nov, 3 and 4 Dec 2026: the quoted text is unchanged.
+    readOn: "2026-12-04",
     quote: "A aquesta notícia trobareu tota la informació relacionada amb la 45a Fira de l’Avet any 2026 – Del 28 de novembre al 8 de desembre de 2026.",
     replaces: "vm32:24032308",
     // 26 Nov 2026: the hours were only a programme line, so the first screen's key facts and the
@@ -1434,11 +1449,16 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     name: "Mercat de Nadal",
     start: "2026-12-04",
     end: "2026-12-08",
-    place: null,
+    // 4 Dec 2026 (worker 39B), factual correction: until now `null`, so the page showed the fairs calendar's place
+    // ("Plaça Font del Lleó") in the lead, key facts, FAQ and the Event. The organiser's page puts the market there
+    // only on the opening evening ("4 de desembre de 18 a 20h. Obertura. Només Plaça Font del Lleó") and in the old
+    // town on the four days of the long weekend ("5, 6, 7 i 8 de desembre de 10 a 20h. Centre Històric."); the
+    // hours line keeps the Friday detail.
+    place: "Centre històric",
     url: "https://www.visiteucaldes.cat/04-fires/fires/",
     publisher: "Ajuntament de Caldes de Montbui (Visiteu Caldes)",
-    // Re-read 24 Nov 2026: the quoted text is unchanged.
-    readOn: "2026-12-03",
+    // Re-read 24 Nov, 3 and 4 Dec 2026: the quoted text is unchanged.
+    readOn: "2026-12-04",
     quote: "FIRES 2026 … MERCAT DE NADAL 4 de desembre de 18 a 20h. Obertura. Només Plaça Font del Lleó. 5, 6, 7 i 8 de desembre de 10 a 20h. Centre Històric.",
     replaces: "vm32:24032937",
     hours: {
@@ -1501,7 +1521,7 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     place: "Del carrer de Sant Esteve a la plaça del Carme",
     url: OLOT_FAIR_PAGE,
     publisher: "Descobreix Olot (DinàmiG i Ajuntament d'Olot)",
-    readOn: "2026-12-03",
+    readOn: "2026-12-04",
     quote: "Fira del Pessebre Olot 2026 Dates Del 5 al 7 de desembre Horaris Dissabte i diumenge de 10 a 20 h Dilluns de 10 a 19 h On De Sant Esteve a la plaça del Carme",
     replaces: "vm32:24032768",
     hours: {
@@ -1536,7 +1556,7 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     // "Quan? 05/12/2026 a 00:00 fins a 04/01/2027 a 00:00") only gave the range.
     url: `${VIC_FIRES}/fira-d-artesania-de-nadal-2026`,
     publisher: "Ajuntament de Vic (Vic Fires)",
-    readOn: "2026-12-03",
+    readOn: "2026-12-04",
     quote:
       "FIRA D'ARTESANIA DE NADAL 2026 del 5 de desembre al 4 de gener PLAÇA MAJOR de Vic Horaris: Dies 5, 6, 7, 8, 12, 13, 19, 20, 21, 22, 23 i 24 de desembre i 2, 3 i 4 de gener: de 10 a 21 h",
     hours: {
