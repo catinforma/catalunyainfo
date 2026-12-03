@@ -13,6 +13,9 @@
  *    fair itself), `organizer` (the organiser its own pages name, else the
  *    `organitzador_firal` the official fairs calendar registers, which the page
  *    prints), `url`. No `offers` or `performer`: no source gives them.
+ *    `isAccessibleForFree` (3 Dec 2026, lot 35A) only when an official page
+ *    says the fair is free (`details.free`: Santa Llúcia, "Activitat gratuïta"
+ *    on the Agenda Cultural de Catalunya).
  *  - "Each event MUST have a unique URL (a leaf page)" and "We recommend
  *    focusing on adding markup to your event posting pages instead of pages
  *    that list schedules or multiple events": each fair is marked up once, on
@@ -105,6 +108,7 @@ export function christmasFairEvents(fairs: readonly Fair[], path: string, locale
           // The same Place as the town's holiday and election pages (INE code).
           placeId: townPlaceId(f.ine),
           ...(image ? { image } : {}),
+          ...(d?.free ? { isAccessibleForFree: true } : {}),
         }),
       ];
     });

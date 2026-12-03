@@ -555,7 +555,8 @@ test("details: every organiser programme is dated, trilingual and sourced", () =
     assert.ok(d.programme.length > 0, o.id);
     if (d.accessTitle) assert.ok((d.access ?? []).length > 0, `${o.id}: a "how to get there" heading needs its lines`);
     for (const line of lines) for (const locale of FAIRS_LOCALES) assert.ok(line![locale].length > 3 && !/undefined|\$\{/.test(line![locale]), `${o.id} ${locale}: ${line!.ca}`);
-    for (const line of lines) assert.ok(!/entrada (lliure|gratuïta)|entrada (libre|gratuita)|free entry|free admission/i.test(Object.values(line!).join(" ")), `${o.id}: no free-entry claim the pages do not make`);
+    // 3 Dec 2026 (lot 35A): allowed only where an official page says so (`details.free`: Santa Llúcia, Agenda Cultural "Activitat gratuïta").
+    if (!d.free) for (const line of lines) assert.ok(!/entrada (lliure|gratuïta)|entrada (libre|gratuita)|free entry|free admission|free to enter/i.test(Object.values(line!).join(" ")), `${o.id}: no free-entry claim the pages do not make`);
     assert.ok(d.links.length > 0);
     for (const l of d.links) assert.match(l.url, HTTP_ONLY_HOSTS.includes(new URL(l.url).hostname) ? /^http:\/\// : /^https:\/\//, l.url);
     if (d.times) {

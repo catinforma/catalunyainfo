@@ -299,26 +299,94 @@ const SANTA_LLUCIA_SITE = "https://firadesantallucia.cat";
  * "Nadal 2026 … Aquí en tens un primer tast"): "Fira de Santa Llúcia … On : voltants de la Catedral Quan :
  * del 27 de novembre al 23 de desembre"; the Agenda Cultural entry unchanged ("Darrera actualització:
  * 17/11/2026", "Inici: 27/11/2026 Fi: 23/12/2026 Horari: de 10 a 21 h") and marked "Activitat gratuïta".
+ *
+ * Re-read on 3 Dec 2026, 11:07 CET (lot 35A, curl + grep; © Associació Fira de Santa Llúcia 2026):
+ *   - home and news: "un total de 211 parades … 180 parades dedicades exclusivament als productes nadalencs
+ *     … 31 parades d'artesania i articles de regal" (was 181 + 30 on 20 Nov: corrected); "a la Plaça de Sant
+ *     Jaume, als baixos de l'Ajuntament de Barcelona, hi haurà un pessebre monumental fet per l'Associació de
+ *     Pessebristes de Barcelona, amb figures de fins a 40 cm d'alçada"; "Del 4 al 19 de desembre, les
+ *     activitats estan confirmades"; "Enguany es lliuraran dos guardons de Firaire d'Honor: un d'especial, a
+ *     familiars i amics de Montserrat Garrich, i un altre a l'alcalde de Barcelona, Jaume Collboni";
+ *   - activities page (no longer marked provisional): "Els dies 5, 6, 7, 8, 13 i 19 de desembre, d'11 a
+ *     13:30 h i de 16:30 a 19:30 h, i els dies 4, 11, 12 i 18 de desembre, de 16:30 a 19:30 h, hi haurà un
+ *     tió gegant per a nenes i nens menors de 12 anys" (corrected: 12 Dec is afternoon only, 14-17 Dec are
+ *     gone), "Aquest any el tió serà solidari amb la Marató de TV3"; the Diada of 12 December: "11:00 h -
+ *     Presentació … 11:05 h - Titelles de Nadal: "Contes de Nadal", a càrrec de la companyia Titelles
+ *     Sebastià Vergés. Hi haurà llenguatge de signes. … 11:55 h - Actuació de l' Esbart Català de Dansaires
+ *     … 12:50 h - Lliurament del guardó del Firaire d'Honor 2026: a l'alcalde de Barcelona, Jaume Collboni.
+ *     13:00 h - SOM PATRIMONI! … 13:40 h - Nadal, swing i ball: Balls de Nadal, amb "Som-hi Dansa" … De
+ *     16:45 a 19:30 h - Tió Gegant"; "La Carassa de Nadal 28 i 29 de novembre i 12, 13, 19 i 20 de desembre,
+ *     a les 12 h. … Inici a l'avinguda de la Catedral"; the Federació Catalana de Catifaires "farà el 12 de
+ *     desembre … dues catifes florals … Aquesta serà desfeta i trepitjada el diumenge 13 al matí"; "Confirmar
+ *     programa, dates i horaris durant la mateixa fira … al telèfon d'informació de la fira: 647 146 688";
+ *   - calendar unchanged ("Laborables: de 10:00 a 21:00 Festius i vigílies: de 10:00 a 21:00");
+ *   - Agenda Cultural entry unchanged ("Darrera actualització: 17/11/2026", "Activitat gratuïta"): `free`.
  */
 const SANTA_LLUCIA_DETAILS: FairDetails = {
-  readOn: "2026-11-28",
+  readOn: "2026-12-03",
   times: { opens: "10:00", closes: "21:00" },
   organizer: { name: "Associació Fira de Santa Llúcia", url: `${SANTA_LLUCIA_SITE}/` },
+  free: true,
+  stalls: {
+    ca: "211: 180 de productes de Nadal (pessebres, figuretes, molsa, arbres) i 31 d'artesania i regal",
+    es: "211: 180 de productos de Navidad (belenes, figuras, musgo, árboles) y 31 de artesanía y regalo",
+    en: "211: 180 with Christmas goods (nativity scenes, figures, moss, trees) and 31 with crafts and gifts",
+  },
+  days: [
+    { date: "2026-12-04", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, de 16.30 a 19.30 h", es: "Tió gigante, de 16.30 a 19.30 h", en: "Giant tió, 16:30-19:30" } },
+    { date: "2026-12-05", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h", es: "Tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h", en: "Giant tió, 11:00-13:30 and 16:30-19:30" } },
+    { date: "2026-12-06", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h", es: "Tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h", en: "Giant tió, 11:00-13:30 and 16:30-19:30" } },
+    { date: "2026-12-07", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h", es: "Tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h", en: "Giant tió, 11:00-13:30 and 16:30-19:30" } },
+    { date: "2026-12-08", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h", es: "Tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h", en: "Giant tió, 11:00-13:30 and 16:30-19:30" } },
+    { date: "2026-12-11", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, de 16.30 a 19.30 h", es: "Tió gigante, de 16.30 a 19.30 h", en: "Giant tió, 16:30-19:30" } },
+    {
+      date: "2026-12-12",
+      hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" },
+      what: {
+        ca: "Diada de les Tradicions des de les 11 h: titelles a les 11.05 h, esbart, Firaire d'Honor a les 12.50 h; Carassa a les 12 h; catifes florals; tió gegant a la tarda",
+        es: "Diada de las Tradiciones desde las 11 h: títeres a las 11.05 h, esbart, Firaire d'Honor a las 12.50 h; Carassa a las 12 h; alfombras florales; tió gigante por la tarde",
+        en: "Traditions day from 11:00: puppets at 11:05, folk dance, Firaire d'Honor award at 12:50; the Carassa at 12:00; flower carpets; giant tió in the afternoon",
+      },
+    },
+    {
+      date: "2026-12-13",
+      hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" },
+      what: {
+        ca: "Carassa a les 12 h; tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h; al matí, es desfà la catifa de La Marató",
+        es: "Carassa a las 12 h; tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h; por la mañana se deshace la alfombra de La Marató",
+        en: "The Carassa at 12:00; giant tió, 11:00-13:30 and 16:30-19:30; in the morning, the Marató flower carpet is walked over",
+      },
+    },
+    { date: "2026-12-18", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, de 16.30 a 19.30 h", es: "Tió gigante, de 16.30 a 19.30 h", en: "Giant tió, 16:30-19:30" } },
+    { date: "2026-12-19", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Carassa a les 12 h; tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h (últim dia)", es: "Carassa a las 12 h; tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h (último día)", en: "The Carassa at 12:00; giant tió, 11:00-13:30 and 16:30-19:30 (its last day)" } },
+    { date: "2026-12-20", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Carassa a les 12 h", es: "Carassa a las 12 h", en: "The Carassa at 12:00" } },
+    { date: "2026-12-23", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Últim dia de la fira", es: "Último día de la feria", en: "The fair's last day" } },
+  ],
   programme: [
     {
-      ca: "**Del divendres 27 de novembre al dimecres 23 de desembre, cada dia de 10 a 21 h**, feiners, festius i vigílies, a l'avinguda de la Catedral (dates confirmades pel web de la fira i pel de Nadal de l'Ajuntament de Barcelona): 211 parades, 181 de pessebres, figures, molsa, arbres i guarniments de Nadal i 30 d'artesania i regals.",
-      es: "**Del viernes 27 de noviembre al miércoles 23 de diciembre, todos los días de 10 a 21 h**, laborables, festivos y vísperas, en la avenida de la Catedral (fechas confirmadas por la web de la feria y por la de Navidad del Ayuntamiento de Barcelona): 211 paradas, 181 de belenes, figuras, musgo, árboles y adornos de Navidad y 30 de artesanía y regalos.",
-      en: "**Friday 27 November to Wednesday 23 December, every day 10:00 to 21:00**, weekdays, holidays and eves alike, on Avinguda de la Catedral (dates confirmed by the fair's website and Barcelona City Council's Christmas site): 211 stalls, 181 with nativity scenes, figures, moss, trees and decorations, and 30 with crafts and gifts.",
+      ca: "**Del divendres 27 de novembre al dimecres 23 de desembre, cada dia de 10 a 21 h**, feiners, festius i vigílies, a l'avinguda de la Catedral (dates confirmades pel web de la fira i pel de Nadal de l'Ajuntament de Barcelona): 211 parades, 180 de pessebres, figures, molsa, arbres i guarniments de Nadal i 31 d'artesania i regals.",
+      es: "**Del viernes 27 de noviembre al miércoles 23 de diciembre, todos los días de 10 a 21 h**, laborables, festivos y vísperas, en la avenida de la Catedral (fechas confirmadas por la web de la feria y por la de Navidad del Ayuntamiento de Barcelona): 211 paradas, 180 de belenes, figuras, musgo, árboles y adornos de Navidad y 31 de artesanía y regalos.",
+      en: "**Friday 27 November to Wednesday 23 December, every day 10:00 to 21:00**, weekdays, holidays and eves alike, on Avinguda de la Catedral (dates confirmed by the fair's website and Barcelona City Council's Christmas site): 211 stalls, 180 with nativity scenes, figures, moss, trees and decorations, and 31 with crafts and gifts.",
     },
     {
-      ca: "**Tió gegant** per a infants de menys de 12 anys: els dies 5, 6, 7, 8, 12, 13 i 19 de desembre, d'11 a 13.30 h i de 16.30 a 19.30 h; els dies 4, 11, 14, 15, 16, 17 i 18, només de 16.30 a 19.30 h.",
-      es: "**Tió gigante** para niños de menos de 12 años: los días 5, 6, 7, 8, 12, 13 y 19 de diciembre, de 11 a 13.30 h y de 16.30 a 19.30 h; los días 4, 11, 14, 15, 16, 17 y 18, solo de 16.30 a 19.30 h.",
-      en: "**Giant tió** (the Catalan Christmas log) for children under 12: on 5, 6, 7, 8, 12, 13 and 19 December, 11:00 to 13:30 and 16:30 to 19:30; on 4, 11, 14, 15, 16, 17 and 18 December, 16:30 to 19:30 only.",
+      ca: "**Tió gegant** per a infants de menys de 12 anys, solidari amb La Marató: els dies 5, 6, 7, 8, 13 i 19 de desembre, d'11 a 13.30 h i de 16.30 a 19.30 h; els dies 4, 11, 12 i 18, només de 16.30 a 19.30 h. Cada infant s'endú un caramel.",
+      es: "**Tió gigante** para niños de menos de 12 años, solidario con La Marató: los días 5, 6, 7, 8, 13 y 19 de diciembre, de 11 a 13.30 h y de 16.30 a 19.30 h; los días 4, 11, 12 y 18, solo de 16.30 a 19.30 h. Cada niño se lleva un caramelo.",
+      en: "**Giant tió** (the Catalan Christmas log) for children under 12, this year in support of La Marató charity telethon: on 5, 6, 7, 8, 13 and 19 December, 11:00 to 13:30 and 16:30 to 19:30; on 4, 11, 12 and 18 December, 16:30 to 19:30 only. Each child gets a sweet.",
     },
     {
-      ca: "**Dissabte 12 de desembre, la Diada:** presentació a les 11 h, sortida de la Carassa a les 12 h, titelles de Nadal a les 12.05 h i lliurament del guardó de Firaire d'Honor a les 13.15 h (programa provisional del 2 de novembre).",
-      es: "**Sábado 12 de diciembre, la Diada:** presentación a las 11 h, salida de la Carassa a las 12 h, títeres de Navidad a las 12.05 h y entrega del premio Firaire d'Honor a las 13.15 h (programa provisional del 2 de noviembre).",
-      en: "**Saturday 12 December, the fair's Diada:** opening words at 11:00, the Carassa sets off at 12:00, Christmas puppets at 12:05 and the Firaire d'Honor award at 13:15 (provisional programme of 2 November).",
+      ca: "**Dissabte 12 de desembre, 33a Diada de les Tradicions i Costums Nadalencs:** a les 11 h, presentació; a les 11.05 h, titelles «Contes de Nadal» (Titelles Sebastià Vergés, amb llengua de signes); a les 11.55 h, l'Esbart Català de Dansaires; a les 12.50 h, el Firaire d'Honor 2026 a l'alcalde Jaume Collboni; a les 13 h, «Som patrimoni!», i a les 13.40 h, balls de Nadal amb Som-hi Dansa. El mateix dia, dues catifes florals de la Federació Catalana de Catifaires.",
+      es: "**Sábado 12 de diciembre, 33.ª Diada de las Tradiciones y Costumbres Navideñas:** a las 11 h, presentación; a las 11.05 h, títeres «Contes de Nadal» (Titelles Sebastià Vergés, con lengua de signos); a las 11.55 h, el Esbart Català de Dansaires; a las 12.50 h, el Firaire d'Honor 2026 al alcalde Jaume Collboni; a las 13 h, «Som patrimoni!», y a las 13.40 h, bailes de Navidad con Som-hi Dansa. El mismo día, dos alfombras florales de la Federació Catalana de Catifaires.",
+      en: "**Saturday 12 December, the 33rd Christmas Traditions Day:** 11:00, opening words; 11:05, the puppet show \"Contes de Nadal\" (Titelles Sebastià Vergés, with sign language); 11:55, the Esbart Català de Dansaires folk dancers; 12:50, the 2026 Firaire d'Honor award to Mayor Jaume Collboni; 13:00, \"Som patrimoni!\"; 13:40, Christmas dances with Som-hi Dansa. The same day, two flower carpets by the Catalan carpet-makers' federation.",
+    },
+    {
+      ca: "**La Carassa de Nadal**, cercavila pel Barri Gòtic amb música i caramels: dissabtes i diumenges 12, 13, 19 i 20 de desembre, a les 12 h, des de l'avinguda de la Catedral.",
+      es: "**La Carassa de Nadal**, pasacalles por el Barri Gòtic con música y caramelos: sábados y domingos 12, 13, 19 y 20 de diciembre, a las 12 h, desde la avenida de la Catedral.",
+      en: "**The Carassa de Nadal**, a street parade through the Gothic Quarter with music and sweets: Saturdays and Sundays 12, 13, 19 and 20 December at 12:00, from Avinguda de la Catedral.",
+    },
+    {
+      ca: "L'organització demana confirmar programa i horaris al punt d'informació de la fira (telèfon 647 146 688).",
+      es: "La organización pide confirmar programa y horarios en el punto de información de la feria (teléfono 647 146 688).",
+      en: "The organisers ask visitors to confirm times at the fair's information point (phone 647 146 688).",
     },
   ],
   news: [
@@ -327,7 +395,17 @@ const SANTA_LLUCIA_DETAILS: FairDetails = {
       es: "La feria celebra los 240 años de la primera fecha documentada, 1786, y estrena una estrella que corona su árbol de Navidad, de más de 14 metros de altura.",
       en: "The fair marks 240 years since its first documented date, 1786, and its Christmas tree, over 14 metres tall, gets a new star on top.",
     },
+    {
+      ca: "A prop, a la plaça de Sant Jaume (baixos de l'Ajuntament), hi ha un pessebre monumental de l'Associació de Pessebristes de Barcelona, amb figures de fins a 40 cm.",
+      es: "Cerca, en la plaza de Sant Jaume (bajos del Ayuntamiento), hay un belén monumental de la Associació de Pessebristes de Barcelona, con figuras de hasta 40 cm.",
+      en: "Nearby, in Plaça de Sant Jaume (the City Hall's ground floor), there is a large nativity scene by the Barcelona nativity-makers' association, with figures up to 40 cm tall.",
+    },
   ],
+  tickets: {
+    ca: "Entrada lliure: l'Agenda Cultural de Catalunya la marca com a «Activitat gratuïta».",
+    es: "Entrada libre: la Agenda Cultural de Catalunya la marca como «Activitat gratuïta» (actividad gratuita).",
+    en: "Free to enter: the Agenda Cultural de Catalunya lists it as a free activity (\"Activitat gratuïta\").",
+  },
   access: [
     {
       ca: "**Santa Llúcia, en transport públic** (l'organització el recomana, sobretot els caps de setmana i festius): metro L1 (Catalunya o Urquinaona), L3 (Liceu o Catalunya) i L4 (Jaume I); autobusos 17, 19, 40, 45 i 120; estació de Bicing a l'avinguda de la Catedral, davant dels números 4-6. **En cotxe:** aparcaments a l'avinguda de la Catedral i a l'avinguda de Francesc Cambó, amb entrada per la Via Laietana.",
@@ -490,9 +568,68 @@ const ARBUCIES_DETAILS: FairDetails = {
  * page "Com arribar" gives the Sagalés buses from Barcelona ("e9 (per
  * autopista) · 202 i 203 (per carretera)").
  */
+// 3 Dec 2026 (lot 35A), 11:07 CET: the programme PDF re-fetched (Last-Modified 4 Nov 2026, same file) and read
+// day by day: "DISSABTE, 5 DE DESEMBRE … A les 11 h (Escenari de la plaça de Can Rius) Espectacle titelles "El
+// Nadal d'en Patufet", amb L'Invisible … A les 17 h … "El Nadal de la rateta que escombrava l'escaleta" … A les
+// 18.30 h (Sala Noble de l'Espai Can Rius) Concert benèfic: La Caldera Musical … Taquilla inversa a benefici de
+// l'ONG Metges Sense Fronteres (MSF)"; "DIUMENGE, 6 … A les 17 h … Espectacle musical "Fem una festa per Nadal",
+// amb Jordi Tonietti i companyia"; "DILLUNS, 7 … A les 11 h … Espectacle de màgia còmica, amb Llum Màgia … A les
+// 17 h … Espectacle d'animació "Tió, caga cançons", amb Fefe i Companyia"; "DIMARTS, 8 … A les 11 h …
+// "Avellanes i Torró", amb Marc Oriol … A les 17 h … "Per Nadal, cantarem""; workshops with Anna Ribot "De 10
+// a 14 h" and "De 17 a 20 h (Plaça de Can Rius)" each day from 5 to 8; "• Tassa: 6 € • Ampolla de caldo: 5 €
+// Venda d'ampolles de caldo termal a la caseta del Mercat de Nadal i al Museu Thermalia"; "EXPOSICIÓ Museu
+// Thermalia … records de la festa major calderina"; "EXPOSICIÓ PINTURA de Planas Doria Sala Delger"; "De Tió en
+// Tió... TROBEU 10 TIONS I TINDREU PREMI* Més informació a l'Oficina de Turisme. *Fins exhaurir existències."
+// visiteucaldes.cat/04-fires/fires/ and "Com arribar" re-read the same day: unchanged.
 const CALDES_DETAILS: FairDetails = {
-  // 24 Nov 2026: the programme PDF re-fetched: same file (created 30 Oct 2026).
-  readOn: "2026-11-25",
+  readOn: "2026-12-03",
+  days: [
+    {
+      date: "2026-12-04",
+      hours: { ca: "18 a 20 h", es: "18 a 20 h", en: "18:00-20:00" },
+      what: {
+        ca: "Obertura a les 18 h a la plaça de la Font del Lleó: primer tast de caldo, gratuït, i Ball de Diables (només aquesta plaça)",
+        es: "Apertura a las 18 h en la plaza de la Font del Lleó: primera cata de caldo, gratuita, y Ball de Diables (solo esta plaza)",
+        en: "Opening at 18:00 in Plaça de la Font del Lleó: first broth tasting, free, and the devils' dance (this square only)",
+      },
+    },
+    {
+      date: "2026-12-05",
+      hours: { ca: "10 a 20 h", es: "10 a 20 h", en: "10:00-20:00" },
+      what: {
+        ca: "Llenties a les 12 h, caldo i carn d'olla a les 17.30 h; titelles a les 11 i a les 17 h (plaça de Can Rius); concert benèfic a les 18.30 h (Espai Can Rius)",
+        es: "Lentejas a las 12 h, caldo y carn d'olla a las 17.30 h; títeres a las 11 y a las 17 h (plaza de Can Rius); concierto benéfico a las 18.30 h (Espai Can Rius)",
+        en: "Lentils at 12:00, broth and carn d'olla at 17:30; puppets at 11:00 and 17:00 (Plaça de Can Rius); charity concert at 18:30 (Espai Can Rius)",
+      },
+    },
+    {
+      date: "2026-12-06",
+      hours: { ca: "10 a 20 h", es: "10 a 20 h", en: "10:00-20:00" },
+      what: {
+        ca: "Caldo i carn d'olla a les 12 i a les 17.30 h; sardanes a les 11.30 h (plaça de l'Àngel); fer cagar el tió a les 12 h; espectacle musical a les 17 h",
+        es: "Caldo y carn d'olla a las 12 y a las 17.30 h; sardanas a las 11.30 h (plaza de l'Àngel); hacer cagar el tió a las 12 h; espectáculo musical a las 17 h",
+        en: "Broth and carn d'olla at 12:00 and 17:30; sardanes at 11:30 (Plaça de l'Àngel); tió-beating at 12:00; family music show at 17:00",
+      },
+    },
+    {
+      date: "2026-12-07",
+      hours: { ca: "10 a 20 h", es: "10 a 20 h", en: "10:00-20:00" },
+      what: {
+        ca: "Caldo i carn d'olla a les 12 i a les 17.30 h; màgia a les 11 h; «Tió, caga cançons» a les 17 h (plaça de Can Rius)",
+        es: "Caldo y carn d'olla a las 12 y a las 17.30 h; magia a las 11 h; «Tió, caga cançons» a las 17 h (plaza de Can Rius)",
+        en: "Broth and carn d'olla at 12:00 and 17:30; comedy magic at 11:00; \"Tió, caga cançons\" show at 17:00 (Plaça de Can Rius)",
+      },
+    },
+    {
+      date: "2026-12-08",
+      hours: { ca: "10 a 20 h", es: "10 a 20 h", en: "10:00-20:00" },
+      what: {
+        ca: "Caldo i carn d'olla a les 12 h (l'últim); espectacles infantils a les 11 i a les 17 h (plaça de Can Rius)",
+        es: "Caldo y carn d'olla a las 12 h (el último); espectáculos infantiles a las 11 y a las 17 h (plaza de Can Rius)",
+        en: "Broth and carn d'olla at 12:00 (the last one); children's shows at 11:00 and 17:00 (Plaça de Can Rius)",
+      },
+    },
+  ],
   programme: [
     {
       ca: "**Divendres 4, a les 18 h**, a la plaça de la Font del Lleó: obertura del mercat amb el primer tast de caldo de Nadal, gratuït, i el Ball de Diables de Caldes, que celebra els 40 anys del mercat.",
@@ -509,6 +646,21 @@ const CALDES_DETAILS: FairDetails = {
       es: "**Domingo 6:** sardanas de Navidad en la plaza de l'Àngel (11.30 h) y hacer cagar el tió en el escenario de la plaza de Can Rius (12 h). Talleres y títeres en la plaza de Can Rius; si llueve, las actividades infantiles se hacen en el Espai Can Rius.",
       en: "**Sunday 6:** Christmas sardanes in Plaça de l'Àngel (11:30) and tió-beating on the Plaça de Can Rius stage (12:00). Workshops and puppet shows in Plaça de Can Rius; if it rains, the children's activities move to Espai Can Rius.",
     },
+    {
+      ca: "**Dissabte 5:** titelles «El Nadal d'en Patufet» (11 h) i «El Nadal de la rateta que escombrava l'escaleta» (17 h), amb L'Invisible, a l'escenari de la plaça de Can Rius; a les 18.30 h, concert benèfic La Caldera Musical a la Sala Noble de l'Espai Can Rius, amb taquilla inversa per a Metges Sense Fronteres.",
+      es: "**Sábado 5:** títeres «El Nadal d'en Patufet» (11 h) y «El Nadal de la rateta que escombrava l'escaleta» (17 h), con L'Invisible, en el escenario de la plaza de Can Rius; a las 18.30 h, concierto benéfico La Caldera Musical en la Sala Noble del Espai Can Rius, con taquilla inversa para Médicos Sin Fronteras.",
+      en: "**Saturday 5:** puppet shows by L'Invisible at 11:00 and 17:00 on the Plaça de Can Rius stage; at 18:30, the charity concert La Caldera Musical in the Sala Noble of Espai Can Rius, pay-what-you-wish for Médecins Sans Frontières.",
+    },
+    {
+      ca: "**Diumenge 6, a les 17 h:** espectacle musical «Fem una festa per Nadal», amb Jordi Tonietti. **Dilluns 7:** màgia còmica amb Llum Màgia (11 h) i «Tió, caga cançons», amb Fefe i Companyia (17 h). **Dimarts 8:** «Avellanes i Torró» (11 h) i «Per Nadal, cantarem» (17 h), amb Marc Oriol. Tot a l'escenari de la plaça de Can Rius; cada dia del 5 al 8, tallers de Nadal amb Anna Ribot de 10 a 14 h i de 17 a 20 h.",
+      es: "**Domingo 6, a las 17 h:** espectáculo musical «Fem una festa per Nadal», con Jordi Tonietti. **Lunes 7:** magia cómica con Llum Màgia (11 h) y «Tió, caga cançons», con Fefe i Companyia (17 h). **Martes 8:** «Avellanes i Torró» (11 h) y «Per Nadal, cantarem» (17 h), con Marc Oriol. Todo en el escenario de la plaza de Can Rius; cada día del 5 al 8, talleres de Navidad con Anna Ribot de 10 a 14 h y de 17 a 20 h.",
+      en: "**Sunday 6, 17:00:** the family music show \"Fem una festa per Nadal\" with Jordi Tonietti. **Monday 7:** comedy magic with Llum Màgia (11:00) and \"Tió, caga cançons\" with Fefe i Companyia (17:00). **Tuesday 8:** two shows by Marc Oriol (11:00 and 17:00). All on the Plaça de Can Rius stage; every day from 5 to 8 December, Christmas craft workshops with Anna Ribot, 10:00-14:00 and 17:00-20:00.",
+    },
+    {
+      ca: "**També:** exposició de records de la festa major calderina al Museu Thermalia i de pintura de Planas Doria a la Sala Delger; jocs tradicionals al carrer, i el joc «De Tió en Tió»: qui troba els 10 tions té premi, fins a exhaurir existències (informació a l'Oficina de Turisme).",
+      es: "**También:** exposición de recuerdos de la fiesta mayor calderina en el Museu Thermalia y de pintura de Planas Doria en la Sala Delger; juegos tradicionales en la calle, y el juego «De Tió en Tió»: quien encuentra los 10 tions tiene premio, hasta agotar existencias (información en la Oficina de Turismo).",
+      en: "**Also:** an exhibition of memories of Caldes' town festival at the Museu Thermalia and paintings by Planas Doria at the Sala Delger; traditional street games; and the \"De Tió en Tió\" hunt: find all 10 tió logs for a prize, while stocks last (details at the tourist office).",
+    },
   ],
   news: [
     {
@@ -518,9 +670,9 @@ const CALDES_DETAILS: FairDetails = {
     },
   ],
   tickets: {
-    ca: "Preus del programa: ració de caldo 1 €, de llenties 1 €, de carn d'olla 2 €, got 1 € (recomanen portar-ne un); el primer tast del divendres és gratuït.",
-    es: "Precios del programa: ración de caldo 1 €, de lentejas 1 €, de carn d'olla 2 €, vaso 1 € (recomiendan llevar uno); la primera cata del viernes es gratuita.",
-    en: "Programme prices: a serving of broth 1 €, lentils 1 €, carn d'olla 2 €, a cup 1 € (they suggest bringing your own); Friday's first tasting is free.",
+    ca: "Preus del programa: ració de caldo 1 €, de llenties 1 €, de carn d'olla 2 €, got 1 € (recomanen portar-ne un), tassa 6 € i ampolla de caldo termal 5 € (a la caseta del mercat i al Museu Thermalia); el primer tast del divendres és gratuït.",
+    es: "Precios del programa: ración de caldo 1 €, de lentejas 1 €, de carn d'olla 2 €, vaso 1 € (recomiendan llevar uno), taza 6 € y botella de caldo termal 5 € (en la caseta del mercado y en el Museu Thermalia); la primera cata del viernes es gratuita.",
+    en: "Programme prices: a serving of broth 1 €, lentils 1 €, carn d'olla 2 €, a cup 1 € (they suggest bringing your own), a mug 6 € and a bottle of thermal broth 5 € (at the market's hut and the Museu Thermalia); Friday's first tasting is free.",
   },
   access: [
     {
@@ -555,9 +707,64 @@ const CALDES_DETAILS: FairDetails = {
  * Nov: not shown before then. Re-read on 24 Nov 2026: same page, same
  * programme (third programme line corrected, see below).
  */
+// 3 Dec 2026 (lot 35A), 11:06 CET: firadelavet.cat re-read, still "modified 12 Nov 2026" ("DEL 28 DE NOVEMBRE AL
+// 8 DE DESEMBRE"; "Dissabtes, festius i dilluns 7 de desembre: de 10h a 20h Feiners: de 10h a 18h"). Read for the
+// day table: "Xarangues itinerants pels carrers del poble: A les 11h, a les 13h i a les 17h … 5 de desembre:
+// ZAMPONE BRASS 6 de desembre: ELS GRALLERS DE BANYOLES 7 de desembre: ZAMPONE BRASS 8 de desembre: MINISTER DE
+// L'AIXADA"; "EXPOSICIONS Al Jovent Club Exposició de pintura de AIDA MAURI CRUSAT Al Teatre Exposició maquetisme
+// RAMON AUTET Al carrer de les escoles 45 ANYS DE LA FIRA DE L'AVET". The council's notice (espinelves.cat) the same
+// day: "Del 28 de novembre al 8 de desembre de 2026", nothing for visitors beyond the dates. No bus, shuttle, parking
+// price or entry price on either page. (Top 3 on 3 Dec: an aggregator gives "5-13 December": the official dates end on 8.)
 const ESPINELVES_DETAILS: FairDetails = {
-  // 26 Nov 2026: firadelavet.cat re-read, still "modified 12 Nov 2026", hours and programme unchanged.
-  readOn: "2026-11-26",
+  readOn: "2026-12-03",
+  why: {
+    ca: "La fira acaba el dimarts 8 de desembre: el web oficial dona «del 28 de novembre al 8 de desembre de 2026» (algun directori l'allarga fins al 13 de desembre).",
+    es: "La feria termina el martes 8 de diciembre: la web oficial da «del 28 de novembre al 8 de desembre de 2026» (algún directorio la alarga hasta el 13 de diciembre).",
+    en: "The fair ends on Tuesday 8 December: the official website gives \"from 28 November to 8 December 2026\" (some listings wrongly run it to 13 December).",
+  },
+  days: [
+    {
+      date: "2026-12-04",
+      hours: { ca: "10 a 18 h", es: "10 a 18 h", en: "10:00-18:00" },
+      what: { ca: "Fira oberta (dia feiner); el programa no hi posa activitats", es: "Feria abierta (día laborable); el programa no pone actividades", en: "Fair open (a weekday); the programme lists no activities" },
+    },
+    {
+      date: "2026-12-05",
+      hours: { ca: "10 a 20 h", es: "10 a 20 h", en: "10:00-20:00" },
+      what: {
+        ca: "Xaranga Zampone Brass a les 11, 13 i 17 h; taller d'imants de ceràmica d'11 a 13 h i jocs per a la mainada a la pista poliesportiva",
+        es: "Charanga Zampone Brass a las 11, 13 y 17 h; taller de imanes de cerámica de 11 a 13 h y juegos para niños en la pista polideportiva",
+        en: "Zampone Brass street band at 11:00, 13:00 and 17:00; ceramic magnet workshop 11:00-13:00 and children's games at the sports court",
+      },
+    },
+    {
+      date: "2026-12-06",
+      hours: { ca: "10 a 20 h", es: "10 a 20 h", en: "10:00-20:00" },
+      what: {
+        ca: "Grallers de Banyoles a les 11, 13 i 17 h; taller d'imants d'11 a 13 h i jocs a la pista poliesportiva",
+        es: "Grallers de Banyoles a las 11, 13 y 17 h; taller de imanes de 11 a 13 h y juegos en la pista polideportiva",
+        en: "Grallers de Banyoles (Catalan shawm band) at 11:00, 13:00 and 17:00; magnet workshop 11:00-13:00 and games at the sports court",
+      },
+    },
+    {
+      date: "2026-12-07",
+      hours: { ca: "10 a 20 h", es: "10 a 20 h", en: "10:00-20:00" },
+      what: {
+        ca: "Xaranga Zampone Brass a les 11, 13 i 17 h; taller d'imants d'11 a 13 h i jocs a la pista poliesportiva",
+        es: "Charanga Zampone Brass a las 11, 13 y 17 h; taller de imanes de 11 a 13 h y juegos en la pista polideportiva",
+        en: "Zampone Brass street band at 11:00, 13:00 and 17:00; magnet workshop 11:00-13:00 and games at the sports court",
+      },
+    },
+    {
+      date: "2026-12-08",
+      hours: { ca: "10 a 20 h", es: "10 a 20 h", en: "10:00-20:00" },
+      what: {
+        ca: "Últim dia: Minister de l'Aixada a les 11, 13 i 17 h; taller d'imants d'11 a 13 h; Cursa de l'Avet a les 19 h a la plaça de l'Església",
+        es: "Último día: Minister de l'Aixada a las 11, 13 y 17 h; taller de imanes de 11 a 13 h; Cursa de l'Avet a las 19 h en la plaza de l'Església",
+        en: "Last day: Minister de l'Aixada band at 11:00, 13:00 and 17:00; magnet workshop 11:00-13:00; the Fir Tree race at 19:00 in Plaça de l'Església",
+      },
+    },
+  ],
   organizer: { name: "Ajuntament d'Espinelves (Fira de l'Avet)", url: "https://www.firadelavet.cat/" },
   programme: [
     {
@@ -593,9 +800,9 @@ const ESPINELVES_DETAILS: FairDetails = {
   ],
   news: [
     {
-      ca: "Exposició «45 anys de la Fira de l'Avet».",
-      es: "Exposición «45 anys de la Fira de l'Avet» (45 años de la feria).",
-      en: "An exhibition on the fair's 45 years.",
+      ca: "Exposicions: «45 anys de la Fira de l'Avet», al carrer de les Escoles; pintura d'Aida Mauri Crusat, al Jovent Club, i maquetisme de Ramon Autet, al Teatre.",
+      es: "Exposiciones: «45 anys de la Fira de l'Avet» (45 años de la feria), en el carrer de les Escoles; pintura de Aida Mauri Crusat, en el Jovent Club, y maquetismo de Ramon Autet, en el Teatre.",
+      en: "Exhibitions: the fair's 45 years, on Carrer de les Escoles; paintings by Aida Mauri Crusat at the Jovent Club; and scale models by Ramon Autet at the Teatre.",
     },
   ],
   access: [
@@ -678,8 +885,38 @@ const VIC_FIRES = "https://www.vicfires.cat";
  * a 20h". The days in `closed` on the entry are the days of the range that the
  * organiser's list leaves out.
  */
+// 3 Dec 2026 (lot 35A), 11:08 CET: the fair's page re-read, unchanged ("Dies 5, 6, 7, 8, 12, 13, 19, 20, 21, 22, 23 i 24
+// de desembre i 2, 3 i 4 de gener: de 10 a 21 h"; "Una trentena de parades"). The Mercat Medieval's pages, same day:
+// "MERCAT MEDIEVAL VIC 2026 del 5 al 8 de desembre 2026 HORARI : Cada dia de 10h a 20h"; the general programme PDF
+// (pdf_27112026…, uploaded 27 Nov), each day 5-8: "10:00 → 20:00 Mostra d'Oficis Medievals Plaça Bisbe Oliba",
+// "12:00 → 13:00 Torneig dels prínceps, espectacle de gran format - Drakonia Parc de les Clotes", "16:00 → 17:00
+// Torneig dels prínceps …", "19:00 → 20:00 Drania, espectacle nocturn de foc - Drakonia Parc de les Clotes", "19:00 →
+// 20:00 Mapping Temple Romà"; children, "Dissabte 5, diumenge 6, dilluns 7 i dimarts 8 10:00 → 20:00 Atraccions
+// medievals Adoberies … Passejades amb poni … Tallers infantils"; "ESPECIAL 30 ANYS Activitat de pagament". The
+// tournament's page: "Dates: del 5 al 8 de desembre de 2026, parc de l'Atlàntida de Vic Funcions: dues cada dia, a
+// les 12 h i a les 16 h Durada aproximada: 1 hora Entrades: a partir de 8 €, places limitades" (the programme PDF
+// says Parc de les Clotes: the page gives both). "Com arribar": "Sempre que sigui possible, et recomanem arribar al
+// Mercat Medieval en tren o autobús".
 const VIC_DETAILS: FairDetails = {
-  readOn: "2026-11-25",
+  readOn: "2026-12-03",
+  stalls: { ca: "una trentena, d'artesania", es: "una treintena, de artesanía", en: "around thirty, all crafts" },
+  days: [
+    { date: "2026-12-05", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira a la plaça Major i Mercat Medieval (10 a 20 h): Torneig dels Prínceps a les 12 i a les 16 h (de pagament), espectacle de foc Drania i mapping al Temple Romà a les 19 h", es: "Feria en la plaza Major y Mercat Medieval (10 a 20 h): Torneig dels Prínceps a las 12 y a las 16 h (de pago), espectáculo de fuego Drania y mapping en el Temple Romà a las 19 h", en: "Fair on Plaça Major plus the Medieval Market (10:00-20:00): the Princes' Tournament at 12:00 and 16:00 (ticketed), Drania fire show and mapping on the Roman temple at 19:00" } },
+    { date: "2026-12-06", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira a la plaça Major i Mercat Medieval (10 a 20 h): Torneig dels Prínceps a les 12 i a les 16 h (de pagament), espectacle de foc Drania i mapping al Temple Romà a les 19 h", es: "Feria en la plaza Major y Mercat Medieval (10 a 20 h): Torneig dels Prínceps a las 12 y a las 16 h (de pago), espectáculo de fuego Drania y mapping en el Temple Romà a las 19 h", en: "Fair on Plaça Major plus the Medieval Market (10:00-20:00): the Princes' Tournament at 12:00 and 16:00 (ticketed), Drania fire show and mapping on the Roman temple at 19:00" } },
+    { date: "2026-12-07", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira a la plaça Major i Mercat Medieval (10 a 20 h): Torneig dels Prínceps a les 12 i a les 16 h (de pagament), espectacle de foc Drania i mapping al Temple Romà a les 19 h", es: "Feria en la plaza Major y Mercat Medieval (10 a 20 h): Torneig dels Prínceps a las 12 y a las 16 h (de pago), espectáculo de fuego Drania y mapping en el Temple Romà a las 19 h", en: "Fair on Plaça Major plus the Medieval Market (10:00-20:00): the Princes' Tournament at 12:00 and 16:00 (ticketed), Drania fire show and mapping on the Roman temple at 19:00" } },
+    { date: "2026-12-08", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira a la plaça Major i Mercat Medieval (10 a 20 h): Torneig dels Prínceps a les 12 i a les 16 h (de pagament), espectacle de foc Drania i mapping al Temple Romà a les 19 h", es: "Feria en la plaza Major y Mercat Medieval (10 a 20 h): Torneig dels Prínceps a las 12 y a las 16 h (de pago), espectáculo de fuego Drania y mapping en el Temple Romà a las 19 h", en: "Fair on Plaça Major plus the Medieval Market (10:00-20:00): the Princes' Tournament at 12:00 and 16:00 (ticketed), Drania fire show and mapping on the Roman temple at 19:00" } },
+    { date: "2026-12-12", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira d'artesania a la plaça Major", es: "Feria de artesanía en la plaza Major", en: "Craft fair on Plaça Major" } },
+    { date: "2026-12-13", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira d'artesania a la plaça Major", es: "Feria de artesanía en la plaza Major", en: "Craft fair on Plaça Major" } },
+    { date: "2026-12-19", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira d'artesania a la plaça Major", es: "Feria de artesanía en la plaza Major", en: "Craft fair on Plaça Major" } },
+    { date: "2026-12-20", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira d'artesania a la plaça Major", es: "Feria de artesanía en la plaza Major", en: "Craft fair on Plaça Major" } },
+    { date: "2026-12-21", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira d'artesania a la plaça Major", es: "Feria de artesanía en la plaza Major", en: "Craft fair on Plaça Major" } },
+    { date: "2026-12-22", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira d'artesania a la plaça Major", es: "Feria de artesanía en la plaza Major", en: "Craft fair on Plaça Major" } },
+    { date: "2026-12-23", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira d'artesania a la plaça Major", es: "Feria de artesanía en la plaza Major", en: "Craft fair on Plaça Major" } },
+    { date: "2026-12-24", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira d'artesania a la plaça Major", es: "Feria de artesanía en la plaza Major", en: "Craft fair on Plaça Major" } },
+    { date: "2027-01-02", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira d'artesania a la plaça Major", es: "Feria de artesanía en la plaza Major", en: "Craft fair on Plaça Major" } },
+    { date: "2027-01-03", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Fira d'artesania a la plaça Major", es: "Feria de artesanía en la plaza Major", en: "Craft fair on Plaça Major" } },
+    { date: "2027-01-04", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Últim dia de la fira", es: "Último día de la feria", en: "The fair's last day" } },
+  ],
   organizer: { name: "Ajuntament de Vic (Organisme Autònom de Fires i Mercats)", url: `${VIC_FIRES}/fira-d-artesania-de-nadal-2026` },
   times: { opens: "10:00", closes: "21:00" },
   programme: [
@@ -698,12 +935,22 @@ const VIC_DETAILS: FairDetails = {
       es: "**Del 5 al 8 de diciembre** coincide con el Mercat Medieval de Vic, que cumple 30 años: todos los días, de 10 a 20 h, en el centro histórico.",
       en: "**From 5 to 8 December** it overlaps with Vic's Medieval Market, now in its 30th year: daily, 10:00 to 20:00, in the old town.",
     },
+    {
+      ca: "**Mercat Medieval, del 5 al 8:** mostra d'oficis medievals a la plaça del Bisbe Oliba (10 a 20 h); el Torneig dels Prínceps de Drakonia, especial 30 anys, dues funcions cada dia (12 i 16 h, una hora), amb entrades des de 8 € i places limitades (el programa general el situa al parc de les Clotes i la pàgina de l'espectacle, al parc de l'Atlàntida); a les 19 h, l'espectacle de foc Drania al parc de les Clotes i el mapping del Temple Romà. Per als infants, atraccions medievals, passejades amb poni i tallers a les Adoberies, de 10 a 20 h.",
+      es: "**Mercat Medieval, del 5 al 8:** muestra de oficios medievales en la plaza del Bisbe Oliba (10 a 20 h); el Torneig dels Prínceps de Drakonia, especial 30 años, dos funciones cada día (12 y 16 h, una hora), con entradas desde 8 € y plazas limitadas (el programa general lo sitúa en el parc de les Clotes y la página del espectáculo, en el parc de l'Atlàntida); a las 19 h, el espectáculo de fuego Drania en el parc de les Clotes y el mapping del Temple Romà. Para los niños, atracciones medievales, paseos en poni y talleres en les Adoberies, de 10 a 20 h.",
+      en: "**Medieval Market, 5 to 8 December:** medieval crafts on Plaça del Bisbe Oliba (10:00-20:00); Drakonia's Princes' Tournament for the 30th edition, two shows a day (12:00 and 16:00, one hour), tickets from 8 €, limited places (the general programme puts it in Parc de les Clotes, the show's own page in Parc de l'Atlàntida); at 19:00, the Drania fire show in Parc de les Clotes and the projection mapping on the Roman temple. For children, medieval rides, pony walks and workshops at les Adoberies, 10:00-20:00.",
+    },
   ],
+  tickets: {
+    ca: "El Torneig dels Prínceps del Mercat Medieval (5-8 de desembre) és de pagament: entrades des de 8 €, places limitades. La resta del programa de la fira i del mercat no indica preu.",
+    es: "El Torneig dels Prínceps del Mercat Medieval (5-8 de diciembre) es de pago: entradas desde 8 €, plazas limitadas. El resto del programa de la feria y del mercado no indica precio.",
+    en: "The Medieval Market's Princes' Tournament (5-8 December) is ticketed: from 8 €, limited places. The rest of the fair's and the market's programme gives no price.",
+  },
   access: [
     {
-      ca: "**En tren:** Rodalies R3 (Barcelona-Vic). Vic Fires demana consultar abans les afectacions per obres a la línia.",
-      es: "**En tren:** Rodalies R3 (Barcelona-Vic). Vic Fires pide consultar antes las afectaciones por obras en la línea.",
-      en: "**By train:** Rodalies R3 (Barcelona-Vic). The organiser asks visitors to check for engineering works on the line first.",
+      ca: "**En tren:** Rodalies R3 (Barcelona-Vic). Vic Fires demana consultar abans les afectacions per obres a la línia, i per al Mercat Medieval recomana venir en tren o autobús.",
+      es: "**En tren:** Rodalies R3 (Barcelona-Vic). Vic Fires pide consultar antes las afectaciones por obras en la línea, y para el Mercat Medieval recomienda venir en tren o autobús.",
+      en: "**By train:** Rodalies R3 (Barcelona-Vic). The organiser asks visitors to check for engineering works on the line first, and recommends coming by train or bus during the Medieval Market.",
     },
     {
       ca: "**En autobús:** Sagalés, línia e12 Barcelona-Vic; Teisa, Barcelona-Vic-Olot i l'Eixbus Girona-Vic-Lleida.",
@@ -754,14 +1001,56 @@ const OLOT_NEWS = "https://www.olot.cat/ajuntament/comunicacio/actualitat/pln217
  *     the rink's last day as "dilluns 7 de gener", which is a Thursday in
  *     2027: the closing date is left out.
  */
+// 3 Dec 2026 (lot 35A), 11:08 CET: the fair's page re-read; it now prints the day-by-day programme. Quoted: "Dates Del 5
+// al 7 de desembre Horaris Dissabte i diumenge de 10 a 20 h Dilluns de 10 a 19 h"; "17 h i 18 h Espectacle de trial.
+// L'olotí Martí Vayreda … a la plaça de l'U d'Octubre"; "17 h Taller de decoració de galetes … Plaça del Carme";
+// Saturday's concerts "17 h … Up quintet … Plaça del Carme", "17.30 h … Merry Divas … Plaça d'Esteve Ferrer", "18.30 h
+// … 2A la Carta … Plaça del Conill"; Sunday "D'11 h a 12.30 h i de 18 h a 19.30 h Pintacares nadalenc … Plaça del
+// Carme", "de 10 h a 14 h i de 16 a 20 h Castell inflable . Plaça de l'U d'octubre", "12.30 h Música al carrer amb New
+// Orleans Christmas Party", "17 h Històries nadalenques … Plaça del Carme"; Monday "12.30 h Pianopupp … Punt d'inici:
+// plaça d'Esteve Ferrer", "12.30 h Vermut musical de Nadal a càrrec de Crazy Christmas Trio … Activitat gratuïta …
+// Plaça del Conill", "16.30 h Cercavila del gegantó Tió" (the box says "A les 16.30 h"; one paragraph says "a les 16 h
+// de la tarda": both shown). The map PDF (programa-2026-nadal-Fira-del-Pessebre.pdf, Last-Modified 20 Nov 2026):
+// "MERCAT DE NADAL – Carrer Ferrarons, Carrer Bellaire, Carrer Alfons V, Plaça de la Pia Almoina, Carrer Major, Carrer
+// Verge del Carme, Plaça Verge del Carme"; "PISTA DE GEL - Plaça Major"; "MERCAT DE COL·LECCIONISME I ANDRÒMINES – Plaça
+// de l'Hospital".
 const OLOT_DETAILS: FairDetails = {
-  readOn: "2026-11-25",
+  readOn: "2026-12-03",
+  days: [
+    {
+      date: "2026-12-05",
+      hours: { ca: "10 a 20 h", es: "10 a 20 h", en: "10:00-20:00" },
+      what: {
+        ca: "Flabiols a les 12 h; xou de trial de Martí Vayreda a les 17 i a les 18 h (plaça de l'U d'Octubre); concerts des de les 17 h; mercat de col·leccionisme a la plaça de l'Hospital",
+        es: "Flabiols a las 12 h; show de trial de Martí Vayreda a las 17 y a las 18 h (plaza de l'U d'Octubre); conciertos desde las 17 h; mercado de coleccionismo en la plaza de l'Hospital",
+        en: "Flabiol pipers at 12:00; Martí Vayreda's trial bike show at 17:00 and 18:00 (Plaça de l'U d'Octubre); concerts from 17:00; collectors' market on Plaça de l'Hospital",
+      },
+    },
+    {
+      date: "2026-12-06",
+      hours: { ca: "10 a 20 h", es: "10 a 20 h", en: "10:00-20:00" },
+      what: {
+        ca: "Vermut musical a les 12.30 h (plaça del Carme); castell inflable (plaça de l'U d'Octubre); pintacares i conte a la plaça del Carme; concerts des de les 17.30 h",
+        es: "Vermut musical a las 12.30 h (plaza del Carme); castillo hinchable (plaza de l'U d'Octubre); pintacaras y cuento en la plaza del Carme; conciertos desde las 17.30 h",
+        en: "Vermouth concert at 12:30 (Plaça del Carme); bouncy castle (Plaça de l'U d'Octubre); face painting and storytelling on Plaça del Carme; concerts from 17:30",
+      },
+    },
+    {
+      date: "2026-12-07",
+      hours: { ca: "10 a 19 h", es: "10 a 19 h", en: "10:00-19:00" },
+      what: {
+        ca: "Gimcana de 10.30 a 14 h (plaça del Carme); vermut musical gratuït a les 12.30 h (plaça del Conill); cercavila i ball del gegantó Tió a la tarda; concerts des de les 17 h",
+        es: "Gincana de 10.30 a 14 h (plaza del Carme); vermut musical gratuito a las 12.30 h (plaza del Conill); pasacalles y baile del gigantón Tió por la tarde; conciertos desde las 17 h",
+        en: "Treasure hunt 10:30-14:00 (Plaça del Carme); free vermouth concert at 12:30 (Plaça del Conill); the Tió giant's parade and dance in the afternoon; concerts from 17:00",
+      },
+    },
+  ],
   organizer: { name: "Ajuntament d'Olot", url: OLOT_NEWS },
   programme: [
     {
-      ca: "**On és cada cosa:** les casetes de fusta dels artesans pessebristes, al carrer de Sant Esteve; el Nadal km 0, a la plaça Major i a la plaça d'Esteve Ferrer; el mercat de Nadal, de la plaça Major cap a la plaça de la Pia Almoina i els carrers del voltant fins a la plaça del Carme.",
-      es: "**Dónde está cada cosa:** las casetas de madera de los artesanos belenistas, en la calle de Sant Esteve; el Nadal km 0, en la plaza Major y en la plaza de Esteve Ferrer; el mercado de Navidad, de la plaza Major hacia la plaza de la Pia Almoina y las calles de alrededor hasta la plaza del Carme.",
-      en: "**What is where:** the nativity-figure makers' wooden huts on Carrer de Sant Esteve; the Nadal km 0 local-produce market on Plaça Major and Plaça d'Esteve Ferrer; the Christmas market from Plaça Major down to Plaça de la Pia Almoina and the streets around it as far as Plaça del Carme.",
+      ca: "**On és cada cosa:** les casetes de fusta dels artesans pessebristes, al carrer de Sant Esteve; el Nadal km 0, a la plaça Major i a la plaça d'Esteve Ferrer; el mercat de Nadal, de la plaça Major cap a la plaça del Carme pels carrers Ferrarons, Bellaire, Alfons V i Major, la plaça de la Pia Almoina i el carrer de la Verge del Carme; la pista de gel, a la plaça Major.",
+      es: "**Dónde está cada cosa:** las casetas de madera de los artesanos belenistas, en la calle de Sant Esteve; el Nadal km 0, en la plaza Major y en la plaza de Esteve Ferrer; el mercado de Navidad, de la plaza Major a la plaza del Carme por las calles Ferrarons, Bellaire, Alfons V y Major, la plaza de la Pia Almoina y la calle de la Verge del Carme; la pista de hielo, en la plaza Major.",
+      en: "**What is where:** the nativity-figure makers' wooden huts on Carrer de Sant Esteve; the Nadal km 0 local-produce market on Plaça Major and Plaça d'Esteve Ferrer; the Christmas market from Plaça Major to Plaça del Carme along Carrer Ferrarons, Bellaire, Alfons V and Major, Plaça de la Pia Almoina and Carrer de la Verge del Carme; the ice rink on Plaça Major.",
     },
     {
       ca: "**Cada dia, d'11 a 14 h i de 16 a 19 h:** tallers familiars gratuïts d'artesania de Nadal, a la carpa de la plaça del Mig.",
@@ -774,14 +1063,24 @@ const OLOT_DETAILS: FairDetails = {
       en: "**Saturday 5:** at 12:00, flabiol (Catalan pipe) music on the steps of Sant Esteve; street music from 17:00. The same day, a collectors' and bric-a-brac market on Plaça de l'Hospital.",
     },
     {
+      ca: "**Dissabte 5, a les 17 i a les 18 h:** xou de trial de l'olotí Martí Vayreda a la plaça de l'U d'Octubre; a les 17 h, taller de decoració de galetes a la plaça del Carme. Concerts: Up quintet (17 h, plaça del Carme), Merry Divas (17.30 h, plaça d'Esteve Ferrer) i 2A la Carta (18.30 h, plaça del Conill).",
+      es: "**Sábado 5, a las 17 y a las 18 h:** show de trial del olotense Martí Vayreda en la plaza de l'U d'Octubre; a las 17 h, taller de decoración de galletas en la plaza del Carme. Conciertos: Up quintet (17 h, plaza del Carme), Merry Divas (17.30 h, plaza de Esteve Ferrer) y 2A la Carta (18.30 h, plaza del Conill).",
+      en: "**Saturday 5, 17:00 and 18:00:** a trial bike show by Olot's own Martí Vayreda on Plaça de l'U d'Octubre; at 17:00, cookie decorating on Plaça del Carme. Concerts: Up quintet (17:00, Plaça del Carme), Merry Divas (17:30, Plaça d'Esteve Ferrer) and 2A la Carta (18:30, Plaça del Conill).",
+    },
+    {
+      ca: "**Diumenge 6:** castell inflable a la plaça de l'U d'Octubre (10 a 14 h i 16 a 20 h); pintacares a la plaça del Carme (11 a 12.30 h i 18 a 19.30 h) i conte «Històries nadalenques» a les 17 h; New Orleans Christmas Party, itinerant, a les 12.30 h.",
+      es: "**Domingo 6:** castillo hinchable en la plaza de l'U d'Octubre (10 a 14 h y 16 a 20 h); pintacaras en la plaza del Carme (11 a 12.30 h y 18 a 19.30 h) y cuento «Històries nadalenques» a las 17 h; New Orleans Christmas Party, itinerante, a las 12.30 h.",
+      en: "**Sunday 6:** a bouncy castle on Plaça de l'U d'Octubre (10:00-14:00 and 16:00-20:00); face painting on Plaça del Carme (11:00-12:30 and 18:00-19:30) and Christmas stories at 17:00; the New Orleans Christmas Party band, walking through the fair, at 12:30.",
+    },
+    {
       ca: "**Diumenge 6:** a les 12.30 h, vermut musical de Nadal amb Me'n vaig de rumba, a la plaça del Carme; a la tarda, música al carrer des de les 17 h.",
       es: "**Domingo 6:** a las 12.30 h, vermut musical de Navidad con Me'n vaig de rumba, en la plaza del Carme; por la tarde, música en la calle desde las 17 h.",
       en: "**Sunday 6:** at 12:30, a Christmas vermouth concert by Me'n vaig de rumba on Plaça del Carme; street music from 17:00.",
     },
     {
-      ca: "**Dilluns 7:** de 10.30 a 14 h, gimcana «Un Nadal com cal!» a la plaça del Carme; a les 16.30 h, cercavila del gegantó Tió amb els Ministrers de la Bouera i, tot seguit, ball del gegantó a la plaça del Carme.",
-      es: "**Lunes 7:** de 10.30 a 14 h, gincana «Un Nadal com cal!» en la plaza del Carme; a las 16.30 h, pasacalles del gigantón Tió con los Ministrers de la Bouera y, a continuación, baile del gigantón en la plaza del Carme.",
-      en: "**Monday 7:** 10:30 to 14:00, the \"Un Nadal com cal!\" treasure hunt on Plaça del Carme; at 16:30, the parade of the Tió giant with the Ministrers de la Bouera, followed by the giant's dance on Plaça del Carme.",
+      ca: "**Dilluns 7:** de 10.30 a 14 h, gimcana «Un Nadal com cal!» a la plaça del Carme; a les 12.30 h, vermut musical gratuït amb Crazy Christmas Trio a la plaça del Conill i l'espectacle itinerant Pianopupp des de la plaça d'Esteve Ferrer; a les 16.30 h, cercavila del gegantó Tió amb els Ministrers de la Bouera, de Sant Esteve a la plaça del Carme, on balla (un paràgraf del mateix web diu «a les 16 h»).",
+      es: "**Lunes 7:** de 10.30 a 14 h, gincana «Un Nadal com cal!» en la plaza del Carme; a las 12.30 h, vermut musical gratuito con Crazy Christmas Trio en la plaza del Conill y el espectáculo itinerante Pianopupp desde la plaza de Esteve Ferrer; a las 16.30 h, pasacalles del gigantón Tió con los Ministrers de la Bouera, de Sant Esteve a la plaza del Carme, donde baila (un párrafo de la misma web dice «a las 16 h»).",
+      en: "**Monday 7:** 10:30 to 14:00, the \"Un Nadal com cal!\" treasure hunt on Plaça del Carme; at 12:30, a free vermouth concert by Crazy Christmas Trio on Plaça del Conill and the Pianopupp street show from Plaça d'Esteve Ferrer; at 16:30, the Tió giant parades with the Ministrers de la Bouera from Sant Esteve to Plaça del Carme, where it dances (one paragraph of the same website says 16:00).",
     },
   ],
   news: [
@@ -1023,7 +1322,7 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     url: "https://agenda.cultura.gencat.cat/ca/activitat.html/2026110300020",
     publisher: "Agenda Cultural de Catalunya (Generalitat de Catalunya)",
     // Re-read 28 Nov 2026: unchanged. "Cada dia": the organiser's calendar (SANTA_LLUCIA_DETAILS) gives 10:00-21:00 for weekdays, holidays and eves, every day marked.
-    readOn: "2026-11-28",
+    readOn: "2026-12-03",
     quote: "Inici: 27/11/2026 Fi: 23/12/2026 … Horari: de 10 a 21 h",
     replaces: "agenda:2026110300020",
     hours: { ca: "cada dia, de 10 a 21 h", es: "todos los días, de 10 a 21 h", en: "daily, 10:00 to 21:00" },
@@ -1113,7 +1412,7 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     url: "https://espinelves.cat/%f0%9f%8c%b2fira-de-lavet-2025-sollicituds-i-reglament-de-participacio/",
     publisher: "Ajuntament d'Espinelves",
     // Re-read 24 and 26 Nov 2026: the quoted text is unchanged.
-    readOn: "2026-11-26",
+    readOn: "2026-12-03",
     quote: "A aquesta notícia trobareu tota la informació relacionada amb la 45a Fira de l’Avet any 2026 – Del 28 de novembre al 8 de desembre de 2026.",
     replaces: "vm32:24032308",
     // 26 Nov 2026: the hours were only a programme line, so the first screen's key facts and the
@@ -1139,7 +1438,7 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     url: "https://www.visiteucaldes.cat/04-fires/fires/",
     publisher: "Ajuntament de Caldes de Montbui (Visiteu Caldes)",
     // Re-read 24 Nov 2026: the quoted text is unchanged.
-    readOn: "2026-11-25",
+    readOn: "2026-12-03",
     quote: "FIRES 2026 … MERCAT DE NADAL 4 de desembre de 18 a 20h. Obertura. Només Plaça Font del Lleó. 5, 6, 7 i 8 de desembre de 10 a 20h. Centre Històric.",
     replaces: "vm32:24032937",
     hours: {
@@ -1202,7 +1501,7 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     place: "Del carrer de Sant Esteve a la plaça del Carme",
     url: OLOT_FAIR_PAGE,
     publisher: "Descobreix Olot (DinàmiG i Ajuntament d'Olot)",
-    readOn: "2026-11-25",
+    readOn: "2026-12-03",
     quote: "Fira del Pessebre Olot 2026 Dates Del 5 al 7 de desembre Horaris Dissabte i diumenge de 10 a 20 h Dilluns de 10 a 19 h On De Sant Esteve a la plaça del Carme",
     replaces: "vm32:24032768",
     hours: {
@@ -1237,7 +1536,7 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     // "Quan? 05/12/2026 a 00:00 fins a 04/01/2027 a 00:00") only gave the range.
     url: `${VIC_FIRES}/fira-d-artesania-de-nadal-2026`,
     publisher: "Ajuntament de Vic (Vic Fires)",
-    readOn: "2026-11-25",
+    readOn: "2026-12-03",
     quote:
       "FIRA D'ARTESANIA DE NADAL 2026 del 5 de desembre al 4 de gener PLAÇA MAJOR de Vic Horaris: Dies 5, 6, 7, 8, 12, 13, 19, 20, 21, 22, 23 i 24 de desembre i 2, 3 i 4 de gener: de 10 a 21 h",
     hours: {

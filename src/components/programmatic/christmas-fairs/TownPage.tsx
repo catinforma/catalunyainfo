@@ -41,7 +41,7 @@ import { bodyFairs, factsContextFor, townFaqFor } from "@/lib/programmatic/chris
 import { fairsHubPath, townPath, type FairsLocale } from "@/lib/programmatic/christmas-fairs/paths";
 
 import { FactsTable, FairFaq } from "./facts-parts";
-import { FairAccess, FairCard, FairProgramme, GuidanceShort, PendingList, Sources, datedFairs } from "./parts";
+import { FairAccess, FairCard, FairDays, FairProgramme, GuidanceShort, PendingList, Sources, datedFairs } from "./parts";
 import { FairStatus } from "./FairStatus";
 
 export function townCrumbs(town: Town, locale: FairsLocale): Crumb[] {
@@ -143,6 +143,8 @@ export function TownPage({ town, locale }: { town: Town; locale: FairsLocale }) 
           {/* Key facts (lib/programmatic/christmas-fairs/facts.ts, 25 Nov 2026): only the rows the data has.
               28 Nov 2026: the fair people search by name first (page-facts.ts FEATURED_FAIRS: Santa Llúcia in Barcelona). */}
           <FactsTable fairs={bodyFairs(town)} ctx={factsContextFor(town)} locale={locale} />
+          {/* 3 Dec 2026 (lot 35A): day by day, from the organiser's programme (organisers.ts `details.days`). */}
+          <FairDays fairs={withDetails} locale={locale} />
           {/* 28 Nov 2026: the town's Christmas lights switch-on, from the council's page the lights family read (lights.ts). */}
           {lights ? <p className="mt-4">{renderInline(lights)}</p> : null}
 

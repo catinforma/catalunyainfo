@@ -127,6 +127,20 @@ export interface DetailLink {
 }
 
 /**
+ * One day of a fair as its official pages print it (3 Dec 2026, lot 35A): the
+ * day-by-day table near the top of a town page. Only the days and items the
+ * pages give; a day with nothing listed but the opening hours says so.
+ */
+export interface FairDay {
+  /** ISO date. */
+  date: string;
+  /** That day's opening hours, as the pages give them. */
+  hours: Localized;
+  /** The day's main items (time, act, place), short; plain text. */
+  what: Localized;
+}
+
+/**
  * The organiser's programme and practical information for one edition, as
  * its official pages print them (20 Nov 2026: Canyelles). Every line is one
  * fact from `links`, written per locale; inline Markdown links allowed. No
@@ -158,6 +172,18 @@ export interface FairDetails {
   times?: { opens: string; closes: string };
   /** The official pages these lines come from (programme, map, timetables). */
   links: readonly DetailLink[];
+  /**
+   * Day by day (3 Dec 2026, lot 35A): one row per day the pages give, in date
+   * order, inside [start, end]. Shown as a table right after the key facts.
+   */
+  days?: readonly FairDay[];
+  /** How many stalls, as the pages count them ("211 parades…"): a row of the key facts. */
+  stalls?: Localized;
+  /**
+   * True only when an official page says the fair is free to enter (the
+   * Agenda Cultural's "Activitat gratuïta"): the Event's `isAccessibleForFree`.
+   */
+  free?: boolean;
   /** Who organises it, as its own site names itself, when that is not the page the dates come from (`OrganiserFair.publisher`). */
   organizer?: { name: string; url: string };
 }
