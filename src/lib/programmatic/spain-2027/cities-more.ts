@@ -60,7 +60,7 @@ export const MORE_READ_ON = "2026-11-13";
  * Valenciana: the three provincial bulletins of 4, 10 and 20 Nov 2026, read
  * on 20 Nov).
  */
-export const LIST_READ_ON: Partial<Record<Region, string>> = { AR: "2026-11-27", CB: "2026-11-20", VC: "2026-11-20" };
+export const LIST_READ_ON: Partial<Record<Region, string>> = { AR: "2026-11-27", CB: "2026-11-20", NC: "2026-12-04", VC: "2026-11-20" };
 /**
  * A test fails from this day until the pending communities are read again.
  * Read again on 18 Nov 2026 and on 20 Nov 2026 (`PENDING_CHECKS`,
@@ -71,10 +71,12 @@ export const LIST_READ_ON: Partial<Record<Region, string>> = { AR: "2026-11-27",
  * out that day (BOA núm. 230; its towns are rows now), DOCM 228, BOCM 284
  * and BON 237 still none; read again on 1 Dec 2026 (BOCM 288, DOCM 230, BON
  * 241): still none; read again on 2 Dec 2026 (BOCM 289, DOCM 231, BON
- * 242): still none. Next by 7 Dec: the BON's precedent (2 Dec) has passed,
- * so it can come any day; the BOCM's and DOCM's precedent is 12 Dec.
+ * 242): still none; read again on 4 Dec 2026: Navarra's came out that day
+ * (BON núm. 243, Resolución 584/2026; Tudela and Burlada are rows now, Valle
+ * de Egüés is left out with the reason), BOCM 290 and DOCM 233 still none.
+ * Next by 9 Dec: the BOCM's and DOCM's precedent is 12 Dec.
  */
-export const WAITING_RECHECK_BY = "2026-12-07";
+export const WAITING_RECHECK_BY = "2026-12-09";
 export const MORE_MIN_POPULATION = 20_000;
 
 /** Smaller municipalities selected by a real Search Console query (rule 2): 1 Aug – 12 Nov 2026, impressions summed over pages. */
@@ -113,10 +115,22 @@ const BORM = list2027("MC");
 const BOR = list2027("RI");
 const BOC_CB = list2027("CB");
 const BOA = list2027("AR");
+const BON = list2027("NC");
 
 /* -------------------------------------------------------------------------- */
 /* The rows: one per town, the bulletin's line above it                       */
 /* -------------------------------------------------------------------------- */
+
+/**
+ * BON núm. 243, de 4.12.2026 (Resolución 584/2026), read on `LIST_READ_ON.NC`: one day per locality in the annex
+ * («LOCALIDAD / FESTIVIDAD 2027»), plus 3 December, common to all Navarra (Resolución 232/2026).
+ */
+const NAVARRA: CityRow[] = [
+  // BON: «TUDELA 26 de julio»
+  row("NC", "Navarra", { ine: "31232", slug: "tudela", name: "Tudela", ineName: "Tudela", population: 38903, ineTable: 2884, capital: false }, y27(BON, [d("2027-07-26", null), d("2027-12-03", "San Francisco Javier, Día de Navarra", { note: "común a toda Navarra" })])),
+  // BON: «BURLADA 24 de junio»
+  row("NC", "Navarra", { ine: "31060", slug: "burlada", name: "Burlada", ineName: "Burlada/Burlata", population: 21280, ineTable: 2884, capital: false }, y27(BON, [d("2027-06-24", null), d("2027-12-03", "San Francisco Javier, Día de Navarra", { note: "común a toda Navarra" })])),
+];
 
 /**
  * BOA núm. 230, de 27.11.2026, read on `LIST_READ_ON.AR`. Names in the days' order when the annex gives one per
@@ -602,6 +616,7 @@ export const MORE_CITY_ROWS: readonly CityRow[] = [
   ...EXTREMADURA,
   ...GALICIA,
   ...MURCIA,
+  ...NAVARRA,
   ...PAIS_VASCO,
   ...LA_RIOJA,
   ...VALENCIANA,
@@ -666,9 +681,7 @@ export const WAITING_TOWNS: readonly WaitingTown[] = [
   wait("MD", "Madrid", { ine: "28009", slug: "algete", name: "Algete", ineName: "Algete", population: 21144, ineTable: 2881 }),
   wait("MD", "Madrid", { ine: "28132", slug: "san-martin-de-la-vega", name: "San Martín de la Vega", ineName: "San Martín de la Vega", population: 21010, ineTable: 2881 }),
   wait("MD", "Madrid", { ine: "28073", slug: "humanes-de-madrid", name: "Humanes de Madrid", ineName: "Humanes de Madrid", population: 20500, ineTable: 2881 }),
-  wait("NC", "Navarra", { ine: "31232", slug: "tudela", name: "Tudela", ineName: "Tudela", population: 38903, ineTable: 2884 }),
-  wait("NC", "Navarra", { ine: "31086", slug: "valle-de-egues", name: "Valle de Egüés", ineName: "Valle de Egüés/Eguesibar", population: 22825, ineTable: 2884 }),
-  wait("NC", "Navarra", { ine: "31060", slug: "burlada", name: "Burlada", ineName: "Burlada/Burlata", population: 21280, ineTable: 2884 }),
+  missingTown("NC", "Navarra", { ine: "31086", slug: "valle-de-egues", name: "Valle de Egüés", ineName: "Valle de Egüés/Eguesibar", population: 22825, ineTable: 2884 }, "La lista de 2027 de Navarra (BON núm. 243, de 4.12.2026) da un día distinto a cada localidad del valle (Sarriguren, 11 de junio; Gorraiz, 30 de diciembre; Olloki, 10 de mayo; Badostáin, 30 de septiembre; Egüés, 11 de noviembre...) y ninguno para el municipio entero. Sin página hasta tener todas las localidades."),
   missingTown("AN", "Cádiz", { ine: "11006", slug: "arcos-de-la-frontera", name: "Arcos de la Frontera", ineName: "Arcos de la Frontera", population: 31267, ineTable: 2864 }, "La lista de 2027 de Andalucía (BOJA núm. 210, de 29.10.2026) no incluye Arcos de la Frontera: recoge las fiestas «que constan comunicadas hasta la fecha»."),
   missingTown("GA", "Pontevedra", { ine: "36008", slug: "cangas", name: "Cangas", ineName: "Cangas", population: 26711, ineTable: 2890 }, "El DOG núm. 204, de 26.10.2026, da a Cangas («Cangas de Morrazo») el 19 de marzo, viernes de los Dolores, que ya es festivo autonómico en Galicia, y el 30 de agosto; los datos abiertos de la Xunta solo recogen el 30 de agosto. Sin página hasta que se aclare el segundo día."),
 ];

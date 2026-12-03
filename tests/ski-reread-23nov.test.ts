@@ -83,7 +83,11 @@ test("ski: re-read due before the season starts (moved on 25 Nov, when Baqueira 
   // now says it does not expect to open over the Puríssima bridge); VERIFIED moved to 2 Dec. FGC's planned first day is
   // Fri 4 Dec: the next re-read is the day after it (5 Dec), to write the opening table and section in the present or
   // past tense (opened or not, read on PIRINEU365's Infoneu and the calendars), then to the end of the FGC offers (8 Dec).
-  const REREAD_BY = "2026-12-05";
+  // 4 Dec 2026 (worker 39B, 00:15 CET): re-read before the opening. FGC's note of 2 Dec (only Boí Taüll with runs,
+  // 3-5 km; the others open their facilities with activities) is on the page; VERIFIED moved to 4 Dec. The Infoneu was
+  // still empty, so the re-read with the first figures is due once the resorts have reported (5 Dec, a day later than
+  // the note's opening day); after it, move this to the end of the FGC offers (8 Dec).
+  const REREAD_BY = "2026-12-06";
   const today = new Date().toISOString().slice(0, 10);
   assert.ok(today < REREAD_BY || SKI.verifiedAt >= REREAD_BY, `ski: verified ${SKI.verifiedAt}, re-read due ${REREAD_BY}`);
 });

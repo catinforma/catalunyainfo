@@ -22,11 +22,7 @@ test("pending lists read through the issues of 2.12.2026, none with the 2027 lis
     assert.equal(SOURCES[r].local.status, "pending", r);
     assert.equal(SOURCES[r].local.checked, PENDING_CHECKS[r], r);
   }
-  if (PENDING_READ_ON === "2026-12-02") {
-    assert.equal(PENDING_CHECKS.MD.through, "BOCM núm. 289, de 2.12.2026");
-    assert.equal(PENDING_CHECKS.CM.through, "DOCM núm. 231, de 2.12.2026");
-    assert.equal(PENDING_CHECKS.NC.through, "BON núm. 242, de 2.12.2026");
-  }
+  // Read again on 4 Dec 2026 (DOCM 233, BOCM 290; Navarra's list out in BON 243): spain-2027-navarra-4dec.test.ts and the 20 Nov test.
   assert.ok(STATUS_RECHECK_BY > PENDING_READ_ON && WAITING_RECHECK_BY > PENDING_READ_ON);
   // The BON's precedent (2 Dec) has passed and the BOCM/DOCM's is 12 Dec: no more than five days between readings.
   const gap = (Date.parse(STATUS_RECHECK_BY) - Date.parse(PENDING_READ_ON)) / 86_400_000;

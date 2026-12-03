@@ -207,13 +207,13 @@ export const SOURCE_PROSE: Record<Region, Record<IntlLocale, SourceProse>> = {
   NC: {
     ca: {
       how: "A Navarra un dels 2 dies locals és comú a tota la comunitat; l'altre el proposa cada ajuntament i el publica una resolució de la Direcció General d'Economia Social i Treball, al",
-      note: "Els ajuntaments tenen fins al 15 de novembre de 2026 per proposar el seu dia (Resolución 232/2026).",
+      note: "La resolució dona cinc dies hàbils als ajuntaments per comunicar errors; el 2026 en va sortir després una de correcció (Resolución 765/2025, BON núm. 1, de 2.1.2026).",
       decreeNote: "La resolució afegeix el 3 de desembre, Sant Francesc Xavier, com a festa local a tota Navarra: per això no surt a la taula del BOE, que només recull les festes estatals i autonòmiques.",
       bulletinShort: "el BON",
     },
     en: {
       how: "In Navarre one of the 2 local days is shared by the whole region; councils put forward the other, and a resolution of the Directorate-General for Social Economy and Labour publishes it in the",
-      note: "Councils have until 15 November 2026 to put forward their day (Resolución 232/2026).",
+      note: "The resolution gives councils five working days to report errors; in 2026 a correcting resolution followed (Resolución 765/2025, BON núm. 1, de 2.1.2026).",
       decreeNote: "The resolution adds 3 December, St Francis Xavier, as a local holiday across Navarre: that is why it is not in the BOE table, which only lists national and regional holidays.",
       bulletinShort: "the BON",
     },
@@ -314,6 +314,7 @@ export const LOCAL_DAY_NOTE: Record<string, Record<IntlLocale, string>> = {
   "en todo el Territorio Histórico de Gipuzkoa": { ca: "a tot el territori històric de Guipúscoa", en: "across the historical territory of Gipuzkoa" },
   "día de fiesta del territorio histórico de Álava": { ca: "festa del territori històric d'Àlaba", en: "holiday of the historical territory of Álava" },
   "común a toda Navarra": { ca: "comuna a tota Navarra", en: "shared by the whole of Navarre" },
+  "el BON lo fija como «viernes anterior al tercer domingo de septiembre»": { ca: "el BON el fixa com a «viernes anterior al tercer domingo de septiembre» (el divendres abans del tercer diumenge de setembre)", en: "the BON sets it as «viernes anterior al tercer domingo de septiembre» (the Friday before the third Sunday of September)" },
   // The 20,000+ wave (cities-more.ts): Mieres, BOPA núm. 110.
   "en todo el Municipio": { ca: "a tot el municipi", en: "across the whole municipality" },
   "en todo el Municipio excepto en el Valle de Turón": { ca: "a tot el municipi excepte la vall de Turón", en: "across the whole municipality except the Turón valley" },

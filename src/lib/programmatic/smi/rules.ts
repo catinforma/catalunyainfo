@@ -39,8 +39,9 @@ export const TARGET_YEAR = 2027;
 /** From this day a test fails while OFFICIAL_2027 is null (in 2023–2026 the decree came out between 7 and 23 February: then move this date and say so on the page). */
 export const OFFICIAL_2027_DUE = "2027-01-15";
 
-/** The 2027 status (draft, hearing, Council of Ministers) must be re-read by this day; a test fails after it. */
-export const STATUS_RECHECK_BY = "2026-12-01";
+// 4 Dec 2026 (worker 39B): STATUS_RECHECK_BY ("2026-12-01") retired. It guarded the draft/hearing status while
+// OFFICIAL_2027 was null; the 2027 decree is in OFFICIAL_2027 (BOE, read 19 Nov 2026), so its test had returned early
+// since then and date_guards.py kept listing it as overdue.
 
 export interface SmiYear {
   year: number;

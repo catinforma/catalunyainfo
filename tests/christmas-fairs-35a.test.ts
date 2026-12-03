@@ -30,8 +30,13 @@ const fair = (id: string) => {
   return f!;
 };
 
-/** Re-read the four long-weekend fairs (4-8 Dec) on their organisers' pages on the Friday or Saturday morning. */
-const PONT_FAIRS_REREAD_BY = "2026-12-05";
+/**
+ * Re-read the four long-weekend fairs (4-8 Dec) on their organisers' pages on the Friday or Saturday morning.
+ * Done 4 Dec 2026, 00:08 CET (worker 39B): all four unchanged; Caldes' place corrected to the organiser's
+ * "Centre Històric". The bridge fairs end on 8 Dec (Vic carries on under VIC_REREAD_BY): from 10 Dec this
+ * guard fails so that it is deleted.
+ */
+const PONT_FAIRS_REREAD_BY = "2026-12-09";
 /** Santa Llúcia's activities (the Diada of 12 Dec) and Vic's second weekend (12-13 Dec): re-read before them. */
 const SANTA_LLUCIA_REREAD_BY = "2026-12-11";
 const VIC_REREAD_BY = "2026-12-11";
@@ -104,11 +109,19 @@ test("35A: Caldes, Vic and Olot carry the programme read on 3 Dec", () => {
 test("date guard: the long-weekend fairs (Espinelves, Caldes, Olot, Vic) re-read before 4-8 Dec", () => {
   assert.ok(
     today() <= PONT_FAIRS_REREAD_BY,
-    `re-read firadelavet.cat, the Caldes programme PDF, descobreixolot.cat/fira-del-pessebre-olot/ and vicfires.cat (fair + Mercat Medieval), bump details.readOn, then move PONT_FAIRS_REREAD_BY past 8 Dec or delete it once the fairs are over`,
+    `the long-weekend fairs (Espinelves, Caldes, Olot to 8 Dec) are over: delete this guard (Vic stays under VIC_REREAD_BY)`,
   );
 });
 
 test("date guard: Santa Llúcia's activities and Vic's 12-13 Dec days re-read before that weekend", () => {
   assert.ok(today() <= SANTA_LLUCIA_REREAD_BY, "re-read firadesantallucia.cat/activitats.php (Diada 12 Dec, tió days) and bump SANTA_LLUCIA_REREAD_BY to before 19 Dec");
   assert.ok(today() <= VIC_REREAD_BY, "re-read vicfires.cat/fira-d-artesania-de-nadal-2026 and bump VIC_REREAD_BY to before 19 Dec");
+});
+
+test("39B (4 Dec): Caldes is placed where its organiser puts it on the long weekend, not the calendar's opening-night square", () => {
+  const caldes = fair(IDS.caldes);
+  assert.equal(caldes.place, "Centre històric");
+  assert.equal(caldes.placeFromDataset, false);
+  assert.match(caldes.hours!.ca, /només a la plaça de la Font del Lleó/);
+  for (const id of Object.values(IDS)) if (id !== IDS.santaLlucia) assert.equal(fair(id).details!.readOn, "2026-12-04", id);
 });

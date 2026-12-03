@@ -25,8 +25,9 @@ import { isLowDemandPath } from "../src/lib/seo/low-demand.ts";
 
 // Cantabria (BOC núm. 224) and the Comunitat Valenciana (three provincial BOPs) left this list on 20 Nov 2026:
 // tests/spain-2027-laboral-20nov.test.ts. Aragón (BOA núm. 230) on 27 Nov 2026: tests/spain-2027-laboral-27nov.test.ts.
-const PENDING = ["CM", "MD", "NC"] as const;
-const BULLETIN = { CM: "DOCM", MD: "BOCM", NC: "BON" } as const;
+// Navarra (BON núm. 243) on 4 Dec 2026: tests/spain-2027-navarra-4dec.test.ts.
+const PENDING = ["CM", "MD"] as const;
+const BULLETIN = { CM: "DOCM", MD: "BOCM" } as const;
 /** A bulletin's printed date ("26.11.2026") as ISO. */
 const dottedIso = (dotted: string) => dotted.split(".").reverse().map((n) => n.padStart(2, "0")).join("-");
 
@@ -64,8 +65,9 @@ test("status lines name the last issue searched (es, ca, en)", () => {
 
 test("pending cities: read on the day their bulletin was searched, and the answer says up to which issue", () => {
   const pending = CITIES.filter((c) => c.status2027 === "pending");
-  // 49 on 18 Nov; 32 from 20 Nov 2026 (Cantabria's and the Valencian lists out, Parla and Fuenlabrada by their council's minutes).
-  assert.ok(pending.length >= 25, `${pending.length}`);
+  // 49 on 18 Nov; 32 from 20 Nov 2026 (Cantabria's and the Valencian lists out, Parla and Fuenlabrada by their council's minutes);
+  // 24 from 4 Dec 2026 (Navarra's list out: Pamplona published).
+  assert.ok(pending.length >= 20, `${pending.length}`);
   for (const c of pending) {
     const check = SOURCES[c.region].local.checked;
     assert.ok(check, c.slug);
@@ -103,9 +105,10 @@ test("layers: every 2027 day of the city in exactly one layer, each layer with i
   const alcobendas = cityLayerLines(cityBySlug("MD", "alcobendas")!).find((x) => x.id === "local")!;
   assert.equal(alcobendas.days, "pendientes de publicación en el BOCM");
   assert.equal(alcobendas.source, `consultado hasta el ${PENDING_CHECKS.MD.through}`);
-  // Navarra: the shared 3 December is known; the town's own day is pending.
+  // Navarra (4 Dec 2026): its list is out; Pamplona's own day and the shared 3 December, from the BON.
   const pamplona = cityLayerLines(cityBySlug("NC", "pamplona")!).find((x) => x.id === "local")!;
-  assert.match(pamplona.days, /^vie 3 dic \(San Francisco Javier.*\) y otra pendiente de publicación en el BON$/);
+  assert.equal(pamplona.source, "BON núm. 243, de 4.12.2026");
+  assert.match(pamplona.days, /29 nov/);
 });
 
 test("titles from CITY_TITLES_FROM: 'Festivos <Ciudad> 2027: calendario laboral…', unique, within the limit", () => {

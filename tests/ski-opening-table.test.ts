@@ -23,7 +23,7 @@ test("ski opening table: five columns, ten resorts, first table of the page, nev
     assert.equal(rows.length, 10, `${locale}: ten resorts`);
     for (const r of rows) {
       assert.equal(r.length, 5, `${locale}: ${r[0]} has five cells`);
-      assert.match(r[4] ?? "", /2\/12\/2026, 11:30/, `${locale}: ${r[0]} source carries the read time (re-read 2 Dec 2026, worker 27C)`);
+      assert.match(r[4] ?? "", /4\/12\/2026, 00:15/, `${locale}: ${r[0]} source carries the read time (re-read 4 Dec 2026, worker 39B)`);
     }
     for (const name of ["Masella", "Port del Comte", "Tavascan"]) {
       const r = rows.find((x) => x[0] === name)!;
@@ -54,4 +54,17 @@ test("ski opening table: re-read weekly in December (read date at most 7 days ol
     const age = (Date.parse(today) - Date.parse(SKI_OPENING_READ.date)) / 86_400_000;
     assert.ok(age <= 7, `ski opening table read ${SKI_OPENING_READ.date}, ${age} days ago: re-read each resort's calendar and bump SKI_OPENING_READ`);
   }
+});
+
+test("ski opening table, 4 Dec 2026: Boí Taüll is the only FGC resort with runs over the long weekend (FGC note of 2 Dec)", () => {
+  for (const locale of LOCALES) {
+    const rows = (SKI.editions[locale].blocks as B[]).filter((b) => b.type === "table")[0]?.rows ?? [];
+    const boi = rows.find((x) => x[0] === "Boí Taüll")!;
+    assert.match(boi[2] ?? "", /3-5 km/, `${locale}: Boí Taüll status`);
+    const molina = rows.find((x) => x[0] === "La Molina")!;
+    assert.doesNotMatch(molina[2] ?? "", /km/, `${locale}: no runs claimed for La Molina`);
+    const text = bodyToPlainText(SKI.editions[locale].blocks);
+    assert.match(text, /entre 3 i 5 km de pistes|entre 3 y 5 km|3 to 5 km/, `${locale}: the note's figure`);
+  }
+  assert.ok(JSON.stringify(SKI.sources).includes("obren-les-seves-portes-aquest-divendres-4-de-desembre"), "FGC's 2 Dec note in the sources");
 });

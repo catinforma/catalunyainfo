@@ -61,7 +61,8 @@ test("grid copy: working days only where every day off is official; the pending 
   assert.match(madrid.intro, /aprobó el Ayuntamiento y que aún tiene que publicar el BOCM/);
   const getafe = cityGridCopy(cityBySlug("MD", "getafe")!, "ca");
   assert.match(getafe.intro, /hi falten les 2 festes locals, que encara no s'han publicat\.$/);
-  assert.match(cityGridCopy(cityBySlug("NC", "pamplona")!, "en").intro, /its own local holiday is not published yet\.$/);
+  // Pamplona's own day came out on 4 Dec 2026 (BON núm. 243): every day off is official now.
+  assert.equal(cityGridCopy(cityBySlug("NC", "pamplona")!, "en").workingDays, true);
   for (const l of ["es", "ca", "en"] as const) {
     const g = communityGridCopy("MD", l);
     assert.equal(g.workingDays, false, l);

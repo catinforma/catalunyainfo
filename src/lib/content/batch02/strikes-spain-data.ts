@@ -370,15 +370,26 @@ import type { SpainNotHappening, SpainOpenStrike, SpainStrike } from "./strikes-
  * («CCOO mantiene la huelga en el transporte profesional el 23 y 24 de diciembre»): the draft stays a draft. Correos' press room: no
  * strike. Aragón's SALUD list: «Última actualización: 19/11/2026». BOE núm. 299 (2 Dec, 162 items): no strike item. No new strike for
  * 2-31 Dec 2026 that a traveller, patient or family would notice.
+ *
+ * 4 Dec 2026 (00:10-00:25 CET, Friday; worker 39B, ci-fonts; docs/SEO_EXPERIMENTS.md, "2026-12-04 — 39B re-reads"): every source re-read.
+ * NEW: air list, top entry, resolution nº 58 (signed 3 Dec): Select Service Partner, restaurants at Málaga airport, called by FeSMC-UGT
+ * Málaga, 4-8 Dec, 13:00-17:00, 30% minimum services airside: `huelga-restauracion-aeropuerto-malaga-2026-12-04`. Below it, unchanged:
+ * SAERCO nº 56, Outsmart nº 57, Serveo nº 55. Rail list: newest still «Resolución, de 12 de noviembre de 2026». Basque list: newest still the
+ * two care-home orders of 17 Nov. Osakidetza: UGT's 2 Dec joint statement still the newest on the strike; LAB's feed (newest 3 Dec 15:14,
+ * school canteens, metal sector, housing) nothing on Osakidetza; ELA answered 429: NOT READ; the entry's own re-read stays 8 Dec. CSIF Madrid:
+ * call page 97107 unchanged («30 de noviembre de 2026 y 1, 10, 11, 16 y 18 de diciembre de 2026»). BOCM núm. 290 (3 Dec, 83 items): no strike
+ * item. BOE of 3 Dec (120 items): no strike or minimum-services item. CESM (3 Dec: its strike committee on the "new political cycle"; no date
+ * or call), SEMAF (newest nº 2026-56): no new call. FSC-CCOO road: 3 Dec item calls the other unions to a meeting on 9 Dec («para sumar
+ * fuerzas»); the 23-24 Dec strike stays a draft (no hours, regions or minimum services). Correos' press room and huelgamedica.es: no strike item found.
  */
-export const STRIKES_SPAIN_AS_OF: string = "2026-12-02";
+export const STRIKES_SPAIN_AS_OF: string = "2026-12-04";
 
 /**
  * Printed as the page's "last verified" date and in every "checked on" line.
  * Typed as string (not the literal) so a test comparing it with the as-of
  * day never narrows it to `never` when the two differ.
  */
-export const STRIKES_SPAIN_VERIFIED: string = "2026-12-02";
+export const STRIKES_SPAIN_VERIFIED: string = "2026-12-04";
 
 const CDN = "https://cdn.transportes.gob.es/portal-web-transportes";
 const FICA = "https://ugt-fica.org/component/content/article";
@@ -544,6 +555,18 @@ export const SPAIN_URLS = {
    * vigor el día 25 de noviembre de 2026, a las 23:00 horas y estará vigente hasta el día 31 de enero de 2027». The cleaning of aircraft is excluded from the request.
    */
   serveoResolution: `${CDN}/aereo/huelga-servicios-minimos/2026/55_26-11-25----resolucion-huelga-serveo-facility-management---mad_vi.pdf`,
+  /*
+   * 4 Dec 2026 (worker 39B, read 00:20 CET): the Ministry's air list, newest entry: «Se publica la Resolución de Servicios Mínimos para la huelga
+   * convocada en SELECT SERVICE PARTNER, S.A.U., por el sindicato FeSMC-UGT Málaga, en los centros de trabajo del Aeropuerto de Málaga-Costa del Sol y
+   * se llevará a efecto los días 4, 5, 6, 7 y 8 de diciembre de 2026, en horario de 13:00 a 17:00 horas». The resolution (nº 58, signed 3 Dec 2026
+   * 09:00 by the Secretary of State): «La Federación de Servicios FeSMC-UGT Málaga ha notificado, mediante escrito de fecha 23 de noviembre de 2026, la
+   * convocatoria de una huelga que afectará al personal de la empresa SELECT SERVICE PARTNER, S.A.U. (en adelante, SSP), en el centro de trabajo del
+   * aeropuerto de Málaga-Costa del Sol»; «La huelga tendrá lugar los días 4, 5, 6, 7 y 8 de diciembre de 2026, desde las 13:00 horas hasta las 17:00
+   * horas (4 horas por jornada)»; «están convocados a la huelga un total de 265 trabajadores en los establecimientos de hostelería»; «se operen en el
+   * aeropuerto 415 vuelos»; RESUELVO: servicios mínimos «en los servicios de restauración en la zona restringida de seguridad» del aeropuerto, «30% del
+   * conjunto de la plantilla programada habitual correspondiente a los locales sitos en la Segunda Planta de la Plaza Comercial».
+   */
+  sspMalagaResolution: `${CDN}/aereo/huelga-servicios-minimos/2026/58_26-12-04--resolucion_select_service_partner_-_agp_%28restauracion%29_vi.pdf`,
   // Not happening.
   cesm: "https://www.cesm.org/2026/10/07/el-comite-de-huelga-aplaza-los-paros-indefinidos-tras-la-convocatoria-electoral-pero-mantiene-vivo-el-conflicto/",
   semafOuigo: STRIKE_URLS.semafOuigo,
@@ -1187,6 +1210,58 @@ const SPAIN_STRIKES_ALL: SpainStrike[] = [
     sources: [
       { name: "Orden INT/1239/2026, de 17 de noviembre: servicios esenciales en Correos durante las huelgas del 23 al 27 de noviembre en Madrid y del 23 al 25 en Cádiz, Córdoba, Huelva, Málaga y Sevilla (BOE núm. 288, 19 de noviembre de 2026)", url: U.correos2327, publisher: "Boletín Oficial del Estado (Ministerio del Interior)" },
       { name: "Acuerdo 418/2026, de 19 de noviembre: plazo de depósito del voto por correo ampliado hasta el 26 de noviembre de 2026, como máximo hasta las 14:00 horas", url: U.jec418, publisher: "Junta Electoral Central" },
+    ],
+  },
+  {
+    // 4 Dec 2026 (worker 39B): new on the Ministry's air list (resolution nº 58 of 3 Dec; quotes at SPAIN_URLS.sspMalagaResolution). Restaurants in
+    // the airside area of Málaga airport, 4-8 Dec, 13:00-17:00. Not in Catalonia: no Catalan entry.
+    id: "huelga-restauracion-aeropuerto-malaga-2026-12-04",
+    regions: ["AN"],
+    dates: ["2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"],
+    sector: "air",
+    status: "official",
+    title: {
+      ca: "vaga als bars i restaurants de l'aeroport de Màlaga (Select Service Partner, UGT)",
+      es: "huelga en los bares y restaurantes del aeropuerto de Málaga (Select Service Partner, UGT)",
+      en: "strike at the bars and restaurants of Málaga airport (Select Service Partner, UGT)",
+    },
+    label: { ca: "restauració de l'aeroport de Màlaga", es: "restauración del aeropuerto de Málaga", en: "Málaga airport catering" },
+    scope: {
+      ca: "El personal de Select Service Partner (SSP) als establiments d'hostaleria de l'aeroport de Màlaga-Costa del Sol: 265 treballadors convocats, segons l'empresa. La convoca el personal de restauració, no el de les companyies aèries ni el d'Aena.",
+      es: "El personal de Select Service Partner (SSP) en los establecimientos de hostelería del aeropuerto de Málaga-Costa del Sol: 265 trabajadores convocados, según la empresa. La convoca el personal de restauración, no el de las aerolíneas ni el de Aena.",
+      en: "Select Service Partner (SSP) staff at the bars and restaurants of Málaga-Costa del Sol airport: 265 workers called out, according to the company. It is called by catering staff, not by airline or Aena staff.",
+    },
+    hours: {
+      ca: "Cada dia, del divendres 4 al dimarts 8 de desembre, de 13.00 a 17.00 h (quatre hores per jornada).",
+      es: "Cada día, del viernes 4 al martes 8 de diciembre, de 13.00 a 17.00 h (cuatro horas por jornada).",
+      en: "Every day from Friday 4 to Tuesday 8 December, 13:00 to 17:00 (four hours a day).",
+    },
+    calledBy: {
+      ca: `La Federació de Serveis FeSMC-UGT Màlaga, amb un escrit del 23 de novembre, segons la ${link(U.sspMalagaResolution, "resolució del Ministeri de Transports")}.`,
+      es: `La Federación de Servicios FeSMC-UGT Málaga, mediante escrito del 23 de noviembre, según la ${link(U.sspMalagaResolution, "resolución del Ministerio de Transportes")}.`,
+      en: `FeSMC-UGT Málaga, the UGT services federation, in a notice of 23 November, according to the ${link(U.sspMalagaResolution, "Ministry of Transport's resolution")}.`,
+    },
+    basis: {
+      ca: `El Ministeri de Transports va fixar els serveis mínims el 3 de desembre (${link(U.sspMalagaResolution, "resolució núm. 58")}) i la publica a ${link(U.ministryAir, "la seva llista")}: «los días 4, 5, 6, 7 y 8 de diciembre de 2026, en horario de 13:00 a 17:00 horas».`,
+      es: `El Ministerio de Transportes fijó los servicios mínimos el 3 de diciembre (${link(U.sspMalagaResolution, "resolución n.º 58")}) y la publica en ${link(U.ministryAir, "su lista")}: «los días 4, 5, 6, 7 y 8 de diciembre de 2026, en horario de 13:00 a 17:00 horas».`,
+      en: `The Ministry of Transport set the minimum services on 3 December (${link(U.sspMalagaResolution, "resolution no. 58")}) and lists it on ${link(U.ministryAir, "its page")}: "los días 4, 5, 6, 7 y 8 de diciembre de 2026, en horario de 13:00 a 17:00 horas" (4 to 8 December 2026, 13:00 to 17:00).`,
+    },
+    minimumServices: {
+      status: "published",
+      short: {
+        ca: "30% de la plantilla habitual als locals de la zona restringida (2a planta)",
+        es: "30% de la plantilla habitual en los locales de la zona restringida (2.ª planta)",
+        en: "30% of usual staff at the airside outlets (second floor)",
+      },
+      text: {
+        ca: `Segons la ${link(U.sspMalagaResolution, "resolució del Ministeri de Transports")}, als serveis de restauració de la zona restringida de seguretat (després del control) ha de treballar el **30% de la plantilla programada habitual** dels locals de la segona planta de la Plaza Comercial. La resolució ho justifica perquè a la zona restringida no s'hi pot entrar amb líquids ni amb determinats aliments. Durant el conjunt de les franges de vaga hi ha previstos 415 vols a l'aeroport.`,
+        es: `Según la ${link(U.sspMalagaResolution, "resolución del Ministerio de Transportes")}, en los servicios de restauración de la zona restringida de seguridad (tras el control) debe trabajar el **30% de la plantilla programada habitual** de los locales de la segunda planta de la Plaza Comercial. La resolución lo justifica porque en la zona restringida no se puede entrar con líquidos ni con determinados alimentos. En el conjunto de las franjas de huelga hay previstos 415 vuelos en el aeropuerto.`,
+        en: `Under the ${link(U.sspMalagaResolution, "Ministry of Transport's resolution")}, the catering outlets in the airside security area (after the checkpoint) must keep **30% of their usual scheduled staff** at the outlets on the second floor of the Plaza Comercial. The resolution gives the reason: passengers cannot take liquids or some foods through security. 415 flights are scheduled at the airport across all the strike hours.`,
+      },
+    },
+    sources: [
+      { name: "Resolución por la que se determinan los servicios mínimos en la empresa Select Service Partner, S.A.U. durante la huelga convocada por UGT en el aeropuerto de Málaga-Costa del Sol (n.º 58, 3 de diciembre de 2026)", url: U.sspMalagaResolution, publisher: MINISTRY },
+      SRC.ministryAir,
     ],
   },
   {

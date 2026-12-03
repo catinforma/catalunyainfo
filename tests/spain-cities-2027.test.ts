@@ -189,11 +189,13 @@ test("rows: a sample transcribed by hand from each bulletin", () => {
   assert.deepEqual(days26("getafe"), ["2026-05-14", "2026-05-25"]);
   // Madrid and Toledo: the council's own act since 1 Dec 2026 (spain-2027-laboral-1dec.test.ts), no 2026 days.
   for (const slug of ["madrid", "toledo"]) assert.equal(CITIES.find((c) => c.slug === slug)!.status2027, "council", slug);
-  assert.deepEqual(days26("pamplona"), ["2026-11-30", "2026-12-03"]);
-  // Navarra's 3 December 2027 is already fixed for every municipality: Pamplona's page counts it.
+  // BON núm. 243, de 4.12.2026 (Navarra's list, out that day): «PAMPLONA 29 de noviembre»; 3 December is common to all
+  // Navarra (Resolución 232/2026). The row now carries both days, so the common-day fallback is empty.
+  assert.deepEqual(days("pamplona"), [["2027-11-29", null], ["2027-12-03", "San Francisco Javier, Día de Navarra"]]);
   const pamplona = CITIES.find((c) => c.slug === "pamplona")!;
-  assert.deepEqual(commonLocalDays(pamplona).map((d) => d.date), ["2027-12-03"]);
-  assert.equal(holidayCount(pamplona), 13);
+  assert.equal(cityReadOn(pamplona), "2026-12-04");
+  assert.deepEqual(commonLocalDays(pamplona), []);
+  assert.equal(holidayCount(pamplona), 14);
   // Burgos: the 2027 provincial list leaves the capital out.
   for (const slug of ["burgos"]) {
     const c = CITIES.find((x) => x.slug === slug)!;

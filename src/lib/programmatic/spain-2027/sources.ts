@@ -19,10 +19,15 @@ import { NEXT_YEAR, SNAPSHOT, regionalDays } from "@/lib/programmatic/holidays/d
 
 export const SOURCES_READ_ON = "2026-11-06";
 /** A test fails after this date until every `local` status is read again. */
-export const STATUS_RECHECK_BY = "2026-12-07";
+export const STATUS_RECHECK_BY = "2026-12-09";
 
 /**
- * The lists still pending, read again on 2 Dec 2026 (that day's issues:
+ * The lists still pending, read again on 4 Dec 2026 (worker 39B, 00:20-00:40
+ * CET): BOCM 290 (3 Dec, 83 items, summary XML; 291 of 4 Dec not online yet,
+ * 404) and DOCM 232-233 (3 and 4 Dec, `cambiarBoletin.do?fecha=<yyyymmdd>`),
+ * none with the 2027 list. Navarra's came out in BON núm. 243, de 4.12.2026
+ * (Resolución 584/2026, read that day: `NAVARRA.local.y2027`), so it is no
+ * longer pending. Before that, read again on 2 Dec 2026 (that day's issues:
  * BOCM 289 by the summary XML, DOCM 231 by `cambiarBoletin.do`, BON 242 by
  * `/boletin/-/sumario/2026/242`, no BON 243 yet; none with the 2027 list.
  * Also that day: the Junta de Castilla y León's page still links the same
@@ -59,12 +64,18 @@ export const STATUS_RECHECK_BY = "2026-12-07";
  * that day) but in the three provincial bulletins, 4, 10 and 20 Nov 2026
  * (`VALENCIANA.local.parts`).
  */
-export const PENDING_READ_ON = "2026-12-02";
+export const PENDING_READ_ON = "2026-12-04";
+
+/**
+ * Navarra's 2027 list (BON núm. 243, de 4.12.2026) gives councils «un plazo improrrogable de cinco días hábiles» to
+ * report errors; in 2026 a correcting resolution followed (Resolución 765/2025, BON núm. 1, de 2.1.2026). A test fails
+ * from this day until the BON is searched for a correction of Resolución 584/2026 and the Navarra rows re-checked.
+ */
+export const NAVARRA_CORRECTION_RECHECK_BY = "2026-12-15";
 
 export const PENDING_CHECKS = {
-  CM: { through: "DOCM núm. 231, de 2.12.2026", date: PENDING_READ_ON },
-  MD: { through: "BOCM núm. 289, de 2.12.2026", date: PENDING_READ_ON },
-  NC: { through: "BON núm. 242, de 2.12.2026", date: PENDING_READ_ON },
+  CM: { through: "DOCM núm. 233, de 4.12.2026", date: PENDING_READ_ON },
+  MD: { through: "BOCM núm. 290, de 3.12.2026", date: PENDING_READ_ON },
 } as const satisfies Record<string, PendingCheck>;
 
 /** The last issue of a bulletin read without the 2027 list, and the day it was read. */
@@ -944,18 +955,26 @@ const NAVARRA: CommunitySources = {
     bulletinShort: "el BON",
     bulletinUrl: "https://bon.navarra.es/",
     how: "En Navarra uno de los 2 días locales es común a toda la comunidad; el otro lo propone cada ayuntamiento y lo publica una resolución de la Dirección General de Economía Social y Trabajo, en el",
-    status: "pending",
-    checked: PENDING_CHECKS.NC,
-    y2027: null,
-    y2026: {
+    status: "published",
+    // Read on 4 Dec 2026, the day it came out (BON núm. 243, summary `/boletin/-/sumario/2026/243`, item 20, 200):
+    // «1.º Determinar como fiestas locales para el año 2027, con carácter retribuido y no recuperable, en el ámbito de
+    // la Comunidad Foral de Navarra las que se recogen en el anexo adjunto a la presente resolución.» «Una vez fijada la
+    // festividad del 3 de diciembre, San Francisco Javier, Día de Navarra, como común a todo el territorio de la
+    // Comunidad, mediante la Resolución 232/2026 [...] procede determinar las referidas a cada localidad». «En caso de no
+    // haber mediado comunicación en tiempo y forma [...] se ha mantenido la fecha señalada en el anexo de la Resolución
+    // 682/2025». «2.º Establecer un plazo improrrogable de cinco días hábiles [...] a los efectos de que los ayuntamientos
+    // que detecten errores [...] comuniquen» (in 2026 a correction followed: Resolución 765/2025, BON núm. 1 of 2.1.2026).
+    // Signed in Pamplona on 19.11.2026; the annex lists «LOCALIDAD / FESTIVIDAD 2027», one day per locality.
+    y2027: {
       title:
-        "Resolución 682/2025, de 17 de noviembre, del director general de Economía Social y Trabajo por la que se determinan las fiestas locales para el año 2026, con carácter retribuido y no recuperable, en el ámbito de la Comunidad Foral de Navarra",
-      ref: "BON núm. 241, de 2.12.2025",
-      date: "2025-12-02",
-      url: "https://bon.navarra.es/es/anuncio/-/texto/2025/241/12",
+        "Resolución 584/2026, de 19 de noviembre, del director general de Economía Social y Trabajo, por la que se determinan las fiestas locales para el año 2027, con carácter retribuido y no recuperable, en el ámbito de la Comunidad Foral de Navarra",
+      ref: "BON núm. 243, de 4.12.2026",
+      date: "2026-12-04",
+      url: "https://bon.navarra.es/es/anuncio/-/texto/2026/243/20",
     },
+    y2026: null,
     dataset: null,
-    note: "Los ayuntamientos tienen hasta el 15 de noviembre de 2026 para proponer su día (Resolución 232/2026).",
+    note: "La resolución da cinco días hábiles a los ayuntamientos para comunicar errores; en 2026 hubo después una resolución de corrección (Resolución 765/2025, BON núm. 1, de 2.1.2026).",
     days: [{ date: "2027-12-03", name: "San Francisco Javier, Día de Navarra" }],
     daysScope: "common",
   },

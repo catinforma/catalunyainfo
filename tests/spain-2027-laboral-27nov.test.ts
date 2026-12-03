@@ -75,8 +75,9 @@ test("still waiting on 27 Nov 2026: the DOCM, BOCM and BON read again, Burgos an
   // Read again on 1 Dec 2026 (spain-2027-laboral-1dec.test.ts): the date only moves forward.
   assert.ok(PENDING_READ_ON >= "2026-11-27");
   assert.equal(CITIES_STATUS_READ_ON, PENDING_READ_ON);
-  assert.deepEqual(Object.keys(PENDING_CHECKS).sort(), ["CM", "MD", "NC"]);
-  for (const r of ["CM", "MD", "NC"] as const) assert.equal(SOURCES[r].local.status, "pending", r);
+  // Navarra's came out on 4 Dec 2026 (BON núm. 243): spain-2027-navarra-4dec.test.ts.
+  assert.deepEqual(Object.keys(PENDING_CHECKS).sort(), ["CM", "MD"]);
+  for (const r of ["CM", "MD"] as const) assert.equal(SOURCES[r].local.status, "pending", r);
   // Valladolid came out in the complementary list of 16 Oct 2026 (BOPVA-A-2026-03085, read 1 Dec 2026): spain-cities-2027.test.ts.
   for (const slug of ["burgos"]) {
     const c = cityBySlug("CL", slug)!;
