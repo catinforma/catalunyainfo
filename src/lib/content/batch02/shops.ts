@@ -27,6 +27,7 @@ import { phased } from "./election-after";
 import { CHRISTMAS_SHOPS_CHECKED, compactDays, windowDaysFromDiff, type ChristmasSourceKey } from "./shops-christmas";
 import { BADALONA_2027 } from "./shops-council-calendars";
 import { notIn } from "./shops-sundays";
+import { spainSundaysTable } from "./shops-spain-december";
 import { SELECTOR_TITLE, TOWNS_NOV_DEC, closedOn, extraOn } from "./shops-towns-nov-dec";
 
 /**
@@ -1232,6 +1233,8 @@ function body(locale: Locale) {
     ...h2(t.sundaysTitle),
     { type: "shopsSundays", scope: "catalonia" } as Block,
     { type: "shopsSundays", scope: "spainRest" } as Block,
+    // 3 Dec 2026 (lot 34B): the same answer for every other region as a table (shops-spain-december.ts spainSundaysTable).
+    ...spainSundaysTable(locale),
     ...sundaysYearBlocks(locale),
     ...h2(t.todayTitle),
     { type: "shopsToday" } as Block,

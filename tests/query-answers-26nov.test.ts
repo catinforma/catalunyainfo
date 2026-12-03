@@ -72,7 +72,8 @@ test("shops: '¿Cuándo abren las tiendas los domingos?' lists every 2026 and 20
     const at = blocks.findIndex((b) => b.type === "heading" && (b as B).text === title);
     // 27 Nov 2026 (ci-numero1): moved up from after the 947-town selector to right after the Christmas Sundays answer.
     const sundays = blocks.map((b) => b.type).lastIndexOf("shopsSundays");
-    assert.ok(sundays > 0 && at === sundays + 1, `${locale}: right after the Christmas Sundays answer`);
+    // 3 Dec 2026 (lot 34B): the rest-of-Spain table and its exempt-shops paragraph close the Christmas Sundays answer.
+    assert.ok(sundays > 0 && at === sundays + 3, `${locale}: right after the Christmas Sundays answer`);
     assert.ok(at < blocks.findIndex((b) => b.type === "shopsChristmas"), `${locale}: before the town selector`);
     const section = after(blocks, title);
     assert.match(section[0]!.text!, /\*\*(deu|diez|ten) /, `${locale}: the ten-days rule`);

@@ -565,7 +565,8 @@ test("shops: the November-December towns table is the DOGC resolution's, town by
     const text = bodyToPlainText(SHOPS.editions[locale].blocks);
     assert.match(text, /300 m²/, `${locale}: art. 37.1.j/k exemptions`);
     assert.match(text, /3\/2023/, `${locale}: Llei 3/2023`);
-    const towns = SHOPS.editions[locale].blocks.filter((b) => b.type === "table")[1] as { rows: string[][] };
+    // 3 Dec 2026 (lot 34B): the rest-of-Spain table (spainSundaysTable) sits in the Sundays section, above these; skip it.
+    const towns = SHOPS.editions[locale].blocks.filter((b) => b.type === "table" && !/resto de España|resta d'Espanya|rest of Spain/.test((b as { caption?: string }).caption ?? ""))[1] as { rows: string[][] };
     assert.equal(towns.rows.length, TOWNS_NOV_DEC.length, `${locale}: towns table`);
     assert.ok(SHOPS.editions[locale].seoDescription.length <= 155, `${locale}: description budget`);
     assert.ok(SHOPS.editions[locale].seoTitle.length <= 60, `${locale}: title budget`);
@@ -607,7 +608,8 @@ test("shops: the date table answers 29N, Christmas and Reis from the DOGC and th
   const towns = new Set(TOWNS_NOV_DEC.map((t) => t.town));
   for (const locale of ["ca", "es", "en"] as const) {
     const blocks = preVote(SHOPS.editions[locale].blocks);
-    const dates = blocks.filter((b) => b.type === "table")[0] as { headers: string[]; rows: string[][]; caption: string };
+    // 3 Dec 2026 (lot 34B): the rest-of-Spain table (spainSundaysTable) sits in the Sundays section, above these; skip it.
+    const dates = blocks.filter((b) => b.type === "table" && !/resto de España|resta d'Espanya|rest of Spain/.test((b as { caption?: string }).caption ?? ""))[0] as { headers: string[]; rows: string[][]; caption: string };
     assert.equal(dates.headers.length, 4, `${locale}: date, Catalonia, Barcelona, basis`);
     const row = (re: RegExp) => {
       const found = dates.rows.find((r) => re.test(r[0]!));

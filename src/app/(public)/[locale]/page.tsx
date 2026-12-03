@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 
 import { EntryCard } from "@/components/EntryCard";
 import { AdSlot } from "@/components/AdSlot";
-import { HomeCalculators, HomeToday, HomeTopTools } from "@/components/HomeTools";
+import { HomeCalculators, HomeSearches, HomeToday, HomeTopTools } from "@/components/HomeTools";
 import { SearchBox } from "@/components/SearchBox";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -119,6 +119,8 @@ export default async function HomePage({
               <HomeTopTools locale={locale} />
               {/* 1 Dec 2026 (PLA-10K 9.3): today and tomorrow in one click, in the hero, above the search (lib/content/home-today.ts). */}
               <HomeToday locale={locale} />
+              {/* 3 Dec 2026 (lot 34B): the most-searched answers at Google positions 4-10, one text line, far from the ad under the hero (lib/content/home-searches.ts). */}
+              <HomeSearches locale={locale} />
               <p className="ci-measure mt-5 text-lg text-[var(--color-ink-soft)]">
                 {t.home.intro}
               </p>

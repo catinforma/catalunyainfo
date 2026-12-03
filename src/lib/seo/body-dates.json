@@ -23,8 +23,8 @@
    "files": 3
   },
   "block:shopsChristmas": {
-   "date": "2026-12-02T23:46:34.528Z",
-   "fingerprint": "v1:16f696e8e6356b187012dc50ec210aaa",
+   "date": "2026-12-03T08:44:17.789Z",
+   "fingerprint": "v1:6bf38f56bfee26b4c8c2c7044907343a",
    "files": 25
   },
   "block:touristTax": {
@@ -88,8 +88,8 @@
    "files": 9
   },
   "fuel": {
-   "date": "2026-12-02T09:26:51.802Z",
-   "fingerprint": "v1:895b85b7051b16904936c73c385b920c",
+   "date": "2026-12-02T23:40:25.000Z",
+   "fingerprint": "v1:264e60eb8a931abcaa631e4a519a6d68",
    "files": 32
   },
   "fuel-spain": {
@@ -113,8 +113,8 @@
    "files": 13
   },
   "holidays": {
-   "date": "2026-12-02T23:46:34.528Z",
-   "fingerprint": "v1:0edec39acf09c304fb7fb1fb407e3d18",
+   "date": "2026-12-02T23:47:10.000Z",
+   "fingerprint": "v1:757c392ba74c7451ba7c7076b108bc57",
    "files": 59
   },
   "holidays-report": {
@@ -338,8 +338,8 @@
    "files": 10
   },
   "zbe": {
-   "date": "2026-12-02T09:26:51.802Z",
-   "fingerprint": "v1:89fb27263b4a4e6db91e3cbbbd5e83c2",
+   "date": "2026-12-02T23:40:25.000Z",
+   "fingerprint": "v1:932956b44f81c8a133525f2acc2c4c33",
    "files": 18
   },
   "zona-azul": {
