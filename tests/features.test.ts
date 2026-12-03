@@ -107,7 +107,8 @@ test("internal links resolve to a path we publish, in the same language", () => 
     for (const locale of LOCALES) {
       const text = JSON.stringify(feature.editions[locale].blocks);
       for (const match of text.matchAll(link)) {
-        const href = match[1] ?? "";
+        // 3 Dec 2026: a link may land on a section ("#barcelona-a-l-octubre"); the path is what must exist.
+        const href = (match[1] ?? "").split("#")[0]!;
         assert.ok(
           PUBLISHED_HREFS.has(href),
           `${feature.key}/${locale} links to ${href}, which nothing publishes`,

@@ -3,6 +3,7 @@ import { link } from "@/lib/content/features/shared";
 import { TRAINS } from "@/lib/content/features/trains";
 import type { Locale } from "@/lib/i18n/config";
 
+import { weatherMonthLink } from "./climate-anchors";
 import { dateYear, dayDate } from "./festive";
 import {
   b2Related,
@@ -464,7 +465,7 @@ export function buildCalcotsBody(locale: Locale, programme: ProgrammeNotice | nu
         "**Un avís de l'organització (2026):** per no menjar calçots a la via pública, totes les degustacions es feien a l'espai habilitat.",
       ),
       ...paras(
-        `Segons el [balanç de l'organització](${URLS.festa2026Summary}), el 2026 hi van anar uns 35.000 visitants i es van servir 3.600 degustacions. És una festa al carrer en ple gener: abans de sortir, mira ${b2link("climate", "ca", "quin temps sol fer al gener")}.`,
+        `Segons el [balanç de l'organització](${URLS.festa2026Summary}), el 2026 hi van anar uns 35.000 visitants i es van servir 3.600 degustacions. És una festa al carrer en ple gener: abans de sortir, mira ${weatherMonthLink("ca", 0, "quin temps sol fer al gener")}.`,
       ),
       ...h2(
         `Calçofest 2026: el dissabte 21 de novembre a Valls`,
@@ -644,7 +645,7 @@ export function buildCalcotsBody(locale: Locale, programme: ProgrammeNotice | nu
         "**Un aviso de la organización (2026):** para no comer calçots en la vía pública, todas las degustaciones se hacían en el espacio habilitado.",
       ),
       ...paras(
-        `Según el [balance de la organización](${URLS.festa2026Summary}), en 2026 fueron unos 35.000 visitantes y se sirvieron 3.600 degustaciones. Es una fiesta en la calle en pleno enero: antes de salir, mira ${b2link("climate", "es", "qué tiempo suele hacer en enero")}.`,
+        `Según el [balance de la organización](${URLS.festa2026Summary}), en 2026 fueron unos 35.000 visitantes y se sirvieron 3.600 degustaciones. Es una fiesta en la calle en pleno enero: antes de salir, mira ${weatherMonthLink("es", 0, "qué tiempo suele hacer en enero")}.`,
       ),
       ...h2(
         "Calçofest 2026: el sábado 21 de noviembre en Valls",
@@ -823,7 +824,7 @@ export function buildCalcotsBody(locale: Locale, programme: ProgrammeNotice | nu
       "**A request from the organisers (2026):** so that nobody eats calçots in the street, all tastings took place in the tasting area.",
     ),
     ...paras(
-      `According to the [organisers' round-up](${URLS.festa2026Summary}), about 35,000 people came in 2026 and 3,600 tastings were served. It is a street festival in the middle of January: before you set off, check ${b2link("climate", "en", "what the weather is usually like in January")}.`,
+      `According to the [organisers' round-up](${URLS.festa2026Summary}), about 35,000 people came in 2026 and 3,600 tastings were served. It is a street festival in the middle of January: before you set off, check ${weatherMonthLink("en", 0, "what the weather is usually like in January")}.`,
     ),
     ...h2(
       "Calçofest 2026: Saturday 21 November in Valls",

@@ -104,7 +104,8 @@ test("internal links stay in their language, end in a slash and point at a publi
     assert.ok(!/aerobusbcn/i.test(json));
     let internal = 0;
     for (const match of json.matchAll(/\]\((\/[^)]*)\)/g)) {
-      const href = match[1] ?? "";
+      // 3 Dec 2026: a link may land on a section of the page ("#barcelona-al-gener"); the path is what must exist.
+      const href = (match[1] ?? "").split("#")[0]!;
       internal += 1;
       assert.ok(href.startsWith(`/${locale}/`), `${locale} links to ${href}`);
       assert.ok(href.endsWith("/"), href);

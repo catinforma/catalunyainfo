@@ -48,15 +48,21 @@ test("climate months: no undefined, anchors for all twelve months, a daylight, p
     // The jump line under the lead links every anchor.
     const jump = (blocks.find((b) => b.type === "paragraph" && /\(#/.test(b.text ?? "")) as { text?: string } | undefined)?.text ?? "";
     for (const id of ids) assert.ok(jump.includes(`(#${id})`), `${locale}: jump line links #${id}`);
-    // Under each month H3: weather paragraph, daylight+pack paragraph, events paragraph.
+    // 3 Dec 2026 (lot 35B): under each month H3, the answer, what to wear and what's on stay in view;
+    // the reference figures and daylight sit in one fold before the next month.
     h3.forEach((heading, i) => {
       const at = blocks.indexOf(heading);
-      const [weather, extras, events] = [blocks[at + 1], blocks[at + 2], blocks[at + 3]] as { type: string; text?: string }[];
+      const [weather, pack, events] = [blocks[at + 1], blocks[at + 2], blocks[at + 3]] as { type: string; text?: string }[];
       assert.equal(weather?.type, "paragraph");
-      const { sunrise, sunset } = sunMonth(i);
-      assert.ok(extras?.text?.includes(sunrise) && extras.text.includes(sunset) && extras.text.includes(daylightText(i)), `${locale} month ${i + 1}: IGN times`);
-      assert.match(extras?.text ?? "", /\*\*[^*]+:\*\*.*\*\*[^*]+:\*\*/, `${locale} month ${i + 1}: daylight and pack labels`);
+      assert.match(pack?.text ?? "", /^\*\*[^*]+:\*\* /, `${locale} month ${i + 1}: what-to-wear label`);
+      assert.match(events?.text ?? "", /^\*\*[^*]+:\*\* /, `${locale} month ${i + 1}: what's-on label`);
       assert.ok((events?.text ?? "").includes("](/"), `${locale} month ${i + 1}: events line links a guide`);
+      const next = i < 11 ? blocks.indexOf(h3[i + 1]!) : blocks.length;
+      const start = blocks.findIndex((b, k) => k > at && k < next && b.type === "foldStart");
+      assert.ok(start > at + 3, `${locale} month ${i + 1}: one fold after the answer`);
+      const folded = JSON.stringify(blocks.slice(start, blocks.findIndex((b, k) => k > start && b.type === "foldEnd")));
+      const { sunrise, sunset } = sunMonth(i);
+      assert.ok(folded.includes(sunrise) && folded.includes(sunset) && folded.includes(daylightText(i)), `${locale} month ${i + 1}: IGN times in the fold`);
     });
   }
 });
@@ -88,17 +94,17 @@ test("climate months: holidays and dated events are read from the shared calenda
   assert.match(en, /Gran Festa de la Calçotada in Valls is on 31 January 2027/);
 });
 
-test("climate months: no sea temperature is printed (no official monthly series), extra FAQs answer May, July, September and daylight", () => {
+test("climate months: no sea temperature is printed (no official monthly series), the FAQ ends with daylight", () => {
   for (const locale of LOCALES) {
     const blocks = blocksOf(locale);
     const airport = blocks.find((b) => b.type === "table")!;
     assert.ok(!airport.headers?.some((h) => /mar|sea|agua|aigua/i.test(h)), `${locale}: no sea column`);
     const faq = blocks.find((b) => b.type === "faq")!;
-    assert.equal(faq.items?.length, 26, `${locale}: 15 FAQs, 7 in the searchers' words (27 Nov) and 4 (25 Nov)`);
-    const last4 = faq.items!.slice(-4);
-    assert.match(last4[0]!.answer, /(\d+ (hours|horas|hores) de sol|hours of sunshine|horas de sol|hores de sol)/);
-    assert.match(last4[3]!.answer, /9 h 12 min/);
-    assert.match(last4[3]!.answer, /15 h 09 min/);
+    // 3 Dec 2026 (lot 35B): the twelve month questions that repeated the month sections are gone: 15 left.
+    assert.equal(faq.items?.length, 15, `${locale}: 10 general, 4 in the searchers' words, daylight`);
+    const last = faq.items!.at(-1)!;
+    assert.match(last.answer, /9 h 12 min/);
+    assert.match(last.answer, /15 h 09 min/);
   }
 });
 

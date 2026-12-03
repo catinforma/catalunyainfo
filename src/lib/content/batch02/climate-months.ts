@@ -353,13 +353,27 @@ export function eventsText(locale: Locale, i: number): string {
   return [holidays, ...(tail[i] ?? [])].filter(Boolean).join(" ");
 }
 
-/** The two short paragraphs added under a month's weather text. */
-export function monthExtras(locale: Locale, i: number, f: Figures): string[] {
+/**
+ * The lines under a month's answer (3 Dec 2026, lot 35B: the month sections
+ * were split so the answer, what to wear and what's on stay visible and the
+ * reference figures fold): what to wear, then daylight (folded with the rest).
+ */
+export function packLine(locale: Locale, i: number, f: Figures): string {
+  return `**${pack[locale]}:** ${packText(locale, i, f)}`;
+}
+
+export function daylightLine(locale: Locale, i: number): string {
   const { sunrise, sunset } = sunMonth(i);
-  const dayLine = {
-    ca: `**${daylightLabel[locale]}:** el dia 15 el sol surt a les ${sunrise} i es pon a les ${sunset} (${daylightText(i)} de llum, hora oficial, IGN, 2027). **${pack[locale]}:** ${packText(locale, i, f)}`,
-    es: `**${daylightLabel[locale]}:** el día 15 el sol sale a las ${sunrise} y se pone a las ${sunset} (${daylightText(i)} de luz, hora oficial, IGN, 2027). **${pack[locale]}:** ${packText(locale, i, f)}`,
-    en: `**${daylightLabel[locale]}:** on the 15th the sun rises at ${sunrise} and sets at ${sunset} (${daylightText(i)} of daylight, official time, IGN, 2027). **${pack[locale]}:** ${packText(locale, i, f)}`,
+  return {
+    ca: `**${daylightLabel[locale]}:** el dia 15 el sol surt a les ${sunrise} i es pon a les ${sunset} (${daylightText(i)} de llum, hora oficial, IGN, 2027).`,
+    es: `**${daylightLabel[locale]}:** el día 15 el sol sale a las ${sunrise} y se pone a las ${sunset} (${daylightText(i)} de luz, hora oficial, IGN, 2027).`,
+    en: `**${daylightLabel[locale]}:** on the 15th the sun rises at ${sunrise} and sets at ${sunset} (${daylightText(i)} of daylight, official time, IGN, 2027).`,
   }[locale];
-  return [dayLine, eventsText(locale, i)];
+}
+
+const whatsOn: Record<Locale, string> = { ca: "Què passa", es: "Qué pasa", en: "What's on" };
+
+/** "**What's on:** …": the month's dated events and our guides, under its answer. */
+export function eventsLine(locale: Locale, i: number): string {
+  return `**${whatsOn[locale]}:** ${eventsText(locale, i)}`;
 }

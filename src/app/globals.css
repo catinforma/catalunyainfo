@@ -1203,7 +1203,7 @@
      the renderer keep the structure intact once `display` is overridden.
      ---------------------------------------------------------------------- */
   @media (max-width: 40rem) {
-    .ci-table-wrap {
+    .ci-table-wrap:not(.ci-table-wrap--grid) {
       overflow-x: visible;
       background: var(--color-surface);
     }
@@ -1280,6 +1280,69 @@
     .ci-table--taplinks tbody td a {
       display: inline-block;
       padding-block: 0.65rem;
+    }
+    /* A compact numeric table (`compact` on the table block, 3 Dec 2026: the
+       weather guide's 12 months) stays a grid: 13 short rows read better
+       than 13 stacked cards. It scrolls sideways inside its box (the scroll
+       shade above shows there is more) with the month column pinned. */
+    .ci-table.ci-table--grid {
+      display: table;
+      width: 100%;
+    }
+    .ci-table.ci-table--grid caption {
+      display: table-caption;
+    }
+    .ci-table.ci-table--grid thead {
+      display: table-header-group;
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+    }
+    .ci-table.ci-table--grid tbody {
+      display: table-row-group;
+    }
+    .ci-table.ci-table--grid tr,
+    .ci-table.ci-table--grid tbody tr {
+      display: table-row;
+      padding: 0;
+      border-bottom: 0;
+    }
+    .ci-table.ci-table--grid th,
+    .ci-table.ci-table--grid td,
+    .ci-table.ci-table--grid tbody td,
+    .ci-table.ci-table--grid tbody th[scope="row"] {
+      display: table-cell;
+      width: auto;
+      padding: 0.45rem 0.6rem;
+      border-bottom: 1px solid var(--color-rule);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 400;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .ci-table.ci-table--grid thead th {
+      font-weight: 600;
+      white-space: normal;
+      min-width: 4.5rem;
+      vertical-align: bottom;
+    }
+    .ci-table.ci-table--grid tbody td::before {
+      content: none;
+    }
+    .ci-table.ci-table--grid tbody th[scope="row"],
+    .ci-table.ci-table--grid thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      min-width: 0;
+      background: var(--color-surface);
+    }
+    .ci-table.ci-table--grid thead th:first-child {
+      background: var(--color-surface-sunk);
     }
   }
 

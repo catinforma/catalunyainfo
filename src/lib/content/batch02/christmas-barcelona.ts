@@ -1,4 +1,5 @@
 import { SHOPS } from "./shops";
+import { weatherMonthLink } from "./climate-anchors";
 import { shortDate } from "@/lib/content/holidays/calendar";
 import type { Locale } from "@/lib/i18n/config";
 import { fairsHubPath } from "@/lib/programmatic/christmas-fairs/paths";
@@ -707,7 +708,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
       ),
       ...h2(
         "El temps i les escapades al desembre",
-        `Les mitjanes del desembre (temperatures, pluja i hores de sol, de l'AEMET) són a ${b2link("climate", "ca", "la guia del temps a Barcelona mes a mes")}. Excursions d'un dia que funcionen a l'hivern: ${b2link("montserratFree", "ca", "Montserrat per lliure")}, ${b2link("girona", "ca", "Girona en tren")}, ${b2link("sitges", "ca", "Sitges")} o ${b2link("figueres", "ca", "Figueres i el Museu Dalí")}. Si busques neu, ${b2link("nuria", "ca", "la Vall de Núria")}, ${b2link("snow", "ca", "on veure neu sense esquiar")} i ${b2link("ski", "ca", "les estacions d'esquí")}.`,
+        `Les mitjanes del desembre (temperatures, pluja i hores de sol, de l'AEMET) són a ${weatherMonthLink("ca", 11, "el temps a Barcelona al desembre")}. Excursions d'un dia que funcionen a l'hivern: ${b2link("montserratFree", "ca", "Montserrat per lliure")}, ${b2link("girona", "ca", "Girona en tren")}, ${b2link("sitges", "ca", "Sitges")} o ${b2link("figueres", "ca", "Figueres i el Museu Dalí")}. Si busques neu, ${b2link("nuria", "ca", "la Vall de Núria")}, ${b2link("snow", "ca", "on veure neu sense esquiar")} i ${b2link("ski", "ca", "les estacions d'esquí")}.`,
       ),
       ...h2(
         "Cap d'Any i Reis",
@@ -827,7 +828,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
       ),
       ...h2(
         "El tiempo y las excursiones en diciembre",
-        `Las medias de diciembre (temperaturas, lluvia y horas de sol, de la AEMET) están en ${b2link("climate", "es", "la guía del tiempo en Barcelona mes a mes")}. Excursiones de un día que funcionan en invierno: ${b2link("montserratFree", "es", "Montserrat por libre")}, ${b2link("girona", "es", "Girona en tren")}, ${b2link("sitges", "es", "Sitges")} o ${b2link("figueres", "es", "Figueres y el Museo Dalí")}. Si buscas nieve, ${b2link("nuria", "es", "la Vall de Núria")}, ${b2link("snow", "es", "dónde ver nieve sin esquiar")} y ${b2link("ski", "es", "las estaciones de esquí")}.`,
+        `Las medias de diciembre (temperaturas, lluvia y horas de sol, de la AEMET) están en ${weatherMonthLink("es", 11, "el tiempo en Barcelona en diciembre")}. Excursiones de un día que funcionan en invierno: ${b2link("montserratFree", "es", "Montserrat por libre")}, ${b2link("girona", "es", "Girona en tren")}, ${b2link("sitges", "es", "Sitges")} o ${b2link("figueres", "es", "Figueres y el Museo Dalí")}. Si buscas nieve, ${b2link("nuria", "es", "la Vall de Núria")}, ${b2link("snow", "es", "dónde ver nieve sin esquiar")} y ${b2link("ski", "es", "las estaciones de esquí")}.`,
       ),
       ...h2(
         "Nochevieja y Reyes",
@@ -945,7 +946,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
     ),
     ...h2(
       "Weather and day trips in December",
-      `December's averages (temperature, rain and sunshine, from AEMET) are in ${b2link("climate", "en", "Barcelona weather by month")}. Day trips that work in winter: ${b2link("montserratFree", "en", "Montserrat by cable car or rack railway")}, ${b2link("girona", "en", "Girona by train")}, ${b2link("sitges", "en", "Sitges")} or ${b2link("figueres", "en", "Figueres and the Dalí Museum")}. For snow, ${b2link("nuria", "en", "Vall de Núria")}, ${b2link("snow", "en", "where to see snow without skiing")} and ${b2link("ski", "en", "Catalonia's ski resorts")}.`,
+      `December's averages (temperature, rain and sunshine, from AEMET) are in ${weatherMonthLink("en", 11, "Barcelona weather in December")}. Day trips that work in winter: ${b2link("montserratFree", "en", "Montserrat by cable car or rack railway")}, ${b2link("girona", "en", "Girona by train")}, ${b2link("sitges", "en", "Sitges")} or ${b2link("figueres", "en", "Figueres and the Dalí Museum")}. For snow, ${b2link("nuria", "en", "Vall de Núria")}, ${b2link("snow", "en", "where to see snow without skiing")} and ${b2link("ski", "en", "Catalonia's ski resorts")}.`,
     ),
     ...h2(
       "New Year's Eve and the Three Kings",

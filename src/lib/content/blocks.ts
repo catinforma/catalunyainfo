@@ -77,6 +77,14 @@ export const tableBlock = z.object({
    */
   tapLinks: z.boolean().optional(),
   /**
+   * A short numeric table that stays a grid on a phone instead of stacking
+   * each row into a card (3 Dec 2026, lot 35B: the weather guide's 12-month
+   * table was 13 tall cards, about 2,000 px). Adds `ci-table--grid`: below
+   * 40rem the table keeps its rows, scrolls sideways inside its box with the
+   * first column pinned. Only for short cells (numbers, a month name).
+   */
+  compact: z.boolean().optional(),
+  /**
    * An `id` for each row (same length as `rows`), so a link can jump to it. With
    * `jumpLabel`, the renderer prints a server-rendered list of links above the
    * table, one per row and sorted by name ("Go to your community"), no script
