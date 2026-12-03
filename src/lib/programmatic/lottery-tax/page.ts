@@ -45,8 +45,9 @@ export function lotteryTaxMeta(locale: LtLocale): LtMeta {
   const M = (n: number) => money(n, locale);
   return {
     es: {
-      title: "Calculadora de premios de lotería: cuánto se queda Hacienda",
-      description: `Un décimo del Gordo (${M(h.gordo.total.gross)}) paga ${M(h.gordo.total.withholding)} a Hacienda y cobras ${M(h.gordo.total.net)}. Calcula tu premio o participación: 40.000 € exentos por décimo.`,
+      // Owner exception 3 Dec 2026 (28-day rule; window opened only on 25 Dec, after the 22 Dec draw): see docs/SEO_EXPERIMENTS.md.
+      title: "Calculadora Lotería Navidad 2026: cuánto se queda Hacienda",
+      description: `Del Gordo (${M(h.gordo.total.gross)} por décimo) Hacienda se queda ${M(h.gordo.total.withholding)} y cobras ${M(h.gordo.total.net)}. Cada premio por décimo y por participación de 5 €, y calculadora.`,
       h1: "¿Cuánto se queda Hacienda de un premio de lotería? Calculadora 2026",
       breadcrumb: "Premios de lotería",
       appName: "Calculadora de premios de lotería y Hacienda (gravamen especial, Ley 35/2006)",

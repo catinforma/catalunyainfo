@@ -21,7 +21,8 @@ import { electionGuideSourceMethod, electionSourceMethod, isOfficialUrl } from "
 
 const OFFICIAL = /(^|\.)(boe\.es|gob\.es|gencat\.cat|seg-social\.es|sepe\.es|ine\.es|bde\.es|tesoro\.es|imserso\.es|dgt\.es|juntadeandalucia\.es|comunidad\.madrid|gva\.es|idescat\.cat|transparenciacatalunya\.cat)$/;
 const official = (href: string) => OFFICIAL.test(new URL(href).hostname);
-const TODAY = "2026-12-01";
+// The real date (3 Dec 2026: was a fixed "2026-12-01", which rejected every re-read made after it).
+const TODAY = new Date().toISOString().slice(0, 10);
 
 test("every calculator has a source block with at least one official link, in each language", () => {
   assert.deepEqual(Object.keys(CALC_SOURCE_METHOD).sort(), [...CALCULATOR_IDS].sort());

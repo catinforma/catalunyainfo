@@ -17936,3 +17936,12 @@ Top 3 (calendario laboral parla 2027, es, 2026-12-03): laadministracionaldia.ina
 
 **Review 17 Dec (day 14) and 31 Dec (day 28).** Family `/es/festivos/2027/` CTR and position vs baseline; "hoy es fiesta en <ciudad>" / "próximo festivo <ciudad>" queries; P1/P2 unaffected (frozen). After 2 Jan 2027: empty `TOP3_FROZEN_PATHS` and republish (date-guard test fails on 9 Jan).
 **Outcome:** _pending_
+
+## 2026-12-03 — Owner exception: lottery prize calculator title (es) before the 22 Dec draw
+- URL: /es/calculadoras/premios-loteria/ (title + meta description only; H1 and lead unchanged; ca/en unchanged).
+- Owner exception granted 3 Dec 2026 (AskUserQuestion: «Sí, canvia'l ara»): the 28-day window (last change 27 Nov) opened only on 25 Dec, after the draw.
+- Before: title «Calculadora de premios de lotería: cuánto se queda Hacienda»; meta «Un décimo del Gordo (400.000 €) paga 72.000 € a Hacienda y cobras 328.000 €. Calcula tu premio o participación: 40.000 € exentos por décimo.»
+- After: title «Calculadora Lotería Navidad 2026: cuánto se queda Hacienda» (58); meta «Del Gordo (400.000 € por décimo) Hacienda se queda 72.000 € y cobras 328.000 €. Cada premio por décimo y por participación de 5 €, y calculadora.» (145).
+- Hypothesis: naming the draw and the year matches the Christmas queries during the 10–50× demand ramp; CTR from 1,7 % to ≥ 2,5 % at position ≤ 6,4.
+- Baseline (28 d to 30 Nov): 324 clicks, 19.138 impressions, CTR 1,7 %, position 6,4.
+- Review: 17 Dec (+14) and 23 Dec (draw day read, separating the demand spike); next title change no earlier than 31 Dec.
