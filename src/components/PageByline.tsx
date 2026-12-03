@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
+import { RecentNews } from "@/components/RecentNews";
 import { BYLINE_BY, reviewedPhrase, siteAuthorPath } from "@/lib/content/author";
 import { OWNER } from "@/lib/content/pages/institutional";
 import type { Locale } from "@/lib/i18n/config";
@@ -52,6 +53,8 @@ export function PageByline({
           </>
         ) : null}
       </p>
+      {/* The service-news pieces of the last 7 days whose hub is this page (lot 38A); nothing on the others. */}
+      <RecentNews locale={locale} path={path} />
       <JsonLd json={graph([authoredPageNode({ path, name, locale, reviewedOn, photo: withPhoto })])} />
     </>
   );

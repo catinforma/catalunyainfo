@@ -16,6 +16,7 @@ import { VerifiedStamp } from "@/components/VerifiedStamp";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 import { SourceMethod } from "@/components/SourceMethod";
 import { PageFeedback } from "@/components/PageFeedback";
+import { RecentNews } from "@/components/RecentNews";
 import { ShareBar } from "@/components/share/ShareBar";
 import { PreferredSource } from "@/components/share/PreferredSource";
 import { preferredSourceForEntry } from "@/lib/share/preferred-source";
@@ -331,6 +332,9 @@ export function EntryArticle({
               <VerifiedStamp date={entry.lastVerifiedAt} locale={locale} />
             ) : null}
           </div>
+
+          {/* Service-news pieces of the last 7 days whose hub is this guide (lot 38A); nothing on the others. */}
+          {entry.type === "news" ? null : <RecentNews locale={locale} path={entry.href} className="ci-measure mt-3" />}
 
           <ShareBar locale={locale} path={entry.href} title={entry.title} contentType={entry.type} />
         </div>

@@ -17945,3 +17945,10 @@ Top 3 (calendario laboral parla 2027, es, 2026-12-03): laadministracionaldia.ina
 - Hypothesis: naming the draw and the year matches the Christmas queries during the 10–50× demand ramp; CTR from 1,7 % to ≥ 2,5 % at position ≤ 6,4.
 - Baseline (28 d to 30 Nov): 324 clicks, 19.138 impressions, CTR 1,7 %, position 6,4.
 - Review: 17 Dec (+14) and 23 Dec (draw day read, separating the demand spike); next title change no earlier than 31 Dec.
+
+## 2026-12-03 — Lot 38A: service-news engine (infrastructure; no existing title, meta, H1 or lead changed)
+- What: dated service pieces (type `news`, /ca/actualitat/, /es/actualidad/, /en/news/) published from JSON drafts in `/srv/catalunyainfo/live/news-drafts/` without a deploy (`ops/vps/news-publish.sh <id>`, after the owner's «ok»); validator `npm run -s news:check -- <file>`; runbook docs/NEWS_RUNBOOK.md.
+- Hubs: a small "Notícies recents / Noticias recientes / Recent news" line under the byline of a page that is the hub of a piece published in the last 7 days (components/RecentNews.tsx via PageByline and EntryArticle); nothing on any other page. Titles, H1, leads untouched.
+- Baseline (GSC, 3 months to 1 Dec 2026): 0 Discover impressions; news sitemap empty except strike days.
+- Top 3: not applicable (no page created by this lot; each piece gets its own top-3 line when published).
+- Review: 17 Dec (+14 days from the first pieces) and 31 Dec: Discover impressions, Google News / Top Stories appearances, clicks to the pieces and from them to their hubs.

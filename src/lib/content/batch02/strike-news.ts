@@ -1,6 +1,7 @@
 import type { Block } from "@/lib/content/blocks";
 import type { Locale } from "@/lib/i18n/config";
 import { SECTION_SEGMENTS } from "@/lib/i18n/routes";
+import { newsLinkMarkdown } from "@/lib/news/hub-line";
 
 import { B2_TITLES, b2link, paras, type B2Source, type B2UnkeyedArticle } from "./shared";
 import type { Strike } from "./strikes";
@@ -107,16 +108,15 @@ export function madridDayOf(instant: string): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(instant));
 }
 
-const NEWS_LABEL: L = { ca: "Notícia", es: "Noticia", en: "News" };
-
 /**
  * The line a hub prints in the strike's row: "**Notícia:** [title](/ca/actualitat/…/)", once the piece is out on the
- * hub's as-of day. Empty when the strike has no piece.
+ * hub's as-of day. Empty when the strike has no piece. The same line as the service-news engine's
+ * (lib/news/hub-line.ts), whose hubs list their pieces from the ledger instead (components/RecentNews.tsx).
  */
 export function strikeNewsItem(strikeId: string, hub: StrikeNewsHub, locale: Locale, asOf: string, pieces: StrikeNewsPiece[] = STRIKE_NEWS): string[] {
   return pieces
     .filter((piece) => piece.strikeId === strikeId && piece.hub === hub && madridDayOf(piece.publishedAt) <= asOf)
-    .map((piece) => `**${NEWS_LABEL[locale]}:** [${piece.title[locale]}](${strikeNewsHref(piece, locale)})`);
+    .map((piece) => newsLinkMarkdown(locale, piece.title[locale], strikeNewsHref(piece, locale)));
 }
 
 const HUB_LINE: L = {
