@@ -1268,7 +1268,7 @@ function christmasQuoteItems(rows: RegionCalendar[], L: Locale): string[] {
     for (const q of CHRISTMAS_QUOTES[r.slug] ?? []) {
       const name = q.where ? `${r.short}, ${q.where}` : r.short;
       const label = q.url === r.order.url ? orderWhere(r.order, L) : q.where ? t(L, "resolución provincial", "resolució provincial", "provincial resolution") : t(L, "texto oficial", "text oficial", "official text");
-      const read = t(L, `leído el ${readDayLong(q.readAt, L)}`, `llegit el ${readDayLong(q.readAt, L)}`, `read ${readDayLong(q.readAt, L)}`);
+      const read = t(L, `leído el ${readDayLong(q.readAt, L)}`, `llegit ${caEl(readDayLong(q.readAt, L))}`, `read ${readDayLong(q.readAt, L)}`);
       const words = q.fragments.map((f) => `«${f}»`).join(" … ");
       items.push(`**${name}** ([${label}](${q.url}), ${read}): ${words}${q.note ? ` (${q.note[L]})` : ""}`);
     }
