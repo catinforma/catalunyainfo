@@ -17753,3 +17753,42 @@ What they do better: sea temperature on every page and single-month pages. **Sea
 **Publish.** Deploy (CSS + renderer), then `publish.sh climate calcots christmas-bcn rainy`. IndexNow `/ca/guies/temps-barcelona-mes-a-mes/ /es/guias/tiempo-barcelona-mes-a-mes/ /en/guides/barcelona-weather-by-month/` `/ca/tradicions/calcotada-valls-temporada-calcots/ /es/tradiciones/calcotada-valls-temporada-calcots/ /en/traditions/calcotada-valls-calcot-season/ /ca/guies/nadal-a-barcelona/ /es/guias/navidad-en-barcelona/ /en/guides/christmas-in-barcelona/ /ca/plans/que-fer-catalunya-quan-plou/ /es/planes/que-hacer-cataluna-cuando-llueve/ /en/things-to-do/catalonia-rainy-day/`.
 
 **Outcome:** _pending_
+
+## 3 Dec 2026 — Lot 35C: Barcelona transport passes and metro hours, body only (worker 35C)
+
+**URLs.** `/ca/guies/targetes-transport-barcelona/`, `/es/guias/tarjetas-transporte-barcelona/`, `/en/guides/barcelona-transport-passes/`; `/ca/guies/horaris-metro-barcelona/`, `/es/guias/horarios-metro-barcelona/`, `/en/guides/barcelona-metro-hours/`; one sentence on `/ca/guies/nadal-a-barcelona/`, `/es/guias/navidad-en-barcelona/`, `/en/guides/christmas-in-barcelona/`.
+
+**Locked, not touched:** title, meta description, H1 and lead of all six (windows open 11 Dec EN metro, 25 Dec passes, 29 Dec ES metro; `docs/TITLE_CALENDAR.md`).
+
+**What changed (body).**
+- Metro hours: the "today" box gains a folded "next 7 days" list (opening and closing per day from TMB's rules, holidays marked; the box is server-rendered and the nightly cron at 23:05 UTC re-renders it, like the other day-dependent blocks). New section "Metro hours at Christmas, New Year and Reis 2026-27": TMB's standing timetable applied to 24, 25, 26, 31 Dec, 1, 5, 6 Jan (25 Dec until 2:00, 26 Dec all night, 1 Jan until 2:00, 5 Jan until 2:00) beside last season's TMB notices, and a status line: TMB has not published its 2026-27 Christmas hours (press room read 3 Dec 2026). The table reads `ANNOUNCED_2026_27.metro` (christmas-transport.ts), so it switches when that slot is filled. The section is a `dateWindow` until 7 Jan 2027; a December-bridge line (5-8 Dec) in its own window until 9 Dec. Metro table note re-dated: TMB hours page re-read 3 Dec 2026, unchanged.
+- Passes: new section "Which pass pays off if you travel every week?": zone 1, four weeks, 2/4/5/10/14 journeys a week, single tickets vs T-casual (per journey) vs T-usual, computed from `CURRENT_FARES`; T-usual break-even 18 journeys in 30 days (1 zone), 12 (2 zones), 13 (3 zones); T-jove 45,50 € (90 days, 7 zones, airport valid, TMB table + ATM page read 3 Dec). 2027 status line now reads `FARES_AS_OF` (3 Dec 2026: ATM press notes and TMB table, no 2027 fares). TMB 2026 table re-read cell by cell 3 Dec (unchanged) → `verifiedAt` 2026-12-03. One link to the Christmas transport guide.
+- Christmas in Barcelona: one sentence linking the passes guide (ca/es/en).
+
+Top 3 (t casual precio, es, 2026-12-03): redtransporte.com – full zone table and T-jove, but T-usual/T-dia/T-grup/T-familiar columns shifted one zone, no source, no date; mapametrobarcelona.com – zone 1 table incl. T-jove, "actualizado marzo 2026", no source, no per-trip comparison; mesto-barcelona.cz – T-casual by zones with minutes, author's experience, no source, no 2027 → we added the weekly-journeys comparison (T-usual break-even per zone), T-jove, dated official status of 2027 fares.
+Top 3 (t casual barcelona, en, 2026-12-03): tmb.cat (official, prices by zone, no comparison); barcelona-tourist-guide.com (403 to our fetch; snippet: airport validity); mesto-barcelona.cz – as above → same additions.
+Top 3 (a que hora cierra el metro hoy / horario metro barcelona, es, 2026-12-03): mapametrobarcelona.com – rules by day, 24 and 31 Dec without year, no "today", no 25-26 Dec or 1 Jan, March 2026; metrodebarcelone.com – rules, errors ("Nochevieja (1 de enero)", Sant Joan "24 de mayo"), no date, no source; barcelona.com – rules, checked 4 Nov 2026, no 25 Dec / 1 Jan → we already compute today and tomorrow; added the next 7 days and this season's Christmas, New Year and Reis nights with last season's notices and the official status.
+Top 3 (barcelona metro hours, en, 2026-12-03): tmb.cat (official rules, no "today"); barcelona.cat Christmas page ("Practical information 2025", last season); barcelona.com – as above → same additions.
+
+**Baseline (GSC 3-30 Nov 2026, page totals; position page average).** barcelona-transport-passes 50 clicks / 7,165 impr. / 8.08; barcelona-metro-hours 8 / 5,226 / 7.73; horarios-metro-barcelona ES 5 / 4,831 / 10.48. Queries at 4-10 (informes/2026-12-03-distancia-atac.md): passes EN 1,022 impr. / 8 clicks / 8.3; tarjetas ES 853 / 1 / 8.2; metro EN 910 / 1 / 7.8; metro ES 826 / 0 / 8.6.
+
+**Date guards.** `METRO_XMAS_REREAD_BY` 7, 23, 30 Dec 2026 (tests/metro-tonight.test.ts); `FARES_RECHECK` 16 Dec, 22 Dec, 2 Jan, 15 Jan (tests/transport-fares.test.ts).
+
+**Publish.** Deploy (MetroTonight component), then `publish.sh hours transport christmas-bcn`. IndexNow: `/ca/guies/horaris-metro-barcelona/ /es/guias/horarios-metro-barcelona/ /en/guides/barcelona-metro-hours/ /ca/guies/targetes-transport-barcelona/ /es/guias/tarjetas-transporte-barcelona/ /en/guides/barcelona-transport-passes/ /ca/guies/nadal-a-barcelona/ /es/guias/navidad-en-barcelona/ /en/guides/christmas-in-barcelona/`.
+
+**Review 17 Dec (day 14) and 31 Dec (day 28).** Position and CTR of "t casual precio", "t casual barcelona", "a que hora cierra el metro hoy", "barcelona metro hours", "tomorrow metro timings"; impressions of Christmas-night metro queries on the metro pages.
+
+## 3 Dec 2026 — Factual correction: metro L2 La Pau–Gorg running again since 2 December (worker 35C, head's order)
+
+**Source.** TMB press note of 30 Nov 2026, re-read 3 Dec 2026 10:28 UTC (https://noticies.tmb.cat/sala-de-premsa/ll2-de-metro-recupera-normalitat-entre-pau-gorg-aquest-dimecres-dos-dies-abans): "L'L2 de metro recupera la normalitat entre La Pau i Gorg aquest dimecres, dos dies abans del previst"; "el servei es restablirà a les 5 de la matinada del 2 de desembre"; "Reobren les estacions de Verneda, Artigues / Sant Adrià i Sant Roc". TMB's service notice (tmb.cat/ca/-/avis-tall-l2) now says "fins a la finalització del servei de l'1 de desembre de 2026".
+
+**URLs and what changed.**
+- `/ca/guies/l2-metro-tall-la-pau-gorg/`, `/es/guias/l2-metro-cortada-la-pau-gorg/`, `/en/guides/barcelona-metro-l2-closure/`: `L2_REOPENED` filled (2 Dec, TMB note, read 3 Dec), so the page switches to its prepared "reopened" version: **title, meta description, H1, excerpt and lead change** (factual correction: they stated the closure "until 3 December"). New titles: "L2 La Pau–Gorg reoberta el 2 de desembre: torna el metro" / "L2 La Pau–Gorg reabierta el 2 de diciembre: vuelve el metro" / "Barcelona metro L2 La Pau–Gorg reopened on 2 December". The lead keeps a dated record: closure 2 Nov–1 Dec 2026, reopening brought forward from 4 Dec.
+- Metro hours and tickets guides (`hours`, `cards`): the L2 sentence now says trains are back since 2 December (it read l2-closure.ts). Related-rail label for the L2 page (every guide that lists it): "L2 entre La Pau i Gorg: metro restablert des del 2 de desembre" (ca/es/en).
+- Barcelona in December (`/ca/guies/barcelona-al-desembre/` and es/en): the day-by-day row "L2 still closed, back 4 Dec" became "L2 running again from Wednesday 2" (TMB, 30 Nov 2026), and the transport paragraph says the same, citing TMB and linking the L2 page.
+
+**Tests.** tests/l2-closure.test.ts rewritten for the reopened state (no closed-state assertion, no guard waiting for 4 Dec); barcelona-december and en-guides-25nov follow.
+
+**Publish.** `publish.sh l2-closure hours cards barcelona-december` (plus the lot's `transport christmas-bcn`). IndexNow: the three L2 URLs, the three metro-hours URLs, the cards guide and Barcelona in December (ca/es/en).
+
+**Review 31 Dec.** Impressions of the L2 page should fall away (event over); if they stay, check the queries.

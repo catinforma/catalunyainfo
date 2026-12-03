@@ -57,6 +57,8 @@ export interface FareTable {
   zones: Record<ZoneKey, ZoneFares>;
   /** TMB's airport metro ticket (Aeroport T1/T2), one journey. */
   airportTicket: number;
+  /** T-jove: under-30s, 90 consecutive days unlimited, one price for all seven zones. */
+  tJove: number;
   sourceUrl: string;
   /** The operator's own words dating the table. */
   quote: string;
@@ -87,9 +89,17 @@ export const FARES_2026: FareTable = {
     "7": { single: 11.6, tCasual: 57.6, tDia: 34.7, tUsual: 67.65, tFamiliar: 49.7, tGrup: 403.2 },
   },
   airportTicket: 5.9,
+  // 3 Dec 2026 (lot 35C): TMB table "Single-price tickets regardless of zones ... T-jove. It is valid across the
+  // entire fare network of Barcelona's Metropolitan Transport Authority (ATM). | 45,50 €"; ATM T-jove page
+  // (https://www.atm.cat/ca/titols-tarifes/titols-i-tarifes/t-jove): "per a joves menors de 30 anys amb un nombre
+  // il·limitat de viatges integrats en 90 dies consecutius", "Preu únic per a les 7 corones tarifàries 45,50 €",
+  // "permet viatjar des de i cap a les estacions de metro d'Aeroport T1 i Aeroport T2 de la línia L9 Sud".
+  tJove: 45.5,
   sourceUrl: TMB_FARE_TABLE,
   quote: "2026 transport ticket fares. Prices in force from 15 January 2026",
-  verifiedAt: "2026-11-25",
+  // 3 Dec 2026: every cell of zones 1-7 (single, T-casual, T-dia, T-familiar, T-grup, T-usual) and the €5.90 airport
+  // ticket re-read on the TMB table above: unchanged.
+  verifiedAt: "2026-12-03",
 };
 
 /**
@@ -131,8 +141,11 @@ export function fareTableFor(iso: string): FareTable | null {
  * `FARES_AS_OF` is the last day ATM/TMB were read for a new table; the
  * date-guard test fails once a re-check date passes without a newer reading.
  */
-export const FARES_AS_OF = "2026-11-25";
-export const FARES_RECHECK = ["2026-12-16", "2027-01-15"] as const;
+// 3 Dec 2026 (lot 35C): ATM press notes (newest: 11N strike, ATMs ibèriques, tram tender; no 2027 fares) and TMB's
+// table ("2026 transport ticket fares | Prices in force from 15 January 2026") read: 2027 not published. Two more
+// re-checks added around last year's dates (ATM approved the 2026 fares on 19 Dec 2025): 22 Dec and 2 Jan.
+export const FARES_AS_OF = "2026-12-03";
+export const FARES_RECHECK = ["2026-12-16", "2026-12-22", "2027-01-02", "2027-01-15"] as const;
 
 /**
  * The day RDL 45/2026 (State aid for 2027) and ATM's bonificacions were last

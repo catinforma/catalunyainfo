@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { bodyToPlainText } from "../src/lib/content/blocks.ts";
-import { TRANSPORT } from "../src/lib/content/batch02/barcelona-practical.ts";
+import { TRANSPORT, WEEKLY_JOURNEYS, WEEKS, usualBreakEven } from "../src/lib/content/batch02/barcelona-practical.ts";
 import {
   CURRENT_FARES,
   FARES_2026,
@@ -100,6 +100,13 @@ function allowedAmounts(): Set<number> {
     out.add(cents(Math.round(f.price * 0.9 * 100) / 100)); // TMB's 10 % online price, quoted once
   }
   out.add(100); // a cardboard T-mobilitat costs 1 € more (ATM)
+  out.add(cents(CURRENT_FARES.tJove)); // T-jove, one price for all zones (3 Dec 2026)
+  for (const weekly of WEEKLY_JOURNEYS) {
+    // "Which pass if you travel every week": n journeys in four weeks, at the single fare and at a tenth of a T-casual.
+    const n = weekly * WEEKS;
+    out.add(cents(Math.round(n * z1.single * 100) / 100));
+    out.add(cents(Math.round(n * (z1.tCasual / 10) * 100) / 100));
+  }
   return out;
 }
 
@@ -124,7 +131,7 @@ test("date guard: ATM's 2027 fares are re-checked in mid-December and again by 1
   assert.equal(overdueFareRecheck("2026-12-16", "2026-11-13"), "2026-12-16");
   assert.equal(overdueFareRecheck("2026-12-20", "2026-12-17"), null);
   assert.equal(overdueFareRecheck("2027-01-15", "2026-12-17"), "2027-01-15");
-  assert.deepEqual([...FARES_RECHECK], ["2026-12-16", "2027-01-15"]);
+  assert.deepEqual([...FARES_RECHECK], ["2026-12-16", "2026-12-22", "2027-01-02", "2027-01-15"]);
 
   const today = madridToday();
   assert.ok(FARES_AS_OF <= today, `FARES_AS_OF (${FARES_AS_OF}) is in the future`);
@@ -156,4 +163,37 @@ test("snippet (27 Nov 2026, batch 9C): T-casual first, the fare table's year, le
   }
   assert.match(TRANSPORT.editions.en.seoDescription, /T-dia €12/);
   assert.match(TRANSPORT.editions.en.seoDescription, /airport metro/);
+});
+
+test("which pass by journeys a week (3 Dec 2026, lot 35C): computed from the fare table, T-usual break-even per zone, T-jove", () => {
+  // 22.80 / 1.30 = 17.5 -> 18 journeys; 30.55 / 2.55 = 11.98 -> 12; 42.70 / 3.47 = 12.3 -> 13 (2026 table).
+  if (CURRENT_FARES === FARES_2026) {
+    assert.equal(usualBreakEven("1"), 18);
+    assert.equal(usualBreakEven("2"), 12);
+    assert.equal(usualBreakEven("3"), 13);
+    assert.equal(FARES_2026.tJove, 45.5);
+  }
+  for (const zone of ["1", "2", "3"] as const) {
+    const z = CURRENT_FARES.zones[zone];
+    const n = usualBreakEven(zone);
+    assert.ok(n * (z.tCasual / 10) > z.tUsual && (n - 1) * (z.tCasual / 10) <= z.tUsual, `zone ${zone}: ${n} is the first count where the T-usual wins`);
+  }
+  const heading = { ca: "Quina surt a compte si fas trajectes cada setmana?", es: "¿Qué tarjeta compensa si viajas cada semana?", en: "Which pass pays off if you travel every week?" };
+  for (const locale of LOCALES) {
+    const blocks = TRANSPORT.editions[locale].blocks as { type: string; text?: string; rows?: string[][] }[];
+    const i = blocks.findIndex((b) => b.type === "heading" && b.text === heading[locale]);
+    assert.ok(i > 0, `${locale}: the weekly H2`);
+    const rows = blocks[i + 1]?.rows ?? [];
+    assert.equal(rows.length, WEEKLY_JOURNEYS.length, `${locale}: one row per weekly count`);
+    assert.deepEqual(rows.map((r) => r[5]), ["T-casual", "T-casual", "T-usual", "T-usual", "T-usual"], `${locale}: cheapest column`);
+    assert.match(blocks[i + 2]?.text ?? "", /18/, `${locale}: the one-zone break-even`);
+    assert.match(blocks[i + 3]?.text ?? "", /T-jove/, `${locale}: T-jove line`);
+  }
+});
+
+test("the 2027 status line reads FARES_AS_OF, never a typed date", () => {
+  for (const locale of LOCALES) {
+    const text = bodyToPlainText(TRANSPORT.editions[locale].blocks);
+    assert.doesNotMatch(text, /25 (de )?(novembre|noviembre|November) (de )?2026 (ni|neither)/, `${locale}: a typed read date`);
+  }
 });

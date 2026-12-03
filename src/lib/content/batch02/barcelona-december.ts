@@ -49,6 +49,7 @@ import {
   type B2Source,
 } from "./shared";
 import { caAl, caDel, caEl } from "@/lib/programmatic/holidays/format";
+import { L2_REOPENED } from "./l2-closure";
 
 /**
  * Barcelona in December 2026: the dated hub for the month, over the pages
@@ -286,6 +287,32 @@ function weekdayDay(iso: string, locale: Locale): string {
   return `${WEEKDAY_NAMES[locale][weekdayIndex(iso)]} ${Number(iso.slice(8, 10))}`;
 }
 
+/** The L2 line under the metro table: back since the reopening (TMB, 30 Nov 2026), or the closure while it lasted. */
+function l2Paragraph(locale: Locale): string {
+  const back = L2_REOPENED;
+  if (back) {
+    const when = back.published ? `, ${dateYear(back.published, locale)}` : "";
+    return {
+      ca: `**L2:** des del ${weekdayDay(back.date, "ca")} de desembre torna a haver-hi trens entre La Pau i Gorg, abans del previst; el tall per obres va acabar ([TMB](${back.url})${when}). ${l2ClosureLink("ca")}`,
+      es: `**L2:** desde el ${weekdayDay(back.date, "es")} de diciembre vuelve a haber trenes entre La Pau y Gorg, antes de lo previsto; el corte por obras terminó ([TMB](${back.url})${when}). ${l2ClosureLink("es")}`,
+      en: `**L2:** trains have been running again between La Pau and Gorg since ${weekdayDay(back.date, "en")} December, earlier than planned; the works closure is over ([TMB](${back.url})${when}). ${l2ClosureLink("en")}`,
+    }[locale];
+  }
+  return {
+    ca: `**L2:** fins ${caAl(weekdayDay(L2_WORKS.until, "ca"))} de desembre no hi ha trens entre La Pau i Gorg, per obres; hi ha bus llançadora i alternatives com l'L4, l'L10, el tramvia i la R1. TMB preveu que tornin a circular el ${weekdayDay(L2_WORKS.back, "ca")} a les 5:00 ([Ajuntament de Barcelona](${L2_WORKS.url}), ${dateYear(L2_WORKS.published, "ca")}).`,
+    es: `**L2:** hasta el ${weekdayDay(L2_WORKS.until, "es")} de diciembre no hay trenes entre La Pau y Gorg, por obras; hay bus lanzadera y alternativas como la L4, la L10, el tranvía y la R1. TMB prevé que vuelvan a circular el ${weekdayDay(L2_WORKS.back, "es")} a las 5:00 ([Ayuntamiento de Barcelona](${L2_WORKS.url}), ${dateYear(L2_WORKS.published, "es")}).`,
+    en: `**L2:** until ${weekdayDay(L2_WORKS.until, "en")} December there are no trains between La Pau and Gorg because of engineering work; a shuttle bus runs, and the L4, L10, the tram and the R1 are alternatives. TMB expects trains back on ${weekdayDay(L2_WORKS.back, "en")} at 5:00 ([Barcelona City Council](${L2_WORKS.url}), ${dateYear(L2_WORKS.published, "en")}).`,
+  }[locale];
+}
+
+function l2ClosureLink(locale: Locale): string {
+  return {
+    ca: `Dates del tall: ${b2link("l2Closure", "ca", "l'L2 entre La Pau i Gorg")}.`,
+    es: `Fechas del corte: ${b2link("l2Closure", "es", "la L2 entre La Pau y Gorg")}.`,
+    en: `Closure dates: ${b2link("l2Closure", "en", "metro L2 between La Pau and Gorg")}.`,
+  }[locale];
+}
+
 /** "Dimarts 8 de desembre", or "Del dissabte 5 al dimarts 8 de desembre". */
 export function dayLabel(from: string, to: string | undefined, locale: Locale): string {
   if (!to || to === from) return cap(dayDate(from, locale, false));
@@ -346,6 +373,7 @@ const SOURCES: B2Source[] = [
   { name: "Ordre EDF/66/2026, calendari escolar dels cursos 2026-2027, 2027-2028 i 2028-2029", url: "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?documentId=1042830&type=01&language=ca_ES", publisher: "DOGC" },
   { name: "Metro and bus opening hours", url: WATCH.tmbHours, publisher: "TMB" },
   { name: "Suspensió del servei a l'L2 de metro entre La Pau i Gorg fins al dijous 3 de desembre", url: L2_WORKS.url, publisher: "Ajuntament de Barcelona" },
+  ...(L2_REOPENED ? [{ name: "L'L2 de metro recupera la normalitat entre La Pau i Gorg aquest dimecres, dos dies abans del previst", url: L2_REOPENED.url, publisher: "TMB" }] : []),
   { name: "Sagrada Família: schedules", url: SIGHT_SOURCES.sagradaFamilia, publisher: "Junta Constructora del Temple de la Sagrada Família" },
   { name: "La Pedrera: practical information", url: SIGHT_SOURCES.pedrera, publisher: "Fundació Catalunya La Pedrera" },
   { name: "Casa Batlló: opening hours", url: SIGHT_SOURCES.batllo, publisher: "Casa Batlló" },
@@ -517,7 +545,20 @@ function fixedEntries(locale: Locale, facts: Announcements, drawTime: DrawTime |
   const L = <T,>(value: Record<Locale, T>) => value[locale];
   const out: Entry[] = [];
 
-  out.push({
+  // 3 Dec 2026 (lot 35C, factual correction): TMB brought the L2 back on Wednesday 2 Dec (note of 30 Nov), so the
+  // "still closed until 3 Dec" row became a "running again" row from 2 Dec.
+  if (L2_REOPENED) {
+    const back = L2_REOPENED;
+    out.push({
+      from: back.date,
+      text: L({
+        ca: `L'**L2 de metro** torna a circular entre La Pau i Gorg des del ${weekdayDay(back.date, "ca")}, abans del previst (TMB la preveia el ${weekdayDay(L2_WORKS.back, "ca")}).`,
+        es: `La **L2 de metro** vuelve a circular entre La Pau y Gorg desde el ${weekdayDay(back.date, "es")}, antes de lo previsto (TMB la preveía el ${weekdayDay(L2_WORKS.back, "es")}).`,
+        en: `**Metro line L2** runs again between La Pau and Gorg from ${weekdayDay(back.date, "en")}, earlier than planned (TMB had expected ${weekdayDay(L2_WORKS.back, "en")}).`,
+      }),
+      source: `[TMB](${back.url})${back.published ? `, ${dateYear(back.published, locale)}` : ""}`,
+    });
+  } else out.push({
     from: "2026-12-01",
     to: L2_WORKS.until,
     text: L({
@@ -937,7 +978,7 @@ export function buildBarcelonaDecemberBody(
       ),
       metroTable("ca", METRO_DECEMBER),
       ...paras(
-        `**L2:** fins ${caAl(weekdayDay(L2_WORKS.until, "ca"))} de desembre no hi ha trens entre La Pau i Gorg, per obres; hi ha bus llançadora i alternatives com l'L4, l'L10, el tramvia i la R1. TMB preveu que tornin a circular el ${weekdayDay(L2_WORKS.back, "ca")} a les 5:00 ([Ajuntament de Barcelona](${L2_WORKS.url}), ${dateYear(L2_WORKS.published, "ca")}).`,
+        l2Paragraph("ca"),
         `Per als autobusos nocturns i l'horari de cada nit, mira ${b2link("hours", "ca", "l'horari del metro i del NitBus")}. ${christmasTransportMention("ca")}`,
       ),
       ...h2("Quin temps fa a Barcelona al desembre?", ...weatherParas("ca")),
@@ -1023,7 +1064,7 @@ export function buildBarcelonaDecemberBody(
       ),
       metroTable("es", METRO_DECEMBER),
       ...paras(
-        `**L2:** hasta el ${weekdayDay(L2_WORKS.until, "es")} de diciembre no hay trenes entre La Pau y Gorg, por obras; hay bus lanzadera y alternativas como la L4, la L10, el tranvía y la R1. TMB prevé que vuelvan a circular el ${weekdayDay(L2_WORKS.back, "es")} a las 5:00 ([Ayuntamiento de Barcelona](${L2_WORKS.url}), ${dateYear(L2_WORKS.published, "es")}).`,
+        l2Paragraph("es"),
         `Para los autobuses nocturnos y el horario de cada noche, mira ${b2link("hours", "es", "el horario del metro y del NitBus")}. ${christmasTransportMention("es")}`,
       ),
       ...h2("¿Qué tiempo hace en Barcelona en diciembre?", ...weatherParas("es")),
@@ -1108,7 +1149,7 @@ export function buildBarcelonaDecemberBody(
     ),
     metroTable("en", METRO_DECEMBER),
     ...paras(
-      `**L2:** until ${weekdayDay(L2_WORKS.until, "en")} December there are no trains between La Pau and Gorg because of engineering work; a shuttle bus runs, and the L4, L10, the tram and the R1 are alternatives. TMB expects trains back on ${weekdayDay(L2_WORKS.back, "en")} at 5:00 ([Barcelona City Council](${L2_WORKS.url}), ${dateYear(L2_WORKS.published, "en")}).`,
+      l2Paragraph("en"),
       `For night buses and each night's hours, see ${b2link("hours", "en", "Barcelona metro hours and night buses")}. ${christmasTransportMention("en")}`,
     ),
     ...h2("What is the weather like in Barcelona in December?", ...weatherParas("en")),

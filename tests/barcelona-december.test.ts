@@ -1,3 +1,4 @@
+import { L2_REOPENED } from "../src/lib/content/batch02/l2-closure.ts";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -269,12 +270,14 @@ test("the metro sentences say what TMB's standing rules compute", () => {
   for (const locale of LOCALES) for (const pattern of said[locale]) assert.match(body(locale), pattern, locale);
 });
 
-test("the L2 works come from the City Council's note: trains back on Friday 4 December at 5:00", () => {
+test("the L2 works: planned return Friday 4 December (council note); back on 2 December (TMB, 30 Nov)", () => {
   assert.match(L2_WORKS.url, /^https:\/\/ajuntament\.barcelona\.cat\/premsa\/2026\/10\/29\//);
   assert.equal(weekdayIndex(L2_WORKS.until), 4);
   assert.equal(weekdayIndex(L2_WORKS.back), 5);
   for (const locale of LOCALES) {
-    assert.ok(json(locale).includes(L2_WORKS.url), locale);
+    // 3 Dec 2026 (lot 35C): TMB brought the trains back on 2 Dec (note of 30 Nov); the page now cites that note.
+    assert.ok(json(locale).includes(L2_REOPENED ? L2_REOPENED.url : L2_WORKS.url), locale);
+    if (L2_REOPENED) assert.doesNotMatch(body(locale), /continua tallada|sigue cortada|still closed|no hi ha trens entre|no hay trenes entre|there are no trains between/, `${locale}: the L2 is open again`);
     assert.match(body(locale), /La Pau/, locale);
   }
 });

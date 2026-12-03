@@ -489,7 +489,7 @@ test("transport: EN zone table and FAQ, prices in the EN and ES snippets", () =>
     assert.match(locale === "en" ? seoTitle : seoDescription, /T-casual.*13/, `${locale}: T-casual price in the snippet`);
   }
   // TMB fare table and ATM press room re-read 25 Nov 2026 (no 2027 fares).
-  assert.equal(TRANSPORT.verifiedAt, "2026-11-25");
+  assert.equal(TRANSPORT.verifiedAt, "2026-12-03"); // TMB table re-read 3 Dec 2026 (lot 35C)
 });
 
 test("the selector block is placed on the transport article in every language", () => {

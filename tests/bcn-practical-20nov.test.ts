@@ -43,7 +43,8 @@ test("parking: the 2026 rates are dated to the ordinance and decomposed from the
 
 test("transport: where to buy, the airport by train or bus, Sitges zones, and the 25 Nov as-of", () => {
   const buy = { ca: "On es compra la T-casual?", es: "¿Dónde se compra la T-casual?", en: "Where to buy a T-casual" } as const;
-  const asOf = { ca: /a 25 de novembre de 2026/, es: /a 25 de noviembre de 2026/, en: /as of 25 November 2026/ } as const;
+  // 3 Dec 2026 (lot 35C): the as-of line now reads FARES_AS_OF (re-read 3 Dec).
+  const asOf = { ca: /a 3 de desembre de 2026/, es: /a 3 de diciembre de 2026/, en: /as of 3 December 2026/ } as const;
   for (const locale of LOCALES) {
     const blocks = TRANSPORT.editions[locale].blocks as B[];
     const text = bodyToPlainText(blocks as unknown as Body);

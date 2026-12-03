@@ -992,11 +992,11 @@ export const B2_TITLES: Record<B2Key, Record<Locale, string>> = {
     es: "Cabalgata de Reyes 2027 en Barcelona: horario y recorrido",
     en: "Three Kings Parade 2027 in Barcelona: times and route",
   },
-  // A noun, not "is closed": the rail label stays true after the reopening.
+  // 3 Dec 2026 (lot 35C): TMB restored the service on 2 Dec (note of 30 Nov); the label says so, the shuttle is gone.
   l2Closure: {
-    ca: "Tall de l'L2 entre La Pau i Gorg: bus llançadora i alternatives",
-    es: "Corte de la L2 entre La Pau y Gorg: bus lanzadera y alternativas",
-    en: "L2 metro closure between La Pau and Gorg: shuttle bus and alternatives",
+    ca: "L2 entre La Pau i Gorg: metro restablert des del 2 de desembre",
+    es: "L2 entre La Pau y Gorg: metro restablecido desde el 2 de diciembre",
+    en: "Metro L2 between La Pau and Gorg: service restored on 2 December",
   },
   christmasLights: {
     ca: "Encesa de llums de Nadal 2026: Barcelona i 27 municipis",

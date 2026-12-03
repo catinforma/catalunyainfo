@@ -1,7 +1,12 @@
+import type { Block } from "@/lib/content/blocks";
+import { shortDate, weekdayIndex, WEEKDAY_NAMES } from "@/lib/content/holidays/calendar";
+import { caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { metroDay, type Close } from "@/lib/content/metro/tonight";
 import type { Locale } from "@/lib/i18n/config";
 import { hubPath as rodaliesHub } from "@/lib/programmatic/rodalies/paths";
 
-import { christmasTransportMention } from "./christmas-transport";
+import { ANNOUNCED_2026_27, TRANSPORT_DAYS, christmasTransportMention, operatorByKey, shortCell, type DayKey } from "./christmas-transport";
+import { DAYS } from "./festive";
 import { l2ClosureMention } from "./l2-closure";
 import {
   b2Related,
@@ -192,7 +197,7 @@ const COPY: Record<Locale, T> = {
       ["Night before a midweek public holiday", "5:00", "2:00"],
       ["Mas Blau, Mercabarna, Parc Logístic (L9 Sud) and ZAL | Riu Vell, Ecoparc, Port Comercial, La Factoria (L10 Sud)", "5:00 (all week)", "Midnight, all week (23:00 on 24 December)"],
     ],
-    tableNote: "From TMB's hours page, checked on 30 October 2026. The seven stations in the last row keep 5:00 to midnight all week: no 2:00 close on Fridays and no all-night Saturday.",
+    tableNote: "From TMB's hours page, checked on 3 December 2026. The seven stations in the last row keep 5:00 to midnight all week: no 2:00 close on Fridays and no all-night Saturday.",
     openTitle: "What time does the Barcelona metro open?",
     open: "The Barcelona metro opens at **5:00** from Monday to Saturday. On **Sunday** it does not open at 5:00: it has been running non-stop since Saturday night, and it closes at midnight. The seven outer stations of L9 Sud and L10 Sud (Mas Blau, Mercabarna, Parc Logístic, ZAL | Riu Vell, Ecoparc, Port Comercial and La Factoria) also open at 5:00, every day of the week.",
     todayTitle: "What time does the metro close today?",
@@ -267,7 +272,7 @@ const COPY: Record<Locale, T> = {
       ["Víspera de festivo entre semana", "5:00", "2:00"],
       ["Mas Blau, Mercabarna, Parc Logístic (L9 Sud) y ZAL | Riu Vell, Ecoparc, Port Comercial, La Factoria (L10 Sud)", "5:00 (toda la semana)", "24:00, toda la semana (23:00 el 24 de diciembre)"],
     ],
-    tableNote: "De la página de horarios de TMB, comprobada el 30 de octubre de 2026. Las siete estaciones de la última fila mantienen de 5:00 a 24:00 toda la semana: ni cierre a las 2:00 el viernes ni noche entera el sábado.",
+    tableNote: "De la página de horarios de TMB, comprobada el 3 de diciembre de 2026. Las siete estaciones de la última fila mantienen de 5:00 a 24:00 toda la semana: ni cierre a las 2:00 el viernes ni noche entera el sábado.",
     openTitle: "¿A qué hora abre el metro de Barcelona?",
     open: "El metro de Barcelona abre a las **5:00** de lunes a sábado. El **domingo** no abre a las 5:00: funciona sin parar desde la noche del sábado, y cierra a medianoche. Las siete estaciones de los extremos de la L9 Sud y la L10 Sud (Mas Blau, Mercabarna, Parc Logístic, ZAL | Riu Vell, Ecoparc, Port Comercial y La Factoria) también abren a las 5:00, todos los días de la semana.",
     todayTitle: "¿A qué hora cierra el metro hoy?",
@@ -342,7 +347,7 @@ const COPY: Record<Locale, T> = {
       ["Vigília de festiu entre setmana", "5:00", "2:00"],
       ["Mas Blau, Mercabarna, Parc Logístic (L9 Sud) i ZAL | Riu Vell, Ecoparc, Port Comercial, La Factoria (L10 Sud)", "5:00 (tota la setmana)", "24:00, tota la setmana (23:00 el 24 de desembre)"],
     ],
-    tableNote: "De la pàgina d'horaris de TMB, comprovada el 30 d'octubre de 2026. Les set estacions de l'última fila mantenen de 5:00 a 24:00 tota la setmana: ni tancament a les 2:00 el divendres ni nit sencera el dissabte.",
+    tableNote: "De la pàgina d'horaris de TMB, comprovada el 3 de desembre de 2026. Les set estacions de l'última fila mantenen de 5:00 a 24:00 tota la setmana: ni tancament a les 2:00 el divendres ni nit sencera el dissabte.",
     openTitle: "A quina hora obre el metro de Barcelona?",
     open: "El metro de Barcelona obre a les **5:00** de dilluns a dissabte. El **diumenge** no obre a les 5:00: funciona sense parar des de la nit del dissabte, i tanca a mitjanit. Les set estacions dels extrems de la L9 Sud i la L10 Sud (Mas Blau, Mercabarna, Parc Logístic, ZAL | Riu Vell, Ecoparc, Port Comercial i La Factoria) també obren a les 5:00, tots els dies de la setmana.",
     todayTitle: "A quina hora tanca el metro avui?",
@@ -404,6 +409,170 @@ const COPY: Record<Locale, T> = {
   },
 };
 
+/* -------------------------------------------------------------------------- */
+/* Christmas, New Year and Reis 2026-27 (lot 35C, 3 Dec 2026)                  */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Why: the ES page's top query is "a que hora cierra el metro hoy" (166
+ * impressions at 8.9, GSC 6 Nov-3 Dec) and December's searches add the holiday
+ * nights. The three results above us (mapametrobarcelona.com,
+ * metrodebarcelone.com, barcelona.com, read 3 Dec 2026) give 24 and 31
+ * December from TMB's standing list but no day of this season and nothing for
+ * 25-26 December, 1 January or 5 January.
+ *
+ * Sources, read 3 Dec 2026 (curl, browser UA):
+ *  - TMB hours page (https://www.tmb.cat/ca/transport-barcelona/horari-metro-bus):
+ *    "Divendres i vigílies de festius intersetmanals De 5.00 a 2.00 hores",
+ *    "Dissabte Inici: a les 5.00 hores; servei continu tota la nit de dissabte a
+ *    diumenge", "24 de desembre De 5.00 a 23.00 hores", "31 de desembre Servei
+ *    continu tota la nit de Cap d'Any". Unchanged since 28 Oct.
+ *  - TMB press room (https://noticies.tmb.cat/sala-de-premsa): newest notes 2 Dec
+ *    (Glòries vestibule), 1 Dec, 30 Nov (L2), 25 Nov (Christmas lights reinforcement
+ *    for 26 and 28 Nov only). No Christmas 2026-27 hours.
+ *  - ATM press notes (https://www.atm.cat/comunicacio/sala-de-premsa/notes-de-premsa):
+ *    no Christmas 2026 note (last season's joint note is dated 5 Dec 2025).
+ *  - TMB 23 Dec 2024 ("Dimecres, dia de Nadal el metro funcionarà de 5 del matí a
+ *    2 de la matinada, i dijous, Sant Esteve, el metro circularà fins a les 12 de la
+ *    nit") and the 2025 notices quoted in christmas-transport.ts: every day matches
+ *    the standing rules metroDay() applies, so the table says "standing timetable"
+ *    and keeps last season's line beside it.
+ *
+ * The table reads ANNOUNCED_2026_27.metro (christmas-transport.ts): when TMB's
+ * 2026-27 notice is filled there, the cells switch to it. The section lives in a
+ * dateWindow until 7 Jan 2027 (the nightly cron re-renders pages carrying one), and
+ * the December-bridge line in its own window until 9 Dec.
+ */
+export const METRO_XMAS_AS_OF = "2026-12-03";
+
+/**
+ * Re-read TMB's press room by each date (a test fails otherwise): ATM's joint
+ * note came out on 5 Dec 2025 (read by 7 Dec), TMB's Christmas Eve note on 23 Dec
+ * and its New Year's Eve note on 30 Dec. If a notice is out, fill
+ * ANNOUNCED_2026_27.metro in christmas-transport.ts first, then move METRO_XMAS_AS_OF.
+ */
+export const METRO_XMAS_REREAD_BY = ["2026-12-07", "2026-12-23", "2026-12-30"] as const;
+
+/** The latest re-read date that has passed without a newer reading, or null. */
+export function metroXmasRereadDue(today: string, asOf: string = METRO_XMAS_AS_OF): string | null {
+  return METRO_XMAS_REREAD_BY.filter((date) => date <= today && asOf < date).at(-1) ?? null;
+}
+
+const XMAS_WINDOW = { from: "2026-12-01T00:00:00+01:00", until: "2027-01-07T00:00:00+01:00" } as const;
+const BRIDGE_WINDOW = { from: "2026-12-01T00:00:00+01:00", until: "2026-12-09T00:00:00+01:00" } as const;
+/** The December bridge: Saturday 5 to Tuesday 8 December 2026. */
+export const BRIDGE_DAYS = ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"] as const;
+
+const XMAS_DAY_NAME: Record<DayKey, Record<Locale, string>> = {
+  christmasEve: { ca: "Nit de Nadal", es: "Nochebuena", en: "Christmas Eve" },
+  christmas: { ca: "Nadal", es: "Navidad", en: "Christmas Day" },
+  santEsteve: { ca: "Sant Esteve", es: "San Esteban", en: "Sant Esteve" },
+  newYearsEve: { ca: "Nit de Cap d'Any", es: "Nochevieja", en: "New Year's Eve" },
+  newYear: { ca: "Any Nou", es: "Año Nuevo", en: "New Year's Day" },
+  reisEve: { ca: "Nit de Reis", es: "Víspera de Reyes", en: "Twelfth Night" },
+  reis: { ca: "Reis", es: "Reyes", en: "Epiphany" },
+};
+
+const BRIDGE_CLOSE: Record<Locale, Record<Close, string>> = {
+  ca: { midnight: "fins a mitjanit", two: "fins a les 2:00", allNight: "tota la nit", eleven: "fins a les 23:00" },
+  es: { midnight: "hasta medianoche", two: "hasta las 2:00", allNight: "toda la noche", eleven: "hasta las 23:00" },
+  en: { midnight: "until midnight", two: "until 2:00", allNight: "all night", eleven: "until 23:00" },
+};
+
+const XMAS_COPY: Record<
+  Locale,
+  {
+    title: string;
+    intro: string;
+    caption: string;
+    headers: string[];
+    none: string;
+    note: string;
+    pending: (read: string) => string;
+    announced: (url: string) => string;
+    plans: string;
+    bridge: (items: string) => string;
+  }
+> = {
+  ca: {
+    title: "Horari del metro per Nadal, Cap d'Any i Reis 2026-27",
+    intro: "Aquest any el dia de Nadal cau en divendres i Sant Esteve en dissabte: amb l'horari general de TMB, el metro tanca a les 23:00 la nit de Nadal, funciona fins a les 2:00 el dia 25 i tota la nit del 26 al 27. Per Cap d'Any no tanca, i la nit de Reis funciona fins a les 2:00, com cada vigília de festiu.",
+    caption: "Metro de Barcelona, dies de Nadal 2026-27",
+    headers: ["Dia", "Metro 2026-27", "La temporada passada (TMB)"],
+    none: "—",
+    note: "«Horari general»: les regles fixes de TMB aplicades als dies d'aquest any. La columna de la temporada passada és el que va publicar TMB per a aquell dia, amb l'any; un guió vol dir que les notes que citem no hi dedicaven cap línia pròpia.",
+    pending: (read) => `TMB encara no ha publicat els horaris especials de Nadal 2026-27 (sala de premsa de TMB consultada ${caEl(read)}). La temporada passada l'ATM va avançar els reforços el 5 de desembre i TMB va publicar l'horari de la nit de Nadal el 23 de desembre i el de Cap d'Any el 30; els avisos del 2024 i el 2025 van coincidir dia per dia amb l'horari general. Si TMB anuncia una altra hora, mana la de TMB.`,
+    announced: (url) => `La columna 2026-27 ja recull l'avís de TMB per a aquests dies ([font](${url})).`,
+    plans: `Què fer aquestes nits: ${b2link("christmasBarcelona", "ca", "Nadal a Barcelona")} i ${b2link("newYear", "ca", "Cap d'Any a Barcelona")}; per al bus, el NitBus, Rodalies, FGC i el tramvia de cada dia, mira l'apartat «Consells», més avall.`,
+    bridge: (items) => `**Pont de desembre:** ${items}.`,
+  },
+  es: {
+    title: "Horario del metro en Navidad, Nochevieja y Reyes 2026-27",
+    intro: "Este año Navidad cae en viernes y San Esteban en sábado: con el horario general de TMB, el metro cierra a las 23:00 en Nochebuena, funciona hasta las 2:00 el día 25 y toda la noche del 26 al 27. En Nochevieja no cierra, y la víspera de Reyes funciona hasta las 2:00, como cada víspera de festivo.",
+    caption: "Metro de Barcelona, días de Navidad 2026-27",
+    headers: ["Día", "Metro 2026-27", "La temporada pasada (TMB)"],
+    none: "—",
+    note: "«Horario general»: las reglas fijas de TMB aplicadas a los días de este año. La columna de la temporada pasada es lo que publicó TMB para ese día, con el año; un guion significa que las notas que citamos no le dedicaban una línea propia.",
+    pending: (read) => `TMB todavía no ha publicado los horarios especiales de Navidad 2026-27 (sala de prensa de TMB consultada el ${read}). La temporada pasada la ATM adelantó los refuerzos el 5 de diciembre y TMB publicó el horario de Nochebuena el 23 de diciembre y el de Nochevieja el 30; los avisos de 2024 y 2025 coincidieron día por día con el horario general. Si TMB anuncia otra hora, manda la de TMB.`,
+    announced: (url) => `La columna 2026-27 ya recoge el aviso de TMB para estos días ([fuente](${url})).`,
+    plans: `Qué hacer esas noches: ${b2link("christmasBarcelona", "es", "Navidad en Barcelona")} y ${b2link("newYear", "es", "Nochevieja en Barcelona")}; para el bus, el NitBus, Rodalies, FGC y el tranvía de cada día, mira el apartado «Consejos», más abajo.`,
+    bridge: (items) => `**Puente de diciembre:** ${items}.`,
+  },
+  en: {
+    title: "Barcelona metro hours at Christmas, New Year and Reis 2026-27",
+    intro: "This year Christmas Day is a Friday and Sant Esteve (26 December) a Saturday: on TMB's standing timetable the metro closes at 23:00 on Christmas Eve, runs until 2:00 on the 25th and all night from the 26th into the 27th. It does not close on New Year's Eve, and on 5 January, the eve of Epiphany, it runs until 2:00, as before any public holiday.",
+    caption: "Barcelona metro, Christmas days 2026-27",
+    headers: ["Day", "Metro 2026-27", "Last season (TMB)"],
+    none: "—",
+    note: "'Standing timetable': TMB's fixed rules applied to this year's days. The last-season column is what TMB published for that day, with its year; a dash means the notices we cite gave that day no line of its own.",
+    pending: (read) => `TMB has not published its 2026-27 Christmas hours yet (TMB press room checked on ${read}). Last season ATM announced the extra trains on 5 December, and TMB published the Christmas Eve hours on 23 December and the New Year's Eve service on the 30th; its 2024 and 2025 notices matched the standing timetable day for day. If TMB announces a different time, TMB's is the one that counts.`,
+    announced: (url) => `The 2026-27 column now carries TMB's notice for these days ([source](${url})).`,
+    plans: `What to do on those nights: ${b2link("christmasBarcelona", "en", "Christmas in Barcelona")} and ${b2link("newYear", "en", "New Year's Eve in Barcelona")}; for buses, NitBus, Rodalies, FGC and the tram day by day, see "Tips" below.`,
+    bridge: (items) => `**December bridge:** ${items}.`,
+  },
+};
+
+
+
+function dayLabel(iso: string, locale: Locale): string {
+  return `${WEEKDAY_NAMES[locale][weekdayIndex(iso)] ?? ""} ${shortDate(iso, locale)}`;
+}
+
+/** The Christmas table's rows: [day, 2026-27 hours, last season's]. */
+export function christmasMetroRows(locale: Locale): string[][] {
+  const t = XMAS_COPY[locale];
+  const metro = operatorByKey("metro");
+  return TRANSPORT_DAYS.map((day) => {
+    const last = metro.days[day];
+    return [
+      `${XMAS_DAY_NAME[day][locale]}: ${dayLabel(DAYS[day], locale)}`,
+      shortCell("metro", day, locale),
+      last ? `${last.short[locale]} (${last.year})` : t.none,
+    ];
+  });
+}
+
+/** "dissabte 5 de desembre, tota la nit; diumenge 6 de desembre, fins a mitjanit; ..." from TMB's rules. */
+export function bridgeLine(locale: Locale): string {
+  const items = BRIDGE_DAYS.map((iso) => `${dayLabel(iso, locale)}, ${BRIDGE_CLOSE[locale][metroDay(iso).close]}`).join("; ");
+  return XMAS_COPY[locale].bridge(items);
+}
+
+function christmasBlocks(locale: Locale): Block[] {
+  const t = XMAS_COPY[locale];
+  const read = dayMonthYear(METRO_XMAS_AS_OF, locale);
+  const announced = ANNOUNCED_2026_27.metro;
+  const on: Block[] = [
+    ...h2(t.title, t.intro),
+    table(t.caption, t.headers, christmasMetroRows(locale), t.note),
+    ...paras(announced ? t.announced(announced.url) : t.pending(read), t.plans),
+  ];
+  return [
+    { type: "dateWindow", ...XMAS_WINDOW, on } as Block,
+    { type: "dateWindow", ...BRIDGE_WINDOW, on: paras(bridgeLine(locale)) } as Block,
+  ];
+}
+
 function body(locale: Locale) {
   const t = COPY[locale];
   return [
@@ -420,6 +589,7 @@ function body(locale: Locale) {
     ...h2(t.sundayTitle, t.sunday),
     ...h2(t.specialTitle),
     list(...t.special),
+    ...christmasBlocks(locale),
     ...h2(t.closeTitle, t.close),
     ...h2(t.nightTitle, ...t.night),
     ...h2(t.tramTitle),

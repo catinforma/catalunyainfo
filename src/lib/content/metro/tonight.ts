@@ -1,4 +1,4 @@
-import { addDays, holidayOn, isAranOnly, longDate, weekdayIndex, WEEKDAY_NAMES } from "@/lib/content/holidays/calendar";
+import { addDays, holidayOn, isAranOnly, longDate, shortDate, weekdayIndex, WEEKDAY_NAMES } from "@/lib/content/holidays/calendar";
 import type { Locale } from "@/lib/i18n/config";
 
 /**
@@ -121,4 +121,76 @@ export function metroLines(today: string, locale: Locale, localHolidays: readonl
     tomorrow: `${t.tomorrow.replace("{weekday}", WEEKDAY_NAMES[locale][weekdayIndex(tomorrow)] ?? "")}, ${sentence(metroDay(tomorrow, localHolidays), locale)}.`,
     caveat: t.caveat,
   };
+}
+
+/**
+ * The next seven days at a glance, for the box's "next 7 days" fold (3 Dec 2026,
+ * lot 35C: GSC 6 Nov-3 Dec has "tomorrow metro timings", "horario metro viernes",
+ * "horario metro domingo" and "horari metro divendres" next to the "today"
+ * queries; the box answered only today and tomorrow). Same TMB rules as
+ * metroDay(), re-read 3 Dec 2026 on
+ * https://www.tmb.cat/ca/transport-barcelona/horari-metro-bus ("Divendres i
+ * vigílies de festius intersetmanals De 5.00 a 2.00 hores", "Dissabte Inici: a
+ * les 5.00 hores; servei continu tota la nit de dissabte a diumenge", "24 de
+ * desembre De 5.00 a 23.00 hores", "31 de desembre Servei continu tota la nit
+ * de Cap d'Any").
+ */
+const WEEK_COPY: Record<
+  Locale,
+  { title: string; open: string; continues: string; close: Record<Close, string>; holiday: string }
+> = {
+  ca: {
+    title: "Els pròxims 7 dies",
+    open: "5:00",
+    continues: "obert des de la nit anterior",
+    close: { midnight: "24:00", two: "2:00", allNight: "tota la nit", eleven: "23:00" },
+    holiday: "festiu",
+  },
+  es: {
+    title: "Los próximos 7 días",
+    open: "5:00",
+    continues: "abierto desde la noche anterior",
+    close: { midnight: "24:00", two: "2:00", allNight: "toda la noche", eleven: "23:00" },
+    holiday: "festivo",
+  },
+  en: {
+    title: "The next 7 days",
+    open: "5:00",
+    continues: "running since the night before",
+    close: { midnight: "midnight", two: "2:00", allNight: "all night", eleven: "23:00" },
+    holiday: "public holiday",
+  },
+};
+
+export interface MetroWeekRow {
+  date: string;
+  /** "divendres 4 de desembre" / "Friday 4 December". */
+  day: string;
+  /** "5:00 – 2:00", "5:00 – tota la nit", "obert des de la nit anterior – 24:00". */
+  hours: string;
+  holiday: boolean;
+}
+
+/** Seven rows from `today`: the day, its opening and closing, and whether it is a holiday. */
+export function metroWeek(today: string, locale: Locale, localHolidays: readonly string[] = []): { title: string; rows: MetroWeekRow[] } {
+  const t = WEEK_COPY[locale];
+  const rows = Array.from({ length: 7 }, (_, i) => {
+    const iso = addDays(today, i);
+    const day = metroDay(iso, localHolidays);
+    const weekday = WEEKDAY_NAMES[locale][weekdayIndex(iso)] ?? "";
+    const date = shortDate(iso, locale);
+    const holiday = isHoliday(iso, localHolidays);
+    return {
+      date: iso,
+      day: `${weekday} ${date}`,
+      hours: `${day.opensAtFive ? t.open : t.continues} – ${t.close[day.close]}`,
+      holiday,
+    };
+  });
+  return { title: t.title, rows };
+}
+
+/** The word printed after a holiday's hours. */
+export function weekHolidayLabel(locale: Locale): string {
+  return WEEK_COPY[locale].holiday;
 }
