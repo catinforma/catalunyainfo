@@ -23,7 +23,8 @@ import {
   type Calendar,
 } from "../src/lib/programmatic/working-days/engine.ts";
 import { CALC_COPY, DEFAULT_EXAMPLE, NATIONAL_ID, communityPlaceId, WD_LOCALES, itemHolidays, itemInfo, packDates, unpackDates, workingDaysEditions } from "../src/lib/programmatic/working-days/copy.ts";
-import { WD_META, calendarFor, findItem, pageFigures, workingDaysFaq } from "../src/lib/programmatic/working-days/page.ts";
+import { KEY_PLACES, WD_META, calendarFor, findItem, keyMonthCounts, pageFigures, workingDaysFaq, workingDaysKeyFacts } from "../src/lib/programmatic/working-days/page.ts";
+import { paidLeavePath } from "../src/lib/programmatic/paid-leave/copy.ts";
 import { nationalDates, region2026, workingDaysData, workingDaysSitemapEntries } from "../src/lib/programmatic/working-days/places.ts";
 import {
   AGE_2026_ANNEX,
@@ -412,4 +413,48 @@ test("links: every Spain 2027 community page opens the calculator on a place it 
   for (const file of ["src/components/programmatic/spain-2027/pages.tsx", "src/components/programmatic/spain-2027/pages-intl.tsx"]) {
     assert.match(read(file), /<WorkingDaysCommunityLink locale=/, file);
   }
+});
+
+/* ------------------------------------------------- key facts (lot 37B) */
+
+test("key facts: this month, next month and the two years, for Spain, Catalonia and Madrid, from the engine (3 Dec 2026)", () => {
+  const data = workingDaysData("es");
+  const f = pageFigures(data, "es");
+  const rows = keyMonthCounts(data, "2026-12-03");
+  assert.deepEqual(rows.map((r) => r.span), ["2026-12", "2027-01", "2026", "2027"]);
+  const [dec, jan, y26, y27] = rows;
+  // All of Spain = the monthly table's column (the same engine and data).
+  assert.equal(dec!.counts[0], f.monthly[11]!.y2026);
+  assert.equal(jan!.counts[0], f.monthly[0]!.y2027);
+  assert.equal(y26!.counts[0], f.totals.y2026);
+  assert.equal(y27!.counts[0], f.totals.y2027);
+  // A region only adds holidays: never more days than all of Spain.
+  for (const r of rows) for (const n of r.counts.slice(1)) assert.ok(n <= r.counts[0]!, `${r.span}: ${r.counts}`);
+  // December 2026, Mon-Fri 23 days: 8 and 25 Dec everywhere (BOE-A-2025-21667); Madrid also moves 6 Dec to Monday 7 Dec.
+  assert.deepEqual(dec!.counts, [21, 21, 20]);
+  // Each count equals the calculator's own count mode for that place and span.
+  for (const [i, place] of KEY_PLACES.entries()) {
+    const r = countWorkingDays("2027-01-01", "2027-01-31", calendarFor(data, place), { rules: "general" });
+    assert.ok(r.ok && r.working === jan!.counts[i], place);
+  }
+  // Past the covered years a row is left out, never invented.
+  assert.deepEqual(keyMonthCounts(data, "2027-12-15").map((r) => r.span), ["2027-12", "2027"]);
+  assert.deepEqual(keyMonthCounts(data, "2026-06-30").map((r) => r.span), ["2026-06", "2026-07", "2026", "2027"]);
+});
+
+test("key facts: words in ca/es/en, the paid-leave link, and the page renders them above the calculator", () => {
+  for (const l of WD_LOCALES) {
+    const facts = workingDaysKeyFacts(workingDaysData(l), "2026-12-03", l);
+    assert.equal(facts.length, 6, l);
+    assert.deepEqual(facts.slice(0, 4).map((x) => x.label), {
+      es: ["Diciembre de 2026", "Enero de 2027", "Todo 2026", "Todo 2027"],
+      ca: ["Desembre de 2026", "Gener de 2027", "Tot el 2026", "Tot el 2027"],
+      en: ["December 2026", "January 2027", "All of 2026", "All of 2027"],
+    }[l]);
+    const all = facts.map((x) => x.value).join(" ");
+    assert.ok(all.includes(`(${paidLeavePath(l)})`), l);
+    assert.doesNotMatch(all, /undefined|NaN/, l);
+  }
+  const page = readFileSync(join(import.meta.dirname, "..", "src/components/programmatic/working-days/WorkingDaysPage.tsx"), "utf8");
+  assert.match(page, /<KeyFacts [^]*workingDaysKeyFacts\(data, madridToday\(\), locale\)[^]*<WorkingDaysCalculator/);
 });

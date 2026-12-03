@@ -1,15 +1,21 @@
 import type { MetadataRoute } from "next";
 
+import { pensionPath } from "@/lib/programmatic/pensions-2027/copy";
+import { OFFICIAL_2027 } from "@/lib/programmatic/pensions-2027/rules";
+import { retirementPath } from "@/lib/programmatic/retirement-age/copy";
 import { absoluteUrl } from "@/lib/site";
 
-import { NC_LOCALES, euros, ncEditions, perMonth, whole, type NcLocale } from "./copy";
+import { NC_LOCALES, elDay, euros, ncEditions, perMonth, perYear, whole, type NcLocale } from "./copy";
 import { calculateOk, pncCase, workCompatibility, type PncInput, type PncResult } from "./engine";
 import {
   DISABILITY_MIN,
   DISABILITY_THIRD_PERSON,
   FREE_INCOME,
   GENCAT_ANSWER_DAYS,
+  GENCAT_COMPLEMENT_MAX_MONTHLY,
   MINIMUM_ANNUAL,
+  MINIMUM_SHARE,
+  PNC_2027_CHECKED_ON,
   PNC_ANNUAL,
   RENT_SUPPLEMENT,
   RESIDENCE_YEARS,
@@ -147,6 +153,61 @@ export function ncSitemapEntries(lastModified: string = RULES_AS_OF): MetadataRo
     priority: locale === "es" ? 0.8 : 0.6,
     alternates: { languages },
   }));
+}
+
+/**
+ * The key facts above the calculator (lot 37B, 3 Dec 2026): the answer to "cuánto es la pensión no contributiva
+ * 2026", "pensión no contributiva matrimonio 2026", "complemento pnc cataluña 2026" and "2027" (GSC 28 days) in
+ * one list, every figure from the rules. Values use the `**bold**` / `[label](/path/)` markdown of mdLinks.
+ * The 2027 line reads pensions-2027 OFFICIAL_2027: while it is null, "not in the BOE yet, checked on <day>"
+ * (guard PNC_2027_RECHECK_BY in the tests).
+ */
+export function ncKeyFacts(locale: NcLocale): { label: string; value: string }[] {
+  const h = headline();
+  const M = (n: number) => perMonth(n, locale);
+  const Y = (n: number) => perYear(n, locale);
+  const P = (n: number) => whole(n, locale);
+  const checked = elDay(PNC_2027_CHECKED_ON, locale);
+  const pnc2027 = OFFICIAL_2027?.pncAnnual ?? null;
+  const pension = pensionPath(locale);
+  const retirement = retirementPath(locale);
+  const y2027 =
+    pnc2027 === null
+      ? {
+          es: `Aún no está en el BOE (revisado ${checked}). La ley la sube al menos lo mismo que las contributivas: [la subida de 2027 con el IPC](${pension}).`,
+          ca: `Encara no és al BOE (revisat ${checked}). La llei l'apuja almenys el mateix que les contributives: [la pujada del 2027 amb l'IPC](${pension}).`,
+          en: `Not in the BOE yet (checked ${checked}). By law it rises at least as much as contributory pensions: [the 2027 rise from the CPI](${pension}).`,
+        }[locale]
+      : { es: `**${M(monthly(pnc2027))}** (${Y(pnc2027)})`, ca: `**${M(monthly(pnc2027))}** (${Y(pnc2027)})`, en: `**${M(monthly(pnc2027))}** (${Y(pnc2027)})` }[locale];
+  return {
+    es: [
+      { label: "En 2026, sin otros ingresos", value: `**${M(h.monthly)}** en 14 pagas (${Y(h.annual)})` },
+      { label: "Lo mínimo", value: `${M(h.minMonthly)} (el ${P(MINIMUM_SHARE)})` },
+      { label: "Matrimonio, los dos la cobran", value: `${M(h.coupleMonthly)} cada uno` },
+      { label: "Complemento de alquiler", value: `${Y(h.rent)}, en un solo pago` },
+      { label: "En Cataluña, además", value: `hasta ${M(GENCAT_COMPLEMENT_MAX_MONTHLY)} de [prestación complementaria](#cataluna) de la Generalitat, si no puedes trabajar` },
+      { label: "En 2027", value: y2027 },
+      { label: "Con 15 años cotizados o más", value: `mira la contributiva: [¿a qué edad te puedes jubilar?](${retirement})` },
+    ],
+    ca: [
+      { label: "El 2026, sense altres ingressos", value: `**${M(h.monthly)}** en 14 pagues (${Y(h.annual)})` },
+      { label: "El mínim", value: `${M(h.minMonthly)} (el ${P(MINIMUM_SHARE)})` },
+      { label: "Matrimoni, tots dos la cobren", value: `${M(h.coupleMonthly)} cadascú` },
+      { label: "Complement de lloguer", value: `${Y(h.rent)}, en un sol pagament` },
+      { label: "A Catalunya, a més", value: `fins a ${M(GENCAT_COMPLEMENT_MAX_MONTHLY)} de [prestació complementària](#cataluna) de la Generalitat, si no pots treballar` },
+      { label: "El 2027", value: y2027 },
+      { label: "Amb 15 anys cotitzats o més", value: `mira la contributiva: [a quina edat et pots jubilar?](${retirement})` },
+    ],
+    en: [
+      { label: "2026, with no other income", value: `**${M(h.monthly)}** in 14 payments (${Y(h.annual)})` },
+      { label: "The minimum", value: `${M(h.minMonthly)} (${P(MINIMUM_SHARE)})` },
+      { label: "Married couple, both entitled", value: `${M(h.coupleMonthly)} each` },
+      { label: "Rent supplement", value: `${Y(h.rent)}, paid once` },
+      { label: "In Catalonia, also", value: `up to ${M(GENCAT_COMPLEMENT_MAX_MONTHLY)} from the Generalitat's [complementary benefit](#cataluna), if you cannot work` },
+      { label: "In 2027", value: y2027 },
+      { label: "With 15 or more years of contributions", value: `see the contributory pension: [when can you retire?](${retirement})` },
+    ],
+  }[locale];
 }
 
 /** The FAQ, with every figure from the rules (also the FAQPage JSON-LD). */

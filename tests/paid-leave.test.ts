@@ -359,3 +359,37 @@ test("date guard: from 1 January 2027 the paid-leave rules need re-reading", () 
   // the page title's year ("Permisos laborales 2026").
   assert.ok(Date.now() < Date.parse(`${RULES_UNTIL}T00:00:00Z`), "Permisos laborales: re-read the rules for 2027");
 });
+
+/* ------------------------------------------------------- lot 37B, 3 Dec 2026 */
+
+test("page (37B): the table sits right under the calculator, then kinship, the ad and the 26 Nov changes", () => {
+  const page = read(PAGE);
+  const at = (needle: string) => {
+    const i = page.indexOf(needle);
+    assert.ok(i > 0, needle);
+    return i;
+  };
+  const order = [
+    "<PaidLeaveCalculator ",
+    "<CalculatorNextStep ",
+    '<h2 id="tabla">',
+    "QUOTE.et373intro",
+    "<KinTable ",
+    '<AdSlot kind="top"',
+    '<h2 id="cambios-26-noviembre">',
+    '<h2 id="naturales-o-laborables">',
+  ].map(at);
+  for (let i = 1; i < order.length; i++) assert.ok(order[i - 1]! < order[i]!, `order ${i}`);
+});
+
+test("page (37B): the grandchild-birth / sister-giving-birth question in ca/es/en, answered from art. 37.3.b's hospitalisation (5 days) and art. 48.4", () => {
+  const page = read(PAGE);
+  assert.match(page, /¿Hay permiso por el nacimiento de un nieto o el parto de una hermana\?/);
+  assert.match(page, /Hi ha permís pel naixement d'un nét o el part d'una germana\?/);
+  assert.match(page, /Is there leave for the birth of a grandchild or a sister giving birth\?/);
+  assert.equal(page.match(/\$\{R\.illness\.days\} (días|dies|days) \(art\. 37\.3\.b\)/g)?.length, 3);
+  // The quoted ET text: hospitalisation of relatives up to the second degree, by blood or marriage.
+  assert.match(QUOTE.illness, /hospitalización[^]*parientes hasta el segundo grado por consanguinidad o afinidad/);
+  assert.equal(SHORT_RULES.illness.days, 5);
+  assert.equal(SHORT_RULES.illness.article, "37.3.b");
+});

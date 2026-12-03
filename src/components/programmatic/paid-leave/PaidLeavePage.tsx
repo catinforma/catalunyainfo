@@ -374,6 +374,7 @@ export function PaidLeaveRoute({ locale }: { locale: PlLocale }) {
       { q: "¿Cuántos días de permiso por fallecimiento hay en Cataluña?", a: `Los mismos que en toda España: el Estatuto de los Trabajadores es ley laboral del Estado (el Real Decreto-ley 42/2026 se dicta como «${QUOTE.rdl42competence}»). En Cataluña, ${R.death.days} días laborables por el cónyuge, la pareja de hecho, los padres o los hijos, y ${R.death2.days} (${R.death2.days + R.death2.travelExtra} con desplazamiento) por abuelos, nietos, hermanos o familia política hasta segundo grado, con los festivos de Cataluña fuera del cómputo. Tu convenio puede dar más.` },
       { q: "¿Cuántos días me dan por fallecimiento de un abuelo, un nieto o un hermano?", a: `${R.death2.days} días laborables, o ${R.death2.days + R.death2.travelExtra} si tienes que desplazarte: son familiares de segundo grado de consanguinidad (Código Civil, art. 918). Lo mismo por un familiar de primer o segundo grado por afinidad. Los paga la empresa.` },
       { q: "¿Cuántos días me dan por hospitalización de un familiar?", a: `${R.illness.days} días, por hospitalización, accidente o enfermedad grave, o una intervención sin ingreso que necesite reposo en casa, de un familiar hasta segundo grado, tu pareja o alguien que conviva contigo y necesite tu cuidado.` },
+      { q: "¿Hay permiso por el nacimiento de un nieto o el parto de una hermana?", a: `Como nacimiento, no: el permiso por nacimiento (art. 48.4) es solo de los progenitores. Pero si tu hija o tu hermana queda ingresada en el hospital por el parto, es la hospitalización de un pariente hasta segundo grado: ${R.illness.days} días (art. 37.3.b), igual que con un familiar por afinidad hasta ese grado. Tu convenio puede concretarlo o mejorarlo.` },
       { q: "¿Los días de permiso son naturales o laborables?", a: daysText[0] },
       { q: "¿Cuántas semanas es el permiso de paternidad en 2026?", a: `Por los nacimientos desde el 26 de noviembre de 2026, ${BIRTH.totalWeeks} semanas para cada progenitor (${BIRTH.single.totalWeeks} en familia monoparental): ${BIRTH.mandatoryWeeks} obligatorias tras el parto, ${BIRTH.flexibleWeeks} hasta que el bebé cumpla un año y ${BIRTH.childcareWeeks} hasta los 8 años; la semana nueva se puede pedir desde el 1 de marzo de 2027 (Real Decreto-ley 42/2026). Por los nacimientos anteriores, ${BIRTH.before.totalWeeks} semanas (${BIRTH.before.single.totalWeeks}). Lo paga la Seguridad Social al ${BIRTH.benefitPct} % de la base reguladora.` },
       { q: "¿El permiso parental de 8 semanas es retribuido?", a: parentalText },
@@ -385,6 +386,7 @@ export function PaidLeaveRoute({ locale }: { locale: PlLocale }) {
       { q: "Quants dies de permís per defunció hi ha a Catalunya?", a: `Els mateixos que a tot Espanya: l'Estatut dels treballadors és llei laboral de l'Estat (el Reial decret llei 42/2026 es dicta com a «${QUOTE.rdl42competence}», legislació laboral). A Catalunya, ${R.death.days} dies laborables pel cònjuge, la parella de fet, els pares o els fills, i ${R.death2.days} (${R.death2.days + R.death2.travelExtra} amb desplaçament) per avis, néts, germans o família política fins al segon grau, amb els festius de Catalunya fora del còmput. El teu conveni en pot donar més.` },
       { q: "Quants dies em donen per la mort d'un avi, un nét o un germà?", a: `${R.death2.days} dies laborables, o ${R.death2.days + R.death2.travelExtra} si t'has de desplaçar: són familiars de segon grau de consanguinitat (Codi civil, art. 918). El mateix per un familiar de primer o segon grau per afinitat. Els paga l'empresa.` },
       { q: "Quants dies em donen per hospitalització d'un familiar?", a: `${R.illness.days} dies, per hospitalització, accident o malaltia greu, o una intervenció sense ingrés que necessiti repòs a casa, d'un familiar fins al segon grau, la teva parella o algú que convisqui amb tu i necessiti la teva cura.` },
+      { q: "Hi ha permís pel naixement d'un nét o el part d'una germana?", a: `Com a naixement, no: el permís per naixement (art. 48.4) és només dels progenitors. Però si la teva filla o la teva germana queda ingressada a l'hospital pel part, és l'hospitalització d'un parent fins al segon grau: ${R.illness.days} dies (art. 37.3.b), igual que amb un familiar per afinitat fins a aquest grau. El teu conveni ho pot concretar o millorar.` },
       { q: "Els dies de permís són naturals o laborables?", a: daysText[0] },
       { q: "Quantes setmanes és el permís de paternitat el 2026?", a: `Pels naixements des del 26 de novembre de 2026, ${BIRTH.totalWeeks} setmanes per a cada progenitor (${BIRTH.single.totalWeeks} en família monoparental): ${BIRTH.mandatoryWeeks} obligatòries després del part, ${BIRTH.flexibleWeeks} fins que el nadó faci un any i ${BIRTH.childcareWeeks} fins als 8 anys; la setmana nova es pot demanar des de l'1 de març de 2027 (Reial decret llei 42/2026). Pels naixements anteriors, ${BIRTH.before.totalWeeks} setmanes (${BIRTH.before.single.totalWeeks}). El paga la Seguretat Social al ${BIRTH.benefitPct} % de la base reguladora.` },
       { q: "El permís parental de 8 setmanes és retribuït?", a: parentalText },
@@ -396,6 +398,7 @@ export function PaidLeaveRoute({ locale }: { locale: PlLocale }) {
       { q: "How many days of bereavement leave are there in Catalonia?", a: `The same as in the rest of Spain: the Workers' Statute is State labour law (Royal Decree-law 42/2026 is passed as «${QUOTE.rdl42competence}», labour legislation). In Catalonia, ${R.death.days} working days for a spouse, registered partner, parent or child, and ${R.death2.days} (${R.death2.days + R.death2.travelExtra} if you travel) for grandparents, grandchildren, siblings or in-laws up to the second degree, with Catalonia's holidays left out of the count. Your collective agreement can give more.` },
       { q: "How many days off when a grandparent, grandchild or sibling dies?", a: `${R.death2.days} working days, or ${R.death2.days + R.death2.travelExtra} if you have to travel: they are second-degree blood relatives (Civil Code, art. 918). The same for a first- or second-degree in-law. Your employer pays them.` },
       { q: "How many days for a relative in hospital?", a: `${R.illness.days} days, for hospitalisation, a serious accident or illness, or outpatient surgery needing rest at home, of a relative up to the second degree, your partner, or someone living with you who needs your care.` },
+      { q: "Is there leave for the birth of a grandchild or a sister giving birth?", a: `Not as birth leave: birth leave (art. 48.4) is only for the parents. But if your daughter or sister is admitted to hospital to give birth, that is the hospitalisation of a relative up to the second degree: ${R.illness.days} days (art. 37.3.b), as for an in-law up to that degree. Your collective agreement can spell it out or improve it.` },
       { q: "Are leave days calendar days or working days?", a: daysText[0] },
       { q: "How long is paternity and maternity leave in Spain in 2026?", a: `For births from 26 November 2026, ${BIRTH.totalWeeks} weeks for each parent (${BIRTH.single.totalWeeks} for a single parent): ${BIRTH.mandatoryWeeks} mandatory after the birth, ${BIRTH.flexibleWeeks} until the baby turns one and ${BIRTH.childcareWeeks} until age 8; the new week can be requested from 1 March 2027 (Royal Decree-law 42/2026). For earlier births, ${BIRTH.before.totalWeeks} weeks (${BIRTH.before.single.totalWeeks}). Social Security pays ${BIRTH.benefitPct}% of the daily base.` },
       { q: "Is the 8-week parental leave paid?", a: parentalText },
@@ -514,17 +517,6 @@ export function PaidLeaveRoute({ locale }: { locale: PlLocale }) {
               <SourceMethod spec={calcSourceMethod("paid-leave")} locale={locale} />
               <CalculatorNextStep current="paid-leave" locale={locale} />
 
-              <h2 id="cambios-26-noviembre">{changes.h}</h2>
-              <ul>
-                {changes.items.map((i) => (
-                  <li key={i}>{i}</li>
-                ))}
-              </ul>
-              <p>{changes.status}</p>
-              {quote(QUOTE.rdl42inForce, SOURCES.rdl42.url, `Real Decreto-ley 42/2026, disposición final quinta (${SOURCES.rdl42.ref})`)}
-              {quote(QUOTE.ce86, SOURCES.ce.url, L(locale, { es: "Constitución Española, art. 86.2", ca: "Constitució espanyola, art. 86.2", en: "Spanish Constitution, art. 86.2" }))}
-
-              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <h2 id="tabla">{h.table}</h2>
               <div className="ci-table-scroll mt-4">
                 <table className="ci-local-table ci-stack-table">
@@ -560,6 +552,18 @@ export function PaidLeaveRoute({ locale }: { locale: PlLocale }) {
               <KinTable locale={locale} />
               {quote(QUOTE.cc918, SOURCES.cc.url, L(locale, { es: "Código Civil, art. 918", ca: "Codi civil espanyol, art. 918", en: "Spanish Civil Code, art. 918" }) + ` (${SOURCES.cc.ref})`)}
               {quote(QUOTE.cc919, SOURCES.cc.url, L(locale, { es: "Código Civil, art. 919", ca: "Codi civil espanyol, art. 919", en: "Spanish Civil Code, art. 919" }) + ` (${SOURCES.cc.ref})`)}
+
+              <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
+
+              <h2 id="cambios-26-noviembre">{changes.h}</h2>
+              <ul>
+                {changes.items.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+              <p>{changes.status}</p>
+              {quote(QUOTE.rdl42inForce, SOURCES.rdl42.url, `Real Decreto-ley 42/2026, disposición final quinta (${SOURCES.rdl42.ref})`)}
+              {quote(QUOTE.ce86, SOURCES.ce.url, L(locale, { es: "Constitución Española, art. 86.2", ca: "Constitució espanyola, art. 86.2", en: "Spanish Constitution, art. 86.2" }))}
 
               <h2 id="naturales-o-laborables">{h.days}</h2>
               <p>{daysText[0]}</p>

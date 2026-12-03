@@ -9,6 +9,7 @@ import type { ReactNode } from "react";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { KeyFacts } from "@/components/programmatic/calculators/KeyFacts";
 import { CalculatorNextStep, MoreCalculators } from "@/components/programmatic/calculators/MoreCalculators";
 import { CalcEmbedFrame } from "@/components/programmatic/embed-calc/CalcEmbedBox";
 import { WorkingDaysEmbedPicker } from "@/components/programmatic/embed-calc/WorkingDaysEmbedPicker";
@@ -17,6 +18,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getMessages } from "@/lib/i18n";
 import { hubCrumb } from "@/lib/programmatic/calculators/hub";
+import { madridToday } from "@/lib/programmatic/calculators/rules-year";
 import { BOE_2026 } from "@/lib/programmatic/holidays/boe-2026";
 import { BOE_2027 } from "@/lib/programmatic/holidays/boe-2027";
 import { SNAPSHOT, councilApprovedTowns, nextYearPublished } from "@/lib/programmatic/holidays/data";
@@ -27,7 +29,7 @@ import { CITIES } from "@/lib/programmatic/spain-2027/cities";
 import { editionHubPath } from "@/lib/programmatic/spain-2027/editions";
 import { spainHubPath } from "@/lib/programmatic/spain-2027/paths";
 import { DEFAULT_EXAMPLE, DEFAULT_PLACE, DEFAULT_SPAN, dateText, shortDate, workingDaysEditions, workingDaysPath, type WdLocale } from "@/lib/programmatic/working-days/copy";
-import { SPAN_FROM, SPAN_TO, WD_META, pageFigures, workingDaysFaq } from "@/lib/programmatic/working-days/page";
+import { SPAN_FROM, SPAN_TO, WD_META, pageFigures, workingDaysFaq, workingDaysKeyFacts } from "@/lib/programmatic/working-days/page";
 import { workingDaysData } from "@/lib/programmatic/working-days/places";
 import { AGE_2026, AGE_2027, AGE_2027_CHECKED_ON, LEGAL_TEXTS, RULES_AS_OF, type LegalText } from "@/lib/programmatic/working-days/rules";
 import { breadcrumbSchema, calculatorAppSchema, graph } from "@/lib/seo/jsonld";
@@ -304,6 +306,8 @@ export function WorkingDaysRoute({ locale }: { locale: WdLocale }) {
 
           <div className="ci-shell py-10">
             <div className="ci-prose">
+              {/* The month and year counts follow the day of the server render (deploy or publish); no date guard needed. */}
+              <KeyFacts label={L(locale, { es: "Días hábiles: de lunes a viernes, sin festivos nacionales ni autonómicos", ca: "Dies hàbils: de dilluns a divendres, sense festius nacionals ni autonòmics", en: "Working days: Monday to Friday, without national or regional holidays" })} facts={workingDaysKeyFacts(data, madridToday(), locale)} />
               <WorkingDaysCalculator locale={locale} data={data} initial={initial} />
               <SourceMethod spec={calcSourceMethod("working-days")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">{disclaimer}</p>

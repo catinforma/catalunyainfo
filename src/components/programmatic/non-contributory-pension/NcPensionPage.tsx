@@ -9,6 +9,7 @@ import type { ReactNode } from "react";
 
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { KeyFacts } from "@/components/programmatic/calculators/KeyFacts";
 import { CalculatorNextStep, MoreCalculators } from "@/components/programmatic/calculators/MoreCalculators";
 import { mdLinks } from "@/components/programmatic/calculators/md-links";
 import { ShareBar } from "@/components/share/ShareBar";
@@ -24,7 +25,7 @@ import { pensionPath } from "@/lib/programmatic/pensions-2027/copy";
 import { subsidyPath } from "@/lib/programmatic/unemployment-subsidy/copy";
 import { elDay, euros, ncEditions, ncPath, perMonth, perYear, whole, type NcLocale } from "@/lib/programmatic/non-contributory-pension/copy";
 import type { PncResult } from "@/lib/programmatic/non-contributory-pension/engine";
-import { DEFAULT_INPUT, examples, headline, ncFaq, ncMeta, workExamples, type ExampleId } from "@/lib/programmatic/non-contributory-pension/page";
+import { DEFAULT_INPUT, examples, headline, ncFaq, ncKeyFacts, ncMeta, workExamples, type ExampleId } from "@/lib/programmatic/non-contributory-pension/page";
 import {
   ABSENCE_DAYS,
   AMOUNTS_YEAR,
@@ -514,6 +515,7 @@ export function NcPensionRoute({ locale }: { locale: NcLocale }) {
 
           <div className="ci-shell py-10">
             <div className="ci-prose">
+              <KeyFacts label={L(locale, { es: "La pensión no contributiva en cifras", ca: "La pensió no contributiva en xifres", en: "The non-contributory pension in figures" })} facts={ncKeyFacts(locale)} />
               <NcPensionCalculator locale={locale} initial={DEFAULT_INPUT} asOf={RULES_AS_OF} />
               <SourceMethod spec={calcSourceMethod("non-contributory-pension")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">

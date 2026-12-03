@@ -1,6 +1,8 @@
 import { countWorkingDays, daysInMonth, deadline, type Calendar, type CountResult, type DeadlineResult, type DayRules } from "./engine";
 import { DEFAULT_EXAMPLE, DEFAULT_PLACE, NATIONAL_ID, dateText, itemHolidays, shortDate, type WdData, type WdItem, type WdLocale } from "./copy";
 import { COVER_FROM, COVER_TO } from "./rules";
+import { CATALONIA_ID } from "@/lib/programmatic/leave-2027/copy";
+import { paidLeavePath } from "@/lib/programmatic/paid-leave/copy";
 
 /**
  * The page's worked examples and its monthly table, computed with the engine
@@ -141,6 +143,92 @@ export function pageFigures(data: WdData, locale: WdLocale): PageFigures {
     totals,
     cases,
   };
+}
+
+/* -------------------------------------------------------------------------- */
+/* Key facts above the calculator (lot 37B, 3 Dec 2026)                        */
+/* -------------------------------------------------------------------------- */
+
+/** The places of the key facts: all of Spain, all of Catalonia and the whole Comunidad de Madrid (no local holidays). */
+export const KEY_PLACES = [NATIONAL_ID, CATALONIA_ID, "madrid/all"] as const;
+
+export interface MonthCount {
+  /** "2026-12" for a month, "2026" for a whole year. */
+  span: string;
+  /** Monday-to-Friday days without the place's holidays, per KEY_PLACES. */
+  counts: number[];
+}
+
+/**
+ * "dias habiles diciembre 2026", "cuantos dias habiles tiene noviembre 2026", "dias habiles 2027" (GSC 28 days to
+ * 3 Dec 2026: the page's most frequent queries): the month of `today` and the next one, then the year of `today` and
+ * the next, inside the holidays the page covers (COVER_FROM-COVER_TO). Computed by the engine with the calculator's
+ * data, so they move with the server render (deploy or publish) and never need a date guard; past COVER_TO a row
+ * is simply left out (COVER_EXTEND_BY already guards the coverage).
+ */
+export function keyMonthCounts(data: WdData, today: string): MonthCount[] {
+  const cals = KEY_PLACES.map((p) => calendarFor(data, p));
+  const count = (from: string, to: string) => cals.map((c, i) => must(countWorkingDays(from, to, c, WEEK), `key ${from} ${KEY_PLACES[i]}`).working);
+  const y = Number(today.slice(0, 4));
+  const m = Number(today.slice(5, 7));
+  const months = [
+    [y, m],
+    m === 12 ? [y + 1, 1] : [y, m + 1],
+  ] as const;
+  const out: MonthCount[] = [];
+  for (const [yy, mm] of months) {
+    const mo = String(mm).padStart(2, "0");
+    const from = `${yy}-${mo}-01`;
+    const to = `${yy}-${mo}-${String(daysInMonth(yy, mm)).padStart(2, "0")}`;
+    if (from < COVER_FROM || to > COVER_TO) continue;
+    out.push({ span: `${yy}-${mo}`, counts: count(from, to) });
+  }
+  for (const yy of [y, y + 1]) {
+    if (`${yy}-01-01` < COVER_FROM || `${yy}-12-31` > COVER_TO) continue;
+    out.push({ span: String(yy), counts: count(`${yy}-01-01`, `${yy}-12-31`) });
+  }
+  return out;
+}
+
+const MONTH_NAMES: Record<WdLocale, string[]> = {
+  es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+  ca: ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"],
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+};
+
+function spanLabel(span: string, locale: WdLocale): string {
+  if (span.length === 4) return { es: `Todo ${span}`, ca: `Tot el ${span}`, en: `All of ${span}` }[locale];
+  const name = MONTH_NAMES[locale][Number(span.slice(5, 7)) - 1]!;
+  const y = span.slice(0, 4);
+  if (locale !== "en") return `${name[0]!.toUpperCase()}${name.slice(1)} de ${y}`;
+  return `${name} ${y}`;
+}
+
+/** The key facts' label/value pairs (mdLinks markdown): one line per month or year, then where the local holidays go. */
+export function workingDaysKeyFacts(data: WdData, today: string, locale: WdLocale): { label: string; value: string }[] {
+  const where = {
+    es: ["en toda España", "en Cataluña", "en la Comunidad de Madrid"],
+    ca: ["a tot Espanya", "a Catalunya", "a la Comunitat de Madrid"],
+    en: ["in all of Spain", "in Catalonia", "in the Comunidad de Madrid"],
+  }[locale];
+  const rows = keyMonthCounts(data, today).map((r) => ({
+    label: spanLabel(r.span, locale),
+    value: r.counts.map((n, i) => (i === 0 ? `**${n}** ${where[i]}` : `${n} ${where[i]}`)).join(" · "),
+  }));
+  const leave = paidLeavePath(locale);
+  return [
+    ...rows,
+    {
+      es: { label: "Fiestas locales", value: "cada una que cae entre semana resta un día: elige tu municipio en la calculadora" },
+      ca: { label: "Festes locals", value: "cada una que cau entre setmana resta un dia: tria el teu municipi a la calculadora" },
+      en: { label: "Local holidays", value: "each one on a weekday takes off one more day: pick your town in the calculator" },
+    }[locale],
+    {
+      es: { label: "Días de un permiso", value: `[cuántos te da el Estatuto y qué día acaban](${leave})` },
+      ca: { label: "Dies d'un permís", value: `[quants te'n dona l'Estatut i quin dia acaben](${leave})` },
+      en: { label: "Days of paid leave", value: `[how many the Workers' Statute gives and when they end](${leave})` },
+    }[locale],
+  ];
 }
 
 /* -------------------------------------------------------------------------- */
