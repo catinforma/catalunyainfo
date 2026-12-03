@@ -66,11 +66,34 @@
  * second half of 2026 simply has no such draw: Annex 1 La Diada, Annex 2 La
  * Castanyada, Annex 3 Cap d'Any).
  *
+ * ## Re-read on 3 Dec 2026 (worker 37A, curl + grep; RULES_AS_OF moved)
+ *
+ *  - BOE consolidated text "Última actualización publicada el 25/11/2026";
+ *    the open-data API (texto/bloque/datrigesimatercera) still lists the
+ *    same three versions, the last in force since 5 Jul 2018 (BOE-A-2018-9268):
+ *    "Estarán exentos del gravamen especial los premios cuyo importe íntegro
+ *    sea igual o inferior a 40.000 euros", "El porcentaje de retención o
+ *    ingreso a cuenta será el 20 por ciento". No 2027 change.
+ *  - AEAT notice of 17/12/2024 (still "Página actualizada" 17/12/2024): the
+ *    exemption sentence and the identification sentence quoted in QUOTE
+ *    (aeatExempt, identify), the 100,000 € example, the shared-prize text.
+ *  - AEAT manual page (17/03/2026), non-residents page (02/10/2026, modelo
+ *    210 subapartado G), modelo 136 and modelo 230 pages (both "Página
+ *    actualizada" 01/12/2026, same procedures).
+ *  - DOGC 9640 PDF (portaldogc PdfProviderServlet?documentId=1041354):
+ *    "La data de realització del sorteig és el 31 de desembre de 2026",
+ *    "El preu del bitllet és de deu (10) euros", 200.000 / 65.000 / 30.000.
+ *  - SELAE: still 403 from the server (and from WebFetch). No BOE resolution
+ *    publishes the Christmas programme since 2010 (BOE-A-2010-19540 is the
+ *    last one found), so the 2026 prizes stay SELAE's PDF as read on 31 Oct,
+ *    pending the owner's PC read (PROGRAMME_CONFIRMED, lottery-check/programme.ts,
+ *    by 14 Dec).
+ *
  * A test fails from RULES_UNTIL: re-read DA 33ª on the BOE (any 2027 change),
  * the AEAT pages, SELAE's 2027 programmes and the DOGC, then move both dates.
  */
 
-export const RULES_AS_OF = "2026-11-17";
+export const RULES_AS_OF = "2026-12-03";
 /** From this day a test fails: re-read the levy for 2027 and the draws' prize programmes. */
 /** Moved from 1 Jan 2027 (a holiday, no deploy) on 2 Dec 2026, worker 27A: from 1 Jan the calculator applies the official 2027 figures and says which 2026 ones it still uses (calculators/year-2027.ts); this guard still forces the re-read, by the PENDING recheckBy of its figures. */
 export const RULES_UNTIL = "2027-01-15";
@@ -100,7 +123,7 @@ export const SOURCES = {
     name: "Ley 35/2006, del Impuesto sobre la Renta de las Personas Físicas, disposición adicional trigésima tercera",
     url: "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#datrigesimatercera",
     publisher: "BOE",
-    ref: "BOE-A-2006-20764, texto consolidado actualizado el 11/11/2026",
+    ref: "BOE-A-2006-20764, texto consolidado actualizado el 25/11/2026",
     read: RULES_AS_OF,
   },
   aeatManual: {
@@ -128,14 +151,14 @@ export const SOURCES = {
     name: "Modelo 136. Gravamen especial sobre los premios de determinadas loterías y apuestas. Autoliquidación",
     url: "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/GH09.shtml",
     publisher: "Agencia Tributaria",
-    ref: "Orden HAP/70/2013; página actualizada el 09/06/2026",
+    ref: "Orden HAP/70/2013; página actualizada el 01/12/2026",
     read: RULES_AS_OF,
   },
   aeat230: {
     name: "Modelo 230. Retenciones e ingresos a cuenta del gravamen especial sobre los premios de determinadas loterías y apuestas",
     url: "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G235.shtml",
     publisher: "Agencia Tributaria",
-    ref: "Orden HAP/70/2013; página actualizada el 03/08/2026",
+    ref: "Orden HAP/70/2013; página actualizada el 01/12/2026",
     read: RULES_AS_OF,
   },
   selaeProgramme: {
@@ -194,6 +217,12 @@ export const QUOTE = {
   /** AEAT notice of 17 Dec 2024: nothing else to file. */
   noOtherReturn:
     "Los contribuyentes del IRPF o los contribuyentes no residentes sin establecimiento permanente que resulten agraciados y hayan soportado la retención en el momento del abono del premio no tendrán que presentar ninguna otra autoliquidación.",
+  /** AEAT notice of 17 Dec 2024 (re-read 3 Dec 2026): the exemption in its own words. */
+  aeatExempt:
+    "Estarán exentos los premios cuyo importe íntegro sea igual o inferior a 40.000 euros. Los premios cuyo importe íntegro sea superior a 40.000 euros solo tributarán respecto de la parte del mismo que exceda de dicho importe.",
+  /** AEAT notice of 17 Dec 2024 (re-read 3 Dec 2026): SELAE identifies the winners of taxed prizes. */
+  identify:
+    "La SELAE deberá proceder a identificar a los ganadores de los premios sometidos a gravamen, es decir, los que sean superiores a 40.000 € por décimo, independientemente de que el premio haya sido obtenido por uno solo o bien conjuntamente por varias personas o entidades.",
   /** AEAT non-residents page: refund under a tax treaty. */
   treatyRefund:
     "se podrá solicitar dicha aplicación y la devolución consiguiente mediante la presentación del modelo de autoliquidación 210 (subapartado G)",

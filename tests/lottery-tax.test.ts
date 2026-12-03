@@ -9,7 +9,7 @@ import { calcPath } from "../src/lib/programmatic/calculators/paths.ts";
 import { hubBlocks, hubFaq } from "../src/lib/programmatic/gordo/copy.ts";
 import { CALC_COPY, LT_LOCALES, PRESET_LABEL, lotteryTaxEditions, money } from "../src/lib/programmatic/lottery-tax/copy.ts";
 import { MAX_TICKETS, breakdown, calculate, calculateOk, exemptForStake } from "../src/lib/programmatic/lottery-tax/engine.ts";
-import { amountsLead, amountsTable, examples, headline, lotteryTaxFaq, lotteryTaxMeta, lotteryTaxSitemapEntries, presetInput, prizeTable, stakesTable } from "../src/lib/programmatic/lottery-tax/page.ts";
+import { SHARE_STAKE, amountsLead, amountsTable, christmasTable, examples, haciendaLine, headline, lotteryTaxFaq, lotteryTaxMeta, lotteryTaxSitemapEntries, presetInput, prizeTable, stakesTable } from "../src/lib/programmatic/lottery-tax/page.ts";
 import { DRAWS, EXEMPT_PER_TICKET, MIN_STAKE_FULL_EXEMPTION, PRESETS, QUOTE, RATE, RULES_AS_OF, RULES_UNTIL, SELAE_READ, SOURCES } from "../src/lib/programmatic/lottery-tax/rules.ts";
 
 /**
@@ -280,4 +280,53 @@ test("the Christmas lottery hub links the calculator in ca, es and en, with the 
   // Province and municipality pages (from the 22 Dec snapshot) point there too.
   const copy = read("src/lib/programmatic/gordo/copy.ts");
   assert.equal((copy.match(/taxCalc\("(ca|es|en)"/g) ?? []).length, 9);
+});
+
+/**
+ * 3 Dec 2026 (37A, ci-edicio): the answer-first table right after the lead. By hand, 20 % of
+ * what passes 40,000 € per décimo; a 5 € share is a quarter of the prize and of the 40,000 €:
+ * El Gordo 100,000 − 10,000 → 18,000 withheld, 82,000 kept; second 31,250 − 10,000 → 4,250,
+ * 27,000; third 12,500 − 10,000 → 500, 12,000; fourth 5,000 = its 5,000 exempt → nothing.
+ */
+test("answer table: every Christmas prize per 20 € décimo and per 5 € share, gross / withheld / net (3 Dec 2026)", () => {
+  assert.equal(SHARE_STAKE, 5);
+  const rows = Object.fromEntries(christmasTable().map((r) => [r.preset.id, [r.decimo.gross, r.decimo.withholding, r.decimo.net, r.share.gross, r.share.withholding, r.share.net]]));
+  assert.deepEqual(Object.keys(rows), ["gordo", "segundo", "tercero", "cuarto", "quinto", "pedrea", "reintegro"]);
+  assert.deepEqual(rows.gordo, [400_000, 72_000, 328_000, 100_000, 18_000, 82_000]);
+  assert.deepEqual(rows.segundo, [125_000, 17_000, 108_000, 31_250, 4_250, 27_000]);
+  assert.deepEqual(rows.tercero, [50_000, 2_000, 48_000, 12_500, 500, 12_000]);
+  assert.deepEqual(rows.cuarto, [20_000, 0, 20_000, 5_000, 0, 5_000]);
+  assert.deepEqual(rows.quinto, [6_000, 0, 6_000, 1_500, 0, 1_500]);
+  assert.deepEqual(rows.pedrea, [100, 0, 100, 25, 0, 25]);
+  assert.deepEqual(rows.reintegro, [20, 0, 20, 5, 0, 5]);
+  // The one-liner: 10,000 € exempt for a 5 € share; a 1 € share wins 20,000 € and still pays 3,600 €.
+  for (const l of LT_LOCALES) {
+    const line = haciendaLine(l);
+    for (const n of [40_000, 10_000, 20_000, 3_600]) assert.ok(line.includes(money(n, l)), `${l}: ${n}`);
+    assert.doesNotMatch(line, /undefined|NaN/, l);
+  }
+  // The AEAT's words, re-read on 3 Dec 2026, and the new amounts searched in GSC.
+  assert.match(QUOTE.aeatExempt, /^Estarán exentos los premios cuyo importe íntegro sea igual o inferior a 40\.000 euros\./);
+  assert.match(QUOTE.identify, /superiores a 40\.000 € por décimo/);
+  const by = Object.fromEntries(amountsTable().map((a) => [a.prize, a.result.total]));
+  for (const n of [3_000, 5_000, 25_000]) assert.deepEqual([by[n]!.withholding, by[n]!.net], [0, n]);
+  assert.deepEqual([by[60_000]!.withholding, by[60_000]!.net], [4_000, 56_000]);
+  assert.deepEqual([by[500_000]!.withholding, by[500_000]!.net], [92_000, 408_000]);
+  // The page renders it first: the table and the AEAT quote come before the calculator.
+  const page = read("src/components/programmatic/lottery-tax/LotteryTaxPage.tsx");
+  const at = (re: RegExp) => page.search(re);
+  assert.ok(at(/christmasTable\(\)\.map/) > 0 && at(/christmasTable\(\)\.map/) < at(/<LotteryTaxCalculator /), "the answer table sits before the calculator");
+  assert.ok(at(/QUOTE\.aeatExempt/) < at(/<LotteryTaxCalculator /));
+  assert.match(page, /<div id="calculadora">/);
+});
+
+test(`collect: shops under 2,000 €, BBVA or CaixaBank above, three months (RD 1136/1979); SELAE's 2025 last day re-read before ${RULES_UNTIL}`, () => {
+  const page = read("src/components/programmatic/lottery-tax/LotteryTaxPage.tsx");
+  assert.match(page, /<h2 id="cobrar">/);
+  assert.match(page, /NADAL_URLS\.collect/);
+  assert.match(page, /NADAL_URLS\.expiry/);
+  assert.match(page, /QUOTE\.identify/);
+  for (const t of ["2.000 €", "BBVA o CaixaBank", "tres meses", "23 de marzo de 2026", "23 de març de 2026", "23 March 2026"]) assert.ok(page.includes(t), t);
+  // After the 22 Dec draw SELAE gives the 2026 draw's last day: print it instead of 2025's (owner's PC: SELAE answers 403 to the server).
+  assert.ok(today() < RULES_UNTIL, "Lottery prize tax page, «Dónde y hasta cuándo se cobra»: replace the 2025 draw's last day (23 Mar 2026) with SELAE's last day for the 22 Dec 2026 draw, and re-read the collect pages.");
 });

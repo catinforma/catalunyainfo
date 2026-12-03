@@ -14,6 +14,7 @@ import { ShareBar } from "@/components/share/ShareBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
+import { NADAL_URLS } from "@/lib/content/batch02/loteria-nadal";
 import { b2href } from "@/lib/content/batch02/shared";
 import { getMessages } from "@/lib/i18n";
 import { hubCrumb } from "@/lib/programmatic/calculators/hub";
@@ -21,11 +22,11 @@ import { gordoHubPath } from "@/lib/programmatic/gordo/paths";
 import { checkPath } from "@/lib/programmatic/lottery-check/paths";
 import { grossaCheckPath } from "@/lib/programmatic/grossa-check/paths";
 import { ninoCheckPath } from "@/lib/programmatic/nino-check/paths";
-import { dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { caDel, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { DRAW_SHORT, PRESET_LABEL, elDay, lotteryTaxEditions, lotteryTaxPath, money, type LtLocale } from "@/lib/programmatic/lottery-tax/copy";
 import { calculateOk, type Breakdown } from "@/lib/programmatic/lottery-tax/engine";
-import { DEFAULT_PRESET, amountsLead, amountsTable, examples, headline, lotteryTaxFaq, lotteryTaxMeta, presetInput, prizeTable, stakesTable, type ExampleId } from "@/lib/programmatic/lottery-tax/page";
-import { DRAWS, EXEMPT_PER_TICKET, QUOTE, RULES_AS_OF, SELAE_READ, SOURCES } from "@/lib/programmatic/lottery-tax/rules";
+import { DEFAULT_PRESET, SHARE_STAKE, amountsLead, amountsTable, christmasTable, examples, haciendaLine, headline, lotteryTaxFaq, lotteryTaxMeta, presetInput, prizeTable, stakesTable, type ExampleId } from "@/lib/programmatic/lottery-tax/page";
+import { DRAWS, EXEMPT_PER_TICKET, QUOTE, RULES_AS_OF, SELAE_READ, SOURCES, type PresetId } from "@/lib/programmatic/lottery-tax/rules";
 import { absoluteUrl } from "@/lib/site";
 import { ORGANIZATION_ID, breadcrumbSchema, graph } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -82,6 +83,33 @@ const EXAMPLE_LABEL: Record<ExampleId, Record<LtLocale, string>> = {
   aeat: { es: "El ejemplo de la Agencia Tributaria: un premio de 100.000 €", ca: "L'exemple de l'Agència Tributària: un premi de 100.000 €", en: "The Tax Agency's own example: a €100,000 prize" },
 };
 
+/** Short row labels of the answer table (narrow on a phone: the décimo's three figures stay on screen). */
+const SHORT_LABEL: Partial<Record<PresetId, Record<LtLocale, string>>> = {
+  gordo: { es: "El Gordo", ca: "El Gordo", en: "El Gordo" },
+  segundo: { es: "2.º premio", ca: "2n premi", en: "2nd prize" },
+  tercero: { es: "3.er premio", ca: "3r premi", en: "3rd prize" },
+  cuarto: { es: "4.º premio", ca: "4t premi", en: "4th prize" },
+  quinto: { es: "5.º premio", ca: "5è premi", en: "5th prize" },
+  pedrea: { es: "Pedrea", ca: "Pedrea", en: "Pedrea" },
+  reintegro: { es: "Reintegro", ca: "Reintegrament", en: "Reintegro" },
+};
+
+/** The bold-markup and [label](href) rendering of a sentence. */
+function rich(text: string): ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    const bold = /^\*\*(.+)\*\*$/.exec(part);
+    if (bold) return <strong key={i}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (link) {
+      const label = link[1]!;
+      const href = link[2]!;
+      if (href.startsWith("#")) return <a key={i} href={href}>{label}</a>;
+      return href.startsWith("/") ? <Link key={i} href={href}>{label}</Link> : <A key={i} href={href}>{label}</A>;
+    }
+    return part;
+  });
+}
+
 function BreakdownCells({ b, locale, cols }: { b: Breakdown; locale: LtLocale; cols: string[] }) {
   return (
     <>
@@ -123,9 +151,9 @@ export function LotteryTaxRoute({ locale }: { locale: LtLocale }) {
     en: `Spain's tax office keeps 20% of whatever each winning décimo pays above ${ex}. An El Gordo décimo (${M(g.gross)}) pays ${M(g.withholding)} and you keep ${M(g.net)}; a €5 share of that décimo leaves ${M(s5.net)}. The second prize leaves ${M(h.second.total.net)} per décimo and the third ${M(h.third.total.net)}. Fourth and fifth prizes, the pedrea and the reintegro pay nothing. It is withheld when you collect, and you do not declare it on your tax return.`,
   });
   const fresh = L(locale, {
-    es: `Normas revisadas ${on(RULES_AS_OF)} en el BOE (Ley 35/2006 del IRPF, disposición adicional 33.ª, texto consolidado del 11 de noviembre de 2026) y en la Agencia Tributaria. Premios de Navidad: programa de SELAE, leído ${on(SELAE_READ)}.`,
-    ca: `Normes revisades ${on(RULES_AS_OF)} al BOE (Llei 35/2006 de l'IRPF, disposició addicional 33a, text consolidat de l'11 de novembre de 2026) i a l'Agència Tributària. Premis de Nadal: programa de SELAE, llegit ${on(SELAE_READ)}.`,
-    en: `Rules checked ${on(RULES_AS_OF)} in the BOE (Law 35/2006 on income tax, additional provision 33, consolidated 11 November 2026) and with the Agencia Tributaria. Christmas prizes: SELAE's programme, read ${on(SELAE_READ)}.`,
+    es: `Normas revisadas ${on(RULES_AS_OF)} en el BOE (Ley 35/2006 del IRPF, disposición adicional 33.ª, texto consolidado del 25 de noviembre de 2026) y en la Agencia Tributaria. Premios de Navidad: programa de SELAE, leído ${on(SELAE_READ)}.`,
+    ca: `Normes revisades ${on(RULES_AS_OF)} al BOE (Llei 35/2006 de l'IRPF, disposició addicional 33a, text consolidat del 25 de novembre de 2026) i a l'Agència Tributària. Premis de Nadal: programa de SELAE, llegit ${on(SELAE_READ)}.`,
+    en: `Rules checked ${on(RULES_AS_OF)} in the BOE (Law 35/2006 on income tax, additional provision 33, consolidated 25 November 2026) and with the Agencia Tributaria. Christmas prizes: SELAE's programme, read ${on(SELAE_READ)}.`,
   });
   const disclaimer = L(locale, {
     es: "Cálculo orientativo con la ley estatal del IRPF. Lo que cuenta es lo que te retenga y te pague quien abona el premio, y para cobrar solo vale la Lista Oficial de Premios de SELAE. Si tu caso no es el general (premio en especie, residencia en el País Vasco o Navarra, una empresa como titular), consúltalo en la Agencia Tributaria o con un asesor.",
@@ -134,9 +162,9 @@ export function LotteryTaxRoute({ locale }: { locale: LtLocale }) {
   });
 
   const hd = L(locale, {
-    es: { amounts: "Cuánto se queda Hacienda según el premio", table: "Cuánto se queda Hacienda de cada premio", how: "Cómo se calcula", shared: "Décimos compartidos y participaciones", examples: "Ejemplos", renta: "¿Hay que declararlo en la Renta?", nonRes: "Si no vives en España", grossa: "La Grossa de Cap d'Any y otras loterías", faq: "Preguntas frecuentes", sources: "Fuentes oficiales", limits: "Qué no calcula" },
-    ca: { amounts: "Quant se'n queda Hisenda segons el premi", table: "Quant se'n queda Hisenda de cada premi", how: "Com es calcula", shared: "Dècims compartits i participacions", examples: "Exemples", renta: "S'ha de declarar a la Renda?", nonRes: "Si no vius a Espanya", grossa: "La Grossa de Cap d'Any i altres loteries", faq: "Preguntes freqüents", sources: "Fonts oficials", limits: "Què no calcula" },
-    en: { amounts: "How much tax a prize of any size pays", table: "How much tax each prize pays", how: "How it is worked out", shared: "Shared décimos and participaciones", examples: "Worked examples", renta: "Do you declare it on your tax return?", nonRes: "If you do not live in Spain", grossa: "La Grossa de Cap d'Any and other lotteries", faq: "Questions", sources: "Official sources", limits: "What it does not cover" },
+    es: { answer: "Cuánto cobras de cada premio de la Lotería de Navidad", collect: "Dónde y hasta cuándo se cobra", amounts: "Cuánto se queda Hacienda según el premio", table: "Navidad, El Niño y La Grossa: todos los premios", how: "Cómo se calcula", shared: "Décimos compartidos y participaciones", examples: "Ejemplos", renta: "¿Hay que declararlo en la Renta?", nonRes: "Si no vives en España", grossa: "La Grossa de Cap d'Any y otras loterías", faq: "Preguntas frecuentes", sources: "Fuentes oficiales", limits: "Qué no calcula" },
+    ca: { answer: "Quant cobres de cada premi de la Loteria de Nadal", collect: "On i fins quan es cobra", amounts: "Quant se'n queda Hisenda segons el premi", table: "Nadal, el Nen i La Grossa: tots els premis", how: "Com es calcula", shared: "Dècims compartits i participacions", examples: "Exemples", renta: "S'ha de declarar a la Renda?", nonRes: "Si no vius a Espanya", grossa: "La Grossa de Cap d'Any i altres loteries", faq: "Preguntes freqüents", sources: "Fonts oficials", limits: "Què no calcula" },
+    en: { answer: "What you keep from each Christmas Lottery prize", collect: "Where and by when to collect", amounts: "How much tax a prize of any size pays", table: "Christmas, El Niño and La Grossa: every prize", how: "How it is worked out", shared: "Shared décimos and participaciones", examples: "Worked examples", renta: "Do you declare it on your tax return?", nonRes: "If you do not live in Spain", grossa: "La Grossa de Cap d'Any and other lotteries", faq: "Questions", sources: "Official sources", limits: "What it does not cover" },
   });
   const cols = L(locale, {
     es: ["Premio", "Bruto", "Exento", "Hacienda (20 %)", "Cobras"],
@@ -262,6 +290,54 @@ export function LotteryTaxRoute({ locale }: { locale: LtLocale }) {
   const da = (n: string) => L(locale, { es: `Ley 35/2006 del IRPF, disposición adicional 33.ª, apartado ${n}`, ca: `Llei 35/2006 de l'IRPF, disposició addicional 33a, apartat ${n}`, en: `Law 35/2006 (IRPF), additional provision 33, section ${n}` });
   const aeatNotice = L(locale, { es: "Agencia Tributaria, «Premios del sorteo de la lotería de Navidad» (17/12/2024)", ca: "Agència Tributària, «Premios del sorteo de la lotería de Navidad» (17/12/2024)", en: "Agencia Tributaria, «Premios del sorteo de la lotería de Navidad» (17/12/2024)" });
 
+  // 3 Dec 2026 (37A): the answer-first table, the AEAT's own words, and how to collect.
+  const sub = L(locale, {
+    es: { decimo: `Décimo de ${M(DRAWS["navidad-2026"].price)}`, share: `Participación de ${M(SHARE_STAKE)}`, prize: "Premio", tax: "Hacienda", net: "Cobras" },
+    ca: { decimo: `Dècim de ${M(DRAWS["navidad-2026"].price)}`, share: `Participació de ${M(SHARE_STAKE)}`, prize: "Premi", tax: "Hisenda", net: "Cobres" },
+    en: { decimo: `${M(DRAWS["navidad-2026"].price)} décimo`, share: `${M(SHARE_STAKE)} share`, prize: "Prize", tax: "Withheld", net: "You get" },
+  });
+  const answerCaption = L(locale, {
+    es: `Sorteo del ${dmy(DRAWS["navidad-2026"].date)}. Premios por décimo del programa de SELAE (leído ${on(SELAE_READ)}); Hacienda: Ley 35/2006, revisada ${on(RULES_AS_OF)}.`,
+    ca: `Sorteig ${caDel(dmy(DRAWS["navidad-2026"].date))}. Premis per dècim del programa de SELAE (llegit ${on(SELAE_READ)}); Hisenda: Llei 35/2006, revisada ${on(RULES_AS_OF)}.`,
+    en: `Draw on ${dmy(DRAWS["navidad-2026"].date)}. Prizes per décimo from SELAE's programme (read ${on(SELAE_READ)}); tax: Law 35/2006, checked ${on(RULES_AS_OF)}.`,
+  });
+  const aeatRead = L(locale, {
+    es: `Agencia Tributaria, «Premios del sorteo de la lotería de Navidad» (17/12/2024), leído ${on(RULES_AS_OF)}`,
+    ca: `Agència Tributària, «Premios del sorteo de la lotería de Navidad» (17/12/2024), llegit ${on(RULES_AS_OF)}`,
+    en: `Agencia Tributaria, «Premios del sorteo de la lotería de Navidad» (17/12/2024), read ${on(RULES_AS_OF)}`,
+  });
+  const answerAfter = L(locale, {
+    es: `Para varios décimos, otra participación u otro sorteo, usa la [calculadora](#calculadora). El ${dmy(DRAWS["navidad-2026"].date)}, comprueba tu número en el [comprobador de la Lotería de Navidad](${checkPath(locale)}) y mira [dónde ha tocado el Gordo](${gordoHub}).`,
+    ca: `Per a diversos dècims, una altra participació o un altre sorteig, fes servir la [calculadora](#calculadora). El ${dmy(DRAWS["navidad-2026"].date)}, comprova el teu número al [comprovador de la Loteria de Nadal](${checkPath(locale)}) i mira [on ha tocat la loteria de Nadal](${gordoHub}).`,
+    en: `For several décimos, another share or another draw, use the [calculator](#calculadora). On ${dmy(DRAWS["navidad-2026"].date)}, check your number with the [Christmas Lottery checker](${checkPath(locale)}) and see [where El Gordo was sold](${gordoHub}).`,
+  });
+  const selae = (label: string) => `[${label}](${NADAL_URLS.collect})`;
+  const collectItems = L(locale, {
+    es: [
+      `**Menos de 2.000 € por décimo:** en cualquiera de los casi 11.000 puntos de venta de SELAE (${selae("SELAE")}).`,
+      `**2.000 € o más:** solo en BBVA o CaixaBank, con el documento de identidad original, sin ser cliente y sin comisión (${selae("SELAE")}).`,
+      `**Más de ${ex} por décimo:** SELAE identifica a los ganadores, aunque el décimo sea de varias personas, y te paga con el 20 % de lo que pasa de ${ex} ya retenido. Si lo cobras para un grupo, tienes que poder demostrar a Hacienda quién es cada ganador y qué parte tiene (${`[Agencia Tributaria](${SOURCES.aeatNotice.url})`}).`,
+      `**Plazo:** tres meses, contados desde el día siguiente al sorteo (${`[Real Decreto 1136/1979](${NADAL_URLS.expiry})`} y SELAE). Para el sorteo de 2025, el último día fue el 23 de marzo de 2026.`,
+    ],
+    ca: [
+      `**Menys de 2.000 € per dècim:** a qualsevol dels gairebé 11.000 punts de venda de SELAE (${selae("SELAE")}).`,
+      `**2.000 € o més:** només a BBVA o CaixaBank, amb el document d'identitat original, sense ser-ne client i sense comissió (${selae("SELAE")}).`,
+      `**Més de ${ex} per dècim:** SELAE identifica els guanyadors, encara que el dècim sigui de diverses persones, i et paga amb el 20 % del que passa de ${ex} ja retingut. Si el cobres per a un grup, has de poder demostrar a Hisenda qui és cada guanyador i quina part té (${`[Agència Tributària](${SOURCES.aeatNotice.url})`}).`,
+      `**Termini:** tres mesos, comptats des de l'endemà del sorteig (${`[Reial decret 1136/1979](${NADAL_URLS.expiry})`} i SELAE). Per al sorteig del 2025, l'últim dia va ser el 23 de març de 2026.`,
+    ],
+    en: [
+      `**Under €2,000 per décimo:** at any of SELAE's almost 11,000 lottery shops (${selae("SELAE")}).`,
+      `**€2,000 or more:** only at BBVA or CaixaBank, with your original ID, without being a customer and with no fee (${selae("SELAE")}).`,
+      `**Over ${ex} per décimo:** SELAE identifies the winners, even when the décimo belongs to several people, and pays you with 20% of the part above ${ex} already withheld. If you collect for a group, you must be able to show the tax office who each winner is and their part (${`[Agencia Tributaria](${SOURCES.aeatNotice.url})`}).`,
+      `**Deadline:** three months, counted from the day after the draw (${`[Royal Decree 1136/1979](${NADAL_URLS.expiry})`} and SELAE). For the 2025 draw, the last day was 23 March 2026.`,
+    ],
+  });
+  const collectRead = L(locale, {
+    es: `Puntos de venta, bancos y plazo, según SELAE (leído ${on(SELAE_READ)}; su web no responde a nuestras consultas desde noviembre) y el BOE (leído ${on(RULES_AS_OF)}). Para cobrar solo vale la Lista Oficial de Premios de SELAE.`,
+    ca: `Punts de venda, bancs i termini, segons SELAE (llegit ${on(SELAE_READ)}; el seu web no respon a les nostres consultes des del novembre) i el BOE (llegit ${on(RULES_AS_OF)}). Per cobrar només val la Llista Oficial de Premis de SELAE.`,
+    en: `Shops, banks and deadline according to SELAE (read ${on(SELAE_READ)}; its website has not answered our requests since November) and the BOE (read ${on(RULES_AS_OF)}). Only SELAE's official prize list (Lista Oficial de Premios) is valid for payment.`,
+  });
+
   const appSchema = {
     "@type": "WebApplication",
     name: meta.appName,
@@ -300,7 +376,59 @@ export function LotteryTaxRoute({ locale }: { locale: LtLocale }) {
 
           <div className="ci-shell py-10">
             <div className="ci-prose">
-              <LotteryTaxCalculator locale={locale} initial={DEFAULT_PRESET} />
+              {/* 3 Dec 2026 (37A): the answer first, a narrow table that keeps the décimo's three figures on a phone; the share columns scroll. */}
+              <h2 id="premios-navidad">{hd.answer}</h2>
+              <p>{haciendaLine(locale)}</p>
+              <div className="ci-table-scroll mt-4">
+                <table className="ci-local-table tabular-nums">
+                  <caption className="pb-2 text-left text-sm text-[var(--color-muted)]">{answerCaption}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" rowSpan={2}>
+                        {cols[0]}
+                      </th>
+                      <th scope="colgroup" colSpan={3}>
+                        {sub.decimo}
+                      </th>
+                      <th scope="colgroup" colSpan={3}>
+                        {sub.share}
+                      </th>
+                    </tr>
+                    <tr>
+                      {[sub.prize, sub.tax, sub.net, sub.prize, sub.tax, sub.net].map((c, i) => (
+                        <th key={i} scope="col">
+                          {c}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {christmasTable().map(({ preset, decimo, share }) => (
+                      <tr key={preset.id}>
+                        <th scope="row" className="font-normal text-[var(--color-ink)]">
+                          {SHORT_LABEL[preset.id]?.[locale] ?? PRESET_LABEL[preset.id][locale]}
+                        </th>
+                        <td className="whitespace-nowrap">{M(decimo.gross)}</td>
+                        <td className="whitespace-nowrap">{M(decimo.withholding)}</td>
+                        <td className="whitespace-nowrap">
+                          <strong>{M(decimo.net)}</strong>
+                        </td>
+                        <td className="whitespace-nowrap">{M(share.gross)}</td>
+                        <td className="whitespace-nowrap">{M(share.withholding)}</td>
+                        <td className="whitespace-nowrap">
+                          <strong>{M(share.net)}</strong>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <Quote text={QUOTE.aeatExempt} href={SOURCES.aeatNotice.url} label={aeatRead} />
+              <p>{rich(answerAfter)}</p>
+
+              <div id="calculadora">
+                <LotteryTaxCalculator locale={locale} initial={DEFAULT_PRESET} />
+              </div>
               <SourceMethod spec={calcSourceMethod("lottery-tax")} locale={locale} />
               <p className="text-sm text-[var(--color-muted)]">
                 {disclaimer} <A href={SOURCES.aeatNotice.url}>{links.aeat}</A>.
@@ -415,6 +543,15 @@ export function LotteryTaxRoute({ locale }: { locale: LtLocale }) {
               <Quote text={QUOTE.shared} href={SOURCES.lirpf.url} label={da("2")} />
               <p>{sharedText[1]}</p>
               <Quote text={QUOTE.aeatShared} href={SOURCES.aeatNotice.url} label={aeatNotice} />
+
+              <h2 id="cobrar">{hd.collect}</h2>
+              <ul>
+                {collectItems.map((item) => (
+                  <li key={item}>{rich(item)}</li>
+                ))}
+              </ul>
+              <Quote text={QUOTE.identify} href={SOURCES.aeatNotice.url} label={aeatNotice} />
+              <p className="text-sm text-[var(--color-muted)]">{collectRead}</p>
 
               <h2 id="ejemplos">{hd.examples}</h2>
               <div className="ci-table-scroll mt-4">

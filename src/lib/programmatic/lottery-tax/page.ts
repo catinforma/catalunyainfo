@@ -78,7 +78,8 @@ export function prizeTable() {
  * ("cuánto se lleva Hacienda de un premio de 50.000 euros", 6.000, 20.000,
  * 30.000: GSC, 28 Oct-24 Nov 2026). Computed by the engine like every table.
  */
-export const AMOUNTS_PER_TICKET = [6_000, 20_000, 30_000, 40_000, 50_000, 100_000, 200_000] as const;
+// 3 Dec 2026 (37A): 3,000, 5,000, 25,000, 60,000 and 500,000 added, the amounts typed in GSC 6 Nov-3 Dec ("cuanto se lleva hacienda de un premio de 3000 / 5000 / 25000 euros", "si me tocan 60000 euros", "de 500000 euros").
+export const AMOUNTS_PER_TICKET = [3_000, 5_000, 6_000, 20_000, 25_000, 30_000, 40_000, 50_000, 60_000, 100_000, 200_000, 500_000] as const;
 
 export function amountsTable() {
   return AMOUNTS_PER_TICKET.map((prize) => ({ prize, result: calculateOk({ prize, price: 20, played: 20, tickets: 1 }) }));
@@ -109,6 +110,36 @@ export const GORDO_STAKES = [1, 2, 3, 4, 5, 10, 20] as const;
 
 export function stakesTable() {
   return GORDO_STAKES.map((played) => ({ played, result: calculateOk(presetInput("gordo", played)) }));
+}
+
+/** The share column of the answer table: a 5 € participación of a 20 € décimo ("si juegas 5 euros", GSC). */
+export const SHARE_STAKE = 5;
+
+/**
+ * The answer-first table (3 Dec 2026, 37A): every Christmas 2026 prize, for one
+ * whole 20 € décimo and for a 5 € share of it, gross, withheld and net. Every
+ * figure from the engine on the SELAE presets, like every other table here.
+ */
+export function christmasTable() {
+  return PRESETS.filter((p) => p.draw === "navidad-2026").map((p) => ({
+    preset: p,
+    decimo: calculateOk(presetInput(p.id)).total,
+    share: calculateOk(presetInput(p.id, SHARE_STAKE)).total,
+  }));
+}
+
+/** The one-liner above the answer table: the rule, the share split, and the 1 € share that still pays. */
+export function haciendaLine(locale: LtLocale): string {
+  const M = (n: number) => money(n, locale);
+  const ex = M(EXEMPT_PER_TICKET);
+  const price = DRAWS["navidad-2026"].price;
+  const s5 = calculateOk(presetInput("gordo", SHARE_STAKE)).total;
+  const s1 = calculateOk(presetInput("gordo", 1)).total;
+  return {
+    es: `Hacienda se queda el 20 % de lo que pasa de ${ex} en cada décimo premiado; los premios de hasta ${ex} por décimo no pagan nada. En una participación, los ${ex} exentos se reparten en la misma proporción: con ${M(SHARE_STAKE)} de un décimo de ${M(price)} tienes ${M(s5.exempt)} exentos. Por eso hasta 1 € del Gordo paga: cobras ${M(s1.gross)} y te retienen ${M(s1.withholding)}.`,
+    ca: `Hisenda es queda el 20 % del que passa de ${ex} en cada dècim premiat; els premis de fins a ${ex} per dècim no paguen res. En una participació, els ${ex} exempts es reparteixen en la mateixa proporció: amb ${M(SHARE_STAKE)} d'un dècim de ${M(price)} en tens ${M(s5.exempt)} exempts. Per això fins i tot 1 € del Gordo paga: cobres ${M(s1.gross)} i et retenen ${M(s1.withholding)}.`,
+    en: `The tax office keeps 20% of whatever each winning décimo pays above ${ex}; prizes of up to ${ex} per décimo pay nothing. In a share (participación) the ${ex} tax-free amount is split in the same proportion: ${M(SHARE_STAKE)} of a ${M(price)} décimo has ${M(s5.exempt)} tax-free. That is why even a €1 share of El Gordo pays: you win ${M(s1.gross)} and ${M(s1.withholding)} is withheld.`,
+  }[locale];
 }
 
 /** The Christmas prizes per whole décimo, in the programme's order (no El Niño, no Grossa). */
