@@ -7,10 +7,9 @@ import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { weekendWindow, type WeekendWindow } from "@/lib/content/weekend/agenda";
 import { loadWeekendAgendas } from "@/lib/programmatic/weekend/agenda-server";
 import { hubMeta, zoneDescription, zoneTitle } from "@/lib/programmatic/weekend/copy";
-import { listedFairs } from "@/lib/programmatic/weekend/data";
 import { hubTranslations, weekendHubPath, zonePath, zoneTranslations } from "@/lib/programmatic/weekend/paths";
 import { zoneFacts, hubFacts } from "@/lib/programmatic/weekend/facts";
-import { fairEvents, weekendFaqNode } from "@/lib/programmatic/weekend/structured";
+import { weekendFaqNode } from "@/lib/programmatic/weekend/structured";
 import type { WeekendLocale, ZoneDef } from "@/lib/programmatic/weekend/zones";
 import { breadcrumbSchema, graph } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -53,8 +52,8 @@ export async function HubRoute({ locale }: { locale: WeekendLocale }) {
       <main id="main">
         <HubPage locale={locale} window={window} agendas={agendas} />
       </main>
-      {/* The fairs the page lists for this weekend: the same call HubPage makes. */}
-      <JsonLd json={graph([breadcrumbSchema(hubCrumbs(locale)), ...fairEvents(listedFairs(null, window), weekendHubPath(locale), locale), weekendFaqNode(hubFacts(locale, agendas, HUB_WHERE[locale]).faq)])} />
+      {/* 4 Dec 2026: no Event per listed fair (a list page; structured.ts). */}
+      <JsonLd json={graph([breadcrumbSchema(hubCrumbs(locale)), weekendFaqNode(hubFacts(locale, agendas, HUB_WHERE[locale]).faq)])} />
       <SiteFooter locale={locale} />
     </>
   );
@@ -79,8 +78,8 @@ export async function ZoneRoute({ locale, zone }: { locale: WeekendLocale; zone:
       <main id="main">
         <ZonePage zone={zone} locale={locale} window={window} agendas={agendas} />
       </main>
-      {/* The fairs the page lists for this weekend: the same call ZonePage makes. */}
-      <JsonLd json={graph([breadcrumbSchema(zoneCrumbs(zone, locale)), ...fairEvents(listedFairs(zone, window), zonePath(locale, zone), locale), weekendFaqNode(zoneFacts(zone, locale, agendas, zone.in[locale]).faq)])} />
+      {/* 4 Dec 2026: no Event per listed fair (a list page; structured.ts). */}
+      <JsonLd json={graph([breadcrumbSchema(zoneCrumbs(zone, locale)), weekendFaqNode(zoneFacts(zone, locale, agendas, zone.in[locale]).faq)])} />
       <SiteFooter locale={locale} />
     </>
   );

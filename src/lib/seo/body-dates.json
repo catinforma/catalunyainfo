@@ -113,8 +113,8 @@
    "files": 13
   },
   "holidays": {
-   "date": "2026-12-04T14:29:07.735Z",
-   "fingerprint": "v1:f5cb086273c874a619cd631ca3f4cd11",
+   "date": "2026-12-04T14:51:11.000Z",
+   "fingerprint": "v1:e49b74f3a3d4f26103878ffa83fe7cbe",
    "files": 63
   },
   "holidays-report": {
@@ -298,8 +298,8 @@
    "files": 51
   },
   "today": {
-   "date": "2026-12-02T09:26:51.802Z",
-   "fingerprint": "v1:2b80d239c2dd6e3754ded8cb5ca64d14",
+   "date": "2026-12-04T15:52:47.664Z",
+   "fingerprint": "v1:37b3739ca776e747713e33fae952e594",
    "files": 12
   },
   "traffic-fines": {
@@ -323,9 +323,9 @@
    "files": 12
   },
   "weekend": {
-   "date": "2026-12-04T14:14:56.000Z",
-   "fingerprint": "v1:a04bd00e0e6194ab2aa42f9591cbacdf",
-   "files": 37
+   "date": "2026-12-04T15:52:47.664Z",
+   "fingerprint": "v1:ba08b703f96e679b8ec238e50fc72668",
+   "files": 38
   },
   "widow-pension": {
    "date": "2026-12-02T10:52:37.396Z",

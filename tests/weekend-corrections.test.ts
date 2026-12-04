@@ -6,7 +6,6 @@ import { HTTP_ONLY_HOSTS, ORGANISER_FAIRS } from "../src/lib/programmatic/christ
 import { attribution, correctionNote } from "../src/lib/programmatic/weekend/copy.ts";
 import { FAIR_CORRECTIONS, applyFairCorrections, type CalendarCorrection } from "../src/lib/programmatic/weekend/corrections.ts";
 import { FAIRS, SNAPSHOT, fairsIn, fairsInWindow, listedFairs } from "../src/lib/programmatic/weekend/data.ts";
-import { fairEvents } from "../src/lib/programmatic/weekend/structured.ts";
 import type { SnapshotFair } from "../src/lib/programmatic/weekend/types.ts";
 import { zoneById } from "../src/lib/programmatic/weekend/zones.ts";
 
@@ -122,15 +121,15 @@ test("Canyelles: the calendar says 28-29 Nov, the council 21-22 Nov 2026; the we
   assert.ok(!fairsInWindow(barcelona, { from: "2026-11-27", to: "2026-11-29" }).some((f) => f.id === CANYELLES));
 });
 
-test("Canyelles: the Event markup carries the council's dates and page", () => {
+test("Canyelles: the weekend list shows the council's dates and page", () => {
+  // 4 Dec 2026: the weekend pages no longer mark listed fairs up as Event (structured.ts); the list itself carries the correction.
   const listed = listedFairs(null, { from: "2026-11-20", to: "2026-11-22" });
-  assert.ok(listed.now.some((f) => f.id === CANYELLES));
-  const event = fairEvents(listed, "/ca/cap-de-setmana/", "ca").find((e) => String(e["@id"]).endsWith(`#event-${CANYELLES}`));
-  assert.ok(event, "Canyelles is marked up");
-  assert.equal(event.startDate, "2026-11-21");
-  assert.equal(event.endDate, "2026-11-22");
-  assert.equal(event.url, CANYELLES_PAGE);
-  // Not listed the weekend the calendar gives, so no Event there.
+  const fair = listed.now.find((f) => f.id === CANYELLES);
+  assert.ok(fair, "Canyelles is listed");
+  assert.equal(fair.start, "2026-11-21");
+  assert.equal(fair.end, "2026-11-22");
+  assert.equal(fair.web, CANYELLES_PAGE);
+  // Not listed the weekend the calendar gives.
   const later = listedFairs(null, { from: "2026-11-27", to: "2026-11-29" });
   assert.ok(!later.now.some((f) => f.id === CANYELLES));
 });

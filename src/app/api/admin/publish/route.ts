@@ -6,7 +6,6 @@ import { purgeCdnPaths } from "@/lib/cdn/purge";
 import { allIndexablePaths } from "@/lib/content/repository";
 
 import { seedTaxonomy } from "@/lib/content/seed-taxonomy";
-import { publishWeekendGuide } from "@/lib/content/weekend/publish";
 import { publishMushroomReport } from "@/lib/content/mushrooms/publish";
 import { publishAutumnColours } from "@/lib/content/autumn/publish";
 import { publishInstitutionalPages } from "@/lib/content/pages/publish";
@@ -58,6 +57,7 @@ import { STRIKE_RENFE_GUIDE } from "@/lib/content/batch02/strike-guides";
 import { STRIKES_SPAIN_GUIDE } from "@/lib/content/batch02/strikes-spain";
 import { STRIKE_NEWS, strikeNewsArticle } from "@/lib/content/batch02/strike-news";
 import { MERGED_STRIKE_PATHS, mergedHref, mergedHubHref } from "@/lib/content/batch02/strikes-merged";
+import { MERGED_WEEKEND_PATHS, mergedWeekendHref, weekendHubHref } from "@/lib/content/weekend/merged";
 import { archiveTranslations } from "@/lib/content/archive-paths";
 import { PAY_DATES } from "@/lib/content/batch02/pay-dates";
 import { SHOPS_SPAIN_DECEMBER } from "@/lib/content/batch02/shops-spain-december";
@@ -180,7 +180,9 @@ export async function POST(request: Request) {
       published.push(await publishHolidayGuide());
       published.push(await publishHolidayTodayGuide());
       published.push(await publishTouristTaxGuide());
-      published.push(await publishWeekendGuide());
+      // 4 Dec 2026: no more publishWeekendGuide(): the weekend guide merged into the
+      // weekend hubs and redirects there (lib/content/weekend/merged.ts); republishing
+      // it would set its archived rows back to published.
       published.push(await publishMushroomReport());
       published.push(await publishAutumnColours());
     }
@@ -314,6 +316,13 @@ export async function POST(request: Request) {
       archived = await archiveTranslations(MERGED_STRIKE_PATHS);
       for (const item of MERGED_STRIKE_PATHS) mergedPaths.push(mergedHref(item));
       mergedPaths.push(...new Set(MERGED_STRIKE_PATHS.map(mergedHubHref)));
+    }
+    // 4 Dec 2026: the same for the evergreen weekend guide, merged into the weekend
+    // hubs (/ca/cap-de-setmana/, /es/fin-de-semana/, /en/weekend/; lib/content/weekend/merged.ts).
+    // Not in `all`: run once, by name, after the deploy that ships the redirects. Idempotent.
+    if (only === "weekend-merged") {
+      archived = await archiveTranslations(MERGED_WEEKEND_PATHS);
+      for (const item of MERGED_WEEKEND_PATHS) mergedPaths.push(mergedWeekendHref(item), weekendHubHref(item.locale));
     }
     // 9 Nov 2026: when the dole and pensions are paid (SEPE, Social Security); ca, es and en since 10 Nov.
     if (wants("pagos")) published.push(await publishB2Article(PAY_DATES));

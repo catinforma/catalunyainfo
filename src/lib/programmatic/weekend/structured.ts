@@ -1,47 +1,17 @@
 /**
- * Event markup for the fairs the weekend pages list in their HTML.
+ * Structured data of the weekend pages (hub and zone pages, ca/es/en).
  *
- * Only the fairs of the official calendar (Generalitat, Departament d'Empresa
- * i Treball, `vm32-przc`) are marked up: they are rendered by the server with
- * their name, municipality and dates, which is what Google requires of an
- * Event (name, startDate, location with an address). Fairs whose dates the
- * calendar flags "to be confirmed" are left out, because EventScheduled would
- * then claim more than the source does. The agenda activities are fetched in
- * the browser after load, so no markup describes them.
+ * 4 Dec 2026: no Event markup any more. Until then the hubs and zone pages
+ * marked up each official-calendar fair they listed as an Event (since
+ * de92be74), but these are list pages: Google's Event guidelines want the
+ * markup on the page of the event itself, not on a page that lists many (same
+ * reasoning as lot 42C, docs/SEO_EXPERIMENTS.md). What stays is what describes
+ * these pages: BreadcrumbList (routes.tsx, EnglishWeekend.tsx) and the FAQPage
+ * built from the visible FAQ.
  */
 
 import type { Block } from "@/lib/content/blocks";
-import { faqSchema, townEventSchema } from "@/lib/seo/jsonld";
-import { esName } from "@/lib/programmatic/holidays/names";
-
-import type { ProvinceCode, SnapshotFair } from "./types";
-import type { WeekendLocale } from "./zones";
-
-const PROVINCE: Record<ProvinceCode, string> = { "08": "Barcelona", "17": "Girona", "25": "Lleida", "43": "Tarragona" };
-
-/** Every fair the page lists (this weekend's and the next ones), as `listedFairs` returns them. */
-export function fairEvents(listed: { now: readonly SnapshotFair[]; next: readonly SnapshotFair[] }, path: string, locale: WeekendLocale) {
-  const seen = new Set<string>();
-  return [...listed.now, ...listed.next]
-    .filter((f) => {
-      if (seen.has(f.id)) return false;
-      seen.add(f.id);
-      return true;
-    })
-    .filter((f) => !f.toConfirm && /^\d{4}-\d{2}-\d{2}$/.test(f.start) && /^\d{4}-\d{2}-\d{2}$/.test(f.end))
-    .map((f) =>
-      townEventSchema({
-        path,
-        id: f.id,
-        name: f.name,
-        startDate: f.start,
-        endDate: f.end,
-        town: locale === "es" ? esName(f.town) : f.town,
-        region: PROVINCE[f.province],
-        url: f.web,
-      }),
-    );
-}
+import { faqSchema } from "@/lib/seo/jsonld";
 
 /**
  * FAQPage JSON-LD from the same items the page shows in its visible FAQ

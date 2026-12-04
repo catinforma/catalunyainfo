@@ -101,22 +101,22 @@ export const LEGACY_REDIRECTS: readonly LegacyRedirect[] = [
   },
   {
     "from": "/es/agenda/que-hacer-en-este-fin-de-semana-cataluna/",
-    "to": "/es/agenda/que-hacer-este-fin-de-semana-cataluna/",
+    "to": "/es/fin-de-semana/",
     "status": 308
   },
   {
     "from": "/es/agenda/que-hacer-este-fin-semana-cataluna/",
-    "to": "/es/agenda/que-hacer-este-fin-de-semana-cataluna/",
+    "to": "/es/fin-de-semana/",
     "status": 308
   },
   {
     "from": "/es/agenda/que-hacer-en-semana-cataluna/",
-    "to": "/es/agenda/que-hacer-este-fin-de-semana-cataluna/",
+    "to": "/es/fin-de-semana/",
     "status": 308
   },
   {
     "from": "/es/agenda/que-hacer-en-setembre-cataluna/",
-    "to": "/es/agenda/que-hacer-este-fin-de-semana-cataluna/",
+    "to": "/es/fin-de-semana/",
     "status": 308
   },
   {
@@ -432,6 +432,21 @@ export const LEGACY_REDIRECTS: readonly LegacyRedirect[] = [
   {
     "from": "/en/guides/general-strike-11-november-a-coruna/",
     "to": "/en/guides/strikes-spain/",
+    "status": 308
+  },
+  {
+    "from": "/ca/agenda/que-fer-aquest-cap-de-setmana-catalunya/",
+    "to": "/ca/cap-de-setmana/",
+    "status": 308
+  },
+  {
+    "from": "/es/agenda/que-hacer-este-fin-de-semana-cataluna/",
+    "to": "/es/fin-de-semana/",
+    "status": 308
+  },
+  {
+    "from": "/en/agenda/things-to-do-catalonia-this-weekend/",
+    "to": "/en/weekend/",
     "status": 308
   }
 ] as const;

@@ -264,7 +264,7 @@ export interface SectionTitles {
   guides: string;
   zones: string;
   sources: string;
-  allZones: string;
+  /** The hub, from a zone page (since 4 Dec 2026 also the old weekend guide's query). */
   cataloniaPage: string;
   hubZones: string;
   noFairs: string;
@@ -291,7 +291,6 @@ export function sectionTitles(locale: WeekendLocale): SectionTitles {
         guides: "Para leer después",
         zones: "Otras zonas",
         sources: "Fuentes",
-        allZones: "Todas las zonas y las ferias de este fin de semana",
         cataloniaPage: "Qué hacer este fin de semana en toda Cataluña",
         hubZones: "Qué hacer este fin de semana, por zonas",
         noFairs: "Ninguna feria del calendario oficial coincide con este fin de semana aquí.",
@@ -315,7 +314,6 @@ export function sectionTitles(locale: WeekendLocale): SectionTitles {
         guides: "Per llegir després",
         zones: "Altres zones",
         sources: "Fonts",
-        allZones: "Totes les zones i les fires d'aquest cap de setmana",
         cataloniaPage: "Què fer aquest cap de setmana a tot Catalunya",
         hubZones: "Què fer aquest cap de setmana, per zones",
         noFairs: "Cap fira del calendari oficial no coincideix amb aquest cap de setmana aquí.",
