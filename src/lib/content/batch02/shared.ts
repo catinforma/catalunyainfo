@@ -142,7 +142,9 @@ export type B2Key =
   // 21 Nov 2026: the Beckham law (art. 93 LIRPF): who qualifies, modelo 149, deadlines (beckham-law.ts).
   | "beckhamLaw"
   // 27 Nov 2026: when winter starts (IGN), the shortest day and the winter sky, Spain-wide with Catalonia's capitals (winter-start.ts).
-  | "winterStart";
+  | "winterStart"
+  // 4 Dec 2026 (lot 40A): what changes on 1 January (2027 now), official rows and pending rows (new-year-changes.ts).
+  | "newYearChanges";
 
 /** Path after the locale prefix, no leading or trailing slash. */
 export const B2_PATHS: Record<B2Key, Record<Locale, string>> = {
@@ -582,6 +584,12 @@ export const B2_PATHS: Record<B2Key, Record<Locale, string>> = {
     en: "guides/barcelona-in-january-february",
   },
   // No year in the path: next winter's IGN dates roll onto the same URLs.
+  // No year in the path: the page rolls to the next 1 January.
+  newYearChanges: {
+    ca: "guies/que-canvia-1-gener-catalunya",
+    es: "guias/que-cambia-1-enero-cataluna",
+    en: "guides/what-changes-1-january-spain-catalonia",
+  },
   winterStart: {
     ca: "guies/quan-comenca-l-hivern",
     es: "guias/cuando-empieza-el-invierno",
@@ -1110,6 +1118,11 @@ export const B2_TITLES: Record<B2Key, Record<Locale, string>> = {
     ca: "Barcelona al gener i al febrer del 2027: temps, festius i Carnaval",
     es: "Barcelona en enero y febrero de 2027: tiempo, festivos y Carnaval",
     en: "Barcelona in January and February 2027: weather, holidays and Carnival",
+  },
+  newYearChanges: {
+    ca: "Què canvia l'1 de gener de 2027: salari mínim, pensions, IRPF i jubilació",
+    es: "Qué cambia el 1 de enero de 2027: salario mínimo, pensiones, IRPF y jubilación",
+    en: "What changes on 1 January 2027: minimum wage, pensions, income tax and retirement",
   },
   winterStart: {
     ca: "Quan comença l'hivern 2026: el 21 de desembre a les 21:50 i el dia més curt",

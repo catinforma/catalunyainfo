@@ -78,6 +78,7 @@ import { PADRO } from "@/lib/content/batch02/padro";
 import { CARNIVAL_GUIDE } from "@/lib/content/batch02/carnival";
 import { WINTER_SALES_GUIDE } from "@/lib/content/batch02/winter-sales";
 import { BARCELONA_WINTER_GUIDE } from "@/lib/content/batch02/barcelona-winter";
+import { NEW_YEAR_CHANGES_GUIDE } from "@/lib/content/batch02/new-year-changes";
 import { WINTER_START_GUIDE } from "@/lib/content/batch02/winter-start";
 import { TSI_GUIDE } from "@/lib/content/batch02/tsi";
 import { NIE_TIE_GUIDE } from "@/lib/content/batch02/nie-tie";
@@ -339,6 +340,11 @@ export async function POST(request: Request) {
     // `hivern-links` republishes what gained a link to it: the weather guide, the clock-change guide, Barcelona in December and Barcelona in January-February.
     if (wants("hivern")) published.push(await publishB2Article(WINTER_START_GUIDE));
     if (wants("hivern-links")) published.push(await publishB2Article(CLIMATE), await publishB2Article(CLOCK_CHANGE), await publishB2Article(BARCELONA_DECEMBER), await publishB2Article(BARCELONA_WINTER_GUIDE));
+    // 4 Dec 2026 (lot 40A): what changes on 1 January 2027 (official rows + pending rows), ca/es/en, on its own so each
+    // re-read (15 Dec, 29 Dec, 4 Jan) republishes only it. `canvis-gener-2027-links` republishes what gained a link to
+    // it: the pay-dates guide and New Year's Eve. Run the links group after the page group.
+    if (wants("canvis-gener-2027")) published.push(await publishB2Article(NEW_YEAR_CHANGES_GUIDE));
+    if (wants("canvis-gener-2027-links")) published.push(await publishB2Article(PAY_DATES), await publishB2Article(NEW_YEAR));
     if (wants("barcelona-gener-febrer-links")) published.push(await publishB2Article(BARCELONA_DECEMBER), await publishB2Article(CLIMATE), await publishB2Article(BARCELONA_HUB), await publishB2Article(WINTER_SALES_GUIDE), await publishB2Article(SHOPS), await publishB2Article(NEW_YEAR), await publishB2Article(REIS));
     // 13 Nov 2026: the TSI health card (ca, es, en), on its own. The padró guide
     // and the Barcelona hub gained a link to it (the hub also got the English

@@ -6,7 +6,7 @@ import { boeRegionsOn } from "@/lib/programmatic/holidays/boe-2027";
 import { calcEditions, calculatorsHubEditions } from "@/lib/programmatic/calculators/paths";
 import { pensionEditions } from "@/lib/programmatic/pensions-2027/copy";
 
-import { B2_PATHS, callout, faq, h2, lead, list, paras, table, type B2Article, type B2Edition, type B2Source } from "./shared";
+import { B2_PATHS, b2link, callout, faq, h2, lead, list, paras, table, type B2Article, type B2Edition, type B2Source } from "./shared";
 import { caEl } from "@/lib/programmatic/holidays/format";
 
 /**
@@ -237,7 +237,7 @@ const COPY: Record<Locale, PayCopy> = {
     },
     pensions: {
       heading: "Pensiones e Ingreso Mínimo Vital: el primer día hábil",
-      text: `El ${link(U.rd696, "Real Decreto 696/2018")} obliga a que las pensiones estén en la cuenta «el primer día hábil del mes en que se realice el pago y, como máximo, el cuarto día natural». Los días hábiles son los del calendario bancario europeo ${link(U.ecb, "TARGET")}, sin contar los festivos de la ciudad de Madrid. El ${link(U.imv, "Ingreso Mínimo Vital")} se paga cada mes con la misma regla. ¿Cuánto sube tu pensión en enero de 2027? ${link(PENSION_CALC.es, "Calcula la subida de las pensiones 2027")}. ¿Aún no te has jubilado? ${link(RETIREMENT.es, "Calcula a qué edad te puedes jubilar")}.`,
+      text: `El ${link(U.rd696, "Real Decreto 696/2018")} obliga a que las pensiones estén en la cuenta «el primer día hábil del mes en que se realice el pago y, como máximo, el cuarto día natural». Los días hábiles son los del calendario bancario europeo ${link(U.ecb, "TARGET")}, sin contar los festivos de la ciudad de Madrid. El ${link(U.imv, "Ingreso Mínimo Vital")} se paga cada mes con la misma regla. ¿Cuánto sube tu pensión en enero de 2027? ${link(PENSION_CALC.es, "Calcula la subida de las pensiones 2027")}. ¿Aún no te has jubilado? ${link(RETIREMENT.es, "Calcula a qué edad te puedes jubilar")}. Todo lo que cambia en la nómina y la pensión con el nuevo año, con la norma de cada cifra: ${b2link("newYearChanges", "es", "qué cambia el 1 de enero de 2027")}.`,
       caption: "Fecha límite legal de pago de las pensiones de la Seguridad Social y del IMV",
       headers: ["Mes del pago", "Como tarde", "Pensión que se cobra"],
       note: "Es el plazo de la norma, no la fecha de tu banco: muchas entidades adelantan el ingreso unos días. La Seguridad Social paga las pensiones a mes vencido, por eso la de noviembre, con su paga extra, tiene de plazo el primer día hábil de diciembre (y la de junio, el de julio). El Ingreso Mínimo Vital no tiene pagas extra.",
@@ -280,7 +280,7 @@ const COPY: Record<Locale, PayCopy> = {
     },
     pensions: {
       heading: "Pensions i Ingrés Mínim Vital: el primer dia hàbil",
-      text: `El ${link(U.rd696, "Reial decret 696/2018")} obliga que les pensions siguin al compte el primer dia hàbil del mes en què es fa el pagament i, com a màxim, el quart dia natural. Els dies hàbils són els del calendari bancari europeu ${link(U.ecb, "TARGET")}, sense comptar els festius de la ciutat de Madrid. L'${link(U.imv, "Ingrés Mínim Vital")} es paga cada mes amb la mateixa regla. Quant puja la teva pensió el gener del 2027? ${link(PENSION_CALC.ca, "Calcula la pujada de les pensions 2027")}. Encara no t'has jubilat? ${link(RETIREMENT.ca, "Calcula a quina edat et pots jubilar")}.`,
+      text: `El ${link(U.rd696, "Reial decret 696/2018")} obliga que les pensions siguin al compte el primer dia hàbil del mes en què es fa el pagament i, com a màxim, el quart dia natural. Els dies hàbils són els del calendari bancari europeu ${link(U.ecb, "TARGET")}, sense comptar els festius de la ciutat de Madrid. L'${link(U.imv, "Ingrés Mínim Vital")} es paga cada mes amb la mateixa regla. Quant puja la teva pensió el gener del 2027? ${link(PENSION_CALC.ca, "Calcula la pujada de les pensions 2027")}. Encara no t'has jubilat? ${link(RETIREMENT.ca, "Calcula a quina edat et pots jubilar")}. Tot el que canvia a la nòmina i a la pensió amb l'any nou, amb la norma de cada xifra: ${b2link("newYearChanges", "ca", "què canvia l'1 de gener de 2027")}.`,
       caption: "Data límit legal de pagament de les pensions de la Seguretat Social i de l'IMV",
       headers: ["Mes del pagament", "Com a molt tard", "Pensió que es cobra"],
       note: "És el termini de la norma, no la data del teu banc: moltes entitats avancen l'ingrés uns dies. La Seguretat Social paga les pensions a mes vençut, per això la de novembre, amb la seva paga extra, té de termini el primer dia hàbil de desembre (i la de juny, el de juliol). L'Ingrés Mínim Vital no té pagues extra.",
@@ -323,7 +323,7 @@ const COPY: Record<Locale, PayCopy> = {
     },
     pensions: {
       heading: "Pensions and the Minimum Living Income: the first business day",
-      text: `${link(U.rd696, "Royal Decree 696/2018")} requires pensions to be in the account on the first business day of the month in which they are paid and, at the latest, on the fourth calendar day. Business days are those of the European banking calendar, ${link(U.ecb, "TARGET")}, leaving out public holidays in the city of Madrid. The ${link(U.imv, "Minimum Living Income (Ingreso Mínimo Vital)")} is paid every month under the same rule. How much will your pension rise in January 2027? ${link(PENSION_CALC.en, "Work out the 2027 pension increase")}. Not retired yet? ${link(RETIREMENT.en, "Work out when you can retire")}.`,
+      text: `${link(U.rd696, "Royal Decree 696/2018")} requires pensions to be in the account on the first business day of the month in which they are paid and, at the latest, on the fourth calendar day. Business days are those of the European banking calendar, ${link(U.ecb, "TARGET")}, leaving out public holidays in the city of Madrid. The ${link(U.imv, "Minimum Living Income (Ingreso Mínimo Vital)")} is paid every month under the same rule. How much will your pension rise in January 2027? ${link(PENSION_CALC.en, "Work out the 2027 pension increase")}. Not retired yet? ${link(RETIREMENT.en, "Work out when you can retire")}. Everything that changes on payslips and pensions with the new year, with the rule behind each figure: ${b2link("newYearChanges", "en", "what changes on 1 January 2027")}.`,
       caption: "Legal deadline for paying Social Security pensions and the IMV",
       headers: ["Payment month", "At the latest", "Pension it pays"],
       note: "This is the deadline in the regulation, not your bank's date: many banks credit the money a few days earlier. Social Security pays pensions in arrears (a mes vencido), so November's pension, with its extra payment, is due by the first business day of December (and June's by the first of July). The Minimum Living Income has no extra payments.",
