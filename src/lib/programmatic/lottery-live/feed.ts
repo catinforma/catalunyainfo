@@ -40,9 +40,12 @@ export const DEFAULT_LIVE_DIR = "/srv/catalunyainfo/live/lottery";
  * Who checked on the VPS, and when, that the live directory exists, is
  * readable by the service and answers (docs/GORDO_NAVIDAD_RUNBOOK.md "Live
  * feed, one-off setup": `curl` of /data/loteria-navidad.json shows
- * `"feed":"committed"`, `s-maxage=30`, a Cloudflare HIT on the second
- * request). Null until someone does: tests/lottery-live.test.ts fails from
- * LIVE_FEED_CHECK_BY, four days before the draw.
+ * `"feed":"none"` before the draw (no file and the committed snapshot is null,
+ * `pickBetter` below; "committed" only once the post-draw deploy has baked the
+ * numbers in), `s-maxage=30`, a Cloudflare HIT on the second request; read on
+ * 4 Dec 2026: `none None False`, SEO_EXPERIMENTS 42A). Null until someone
+ * fills it: tests/lottery-live.test.ts fails from LIVE_FEED_CHECK_BY, four
+ * days before the draw.
  */
 export const LIVE_FEED_CHECKED: { read: string; how: string } | null = null;
 export const LIVE_FEED_CHECK_BY = "2026-12-18";
