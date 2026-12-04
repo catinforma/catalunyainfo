@@ -21,7 +21,8 @@ import { ItvStationPage, hubCrumbs, stationCrumbs } from "./StationPage";
  * (revalidate 1800): the data comes from the committed snapshot (a deploy
  * plus the `itv-estacions` publish group changes it); the half-hourly
  * revalidation only moves "today" and "now", which the page names (date and
- * time) so a cached copy says when it was true. No client script.
+ * time) so a cached copy says when it was true; since worker 43C (4 Dec
+ * 2026) the browser redoes those answers with Catalonia's clock (ItvLive).
  */
 
 export const NOT_FOUND_METADATA: Metadata = { robots: { index: false, follow: false } };
@@ -35,12 +36,12 @@ export function itvStationMetadata(locale: ItvLocale, s: Station): Metadata {
 }
 
 export function ItvHubRoute({ locale }: { locale: ItvLocale }) {
-  const { date } = madridNow();
+  const { date, time } = madridNow();
   return (
     <>
       <SiteHeader locale={locale} translations={itvHubTranslations()} activeSection={null} />
       <main id="main">
-        <ItvHubPage locale={locale} today={date} />
+        <ItvHubPage locale={locale} today={date} time={time} />
       </main>
       <JsonLd json={graph([breadcrumbSchema(hubCrumbs(locale)), itvHubDataset(locale)])} />
       <SiteFooter locale={locale} />

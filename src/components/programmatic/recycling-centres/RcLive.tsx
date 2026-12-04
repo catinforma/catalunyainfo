@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
+import { useMadridClock } from "@/components/live/useMadridClock";
 import {
   centreDayText,
   centreName,
@@ -20,7 +19,6 @@ import {
   centresOn,
   comingDays,
   dayFrom,
-  madridNow,
   mapUrl,
   type TownDay,
 } from "@/lib/programmatic/recycling-centres/today";
@@ -53,21 +51,6 @@ export interface RcLiveData {
   localThrough: string;
   /** The server's Madrid date and time when it rendered. */
   initial: { date: string; time: Hhmm };
-}
-
-function useMadridClock(initial: { date: string; time: Hhmm }): {
-  now: { date: string; time: Hhmm };
-  live: boolean;
-} {
-  const [state, setState] = useState({ now: initial, live: false });
-  useEffect(() => {
-    const tick = () => setState({ now: madridNow(new Date()), live: true });
-    // One state update after mount, then once a minute: the first render stays the server's.
-    tick();
-    const timer = window.setInterval(tick, 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
-  return state;
 }
 
 function compute(data: RcLiveData, date: string, time: Hhmm) {
