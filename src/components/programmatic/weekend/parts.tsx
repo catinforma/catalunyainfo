@@ -10,6 +10,7 @@ import { attribution, correctionNote, dayRange, fullDate, guidance, sectionTitle
 import { SNAPSHOT, comarcaName, linesIn, meteocatUrl, weatherTowns } from "@/lib/programmatic/weekend/data";
 import { electionWeekendNote } from "@/lib/programmatic/weekend/election-note";
 import { maratoWeekendNote } from "@/lib/programmatic/weekend/marato-note";
+import { planTips } from "@/lib/programmatic/weekend/plan-tips";
 import type { SnapshotFair } from "@/lib/programmatic/weekend/types";
 import type { WeekendLocale, ZoneDef } from "@/lib/programmatic/weekend/zones";
 import type { ProvinceCode } from "@/lib/programmatic/weekend/types";
@@ -84,6 +85,19 @@ export function Guidance({ locale, zone, widerName }: { locale: WeekendLocale; z
     <section aria-labelledby="ci-weekend-guide">
       <h2 id="ci-weekend-guide">{g.title}</h2>
       {g.paragraphs.map((text) => (
+        <p key={text}>{renderInline(text)}</p>
+      ))}
+    </section>
+  );
+}
+
+/** "Com triar un pla" (plan-tips.ts): the weekend guide's advice, on the hub since the guide merged into it (4 Dec 2026). */
+export function PlanTips({ locale }: { locale: "ca" | "es" | "en" }) {
+  const tips = planTips(locale);
+  return (
+    <section aria-labelledby="ci-weekend-tips">
+      <h2 id="ci-weekend-tips">{tips.title}</h2>
+      {tips.paragraphs.map((text) => (
         <p key={text}>{renderInline(text)}</p>
       ))}
     </section>

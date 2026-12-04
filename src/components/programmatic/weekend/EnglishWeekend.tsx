@@ -28,7 +28,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { AgendaList, AgendaSources, ChristmasThisWeekend } from "./AgendaList";
 import { ComarcaIndex } from "./ComarcaIndex";
 import { WeekendFactsTable, WeekendFaq } from "./WeekendFacts";
-import { ElectionNote } from "./parts";
+import { ElectionNote, PlanTips } from "./parts";
 
 /**
  * The English weekend pages: /en/weekend/ (Catalonia) and
@@ -155,6 +155,7 @@ export async function EnglishHubRoute({ agendas }: { agendas?: WeekendAgendas } 
               <AgendaList locale="en" id="agenda" window={window} today={today} items={items} sources={sources} more="gencat" showTown />
               <ComarcaIndex locale="en" id="comarques" window={window} today={today} items={items} dates={dateLine(window)} />
               <MarketsContextLine locale="en" />
+              <PlanTips locale="en" />
               <WeekendFaq facts={facts} />
             </div>
 

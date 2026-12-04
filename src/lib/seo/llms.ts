@@ -66,7 +66,6 @@ import { legalPath, sectionPath } from "@/lib/i18n/routes";
 import { siteAuthorPath } from "@/lib/content/author";
 import { b2href } from "@/lib/content/batch02/shared";
 import { OWNER } from "@/lib/content/pages/institutional";
-import { PATHS as TOOL_PATHS } from "@/lib/content/home-tools";
 import { SITE, WHATSAPP_CHANNEL } from "@/lib/site";
 import { isLowDemandPath } from "@/lib/seo/low-demand";
 import { latestBodyDate, latestDate } from "@/lib/seo/body-dates";
@@ -658,11 +657,8 @@ export function liveTools(today?: string): LiveTool[] {
       description: `the ${CHRISTMAS_FAIRS.length} Christmas fairs and markets of the ${SEASON_YEAR} season with official dates, one page per town (${christmasTowns().length} towns in Catalan and Spanish, ${christmasEnglishTowns().length} in English), from the Generalitat's fairs calendar and the organisers' own announcements.`,
     },
     ...topLandingTools(),
-    {
-      name: "This weekend in Catalonia (guide)",
-      hubs: { ca: `/ca/${TOOL_PATHS.weekend.ca}/`, es: `/es/${TOOL_PATHS.weekend.es}/`, en: `/en/${TOOL_PATHS.weekend.en}/` },
-      description: "the weekend's plans in one page per language, with the official agenda.",
-    },
+    // 4 Dec 2026: no separate "This weekend in Catalonia (guide)" line: the guide merged into the weekend hubs above
+    // (lib/content/weekend/merged.ts) and its URLs redirect there.
   ];
 }
 

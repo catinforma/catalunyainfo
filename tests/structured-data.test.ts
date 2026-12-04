@@ -25,8 +25,6 @@ const elections = await import("../src/lib/programmatic/elections/structured.ts"
 const electionPages = await import("../src/lib/programmatic/elections/pages.ts");
 const electionSnapshot = await import("../src/lib/programmatic/elections/snapshot.ts");
 const weekend = await import("../src/lib/programmatic/weekend/structured.ts");
-const weekendData = await import("../src/lib/programmatic/weekend/data.ts");
-const { weekendWindow } = await import("../src/lib/content/weekend/agenda.ts");
 
 const ORIGIN = "https://www.catalunyainfo.com";
 type Json = Record<string, unknown>;
@@ -154,33 +152,22 @@ test("every election page carries a Dataset spanning the three elections it tabu
   }
 });
 
-test("fair Events: only the fairs the page lists, confirmed dates only, each with name, dates and a town address", () => {
-  const window = weekendWindow("2026-10-30");
-  const hubEvents = weekend.fairEvents(weekendData.listedFairs(null, window), "/es/fin-de-semana/", "es");
-  assert.ok(hubEvents.length > 0, "the hub lists upcoming fairs, so it carries Events");
-  for (const zone of [null, ...weekendData.shippedZones()]) {
-    const listed = weekendData.listedFairs(zone, window);
-    const events = weekend.fairEvents(listed, "/es/fin-de-semana/", "es");
-    const shown = new Set([...listed.now, ...listed.next].map((f) => f.id));
-    const confirmed = [...shown].filter((id) => !weekendData.FAIRS.find((f) => f.id === id)!.toConfirm);
-    assert.equal(events.length, confirmed.length, `zone ${zone?.id ?? "hub"}`);
-    for (const event of events) {
-      assert.equal(event["@type"], "Event");
-      assert.ok(event.name);
-      assert.match(String(event.startDate), /^\d{4}-\d{2}-\d{2}$/);
-      assert.match(String(event.endDate), /^\d{4}-\d{2}-\d{2}$/);
-      const location = event.location as Json;
-      const address = location.address as Json;
-      assert.ok(address.addressLocality && address.addressRegion && address.addressCountry === "ES");
-      // Nothing beyond what the official calendar gives.
-      assert.equal(event.offers, undefined);
-      assert.equal(event.organizer, undefined);
-      assert.equal(event.image, undefined);
-    }
+test("weekend hubs and zone pages are list pages: no Event markup, breadcrumb and visible-FAQ JSON-LD only (4 Dec 2026)", () => {
+  // Google's Event guidelines want the markup on the event's own page, not on a page listing many (lot 42C reasoning).
+  assert.equal("fairEvents" in weekend, false, "structured.ts no longer builds Events for listed fairs");
+  const dir = join(process.cwd(), "src/components/programmatic/weekend");
+  for (const file of readdirSync(dir).filter((name) => name.endsWith(".tsx"))) {
+    const source = readFileSync(join(dir, file), "utf8");
+    assert.doesNotMatch(source, /fairEvents|townEventSchema|eventSchema\(/, `${file}: Event markup on a list page`);
   }
-  // A fair flagged "to be confirmed" is never marked up.
-  const unconfirmed = { id: "x", name: "Fira", town: "Vic", ine: "08298", comarca: "24", province: "08" as const, start: "2026-10-31", end: "2026-11-01", sector: "", sectorEs: "", web: null, toConfirm: true };
-  assert.equal(weekend.fairEvents({ now: [unconfirmed], next: [] }, "/ca/cap-de-setmana/", "ca").length, 0);
+  const routes = readFileSync(join(dir, "routes.tsx"), "utf8");
+  for (const json of routes.match(/<JsonLd json=\{graph\(\[[^\n]+\]\)\} \/>/g) ?? []) {
+    assert.match(json, /^<JsonLd json=\{graph\(\[breadcrumbSchema\([^)]*\)\), weekendFaqNode\(/, json);
+  }
+  assert.equal((routes.match(/<JsonLd /g) ?? []).length, 2, "hub and zone page");
+  // The visible FAQ is still marked up.
+  const faq = weekend.weekendFaqNode([{ question: "Q1?", answer: "A1." }, { question: "Q2?", answer: "A2." }]) as Json;
+  assert.equal(faq["@type"], "FAQPage");
 });
 
 test("townEventSchema names the municipality as place and address, nothing more", () => {

@@ -5,7 +5,6 @@ import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { MarketsContextLine, marketTownsInZone } from "@/components/programmatic/weekly-markets/ContextLinks";
 import { B2_TITLES, b2href } from "@/lib/content/batch02/shared";
 import type { WeekendWindow } from "@/lib/content/weekend/agenda";
-import { EVERGREEN } from "@/lib/content/weekend/evergreen";
 import { getMessages } from "@/lib/i18n";
 import { SEASON, SEASON_YEAR } from "@/lib/programmatic/christmas-fairs/classify";
 import { fairsHubPath } from "@/lib/programmatic/christmas-fairs/paths";
@@ -176,8 +175,7 @@ export function ZonePage({ zone, locale, window, agendas }: { zone: ZoneDef; loc
         <LinkList title={t.guides} id="ci-weekend-guides" links={guides} />
         <LinkList title={t.zones} id="ci-weekend-zones" links={others} />
         <p className="mt-4 text-sm">
-          <Link href={weekendHubPath(locale)}>{t.allZones}</Link> ·{" "}
-          <Link href={`/${locale}/${EVERGREEN[locale].path}/`}>{t.cataloniaPage}</Link>
+          <Link href={weekendHubPath(locale)}>{t.cataloniaPage}</Link>
         </p>
         <AgendaSources locale={locale} sources={sources} />
         <Sources locale={locale} />

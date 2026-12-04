@@ -139,7 +139,17 @@ export interface PublishSummary {
   lastVerifiedAt: string;
 }
 
+/**
+ * 4 Dec 2026: the guide merged into the weekend hubs and its URLs redirect there
+ * (merged.ts); its rows are archived by the `weekend-merged` publish group.
+ * Publishing it again would set them back to `published`, so it refuses.
+ */
+export const WEEKEND_GUIDE_MERGED = true;
+
 export async function publishWeekendGuide(): Promise<PublishSummary> {
+  if (WEEKEND_GUIDE_MERGED) {
+    throw new Error(`${ENTRY_KEY}: merged into the weekend hubs on 4 Dec 2026 (lib/content/weekend/merged.ts); not published again`);
+  }
   const db = requireDb();
   const now = new Date();
   const publishedAt = INTENDED_PUBLISH > now ? now : INTENDED_PUBLISH;

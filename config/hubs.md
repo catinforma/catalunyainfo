@@ -46,7 +46,7 @@ Hubs no tractats com a hub: `/ca/guies/temps-barcelona-mes-a-mes/` (climatologia
 | Hub | URL ca | URL es | URL en | Al menú? | Què s'actualitza i quan | Notes |
 |---|---|---|---|---|---|---|
 | Agenda | `/ca/agenda/` | `/es/agenda/` | `/en/events/` | No (secció oculta/buida fins fa poc) | Setmanal | Fills: festival Sitges (anual), `que-fer-aquest-cap-de-setmana-catalunya` (diari). EN: l'article de cap de setmana és a `/en/agenda/...`, però `/en/agenda/` dóna 404 |
-| Què fer aquest cap de setmana (article) | `/ca/agenda/que-fer-aquest-cap-de-setmana-catalunya/` | `/es/agenda/que-hacer-este-fin-de-semana-cataluna/` | `/en/agenda/things-to-do-catalonia-this-weekend/` | No | Diari/setmanal | Dins del prefix d'agenda ca/es; en cal afegir-lo a mà |
+| Què fer aquest cap de setmana (article; **fusionat al hub de cap de setmana el 4/12/2026, 308**) | `/ca/agenda/que-fer-aquest-cap-de-setmana-catalunya/` | `/es/agenda/que-hacer-este-fin-de-semana-cataluna/` | `/en/agenda/things-to-do-catalonia-this-weekend/` | No | Diari/setmanal | Dins del prefix d'agenda ca/es; en cal afegir-lo a mà |
 | Cap de setmana per zona | `/ca/cap-de-setmana/` | `/es/fin-de-semana/` | `/en/weekend/` | No | Setmanal; hub + 11 zones (Barcelona, Girona, Costa Brava, Pirineu...) | Canibalitza amb l'article d'agenda |
 | Bolets: condicions | `/ca/natura/bolets-catalunya-condicions/` | `/es/naturaleza/setas-cataluna-condiciones/` | `/en/nature/mushroom-season-catalonia/` | No | Setmanal a la tardor | Estacional |
 

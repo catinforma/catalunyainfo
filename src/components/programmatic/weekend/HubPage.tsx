@@ -5,7 +5,6 @@ import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { MarketsContextLine } from "@/components/programmatic/weekly-markets/ContextLinks";
 import { B2_TITLES, b2href } from "@/lib/content/batch02/shared";
 import type { WeekendWindow } from "@/lib/content/weekend/agenda";
-import { EVERGREEN } from "@/lib/content/weekend/evergreen";
 import { getMessages } from "@/lib/i18n";
 import { SEASON, SEASON_YEAR } from "@/lib/programmatic/christmas-fairs/classify";
 import { fairsHubPath } from "@/lib/programmatic/christmas-fairs/paths";
@@ -21,7 +20,7 @@ import { zoneById, type WeekendLocale } from "@/lib/programmatic/weekend/zones";
 import { AgendaList, AgendaSources, ChristmasThisWeekend } from "./AgendaList";
 import { ComarcaIndex } from "./ComarcaIndex";
 import { WeekendFactsTable, WeekendFaq } from "./WeekendFacts";
-import { ElectionNote, FairList, Guidance, LinkList, Sources } from "./parts";
+import { ElectionNote, FairList, Guidance, LinkList, PlanTips, Sources } from "./parts";
 
 export function hubCrumbs(locale: WeekendLocale): Crumb[] {
   return [
@@ -108,15 +107,13 @@ export function HubPage({ locale, window, agendas }: { locale: WeekendLocale; wi
 
         <LinkList title={t.hubZones} id="ci-weekend-zones" links={zones} />
         <p className="mt-3 text-sm text-[var(--color-muted)]">{copy.zonesNote}</p>
-        <p className="mt-3 text-sm">
-          <Link href={`/${locale}/${EVERGREEN[locale].path}/`}>{t.cataloniaPage}</Link>
-        </p>
 
         <div className="ci-prose mt-10">
           <MarketsContextLine locale={locale} />
 
           <h2 id="properes-fires">{t.fairsNext}</h2>
           {next.length > 0 ? <FairList fairs={next} locale={locale} /> : <p>{t.noFairsAfter(fullDate(SNAPSHOT.readOn, locale))}</p>}
+          <PlanTips locale={locale} />
           <Guidance locale={locale} zone={null} widerName={null} />
           <WeekendFaq facts={facts} />
         </div>

@@ -1,6 +1,6 @@
 import type { Block } from "@/lib/content/blocks";
 import { NATIVITY_SOURCE } from "@/lib/content/pessebres/agenda";
-import { EVERGREEN as WEEKEND } from "@/lib/content/weekend/evergreen";
+import { weekendHubHref } from "@/lib/content/weekend/merged";
 import { fairsHubPath } from "@/lib/programmatic/christmas-fairs/paths";
 import {
   SEASON,
@@ -651,7 +651,7 @@ function body(locale: Locale): Block[] {
       ),
       ...h2(
         "Com combinar-ho amb altres plans de Nadal",
-        `Si vols combinar-ho amb una fira, mira [les fires de Nadal 2026 poble per poble](${fairsHubPath("ca")}) i ${b2link("christmas", "ca", "els mercats i fires de Nadal de Catalunya")}, amb Santa Llúcia. Si vols aprofitar per comprar, ${b2link("shops", "ca", "quins diumenges i festius obren les botigues")}; per als ponts, ${b2link("workCalendar", "ca", "el calendari de festius")}, i per a la resta de plans del cap de setmana, [l'agenda d'aquest cap de setmana](/ca/${WEEKEND.ca.path}/).`,
+        `Si vols combinar-ho amb una fira, mira [les fires de Nadal 2026 poble per poble](${fairsHubPath("ca")}) i ${b2link("christmas", "ca", "els mercats i fires de Nadal de Catalunya")}, amb Santa Llúcia. Si vols aprofitar per comprar, ${b2link("shops", "ca", "quins diumenges i festius obren les botigues")}; per als ponts, ${b2link("workCalendar", "ca", "el calendari de festius")}, i per a la resta de plans del cap de setmana, [l'agenda d'aquest cap de setmana](${weekendHubHref("ca")}).`,
         `Si ets a Barcelona, tot el mes dia a dia és a ${b2link("barcelonaDecember", "ca", "Barcelona al desembre del 2026")}, i el pessebre de la plaça de Sant Jaume i els llums, a ${b2link("christmasBarcelona", "ca", "Nadal a Barcelona")}. El tió, el caganer i com es fa el pessebre a casa, a ${b2link("christmasTraditions", "ca", "les tradicions de Nadal a Catalunya")}, i per tancar les festes, ${b2link("reis", "ca", "la Cavalcada de Reis 2027")}.`,
       ),
       faq([
@@ -740,7 +740,7 @@ function body(locale: Locale): Block[] {
       ),
       ...h2(
         "Cómo combinarlo con otros planes de Navidad",
-        `Si quieres combinarlo con una feria, mira [los mercados de Navidad 2026 pueblo a pueblo](${fairsHubPath("es")}) y ${b2link("christmas", "es", "los mercados y ferias de Navidad de Cataluña")}, con Santa Llúcia. Si quieres aprovechar para comprar, ${b2link("shops", "es", "qué domingos y festivos abren las tiendas")}; para los puentes, ${b2link("workCalendar", "es", "el calendario de festivos")}, y para el resto de planes, [la agenda de este fin de semana](/es/${WEEKEND.es.path}/).`,
+        `Si quieres combinarlo con una feria, mira [los mercados de Navidad 2026 pueblo a pueblo](${fairsHubPath("es")}) y ${b2link("christmas", "es", "los mercados y ferias de Navidad de Cataluña")}, con Santa Llúcia. Si quieres aprovechar para comprar, ${b2link("shops", "es", "qué domingos y festivos abren las tiendas")}; para los puentes, ${b2link("workCalendar", "es", "el calendario de festivos")}, y para el resto de planes, [la agenda de este fin de semana](${weekendHubHref("es")}).`,
         `Si estás en Barcelona, todo el mes día a día está en ${b2link("barcelonaDecember", "es", "Barcelona en diciembre de 2026")}, y el belén de la plaza de Sant Jaume y las luces, en ${b2link("christmasBarcelona", "es", "Navidad en Barcelona")}. El tió, el caganer y cómo se monta el belén en casa, en ${b2link("christmasTraditions", "es", "las tradiciones de Navidad en Cataluña")}, y para cerrar las fiestas, ${b2link("reis", "es", "la Cabalgata de Reyes 2027")}.`,
       ),
       faq([
@@ -828,7 +828,7 @@ function body(locale: Locale): Block[] {
     ),
     ...h2(
       "Combining it with other Christmas plans",
-      `To combine it with a fair, see [every Christmas market of 2026 by date and town](${fairsHubPath("en")}) and ${b2link("christmas", "en", "Christmas markets in Barcelona and Catalonia")}, with Santa Llúcia. If you want to shop too, see ${b2link("shops", "en", "which Sundays and holidays shops may open")}; for long weekends, ${b2link("workCalendar", "en", "the public holiday calendar")}; and for everything else, [things to do this weekend](/en/${WEEKEND.en.path}/).`,
+      `To combine it with a fair, see [every Christmas market of 2026 by date and town](${fairsHubPath("en")}) and ${b2link("christmas", "en", "Christmas markets in Barcelona and Catalonia")}, with Santa Llúcia. If you want to shop too, see ${b2link("shops", "en", "which Sundays and holidays shops may open")}; for long weekends, ${b2link("workCalendar", "en", "the public holiday calendar")}; and for everything else, [things to do this weekend](${weekendHubHref("en")}).`,
       `In Barcelona, the whole month day by day is in ${b2link("barcelonaDecember", "en", "Barcelona in December 2026")}, and the Plaça de Sant Jaume nativity scene and the lights in ${b2link("christmasBarcelona", "en", "Christmas in Barcelona")}. The tió, the caganer and how Catalans build a nativity scene at home: ${b2link("christmasTraditions", "en", "Catalan Christmas traditions")}; and to close the season, ${b2link("reis", "en", "the 2027 Three Kings parade")}.`,
     ),
     faq([

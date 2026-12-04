@@ -18,9 +18,10 @@ export const PATHS: Record<ToolKey, Record<Locale, string>> = {
     en: "guides/is-today-a-holiday-in-catalonia",
   },
   weekend: {
-    ca: "agenda/que-fer-aquest-cap-de-setmana-catalunya",
-    es: "agenda/que-hacer-este-fin-de-semana-cataluna",
-    en: "agenda/things-to-do-catalonia-this-weekend",
+    // 4 Dec 2026: the weekend hubs; the evergreen guide merged into them and redirects there (lib/content/weekend/merged.ts).
+    ca: "cap-de-setmana",
+    es: "fin-de-semana",
+    en: "weekend",
   },
   localHolidays: {
     ca: "guies/festius-locals-catalunya",

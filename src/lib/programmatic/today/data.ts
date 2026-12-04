@@ -36,7 +36,7 @@ import { officialUrl as rodaliesOfficial } from "@/lib/programmatic/rodalies/off
 import { hubPath as rodaliesHubPath, linePath } from "@/lib/programmatic/rodalies/paths";
 import type { LineId } from "@/lib/programmatic/rodalies/types";
 import { shippedZones } from "@/lib/programmatic/weekend/data";
-import { weekendHubPath, zonePath } from "@/lib/programmatic/weekend/paths";
+import { zonePath } from "@/lib/programmatic/weekend/paths";
 
 import { reservoirTotal, type HolidayData, type LocalPlace, type RegionalDay, type TodayStrike } from "./logic";
 
@@ -194,7 +194,8 @@ export function todayLinks(locale: Locale) {
     fuel: { hub: fuelHubPath(locale), spain: spainHubPath(locale), sameLanguage: true },
     weekend: {
       agenda: tool("weekend", locale),
-      hub: muni ? weekendHubPath(muni) : null,
+      // 4 Dec 2026: `agenda` is the hub itself (the weekend guide merged into it), so no second link to the same page.
+      hub: null as string | null,
       zones: muni ? shippedZones().map((z) => ({ label: z.name[muni], href: zonePath(muni, z) })) : [],
       bridge: GUIDES.decemberBridge[locale],
     },
