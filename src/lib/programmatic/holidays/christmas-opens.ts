@@ -131,7 +131,7 @@ const HOLIDAYS_2027: Record<DateLocale, OpensLink> = {
   en: { label: "Order EMT/52/2026", href: CHRISTMAS_SOURCES.holidays2027.url, external: true },
 };
 
-const EXEMPT: T3 = {
+export const EXEMPT: T3 = {
   ca: "Poden obrir igualment els establiments que la llei deixa fora de l'horari general, com fleques, pastisseries, botigues de conveniència, floristeries o farmàcies (article 37).",
   es: "Pueden abrir igualmente los establecimientos que la ley deja fuera del horario general, como panaderías, pastelerías, tiendas de conveniencia, floristerías o farmacias (artículo 37).",
   en: "Businesses the law leaves outside the general timetable may open anyway, such as bakeries, pastry shops, convenience stores, florists and pharmacies (article 37).",

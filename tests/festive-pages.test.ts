@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { bodySchema, bodyToPlainText, wordCount, type Block } from "../src/lib/content/blocks.ts";
+import { DATE_PAGES, datePath } from "../src/lib/programmatic/holidays/paths.ts";
 import { BARCELONA_HUB } from "../src/lib/content/batch02/barcelona-hub.ts";
 import { CHRISTMAS } from "../src/lib/content/batch02/christmas.ts";
 import {
@@ -117,6 +118,8 @@ test("internal links stay in their language, end in a slash and point at a publi
     ...christmasFairsPaths().map((p) => p.path),
     // 2 Dec 2026: the season calendar's 22 and 31 Dec rows link the Christmas and La Grossa checkers (code routes).
     ...LOCALES.flatMap((locale) => [checkPath(locale), grossaCheckPath(locale)]),
+    // 4 Dec 2026 (45A): the "what's open" answers link the holiday date pages (holidays/paths.ts DATE_PAGES).
+    ...DATE_PAGES.flatMap((iso) => LOCALES.map((locale) => datePath(locale, iso))),
   ]);
   for (const article of ARTICLES) {
     for (const locale of LOCALES) {
@@ -465,7 +468,8 @@ test("the metro table follows TMB's standing rules and the FAQ agrees with it", 
   assert.match(rows[0]?.[2] ?? "", /closes at 23:00/);
   assert.match(rows[3]?.[2] ?? "", /runs all night/);
   const faqText = JSON.stringify(CHRISTMAS_BARCELONA.editions.en.blocks.find((b) => b.type === "faq"));
-  assert.match(faqText, /opens at 5:00 on Friday 25 December 2026 and closes at 2:00/);
+  // 4 Dec 2026 (45A): the FAQ reads TMB's 2026-27 note (christmas-answers.ts), which agrees with the standing rules.
+  assert.match(faqText, /Friday 25 December: 5:00 to 2:00\. 24 December: until 23:00/);
 });
 
 test("the NYE page says the metro runs all night and names Espanya as the nearest station", () => {
