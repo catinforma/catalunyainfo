@@ -33,6 +33,7 @@ import {
   type RegionalView,
 } from "./results";
 import { buildMesaDuty, type MesaDutyModel } from "./mesa-duty";
+import { INE_POPULATION_URL, majority2023, nextCouncil, RD_1089_2026_URL } from "./next-municipal";
 import { electionDayBlock, INE_29N_URL, type ElectionDayBlock, type ElectionDayPhase } from "./election-day";
 import { INE_MESA_URL, buildPolling, type PollingModel } from "./polling";
 
@@ -47,7 +48,10 @@ import { RESULTS_SITE_CHECKED, resultsNightLine } from "./results-night";
 import { SNAPSHOT } from "./snapshot";
 import type { DayLines } from "./today";
 import type { ElectionsSnapshot, General2026, Municipality, RegionalVotes } from "./types";
-import { caEl as caElText } from "@/lib/programmatic/holidays/format";
+import { caEl as caElText, caElides as caElidesNumber } from "@/lib/programmatic/holidays/format";
+
+/** "de 7", "d'11": Catalan "de" before a number. */
+const caDe = (n: number) => (caElidesNumber(n) ? `d'${n}` : `de ${n}`);
 
 import { caDel as caDelText } from "@/lib/programmatic/holidays/format";
 /** Interior's results download area, where the per-municipality files appear. */
@@ -456,6 +460,133 @@ function smallCouncilCopy(m: Municipality, locale: Locale, mv: MunicipalView, ca
   };
 }
 
+/* -------------------------------------------------------------------------- */
+/* 23 May 2027: the council to elect and the 2023 majority (next-municipal.ts) */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Worker 46B, 4 Dec 2026: "eleccions municipals 2027 <town>" / "cuántos concejales
+ * tiene <town>" readers want the size of the next council and what a majority
+ * is. Only arithmetic on official figures (INE population on 1 Jan 2026, RD
+ * 1089/2026; LOREG 179 and 196; the 2023 seats): no candidate, no poll. Null
+ * pieces for a concejo abierto, which elects no councillors.
+ */
+export interface NextMunicipalCopy {
+  /** Appended to the "next local elections" fact value. */
+  factSuffix: string;
+  md: string[];
+  faq: { question: string; answer: string } | null;
+}
+
+export function nextMunicipalCopy(m: Municipality, locale: Locale): NextMunicipalCopy {
+  const f = formats(locale);
+  const place = placeName(m, locale);
+  const next = nextCouncil(m);
+  const past = majority2023(m);
+  const foreign = `[${B2_TITLES.foreignVote[locale]}](${b2href("foreignVote", locale)})`;
+  if (!next) return { factSuffix: "", md: [], faq: null };
+  const diff = next.seats - next.seats2023;
+  const pop = f.n(next.population);
+
+  if (locale === "ca") {
+    const a = inCa(place);
+    const de = ofCa(place);
+    const change =
+      diff === 0
+        ? `Són els mateixos que el 2023, quan es van calcular amb la població oficial de l'1 de gener de 2022.`
+        : `El 2023, calculats amb la població oficial de l'1 de gener de 2022, en van ser ${next.seats2023}: ${Math.abs(diff)} ${diff > 0 ? "més" : "menys"} ara.`;
+    const system = !next.systemChanged
+      ? []
+      : next.system === "open"
+        ? [`Amb 250 habitants o menys, ${place} passa a votar amb **llistes obertes**: es voten els candidats, no una llista tancada ([LOREG, article 184](${LOREG_URL})).`]
+        : [`Amb més de 250 habitants, ${place} deixa les llistes obertes del 2023: s'hi votaran **llistes tancades** i els regidors es repartiran pel sistema D'Hondt entre les llistes que passin del 5 % dels vots vàlids ([LOREG, article 180](${LOREG_URL})).`];
+    const pastLine = past
+      ? past.holder
+        ? `Al ple sortit de les municipals del 2023, ${caDe(next.seats2023)} regidors, la majoria absoluta era ${caDe(past.majority)}: ${past.holder.short} la va obtenir, amb ${past.holder.seats} regidors.`
+        : `Al ple sortit de les municipals del 2023, ${caDe(next.seats2023)} regidors, la majoria absoluta era ${caDe(past.majority)} i cap llista no la va obtenir: ${
+            past.leaders.length > 1
+              ? `les que en van tenir més van ser ${joinList(past.leaders.map((l) => l.short), "ca")}, amb ${past.leaders[0]!.seats} cadascuna`
+              : `la que en va tenir més va ser ${past.leaders[0]!.short}, amb ${past.leaders[0]!.seats}`
+          }.`
+      : null;
+    return {
+      factSuffix: `: ${next.seats} regidors, majoria absoluta ${caDe(next.majority)}`,
+      md: [
+        `**El 23 de maig de 2027 ${a} s'elegiran ${next.seats} regidors** i la majoria absoluta serà ${caDe(next.majority)}. És l'escala de la llei electoral ([LOREG, article 179](${LOREG_URL})) aplicada a la població oficial ${de} a l'1 de gener de 2026, ${pop} habitants ([INE](${INE_POPULATION_URL}), declarada oficial pel [Reial decret 1089/2026](${RD_1089_2026_URL}), BOE del 3 de desembre). ${change}`,
+        ...system,
+        ...(pastLine ? [pastLine] : []),
+        `Si vius ${a} i ets ciutadà d'un altre país de la Unió Europea o d'un país amb tractat de reciprocitat, pots votar a les municipals si t'inscrius al cens: ${foreign}.`,
+      ],
+      faq: {
+        question: `Quants regidors s'elegiran ${a} a les municipals del 2027?`,
+        answer: `${next.seats}, amb una majoria absoluta ${caDe(next.majority)}. És l'escala de l'article 179 de la llei electoral aplicada a la població oficial ${de} a l'1 de gener de 2026 (${pop} habitants, INE). El 2023 en van ser ${next.seats2023}. Les eleccions són previstes per al diumenge 23 de maig de 2027.`,
+      },
+    };
+  }
+  if (locale === "es") {
+    const change =
+      diff === 0
+        ? `Son los mismos que en 2023, cuando se calcularon con la población oficial del 1 de enero de 2022.`
+        : `En 2023, calculados con la población oficial del 1 de enero de 2022, fueron ${next.seats2023}: ${Math.abs(diff)} ${diff > 0 ? "más" : "menos"} ahora.`;
+    const system = !next.systemChanged
+      ? []
+      : next.system === "open"
+        ? [`Con 250 habitantes o menos, ${place} pasa a votar con **listas abiertas**: se vota a los candidatos, no una lista cerrada ([LOREG, artículo 184](${LOREG_URL})).`]
+        : [`Con más de 250 habitantes, ${place} deja las listas abiertas de 2023: se votarán **listas cerradas** y los concejales se repartirán por el sistema D'Hondt entre las listas que superen el 5 % de los votos válidos ([LOREG, artículo 180](${LOREG_URL})).`];
+    const pastLine = past
+      ? past.holder
+        ? `En el pleno salido de las municipales de 2023, de ${next.seats2023} concejales, la mayoría absoluta era de ${past.majority}: ${past.holder.short} la obtuvo, con ${past.holder.seats} concejales.`
+        : `En el pleno salido de las municipales de 2023, de ${next.seats2023} concejales, la mayoría absoluta era de ${past.majority} y ninguna lista la obtuvo: ${
+            past.leaders.length > 1
+              ? `las que más tuvieron fueron ${joinList(past.leaders.map((l) => l.short), "es")}, con ${past.leaders[0]!.seats} cada una`
+              : `la que más tuvo fue ${past.leaders[0]!.short}, con ${past.leaders[0]!.seats}`
+          }.`
+      : null;
+    return {
+      factSuffix: `: ${next.seats} concejales, mayoría absoluta de ${next.majority}`,
+      md: [
+        `**El 23 de mayo de 2027 en ${place} se elegirán ${next.seats} concejales** y la mayoría absoluta será de ${next.majority}. Es la escala de la ley electoral ([LOREG, artículo 179](${LOREG_URL})) aplicada a la población oficial de ${place} a 1 de enero de 2026, ${pop} habitantes ([INE](${INE_POPULATION_URL}), declarada oficial por el [Real Decreto 1089/2026](${RD_1089_2026_URL}), BOE del 3 de diciembre). ${change}`,
+        ...system,
+        ...(pastLine ? [pastLine] : []),
+        `Si vives en ${place} y eres ciudadano de otro país de la Unión Europea o de un país con tratado de reciprocidad, puedes votar en las municipales si te inscribes en el censo: ${foreign}.`,
+      ],
+      faq: {
+        question: `¿Cuántos concejales se elegirán en ${place} en las municipales de 2027?`,
+        answer: `${next.seats}, con una mayoría absoluta de ${next.majority}. Es la escala del artículo 179 de la ley electoral aplicada a la población oficial de ${place} a 1 de enero de 2026 (${pop} habitantes, INE). En 2023 fueron ${next.seats2023}. Las elecciones están previstas para el domingo 23 de mayo de 2027.`,
+      },
+    };
+  }
+  const change =
+    diff === 0
+      ? "The same as in 2023, when the size was set from the official population on 1 January 2022."
+      : `In 2023, set from the official population on 1 January 2022, there were ${next.seats2023}: ${Math.abs(diff)} ${diff > 0 ? "more" : "fewer"} now.`;
+  const system = !next.systemChanged
+    ? []
+    : next.system === "open"
+      ? [`With 250 residents or fewer, ${place} moves to **open lists**: voters choose candidates, not a closed list ([LOREG, article 184](${LOREG_URL})).`]
+      : [`With more than 250 residents, ${place} leaves the open lists of 2023: voters will choose **closed lists**, and seats go by the D'Hondt method to lists above 5% of valid votes ([LOREG, article 180](${LOREG_URL})).`];
+  const pastLine = past
+    ? past.holder
+      ? `On the council elected in 2023, of ${next.seats2023} members, an absolute majority was ${past.majority}: ${past.holder.short} won it, with ${past.holder.seats} councillors.`
+      : `On the council elected in 2023, of ${next.seats2023} members, an absolute majority was ${past.majority} and no list won it: ${
+          past.leaders.length > 1 ? `${joinList(past.leaders.map((l) => l.short), "en")} had most, ${past.leaders[0]!.seats} each` : `${past.leaders[0]!.short} had most, ${past.leaders[0]!.seats}`
+        }.`
+    : null;
+  return {
+    factSuffix: `: ${next.seats} councillors, absolute majority ${next.majority}`,
+    md: [
+      `**On 23 May 2027 ${place} will elect ${next.seats} councillors**, so an absolute majority will be ${next.majority}. That is the electoral law's scale ([LOREG, article 179](${LOREG_URL})) applied to ${place}'s official population on 1 January 2026, ${pop} residents ([INE](${INE_POPULATION_URL}), declared official by [Royal Decree 1089/2026](${RD_1089_2026_URL}), BOE of 3 December). ${change}`,
+      ...system,
+      ...(pastLine ? [pastLine] : []),
+      `If you live in ${place} and are a citizen of another EU country, or of a country with a reciprocity treaty, you can vote in the local elections once registered on the roll: ${foreign}.`,
+    ],
+    faq: {
+      question: `How many councillors will ${place} elect in the 2027 local elections?`,
+      answer: `${next.seats}, so an absolute majority is ${next.majority}. That is the scale in article 179 of the electoral law applied to ${place}'s official population on 1 January 2026 (${pop} residents, INE). In 2023 there were ${next.seats2023}. The elections are expected on Sunday 23 May 2027.`,
+    },
+  };
+}
+
 /** The town's 29N results, when the official file has been imported and covers it. */
 export function generalOf(m: Municipality, snapshot: ElectionsSnapshot = SNAPSHOT): { meta: General2026; counts: RegionalVotes; view: GeneralView } | null {
   if (!snapshot.general2026 || !m.g2026) return null;
@@ -519,11 +650,17 @@ export function buildElectionPage(m: Municipality, locale: Locale, snapshot: Ele
   const mesa = buildMesaDuty(m, locale, date, now);
   const census = censusFactAndFaq(m, locale, snapshot, phase);
   const fact = polling.fact ? [{ label: POLLING_FACT_LABEL[locale], value: polling.fact }] : [];
+  // 23 May 2027: the council's size and majority on the "next local elections" fact, in the "next" section (after its
+  // date paragraph) and as the last of the town's own questions (worker 46B, 4 Dec 2026).
+  const next27 = nextMunicipalCopy(m, locale);
+  const facts = base.facts.map((item) => (item.label === NEXT_MUNICIPAL_FACT_LABEL[locale] ? { ...item, value: `${item.value}${next27.factSuffix}` } : item));
+  const [nextDate, ...nextRest] = base.next.md;
   // The polling, census and mesa facts go after the town's size facts; their FAQ items close the questions.
   return {
     ...base,
-    facts: [...base.facts, ...fact, census.fact, ...(mesa ? [mesa.fact] : [])],
-    faq: [...base.faq, polling.faq, census.faq, ...(mesa ? [mesa.faq] : [])],
+    next: { ...base.next, md: nextDate === undefined ? next27.md : [nextDate, ...next27.md, ...nextRest] },
+    facts: [...facts, ...fact, census.fact, ...(mesa ? [mesa.fact] : [])],
+    faq: [...base.faq, ...(next27.faq ? [next27.faq] : []), polling.faq, census.faq, ...(mesa ? [mesa.faq] : [])],
     polling,
     mesa,
   };
@@ -556,6 +693,9 @@ export function townElectionDay(
     now,
   });
 }
+
+/** The label of the 23 May 2027 fact in each edition's facts (buildResults). */
+export const NEXT_MUNICIPAL_FACT_LABEL: Record<Locale, string> = { ca: "Pròximes municipals", es: "Próximas municipales", en: "Next local elections" };
 
 const POLLING_FACT_LABEL: Record<Locale, string> = { ca: "Locals electorals del 29N", es: "Locales electorales del 29N", en: "29 Nov polling places" };
 

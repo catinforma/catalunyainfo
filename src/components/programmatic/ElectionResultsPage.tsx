@@ -84,11 +84,11 @@ export function ElectionResultsPage({ locale, municipality }: { locale: Locale; 
     model.polling.title,
     model.municipal.title,
     model.seats.title,
+    model.next.title,
     model.congress.title,
     model.parliament.title,
     model.turnout.title,
     model.census.title,
-    model.next.title,
   ];
   const id = (title: string) => slugifyAnchor(title);
 
@@ -184,6 +184,12 @@ export function ElectionResultsPage({ locale, municipality }: { locale: Locale; 
                   <p key={text}>{renderInline(text)}</p>
                 ))}
 
+                {/* 23 May 2027 (worker 46B, 4 Dec 2026): the next council's size and majority, right after how the 2023 one was elected. */}
+                <h2 id={id(model.next.title)}>{model.next.title}</h2>
+                {model.next.md.map((text) => (
+                  <p key={text}>{renderInline(text)}</p>
+                ))}
+
                 <h2 id={id(model.congress.title)}>{model.congress.title}</h2>
                 <p>{model.congress.summary}</p>
                 <ResultsTable table={model.congress.table} />
@@ -197,11 +203,6 @@ export function ElectionResultsPage({ locale, municipality }: { locale: Locale; 
 
                 <h2 id={id(model.census.title)}>{model.census.title}</h2>
                 {model.census.md.map((text) => (
-                  <p key={text}>{renderInline(text)}</p>
-                ))}
-
-                <h2 id={id(model.next.title)}>{model.next.title}</h2>
-                {model.next.md.map((text) => (
                   <p key={text}>{renderInline(text)}</p>
                 ))}
 
