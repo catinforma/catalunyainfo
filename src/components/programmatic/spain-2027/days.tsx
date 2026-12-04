@@ -66,6 +66,7 @@ import { todayInCatalonia } from "@/lib/content/holidays/calendar";
 import { dayReadOn } from "@/lib/programmatic/holidays/day-reread";
 import { spainNextAfterPast } from "@/lib/programmatic/holidays/past-day";
 import { PastDayNotice } from "@/components/programmatic/holidays/PastDayNotice";
+import { easterOwnerLine } from "@/lib/programmatic/spain-2027/day-easter-owner";
 import { communityPath, indexableDayPages, spainBridgesPath, spainDayPath, spainDayTranslations } from "@/lib/programmatic/spain-2027/paths";
 import { BOE_REF, SOURCES, SOURCES_READ_ON } from "@/lib/programmatic/spain-2027/sources";
 import { breadcrumbSchema, datasetSchema, faqSchema, graph } from "@/lib/seo/jsonld";
@@ -443,7 +444,9 @@ function shortDay(iso: string, locale: DateLocale): string {
  * Easter (Maundy Thursday, Good Friday, Easter Monday) take "pasqua 2027" and
  * "dilluns de pasqua 2027" (48 + 18 impressions, ca) and "easter holiday 2027" (en);
  * each sends those readers to the Easter 2027 guide, which owns them. A test pins
- * the list against the Easter guide's own dates.
+ * the list against the Easter guide's own dates. 4 Dec 2026 (42D): GSC shows the
+ * guide owns "setmana santa 2027" and the Catalonia Easter Monday date page owns
+ * "pasqua 2027" (day-easter-owner.ts links it on the first screen).
  */
 export const EASTER_DAYS_2027: readonly string[] = ["2027-03-25", "2027-03-26", "2027-03-29"];
 
@@ -459,6 +462,7 @@ export function SpainDayPage({ iso, locale = "es" }: { iso: string; locale?: Dat
   const readOn = dayReadOn(iso, SOURCES_READ_ON);
   const shape = dayShape(day);
   const where = dayWhereLine(day, locale);
+  const easterOwner = easterOwnerLine(iso, locale);
   const december = b2href("decemberBridgeSpain", locale);
   // The year's main page in this language (main-urls.ts): every day page links it, in the breadcrumb and below.
   const lastLink = SPAIN_MAIN[locale];
@@ -494,6 +498,13 @@ export function SpainDayPage({ iso, locale = "es" }: { iso: string; locale?: Dat
                   <a href="#ci-dia-ciudades">{ui.citiesJump}</a>
                 </>
               ) : null}
+            </p>
+          ) : null}
+          {/* 4 Dec 2026 (42D): "pasqua 2027" belongs to the Catalonia Easter Monday date page (day-easter-owner.ts). */}
+          {easterOwner ? (
+            <p>
+              {easterOwner.before}
+              <Link href={easterOwner.href}>{easterOwner.label}</Link>
             </p>
           ) : null}
           {iso === "2027-01-06" ? (
