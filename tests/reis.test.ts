@@ -410,12 +410,13 @@ test("the towns table says 'per confirmar' for 2027 until a council publishes, a
   }
 });
 
-test("re-read the councils: from 1, 15 and 22 December 2026 and 2 January 2027 REIS_TOWNS_AS_OF and REIS_AS_OF must have moved", () => {
-  assert.deepEqual([...REIS_REREAD_BY], ["2026-12-01", "2026-12-15", "2026-12-22", "2027-01-02"]);
+test("re-read the councils: from 1, 15, 22 and 29 December 2026 and 2 January 2027 REIS_TOWNS_AS_OF and REIS_AS_OF must have moved", () => {
+  assert.deepEqual([...REIS_REREAD_BY], ["2026-12-01", "2026-12-15", "2026-12-22", "2026-12-29", "2027-01-02"]);
   assert.equal(rereadDue("2026-11-30"), null);
   assert.equal(rereadDue("2026-12-01"), "2026-12-01");
   assert.equal(rereadDue("2026-12-21"), "2026-12-15");
   assert.equal(rereadDue("2026-12-22"), "2026-12-22");
+  assert.equal(rereadDue("2026-12-30"), "2026-12-29");
   assert.equal(rereadDue("2027-01-03"), "2027-01-02");
   const today = madridDate(new Date());
   assert.ok(REIS_TOWNS_AS_OF <= today, `REIS_TOWNS_AS_OF (${REIS_TOWNS_AS_OF}) is in the future`);
@@ -639,7 +640,7 @@ test("the publish route has the page's group and the links group, after the last
 
 test("21 Nov 2026: Sabadell, Reus and Granollers print their 2027 start time and council page; Barcelona's title is unchanged", () => {
   const filled = allTowns().filter((t) => t.slot);
-  assert.deepEqual(filled.map((t) => t.name).sort(), ["Granollers", "Reus", "Sabadell", "Vic"]);
+  assert.deepEqual(filled.map((t) => t.name).sort(), ["Badalona", "Figueres", "Granollers", "Reus", "Sabadell", "Tarragona", "Vic"]);
   for (const town of filled) {
     assert.deepEqual(paradeProblems(town.slot!, town.hosts), [], town.name);
     assert.equal(town.slot!.date, PARADE_DAY, `${town.name}: 2027 is the 5 January`);
@@ -740,7 +741,7 @@ test("Lleida: La Paeria's 18 Nov 2026 news (5 January parade, page draw, floats 
   assert.equal(new Date("2026-12-30T12:00:00Z").getUTCDay(), 3);
   assert.equal(new Date("2027-01-02T12:00:00Z").getUTCDay(), 6);
   // Date guard: the page prints no 2027 time for a town whose slot is empty, and the re-read checkpoints still apply.
-  assert.ok(REIS_REREAD_BY.length === 4);
+  assert.ok(REIS_REREAD_BY.length === 5);
 });
 
 /* -------------------------------------------------------------------------- */

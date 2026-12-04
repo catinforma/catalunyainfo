@@ -157,7 +157,7 @@ import { caAl, caDel, caEl } from "@/lib/programmatic/holidays/format";
  */
 
 /** The day the page was last brought up to date. Every "checked" line reads this, never the clock. */
-export const REIS_AS_OF = "2026-12-01";
+export const REIS_AS_OF = "2026-12-04";
 
 /**
  * Read 1 Dec 2026 on REIS_WATCH.barcelonaPage and barcelona.cat/nadal/ca: "Prepara't per a Nadal! Divendres 4 de
@@ -304,7 +304,26 @@ export const ANNOUNCED_2027: Announced2027 = {
   towns: {
     girona: null,
     lleida: null,
-    tarragona: null,
+    // The City Council's season magazine "tardor - hivern, setembre 2026 – febrer 2027" (PDF on tarragona.cat, file of
+    // 14 Sep 2026; read 4 Dec 2026), "Festes i cultura popular", p. 125: "Cavalcada de Reis. El 5 de gener del 2027, a
+    // les 18.15 h arribada per mar al Serrallo i a les 19 h des del carrer Reial"; "la comitiva inicia el seu recorregut
+    // des del carrer Reial i la plaça dels Infants fins a la plaça de la Font, on reben les claus de la ciutat". No
+    // street-by-street route and no end time yet. The 2027 agenda page (tarragona.cat/cultura/agenda/2027/gener) has
+    // no parade item yet.
+    tarragona: {
+      date: "2027-01-05",
+      time: "19:00",
+      arrival: { time: "18:15", place: "el Serrallo" },
+      start: "carrer Reial",
+      end: "plaça de la Font",
+      url: "https://www.tarragona.cat/cultura/fitxers/altres/teatres-1/revista-tardor-hivern-arts-esceniques-2026",
+      read: "2026-12-04",
+      notes: {
+        ca: "Ho diu la revista de la temporada de tardor i hivern (setembre 2026-febrer 2027) de l'Ajuntament: els Reis arriben per mar al Serrallo a les 18:15 i a les 19:00 la comitiva surt del carrer Reial i la plaça dels Infants cap a la plaça de la Font, on reben les claus de la ciutat. El recorregut carrer a carrer encara no s'ha publicat.",
+        es: "Lo dice la revista de la temporada de otoño e invierno (septiembre 2026-febrero 2027) del Ayuntamiento: los Reyes llegan por mar al Serrallo a las 18:15 y a las 19:00 la comitiva sale de la calle Reial y la plaza dels Infants hacia la plaza de la Font, donde reciben las llaves de la ciudad. El recorrido calle a calle aún no se ha publicado.",
+        en: "The City Council's autumn and winter season magazine (September 2026 to February 2027) gives it: the Kings arrive by sea at El Serrallo at 18:15, and at 19:00 the procession sets off from Carrer Reial and Plaça dels Infants for Plaça de la Font, where they receive the keys to the city. The street-by-street route has not been published yet.",
+      },
+    },
     // "Reus convida a celebrar el Nadal amb tots els sentits" (presentation of the 2026 Christmas campaign, dated
     // Wednesday 18 Nov 2026; read 21 Nov 2026): "El 5 de gener, a les 16.30 h, a la plaça d'Anton Borrell, arribaran
     // Ses Majestats els Reis d'Orient. A les 18.30 h, des del Capdamunt del carrer Ample, s'iniciarà la Cavalcada [...]
@@ -348,7 +367,49 @@ export const ANNOUNCED_2027: Announced2027 = {
       },
     },
     mataro: null,
-    badalona: null,
+    // The council's "Reis 2026-2027" page (badalona.cat/.../reis/reis-26-27, read 4 Dec 2026): "El programa de Nadal i
+    // Reis acabarà el 5 de gener de 2027 amb l'arribada en helicòpter dels Reis d'Orient al passeig Marítim, a
+    // l'altura de la platja del Coco. Des d'allà, Ses Majestats es desplaçaran fins al Pont del Petroli, on tindrà lloc
+    // la rebuda institucional, abans de donar pas a la tradicional Cavalcada de Reis. El nou recorregut passarà per
+    // l'avinguda de Pius XII, el carrer del Marquès de Sant Mori, el carrer de Joan Valera, el carrer d'Alfons XIII, el
+    // carrer de Francesc Macià, el carrer de la Creu, el carrer de Martí Pujol, la Via Augusta i el carrer del
+    // President Companys, on finalitzarà a la cantonada amb el carrer de Mestre Lluís Millet." Its sub-page
+    // "Cavalcada de Reis 2026-2027": "La Cavalcada de Reis començarà a les 18 h"; "avinguda de Pius XII, cantonada amb
+    // el carrer de Ramiro de Maeztu"; "un recorregut diferent de l'habitual a causa de les obres". The linked map
+    // "Plànol de la Cavalcada de Reis 2027" (PDF, file of 2 Dec 2026): "Cavalcada de Reis 2027. 5 de gener, 18 h";
+    // "Recorregut i horaris de pas aproximat": Inici 18 h; Av. del Marquès de Sant Mori 18.15 h; C. de Joan Valera
+    // 18.30 h; Av. d'Alfons XIII 18.45 h and 19 h (by the Pavelló Municipal d'Esports, Pl. del President Tarradellas);
+    // C. de Francesc Macià 19.30 h (Pep Ventura); C. de la Creu 19.45 h; Via Augusta 20 h (Badalona-Pompeu Fabra);
+    // "FINAL 20.45 h". Reserved areas for people with reduced mobility at the Pavelló and by the Museu de Badalona;
+    // "Tram amigable" (low stimulus, no sweets thrown) on Av. del President Companys; "Amb motiu de les obres de
+    // millora del carrer Via Augusta, l'espai per al públic en aquest tram pot ser més reduït". No arrival time.
+    badalona: {
+      date: "2027-01-05",
+      time: "18:00",
+      arrival: { place: "passeig Marítim, a l'altura de la platja del Coco" },
+      start: "avinguda de Pius XII amb carrer de Ramiro de Maeztu",
+      route: ["carrer del Marquès de Sant Mori", "carrer de Joan Valera", "carrer d'Alfons XIII", "carrer de Francesc Macià", "carrer de la Creu", "carrer de Martí Pujol", "Via Augusta"],
+      end: "carrer del President Companys amb carrer de Mestre Lluís Millet",
+      endTime: "20:45",
+      stops: [
+        { time: "18:00", place: "avinguda de Pius XII amb carrer de Ramiro de Maeztu" },
+        { time: "18:15", place: "carrer del Marquès de Sant Mori" },
+        { time: "18:30", place: "carrer de Joan Valera" },
+        { time: "18:45", place: "carrer d'Alfons XIII" },
+        { time: "19:00", place: "carrer d'Alfons XIII, a la plaça del President Tarradellas" },
+        { time: "19:30", place: "carrer de Francesc Macià, a l'estació de metro de Pep Ventura" },
+        { time: "19:45", place: "carrer de la Creu" },
+        { time: "20:00", place: "Via Augusta, a l'estació de metro de Badalona Pompeu Fabra" },
+        { time: "20:45", place: "carrer del President Companys amb carrer de Mestre Lluís Millet" },
+      ],
+      url: "https://www.badalona.cat/ca/serveis-ajuntament/cultura/festes/reis/reis-26-27",
+      read: "2026-12-04",
+      notes: {
+        ca: "Els Reis arriben en helicòpter al passeig Marítim i, després de la rebuda institucional al Pont del Petroli, comença la cavalcada. Aquest any el recorregut canvia per les obres a la ciutat: a la Via Augusta, en obres, l'espai per al públic pot ser més reduït. Hi ha espais reservats per a persones amb mobilitat reduïda al carrer d'Alfons XIII (Pavelló Municipal d'Esports) i a la Via Augusta (Museu de Badalona), i un tram amigable, sense llançament de caramels, al carrer del President Companys. Abans, el Campament Reial obre el 28, 29 i 30 de desembre i el 2, 3 i 4 de gener. L'horari de pas és el del plànol de l'Ajuntament, aproximat.",
+        es: "Los Reyes llegan en helicóptero al paseo Marítimo y, tras la recepción institucional en el Pont del Petroli, empieza la cabalgata. Este año el recorrido cambia por las obras en la ciudad: en la Via Augusta, en obras, el espacio para el público puede ser más reducido. Hay espacios reservados para personas con movilidad reducida en la calle d'Alfons XIII (Pabellón Municipal de Deportes) y en la Via Augusta (Museu de Badalona), y un tramo amigable, sin lanzamiento de caramelos, en la calle del President Companys. Antes, el Campamento Real abre el 28, 29 y 30 de diciembre y el 2, 3 y 4 de enero. El horario de paso es el del plano del Ayuntamiento, aproximado.",
+        en: "The Kings arrive by helicopter on the seafront promenade and, after the official welcome at the Pont del Petroli pier, the parade begins. This year the route changes because of roadworks: on Via Augusta, under works, there may be less room for the public. There are reserved areas for people with reduced mobility on Carrer d'Alfons XIII (municipal sports hall) and on Via Augusta (Museu de Badalona), and a low-stimulus stretch with no sweets thrown on Carrer del President Companys. Before that, the royal camp opens on 28, 29 and 30 December and 2, 3 and 4 January. Passing times are the approximate ones on the council's map.",
+      },
+    },
     igualada: null,
   },
 };
@@ -1202,17 +1263,29 @@ export function allTowns(announced: Announced2027 = ANNOUNCED_2027, more: readon
   return views.sort((a, b) => sortName(a.name).localeCompare(sortName(b.name), "ca"));
 }
 
+/**
+ * " Horari de pas aproximat: 18:15, carrer X; 18:30, carrer Y." for a town whose council gives passing times
+ * (Badalona's 2027 map, 4 Dec 2026). The first and last stops are the start and the end, already in routeLine.
+ */
+export function townStopsLine(slot: Parade, locale: Locale): string {
+  const middle = (slot.stops ?? []).slice(1, -1);
+  if (!middle.length) return "";
+  const label = { ca: "Horari de pas aproximat", es: "Horario de paso aproximado", en: "Approximate passing times" }[locale];
+  return ` ${label}: ${middle.map((stop) => `${stop.time}, ${localPlace(stop.place, locale)}`).join("; ")}.`;
+}
+
 const PENDING: Record<Locale, string> = { ca: "per confirmar", es: "por confirmar", en: "to be confirmed" };
 
 function townStatus(town: TownView, locale: Locale): string {
   const slot = town.slot;
   if (slot) {
     const notes = slot.notes ? ` ${slot.notes[locale]}` : "";
+    const stops = townStopsLine(slot, locale);
     const arrival = slot.arrival ? { ca: `Arribada dels Reis: ${slot.arrival.place}${slot.arrival.time ? ` (${slot.arrival.time})` : ""}. `, es: `Llegada de los Reyes: ${slot.arrival.place}${slot.arrival.time ? ` (${slot.arrival.time})` : ""}. `, en: `The Kings arrive: ${slot.arrival.place}${slot.arrival.time ? ` (${slot.arrival.time})` : ""}. ` }[locale] : "";
     return {
-      ca: `**2027:** ${dayDate(slot.date, "ca")}, ${at(slot.time, "ca")}. ${arrival}${routeLine(slot, "ca")}${notes} Font: [${COUNCIL.ca}](${slot.url}), consultada ${caEl(dateYear(slot.read, "ca"))}.`,
-      es: `**2027:** ${dayDate(slot.date, "es")}, ${at(slot.time, "es")}. ${arrival}${routeLine(slot, "es")}${notes} Fuente: [${COUNCIL.es}](${slot.url}), consultada el ${dateYear(slot.read, "es")}.`,
-      en: `**2027:** ${dayDate(slot.date, "en")}, ${at(slot.time, "en")}. ${arrival}${routeLine(slot, "en")}${notes} Source: [${COUNCIL.en}](${slot.url}), read on ${dateYear(slot.read, "en")}.`,
+      ca: `**2027:** ${dayDate(slot.date, "ca")}, ${at(slot.time, "ca")}. ${arrival}${routeLine(slot, "ca")}${stops}${notes} Font: [${COUNCIL.ca}](${slot.url}), consultada ${caEl(dateYear(slot.read, "ca"))}.`,
+      es: `**2027:** ${dayDate(slot.date, "es")}, ${at(slot.time, "es")}. ${arrival}${routeLine(slot, "es")}${stops}${notes} Fuente: [${COUNCIL.es}](${slot.url}), consultada el ${dateYear(slot.read, "es")}.`,
+      en: `**2027:** ${dayDate(slot.date, "en")}, ${at(slot.time, "en")}. ${arrival}${routeLine(slot, "en")}${stops}${notes} Source: [${COUNCIL.en}](${slot.url}), read on ${dateYear(slot.read, "en")}.`,
     }[locale];
   }
   const news = town.news2027 ? ` ${town.news2027.text[locale]}` : "";
@@ -1690,6 +1763,7 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
     const girona = townByKey("girona");
     const gironaSlot = a.towns.girona;
     const tarragona = townByKey("tarragona");
+    const tarragonaSlot = a.towns.tarragona;
     const lleida = townByKey("lleida");
     const holiday = holidayOn(REIS_DAY);
     const T = TRANSPORT_2026;
@@ -1828,11 +1902,17 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
         : []),
       {
         question: LL({ ca: "A quina hora arriben els Reis a Tarragona i a Lleida?", es: "¿A qué hora llegan los Reyes a Tarragona y a Lleida?", en: "What time do the Kings arrive in Tarragona and Lleida?" }),
-        answer: LL({
-          ca: `El 2026, a Tarragona van arribar per mar al Serrallo a les ${tarragona.past.arrival?.time} i la cavalcada va sortir a les ${tarragona.past.time}; a Lleida van arribar en tren a l'estació a les ${lleida.past.arrival?.time} i la cavalcada va sortir a les ${lleida.past.time}. Els horaris del 2027 encara no s'han publicat.`,
-          es: `En 2026, en Tarragona llegaron por mar al Serrallo a las ${tarragona.past.arrival?.time} y la cabalgata salió a las ${tarragona.past.time}; en Lleida llegaron en tren a la estación a las ${lleida.past.arrival?.time} y la cabalgata salió a las ${lleida.past.time}. Los horarios de 2027 aún no se han publicado.`,
-          en: `In 2026 the Kings reached Tarragona by sea at El Serrallo at ${tarragona.past.arrival?.time} and the parade left at ${tarragona.past.time}; in Lleida they came by train at ${lleida.past.arrival?.time} and the parade left at ${lleida.past.time}. The 2027 times are not out yet.`,
-        }),
+        answer: tarragonaSlot
+          ? LL({
+              ca: `A Tarragona, el ${dayDate(tarragonaSlot.date, "ca")} arriben per mar al Serrallo${tarragonaSlot.arrival?.time ? ` ${at(tarragonaSlot.arrival.time, "ca")}` : ""} i la cavalcada surt ${at(tarragonaSlot.time, "ca")}, segons l'Ajuntament. A Lleida, el 2026 van arribar en tren a l'estació a les ${lleida.past.arrival?.time} i la cavalcada va sortir a les ${lleida.past.time}; l'horari del 2027 encara no s'ha publicat.`,
+              es: `En Tarragona, el ${dayDate(tarragonaSlot.date, "es")} llegan por mar al Serrallo${tarragonaSlot.arrival?.time ? ` ${at(tarragonaSlot.arrival.time, "es")}` : ""} y la cabalgata sale ${at(tarragonaSlot.time, "es")}, según el Ayuntamiento. En Lleida, en 2026 llegaron en tren a la estación a las ${lleida.past.arrival?.time} y la cabalgata salió a las ${lleida.past.time}; el horario de 2027 aún no se ha publicado.`,
+              en: `In Tarragona, on ${dayDate(tarragonaSlot.date, "en")} they arrive by sea at El Serrallo${tarragonaSlot.arrival?.time ? ` ${at(tarragonaSlot.arrival.time, "en")}` : ""} and the parade sets off ${at(tarragonaSlot.time, "en")}, according to the City Council. In Lleida, in 2026 they came by train at ${lleida.past.arrival?.time} and the parade left at ${lleida.past.time}; the 2027 times are not out yet.`,
+            })
+          : LL({
+              ca: `El 2026, a Tarragona van arribar per mar al Serrallo a les ${tarragona.past.arrival?.time} i la cavalcada va sortir a les ${tarragona.past.time}; a Lleida van arribar en tren a l'estació a les ${lleida.past.arrival?.time} i la cavalcada va sortir a les ${lleida.past.time}. Els horaris del 2027 encara no s'han publicat.`,
+              es: `En 2026, en Tarragona llegaron por mar al Serrallo a las ${tarragona.past.arrival?.time} y la cabalgata salió a las ${tarragona.past.time}; en Lleida llegaron en tren a la estación a las ${lleida.past.arrival?.time} y la cabalgata salió a las ${lleida.past.time}. Los horarios de 2027 aún no se han publicado.`,
+              en: `In 2026 the Kings reached Tarragona by sea at El Serrallo at ${tarragona.past.arrival?.time} and the parade left at ${tarragona.past.time}; in Lleida they came by train at ${lleida.past.arrival?.time} and the parade left at ${lleida.past.time}. The 2027 times are not out yet.`,
+            }),
       },
       {
         question: LL({ ca: "Per què és famosa la Cavalcada de Reis d'Igualada?", es: "¿Por qué es famosa la Cabalgata de Reyes de Igualada?", en: "Why is the Igualada Three Kings parade famous?" }),
