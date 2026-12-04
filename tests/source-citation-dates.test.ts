@@ -152,6 +152,12 @@ test("only a bulletin reference written by the pipeline is printed; free-text ad
  * written to `entry_sources.note`, listed so a new one is classified on purpose.
  */
 const PRINTS: Record<string, boolean> = {
+  // 4 Dec 2026 (lot 40A, new-year-changes.ts): BOE issue numbers read from boe.es/diario_boe/xml.php for each BOE-A id.
+  "núm. 288, 19.11.2026": true,
+  "núm. 287, 18.11.2026": true,
+  "núm. 296, 28.11.2026": true,
+  "núm. 293, 25.11.2026": true,
+  "núm. 249, 7.10.2026": true,
   "núm. 7426, 3.8.2017": true,
   "núm. 9421, 27.5.2025": true,
   "núm. 9551, 27.11.2025": true,

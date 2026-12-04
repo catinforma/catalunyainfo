@@ -17,7 +17,7 @@ import { INCOME_LIMIT as SUBSIDY_INCOME_LIMIT_2026 } from "@/lib/programmatic/un
 import { RATE_PERIODS } from "@/lib/content/tourist-tax/rates";
 import { FARES_AS_OF, FARES_RECHECK } from "@/lib/content/transport-cards/rates";
 
-import { B2_PATHS, b2Related, b2link, callout, faq, h2, keyFacts, lead, list, paras, table, verifiedLine, type B2Article, type B2Source } from "./shared";
+import { B2_PATHS, b2Related, b2link, callout, faq, h2, keyFacts, lead, list, table, verifiedLine, type B2Article, type B2Source } from "./shared";
 
 /**
  * «Què canvia l'1 de gener de 2027» (4 Dec 2026, lot 40A): the year-turn
@@ -146,15 +146,15 @@ const SMI_2027 = SMI_2027_OR_NULL!;
 export const PENSION_STATUS: RateStatus | null = statusOn(RENT_SNAPSHOT.series.ipc, N.asOf);
 
 export const NEW_YEAR_CHANGES_SOURCES: B2Source[] = [
-  { name: "Real Decreto 1013/2026, por el que se fija el salario mínimo interprofesional para 2027", url: N.url.smi, publisher: "BOE", ref: "BOE-A-2026-24189, 19.11.2026" },
-  { name: "Real Decreto-ley 38/2026, arts. 5 y 6 (deducción por rendimientos del trabajo y retenciones del IRPF)", url: N.url.rdl38, publisher: "BOE", ref: "BOE-A-2026-24120, 18.11.2026" },
-  { name: "Convalidación del Real Decreto-ley 38/2026", url: N.url.rdl38conv, publisher: "BOE (Congreso de los Diputados)", ref: "BOE-A-2026-25021, 28.11.2026" },
+  { name: "Real Decreto 1013/2026, por el que se fija el salario mínimo interprofesional para 2027", url: N.url.smi, publisher: "BOE", ref: "núm. 288, 19.11.2026" },
+  { name: "Real Decreto-ley 38/2026, arts. 5 y 6 (deducción por rendimientos del trabajo y retenciones del IRPF)", url: N.url.rdl38, publisher: "BOE", ref: "núm. 287, 18.11.2026" },
+  { name: "Convalidación del Real Decreto-ley 38/2026", url: N.url.rdl38conv, publisher: "BOE (Congreso de los Diputados)", ref: "núm. 296, 28.11.2026" },
   { name: "Ley General de la Seguridad Social, disposiciones transitorias 7.ª, 9.ª, 42.ª y 43.ª (texto consolidado, actualizado el 25.11.2026)", url: N.url.lgss, publisher: "BOE" },
-  { name: `${N.rdl43.norm} (pagos fraccionados del IRPF y Verifactu)`, url: N.url.rdl43, publisher: "BOE", ref: "BOE-A-2026-24701, 25.11.2026" },
-  { name: `${N.rdl45.norm} (bonificación del transporte público en 2027)`, url: N.url.rdl45, publisher: "BOE", ref: "BOE-A-2026-24703, 25.11.2026" },
+  { name: `${N.rdl43.norm} (pagos fraccionados del IRPF y Verifactu)`, url: N.url.rdl43, publisher: "BOE", ref: "núm. 293, 25.11.2026" },
+  { name: `${N.rdl45.norm} (bonificación del transporte público en 2027)`, url: N.url.rdl45, publisher: "BOE", ref: "núm. 293, 25.11.2026" },
   { name: "Real Decreto 1007/2023, Reglamento de sistemas de facturación (Verifactu), disposición final cuarta (texto consolidado, actualizado el 25.11.2026)", url: N.url.verifactu, publisher: "BOE" },
   { name: "Real Decreto 238/2026, facturación electrónica obligatoria, disposición final cuarta", url: N.url.einvoice, publisher: "BOE" },
-  { name: "Real Decreto-ley 29/2026, disposición final sexta (actualización de la renta del alquiler)", url: N.url.rent, publisher: "BOE", ref: "BOE-A-2026-20823, 7.10.2026" },
+  { name: "Real Decreto-ley 29/2026, disposición final sexta (actualización de la renta del alquiler)", url: N.url.rent, publisher: "BOE", ref: "núm. 249, 7.10.2026" },
   { name: "Cotización a la Seguridad Social: bases y tipos (página consultada el 4.12.2026)", url: PENDING.cotizacion2027.watch, publisher: "Seguridad Social" },
   { name: "Revalorización de las pensiones (página consultada el 4.12.2026)", url: PENDING.pensions2027.watch, publisher: "Seguridad Social" },
   { name: "Retenciones: servicio de cálculo, ejercicio 2026 (página consultada el 4.12.2026)", url: PENDING.aeat2027.watch, publisher: "Agencia Tributaria" },
