@@ -1,3 +1,5 @@
+import { PROGRAMME_2026_27 } from "@/lib/content/batch02/festive";
+
 import type { FairDetails, OrganiserFair, PendingMarket, UnconfirmedFair } from "./types";
 
 /**
@@ -1238,6 +1240,59 @@ const PORT_DETAILS: FairDetails = {
 };
 
 /**
+ * Barcelona, Fira de Reis (Fira de Sant Tomàs i Reis a la Gran Via, 16 Dec 2026 - 6 Jan 2027). Dates, place,
+ * hours, stall count and free entry come from the shared City Council data (batch02/festive.ts
+ * PROGRAMME_2026_27.firaReis, read 4 Dec 2026 at 20:38 CET with curl, quotes there), not retyped here: the Reis
+ * page ("Quan : del 16 de desembre al 6 de gener") and the council's activity page ("Des de 16/12/2026 al
+ * 06/01/2027", "Cada dia d'11.00 h a 21.00 h", "Entrada Gratuïta", "més de 170 parades", "a la matinada del 6 de
+ * gener", "Organitzat per Associació de Tallers Artesans de la Gran Vía i Associació de Firaires de la Fira de
+ * Sant Tomàs Gremi Artesà de Xurrers de Catalunya"). The organisers' site agrees ("Del 16 de desembre 2026 al 6
+ * de gener de 2027 de 11 a 21 hores"). No `times`: the council says the fair stays until the early hours of
+ * 6 January, so the Event carries dates only. No metro or bus lines: neither page lists them.
+ */
+const REIS = PROGRAMME_2026_27.firaReis;
+const FIRA_REIS_DETAILS: FairDetails = {
+  readOn: "2026-12-04",
+  organizer: {
+    name: "Associació de Tallers Artesans de la Gran Vía, Associació de Firaires de la Fira de Sant Tomàs i Gremi Artesà de Xurrers de Catalunya",
+    url: REIS.organisersUrl,
+  },
+  free: REIS.free,
+  stalls: {
+    ca: `Més de ${REIS.stallsOver}: joguines tradicionals, regals, artesania i llaminadures`,
+    es: `Más de ${REIS.stallsOver}: juguetes tradicionales, regalos, artesanía y golosinas`,
+    en: `Over ${REIS.stallsOver}: traditional toys, gifts, crafts and sweets`,
+  },
+  snippet: {
+    ca: `Cada dia d'11 a 21 h, ${REIS.stallsOver}+ parades, entrada lliure`,
+    es: `Todos los días de 11 a 21 h, ${REIS.stallsOver}+ puestos, entrada libre`,
+    en: `Daily 11:00-21:00, ${REIS.stallsOver}+ stalls, free entry`,
+  },
+  programme: [
+    {
+      ca: `**Del dimecres 16 de desembre al dimecres 6 de gener, ${REIS.hours.ca}**, a les voreres laterals de la Gran Via de les Corts Catalanes, entre Muntaner i Rocafort (Eixample): més de ${REIS.stallsOver} parades de joguines tradicionals i peluixos, regals, artesania, llaminadures i xurreries. L'Ajuntament diu que la fira hi és fins a la matinada del 6 de gener. El nom oficial és ${REIS.officialName}.`,
+      es: `**Del miércoles 16 de diciembre al miércoles 6 de enero, ${REIS.hours.es}**, en las aceras laterales de la Gran Via de les Corts Catalanes, entre Muntaner y Rocafort (Eixample): más de ${REIS.stallsOver} puestos de juguetes tradicionales y peluches, regalos, artesanía, golosinas y churrerías. El Ayuntamiento dice que la feria está hasta la madrugada del 6 de enero. El nombre oficial es ${REIS.officialName}.`,
+      en: `**Wednesday 16 December to Wednesday 6 January, ${REIS.hours.en}**, on the side pavements of Gran Via de les Corts Catalanes between Muntaner and Rocafort (Eixample): over ${REIS.stallsOver} stalls with traditional toys and soft toys, gifts, crafts, sweets and churros. The City Council says the fair stays until the early hours of 6 January. Its official name is ${REIS.officialName}.`,
+    },
+    {
+      ca: "Hi ha animació, espectacles familiars i activitats per a diverses edats, i instal·lacions d'art lumínic al llarg del recorregut.",
+      es: "Hay animación, espectáculos familiares y actividades para varias edades, e instalaciones de arte lumínico a lo largo del recorrido.",
+      en: "There are entertainers, family shows and activities for several age groups, and light-art installations along the way.",
+    },
+  ],
+  tickets: {
+    ca: "Entrada gratuïta, segons la pàgina de la fira al web de Nadal de l'Ajuntament.",
+    es: "Entrada gratuita, según la página de la feria en la web de Navidad del Ayuntamiento.",
+    en: "Free entry, according to the fair's page on the City Council's Christmas site.",
+  },
+  links: [
+    { label: { ca: "Fira de Sant Tomàs i Reis (Ajuntament)", es: "Fira de Sant Tomàs i Reis (Ayuntamiento)", en: "Fira de Sant Tomàs i Reis (City Council, Catalan)" }, url: REIS.activityUrl },
+    { label: { ca: "Els Reis d'Orient a Barcelona (Ajuntament)", es: "Los Reyes Magos en Barcelona (Ayuntamiento)", en: "The Three Kings in Barcelona (City Council, Catalan)" }, url: REIS.url },
+    { label: { ca: "Web dels organitzadors", es: "Web de los organizadores", en: "Organisers' website" }, url: REIS.organisersUrl },
+  ],
+};
+
+/**
  * Sabadell, Fira de Santa Llúcia (27 Nov - 22 Dec 2026), the council's Christmas site
  * (web.sabadell.cat), read on 25 Nov 2026. The fair's own page: "Una vintena de
  * parades s'instal·laran aquests dies a la plaça de Sant Roc"; "La tradicional fira
@@ -1414,6 +1469,21 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     readOn: "2026-11-28",
     quote: "Cada dia d'11.00 h a 23.00 h … On Moll de la Fusta Quan Des de 27/11/2026 al 06/01/2027",
     hours: { ca: "cada dia, d'11 a 23 h", es: "todos los días, de 11 a 23 h", en: "daily, 11:00 to 23:00" },
+  },
+  {
+    // 4 Dec 2026 (worker 46A): the Fira de Reis, from the shared City Council data (FIRA_REIS_DETAILS, above).
+    id: "org:barcelona-fira-de-reis",
+    details: FIRA_REIS_DETAILS,
+    ine: "08019",
+    name: "Fira de Reis",
+    start: REIS.from,
+    end: REIS.to,
+    place: REIS.place.ca,
+    url: REIS.activityUrl,
+    publisher: "Ajuntament de Barcelona (web de Nadal)",
+    readOn: "2026-12-04",
+    quote: "Fira de Sant Tomàs i Reis a la Gran Via Gran Via (entre Rocafort i Muntaner) Des de 16/12/2026 al 06/01/2027 … Cada dia d'11.00 h a 21.00 h",
+    hours: REIS.hours,
   },
   {
     id: "org:sant-antoni-de-vilamajor-un-nadal-com-cal",

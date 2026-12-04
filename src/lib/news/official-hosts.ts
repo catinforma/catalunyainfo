@@ -73,15 +73,26 @@ export const NEWS_EXTRA_HOSTS = [
   "europa.eu",
 ] as const;
 
+/**
+ * Official sections of hosts that are otherwise press (4 Dec 2026, worker 46A): only URLs under the path count.
+ * 3cat.cat is the public broadcaster's news site (3catinfo stays press), but /tv3/marato/ is La Marató's own
+ * site (the telethon's dates, cause and donation channels), which the Marató pieces cite. The host matches with
+ * or without "www.", as with the list above; the path is a prefix, with its trailing slash.
+ */
+export const OFFICIAL_PATHS = [{ host: "3cat.cat", path: "/tv3/marato/" }] as const;
+
 const ALL_HOSTS = [...SOURCE_METHOD_HOSTS, ...NEWS_EXTRA_HOSTS];
 
 const OFFICIAL_HOST = new RegExp(`(^|\\.)(${ALL_HOSTS.map((host) => host.replace(/\./g, "\\.")).join("|")})$`);
 
-/** An https URL on one of the hosts above. */
+/** An https URL on one of the hosts above, or under one of the official paths. */
 export function isOfficialSourceUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
-    return parsed.protocol === "https:" && OFFICIAL_HOST.test(parsed.hostname);
+    if (parsed.protocol !== "https:") return false;
+    if (OFFICIAL_HOST.test(parsed.hostname)) return true;
+    const host = parsed.hostname.replace(/^www\./, "");
+    return OFFICIAL_PATHS.some((p) => host === p.host && parsed.pathname.startsWith(p.path));
   } catch {
     return false;
   }

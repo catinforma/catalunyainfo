@@ -10,7 +10,7 @@ import { faqSchema } from "@/lib/seo/jsonld";
 import { caDe } from "@/lib/programmatic/holidays/names";
 
 import { SEASON_YEAR } from "./classify";
-import { townName } from "./copy";
+import { fairShortName, townName } from "./copy";
 import { FAIRS, SNAPSHOT, familyLastChecked, hasEnglish, lastChecked, linesFor, townByIne, townBySlug, towns, type Town } from "./data";
 import { datesAnswer, factsCopy, hoursAnswer, hubFaq, hubRow, listName, townFaq, type FactsContext, type FaqItem, type HubRow } from "./facts";
 import { lightsFaq } from "./lights";
@@ -49,9 +49,16 @@ export function bodyFairs<T extends Pick<Town, "ine" | "fairs">>(town: T): T["fa
   return lead ? [lead, ...town.fairs.filter((f) => f !== lead)] : town.fairs;
 }
 
+/**
+ * More fairs searched by name that get a question of their own, after the featured one (town INE -> fair ids).
+ * Barcelona's Fira de Reis (4 Dec 2026, worker 46A): "fira de reis barcelona 2026" / "feria de reyes gran via";
+ * its Spanish question uses the Spanish name ("Feria de Reyes").
+ */
+export const NAMED_FAQ_FAIRS: Readonly<Record<string, readonly string[]>> = { "08019": ["org:barcelona-fira-de-reis"] };
+
 /** "Quan és la Fira de Santa Llúcia de Barcelona el 2026?": the featured fair's own question, answered with its days, place, hours and sources. */
-function featuredFaq(town: Town, fair: Fair, ctx: FactsContext, locale: FairsLocale): FaqItem {
-  const name = listName(fair, locale);
+function featuredFaq(town: Town, fair: Fair, ctx: FactsContext, locale: FairsLocale, ownSpanishName = false): FaqItem {
+  const name = ownSpanishName && locale === "es" ? fairShortName(fair, "es") : listName(fair, locale);
   const fem = /^(fira|festa|feria|fiesta)\b/i.test(name);
   const question =
     locale === "ca"
@@ -76,7 +83,11 @@ export function townFaqFor(town: Town, locale: FairsLocale): FaqItem[] {
   const featured = fairs.length > 1 && FEATURED_FAIRS[town.ine] === fairs[0]!.id ? featuredFaq(town, fairs[0]!, ctx, locale) : null;
   // A town whose fair data answers only the dates question keeps no FAQ (townFaq's rule), with or without the lights.
   const lights = lightsFaq(town, lastChecked(town), locale);
-  return [...(featured ? [featured] : []), ...base, ...(lights ? [lights] : [])];
+  const named = (NAMED_FAQ_FAIRS[town.ine] ?? []).flatMap((id) => {
+    const fair = fairs.find((f) => f.id === id);
+    return fair ? [featuredFaq(town, fair, ctx, locale, true)] : [];
+  });
+  return [...(featured ? [featured] : []), ...named, ...base, ...(lights ? [lights] : [])];
 }
 
 function topTowns(slugs: readonly string[], locale: FairsLocale): Town[] {

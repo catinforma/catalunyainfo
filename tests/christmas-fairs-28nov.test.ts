@@ -40,8 +40,10 @@ test("Barcelona: Santa Llúcia leads the body and has its own FAQ question, with
     assert.match(faq[0]!.answer, hours[locale], locale);
     // 3 Dec 2026 (lot 35A): the Agenda Cultural entry re-read, unchanged; its read date moves.
     assert.match(faq[0]!.answer, /3 (de )?(desembre|diciembre|December) (de )?2026/, `${locale}: read date`);
-    // The generic dates question follows and lists Santa Llúcia first.
-    assert.match(faq[1]!.answer, /^(Fira de Santa Llúcia|Feria de Santa Llúcia)/, locale);
+    // 4 Dec 2026 (worker 46A): the Fira de Reis's own question second (page-facts.ts NAMED_FAQ_FAIRS);
+    // the generic dates question follows and lists Santa Llúcia first.
+    assert.match(faq[1]!.question, /Fira de Reis|Feria de Reyes/, locale);
+    assert.match(faq[2]!.answer, /^(Fira de Santa Llúcia|Feria de Santa Llúcia)/, locale);
     // Barcelona has no lights row here (its switch-on lives on the lights guide).
     assert.ok(!faq.some((i) => /llums|luces|lights/i.test(i.question)), locale);
     assert.equal(lightsLine(bcn, locale), null);

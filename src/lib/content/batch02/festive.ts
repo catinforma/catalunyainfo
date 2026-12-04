@@ -262,6 +262,18 @@ export const ANNOUNCED_2026: Announcements = {
  *    On : Gran Via (entre Rocafort i Muntaner) Quan : del 16 de desembre al 6
  *    de gener" (the 2026-27 site: the same page links the 2027 parade).
  * Price of the Plaça de Nadal not stated on the page: not printed.
+ *
+ * 4 Dec 2026, 20:38 CET (worker 46A), Fira de Reis re-read with curl: the Reis page unchanged ("On : Gran Via
+ * (entre Rocafort i Muntaner) Quan : del 16 de desembre al 6 de gener"); the council's own activity page for it,
+ * www.barcelona.cat/nadal/ca/activitats/llistat/fira-de-sant-tomas-i-reis-a-la-gran-via-99400017123: "Fira de
+ * Sant Tomàs i Reis a la Gran Via Gran Via (entre Rocafort i Muntaner) Des de 16/12/2026 al 06/01/2027";
+ * "més de 170 parades de joguines tradicionals, regals, artesania i llaminadures"; "s'instal·la del 16 de
+ * desembre a la matinada del 6 de gener a les voreres laterals de la Gran Via de les Corts Catalanes, entre els
+ * carrers de Muntaner i de Rocafort"; "Adreça: G.V. Corts Catalanes, 580 Districte: Eixample"; "Horaris ...
+ * Cada dia d'11.00 h a 21.00 h Entrada Gratuïta"; "Organitzat per Associació de Tallers Artesans de la Gran Vía
+ * i Associació de Firaires de la Fira de Sant Tomàs Gremi Artesà de Xurrers de Catalunya"; web
+ * "https://firareisgranviabcn.com/". The organisers' site (same evening) agrees: "Del 16 de desembre 2026 al 6
+ * de gener de 2027 de 11 a 21 hores". The fairs pages (christmas-fairs/organisers.ts) read these fields.
  */
 export const PROGRAMME_2026_27 = {
   read: "2026-12-04",
@@ -277,6 +289,15 @@ export const PROGRAMME_2026_27 = {
     to: "2027-01-06",
     place: { ca: "Gran Via, entre Rocafort i Muntaner", es: "Gran Via, entre Rocafort y Muntaner", en: "Gran Via, between Rocafort and Muntaner" },
     url: "https://www.barcelona.cat/nadal/ca/els-reis-dorient",
+    /** The council's activity page ("Cada dia d'11.00 h a 21.00 h", "Entrada Gratuïta", "més de 170 parades"). */
+    activityUrl: "https://www.barcelona.cat/nadal/ca/activitats/llistat/fira-de-sant-tomas-i-reis-a-la-gran-via-99400017123",
+    officialName: "Fira de Sant Tomàs i Reis a la Gran Via",
+    opens: "11:00",
+    closes: "21:00",
+    hours: { ca: "cada dia, d'11 a 21 h", es: "todos los días, de 11 a 21 h", en: "daily, 11:00 to 21:00" },
+    free: true,
+    stallsOver: 170,
+    organisersUrl: "https://firareisgranviabcn.com/",
   },
 } as const;
 

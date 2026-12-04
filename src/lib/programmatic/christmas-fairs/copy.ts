@@ -58,6 +58,7 @@ export function fairShortName(f: Pick<Fair, "name" | "nameEs">, locale: FairsLoc
   if (f.nameEs) return stripVenue(stripOrdinal(shortFairName(f.nameEs)));
   // No Spanish name in the calendar (an organiser's own announcement or an agenda row).
   if (/^fira de santa llúcia$/i.test(ca)) return "Feria de Santa Llúcia";
+  if (/^fira de reis$/i.test(ca)) return "Feria de Reyes";
   return /^mercat/i.test(ca) ? "Mercado de Navidad" : "Feria de Navidad";
 }
 
@@ -93,8 +94,18 @@ export const SNIPPET_HOLDS: Readonly<Record<string, { fairId: string; until: str
   "08043": { fairId: "vm32:24033377", until: "2026-12-18", headline: true },
 };
 
+/**
+ * Fairs added to a town page while its title, description, H1 and lead are inside a 28-day window
+ * (docs/SEO_EXPERIMENTS.md): fair id -> the day that window opens. Until the entry is removed, the fair is in the
+ * body only (cards, key facts, FAQ, Event JSON-LD), never in the snippet, H1 or lead. Barcelona's Fira de Reis
+ * (4 Dec 2026, worker 46A): the page is BLOCAT to 26 Dec (seo_window.py, entry of 28 Nov); a test fails from that
+ * day so the hold is removed (and logged) or renewed by hand.
+ */
+export const BODY_ONLY_FAIRS: Readonly<Record<string, string>> = { "org:barcelona-fira-de-reis": "2026-12-26" };
+
 /** The fairs the title and description speak of: all of the town's, or the held one. */
-function snippetTown<T extends TownLike & { ine?: string }>(town: T, scope: "snippet" | "headline" = "snippet", today?: string): T {
+function snippetTown<T extends TownLike & { ine?: string }>(subject: T, scope: "snippet" | "headline" = "snippet", today?: string): T {
+  const town = subject.fairs.some((f) => f.id && f.id in BODY_ONLY_FAIRS) ? { ...subject, fairs: subject.fairs.filter((f) => !(f.id && f.id in BODY_ONLY_FAIRS)) } : subject;
   const hold = town.ine ? SNIPPET_HOLDS[town.ine] : undefined;
   if (!hold || (scope === "headline" && !hold.headline)) return town;
   if (hold.lapses && today && today > hold.until) return town;

@@ -88,7 +88,8 @@ test("35A: Santa Llúcia, 3 Dec re-read: 180 + 31 stalls, the giant tió's new d
 
 test("35A: no other fair claims free entry without an official source", () => {
   const free = FAIRS.filter((f) => f.details?.free).map((f) => f.id);
-  assert.deepEqual(free, [IDS.santaLlucia]);
+  // 4 Dec 2026 (worker 46A): the Fira de Reis, "Entrada Gratuïta" on the City Council's activity page.
+  assert.deepEqual(free, [IDS.santaLlucia, "org:barcelona-fira-de-reis"]);
   const caldes = christmasFairEvents([fair(IDS.caldes)], townPath("ca", "caldes-de-montbui"), "ca", { today: "2026-12-03" });
   assert.equal(caldes[0]!.isAccessibleForFree, undefined);
 });

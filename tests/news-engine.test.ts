@@ -498,3 +498,20 @@ test("quote check folds HTML entities, double-escaped ones included, and typogra
   assert.ok(isOfficialSourceUrl("https://govern.cat/salapremsa/notes-premsa/1/x"));
   assert.ok(isOfficialSourceUrl("https://pirineu365.cat/noticia/x/"));
 });
+
+/** 4 Dec 2026 (worker 46A): La Marató's own section of 3cat.cat is official; the rest of 3cat.cat (its news) is press. */
+test("official sources: 3cat.cat only under /tv3/marato/", () => {
+  for (const url of ["https://www.3cat.cat/tv3/marato/", "https://www.3cat.cat/tv3/marato/2026/390/", "https://www.3cat.cat/tv3/marato/donatiu/", "https://3cat.cat/tv3/marato/"]) {
+    assert.ok(isOfficialSourceUrl(url), url);
+  }
+  for (const url of [
+    "https://www.3cat.cat/3catinfo/la-grossa-de-cap-dany-2025-data-horari-i-premis-del-sorteig/noticia/3386747/",
+    "https://www.3cat.cat/tv3/",
+    "https://www.3cat.cat/tv3/maratonia/",
+    "http://www.3cat.cat/tv3/marato/",
+    "https://3cat.cat.example.com/tv3/marato/",
+    "https://fake3cat.cat/tv3/marato/",
+  ]) {
+    assert.ok(!isOfficialSourceUrl(url), url);
+  }
+});

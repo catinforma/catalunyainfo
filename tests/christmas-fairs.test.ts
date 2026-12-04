@@ -313,7 +313,8 @@ test("Barcelona: Santa Llúcia from the cultural agenda, the Sagrada Família an
   assert.match(sagrada.checked!.url, /^https:\/\/guia\.barcelona\.cat\//);
   const port = bcn.fairs.find((f) => f.id === "org:barcelona-nadal-al-port")!;
   assert.equal(`${port.start}..${port.end}`, "2026-11-27..2027-01-06");
-  assert.deepEqual(bcn.fairs.map((f) => f.id), ["org:barcelona-sagrada-familia", "agenda:2026110300020", "org:barcelona-nadal-al-port"]);
+  // 4 Dec 2026 (worker 46A): the Fira de Reis (16 Dec - 6 Jan) joins, body only until 26 Dec (BODY_ONLY_FAIRS).
+  assert.deepEqual(bcn.fairs.map((f) => f.id), ["org:barcelona-sagrada-familia", "agenda:2026110300020", "org:barcelona-nadal-al-port", "org:barcelona-fira-de-reis"]);
   assert.equal(fairShortName(fair, "ca"), "Fira de Santa Llúcia");
   assert.equal(fairShortName(fair, "es"), "Feria de Santa Llúcia");
   // The snippet stays on Santa Llúcia (3 Nov measurement window); the H1 names all three.

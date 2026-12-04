@@ -7,7 +7,8 @@ import { SCHOOL_SOURCE, SCHOOL_YEARS } from "@/lib/content/school/calendar";
 import type { Locale } from "@/lib/i18n/config";
 
 import { calendarLine } from "./christmas-season-links";
-import { DAYS, PAST, dateYear, dayDate, elDateYear } from "./festive";
+import { DAYS, PAST, PROGRAMME_2026_27, dateYear, dayDate, elDateYear } from "./festive";
+import { townPath as fairsTownPath } from "@/lib/programmatic/christmas-fairs/paths";
 import { shortDate } from "@/lib/content/holidays/calendar";
 import { REIS_TOWNS, REIS_TOWNS_AS_OF, REIS_TOWNS_LEFT_OUT, type ReisTown } from "./reis-towns";
 import {
@@ -673,8 +674,13 @@ export function paradeMetroStanding(locale: Locale): string {
   }[locale];
 }
 
-/** The Fira de Reis on the Gran Via, 2025-26 season (the Christmas site's Reis page). */
+/**
+ * The Fira de Reis on the Gran Via. 2026-27 (4 Dec 2026, worker 46A): dates, place and hours from the shared
+ * City Council data (festive.ts PROGRAMME_2026_27.firaReis, quotes there); the 2025-26 dates are kept only as
+ * history and are no longer printed.
+ */
 export const FIRA_DE_REIS_2025 = { from: "2025-12-18", to: "2026-01-06", url: U.bcnReisPage } as const;
+export const FIRA_DE_REIS = PROGRAMME_2026_27.firaReis;
 
 /* -------------------------------------------------------------------------- */
 /* 2026: the towns                                                            */
@@ -1011,7 +1017,8 @@ const BASE_SOURCES: B2Source[] = [
   { name: "Dossier de premsa: Reis 2026 (2/1/2026)", url: U.bcnDossier2026, publisher: "Ajuntament de Barcelona" },
   { name: "Cavalcada de Reis 2026: horari i recorregut", url: U.bcnParadePage, publisher: "Ajuntament de Barcelona" },
   { name: "Barcelona vibra amb la màgia del Nadal (programa del 2025, 12/11/2025)", url: U.bcnProgramme2025, publisher: "Ajuntament de Barcelona" },
-  { name: "Els Reis d'Orient (Nadal 2025)", url: U.bcnReisPage, publisher: "Ajuntament de Barcelona" },
+  { name: "Els Reis d'Orient (Nadal 2026)", url: U.bcnReisPage, publisher: "Ajuntament de Barcelona" },
+  { name: `${FIRA_DE_REIS.officialName} (16/12/2026-6/1/2027)`, url: FIRA_DE_REIS.activityUrl, publisher: "Ajuntament de Barcelona" },
   { name: "Tradicions de Reis", url: U.bcnTraditions, publisher: "Ajuntament de Barcelona" },
   { name: "Cavalcada de Reis", url: U.bcnCulturaPopular, publisher: "Ajuntament de Barcelona, Cultura Popular" },
   { name: "Servei de Premsa: Reis", url: REIS_WATCH.barcelonaPress, publisher: "Ajuntament de Barcelona" },
@@ -1724,7 +1731,8 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
   const bcn = announced.barcelona;
   const programme = dateYear(PAST.programme2025.published, locale);
   const routeDay = dateYear(PAST.cavalcada2026.route, locale);
-  const fira = { from: dayDate(FIRA_DE_REIS_2025.from, locale), to: dayDate(FIRA_DE_REIS_2025.to, locale) };
+  const fira = { from: dayDate(FIRA_DE_REIS.from, locale, false), to: dayDate(FIRA_DE_REIS.to, locale, false) };
+  const fairsPage = fairsTownPath(locale, "barcelona");
   const reserved = joinList(BARCELONA_RESERVED_2026[locale], locale);
   const bRoute = joinList((B.route ?? []).map((name) => localPlace(name, locale)), locale);
 
@@ -1800,9 +1808,9 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
         en: `By sea. Since the 1960s the Kings have come to Barcelona by boat, and the mayor meets them on the quay, gives them bread and salt as a sign of hospitality and hands them the magic key that opens every home in the city for one night. In 2026 they arrived at ${B_ARRIVAL} at Portal de la Pau on the Golondrinas harbour boats and rode in vintage cars to Passeig de la Circumval·lació, by the Ciutadella, where the parade starts.`,
       }),
       L({
-        ca: `**Més Reis a la ciutat.** Molts barris fan la seva pròpia cavalcada, i la Fira de Reis omple de parades la Gran Via: l'última, ${caDel(fira.from)} ${caAl(fira.to)}. Les dates de la del 2026-27 encara no s'han publicat.`,
-        es: `**Más Reyes en la ciudad.** Muchos barrios hacen su propia cabalgata, y la Fira de Reis llena de puestos la Gran Via: la última, del ${fira.from} al ${fira.to}. Las fechas de la de 2026-27 aún no se han publicado.`,
-        en: `**More Kings in the city.** Many neighbourhoods hold their own parade, and the Fira de Reis fills the Gran Via with stalls: last season, from ${fira.from} to ${fira.to}. The 2026-27 dates are not out yet.`,
+        ca: `**Més Reis a la ciutat.** Molts barris fan la seva pròpia cavalcada, i la [Fira de Reis](${FIRA_DE_REIS.activityUrl}) omple de parades la ${FIRA_DE_REIS.place.ca}: ${caDel(fira.from)} ${caAl(fira.to)}, ${FIRA_DE_REIS.hours.ca}, amb més de ${FIRA_DE_REIS.stallsOver} parades de joguines, regals, artesania i llaminadures i entrada gratuïta. Horaris i les altres fires a [fires de Nadal a Barcelona](${fairsPage}).`,
+        es: `**Más Reyes en la ciudad.** Muchos barrios hacen su propia cabalgata, y la [Fira de Reis](${FIRA_DE_REIS.activityUrl}) llena de puestos la ${FIRA_DE_REIS.place.es}: del ${fira.from} al ${fira.to}, ${FIRA_DE_REIS.hours.es}, con más de ${FIRA_DE_REIS.stallsOver} puestos de juguetes, regalos, artesanía y golosinas y entrada gratuita. Horarios y las demás ferias en [mercados de Navidad en Barcelona](${fairsPage}).`,
+        en: `**More Kings in the city.** Many neighbourhoods hold their own parade, and the [Fira de Reis](${FIRA_DE_REIS.activityUrl}) has its stalls on ${FIRA_DE_REIS.place.en}: from ${fira.from} to ${fira.to}, ${FIRA_DE_REIS.hours.en}, with over ${FIRA_DE_REIS.stallsOver} stalls of toys, gifts, crafts and sweets, and free entry. Hours and the other markets: [Christmas markets in Barcelona](${fairsPage}).`,
       }),
     ),
     ...h2(
