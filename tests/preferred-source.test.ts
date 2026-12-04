@@ -124,7 +124,9 @@ test("buildMetadata: noindexFollow keeps a held-out list page's links followed",
 
 test("the section page and the sitemap apply the news index rule", () => {
   const page = read("src/app/(public)/[locale]/[...slug]/page.tsx");
-  assert.match(page, /key === "news"[\s\S]{0,200}newsIndexIndexable\(await listBySection\(locale, key, \{ limit: NEWS_INDEX_SCAN \}\)\)[\s\S]{0,80}noindexFollow: true/);
+  // 4 Dec 2026 (46C): decided per language for every locale, then this locale's flag drives noindex (links followed).
+  assert.match(page, /key === "news"[\s\S]{0,300}newsIndexIndexable\(await listBySection\(l, key, \{ limit: NEWS_INDEX_SCAN \}\)\)/);
+  assert.match(page, /noindex: !newsIndexable\[locale\],\s*noindexFollow: true/);
   const sitemap = read("src/app/sitemap.ts");
   assert.match(sitemap, /key === "news"\s*\?\s*newsIndexIndexable\(/);
 });
