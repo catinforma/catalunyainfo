@@ -94,7 +94,11 @@ test("Catalonia-only days: 24 June (Thursday) and 26 December (Sunday, not a hol
   assert.equal(dec26.ca.title, "Es passa al dilluns el 26 de desembre de 2027?");
   assert.equal(dec26.es.title, "¿Se pasa al lunes el 26 de diciembre de 2027?");
   assert.equal(dec26.en.title, "Is 26 December 2027 moved to the Monday?");
-  assert.equal(dec26.ca.paragraphs[0], "No a Catalunya: el 26 de desembre de 2027 no és festiu i l'Ordre EMT/52/2026 tampoc no fa festiu el dilluns 27 de desembre.");
+  // Marçà's council keeps Monday 27 December as a local day (Ple of 1 June 2026, council-2027.ts): one town, named.
+  assert.equal(
+    dec26.ca.paragraphs[0],
+    "No a Catalunya: el 26 de desembre de 2027 no és festiu i l'Ordre EMT/52/2026 tampoc no fa festiu el dilluns 27 de desembre. El dilluns 27 de desembre sí que és festa local a Marçà, segons l'ajuntament (pendent de l'ordre del DOGC).",
+  );
   assert.equal(dec26.es.paragraphs[1], "En el resto de España, la relación de fiestas de 2027 publicada en el BOE no marca el lunes 27 de diciembre en ninguna comunidad.");
   assert.equal(dec26.en.paragraphs[1], "In the rest of Spain, the BOE's list of 2027 holidays does not mark Monday 27 December in any region.");
 });

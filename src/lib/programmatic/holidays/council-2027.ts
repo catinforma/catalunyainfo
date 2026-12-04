@@ -6499,6 +6499,729 @@ export const COUNCIL_2027: Readonly<Record<string, CouncilApproved>> = {
     act: { kind: "ple", date: "2026-07-16" },
     readOn: "2026-11-17",
   },
+  // Added 4 Dec 2026 (53 towns): each read on the council's own Ple acta in its AOC e-seu actes folder
+  // (the AOC open-data index "Actes de Ple", dadesobertes.seu-e.cat), re-downloaded and quote-checked the same day.
+  // Read 4 Dec 2026: "Primer – Fixar com a festes locals del municipi de Santa Coloma de Gramenet, per a
+  // l’any 2027, els dies 17 de maig (dilluns, Segona Pasqua o Pasqua Granada) i 24 de setembre (Mare de Déu
+  // de la Mercè)."
+  "santa-coloma-de-gramenet": {
+    local: ["2027-05-17", "2027-09-24"],
+    names: ["Segona Pasqua o Pasqua Granada", "Mare de Déu de la Mercè"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Santa Coloma de Gramenet de 20 de juliol de 2026",
+      ref: "Ajuntament de Santa Coloma de Gramenet, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/824570005/2026/3b73ac51-29c0-4477-b71d-5d2de8dd5ecb/Acta%2007_26%20PLE%20MUNICIPAL%2020_07_26%20Anonimitzada.PDF",
+    },
+    act: { kind: "ple", date: "2026-07-20" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- FIXAR com a Festes Locals del municipi de Santa Margarida de Montbui per al
+  // proper any 2027, els dies 30 de març, dimarts de Pasqua, i dilluns 19 de juliol, Festa Major."
+  "santa-margarida-de-montbui": {
+    local: ["2027-03-30", "2027-07-19"],
+    names: ["Dimarts de Pasqua", "Festa Major"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Santa Margarida de Montbui de 23 de juliol de 2026",
+      ref: "Ajuntament de Santa Margarida de Montbui, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/825080001/2026/90f6dee9-9f36-41a9-a80c-bc01594a2546/ACTA%20PLE%202026-0004.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-23" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Proposar al Departament d’Empresa i Treball de la Generalitat de Catalunya la
+  // fixació com a Festes Locals a Tiana per a l’any 2027 les següents: - Dia 17 de maig, Segona Pasqua. - Dia
+  // 16 de setembre Sant Cebrià."
+  tiana: {
+    local: ["2027-05-17", "2027-09-16"],
+    names: ["Segona Pasqua", "Sant Cebrià"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Tiana de 8 de setembre de 2026",
+      ref: "Ajuntament de Tiana, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/828240003/2026/f954a67e-8625-4189-9bb4-7c58e36ac8b3/ACTA%20DEL%20PLE%20A9-080926.pdf",
+    },
+    act: { kind: "ple", date: "2026-09-08" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer. Proposar com a festes locals del municipi de Sentmenat per a l’any 2027, el
+  // dilluns dia 6 setembre Festa Major, i el dijous 11 de novembre, Sant Menna."
+  sentmenat: {
+    local: ["2027-09-06", "2027-11-11"],
+    names: ["Festa Major", "Sant Menna"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Sentmenat de 25 de juny de 2026",
+      ref: "Ajuntament de Sentmenat, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/826710007/2026/7cba1862-f5d4-4e37-8f37-7c2ac1266303/20261019_ACTA%20DEL%20PLE%202026-0007%20[ACTA%20PLE%2025-06-26].pdf",
+    },
+    act: { kind: "ple", date: "2026-06-25" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "PRIMER. Proposar al Departament d’Empresa i Treball de la Generalitat de Catalunya, com
+  // a festes locals del municipi d’Almacelles per a l’any 2027, amb caràcter retribuït i no recuperable, les
+  // dates següents: •2 de març de 2027 •24 de setembre de 2027"
+  almacelles: {
+    local: ["2027-03-02", "2027-09-24"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament d’Almacelles de 22 de juny de 2026",
+      ref: "Ajuntament d’Almacelles, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/2501940003/2026/bf80a1e1-e9c0-4b0a-87ff-4e005176182d/5.%20Acta%20ple%20ordinari%20%2022-06-2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-22" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Punt "FESTES LOCALS PER A L´ANY 2027": "Primer.- Proposar al Departament d´Empresa i
+  // Treball les dates de les dues festes locals, retribuïdes i no recuperables per al proper any: 17 de maig
+  // 18 d´octubre""
+  ulldecona: {
+    local: ["2027-05-17", "2027-10-18"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament d’Ulldecona de 6 de juliol de 2026",
+      ref: "Ajuntament d’Ulldecona, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4315670005/2026/e240e103-2df9-4499-a9d1-6d05148cfb00/202604_ActaPM06072026.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-06" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Expedient 1998/2026, "Determinació de les Festes Locals per l'any 2027" (unanimitat):
+  // "Primer.- Declarar com a Festes Locals de Creixell, per a l’any 2027, els dies 26 DE JULIOL i 20 DE
+  // SETEMBRE.""
+  creixell: {
+    local: ["2027-07-26", "2027-09-20"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Creixell de 18 de juny de 2026",
+      ref: "Ajuntament de Creixell, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4305090004/2026/6ef1df68-0a89-45c0-a0ba-ef15264e3c32/ACTA%20_PLE_2026_06_18.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-18" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "PRIMER. Aprovar els següents festius locals per a l’any 2027: el 19 de juliol de 2027,
+  // dilluns de la Festa Major el 29 d’octubre de 2027, festivitat de Sant Narcís"
+  "sant-gregori": {
+    local: ["2027-07-19", "2027-10-29"],
+    names: ["Dilluns de la Festa Major", "Sant Narcís"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Sant Gregori de 13 de juliol de 2026",
+      ref: "Ajuntament de Sant Gregori, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/1716370005/2026/2a2ce039-6d98-4fd0-8ae0-55cb8c310d17/05-PLE%2013-07-2026%20ACTA.docx",
+    },
+    act: { kind: "ple", date: "2026-07-13" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Expedient 1077/2026, "Aprovació festes locals 2027": "PRIMER. Proposar al Departament
+  // d’Empresa i Treball de la Generalitat de Catalunya que fixi com a festes locals del municipi per a l’any
+  // 2027. • 23 d’abril, Festa de Sant Jordi • 16 d’agost, Festa Major""
+  "la-bisbal-del-penedes": {
+    local: ["2027-04-23", "2027-08-16"],
+    names: ["Festa de Sant Jordi", "Festa Major"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de la Bisbal del Penedès de 15 de juny de 2026",
+      ref: "Ajuntament de la Bisbal del Penedès, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4302870005/2026/998cb1c0-92e3-492a-a088-4e2b5addf2cc/ACTA_PLN_2026_4.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-15" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "PRIMER.- Fixar com a festes locals d’Ascó per a l’any 2027, els dies 15 de gener
+  // (divendres), festa major d’hivern i 20 d’agost (divendres), festa major d’estiu."
+  asco: {
+    local: ["2027-01-15", "2027-08-20"],
+    names: ["Festa major d’hivern", "Festa major d’estiu"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament d’Ascó de 28 de setembre de 2026",
+      ref: "Ajuntament d’Ascó, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4301920002/2026/9cc86cef-dfd0-40bd-940c-21c023d8b5ba/2026-09-28.PLE.pdf",
+    },
+    act: { kind: "ple", date: "2026-09-28" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Establir que es determinin com a inhàbils per al treball, retribuïts i no
+  // recuperables, per a l'any 2027, amb el caràcter de festes locals, els dies: - 19 de març de 2027,
+  // divendres, festivitat dels Dolors. - 17 de setembre de 2027, divendres, Festa Major de Besalú."
+  besalu: {
+    local: ["2027-03-19", "2027-09-17"],
+    names: ["Festivitat dels Dolors", "Festa Major de Besalú"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Besalú de 25 de maig de 2026",
+      ref: "Ajuntament de Besalú, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/1701950006/2026/e73b31ff-e104-4efb-b86e-e30517bcae85/PLE_03_25-05-2026_O.pdf",
+    },
+    act: { kind: "ple", date: "2026-05-25" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Proposar als Serveis Territorials de Lleida del Departament de Treball de la
+  // Generalitat de Catalunya els dies 28 i 29 de setembre de 2027 com a festes locals de Belllloc d’Urgell."
+  "bell-lloc-d-urgell": {
+    local: ["2027-09-28", "2027-09-29"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Bell-lloc d’Urgell de 30 de juliol de 2026",
+      ref: "Ajuntament de Bell-lloc d’Urgell, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/2504850006/2026/5d7fa408-920d-44d4-bed0-e131e82014b1/20260914_Acta_Acta%20ple_ACTES%20DE%20PLENS%202026%202026-0002%20[Acta%2030%20JULIOL%202026].pdf",
+    },
+    act: { kind: "ple", date: "2026-07-30" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.– Proposar davant la Generalitat de Catalunya, com a Festes Locals del municipi
+  // per a l’any 2027, els següents dies: Dissabte, 15 de maig de 2027 Dimecres, 8 de setembre de 2027"
+  "montoliu-de-lleida": {
+    local: ["2027-05-15", "2027-09-08"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Montoliu de Lleida de 27 de juliol de 2026",
+      ref: "Ajuntament de Montoliu de Lleida, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/2514250006/2026/04541b11-172a-413d-b799-190000a3c677/20261112_Uns%20altres_ACTA%20DEL%20PLE%202026-0005%20[ACTA%20PLE%2027_07_26].pdf",
+    },
+    act: { kind: "ple", date: "2026-07-27" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer. Proposar que es determinin com a inhàbils per al treball, retribuïts i no
+  // recuperables per l’any 2027, amb caràcter de Festes Locals els següents: * Sant Ramon: 26 de juliol i 31
+  // d’agost * Portell: 3 de maig i 31 d’agost * Gospí: 27 de setembre i 4 d’octubre * Viver de Segarra: 20 de
+  // gener i 24 de setembre"
+  "sant-ramon": {
+    local: ["2027-07-26", "2027-08-31"],
+    nuclei: [
+      { name: "Gospí", dates: ["2027-09-27", "2027-10-04"] },
+      { name: "Portell", dates: ["2027-05-03", "2027-08-31"] },
+      { name: "Viver de Segarra", dates: ["2027-01-20", "2027-09-24"] },
+    ],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Sant Ramon de 13 de juliol de 2026",
+      ref: "Ajuntament de Sant Ramon, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/2519450006/2026/b4fa9a70-a444-410b-851e-8a7b40619d60/ACTA%20DEL%20PLE%202026-0004%20[13.07.2026].pdf",
+    },
+    act: { kind: "ple", date: "2026-07-13" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Punt "FESTES LOCALS DE L’ANY 2027": "Primer: Establir les següents festes locals …
+  // Nucli de Les Oluges: 20 de gener (dimecres) 3 d’abril (dissabte) Nucli Montfalcó Murallat 20 de gener
+  // (dimecres) 15 de maig (dissabte) Nucli de Santa Fe 20 de gener (dimecres) 29 de maig (dissabte)""
+  "les-oluges": {
+    local: ["2027-01-20", "2027-04-03"],
+    nuclei: [
+      { name: "Montfalcó Murallat", dates: ["2027-01-20", "2027-05-15"] },
+      { name: "Santa Fe", dates: ["2027-01-20", "2027-05-29"] },
+    ],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de les Oluges de 7 d’agost de 2026",
+      ref: "Ajuntament de les Oluges, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/2515220002/2026/1fbd0921-f709-42be-a5d5-e2a9d2586dfc/ACTA%20DEL%20PLE%202026-0003%20[Acta%20PO%2007.08.2026].pdf",
+    },
+    act: { kind: "ple", date: "2026-08-07" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- APROVAR els següents dies com les dues festes locals del municipi de
+  // Cornudella de Montsant per a l’any 2027, incloent els seus nuclis agregats: CORNUDELLA DE MONTSANT St.
+  // Cristòfol 10 de juliol Festa Major 23 d’agost SIURANA Jubileu 10 de maig Festa Major 16 d’agost ALBARCA
+  // St. Vicenç 22 de gener Festa Major 16 d’agost"
+  "cornudella-de-montsant": {
+    local: ["2027-07-10", "2027-08-23"],
+    names: ["Sant Cristòfol", "Festa Major"],
+    nuclei: [
+      { name: "Albarca", dates: ["2027-01-22", "2027-08-16"] },
+      { name: "Siurana", dates: ["2027-05-10", "2027-08-16"] },
+    ],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Cornudella de Montsant de 16 d’abril de 2026",
+      ref: "Ajuntament de Cornudella de Montsant, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4304960009/2026/a4fdd942-c472-4abf-a961-e952f5771a05/02_ACTA_PLE_2026_16_abril_ordin%e0ria_02_sig.pdf",
+    },
+    act: { kind: "ple", date: "2026-04-16" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Esmena aprovada (unanimitat): "1a Festa Local: Comú per a tot el municipi: 25 de març
+  // de 2027 (Dijous Sant) 2a Festa Local: Per al nucli de L'Esquirol: 17 de maig (Dilluns de Pasqua granada)
+  // Per al nucli de Cantonigròs: 16 d'agost de 2027 Per al nucli de Sant Martí Sescorts: 11 de novembre de
+  // 2027 (Festivitat de Sant Martí)""
+  "l-esquirol": {
+    local: ["2027-03-25", "2027-05-17"],
+    names: ["Dijous Sant", "Dilluns de Pasqua Granada"],
+    nuclei: [
+      { name: "Cantonigròs", dates: ["2027-03-25", "2027-08-16"] },
+      { name: "Sant Martí Sescorts", dates: ["2027-03-25", "2027-11-11"] },
+    ],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de l’Esquirol de 14 de setembre de 2026",
+      ref: "Ajuntament de l’Esquirol, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/825410007/2026/f7b6353b-3e08-42d2-a7d4-73622805e6f4/ACTA%205%20PLE%2014%2009%202026.pdf",
+    },
+    act: { kind: "ple", date: "2026-09-14" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- APROVAR la proposta de les FESTES LOCALS … per a l’any 2027: Olvan: 20 de
+  // gener de 2027 – Sant Sebastià; 2 d’agost de 2027 – Festa major. Cal Rosal: 27 de maig de 2027 - Corpus;
+  // 12 de juliol de 2027 – Festa major."
+  olvan: {
+    local: ["2027-01-20", "2027-08-02"],
+    names: ["Sant Sebastià", "Festa major"],
+    nuclei: [
+      { name: "Cal Rosal", dates: ["2027-05-27", "2027-07-12"] },
+    ],
+    source: {
+      name: "Acta del Ple de l’Ajuntament d’Olvan de 24 de juliol de 2026",
+      ref: "Ajuntament d’Olvan, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/814450006/2026/f2ce9fb2-2440-4578-9117-02ba6daad3ea/ACTA%20PLN-2026-5.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-24" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Proposar com a Festes Locals del municipi de Sant Mateu de Bages, pel proper
+  // any 2027, les següents: Per tot el municipi: 17 de maig de 2027. Per l’Entitat de Sant Mateu: 20 de
+  // setembre de 2027. Per l’Entitat de Valls de Torroella: 26 de juliol de 2027. Per l’Entitat de Coaner: 13
+  // de setembre de 2027. Per l’Entitat de Salo: 23 d’agost de 2027. Per l’Entitat de Castelltallat: 27 de
+  // setembre de 2027."
+  "sant-mateu-de-bages": {
+    local: ["2027-05-17", "2027-09-20"],
+    nuclei: [
+      { name: "Castelltallat", dates: ["2027-05-17", "2027-09-27"] },
+      { name: "Coaner", dates: ["2027-05-17", "2027-09-13"] },
+      { name: "Salo", dates: ["2027-05-17", "2027-08-23"] },
+      { name: "Valls de Torroella", dates: ["2027-05-17", "2027-07-26"] },
+    ],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Sant Mateu de Bages de 30 de juny de 2026",
+      ref: "Ajuntament de Sant Mateu de Bages, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/822990004/2026/01e56d0c-b7e3-4e9e-aa9d-6ac2e4476acc/ACTA%20PLE%206.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-30" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Proposar com a festes locals del municipi de Callús el 28 de juny i el 11
+  // d’octubre de 2027."
+  callus: {
+    local: ["2027-06-28", "2027-10-11"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Callús de 29 de juliol de 2026",
+      ref: "Ajuntament de Callús, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/803860009/2026/c25b12ef-3fc2-4b98-a7e2-39ba5f84bb8e/14%202026-7-29.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-29" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Proposar com a dues festes locals, a incloure al calendari laboral de l’any
+  // 2.027, les següents: -Dia 27 de maig de 2027 -Dia 30 d’agost de 2027"
+  avia: {
+    local: ["2027-05-27", "2027-08-30"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament d’Avià de 27 de juliol de 2026",
+      ref: "Ajuntament d’Avià, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/801160009/2026/5e6d1073-3bb1-478a-b71c-65b01deee5cd/ACTA_Ple_20260727.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-27" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "PRIMER.- Proposar els dies 10 de maig i 30 d’agost de 2027 com a les dues festes locals
+  // del municipi de Campins."
+  campins: {
+    local: ["2027-05-10", "2027-08-30"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Campins de 13 de juliol de 2026",
+      ref: "Ajuntament de Campins, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/803990004/2026/4d7e9c3b-abcd-420a-93d7-a21d27429916/ACTA%20DEL%20PLE%202026-0005%20[Acta%2013-7-26].pdf",
+    },
+    act: { kind: "ple", date: "2026-07-13" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "PRIMER. Proposar els dies 12 i 15 de novembre de 2027, divendres i dilluns,
+  // respectivament, com a festes locals de la vila de Ginestar per l'any 2027."
+  ginestar: {
+    local: ["2027-11-12", "2027-11-15"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Ginestar de 29 de juny de 2026",
+      ref: "Ajuntament de Ginestar, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4306720002/2026/53981c4e-9ea6-4aa1-bd36-cd220d12aed0/20260707_Acta_Acta%20ple_ACTA%20DEL%20PLE%202026-0005%20[Acta%20de%20la%20sessi%f3%20ordin%e0ria%20de%20data%2029%20de%20juny%20de%202026]%20(1).pdf",
+    },
+    act: { kind: "ple", date: "2026-06-29" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Proposar al Departament d’Empresa i Treball, de la Generalitat de Catalunya
+  // per a que siguin fixades com a festes locals d’aquest municipi per al proper any 2027, els dies: - 20 de
+  // gener de 2027 (dimecres) - 30 d’agost de 2027 (dilluns)"
+  "l-albages": {
+    local: ["2027-01-20", "2027-08-30"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de l’Albagés (sessió de 2026)",
+      ref: "Ajuntament de l’Albagés, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/2500610007/2026/324eb43e-9a55-4879-a28d-a2f4a69ada3a/20260713_Acta_ACTA%20DEL%20PLE%202026-0003%20[Esborrany%20d%27acta].pdf",
+    },
+    act: { kind: "ple", date: null },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "PRIMER. Proposar que es determinin com a inhàbils per al treball, retribuïts i no
+  // recuperables, l'any 2027, amb el caràcter de festes locals, els dies: - 18 de gener de 2027: Festa de
+  // Sant Pau, patró del municipi - 4 d'octubre de 2027: com a Festa Major."
+  arboli: {
+    local: ["2027-01-18", "2027-10-04"],
+    names: ["Festa de Sant Pau", "Festa Major"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament d’Arbolí de 27 de maig de 2026",
+      ref: "Ajuntament d’Arbolí, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4301540003/2026/b6188ba7-b314-4911-983d-56c7a50014db/Acta_3_4301540003_2026_0000161-27-05-2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-05-27" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "PRIMER.- Designar les dues festes locals per a l’any 2027: Dia 24 de maig de
+  // 2027,dilluns. Dia 22 de juliol de 2027, dijous."
+  bonastre: {
+    local: ["2027-05-24", "2027-07-22"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Bonastre de 29 de juny de 2026",
+      ref: "Ajuntament de Bonastre, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4303040003/2026/dffaccee-373c-4fd5-b233-ab18838cd3ed/ACTA_29_06_2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-29" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer. Proposar com a festes locals del municipi d’Esponellà per l’any 2027, el
+  // dilluns dia 8 de febrer de 2027 i el dilluns 25 d’octubre de 2027. (The debate names them: "el 8 de
+  // febrer (Candelera) i el 25 d’octubre (Sant Martirià)".)"
+  esponella: {
+    local: ["2027-02-08", "2027-10-25"],
+    names: ["Candelera", "Sant Martirià"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament d’Esponellà de 15 de juliol de 2026",
+      ref: "Ajuntament d’Esponellà, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/1706560009/2026/bb7262c1-296e-4c89-a420-60f3f7eaec75/PLE2026000004_ACTA_15072026.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-15" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Aprovar les dues festes locals del municipi d’Esterri de Cardós següents: - 9
+  // de febrer de 2027 (Dimarts de Carnestoltes). - 11 d’octubre de 2027"
+  "esterri-de-cardos": {
+    local: ["2027-02-09", "2027-10-11"],
+    names: ["Dimarts de Carnestoltes", null],
+    source: {
+      name: "Acta del Ple de l’Ajuntament d’Esterri de Cardós de 18 de juny de 2026",
+      ref: "Ajuntament d’Esterri de Cardós, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/2508700000/2026/ed2da8ee-5c33-46c3-9eea-e761ec9b45d6/PLE%20ORDINARI%2018-06-2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-18" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Fixar com a festes locals del municipi de l’Albiol per a l’any 2027, els dies dilluns
+  // 12 de juliol i dimecres 29 de setembre de 2027"
+  "l-albiol": {
+    local: ["2027-07-12", "2027-09-29"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de l’Albiol de 8 d’abril de 2026",
+      ref: "Ajuntament de l’Albiol, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4300380001/2026/7db7c366-ee2d-44d7-bbd1-2f682bd864d5/1%20-Acta%20Ple%208-04-2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-04-08" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Proposar com a festes locals per a l’any 2027 les següents: 30 d'abril de 2027
+  // (Fira de la Terrissa) 10 d'agost de 2027 (Sant Llorenç)"
+  "la-galera": {
+    local: ["2027-04-30", "2027-08-10"],
+    names: ["Fira de la Terrissa", "Sant Llorenç"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de la Galera de 25 de juny de 2026",
+      ref: "Ajuntament de la Galera, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4306350006/2026/07e0ead3-61c3-4c5c-be75-24ab0652d2bc/ActaPle_25.06.2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-25" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "PRIMER: Aprovar la proposta de les dates de les dues festes locals de la Pobla de
+  // Massaluca, retribuïdes i no recuperables per a l’any 2027: 15 de gener: Festes Majors de Sant Antoni 13
+  // d’agost: Festa d’Estiu"
+  "la-pobla-de-massaluca": {
+    local: ["2027-01-15", "2027-08-13"],
+    names: ["Festes Majors de Sant Antoni", "Festa d’Estiu"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de la Pobla de Massaluca de 1 de juny de 2026",
+      ref: "Ajuntament de la Pobla de Massaluca, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4311070005/2026/56d3d015-4b76-4738-9b54-201c6120f253/Acta%203-2026.%20Sessi%f3%20d%271%20de%20juny%20de%202026.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-01" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Proposar … les dates de les dues festes locals, retribuïdes i no recuperables
+  // per al proper any: 18 de gener de 2027 … 13 de desembre de 2027"
+  "la-vilella-alta": {
+    local: ["2027-01-18", "2027-12-13"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de la Vilella Alta de 30 de juny de 2026",
+      ref: "Ajuntament de la Vilella Alta, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4317320002/2026/4a05525c-49a7-4b2e-a188-c9b13c76745d/Acta%20del%20Ple%2030-06-2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-30" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer. Proposar com a festes locals del municipi de Malla, retribuïdes i no
+  // recuperables, per a l’any 2027, els dies següents: 22 de gener de 2027 (Sant Vicenç). 17 de maig de 2027
+  // (Segona Pasqua)."
+  malla: {
+    local: ["2027-01-22", "2027-05-17"],
+    names: ["Sant Vicenç", "Segona Pasqua"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Malla de 29 de juny de 2026",
+      ref: "Ajuntament de Malla, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/811150006/2026/8146c253-a5ad-4dbe-8f19-9c02546c8b8d/Acta%20Ple%20JUNY-ordinari-.docx",
+    },
+    act: { kind: "ple", date: "2026-06-29" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer. Proposar al Departament d’Empresa i Treball de la Generalitat de Catalunya les
+  // següents festes locals per a l’any 2027: 17 d'agost i 27 de desembre."
+  marca: {
+    local: ["2027-08-17", "2027-12-27"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Marçà de 1 de juny de 2026",
+      ref: "Ajuntament de Marçà, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4307640003/2026/e35002d4-9e8f-4ceb-824f-260c78695bac/Acta%20010626.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-01" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Punt "FESTES LOCALS 2027": "Primer.- Proposar al Departament de Treball, Afers Socials
+  // i Famílies les dates de les dues festes locals, retribuïdes i no recuperables per al proper any: - 26
+  // D'ABRIL, DILLUNS - 16 D'AGOST, DILLUNS""
+  "mas-de-barberans": {
+    local: ["2027-04-26", "2027-08-16"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Mas de Barberans de 10 de juny de 2026",
+      ref: "Ajuntament de Mas de Barberans, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4307700000/2026/624d5c47-10c0-4992-8a43-9e3d82dc433d/PLE-ORDINARI-3-2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-10" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Punt "FESTES LOCALS PER A L'ANY 2027": "PRIMER.- Proposar al Departament d’Empresa i
+  // Treball, les dates de les dues festes locals, retribuïdes i no recuperables per al proper any: 20 de
+  // gener (en motiu de Sant Sebastià) 23 d'agost (en motiu de Sant Bartomeu)""
+  montferri: {
+    local: ["2027-01-20", "2027-08-23"],
+    names: ["Sant Sebastià", "Sant Bartomeu"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Montferri de 5 de juny de 2026",
+      ref: "Ajuntament de Montferri, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4308970005/2026/ce2554f8-6afc-4283-a5d3-2bb6aa473303/6.%20Ple%20extraordinari%2005.06.2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-05" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "PRIMER.- Fixar, com a Festes Locals, retribuïdes i no recuperables, del Municipi de
+  // Pedret i Marzà per a l’any 2027, les que s’assenyalen a continuació: - 10 maig - 9 d’agost"
+  "pedret-i-marza": {
+    local: ["2027-05-10", "2027-08-09"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Pedret i Marzà de 15 de juny de 2026",
+      ref: "Ajuntament de Pedret i Marzà, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/1712920002/2026/1cdd0f08-637e-4301-bde1-9841a8883e67/ACTA%20PLE%2015.06.26.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-15" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- PROPOSAR com a festes locals del municipi de Portbou per l’any 2027 els dies:
+  // SET DE GENER (DIJOUS) VINT-I-TRES DE JULIOL (DIVENDRES)"
+  portbou: {
+    local: ["2027-01-07", "2027-07-23"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Portbou de 18 d’agost de 2026",
+      ref: "Ajuntament de Portbou, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/1713870005/2026/c02a5cdf-fa20-46cc-8bf3-621da6ea6079/ACTA%20PLE%2003-2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-08-18" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Aprovar com a dies de Festa Local de Rellinars, per a l’any 2027, els dies: •
+  // 25 de març, dijous Sant • 26 de juliol, dilluns de Festa Major"
+  rellinars: {
+    local: ["2027-03-25", "2027-07-26"],
+    names: ["Dijous Sant", "Dilluns de Festa Major"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Rellinars de 29 de juliol de 2026",
+      ref: "Ajuntament de Rellinars, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/817990004/2026/08f1e619-5689-47e2-bfdd-cc03d0ed5565/ACTA%20PLE%203%20ordinari%20de%20data%2029072026.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-29" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Proposar al Departament de Treball, Afers Socials i Famílies els dies 2
+  // d’agost (dilluns) i 13 de desembre (dilluns) com a festes locals del municipi de Sant Aniol de Finestres,
+  // retribuïdes i no recuperables, per a l’any 2027."
+  "sant-aniol-de-finestres": {
+    local: ["2027-08-02", "2027-12-13"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Sant Aniol de Finestres de 28 de juliol de 2026",
+      ref: "Ajuntament de Sant Aniol de Finestres, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/1718330008/2026/bdbb75c0-a5ac-4cdd-8690-bb9da4378cc4/PLE202600004%20280726.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-28" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Proposar com a festes locals de Sant Bartomeu del Grau per a l’any 2027, les
+  // següents: - Dilluns 17 de maig de 2027 (Pasqua Granada) - Dimarts 24 d’agost de 2027 (Sant Bartomeu)"
+  "sant-bartomeu-del-grau": {
+    local: ["2027-05-17", "2027-08-24"],
+    names: ["Pasqua Granada", "Sant Bartomeu"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Sant Bartomeu del Grau de 15 de juliol de 2026",
+      ref: "Ajuntament de Sant Bartomeu del Grau, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/819950006/2026/eb8830bd-f006-489a-9ce0-8629023bb77b/ACTA_PLE_2026_5_PLE_EXTRAORDINARI_15_JULIOL_2026_signada.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-15" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Proposar … que les dues festes locals del municipi de Sant Guim de Freixenet
+  // per a l'any 2027 siguin: • 4 de juny "Festa del Sagrat Cor". • 9 d'agost "Festa Major"."
+  "sant-guim-de-freixenet": {
+    local: ["2027-06-04", "2027-08-09"],
+    names: ["Festa del Sagrat Cor", "Festa Major"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Sant Guim de Freixenet de 23 de juliol de 2026",
+      ref: "Ajuntament de Sant Guim de Freixenet, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/2519240003/2026/5a11a1bf-845e-43dc-91c8-508c67371870/acta_ple_2_26.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-23" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Designar com a festes locals del municipi de Sant Martí de Llémena, per a
+  // l’any 2027 els dies 25 de juny i l’11 d’octubre de 2027."
+  "sant-marti-de-llemena": {
+    local: ["2027-06-25", "2027-10-11"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Sant Martí de Llémena de 27 de juliol de 2026",
+      ref: "Ajuntament de Sant Martí de Llémena, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/1717290004/2026/eb1a598f-a9bd-4a70-988f-aa6cae8870a8/ACTA_%20PLE_27_JULIOL_2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-27" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer: Proposar als Serveis Territorials a Barcelona del Departament d’Empresa i
+  // Treball de la Generalitat de Catalunya, les dues festes locals de caràcter local el dilluns 23 d’Agost de
+  // 2027 i el dijous 11 de Novembre de 2027."
+  "sant-marti-sesgueioles": {
+    local: ["2027-08-23", "2027-11-11"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Sant Martí Sesgueioles de 28 de setembre de 2026",
+      ref: "Ajuntament de Sant Martí Sesgueioles, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/822860009/2026/983f1022-97b4-4f6f-b3eb-6e430bdf88d8/ACTA_8%20ORDE%2028092026.pdf",
+    },
+    act: { kind: "ple", date: "2026-09-28" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Fixar com a Festes Locals del Municipi de Sant Mori per a l’any 2027, el
+  // dilluns dia 18 de gener de 2027, i el divendres dia 24 de setembre de 2027."
+  "sant-mori": {
+    local: ["2027-01-18", "2027-09-24"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Sant Mori de 31 d’agost de 2026",
+      ref: "Ajuntament de Sant Mori, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/1717660009/2026/8e194627-7a0b-47a9-8abb-49967a8ba4d5/Acta%20Ple%20Ordinari%2031-08-26.pdf",
+    },
+    act: { kind: "ple", date: "2026-08-31" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "PRIMER. Establir per a l’any 2027 les dues festes locals següents: - 17 de maig,
+  // dilluns de pasqua granada. - 6 de setembre, dilluns."
+  "sant-sadurni-d-osormort": {
+    local: ["2027-05-17", "2027-09-06"],
+    names: ["Dilluns de Pasqua Granada", null],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Sant Sadurní d’Osormort de 3 d’agost de 2026",
+      ref: "Ajuntament de Sant Sadurní d’Osormort, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/824180001/2026/edbabd71-c7a6-4c66-ae38-b7965f091373/ACTA_PLE%204_2026%20EXTRAORDINARIA%2003082026.pdf",
+    },
+    act: { kind: "ple", date: "2026-08-03" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Punt "FESTES LOCALS 2027": "PRIMER. Proposar al Departament d’Empresa i Treball de la
+  // Generalitat de Catalunya, les dates de les dues festes locals, retribuïdes i no recuperables per al
+  // proper any: Dia 7 de maig festivitat de Sant Gregori patró del municipi. Dia 7 de desembre festivitat de
+  // Santa Bàrbara patrona del municipi.""
+  "santa-barbara": {
+    local: ["2027-05-07", "2027-12-07"],
+    names: ["Sant Gregori", "Santa Bàrbara"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Santa Bàrbara de 25 de juny de 2026",
+      ref: "Ajuntament de Santa Bàrbara, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4313840003/2026/f47123ea-4f18-475d-ad78-4110f5280707/2026-06-25_Ple_ordinari.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-25" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Aprovar les dues festes locals del municipi de Soriguera següents: - 9 de
+  // febrer de 2027 (Dimarts de Carnaval). - 16 d’Agost de 2027 (Festa Major de Vilamur)."
+  soriguera: {
+    local: ["2027-02-09", "2027-08-16"],
+    names: ["Dimarts de Carnaval", "Festa Major de Vilamur"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Soriguera de 31 de juliol de 2026",
+      ref: "Ajuntament de Soriguera, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/2520810007/2026/e519f968-a0e4-4438-b5cd-356ae7b37902/Acta%2031.07.2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-31" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Proposar com a festes locals del municipi de Terrades per a l’any 2027, les
+  // següents dates: • Dissabte 15 de maig de 2027 (Sant Isidre) • Dilluns 22 de novembre de 2027 (Santa
+  // Cecília)."
+  terrades: {
+    local: ["2027-05-15", "2027-11-22"],
+    names: ["Sant Isidre", "Santa Cecília"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Terrades de 20 de maig de 2026",
+      ref: "Ajuntament de Terrades, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/1719620002/2026/52a1b89c-a494-46aa-8017-15dfad63305d/36145018_f6fd2833_2_Resum6842880601153829011.pdf",
+    },
+    act: { kind: "ple", date: "2026-05-20" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Fixar com a festes locals per a l’any 2027 al municipi de Torà els dies que
+  // seguidament s’indiquen: - Dilluns 17 de maig de 2027 - Segona Pasqua. Dimecres 1 de setembre de 2027 -
+  // Commemoració dia de Sant Gil."
+  tora: {
+    local: ["2027-05-17", "2027-09-01"],
+    names: ["Segona Pasqua", "Sant Gil"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Torà de 28 de maig de 2026",
+      ref: "Ajuntament de Torà, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/2522340003/2026/146693e6-68d2-4f90-876c-db94d8f9b03d/Acta9_Ple_28_maig_2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-05-28" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Fixar com a festius locals per l’any 2027 els següents: • 16 de juliol. • 13
+  // de setembre."
+  ulla: {
+    local: ["2027-07-16", "2027-09-13"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament d’Ullà de 29 de juliol de 2026",
+      ref: "Ajuntament d’Ullà, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/1720440003/2026/bcd2550c-25b2-414f-8e03-4037dbedc929/ACTAPLE.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-29" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Fixar les següents festes locals, any 2027: - Sant Mer: 1 de febrer de 2027 -
+  // Sant Martirià: 25 d’octubre de 2027"
+  vilademuls: {
+    local: ["2027-02-01", "2027-10-25"],
+    names: ["Sant Mer", "Sant Martirià"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Vilademuls de 7 de setembre de 2026",
+      ref: "Ajuntament de Vilademuls, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/1721800000/2026/a823ae7b-80c7-45fc-bcee-e49a300dcbb2/AC070926.pdf",
+    },
+    act: { kind: "ple", date: "2026-09-07" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026: "Primer.- Proposar al Departament d’Empresa i Treball de la Generalitat de Catalunya l’
+  // establiment de les Festes Locals de la vila 2027 en les dates ques’indiquen: - Dijous 26 d'agost de 2027.
+  // - Divendres 27 d'agost de 2027."
+  vinebre: {
+    local: ["2027-08-26", "2027-08-27"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Vinebre de 23 de juny de 2026",
+      ref: "Ajuntament de Vinebre, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/4317790004/2026/e786d7dd-404f-49da-8075-4b17b1ee95fa/07_Ordinar_juny_20260623.pdf",
+    },
+    act: { kind: "ple", date: "2026-06-23" },
+    readOn: "2026-12-04",
+  },
 };
 
 /**
@@ -6571,6 +7294,17 @@ export const COUNCIL_2027_METADATA_HELD: ReadonlySet<string> = new Set<string>([
   // Added 17 Nov 2026, inside the town-title window that runs to 1 Dec (docs/SEO_EXPERIMENTS.md, 16 Nov entry).
   "tona",
   "cambrils", "cassa-de-la-selva", "la-selva-del-camp", "santa-susanna",
+  // Added 4 Dec 2026, inside the council-towns title/H1/lead window that runs to 16 Dec (docs/SEO_EXPERIMENTS.md). Body only.
+  "santa-coloma-de-gramenet", "santa-margarida-de-montbui", "tiana", "sentmenat", "almacelles",
+  "ulldecona", "creixell", "sant-gregori", "la-bisbal-del-penedes", "asco", "besalu",
+  "bell-lloc-d-urgell", "montoliu-de-lleida", "sant-ramon", "les-oluges", "cornudella-de-montsant",
+  "l-esquirol", "olvan", "callus", "avia", "campins", "ginestar", "l-albages", "arboli",
+  "bonastre", "esponella", "esterri-de-cardos", "l-albiol", "la-galera", "la-pobla-de-massaluca",
+  "la-vilella-alta", "malla", "marca", "mas-de-barberans", "montferri", "pedret-i-marza",
+  "portbou", "rellinars", "sant-aniol-de-finestres", "sant-bartomeu-del-grau",
+  "sant-guim-de-freixenet", "sant-marti-de-llemena", "sant-marti-sesgueioles", "sant-mori",
+  "sant-sadurni-d-osormort", "santa-barbara", "soriguera", "terrades", "tora", "ulla",
+  "vilademuls", "vinebre",
 ]);
 
 /** The slugs with council data, in no particular order. */
