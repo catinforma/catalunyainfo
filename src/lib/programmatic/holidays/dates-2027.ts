@@ -951,6 +951,27 @@ function easterSection(locale: DateLocale): DateSection {
 }
 
 /**
+ * 4 Dec 2026 (worker 41A): "pasqua 2027" is rising (118 impressions on 2-3 Dec at
+ * 8.6; 636 in 28 days at 9.2 on /ca/festius/dia/29-marc-2027/, no click) and its
+ * answer, `easterSection`, sat below the next-step box, off the first phone screen.
+ * One line right under the answer gives the three dates the searcher wants, with
+ * the order and the BOE row for Good Friday (BOE-A-2026-21254 lists "Viernes Santo"
+ * on 26 March 2027), and says Pasqua Granada is another day (17 May, local only).
+ * Same constants as `easterSection`; Google's top 3 (officeholidays.com,
+ * worlddaysoff.com, an Italian calendar; read 4 Dec 2026) give the date with no
+ * Catalan source and nothing on Pasqua Granada.
+ */
+function easterDateLine(locale: DateLocale): string {
+  const L = (ca: string, es: string, en: string) => (locale === "ca" ? ca : locale === "es" ? es : en);
+  const sunday = addDays(EASTER_MONDAY, -1);
+  return L(
+    `Pasqua ${YEAR}: el Diumenge de Pasqua és el ${wdm(sunday, "ca")}; són festius a Catalunya el Divendres Sant, ${wdm(GOOD_FRIDAY, "ca")}, i el Dilluns de Pasqua, ${wdm(EASTER_MONDAY, "ca")} (Ordre EMT/52/2026 i BOE-A-2026-21254). La Pasqua Granada és un altre dia, el ${wdm(WHIT_MONDAY_2027, "ca")}, i només és festa local on l'ajuntament l'ha triada.`,
+    `Pascua ${YEAR}: el Domingo de Pascua es el ${wdm(sunday, "es")}; en Cataluña son festivos el Viernes Santo, ${wdm(GOOD_FRIDAY, "es")}, y el Lunes de Pascua, ${wdm(EASTER_MONDAY, "es")} (Orden EMT/52/2026 y BOE-A-2026-21254). La Pascua Granada es otro día, el ${wdm(WHIT_MONDAY_2027, "es")}, y solo es fiesta local donde el ayuntamiento la ha elegido.`,
+    `Easter ${YEAR}: Easter Sunday is ${wdm(sunday, "en")}; Good Friday, ${wdm(GOOD_FRIDAY, "en")}, and Easter Monday, ${wdm(EASTER_MONDAY, "en")}, are public holidays in Catalonia (Order EMT/52/2026 and BOE-A-2026-21254). Whit Monday (Pasqua Granada) is another day, ${wdm(WHIT_MONDAY_2027, "en")}, and only a local holiday where the council chose it.`,
+  );
+}
+
+/**
  * 25 Nov 2026 (Easter 2027 cluster, GSC 26 Oct-22 Nov): the Catalan date page of
  * Pasqua Granada (Monday 17 May 2027, Barcelona's local holiday) took "pasqua 2027"
  * (36 impressions at 9.1), "dilluns de pasqua 2027" (6) and "pasqua 2027 data" (4)
@@ -1129,6 +1150,8 @@ export function dateContent2027(iso: string, locale: DateLocale, next: NextYearL
   const compensation = saturday ? { question: saturdayQuestion(locale), answer: saturdayAnswer(locale) } : null;
   // The answer, then the Saturday note or the Monday after a Sunday, the rest of Spain, and the days around it.
   const answerNote = [
+    // 4 Dec 2026 (41A): "pasqua 2027" answered on the first screen.
+    ...(iso === EASTER_MONDAY ? [easterDateLine(locale)] : []),
     ...(saturday ? [saturdayNote(locale, "one")] : []),
     ...(monday ? [monday] : []),
     spainSentence(iso, kind, locale),
