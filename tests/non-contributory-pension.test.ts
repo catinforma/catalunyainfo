@@ -7,7 +7,7 @@ import { CALCULATOR_USE_IDS } from "../src/lib/analytics/events.ts";
 import { searchShortcuts } from "../src/lib/content/search-shortcuts.ts";
 import { CALCULATOR_NEXT } from "../src/lib/engagement/next-step-calculators.ts";
 import { HUB_GROUPS } from "../src/lib/programmatic/calculators/hub.ts";
-import { IPREM_ANNUAL } from "../src/lib/programmatic/iprem/rules.ts";
+import { IPREM_ANNUAL, IRSC_2026 } from "../src/lib/programmatic/iprem/rules.ts";
 import { PNC_2026_ANNUAL, PNC_RENT_SUPPLEMENT_2026 } from "../src/lib/programmatic/pensions-2027/rules.ts";
 import { widowPath } from "../src/lib/programmatic/widow-pension/copy.ts";
 import { CALC_COPY, NC_LOCALES, euros, ncEditions, ncPath, perMonth } from "../src/lib/programmatic/non-contributory-pension/copy.ts";
@@ -18,8 +18,11 @@ import { pensionPath } from "../src/lib/programmatic/pensions-2027/copy.ts";
 import { retirementPath } from "../src/lib/programmatic/retirement-age/copy.ts";
 import {
   FREE_INCOME,
+  GENCAT_COMPLEMENT_MAX_ANNUAL_2025,
   GENCAT_COMPLEMENT_MAX_MONTHLY,
+  GENCAT_COMPLEMENT_PERCENT_2026,
   GENCAT_COMPLEMENT_READ,
+  gencatComplementMaxAnnual,
   LGSS_ANCHOR,
   MINIMUM_ANNUAL,
   OFFICIAL_PROCEDURE,
@@ -364,4 +367,17 @@ test(`date guard: the 2027 PNC line says "not in the BOE yet, checked ${PNC_2027
     today() < PNC_2027_RECHECK_BY,
     "Non-contributory pension key facts: the 2027 line says the amount is not in the BOE yet. Re-read the BOE daily summaries since PNC_2027_CHECKED_ON for the revaluation norm (pensions, PNC). If it is out, load pensions-2027 OFFICIAL_2027 (pncAnnual); if not, move PNC_2027_CHECKED_ON to today and PNC_2027_RECHECK_BY on (a week or two).",
   );
+});
+
+test("4 Dec 2026 fact check: Llei 11/2026 keeps the Catalan complement at 119,67 € a month in 2026 (not +74 €)", () => {
+  // PNC 8.803,20 + 20 % = 10.563,84 > IRSC 9.622,18, so art. 21.2 keeps last year's 1.436,04 € a year.
+  assert.equal(PNC_2026_ANNUAL, 8803.2);
+  assert.equal(IRSC_2026.annual, 9622.18);
+  const max2026 = gencatComplementMaxAnnual(PNC_2026_ANNUAL, IRSC_2026.annual, GENCAT_COMPLEMENT_MAX_ANNUAL_2025, GENCAT_COMPLEMENT_PERCENT_2026);
+  assert.equal(max2026, 1436.04);
+  assert.equal(Math.round((max2026 / 12) * 100) / 100, GENCAT_COMPLEMENT_MAX_MONTHLY);
+  // The old rule (IRSC − PNC) would have given 818,98 € (68,25 € a month): the Govern's "up to 51,42 € more".
+  assert.equal(Math.round((GENCAT_COMPLEMENT_MAX_MONTHLY - (IRSC_2026.annual - PNC_2026_ANNUAL) / 12) * 100) / 100, 51.42);
+  // Below the IRSC the complement fills the gap; exactly at it, the percentage applies.
+  assert.equal(gencatComplementMaxAnnual(8000, 9622.18, 1436.04, 20), 1622.18);
 });

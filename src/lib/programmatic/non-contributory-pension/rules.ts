@@ -80,12 +80,47 @@ export const AMOUNTS_YEAR = 2026;
 export const PNC_2027_CHECKED_ON = "2026-12-03";
 export const PNC_2027_RECHECK_BY = "2026-12-23";
 /**
- * Generalitat, tràmit 7282 (prestació complementària), read 3 Dec 2026 with curl + grep (browser user agent),
- * «Data d'actualització: 18.05.2026»: «L'import màxim és de 119,67 € euros al mes.» (QUOTE.gencatComplementAmount).
+ * Generalitat, tràmit 7282 (prestació complementària), read 3 Dec 2026 and again 4 Dec 2026 with curl + grep
+ * (browser user agent, ?moda=1), «Data d'actualització: 18.05.2026»: «L'import màxim és de 119,67 € euros al mes.»
+ * (QUOTE.gencatComplementAmount) and «Tenir ingressos anuals inferiors als 1.436,04 € euros» (= 12 × 119,67).
  * Only quoted as the maximum: the page does not compute it (its income test is the Generalitat's own).
+ *
+ * 4 Dec 2026 fact check (press: "Catalonia raises the PNC complement by 74 € a month"). The 2026 rule is
+ * Llei 11/2026, de 9 de juliol, de mesures fiscals, financeres, administratives i del sector públic (DOGC 9706,
+ * 13.7.2026, CVE-DOGC-A-26191001-2026, portaldogc.gencat.cat/utilsEADOP/PDF/9706/2161178.pdf, read 4 Dec 2026):
+ *  - art. 83.2 (new art. 21.2 of Llei 13/2006): «La quantia màxima anual d'aquesta prestació es fixa en l'import
+ *    resultant d'aplicar el percentatge legalment establert a la pensió no contributiva màxima vigent en còmput
+ *    anual», and «Si aquesta suma donés com a resultat un import superior a l'indicador de renda de suficiència
+ *    vigent en còmput anual, la quantia màxima anual d'aquesta prestació complementària conservaria el mateix
+ *    import que l'obtingut l'any anterior.»
+ *  - DA 13: «Amb efectes de l'1 de gener de 2026 [...] es fixa en un 20% de la quantia màxima de la pensió no
+ *    contributiva vigent en còmput anual.»
+ * 2026: 8.803,20 + 20 % = 10.563,84 € > IRSC 9.622,18 € (Llei 10/2026, DA 17), so the maximum keeps 2025's
+ * 1.436,04 € a year: 119,67 € a month, the figure the page prints. Without the change it would have fallen to
+ * IRSC − PNC = 818,98 € (68,25 € a month): the Govern's «fins a 51,42 euros mensuals» more is against that, and
+ * its «74 mensuals més que el 2025» (press note 25 Sep 2026, govern.cat/gov/notes-premsa/872140) is the PNC
+ * plus the complement (853 € a month in 12 payments), mostly the State's 11.35 % PNC rise. The complement
+ * itself did not go up by 74 €. gencatComplementMaxAnnual() below encodes the rule; a test pins 2026.
  */
 export const GENCAT_COMPLEMENT_MAX_MONTHLY = 119.67;
-export const GENCAT_COMPLEMENT_READ = "2026-12-03";
+export const GENCAT_COMPLEMENT_READ = "2026-12-04";
+/** Llei 11/2026, DA 13: the share of the annual maximum PNC, with effect from 1 January 2026. */
+export const GENCAT_COMPLEMENT_PERCENT_2026 = 20;
+/** Tràmit 7282: «ingressos anuals inferiors als 1.436,04 €», the 2025 maximum carried into 2026. */
+export const GENCAT_COMPLEMENT_MAX_ANNUAL_2025 = 1436.04;
+
+/**
+ * Llei 13/2006 art. 21.2 as worded by Llei 11/2026 art. 83.2: the yearly maximum is `percent` of the annual
+ * PNC; it may not leave PNC + complement below the IRSC; if PNC + complement is above the IRSC, it keeps last
+ * year's amount. (The 35 % cap of LGSS art. 364.2 does not bind at 20 %.)
+ */
+export function gencatComplementMaxAnnual(pncAnnual: number, irscAnnual: number, previousMaxAnnual: number, percent: number): number {
+  const byPercent = round2((pncAnnual * percent) / 100);
+  const sum = round2(pncAnnual + byPercent);
+  if (sum > irscAnnual) return previousMaxAnnual;
+  if (sum < irscAnnual) return round2(irscAnnual - pncAnnual);
+  return byPercent;
+}
 
 export function round2(n: number): number {
   return Math.round(n * 100) / 100;
