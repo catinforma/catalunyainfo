@@ -145,8 +145,28 @@ import { B2_PATHS, b2Related, b2link, callout, faq, h2, keyFacts, lead, list, pa
  * the INSS e-office service pages (JavaScript apps that curl cannot read; the
  * seg-social.es information pages are linked instead).
  *
+ * 4 Dec 2026 (worker 45C, GSC 14 d: "codigo tsi tarjeta sanitaria donde esta"
+ * 19 impr. at 8.4, "cual es el código tsi" 7 at 9.0, "la tarjeta sanitaria de
+ * cataluña sirve para toda españa" 9 at 9.6): two first-screen rows. Read
+ * that day (curl with a browser User-Agent + grep):
+ *  - CatSalut "Targeta sanitària individual (TSI)" (TSI_URLS.card, «Data
+ *    d'actualització: 31.07.2025»): «A l'anvers de la targeta hi ha, impreses,
+ *    les dades de la persona acreditada: Codi d'identificació personal (CIP).
+ *    [...] Nom i cognoms de la persona titular. Codi SNS.» and «El revers de la
+ *    tarjeta, incorpora el Nivell de Cobertura».
+ *  - Ministerio de Sanidad, "Tarjeta Sanitaria Individual (TSI)"
+ *    (TSI_URLS.sns): «La TSI emitida por cualquiera de las Administraciones
+ *    sanitarias competentes es válida en todo el Sistema Nacional de Salud, lo
+ *    que permite el acceso a los centros y servicios sanitarios del SNS,
+ *    facilita el acceso a las prestaciones sanitarias y la identificación en la
+ *    farmacia». The exceptions are the page's own rows marked "only in
+ *    Catalonia" (Accés CatSalut segon nivell; the RD 180/2026 route's cover
+ *    «vàlides per als serveis sanitaris de Catalunya»).
+ *
  * Re-read by TSI_REREAD_BY (a test fails after it).
  */
+/** The two first-screen rows of 4 Dec 2026 (CIP on the front; valid across the SNS). */
+export const TSI_FIRST_SCREEN_AS_OF = "2026-12-04";
 export const TSI_AS_OF = "2026-11-13";
 export const TSI_REREAD_BY = "2027-02-13";
 
@@ -172,6 +192,7 @@ export const TSI_URLS = {
   inssWho: "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10938/30476",
   inssHow: "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/10938/30497",
   rd180: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-5714",
+  sns: "https://www.sanidad.gob.es/areas/saludDigital/tarjetaSanitariaSNS/home.htm",
 } as const;
 
 const SOURCES: B2Source[] = [
@@ -195,6 +216,7 @@ const SOURCES: B2Source[] = [
   { name: "Asistencia sanitaria: titulares y requisitos", url: TSI_URLS.inssWho, publisher: "Seguridad Social (INSS)" },
   { name: "Asistencia sanitaria: gestión y solicitudes", url: TSI_URLS.inssHow, publisher: "Seguridad Social (INSS)" },
   { name: "Real Decreto 180/2026, de 11 de marzo (atención sanitaria de personas extranjeras sin residencia legal)", url: TSI_URLS.rd180, publisher: "BOE" },
+  { name: "Tarjeta Sanitaria Individual (TSI): validez en todo el Sistema Nacional de Salud", url: TSI_URLS.sns, publisher: "Ministerio de Sanidad" },
 ];
 
 /** A Markdown link. */
@@ -231,7 +253,7 @@ export function buildTsiBody(locale: Locale): Block[] {
   const t = {
     ca: {
       lead: `**Per tenir la targeta sanitària (TSI) cal estar empadronat en un municipi de Catalunya, i es demana al CatSalut, per internet o al teu centre d'atenció primària (CAP).** Si treballes, cobres una pensió o l'atur, ja tens el dret reconegut per la Seguretat Social i pots demanar la targeta directament. Si s'aprova la sol·licitud en línia, reps per correu electrònic un resguard provisional amb el teu codi d'identificació personal (CIP), que ja et dona accés als centres públics fins que la targeta arriba per correu a casa, sense cost. Els familiars, els nadons i els ciutadans de la UE que viuen aquí passen abans per l'INSS; les persones estrangeres sense residència legal també hi tenen dret i ho demanen al CAP.`,
-      factsTitle: "La TSI en sis respostes",
+      factsTitle: "La TSI en vuit respostes",
       facts: [
         { label: "Què és", value: "La targeta que t'identifica a la sanitat pública catalana, amb el teu codi CIP i el nivell de cobertura" },
         { label: "Requisit bàsic", value: "Estar empadronat en un municipi de Catalunya" },
@@ -239,6 +261,8 @@ export function buildTsiBody(locale: Locale): Block[] {
         { label: "Mentre esperes", value: "Resguard provisional amb el CIP per correu electrònic; després, la TSI digital a La Meva Salut" },
         { label: "Preu", value: "Gratuït: el CatSalut envia la targeta per correu postal" },
         { label: "Qui reconeix el dret", value: "L'INSS per a treballadors, pensionistes i familiars; el CatSalut per a la resta" },
+        { label: "On és el codi (CIP)", value: "Imprès a l'anvers de la targeta, amb el nom i cognoms i el codi SNS; el nivell de cobertura és al revers. També surt al resguard provisional" },
+        { label: "Fora de Catalunya", value: "Val a tot el Sistema Nacional de Salut, segons el Ministeri de Sanitat, tret de les cobertures que les taules limiten a Catalunya" },
       ],
       whoH: "Qui hi té dret, segons la teva situació",
       whoIntro: [
@@ -343,13 +367,14 @@ export function buildTsiBody(locale: Locale): Block[] {
         { question: "Soc ciutadà de la UE: em serveix la targeta sanitària europea?", answer: "Només per a estades temporals. Si vius a Catalunya, has de lliurar a l'INSS el formulari del teu país (l'S1, per exemple) o, si no en tens, demanar-hi el reconeixement del dret; després demanes la TSI." },
         { question: "He perdut la targeta sanitària: què faig?", answer: "Demana un duplicat al teu CAP. Arriba per correu postal i l'antiga deixa de funcionar. Mentrestant pots fer servir la TSI digital de La Meva Salut, que té la mateixa validesa." },
         { question: "Com canvio de CAP o de metge de capçalera?", answer: "Presenta la sol·licitud de lliure elecció en persona al CAP on vols anar. Et responen en deu dies hàbils com a màxim i, si no ho fan, s'entén acceptada. Ho pots tornar a canviar al cap d'un any." },
+        { question: "La targeta sanitària de Catalunya serveix a tot Espanya?", answer: "Sí. Segons el Ministeri de Sanitat, la TSI que emet qualsevol administració sanitària és vàlida a tot el Sistema Nacional de Salut: dona accés als centres públics i a la farmàcia. Les excepcions són les cobertures que el CatSalut dona només per a Catalunya, com l'«Accés CatSalut segon nivell»." },
         { question: "Què és el CIP?", answer: "El codi d'identificació personal que el CatSalut assigna a cada persona. Està imprès a l'anvers de la targeta, amb el teu nom i cognoms i el codi SNS (el nivell de cobertura és al revers), i també surt al resguard provisional. És el que fan servir els centres per identificar-te." },
       ],
       official: "CatSalut (obtenció de la TSI, formulari en línia, TSI digital, gestions, accés, nivells de cobertura, S1, conveni especial, desplaçaments, lliure elecció de CAP, La Meva Salut), Seguretat Social (titulars i documents) i Reial decret 180/2026 (BOE).",
     },
     es: {
       lead: `**Para tener la tarjeta sanitaria (TSI) hay que estar empadronado en un municipio de Cataluña, y se pide al CatSalut, por internet o en tu centro de atención primaria (CAP).** Si trabajas, cobras una pensión o el paro, ya tienes el derecho reconocido por la Seguridad Social y puedes pedir la tarjeta directamente. Si se aprueba la solicitud en línea, recibes por correo electrónico un resguardo provisional con tu código de identificación personal (CIP), que ya te da acceso a los centros públicos hasta que la tarjeta llega por correo a casa, sin coste. Los familiares, los bebés y los ciudadanos de la UE que viven aquí pasan antes por el INSS; las personas extranjeras sin residencia legal también tienen derecho y lo piden en el CAP.`,
-      factsTitle: "La TSI en seis respuestas",
+      factsTitle: "La TSI en ocho respuestas",
       facts: [
         { label: "Qué es", value: "La tarjeta que te identifica en la sanidad pública catalana, con tu código CIP y el nivel de cobertura" },
         { label: "Requisito básico", value: "Estar empadronado en un municipio de Cataluña" },
@@ -357,6 +382,8 @@ export function buildTsiBody(locale: Locale): Block[] {
         { label: "Mientras esperas", value: "Resguardo provisional con el CIP por correo electrónico; después, la TSI digital en La Meva Salut" },
         { label: "Precio", value: "Gratis: el CatSalut envía la tarjeta por correo postal" },
         { label: "Quién reconoce el derecho", value: "El INSS para trabajadores, pensionistas y familiares; el CatSalut para el resto" },
+        { label: "Dónde está el código (CIP)", value: "Impreso en el anverso de la tarjeta, con tu nombre y apellidos y el código SNS; el nivel de cobertura va en el reverso. También aparece en el resguardo provisional" },
+        { label: "Fuera de Cataluña", value: "Vale en todo el Sistema Nacional de Salud, según el Ministerio de Sanidad, salvo las coberturas que las tablas limitan a Cataluña" },
       ],
       whoH: "Quién tiene derecho, según tu situación",
       whoIntro: [
@@ -461,13 +488,14 @@ export function buildTsiBody(locale: Locale): Block[] {
         { question: "Soy ciudadano de la UE: ¿me sirve la tarjeta sanitaria europea?", answer: "Solo para estancias temporales. Si vives en Cataluña, tienes que entregar al INSS el formulario de tu país (el S1, por ejemplo) o, si no lo tienes, pedir allí el reconocimiento del derecho; después pides la TSI." },
         { question: "He perdido la tarjeta sanitaria: ¿qué hago?", answer: "Pide un duplicado en tu CAP. Llega por correo postal y la antigua deja de funcionar. Mientras tanto puedes usar la TSI digital de La Meva Salut, que tiene la misma validez." },
         { question: "¿Cómo cambio de CAP o de médico de cabecera?", answer: "Presenta la solicitud de libre elección en persona en el CAP al que quieres ir. Te responden en diez días hábiles como máximo y, si no lo hacen, se entiende aceptada. Puedes volver a cambiarlo al cabo de un año." },
+        { question: "¿La tarjeta sanitaria de Cataluña sirve para toda España?", answer: "Sí. Según el Ministerio de Sanidad, la TSI que emite cualquier administración sanitaria es válida en todo el Sistema Nacional de Salud: da acceso a los centros públicos y a la farmacia. Las excepciones son las coberturas que el CatSalut da solo para Cataluña, como el «Accés CatSalut segon nivell»." },
         { question: "¿Qué es el CIP?", answer: "El código de identificación personal que el CatSalut asigna a cada persona. Está impreso en el anverso de la tarjeta, con tu nombre y apellidos y el código SNS (el nivel de cobertura va en el reverso), y también aparece en el resguardo provisional. Es lo que usan los centros para identificarte." },
       ],
       official: "CatSalut (obtención de la TSI, formulario en línea, TSI digital, gestiones, acceso, niveles de cobertura, S1, convenio especial, desplazamientos, libre elección de CAP, La Meva Salut; páginas en catalán), Seguridad Social (titulares y documentos) y Real Decreto 180/2026 (BOE).",
     },
     en: {
       lead: `**To get the health card (TSI) you must be on the padró in a Catalan municipality, and you apply to CatSalut, online or at your primary care centre (CAP).** If you work, draw a pension or unemployment benefit, Social Security already recognises your right and you can ask for the card straight away. If the online application is approved, a provisional receipt with your personal identification code (CIP) arrives by email: it already gets you into public health centres until the card reaches your home by post, free. Family members, newborns and EU citizens living here go through the INSS first; foreign nationals without legal residence are entitled too and apply at the CAP.`,
-      factsTitle: "The TSI in six answers",
+      factsTitle: "The TSI in eight answers",
       facts: [
         { label: "What it is", value: "The card that identifies you in Catalonia's public health service, with your CIP code and coverage level" },
         { label: "Basic requirement", value: "Being registered on the padró in a Catalan municipality" },
@@ -475,6 +503,8 @@ export function buildTsiBody(locale: Locale): Block[] {
         { label: "While you wait", value: "A provisional receipt with your CIP by email; then the digital TSI in La Meva Salut" },
         { label: "Cost", value: "Free: CatSalut posts the card to you" },
         { label: "Who recognises the right", value: "The INSS for workers, pensioners and their families; CatSalut for everyone else" },
+        { label: "Where the code (CIP) is", value: "Printed on the front of the card, with your name and the SNS code; the coverage level is on the back. It is also on the provisional receipt" },
+        { label: "Outside Catalonia", value: "Valid across Spain's National Health System, according to the Ministry of Health, except the covers the tables limit to Catalonia" },
       ],
       whoH: "Who is entitled, by situation",
       whoIntro: [
@@ -579,6 +609,7 @@ export function buildTsiBody(locale: Locale): Block[] {
         { question: "I am an EU citizen: is my EHIC enough?", answer: "Only for temporary stays. If you live in Catalonia, hand your country's form (the S1, for example) to the INSS or, if you have none, ask it to recognise your right; then apply for the TSI." },
         { question: "I have lost my health card: what do I do?", answer: "Ask your CAP for a duplicate. It arrives by post and the old card stops working. Meanwhile you can use the digital TSI in La Meva Salut, which is just as valid." },
         { question: "How do I change my CAP or GP?", answer: "Hand in the free-choice request in person at the CAP you want. It must answer within ten working days and, if it does not, the request counts as accepted. You can change again after a year." },
+        { question: "Is the Catalan health card valid in the rest of Spain?", answer: "Yes. According to the Ministry of Health, a TSI issued by any regional health service is valid across the whole National Health System: it gives access to public health centres and pharmacies. The exceptions are the covers CatSalut gives for Catalonia only, such as \"Accés CatSalut segon nivell\"." },
         { question: "What is the CIP?", answer: "The personal identification code CatSalut gives each person. It is printed on the front of the card, with your name and the SNS code (the coverage level is on the back), and it is also on the provisional receipt. It is what health centres use to identify you." },
       ],
       official: "CatSalut (first TSI, online form, digital TSI, card procedures, access, coverage levels, S1, special agreement, travel, free choice of CAP, La Meva Salut; pages in Catalan), Spain's Social Security (holders and documents) and Royal Decree 180/2026 (BOE).",
