@@ -277,9 +277,10 @@ test("GA4: a tap on a centre's phone, map or web link sends place_contact_click 
   assert.equal(at("javascript:void(0)"), null);
   // The general link classifier still ignores a phone link (no double count under another name).
   assert.equal(classifyLinkClick({ href: "tel:+34972123456", siteHost: "www.catalunyainfo.com", locale: "ca", channelUrl: "https://whatsapp.com/channel/x", inSources: false, inCalculator: false, placement: PLACE_CONTACT_PLACEMENT }), null);
-  // The town page marks both contact blocks (first-screen facts and each centre's list) and the listener sends it.
+  // The town page marks its three contact blocks (first-screen facts, the several-centre "today" table and each
+  // centre's list) and the listener sends it.
   const page = read("src/components/programmatic/recycling-centres/TownPage.tsx");
-  assert.equal(page.match(/data-ci-placement=\{PLACE_CONTACT_PLACEMENT\}/g)?.length, 2);
+  assert.equal(page.match(/data-ci-placement=\{PLACE_CONTACT_PLACEMENT\}/g)?.length, 3);
   assert.match(read("src/components/AnalyticsClicks.tsx"), /classifyPlaceContactClick\(/);
   assert.match(read("docs/ANALYTICS.md"), /`place_contact_click`/);
 });

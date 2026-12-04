@@ -1,8 +1,13 @@
-import { localThrough, municipalityBySlug, yearRows } from "@/lib/programmatic/holidays/data";
+import { NEXT, YEAR, localThrough, municipalityBySlug, yearRows } from "@/lib/programmatic/holidays/data";
 
-import { dayHours, nowState, type DayAnswer, type DayKind, type Hhmm, type NowState } from "./hours";
+import { councilCheck } from "./council";
+import type { Hhmm } from "./hours";
 import snapshotJson from "./snapshot.json" with { type: "json" };
+import { centresOn, dayFrom, type CentreToday, type Day, type TownDay } from "./today";
 import type { Centre, PilotTown, RcSnapshot } from "./types";
+
+export { madridNow, mapUrl } from "./today";
+export type { CentreToday, Day, TownDay } from "./today";
 
 /**
  * The recycling-centre family's data (PLA-10K 13.2 pilot B): the committed
@@ -62,61 +67,48 @@ export function rcDataDate(): string {
   return SNAPSHOT.readOn;
 }
 
-/** Fixed centres whose hours the pages can answer from. */
+/** A centre with what its council's page adds (`council.ts`: holiday rule, dated hours), or as the register has it. */
+export function withCouncil(c: Centre): Centre {
+  const k = councilCheck(c.id);
+  if (!k || !c.hours) return c;
+  return {
+    ...c,
+    hours: { ...c.hours, ...(k.holidays ? { holidays: k.holidays } : {}), ...(k.onDates ? { onDates: k.onDates } : {}) },
+    council: { url: k.url, readOn: k.readOn },
+  };
+}
+
+/** Fixed centres whose hours the pages can answer from (with their council's additions). */
 export function readable(t: PilotTown): Centre[] {
-  return t.centres.filter((c) => c.hours);
+  return t.centres.filter((c) => c.hours).map(withCouncil);
 }
 
 /* -------------------------------------------------------------------------- */
 /* Today                                                                      */
 /* -------------------------------------------------------------------------- */
 
-export interface Day {
-  kind: DayKind;
-  /** The holiday's name (Catalan, Spanish or English label of the holiday data). */
-  name: string | null;
-  /** False when `iso` lies beyond the published local holidays: a local holiday cannot be ruled out. */
-  localKnown: boolean;
+function rows(m: NonNullable<ReturnType<typeof municipalityBySlug>>, year: number, lang: "ca" | "es" | "en"): TownDay[] {
+  return yearRows(m, year, lang)
+    .filter((r) => !r.where)
+    .map((r) => ({ d: r.date, k: r.kind === "local" ? ("local" as const) : ("regional" as const), n: r.name }));
+}
+
+/** The town's holidays of the holiday data's year and the next (DOGC), as the browser gets them. Nuclei-only days do not count. */
+export function townDays(slug: string, lang: "ca" | "es" | "en"): TownDay[] | null {
+  const m = municipalityBySlug(slug);
+  return m ? [YEAR, NEXT].flatMap((y) => rows(m, y, lang)) : null;
 }
 
 /** Is `iso` a Catalonia-wide or a local holiday in this town (holiday family's DOGC data)? Nuclei-only days do not count. */
 export function dayIn(slug: string, iso: string, lang: "ca" | "es" | "en"): Day {
   const m = municipalityBySlug(slug);
-  const localKnown = iso <= localThrough();
   if (!m) return { kind: "ordinary", name: null, localKnown: false };
-  const row = yearRows(m, Number(iso.slice(0, 4)), lang).find((r) => r.date === iso && !r.where);
-  if (!row) return { kind: "ordinary", name: null, localKnown };
-  return { kind: row.kind === "local" ? "local" : "regional", name: row.name, localKnown };
-}
-
-export interface CentreToday {
-  centre: Centre;
-  answer: DayAnswer;
-  /** Only for a day with an answer (not `holiday-unknown`). */
-  now: NowState | null;
+  return dayFrom(rows(m, Number(iso.slice(0, 4)), lang), iso, localThrough());
 }
 
 /** Each readable centre's hours on `iso` and where `time` falls in them. */
 export function townToday(t: PilotTown, iso: string, time: Hhmm, day: Day): CentreToday[] {
-  return readable(t).map((centre) => {
-    const answer = dayHours(centre.hours!, iso, day.kind);
-    return { centre, answer, now: answer.kind === "holiday-unknown" ? null : nowState(answer.intervals, time) };
-  });
-}
-
-/** Madrid's date and time ("2026-12-01", "09:05") of a moment. */
-export function madridNow(now: Date = new Date()): { date: string; time: Hhmm } {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Madrid",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(now);
-  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
-  return { date: `${get("year")}-${get("month")}-${get("day")}`, time: `${get("hour")}:${get("minute")}` };
+  return centresOn(readable(t), iso, time, day);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -151,10 +143,4 @@ export function neighbours(t: PilotTown, n = 6): PilotTown[] {
 /** Mobile units the register places in the town, then those of other bodies in its comarca. */
 export function mobileUnits(t: PilotTown): { own: Centre[]; comarca: Centre[] } {
   return { own: t.mobile, comarca: SNAPSHOT.comarcaMobile[t.comarca] ?? [] };
-}
-
-/** The one place on the map for a centre (OpenStreetMap, from the register's UTM). */
-export function mapUrl(c: Centre): string | null {
-  if (c.lat === null || c.lon === null) return null;
-  return `https://www.openstreetmap.org/?mlat=${c.lat}&mlon=${c.lon}#map=17/${c.lat}/${c.lon}`;
 }

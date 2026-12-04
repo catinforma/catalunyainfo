@@ -4,10 +4,10 @@
  */
 
 import { caA, caDe, caStart, esName } from "@/lib/programmatic/holidays/names";
-import { MONTHS, WEEKDAYS, dayMonthYear, weekdayDayMonth, caDayArticle } from "@/lib/programmatic/holidays/format";
+import { MONTHS, WEEKDAYS, dayMonth, dayMonthYear, weekdayDayMonth, caDayArticle } from "@/lib/programmatic/holidays/format";
 
-import type { Day, CentreToday } from "./data";
 import type { HoursPeriod, Interval, NowState, ParsedHours } from "./hours";
+import type { ComingDay, Day, CentreToday } from "./today";
 import type { Centre, PilotTown, RcLocale } from "./types";
 
 export const TITLE_MAX = 60;
@@ -98,6 +98,16 @@ export function holidayRuleText(h: ParsedHours, locale: RcLocale): string {
         en: "The register does not say whether it opens on public holidays: call or check the council's website before going on one.",
       }),
     );
+  const dated = Object.entries(h.onDates ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  if (dated.length) {
+    // Same hours on every dated day ("24 i 31 de desembre de 9 a 18 h"), else one by one.
+    const same = dated.every(([, iv]) => intervalsText(iv, locale) === intervalsText(dated[0]![1], locale));
+    const days = (list: string[]) => list.join(L(locale, { ca: " i ", es: " y ", en: " and " }));
+    const text = same
+      ? `${caStart(days(dated.map(([d]) => dayMonth(d, locale))))}: ${dated[0]![1].length ? intervalsText(dated[0]![1], locale) : CLOSED[locale].toLowerCase()}.`
+      : dated.map(([d, iv]) => `${caStart(dayMonth(d, locale))}: ${iv.length ? intervalsText(iv, locale) : CLOSED[locale].toLowerCase()}.`).join(" ");
+    parts.push(`${L(locale, { ca: "Horari especial:", es: "Horario especial:", en: "Special hours:" })} ${text}`);
+  }
   if (h.closedOn?.length || h.closedOnLocalHolidays)
     parts.push(
       L(locale, {
@@ -252,7 +262,7 @@ export function nowText(now: NowState, time: string, locale: RcLocale): string {
 }
 
 /** One centre's answer for the day, as a sentence (without the date). */
-export function centreDayText(ct: CentreToday, day: Day, t: PilotTown, locale: RcLocale): string {
+export function centreDayText(ct: CentreToday, day: Day, t: Pick<PilotTown, "name">, locale: RcLocale): string {
   const a = ct.answer;
   const phone = ct.centre.phone ? phoneText(ct.centre.phone) : null;
   if (a.kind === "holiday-unknown")
@@ -261,10 +271,22 @@ export function centreDayText(ct: CentreToday, day: Day, t: PilotTown, locale: R
       es: `es festivo (${day.name}) y el registro no dice si abre los festivos${phone ? `: llama al ${phone} antes de ir` : ": consúltalo en el ayuntamiento antes de ir"}.`,
       en: `is a public holiday (${day.name}) and the register does not say whether it opens on holidays${phone ? `: call ${phone} before going` : ": check with the council before going"}.`,
     });
+  if (a.kind === "dated")
+    return a.intervals.length
+      ? L(locale, {
+          ca: `obre ${intervalsText(a.intervals, locale)} (horari especial d'aquest dia, segons l'ajuntament).`,
+          es: `abre ${intervalsText(a.intervals, locale)} (horario especial de este día, según el ayuntamiento).`,
+          en: `it opens ${intervalsText(a.intervals, locale)} (special hours for this day, according to the council).`,
+        })
+      : L(locale, { ca: "és tancada (l'ajuntament diu que tanca aquest dia).", es: "está cerrada (el ayuntamiento dice que cierra este día).", en: "it is closed (the council says it closes on this day)." });
   if (a.kind === "exception") return L(locale, { ca: "és tancada (l'horari oficial diu que tanca aquest dia).", es: "está cerrada (el horario oficial dice que cierra este día).", en: "it is closed (the official hours say it closes on this day)." });
   if (a.kind === "holiday-rule") {
-    if (!a.intervals.length)
+    if (!a.intervals.length) {
+      // The holiday rule is the council page's when council.ts has one for this centre.
+      if (ct.centre.council)
+        return L(locale, { ca: `és tancada: és festiu (${day.name}) i, segons l'ajuntament, els festius tanca.`, es: `está cerrada: es festivo (${day.name}) y, según el ayuntamiento, los festivos cierra.`, en: `it is closed: it is a public holiday (${day.name}) and the council says it closes on holidays.` });
       return L(locale, { ca: `és tancada: és festiu (${day.name}) i, segons el registre, els festius tanca.`, es: `está cerrada: es festivo (${day.name}) y, según el registro, los festivos cierra.`, en: `it is closed: it is a public holiday (${day.name}) and the register says it closes on holidays.` });
+    }
     return L(locale, {
       ca: `obre ${intervalsText(a.intervals, locale)}: és festiu (${day.name}) i aquest és l'horari de festius del registre.`,
       es: `abre ${intervalsText(a.intervals, locale)}: es festivo (${day.name}) y este es el horario de festivos del registro.`,
@@ -291,7 +313,7 @@ export function localUnknownNote(day: Day, iso: string, locale: RcLocale): strin
   });
 }
 
-export function townLead(t: PilotTown, today: readonly CentreToday[], day: Day, iso: string, locale: RcLocale): string {
+export function townLead(t: Pick<PilotTown, "name">, today: readonly CentreToday[], day: Day, iso: string, locale: RcLocale): string {
   const n = townName(t, locale);
   const label = todayLabel(iso, locale);
   if (today.length === 1) {
@@ -334,6 +356,123 @@ export function nowNote(locale: RcLocale): string {
   });
 }
 
+/** Under the answer once the browser has redone it with the reader's clock. */
+export function nowNoteLive(locale: RcLocale): string {
+  return L(locale, {
+    ca: "Calculat amb l'hora de Catalunya en el moment d'obrir la pàgina; es torna a calcular cada minut.",
+    es: "Calculado con la hora de Cataluña en el momento de abrir la página; se vuelve a calcular cada minuto.",
+    en: "Worked out with Catalonia's time when the page opened; it is recalculated every minute.",
+  });
+}
+
+/* ------------------------------------------------------- first screen */
+
+const AND: Record<RcLocale, string> = { ca: " i ", es: " y ", en: " and " };
+
+/**
+ * The week in one line, true on any day ("De dilluns a dissabte de 9 a 20 h; diumenge de 10 a 14 h."), so the
+ * first screen is right without JavaScript and on a stale cached copy. Null for seasonal hours (no date to
+ * pick a season with): the tables below have them.
+ */
+export function weekSummary(h: ParsedHours, locale: RcLocale): string | null {
+  if (h.periods.length !== 1) return null;
+  const week = h.periods[0]!.week;
+  const names = WEEKDAYS[locale];
+  const name = (i: number) => names[(i + 1) % 7]!;
+  const key = (i: number) => JSON.stringify(week[i] ?? []);
+  const groups: { from: number; to: number }[] = [];
+  for (let i = 0; i < 7; i++) {
+    const last = groups.at(-1);
+    if (last && last.to === i - 1 && key(last.from) === key(i)) last.to = i;
+    else groups.push({ from: i, to: i });
+  }
+  const daysText = (g: { from: number; to: number }) => {
+    if (g.from === g.to) return name(g.from);
+    if (g.to === g.from + 1) return `${name(g.from)}${AND[locale]}${name(g.to)}`;
+    return L(locale, { ca: `de ${name(g.from)} a ${name(g.to)}`, es: `de ${name(g.from)} a ${name(g.to)}`, en: `${name(g.from)} to ${name(g.to)}` });
+  };
+  const text = groups
+    .map((g) => {
+      const iv = week[g.from] ?? [];
+      return iv.length ? `${daysText(g)} ${intervalsText(iv, locale)}` : `${daysText(g)}, ${CLOSED[locale].toLowerCase()}`;
+    })
+    .join("; ");
+  return `${caStart(text)}.`;
+}
+
+/** The waste most people come with, in this order, when the register lists it (the full list is below). */
+const COMMON_WASTE = [
+  "Voluminosos",
+  "Enderrocs d'obres menors i reparació domiciliària",
+  "Electrodomèstics que no contenen substàncies perilloses",
+  "Residus verds (esporga)",
+  "Fustes",
+  "Olis vegetals",
+  "Piles i acumuladors",
+  "Pintures",
+];
+
+const SHORT_WASTE: Record<RcLocale, Record<string, string>> = {
+  ca: {
+    Voluminosos: "mobles i trastos (voluminosos)",
+    "Enderrocs d'obres menors i reparació domiciliària": "runa d'obres petites",
+    "Electrodomèstics que no contenen substàncies perilloses": "electrodomèstics",
+    "Residus verds (esporga)": "restes de poda",
+    Fustes: "fusta",
+    "Olis vegetals": "oli de cuina",
+    "Piles i acumuladors": "piles",
+    Pintures: "pintures",
+  },
+  es: {
+    Voluminosos: "muebles y trastos (voluminosos)",
+    "Enderrocs d'obres menors i reparació domiciliària": "escombros de obras pequeñas",
+    "Electrodomèstics que no contenen substàncies perilloses": "electrodomésticos",
+    "Residus verds (esporga)": "restos de poda",
+    Fustes: "madera",
+    "Olis vegetals": "aceite de cocina",
+    "Piles i acumuladors": "pilas",
+    Pintures: "pinturas",
+  },
+  en: {
+    Voluminosos: "furniture and bulky items",
+    "Enderrocs d'obres menors i reparació domiciliària": "rubble from small building jobs",
+    "Electrodomèstics que no contenen substàncies perilloses": "household appliances",
+    "Residus verds (esporga)": "garden prunings",
+    Fustes: "wood",
+    "Olis vegetals": "cooking oil",
+    "Piles i acumuladors": "batteries",
+    Pintures: "paint",
+  },
+};
+
+/** "Mobles i trastos (voluminosos), runa d'obres petites, electrodomèstics, … i 11 tipus més." from the register's lists. */
+export function acceptsLine(items: readonly string[], locale: RcLocale): string | null {
+  const have = new Set(items);
+  const top = COMMON_WASTE.filter((w) => have.has(w)).map((w) => SHORT_WASTE[locale][w]!);
+  if (!top.length) return null;
+  const more = items.length - top.length;
+  const tail = more > 0 ? L(locale, { ca: ` i ${more} tipus més`, es: ` y ${more} tipos más`, en: ` and ${more} more types` }) : "";
+  return `${caStart(top.join(", "))}${tail}.`;
+}
+
+/** The holiday line of the first screen when no source states a holiday rule: send the reader to the official page. */
+export function holidaysUnknownShort(locale: RcLocale): string {
+  return L(locale, { ca: "El registre no ho diu: consulta l'horari oficial", es: "El registro no lo dice: consulta el horario oficial", en: "The register does not say: check the official hours" });
+}
+
+/** "dimarts 8 de desembre (la Immaculada)" / "jueves 24 de diciembre" — a coming day's label. */
+export function comingDayLabel(c: ComingDay, locale: RcLocale): string {
+  const d = weekdayDayMonth(c.iso, locale);
+  return c.name ? `${caStart(d)} (${c.name})` : caStart(d);
+}
+
+/** One centre's answer on a coming day, short: "tancada", "de 10 a 14 h", "no consta: consulta l'horari oficial". */
+export function comingAnswer(a: ComingDay["centres"][number]["answer"], locale: RcLocale): string {
+  if (a.kind === "holiday-unknown") return L(locale, { ca: "no consta si obre: consulta l'horari oficial", es: "no consta si abre: consulta el horario oficial", en: "not stated: check the official hours" });
+  if (!a.intervals.length) return L(locale, { ca: "tancada", es: "cerrada", en: "closed" });
+  return L(locale, { ca: `oberta ${intervalsText(a.intervals, locale)}`, es: `abierta ${intervalsText(a.intervals, locale)}`, en: `open ${intervalsText(a.intervals, locale)}` });
+}
+
 /* ------------------------------------------------------------ headings */
 
 export function words(t: PilotTown, locale: RcLocale) {
@@ -365,6 +504,16 @@ export function words(t: PilotTown, locale: RcLocale) {
       map: "Mapa",
       web: "Web",
       todayCol: "Avui",
+      weekShort: "Horari",
+      holidaysShort: "Festius",
+      acceptsShort: "Què s'hi pot portar",
+      acceptsAll: "llista completa",
+      officialHours: "consulta l'horari oficial",
+      notStated: "El registre no ho diu:",
+      coming: "Pròxims festius i dies especials",
+      council: "Web de l'ajuntament",
+      councilRead: "llegit",
+      seasonal: "Horari per temporades: mira la taula de sota.",
       centre: "Punt",
       day: "Dia",
       hours: "Horari",
@@ -396,6 +545,16 @@ export function words(t: PilotTown, locale: RcLocale) {
       map: "Mapa",
       web: "Web",
       todayCol: "Hoy",
+      weekShort: "Horario",
+      holidaysShort: "Festivos",
+      acceptsShort: "Qué se puede llevar",
+      acceptsAll: "lista completa",
+      officialHours: "consulta el horario oficial",
+      notStated: "El registro no lo dice:",
+      coming: "Próximos festivos y días especiales",
+      council: "Web del ayuntamiento",
+      councilRead: "leído",
+      seasonal: "Horario por temporadas: mira la tabla de abajo.",
       centre: "Punto",
       day: "Día",
       hours: "Horario",
@@ -427,6 +586,16 @@ export function words(t: PilotTown, locale: RcLocale) {
       map: "Map",
       web: "Website",
       todayCol: "Today",
+      weekShort: "Hours",
+      holidaysShort: "Public holidays",
+      acceptsShort: "What you can take",
+      acceptsAll: "full list",
+      officialHours: "check the official hours",
+      notStated: "The register does not say:",
+      coming: "Coming public holidays and special days",
+      council: "Council website",
+      councilRead: "read",
+      seasonal: "Seasonal hours: see the table below.",
       centre: "Centre",
       day: "Day",
       hours: "Hours",
