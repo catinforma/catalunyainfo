@@ -161,3 +161,24 @@ test("winter start: re-read IGN before the page goes stale (spring 2027 hour, ne
     `re-read astronomia.ign.es (primavera 2027 hour; winter 2027-28) and the IGN sun tables, then update winter-start.ts and move WINTER_REREAD_BY (was ${WINTER_REREAD_BY})`,
   );
 });
+
+test("4 Dec 2026 owner exception: the snippet adds what Google's date box lacks, every figure from the body", () => {
+  const expected = {
+    ca: "Quan comença l'hivern 2026: 21/12, 21:50 i previsió AEMET",
+    es: "Cuándo empieza el invierno: 21/12, 21:50 y previsión AEMET",
+    en: "When does winter start? 21 Dec, 21:50, and the AEMET outlook",
+  } as const;
+  for (const locale of LOCALES) {
+    const edition = WINTER_START_GUIDE.editions[locale];
+    assert.equal(edition.seoTitle, expected[locale]);
+    assert.ok(edition.seoTitle.length <= 60, `${locale} title ${edition.seoTitle.length}`);
+    assert.ok(edition.seoDescription.length <= 155, `${locale} description ${edition.seoDescription.length}`);
+    // The description's figures are the body's: the hour, Barcelona's daylight on the solstice, AEMET's warm tercile.
+    const body = json(locale);
+    for (const figure of ["21:50", "9 h 11 min", String(AEMET_DJF_2026.warm)]) {
+      assert.ok(edition.seoDescription.includes(figure), `${locale} description lacks ${figure}`);
+      assert.ok(body.includes(figure), `${locale} body lacks ${figure}`);
+    }
+    assert.match(body, /AEMET/);
+  }
+});

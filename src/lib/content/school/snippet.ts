@@ -279,8 +279,23 @@ export function liveSchoolTitle(locale: Locale, today: string): string {
     // 12-16 Nov), a position drop of more than 1.5 with no CTR gain. Back to
     // the 6 Nov CA title and the dated ES/EN tails, in all three editions (one
     // function, one hypothesis).
-    const searched = `Calendari escolar ${year.label}: festius i lliure disposició`;
-    if (locale === "ca" && searched.length <= SCHOOL_TITLE_MAX) return searched;
+    // Owner-authorised exception to the 28-day rule, 4 Dec 2026 (docs/SEO_EXPERIMENTS.md; the window opened
+    // 29 Dec, after the break starts on 22 Dec): CA and ES lead with the official Christmas dates (Ordre
+    // EDF/66/2026, Generalitat page re-read 4 Dec) plus the day classes restart, which Google's date box
+    // does not give. EN keeps its title (outside the exception). Revert rule: CA position worse by more
+    // than 1.5 at day +7 with no CTR gain (the 18 Nov precedent) -> back to the "festius i lliure
+    // disposició" form.
+    const back = dm(nextSchoolDay(c1));
+    if (locale === "ca") {
+      return fit(
+        [`Calendari escolar ${label}: Nadal ${dm(c0)}-${dm(c1)}, tornada el ${back}`, `Calendari escolar ${label}: Nadal ${dm(c0)}-${dm(c1)}`],
+        SCHOOL_TITLE_MAX,
+      );
+    }
+    if (locale === "es") {
+      const withBack = `Calendario escolar Cataluña: Navidad ${dm(c0)}-${dm(c1)}, vuelta ${back}`;
+      if (withBack.length <= SCHOOL_TITLE_MAX) return withBack;
+    }
     tails = L(
       locale,
       [`Nadal ${caDel(dm(c0))} ${caAl(dm(c1))}`, `Nadal ${dm(c0)}-${dm(c1)}`],
@@ -319,7 +334,14 @@ export function liveSchoolDescription(locale: Locale, today: string): string {
     const a = from.slice(5, 7) === to.slice(5, 7) ? String(Number(from.slice(8, 10))) : dayMonth(from, locale);
     return L(locale, `${caDel(a)} ${caAl(dayMonth(to, locale))}`, `del ${a} al ${dayMonth(to, locale)}`, `${a} to ${dayMonth(to, locale)}`);
   };
-  const christmas = L(locale, `Nadal: ${span(c0, c1)}.`, `Navidad: ${span(c0, c1)}.`, `Christmas: ${span(c0, c1)}.`);
+  // 4 Dec 2026 (owner exception, with the title): CA and ES add the day classes restart.
+  const restart = weekdayDay(nextSchoolDay(c1), locale);
+  const christmas = L(
+    locale,
+    `Nadal: ${span(c0, c1)}; es torna a classe el ${restart}.`,
+    `Navidad: ${span(c0, c1)}; se vuelve a clase el ${restart}.`,
+    `Christmas: ${span(c0, c1)}.`,
+  );
   const easter = L(locale, `Setmana Santa: ${span(e0, e1)}.`, `Semana Santa: ${span(e0, e1)}.`, `Easter: ${span(e0, e1)}.`);
   const end = L(locale, `Últim dia: ${weekdayDay(year.end, locale)}.`, `Último día: ${weekdayDay(year.end, locale)}.`, `Last day: ${weekdayDay(year.end, locale)}.`);
   const free = L(locale, "Dies de lliure disposició i festius locals.", "Días de libre disposición y festivos locales.", "Free-choice days and local holidays.");

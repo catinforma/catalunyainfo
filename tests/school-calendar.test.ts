@@ -160,19 +160,23 @@ test("the title follows the breaks: Christmas until 7 Jan, then Easter, then the
   // CTR retitles, 11 Nov 2026 ("Vacances de Nadal 2026 i calendari escolar…"),
   // reverted 18 Nov 2026 by the day-7 rule (docs/SEO_EXPERIMENTS.md): back to
   // the 6 Nov CA title and the dated ES/EN tails.
-  assert.equal(liveSchoolTitle("ca", "2026-10-30"), "Calendari escolar 2026-2027: festius i lliure disposició");
-  assert.equal(liveSchoolTitle("ca", "2027-12-01"), "Calendari escolar 2027-2028: festius i lliure disposició");
-  assert.match(liveSchoolDescription("ca", "2026-11-06"), /Nadal: del 22 de desembre al 7 de gener\./);
-  assert.equal(liveSchoolTitle("es", "2026-10-30"), "Calendario escolar 2026-27 Cataluña: Navidad 22/12-7/1");
-  assert.match(liveSchoolTitle("en", "2026-10-30"), /Christmas 22 Dec–7 Jan/);
-  assert.match(liveSchoolDescription("es", "2026-11-11"), /Navidad: del 22 de diciembre al 7 de enero\./);
+  // Owner exception, 4 Dec 2026: CA and ES lead with the Christmas dates and the
+  // day classes restart (Friday 8 January 2027); EN unchanged.
+  assert.equal(liveSchoolTitle("ca", "2026-12-04"), "Calendari escolar 2026-27: Nadal 22/12-7/1, tornada el 8/1");
+  assert.equal(liveSchoolTitle("ca", "2026-12-23"), "Calendari escolar 2026-27: Nadal 22/12-7/1, tornada el 8/1");
+  assert.equal(liveSchoolTitle("ca", "2027-12-01"), "Calendari escolar 2027-28: Nadal 22/12-9/1, tornada el 10/1");
+  assert.match(liveSchoolDescription("ca", "2026-12-10"), /^Nadal: del 22 de desembre al 7 de gener; es torna a classe el divendres 8 de gener\./);
+  assert.equal(liveSchoolTitle("es", "2026-12-04"), "Calendario escolar Cataluña: Navidad 22/12-7/1, vuelta 8/1");
+  assert.equal(liveSchoolTitle("en", "2026-12-04"), "Catalonia school calendar 2026-27: Christmas 22 Dec–7 Jan");
+  assert.match(liveSchoolDescription("es", "2026-12-10"), /^Navidad: del 22 de diciembre al 7 de enero; se vuelve a clase el viernes 8 de enero\./);
+  assert.match(liveSchoolDescription("en", "2026-12-10"), /^Christmas: 22 December to 7 January\. Easter/);
   assert.match(liveSchoolTitle("ca", "2027-01-08"), /Setmana Santa 20-29\/3/);
   assert.match(liveSchoolTitle("es", "2027-04-10"), /termina el 21 de junio/);
   assert.match(liveSchoolTitle("ca", "2027-07-01"), /2027-28 Catalunya: comença el 8\/9/);
 });
 
 test("the description leads with the next weekday off for all schools", () => {
-  assert.match(liveSchoolDescription("ca", "2026-10-30"), /^Pròxim festiu escolar: dimarts 8 de desembre\. Nadal: del 22 de desembre al 7 de gener\./);
+  assert.match(liveSchoolDescription("ca", "2026-10-30"), /^Pròxim festiu escolar: dimarts 8 de desembre\. Nadal: del 22 de desembre al 7 de gener;/);
   assert.match(liveSchoolDescription("es", "2026-10-30"), /^Próximo festivo escolar: martes 8 de diciembre\./);
   assert.match(liveSchoolDescription("en", "2026-12-23"), /^Christmas holidays until 7 January: classes restart on Friday 8 January\./);
   assert.equal(nextHolidayInTerm("2026-10-30")?.date, "2026-12-08");

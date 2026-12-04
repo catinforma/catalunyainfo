@@ -111,6 +111,8 @@ These locked pages carry portfolio queries or P5 pairs. Their snippets stay froz
 
 ## 4. Catalan school calendar
 
+> **4 Dec 2026 — ca and es APPLIED EARLY by owner exception (worker 44D, docs/SEO_EXPERIMENTS.md "Owner exception: Catalan school calendar…").** Live now: ca «Calendari escolar 2026-27: Nadal 22/12-7/1, tornada el 8/1», es «Calendario escolar Cataluña: Navidad 22/12-7/1, vuelta 8/1», descriptions with the Friday 8 January return. **Do not apply the ca/es rows below on 29/12**; no ca/es change before 1/1/2027 (reads 11/12 revert check, 18/12, 1/1). The **en** column is unchanged and still opens 29/12 as planned.
+
 | | ca `/ca/guies/calendari-escolar-catalunya/` | es `/es/guias/calendario-escolar-cataluna/` | en `/en/guides/catalonia-school-calendar/` |
 |---|---|---|---|
 | Unlock | 29/12 | 29/12 | 29/12 |
@@ -421,8 +423,8 @@ Ranked by clicks lost last week (27 Nov-3 Dec) against the 7-day curve. Portfoli
 
 | # | URL(s) | Opens | Last week (clicks / impr. / pos.) | Why an exception | Proposal |
 |---|---|---|---|---|---|
-| 1 | `/es/guias/cuando-empieza-el-invierno/` + `/ca/guies/quan-comenca-l-hivern/` + `/en/guides/when-does-winter-start-spain/` | 25/12 | es 12 / 8,244 / 8.6; ca 4 / 1,146 / 6.2; en 0 / 968 / 6.4 (~10 clicks/day lost) | The solstice is 21/12 (21:50, OAN): the whole peak is before the unlock. 39C already proposed this exception (before 15/12). | Title with the exact hour and what Google's box lacks ("21 de diciembre a las 21:50: el día más corto, y el tiempo AEMET"), written by the head from the live body. |
-| 2 | `/ca/guies/calendari-escolar-catalunya/` (+ es) | 29/12 | ca 6 / 1,382 / 6.1 | Holidays start 22/12; "quan tornen" peaks 22/12-7/1. | Bring part 1 §4 forward to ~19/12. |
+| 1 | **APPLIED 4/12 (owner exception, 44D): do not change on 25/12; next change not before 1/1/2027.** `/es/guias/cuando-empieza-el-invierno/` + `/ca/guies/quan-comenca-l-hivern/` + `/en/guides/when-does-winter-start-spain/` | 25/12 | es 12 / 8,244 / 8.6; ca 4 / 1,146 / 6.2; en 0 / 968 / 6.4 (~10 clicks/day lost) | The solstice is 21/12 (21:50, OAN): the whole peak is before the unlock. 39C already proposed this exception (before 15/12). | Title with the exact hour and what Google's box lacks ("21 de diciembre a las 21:50: el día más corto, y el tiempo AEMET"), written by the head from the live body. |
+| 2 | **APPLIED 4/12 for ca + es (owner exception, 44D); en keeps §4 on 29/12.** `/ca/guies/calendari-escolar-catalunya/` (+ es) | 29/12 | ca 6 / 1,382 / 6.1 | Holidays start 22/12; "quan tornen" peaks 22/12-7/1. | Bring part 1 §4 forward to ~19/12. |
 | 3 | `/es/guias/calendario-escolar-andalucia/` (+ ca, en) | 23/12 (part 1 plans 25/12) | 2 / 4,093 / 8.8 | Live title is 65 characters (over 60) and the national holiday queries peak 18-23/12. | Bring part 1 §7 forward to 18/12 (re-read Jaén first). |
 | 4 | `/ca/guies/botigues-obertes-festius-catalunya/` | 27/12 | 42 / 2,403 / 6.0 | Christmas Sundays 20 and 27: "diumenges botigues obertes 2026" 0/51 at 8.5, "botigues obertes avui a barcelona 2026" 0/43 at 6.3. The es sibling is portfolio-frozen; ca is not. | Title on the 20 and 27 Dec Sundays and the closed 25-26, from 15/12. |
 | 5 | `/es/calculadoras/letras-del-tesoro/` | 30/12 | 31 / 4,334 / 7.9 | Steady demand at 0.7 % against a 1.0 % curve; first auctions of 2027 in January. | Low urgency: change on 30/12 without exception unless the owner wants it earlier. |
@@ -436,4 +438,4 @@ Ranked by clicks lost last week (27 Nov-3 Dec) against the 7-day curve. Portfoli
 | 17/12 | gift tax C. Valenciana es, Andalucía es; retirement age es; IPREM es | 31/12, 14/1 |
 | 17/12 or later (BOE day) | non-contributory pension es (+ en) | +14, +28 |
 | 18/12 | Vic fair ca + es; Girona market es (ca control) | 1/1, 15/1 |
-| exceptions (owner) | winter start ca/es/en; school calendar Catalonia; Andalusia school; shops Catalonia ca; Letras | — |
+| exceptions (owner) | winter start ca/es/en and school calendar Catalonia ca/es: **applied 4/12** (44D). Still candidates: Andalusia school; shops Catalonia ca; Letras | 18/12, 1/1 (applied ones) |

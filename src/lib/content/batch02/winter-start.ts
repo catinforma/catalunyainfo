@@ -748,20 +748,22 @@ export function buildWinterStartBody(L: Locale): Block[] {
 const META: Record<Locale, { title: string; seoTitle: string; seoDescription: string; excerpt: string }> = {
   ca: {
     title: "Quan comença l'hivern 2026: el 21 de desembre a les 21:50, el dia més curt i el cel d'hivern",
-    seoTitle: "Quan comença l'hivern 2026? El 21 de desembre a les 21:50",
-    seoDescription: `L'hivern comença el dilluns 21 de desembre de 2026 a les 21:50 (IGN). Dia més curt: a Barcelona surt el sol a les ${hm(BCN.rise)} i es pon a les ${hm(BCN.set)}. Gemínides, 13-14 de desembre.`,
+    // Owner-authorised exception to the 28-day rule, 4 Dec 2026 (docs/SEO_EXPERIMENTS.md): Google prints the
+    // date itself, so the title adds what its box lacks (AEMET's winter outlook, the shortest day's daylight).
+    seoTitle: "Quan comença l'hivern 2026: 21/12, 21:50 i previsió AEMET",
+    seoDescription: `Comença el dilluns 21 de desembre a les 21:50 (IGN), el dia més curt: ${daylight(BCN.rise, BCN.set)} de llum a Barcelona. AEMET: ${AEMET_DJF_2026.warm} % de probabilitat d'un hivern més càlid.`,
     excerpt: "L'inici de l'hivern 2026-2027 segons l'Observatori Astronòmic Nacional, el dia més curt amb les hores de sol a Barcelona, Girona, Lleida i Tarragona, les Gemínides i el cel d'hivern.",
   },
   es: {
     title: "Cuándo empieza el invierno 2026: el 21 de diciembre a las 21:50, el día más corto y el cielo de invierno",
-    seoTitle: "¿Cuándo empieza el invierno 2026? El 21 de diciembre, 21:50",
-    seoDescription: `El invierno empieza el lunes 21 de diciembre de 2026 a las 21:50 (IGN). Día más corto: en Barcelona sale el sol a las ${hm(BCN.rise)} y se pone a las ${hm(BCN.set)}. Gemínidas, 13-14 de diciembre.`,
+    seoTitle: "Cuándo empieza el invierno: 21/12, 21:50 y previsión AEMET",
+    seoDescription: `Empieza el lunes 21 de diciembre a las 21:50 (IGN), el día más corto: ${daylight(BCN.rise, BCN.set)} de luz en Barcelona. AEMET: ${AEMET_DJF_2026.warm} % de probabilidad de invierno más cálido.`,
     excerpt: "El inicio del invierno 2026-2027 según el Observatorio Astronómico Nacional, el día más corto con las horas de sol en Barcelona, Girona, Lleida, Tarragona y Madrid, las Gemínidas y el cielo de invierno.",
   },
   en: {
     title: "When does winter start in 2026? 21 December at 21:50, the shortest day and the winter sky",
-    seoTitle: "When does winter start in 2026? 21 December, 21:50 in Spain",
-    seoDescription: `Winter starts on Monday 21 December 2026 at 21:50, Spanish time (IGN). Shortest day: in Barcelona the sun rises at ${hm(BCN.rise)} and sets at ${hm(BCN.set)}. Geminids: 13-14 December.`,
+    seoTitle: "When does winter start? 21 Dec, 21:50, and the AEMET outlook",
+    seoDescription: `Starts on Monday 21 December at 21:50 Spanish time (IGN), the shortest day: ${daylight(BCN.rise, BCN.set)} of daylight in Barcelona. AEMET: ${AEMET_DJF_2026.warm}% chance of a warmer winter.`,
     excerpt: "The start of winter 2026-27 from Spain's National Astronomical Observatory, the shortest day with sunrise and sunset in Barcelona, Girona, Lleida and Tarragona, the Geminids and the winter sky.",
   },
 };
