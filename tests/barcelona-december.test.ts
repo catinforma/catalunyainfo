@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { mock, test } from "node:test";
 
 import { bodySchema, bodyToPlainText, wordCount, type Block } from "../src/lib/content/blocks.ts";
+import { DATE_PAGES, datePath } from "../src/lib/programmatic/holidays/paths.ts";
 import {
   AGENDA_DECEMBER,
   BARCELONA_DECEMBER,
@@ -60,6 +61,8 @@ const ALL_PATHS = [...Object.values(B2_PATHS), ...Object.values(ARTICLE_PATHS), 
 const PUBLISHED = new Set([
   ...ALL_PATHS.flatMap((paths) => LOCALES.map((locale) => `/${locale}/${paths[locale]}/`)),
   ...christmasFairsPaths().map((p) => p.path),
+  // 4 Dec 2026 (45A): the "what's open on 25 and 26 December" answer links the holiday date pages.
+  ...DATE_PAGES.flatMap((iso) => LOCALES.map((locale) => datePath(locale, iso))),
 ]);
 
 /* -------------------------------------------------------------------------- */

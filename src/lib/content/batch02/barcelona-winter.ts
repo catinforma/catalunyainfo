@@ -9,6 +9,7 @@ import { CARNIVAL } from "./carnival";
 import { CLIMATE, climateMonth, monthAnchor } from "./climate";
 import { SUN_SOURCES, SUN_VERIFIED, daylightText, sunMonth } from "./climate-months";
 import { ANNOUNCED_2027 } from "./reis";
+import { christmasAnswerRows } from "./christmas-answers";
 import { OPENING_2027 } from "./shops";
 import { B2_PATHS, b2Related, b2link, b2href, callout, faq, keyFacts, lead, list, table, verifiedLine, type B2Article, type B2Source } from "./shared";
 import { caAl, caDel, caEl, capitalize } from "@/lib/programmatic/holidays/format";
@@ -521,7 +522,9 @@ export function buildBarcelonaWinterBody(L: Locale): Block[] {
   const paragraph = (text: string) => ({ type: "paragraph", text }) as Block;
   return [
     lead(t.lead),
-    keyFacts(t.factsTitle, t.facts),
+    // 4 Dec 2026 (worker 45A): what opens on 1 and 6 January, the metro over Reis (TMB's 2026-27 note) and the
+    // Fira de Reis (barcelona.cat), from christmas-answers.ts, after the weather rows the page's queries ask for.
+    keyFacts(t.factsTitle, [...t.facts, ...christmasAnswerRows(L, ["openReis", "metroReis", "firaReis"])]),
     heading(t.holidaysH, "holidays"),
     ...t.holidays.map(paragraph),
     table(t.dayTitle, t.dayHead, t.dayRows, t.dayNote),

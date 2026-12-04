@@ -1,11 +1,16 @@
 import type { Locale } from "@/lib/i18n/config";
 
+import { joinList } from "@/lib/programmatic/holidays/names";
+
+import { dayDate, dayList } from "./festive";
+import { LAW_CLOSING } from "./shops-christmas";
 import { granRecapteMention } from "./gran-recapte";
 import {
   b2Related,
   callout,
   faq,
   h2,
+  keyFacts,
   lead,
   list,
   paras,
@@ -82,6 +87,27 @@ export const BOQUERIA_CHRISTMAS_REREAD_BY = "2027-01-04";
 export const BOQUERIA_HOLIDAY_OPENINGS_2026_27 = ["2026-12-08", "2026-12-20", "2026-12-27", "2027-01-03"] as const;
 export const BOQUERIA_HOURS = { from: "8:00", to: "20:30" } as const;
 export const BOQUERIA_IMMB_URL = "https://ajuntament.barcelona.cat/mercats/ca/punts-alimentaris/mercat-de-sant-josep-la-boqueria-92086009447";
+/** A row of an "at a glance" box: christmas-answers.ts builds the others. */
+export interface AnswerRow {
+  label: string;
+  value: string;
+}
+
+/** La Boqueria over Christmas: the four Sundays and holidays it opens, and the law-closing holidays it does not. */
+export function boqueriaHolidaysRow(locale: Locale): AnswerRow {
+  const { from, to } = BOQUERIA_HOURS;
+  const open = joinList(BOQUERIA_HOLIDAY_OPENINGS_2026_27.map((d) => dayDate(d, locale, false)), locale);
+  const closed = dayList(LAW_CLOSING.filter((d) => !(BOQUERIA_HOLIDAY_OPENINGS_2026_27 as readonly string[]).includes(d)), locale);
+  return {
+    label: { ca: "Obre els diumenges i festius de Nadal?", es: "¿Abre los domingos y festivos de Navidad?", en: "Is it open on Sundays and holidays at Christmas?" }[locale],
+    value: {
+      ca: `Només el ${open}, de ${from} a ${to} ([Institut Municipal de Mercats](${BOQUERIA_IMMB_URL})). Tanca els festius ${closed} i la resta de diumenges. El 24 i el 31 de desembre són feiners: horari habitual.`,
+      es: `Solo el ${open}, de ${from} a ${to} ([Instituto Municipal de Mercados](${BOQUERIA_IMMB_URL})). Cierra los festivos ${closed} y el resto de domingos. El 24 y el 31 de diciembre son laborables: horario habitual.`,
+      en: `Only on ${open}, ${from} to ${to} ([city markets institute](${BOQUERIA_IMMB_URL})). Closed on ${closed} (public holidays) and on other Sundays. 24 and 31 December are working days: usual hours.`,
+    }[locale],
+  };
+}
+
 const VERIFIED = "2026-10-28";
 // The Zoo page alone was re-checked on 26 Oct 2026 (winter hours); the
 // markets page keeps VERIFIED.
@@ -592,10 +618,31 @@ const MARKETS_COPY: Record<Locale, MKT> = {
   },
 };
 
+/**
+ * 4 Dec 2026 (worker 45A): La Boqueria over Christmas on the first screen, right
+ * under the lead (its title, description and lead are inside the 28-day window):
+ * the four Sundays and holidays it opens (IMMB, read 4 Dec 2026) and the holidays
+ * it does not (christmas-answers.ts boqueriaHolidaysRow); the "Is La Boqueria open
+ * on Sundays?" FAQ gets the same line. Until BOQUERIA_CHRISTMAS_REREAD_BY.
+ */
+const BOQUERIA_XMAS_TITLE: Record<Locale, string> = {
+  ca: "La Boqueria per Nadal (2026-27)",
+  es: "La Boqueria en Navidad (2026-27)",
+  en: "La Boqueria over Christmas 2026-27",
+};
+
+const SUNDAYS_FAQ_THIS_SEASON: Record<Locale, string> = { ca: "Aquest Nadal:", es: "Esta Navidad:", en: "This Christmas:" };
+
 function marketsBody(locale: Locale) {
   const t = MARKETS_COPY[locale];
+  const xmas = boqueriaHolidaysRow(locale);
+  const plain = xmas.value.replace(/\s*\(\[[^\]]+\]\([^)]+\)\)/g, "");
+  const sundays = plain.charAt(0).toLowerCase() + plain.slice(1);
+  // The "Is La Boqueria open on Sundays?" FAQ (the page's query at 8.4) gets this season's line.
+  const faqItems = t.faq.map((item) => (/Sundays|domingos|diumenges/.test(item.question) ? { ...item, answer: `${item.answer} ${SUNDAYS_FAQ_THIS_SEASON[locale]} ${sundays}` } : item));
   return [
     lead(t.lead),
+    keyFacts(BOQUERIA_XMAS_TITLE[locale], [xmas]),
     callout("official", verifiedLine(locale, VERIFIED), t.note),
     ...h2(t.hTitle),
     table(t.hCaption, t.hHeaders, t.hRows, t.hNote),
@@ -606,7 +653,7 @@ function marketsBody(locale: Locale) {
     // 4 Nov 2026: six of these markets have a Gran Recapte donation point on
     // 13-14 Nov; one tip, read from gran-recapte.ts (titles untouched).
     list(...t.tips, granRecapteMention(locale, "markets")),
-    faq(t.faq),
+    faq(faqItems),
     ...b2Related(["museums", "monuments", "hours"], locale),
   ];
 }

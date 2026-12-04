@@ -17,6 +17,7 @@ import {
   type Announcements,
 } from "./festive";
 import { seasonLinks } from "./christmas-season-links";
+import { christmasAnswerRows } from "./christmas-answers";
 import {
   b2Related,
   b2link,
@@ -408,6 +409,24 @@ function moreFaq(locale: Locale, facts: Announcements): { question: string; answ
 
 const NYE_METRO_DAYS = [DAYS.newYearsEve, DAYS.newYear, DAYS.reisEve, DAYS.reis] as const;
 
+/**
+ * 4 Dec 2026 (worker 45A): the 2026-27 rows of the "at a glance" box. Once the
+ * City Council's show has an end time (festive.ts, barcelona.cat 4 Dec 2026),
+ * the 2025 "Times" and "Price" rows give way to the 2026 answer; the metro row
+ * reads TMB's 2026-27 note; "what's open on 1 January" joins the box
+ * (christmas-answers.ts). Until then, the 2025 rows stay.
+ */
+function glance2026(locale: Locale, facts: Announcements, past: { times: { label: string; value: string }; price: { label: string; value: string }; metro: { label: string; value: string } }) {
+  const station = {
+    ca: { label: "Estació més propera (2024 i 2025)", value: "Espanya (L1, L3)" },
+    es: { label: "Estación más cercana (2024 y 2025)", value: "Espanya (L1, L3)" },
+    en: { label: "Nearest station (2024 and 2025)", value: "Espanya (L1, L3)" },
+  }[locale];
+  const show = facts.newYearShow?.endTime ? christmasAnswerRows(locale, ["newYearShow"], facts) : [past.times, past.price];
+  const metro = ANNOUNCED_2026_27.metro ? [...christmasAnswerRows(locale, ["metroNewYear"], facts), station] : [past.metro];
+  return [...show, ...metro, ...christmasAnswerRows(locale, ["openNewYear"], facts)];
+}
+
 const RELATED = ["newYearChanges", "christmasBarcelona", "hours", "shops", "winterSales", "barcelonaWinter", "montjuic", "workCalendar", "christmas", "barcelonaHub"] as const;
 
 export function buildNewYearBody(locale: Locale, facts: Announcements = ANNOUNCED_2026) {
@@ -417,9 +436,11 @@ export function buildNewYearBody(locale: Locale, facts: Announcements = ANNOUNCE
       keyFacts("Cap d'Any, d'un cop d'ull", [
         { label: "Festa del 2026-27", value: showFact("ca", facts) },
         { label: "On (2024 i 2025)", value: "Avinguda de la Reina Maria Cristina, entre la plaça d'Espanya i la Font Màgica" },
-        { label: "Horari (2025)", value: "Espectacle de les fonts màgiques des de les 22:00; espectacle central de 23:50 a 00:10" },
-        { label: "Preu (2025)", value: "Gratuït i sense límit d'aforament" },
-        { label: "Metro", value: "Tota la nit el 31 de desembre (horari de TMB); el 2024 i el 2025 l'estació més propera a l'espectacle era Espanya (L1, L3)" },
+        ...glance2026("ca", facts, {
+          times: { label: "Horari (2025)", value: "Espectacle de les fonts màgiques des de les 22:00; espectacle central de 23:50 a 00:10" },
+          price: { label: "Preu (2025)", value: "Gratuït i sense límit d'aforament" },
+          metro: { label: "Metro", value: "Tota la nit el 31 de desembre (horari de TMB); el 2024 i el 2025 l'estació més propera a l'espectacle era Espanya (L1, L3)" },
+        }),
         { label: "Quan surten els detalls", value: "El 2025, el programa va sortir el 12 de novembre; els accessos i el transport, el 29 de desembre, igual que el 2024" },
       ]),
       callout(
@@ -507,9 +528,11 @@ export function buildNewYearBody(locale: Locale, facts: Announcements = ANNOUNCE
       keyFacts("Nochevieja, de un vistazo", [
         { label: "Fiesta de 2026-27", value: showFact("es", facts) },
         { label: "Dónde (2024 y 2025)", value: "Avenida de la Reina Maria Cristina, entre la plaza de España y la Fuente Mágica" },
-        { label: "Horario (2025)", value: "Espectáculo de las fuentes mágicas desde las 22:00; espectáculo central de 23:50 a 00:10" },
-        { label: "Precio (2025)", value: "Gratis y sin límite de aforo" },
-        { label: "Metro", value: "Toda la noche el 31 de diciembre (horario de TMB); en 2024 y 2025 la estación más cercana al espectáculo era Espanya (L1, L3)" },
+        ...glance2026("es", facts, {
+          times: { label: "Horario (2025)", value: "Espectáculo de las fuentes mágicas desde las 22:00; espectáculo central de 23:50 a 00:10" },
+          price: { label: "Precio (2025)", value: "Gratis y sin límite de aforo" },
+          metro: { label: "Metro", value: "Toda la noche el 31 de diciembre (horario de TMB); en 2024 y 2025 la estación más cercana al espectáculo era Espanya (L1, L3)" },
+        }),
         { label: "Cuándo salen los detalles", value: "En 2025, el programa salió el 12 de noviembre; los accesos y el transporte, el 29 de diciembre, igual que en 2024" },
       ]),
       callout(
@@ -596,9 +619,11 @@ export function buildNewYearBody(locale: Locale, facts: Announcements = ANNOUNCE
     keyFacts("New Year's Eve at a glance", [
       { label: "2026-27 celebration", value: showFact("en", facts) },
       { label: "Where (2024 and 2025)", value: "Avinguda de la Reina Maria Cristina, between Plaça d'Espanya and the Magic Fountain" },
-      { label: "Times (2025)", value: "Magic Fountain show from 22:00; main show 23:50 to 00:10" },
-      { label: "Price (2025)", value: "Free, with no capacity limit" },
-      { label: "Metro", value: "All night on 31 December (TMB timetable); in 2024 and 2025 the nearest station to the show was Espanya (L1, L3)" },
+      ...glance2026("en", facts, {
+        times: { label: "Times (2025)", value: "Magic Fountain show from 22:00; main show 23:50 to 00:10" },
+        price: { label: "Price (2025)", value: "Free, with no capacity limit" },
+        metro: { label: "Metro", value: "All night on 31 December (TMB timetable); in 2024 and 2025 the nearest station to the show was Espanya (L1, L3)" },
+      }),
       { label: "When details come out", value: "In 2025 the programme came out on 12 November, and entry and transport details on 29 December, as in 2024" },
     ]),
     callout(

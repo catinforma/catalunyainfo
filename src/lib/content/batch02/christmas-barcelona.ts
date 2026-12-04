@@ -5,6 +5,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { fairsHubPath } from "@/lib/programmatic/christmas-fairs/paths";
 
 import { CALENDAR_FAIRS, SAGRADA_2026 } from "./christmas";
+import { christmasAnswerRows, christmasAnswerText, tmbChristmasNoteSentence } from "./christmas-answers";
 import { calendarFaq, christmasCalendar, type CalendarFairs } from "./christmas-calendar";
 import { lightsPast } from "./christmas-lights";
 import { LIGHTS_TOWNS } from "./christmas-lights-towns";
@@ -576,12 +577,13 @@ const VERIFIED_DAY: Record<Locale, string> = {
 };
 
 export function metroTable(locale: Locale, days?: readonly string[]) {
+  const withReis = !days || days.includes(DAYS.reis);
   const caption = { ca: "El metro de Barcelona per Nadal i Cap d'Any (2026-27)", es: "El metro de Barcelona en Navidad y Año Nuevo (2026-27)", en: "Barcelona metro over Christmas and New Year (2026-27)" }[locale];
   const headers = { ca: ["Dia", "Tipus de dia", "Metro"], es: ["Día", "Tipo de día", "Metro"], en: ["Day", "Type of day", "Metro"] }[locale];
   const note = {
-    ca: `Segons l'horari general de TMB (comprovat ${caEl(VERIFIED_DAY.ca)}): mitjanit; les 2:00 els divendres i vigílies de festiu; tota la nit els dissabtes i el 31 de desembre; les 23:00 el 24 de desembre. TMB confirma l'horari de Nadal al desembre (el 2025, el dia 23).`,
-    es: `Según el horario general de TMB (comprobado el ${VERIFIED_DAY.es}): medianoche; las 2:00 los viernes y vísperas de festivo; toda la noche los sábados y el 31 de diciembre; las 23:00 el 24 de diciembre. TMB confirma el horario de Navidad en diciembre (en 2025, el día 23).`,
-    en: `From TMB's standing timetable (checked ${VERIFIED_DAY.en}): midnight; 2:00 on Fridays and nights before holidays; all night on Saturdays and 31 December; 23:00 on 24 December. TMB confirms its Christmas hours in December (on the 23rd in 2025).`,
+    ca: `Segons l'horari general de TMB (comprovat ${caEl(VERIFIED_DAY.ca)}): mitjanit; les 2:00 els divendres i vigílies de festiu; tota la nit els dissabtes i el 31 de desembre; les 23:00 el 24 de desembre. ${tmbChristmasNoteSentence("ca", withReis) ?? "TMB confirma l'horari de Nadal al desembre (el 2025, el dia 23)."}`,
+    es: `Según el horario general de TMB (comprobado el ${VERIFIED_DAY.es}): medianoche; las 2:00 los viernes y vísperas de festivo; toda la noche los sábados y el 31 de diciembre; las 23:00 el 24 de diciembre. ${tmbChristmasNoteSentence("es", withReis) ?? "TMB confirma el horario de Navidad en diciembre (en 2025, el día 23)."}`,
+    en: `From TMB's standing timetable (checked ${VERIFIED_DAY.en}): midnight; 2:00 on Fridays and nights before holidays; all night on Saturdays and 31 December; 23:00 on 24 December. ${tmbChristmasNoteSentence("en", withReis) ?? "TMB confirms its Christmas hours in December (on the 23rd in 2025)."}`,
   }[locale];
   return table(caption, headers, metroRows(locale, days), note);
 }
@@ -630,7 +632,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
         { label: "Encesa de llums", value: switchOnFact("ca", facts) },
         { label: "Festius", value: holidaysFact },
         { label: "Botigues", value: "Tancades el 25 i 26 de desembre i l'1 i el 6 de gener, excepte les exemptes (forns, botigues de conveniència, botigues petites...). A Barcelona poden obrir els diumenges 6, 13, 20 i 27 de desembre i el dimarts 8." },
-        { label: "Metro", value: "Fins a les 23:00 el 24 de desembre; tota la nit el 31 de desembre, segons l'horari de TMB." },
+        ...christmasAnswerRows("ca", ["metroChristmas", "openChristmas", "newYearShow", "parade", "placaNadal", "fairs"], facts),
         { label: "Pessebre de l'Ajuntament", value: pessebreFact },
       ]),
       callout(
@@ -734,7 +736,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
         },
         {
           question: "Funciona el metro el dia de Nadal?",
-          answer: "Sí. Segons l'horari general de TMB, el divendres 25 de desembre de 2026 obre a les 5:00 i tanca a les 2:00, perquè l'endemà és festiu; el 24 de desembre tanca a les 23:00. TMB confirma l'horari de Nadal al desembre.",
+          answer: christmasAnswerText("ca", "metroChristmas", facts),
         },
         ...calendarFaq("ca", "barcelona"),
       ]),
@@ -750,7 +752,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
         { label: "Encendido de luces", value: switchOnFact("es", facts) },
         { label: "Festivos", value: holidaysFact },
         { label: "Tiendas", value: "Cerradas el 25 y 26 de diciembre y el 1 y 6 de enero, salvo las exentas (panaderías, tiendas de conveniencia, tiendas pequeñas...). En Barcelona pueden abrir los domingos 6, 13, 20 y 27 de diciembre y el martes 8." },
-        { label: "Metro", value: "Hasta las 23:00 el 24 de diciembre; toda la noche el 31 de diciembre, según el horario de TMB." },
+        ...christmasAnswerRows("es", ["metroChristmas", "openChristmas", "newYearShow", "parade", "placaNadal", "fairs"], facts),
         { label: "Belén del Ayuntamiento", value: pessebreFact },
       ]),
       callout(
@@ -854,7 +856,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
         },
         {
           question: "¿Funciona el metro el día de Navidad?",
-          answer: "Sí. Según el horario general de TMB, el viernes 25 de diciembre de 2026 abre a las 5:00 y cierra a las 2:00, porque el día siguiente es festivo; el 24 de diciembre cierra a las 23:00. TMB confirma el horario de Navidad en diciembre.",
+          answer: christmasAnswerText("es", "metroChristmas", facts),
         },
         ...calendarFaq("es", "barcelona"),
       ]),
@@ -869,7 +871,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
       { label: "Lights switch-on", value: switchOnFact("en", facts) },
       { label: "Public holidays", value: holidaysFact },
       { label: "Shops", value: "Closed on 25 and 26 December and 1 and 6 January, except exempt ones (bakeries, convenience stores, small shops...). In Barcelona they may open on Sundays 6, 13, 20 and 27 December and on Tuesday 8 December." },
-      { label: "Metro", value: "Until 23:00 on 24 December; all night on 31 December, according to TMB's timetable." },
+      ...christmasAnswerRows("en", ["metroChristmas", "openChristmas", "newYearShow", "parade", "placaNadal", "fairs"], facts),
       { label: "City Hall nativity scene", value: pessebreFact },
     ]),
     callout(
@@ -972,7 +974,7 @@ export function buildChristmasBarcelonaBody(locale: Locale, facts: Announcements
       },
       {
         question: "Does the metro run on Christmas Day in Barcelona?",
-        answer: "Yes. By TMB's standing timetable it opens at 5:00 on Friday 25 December 2026 and closes at 2:00, because the next day is a holiday; on 24 December it closes at 23:00. TMB confirms its Christmas hours in December.",
+        answer: christmasAnswerText("en", "metroChristmas", facts),
       },
       ...calendarFaq("en", "barcelona"),
     ]),

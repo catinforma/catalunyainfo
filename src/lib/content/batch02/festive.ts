@@ -97,6 +97,10 @@ export interface Announcement {
   until?: string;
   /** Start time as the source gives it, "18:30". */
   time?: string;
+  /** End time, when the source gives it (New Year's Eve show 2026: "de 23.50 h a 00.10 h"). */
+  endTime?: string;
+  /** True when the source says the event is free ("Activitat gratuïta"). */
+  free?: boolean;
   /**
    * Lights switch-on only: the moment the lights come on, when the
    * announcement gives it apart from the start of the ceremony (2026: the act
@@ -216,6 +220,8 @@ export const ANNOUNCED_2026: Announcements = {
   newYearShow: {
     date: "2026-12-31",
     time: "23:50",
+    endTime: "00:10",
+    free: true,
     place: {
       ca: "avinguda de la Reina Maria Cristina",
       es: "avenida de la Reina Maria Cristina",
@@ -243,6 +249,37 @@ export const ANNOUNCED_2026: Announcements = {
   },
 };
 
+/**
+ * 4 Dec 2026 (worker 45A): two more items of the City Council's 2026-27
+ * Christmas programme, for the tourist answers (christmas-answers.ts). Read
+ * that day with curl (18:25 CET):
+ *  - La Plaça de Nadal, www.barcelona.cat/nadal/ca/nadal-la-placa-de-catalunya:
+ *    "Del 19 al 30 de desembre D'11 a 14 h i de 17 a 20.45 h"; day list
+ *    "Dissabte 19 de desembre ... Dimecres 30 de desembre" (2026 weekdays);
+ *    og:description "La plaça de Catalunya és l'escenari del Festival de Nadal".
+ *  - Fira de Reis, www.barcelona.cat/nadal/ca/els-reis-dorient: "la tradicional
+ *    Fira de Reis omplirà la Gran Via per facilitar la feina a Ses Majestats.
+ *    On : Gran Via (entre Rocafort i Muntaner) Quan : del 16 de desembre al 6
+ *    de gener" (the 2026-27 site: the same page links the 2027 parade).
+ * Price of the Plaça de Nadal not stated on the page: not printed.
+ */
+export const PROGRAMME_2026_27 = {
+  read: "2026-12-04",
+  placaNadal: {
+    from: "2026-12-19",
+    to: "2026-12-30",
+    hours: { ca: "d'11:00 a 14:00 i de 17:00 a 20:45", es: "de 11:00 a 14:00 y de 17:00 a 20:45", en: "11:00 to 14:00 and 17:00 to 20:45" },
+    place: { ca: "plaça de Catalunya", es: "plaza de Catalunya", en: "Plaça de Catalunya" },
+    url: "https://www.barcelona.cat/nadal/ca/nadal-la-placa-de-catalunya",
+  },
+  firaReis: {
+    from: "2026-12-16",
+    to: "2027-01-06",
+    place: { ca: "Gran Via, entre Rocafort i Muntaner", es: "Gran Via, entre Rocafort y Muntaner", en: "Gran Via, between Rocafort and Muntaner" },
+    url: "https://www.barcelona.cat/nadal/ca/els-reis-dorient",
+  },
+} as const;
+
 /** The window a 2026-27 announcement must fall in. */
 export const SEASON = { from: "2026-11-01", to: "2027-01-31" } as const;
 
@@ -264,6 +301,7 @@ export function announcementProblems(item: Announcement): string[] {
     else if (item.until < item.date) problems.push(`until ${item.until} is before ${item.date}`);
   }
   if (item.time !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(item.time)) problems.push(`time ${item.time} is not HH:MM`);
+  if (item.endTime !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(item.endTime)) problems.push(`endTime ${item.endTime} is not HH:MM`);
   if (item.lightsOn !== undefined) {
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(item.lightsOn)) problems.push(`lightsOn ${item.lightsOn} is not HH:MM`);
     else if (item.time !== undefined && item.lightsOn < item.time) problems.push(`lightsOn ${item.lightsOn} is before the start, ${item.time}`);

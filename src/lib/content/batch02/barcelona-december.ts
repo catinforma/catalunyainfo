@@ -10,6 +10,7 @@ import { municipalityBySlug } from "@/lib/programmatic/holidays/data";
 import { christmasTransportMention } from "./christmas-transport";
 import { CHRISTMAS, FAMILY, SAGRADA_2026, SANTA_LLUCIA_2025, hoursText } from "./christmas";
 import { metroTable, when } from "./christmas-barcelona";
+import { christmasAnswerRows, christmasAnswerText } from "./christmas-answers";
 import { LIGHTS_TOWNS } from "./christmas-lights-towns";
 import { ANNOUNCED_TRADITIONS, pastoretsSentence, range, santaLluciaSource, type TraditionAnnouncements } from "./christmas-traditions";
 import { CLIMATE, climateMonth, WINTER_START } from "./climate";
@@ -943,7 +944,7 @@ export function buildBarcelonaDecemberBody(
         { label: "Festius", value: cap(holidaysPhrase("ca", false)) },
         { label: "Botigues", value: `Poden obrir ${shopDays}; el 25 i el 26, només les exemptes` },
         { label: "Temps", value: weatherFact("ca") },
-        { label: "Metro", value: "Fins a les 23:00 el 24; tota la nit el 31 (horari de TMB)" },
+        ...christmasAnswerRows("ca", ["metroChristmas", "openChristmas", "newYearShow", "placaNadal", "firaReis"], facts),
         { label: "La Marató", value: cap(marato) },
         { label: "La Grossa de Cap d'Any", value: `${cap(grossa)}${drawTime ? `, a les ${drawTime.time}` : " (hora encara no anunciada)"}` },
         { label: "Encesa de llums", value: lightsFact("ca", facts) },
@@ -1013,7 +1014,7 @@ export function buildBarcelonaDecemberBody(
         { question: "Què obre a Barcelona el dia de Nadal?", answer: "El 25 de desembre és festiu: la majoria de botigues tanquen per llei, però el metro funciona i alguns monuments obren amb horari reduït, com la Sagrada Família, de 9:00 a 14:00. El MNAC, la Pedrera i el Museu Picasso tanquen." },
         { question: "Quan s'encenen els llums de Nadal de Barcelona el 2026?", answer: facts.lightsSwitchOn ? `L'Ajuntament ha anunciat l'encesa per ${caAl(dayDate(facts.lightsSwitchOn.date, "ca"))}${at(facts.lightsSwitchOn.time, "ca")}.` : `Encara no s'ha anunciat (${AS_OF.ca}). Els tres últims anys es van encendre al passeig de Gràcia a les 18:00: ${switchOnHistory("ca")}.` },
         { question: "Quan és la Fira de Santa Llúcia 2026?", answer: traditions.santaLlucia ? `Es fa ${range(traditions.santaLlucia.from, traditions.santaLlucia.to, "ca")}, davant de la Catedral.` : `Les dates del 2026 encara no s'han anunciat (${AS_OF.ca}). El 2025 es va fer ${range(SANTA_LLUCIA_2025.from, SANTA_LLUCIA_2025.to, "ca")}, davant de la Catedral.` },
-        { question: "Funciona el metro de Barcelona la nit de Nadal i la de Cap d'Any?", answer: "Sí. Segons l'horari general de TMB, el 24 de desembre tanca a les 23:00 i el 31 no tanca en tota la nit. TMB confirma l'horari de Nadal al desembre." },
+        { question: "Funciona el metro de Barcelona la nit de Nadal i la de Cap d'Any?", answer: christmasAnswerText("ca", "metroChristmas", facts) },
       ]),
       ...paras(verifiedLine("ca", BARCELONA_DECEMBER_AS_OF)),
       ...b2Related([...RELATED], "ca"),
@@ -1029,7 +1030,7 @@ export function buildBarcelonaDecemberBody(
         { label: "Festivos", value: cap(holidaysPhrase("es", false)) },
         { label: "Tiendas", value: `Pueden abrir ${shopDays}; el 25 y el 26, solo las exentas` },
         { label: "Tiempo", value: weatherFact("es") },
-        { label: "Metro", value: "Hasta las 23:00 el 24; toda la noche el 31 (horario de TMB)" },
+        ...christmasAnswerRows("es", ["metroChristmas", "openChristmas", "newYearShow", "placaNadal", "firaReis"], facts),
         { label: "La Marató", value: cap(marato) },
         { label: "La Grossa de Cap d'Any", value: `${cap(grossa)}${drawTime ? `, a las ${drawTime.time}` : " (hora aún no anunciada)"}` },
         { label: "Encendido de luces", value: lightsFact("es", facts) },
@@ -1099,7 +1100,7 @@ export function buildBarcelonaDecemberBody(
         { question: "¿Qué abre en Barcelona el día de Navidad?", answer: "El 25 de diciembre es festivo: la mayoría de tiendas cierran por ley, pero el metro funciona y algunos monumentos abren con horario reducido, como la Sagrada Familia, de 9:00 a 14:00. El MNAC, La Pedrera y el Museu Picasso cierran." },
         { question: "¿Cuándo encienden las luces de Navidad en Barcelona en 2026?", answer: facts.lightsSwitchOn ? `El Ayuntamiento ha anunciado el encendido para el ${dayDate(facts.lightsSwitchOn.date, "es")}${at(facts.lightsSwitchOn.time, "es")}.` : `Aún no se ha anunciado (${AS_OF.es}). Los tres últimos años se encendieron en el paseo de Gràcia a las 18:00: ${switchOnHistory("es")}.` },
         { question: "¿Cuándo es la Fira de Santa Llúcia 2026?", answer: traditions.santaLlucia ? `Se celebra ${range(traditions.santaLlucia.from, traditions.santaLlucia.to, "es")}, frente a la Catedral.` : `Las fechas de 2026 aún no se han anunciado (${AS_OF.es}). En 2025 se celebró ${range(SANTA_LLUCIA_2025.from, SANTA_LLUCIA_2025.to, "es")}, frente a la Catedral.` },
-        { question: "¿Funciona el metro de Barcelona en Nochebuena y Nochevieja?", answer: "Sí. Según el horario general de TMB, el 24 de diciembre cierra a las 23:00 y el 31 no cierra en toda la noche. TMB confirma el horario de Navidad en diciembre." },
+        { question: "¿Funciona el metro de Barcelona en Nochebuena y Nochevieja?", answer: christmasAnswerText("es", "metroChristmas", facts) },
       ]),
       ...paras(verifiedLine("es", BARCELONA_DECEMBER_AS_OF)),
       ...b2Related([...RELATED], "es"),
@@ -1114,7 +1115,7 @@ export function buildBarcelonaDecemberBody(
       { label: "Public holidays", value: holidaysPhrase("en", false) },
       { label: "Shops", value: `May open on ${shopDays}; on the 25th and 26th, exempt shops only` },
       { label: "Weather", value: weatherFact("en") },
-      { label: "Metro", value: "Until 23:00 on the 24th; all night on the 31st (TMB timetable)" },
+      ...christmasAnswerRows("en", ["metroChristmas", "openChristmas", "newYearShow", "placaNadal", "firaReis"], facts),
       { label: "La Marató", value: marato },
       { label: "La Grossa de Cap d'Any", value: `${grossa}${drawTime ? `, at ${drawTime.time}` : " (time not announced yet)"}` },
       { label: "Lights switch-on", value: lightsFact("en", facts) },
@@ -1184,7 +1185,7 @@ export function buildBarcelonaDecemberBody(
       { question: "Is Barcelona open on Christmas Day?", answer: "Partly. 25 December is a public holiday: most shops are closed by law, but the metro runs and some sights open for shorter hours, such as the Sagrada Família, 9:00 to 14:00. MNAC, La Pedrera and the Museu Picasso are closed." },
       { question: "When are the Barcelona Christmas lights switched on in 2026?", answer: facts.lightsSwitchOn ? `The City Council has announced the switch-on for ${dayDate(facts.lightsSwitchOn.date, "en")}${at(facts.lightsSwitchOn.time, "en")}.` : `It has not been announced yet (${AS_OF.en}). For the last three years the lights were switched on on Passeig de Gràcia at 18:00: on ${switchOnHistory("en")}.` },
       { question: "When is the Santa Llúcia Christmas market in 2026?", answer: traditions.santaLlucia ? `It runs from ${range(traditions.santaLlucia.from, traditions.santaLlucia.to, "en")}, in front of the Cathedral.` : `The 2026 dates have not been announced yet (${AS_OF.en}). In 2025 it ran from ${range(SANTA_LLUCIA_2025.from, SANTA_LLUCIA_2025.to, "en")}, in front of the Cathedral.` },
-      { question: "Does the Barcelona metro run on Christmas Eve and New Year's Eve?", answer: "Yes. By TMB's standing timetable it closes at 23:00 on 24 December and runs all night on the 31st. TMB confirms its Christmas hours in December." },
+      { question: "Does the Barcelona metro run on Christmas Eve and New Year's Eve?", answer: christmasAnswerText("en", "metroChristmas", facts) },
     ]),
     ...paras(verifiedLine("en", BARCELONA_DECEMBER_AS_OF)),
     ...b2Related([...RELATED], "en"),
