@@ -16,7 +16,7 @@ const links = (locale: Locale) => [...json(locale).matchAll(/\]\(([^)\s]+)\)/g)]
 const tables = (locale: Locale) => (TSI_GUIDE.editions[locale].blocks as unknown as { type: string; rows?: string[][]; caption?: string }[]).filter((b) => b.type === "table");
 
 /** Hosts of the sources read on 13 Nov 2026: CatSalut, its online form, Spain's Social Security and the BOE (RD 180/2026). */
-const OFFICIAL = /^(catsalut\.gencat\.cat|salut\.gencat\.cat|www\.seg-social\.es|www\.boe\.es)$/;
+const OFFICIAL = /^(catsalut\.gencat\.cat|salut\.gencat\.cat|www\.seg-social\.es|www\.boe\.es|www\.sanidad\.gob\.es)$/;
 
 test("tsi: three editions on year-free registry paths, one entry", () => {
   assert.equal(TSI_GUIDE.key, "tsi");

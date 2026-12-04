@@ -317,32 +317,37 @@ const GLANCE_COPY: Record<
     note: (s1: string, s2: string) => string;
     /** Where the "from 1 April 2027" Catalan part comes from: the law, read 25 Nov 2026 (rates.ts). */
     law: string;
+    /** What the "rest of Catalonia" column means (4 Dec 2026, worker 45C: "cuánto es la tasa turística en Cataluña"). */
+    rest: string;
   }
 > = {
   ca: {
     law: `**D'on surt la part de la Generalitat el 2027.** La Llei 2/2026 (DOGC 9621) fixa la tarifa de Barcelona ciutat «a partir de l'1 d'abril de 2026», sense data de fi ni cap segon tram (en té la resta de Catalunya): per això no canvia. El que puja és el recàrrec de l'Ajuntament, segons l'Ordenança fiscal 2.2 (consultades el 25 de novembre de 2026).`,
-    caption: "Taxa turística a Barcelona per persona i nit (tarifa de la Generalitat més recàrrec de l'Ajuntament)",
-    headers: (until, from) => ["Allotjament", `Fins ${caAl(until)}`, `Des de l'${from}`],
+    caption: "Taxa turística per persona i nit: Barcelona (tarifa de la Generalitat més recàrrec de l'Ajuntament) i la resta de Catalunya",
+    headers: (until, from) => ["Allotjament", `Barcelona, fins ${caAl(until)}`, `Barcelona, des de l'${from}`, `Resta de Catalunya*, fins ${caAl(until)}`],
+    rest: "*Resta de Catalunya: la tarifa de la Generalitat en un municipi sense recàrrec propi. Als set municipis amb recàrrec propi s'hi suma el recàrrec municipal (taula més avall).",
     note: (s1, s2) =>
       `Cap canvi no està datat l'1 de gener de 2027: l'Agència Tributària de Catalunya data el pròxim canvi l'1 d'abril de 2027, quan el recàrrec de Barcelona puja a ${s1} (i a ${s2} el 2028). Fins a ${MAX_STAY_UNITS} nits per persona; els hostes de ${EXEMPT_AGE_AT_OR_BELOW} anys o menys no paguen (consultat l'1 de desembre de 2026).`,
   },
   es: {
     law: `**De dónde sale la parte de la Generalitat en 2027.** La Ley 2/2026 (DOGC 9621) fija la tarifa de Barcelona ciudad «a partir del 1 de abril de 2026», sin fecha de fin ni segundo tramo (lo tiene el resto de Cataluña): por eso no cambia. Lo que sube es el recargo del Ayuntamiento, según la Ordenanza fiscal 2.2 (consultadas el 25 de noviembre de 2026).`,
-    caption: "Tasa turística en Barcelona por persona y noche (tarifa de la Generalitat más recargo del Ayuntamiento)",
-    headers: (until, from) => ["Alojamiento", `Hasta el ${until}`, `Desde el ${from}`],
+    caption: "Tasa turística por persona y noche: Barcelona (tarifa de la Generalitat más recargo del Ayuntamiento) y resto de Cataluña",
+    headers: (until, from) => ["Alojamiento", `Barcelona, hasta el ${until}`, `Barcelona, desde el ${from}`, `Resto de Cataluña*, hasta el ${until}`],
+    rest: "*Resto de Cataluña: la tarifa de la Generalitat en un municipio sin recargo propio. En los siete municipios con recargo propio se suma el recargo municipal (tabla más abajo).",
     note: (s1, s2) =>
       `Ningún cambio está fechado el 1 de enero de 2027: la Agència Tributària de Catalunya fecha el próximo cambio el 1 de abril de 2027, cuando el recargo de Barcelona sube a ${s1} (y a ${s2} en 2028). Hasta ${MAX_STAY_UNITS} noches por persona; los huéspedes de ${EXEMPT_AGE_AT_OR_BELOW} años o menos no pagan (consultado el 1 de diciembre de 2026).`,
   },
   en: {
     law: `**Where the Catalan part comes from in 2027.** Law 2/2026 (DOGC 9621) sets Barcelona's rate "a partir de l'1 d'abril de 2026" (from 1 April 2026), with no end date and no second step (the rest of Catalonia has one), so it does not change. What rises is the City Council's surcharge, under Fiscal Ordinance 2.2 (both read on 25 November 2026).`,
-    caption: "Barcelona tourist tax per person per night (Catalan rate plus the city council's surcharge)",
-    headers: (until, from) => ["Where you stay", `Until ${until}`, `From ${from}`],
+    caption: "Tourist tax per person per night: Barcelona (Catalan rate plus the city council's surcharge) and the rest of Catalonia",
+    headers: (until, from) => ["Where you stay", `Barcelona, until ${until}`, `Barcelona, from ${from}`, `Rest of Catalonia*, until ${until}`],
+    rest: "*Rest of Catalonia: the Catalan rate in a town with no surcharge of its own. The seven towns with a surcharge of their own add it on top (table further down).",
     note: (s1, s2) =>
       `No change is dated 1 January 2027: the Catalan Tax Agency dates the next change 1 April 2027, when Barcelona's surcharge rises to ${s1} (${s2} in 2028). Up to ${MAX_STAY_UNITS} nights per person; guests aged ${EXEMPT_AGE_AT_OR_BELOW} or younger pay nothing (read 1 December 2026).`,
   },
 };
 
-/** Compact answer table: total per person per night now and from 1 April 2027. */
+/** Compact answer table: Barcelona total per person per night now and from 1 April 2027, and the rest of Catalonia now (45C, 4 Dec 2026). */
 function glanceBlocks(locale: Locale): Block[] {
   const t = GLANCE_COPY[locale];
   const untilIso = BCN_NOW.until ?? BCN_2027.from;
@@ -350,6 +355,8 @@ function glanceBlocks(locale: Locale): Block[] {
     ACCOMMODATION_LABEL[type][locale],
     money(totalIn(BCN_NOW, type), locale),
     money(totalIn(BCN_2027, type), locale),
+    // Regional rate only (surcharge null = a town without one); same validity as BCN_NOW.
+    money(REST_NOW.regional[type], locale),
   ]);
   const s2028 = RATE_PERIODS.find((p) => p.scope === "barcelona" && p.from === "2028-04-01")?.surcharge ?? 0;
   return [
@@ -362,6 +369,7 @@ function glanceBlocks(locale: Locale): Block[] {
       stickyColumn: 0,
     },
     { type: "paragraph", text: t.law },
+    { type: "paragraph", text: t.rest },
   ];
 }
 

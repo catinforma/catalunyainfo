@@ -181,7 +181,8 @@ test("padró: the publish route registers `padro` and `padro-links`", () => {
 test("padró: Barcelona channels and timings (27 Nov pass): online ~7 days, OAC on the spot with cita, 010 by post", () => {
   const onSpot = { ca: /En el mateix moment/, es: /En el mismo momento/, en: /On the spot/ } as const;
   for (const locale of LOCALES) {
-    const channels = tables(locale)[0]!;
+    // 45C (4 Dec 2026) moved the ID and proof-of-address tables above it: find it by its OAC link.
+    const channels = tables(locale).find((t) => JSON.stringify(t).includes("20230001668"))!;
     assert.equal(channels.rows?.length, 3, `${locale}: online, OAC, 010`);
     const all = JSON.stringify(channels);
     assert.match(all, /idCAT Mòbil/, `${locale}: idCAT Mòbil`);

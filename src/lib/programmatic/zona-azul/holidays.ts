@@ -1,4 +1,5 @@
 import { BOE_2026_ROWS, REGION_WIDE_LOCAL } from "@/lib/programmatic/holidays/boe-2026";
+import { capitalize, longDate } from "@/lib/programmatic/holidays/format";
 import { NEXT, YEAR, municipalityBySlug, nextYearFor, regionalDays } from "@/lib/programmatic/holidays/data";
 import { municipalityPath } from "@/lib/programmatic/holidays/paths";
 import { cityBySlug as spainCity, cityCalendar, local2027 } from "@/lib/programmatic/spain-2027/cities";
@@ -7,7 +8,7 @@ import { editionCityPath } from "@/lib/programmatic/spain-2027/editions";
 import { cityPath as spainCityPath } from "@/lib/programmatic/spain-2027/paths";
 
 import type { HolidayEntry } from "./logic";
-import type { City, L, ZaLocale } from "./types";
+import type { City, L, PaidRule, ZaLocale } from "./types";
 
 /**
  * The public holidays of a city, for the "is it paid today?" answer: the days
@@ -132,4 +133,57 @@ export function holidayCalendarPath(city: City, locale: ZaLocale): string | null
   const row = spainCity(city.holidays.region, city.holidays.slug);
   if (!row) return null;
   return locale === "es" ? spainCityPath(row) : editionCityPath(locale, row);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Free holidays table (4 Dec 2026, worker 45C)                               */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * GSC 14 d on /es/zona-azul/valencia/: "zona azul sabados valencia", "hoy se paga
+ * zona azul en valencia", "zona azul valencia domingo", "hasta que hora es la
+ * zona azul" (positions 6-12, 0 clicks). The "today" box is worked out in the
+ * browser, so the static HTML had no dated answer at all. This table lists the
+ * coming public holidays (no paid hours) from the same calendar the box uses,
+ * with its own date range in the caption: it never says "today", so a cached
+ * page states nothing false, only fewer rows ahead.
+ *
+ * Printed only when the visitor zone's rule has no paid hours on a public
+ * holiday in the base timetable and in every season (true of the four cities
+ * on 4 Dec 2026; a city that charges on holidays gets no table).
+ */
+export interface FreeHolidayRow {
+  date: string;
+  day: string;
+  name: string;
+}
+
+export interface FreeHolidayTable {
+  rows: FreeHolidayRow[];
+  /** Years among the rows whose local holidays are not in the data yet. */
+  missingLocalYears: number[];
+}
+
+export function holidaysAreFree(rule: PaidRule): boolean {
+  return rule.base.holiday.length === 0 && rule.seasons.every((s) => s.schedule.holiday.length === 0);
+}
+
+/** The next `max` public holidays from `fromIso` (inclusive), within the calendar the data covers. */
+export function freeHolidayTable(city: City, rule: PaidRule, locale: ZaLocale, fromIso: string, max = 8): FreeHolidayTable | null {
+  if (!holidaysAreFree(rule)) return null;
+  const cal = cityHolidays(city);
+  const days = cal.days.filter((d) => d.date >= fromIso && d.date <= cal.through).slice(0, max);
+  if (days.length === 0) return null;
+  const rows = days.map((d) => ({
+    date: d.date,
+    day: capitalize(longDate(d.date, locale)),
+    name: capitalize(d.name[locale]),
+  }));
+  // A year without its local days in the data is flagged when local days may still
+  // be ahead in it: any later year, or the render year before December (the four
+  // cities' local days of 2026 were all behind by December 2026).
+  const fromYear = Number(fromIso.slice(0, 4));
+  const years = [...new Set(days.map((d) => Number(d.date.slice(0, 4))))];
+  const pending = (y: number) => y > fromYear || fromIso < `${y}-12-01`;
+  return { rows, missingLocalYears: years.filter((y) => !cal.localYears.includes(y) && pending(y)) };
 }

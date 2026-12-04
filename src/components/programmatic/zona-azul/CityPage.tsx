@@ -9,7 +9,9 @@ import { getMessages } from "@/lib/i18n";
 import { cityView, hubRow, primaryRule, ruleSentence, type Sourced } from "@/lib/programmatic/zona-azul/copy";
 import { CITIES } from "@/lib/programmatic/zona-azul/data";
 import { caDe, listText } from "@/lib/programmatic/zona-azul/format";
-import { cityHolidays, holidayCalendarPath, holidayEntries } from "@/lib/programmatic/zona-azul/holidays";
+import { caAl, caDel, dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { todayInMadrid } from "@/lib/programmatic/holidays/status";
+import { cityHolidays, freeHolidayTable, holidayCalendarPath, holidayEntries } from "@/lib/programmatic/zona-azul/holidays";
 import { BARCELONA_GUIDE, zaCityPath, zaHubPath } from "@/lib/programmatic/zona-azul/paths";
 import { zbeCityBySlug } from "@/lib/programmatic/zbe/cities";
 import { zbeCityPath, zbeHubPath } from "@/lib/programmatic/zbe/paths";
@@ -118,6 +120,29 @@ const HOLIDAY_LINK: Record<ZaLocale, (name: string) => { before: string; label: 
   en: (name) => ({ before: "The public holidays that count are those of the city's official calendar: ", label: `public holidays in ${name}` }),
 };
 
+/**
+ * The coming public holidays, when no paid hours (45C, 4 Dec 2026). The rows
+ * start on the day the page was rendered and the caption gives their dates,
+ * so the static page never claims "today".
+ */
+const FREE_DAYS: Record<ZaLocale, { caption: (city: string, first: string, last: string) => string; head: [string, string]; missing: (years: string) => string }> = {
+  es: {
+    caption: (city, first, last) => `Festivos en ${city} del ${first} al ${last}: la zona azul no se paga en todo el día`,
+    head: ["Día", "Festivo"],
+    missing: (years) => `Faltan los festivos locales de ${years}, que todavía no se han publicado: se añadirán cuando salgan.`,
+  },
+  ca: {
+    caption: (city, first, last) => `Festius a ${city} ${caDel(first)} ${caAl(last)}: la zona blava no es paga en tot el dia`,
+    head: ["Dia", "Festiu"],
+    missing: (years) => `Hi falten les festes locals del ${years}, que encara no s'han publicat: s'hi afegiran quan surtin.`,
+  },
+  en: {
+    caption: (city, first, last) => `Public holidays in ${city} from ${first} to ${last}: the blue zone is free all day`,
+    head: ["Day", "Holiday"],
+    missing: (years) => `The local holidays of ${years} are missing: they are not published yet and will be added when they are.`,
+  },
+};
+
 const MORE: Record<ZaLocale, { hub: string; hubNote: string; barcelona: string; barcelonaNote: string }> = {
   es: { hub: "Zona azul por ciudad", hubNote: "Tabla de horarios y precios", barcelona: "Barcelona", barcelonaNote: "Guía de la zona azul y la zona verde" },
   ca: { hub: "Zona blava per ciutat", hubNote: "Taula d'horaris i preus", barcelona: "Barcelona", barcelonaNote: "Guia de la zona blava i la zona verda" },
@@ -132,6 +157,8 @@ export function CityPage({ city, locale }: { city: City; locale: ZaLocale }) {
   const calendar = cityHolidays(city);
   const calendarPath = holidayCalendarPath(city, locale);
   const holidayLink = HOLIDAY_LINK[locale](city.name[locale]);
+  const freeDays = freeHolidayTable(city, primaryRule(city), locale, todayInMadrid(new Date()));
+  const freeCopy = FREE_DAYS[locale];
   const more = MORE[locale];
   const facts = (items: Sourced[]) => (
     <ul>
@@ -185,6 +212,22 @@ export function CityPage({ city, locale }: { city: City; locale: ZaLocale }) {
               {holidayLink.before}
               <Link href={calendarPath}>{holidayLink.label}</Link>.
             </p>
+          ) : null}
+          {freeDays ? (
+            <>
+              <Table
+                caption={freeCopy.caption(city.name[locale], dayMonthYear(freeDays.rows[0]!.date, locale), dayMonthYear(freeDays.rows[freeDays.rows.length - 1]!.date, locale))}
+                head={freeCopy.head}
+              >
+                {freeDays.rows.map((row) => (
+                  <tr key={row.date}>
+                    <th scope="row">{row.day}</th>
+                    <td>{row.name}</td>
+                  </tr>
+                ))}
+              </Table>
+              {freeDays.missingLocalYears.length > 0 ? <p className="text-sm">{freeCopy.missing(freeDays.missingLocalYears.join(", "))}</p> : null}
+            </>
           ) : null}
 
           <h2 id="horario">{v.headings.hours}</h2>
