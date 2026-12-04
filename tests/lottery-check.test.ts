@@ -522,7 +522,8 @@ test("linked both ways: gordo hub, prize tax calculator, lottery guide and the c
   assert.match(taxPage, /checkPath\(locale\)/);
   // 2 Dec 2026: a line under the Christmas prize table too, before the next section (4 Dec: the amounts moved above the table, so "how it is worked out" follows it now).
   const table = taxPage.indexOf('id="tabla"');
-  const line = taxPage.indexOf("comprobador de la Lotería de Navidad", table);
+  // 4 Dec 2026 (42D): the line follows the Madrid day and is built from parts, so look for the checker link itself.
+  const line = taxPage.indexOf("checkPath(locale)", table);
   assert.ok(table > 0 && line > table && line < taxPage.indexOf('id="como-se-calcula"'), "the calculator's prize table is followed by the checker line");
 });
 
