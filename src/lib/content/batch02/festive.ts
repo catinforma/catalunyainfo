@@ -185,8 +185,44 @@ export const ANNOUNCED_2026: Announcements = {
     url: "https://ajuntament.barcelona.cat/premsa/2026/11/09/barcelona-llums-de-nadal-arrenca-amb-lencesa-de-lenllumenat-nadalenc-el-26-de-novembre/",
   },
   pessebre: null,
-  santJaume: null,
-  newYearShow: null,
+  /**
+   * The City Council's Christmas site, activity page "Nadal a Sant Jaume", read
+   * 4 Dec 2026 with curl (www.barcelona.cat/nadal/ca/activitats/llistat/nadal-a-sant-jaume-1325111455):
+   * "Des de 26/11/2026 al 05/01/2027"; "L'art digital transforma les façanes de
+   * l'Ajuntament i de la Generalitat a la plaça de Sant Jaume"; hours "de 18.30 h
+   * a 22.00 h" (Monday to Thursday, 25 and 31 Dec, 5 Jan) and "de 18.30 h a
+   * 23.00 h" (Fridays, Saturdays, holidays and their eves); "No hi ha projecció
+   * els dies 30 de novembre i 1, 3 i 10 de desembre". The home page
+   * (barcelona.cat/nadal/ca) gives the same: "Quan: del 26 de novembre al 5 de
+   * gener, de 18.30 a 22.00 hores". Hours not stored: no consumer prints them.
+   */
+  santJaume: {
+    date: "2026-11-26",
+    until: "2027-01-05",
+    url: "https://www.barcelona.cat/nadal/ca/activitats/llistat/nadal-a-sant-jaume-1325111455",
+  },
+  /**
+   * The City Council's Christmas site, "Espectacle de cap d'any", read 4 Dec 2026
+   * with curl (www.barcelona.cat/nadal/ca/campanades-de-cap-dany): meta
+   * description "Barcelona acomiada el 2026 i dona la benvinguda al 2027 amb un
+   * espectacle pirotècnic a l'avinguda de la Reina Maria Cristina"; "Lloc: Maria
+   * Cristina"; "Data: Dimecres, 31 de desembre de 2026"; "Horari: de 23.50 h a
+   * 00.10 h."; "Activitat gratuïta i sense límit d'aforament"; "una espectacular
+   * coreografia de drons i la pirotècnia". `time` is the start (the type has no
+   * end time). The page's "Dimecres" is wrong: 31 Dec 2026 is a Thursday (1 Jan
+   * 2027 is a Friday, Ordre EMT/52/2026); our pages print the weekday from the
+   * calendar, so they say Thursday.
+   */
+  newYearShow: {
+    date: "2026-12-31",
+    time: "23:50",
+    place: {
+      ca: "avinguda de la Reina Maria Cristina",
+      es: "avenida de la Reina Maria Cristina",
+      en: "Avinguda de la Reina Maria Cristina",
+    },
+    url: "https://www.barcelona.cat/nadal/ca/campanades-de-cap-dany",
+  },
   /**
    * The City Council's parade page, read 4 Dec 2026 at 10:57 CET (quotes in
    * reis.ts ANNOUNCED_2027.barcelona, which must agree): "Quan: 5 de gener de

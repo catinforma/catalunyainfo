@@ -271,11 +271,11 @@ export function celebrateLine(day: SpainDay): string {
   const sentences: string[] = [];
   const boeNames = distinctNames(boe);
   if (boeNames.length === 1 && EVERYDAY_SENTENCE[boeNames[0]!]) sentences.push(EVERYDAY_SENTENCE[boeNames[0]!]!);
-  if (boeNames.length === 1) sentences.push(`En el BOE, esta fiesta se llama «${boeNames[0]}».`);
-  // 4 Dec 2026 (39C, corpus-2027.ts): "corpus christi 2027" — how the date moves and 2026's, from the two BOE tables.
-  const corpus = corpusLine(day.date, "es");
-  if (corpus) sentences.push(corpus);
-  else if (boeNames.length > 1) {
+  // The BOE name(s) first, then the Corpus line, as in celebrateLineIntl. 4 Dec 2026 (42D): the Corpus `if`
+  // had been put between `=== 1` and `else if (> 1)`, so the multi-name sentence hung on the Corpus check.
+  if (boeNames.length === 1) {
+    sentences.push(`En el BOE, esta fiesta se llama «${boeNames[0]}».`);
+  } else if (boeNames.length > 1) {
     sentences.push(
       `En el BOE se llama ${joinList(
         boeNames.map((n) => `«${n}» en ${fullList(boe.filter((h) => h.name === n).map((h) => h.region))}`),
@@ -283,6 +283,9 @@ export function celebrateLine(day: SpainDay): string {
       )}.`,
     );
   }
+  // 4 Dec 2026 (39C, corpus-2027.ts): "corpus christi 2027" — how the date moves and 2026's, from the two BOE tables.
+  const corpus = corpusLine(day.date, "es");
+  if (corpus) sentences.push(corpus);
   for (const h of local) {
     const what = isCity(h.region) ? `una de las 2 fiestas locales de ${full(h.region)}` : `la fiesta local común a todos los municipios de ${full(h.region)}`;
     sentences.push(`${boe.length ? "Es además" : "Es"} ${what}: «${h.name}».`);

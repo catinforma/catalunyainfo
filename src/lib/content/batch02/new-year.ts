@@ -308,11 +308,18 @@ export function nightTable(locale: Locale): Block {
     { ca: "La nit de Cap d'Any del 2025 a Barcelona, hora a hora", es: "La Nochevieja de 2025 en Barcelona, hora a hora", en: "New Year's Eve 2025 in Barcelona, hour by hour" }[locale],
     { ca: ["Hora (2025)", "Què va passar"], es: ["Hora (2025)", "Qué pasó"], en: ["Time (2025)", "What happened"] }[locale],
     rows[locale],
-    {
-      ca: `Ajuntament de Barcelona i TMB, desembre del 2025. El programa del 2026-27 encara no s'ha publicat (${CHECKED_NYE.ca}).`,
-      es: `Ayuntamiento de Barcelona y TMB, diciembre de 2025. El programa de 2026-27 aún no se ha publicado (${CHECKED_NYE.es}).`,
-      en: `Barcelona City Council and TMB, December 2025. The 2026-27 programme is not out yet (${CHECKED_NYE.en}).`,
-    }[locale],
+    // 4 Dec 2026 (42D): once the 2026-27 show is in ANNOUNCED_2026, the caption says so instead of "not out yet".
+    (ANNOUNCED_2026.newYearShow
+      ? {
+          ca: `Ajuntament de Barcelona i TMB, desembre del 2025. Per al 2026-27, l'Ajuntament ha anunciat l'espectacle ${when(ANNOUNCED_2026.newYearShow, "ca")}.`,
+          es: `Ayuntamiento de Barcelona y TMB, diciembre de 2025. Para 2026-27, el Ayuntamiento ha anunciado el espectáculo ${when(ANNOUNCED_2026.newYearShow, "es")}.`,
+          en: `Barcelona City Council and TMB, December 2025. For 2026-27 the City Council has announced the show for ${when(ANNOUNCED_2026.newYearShow, "en")}.`,
+        }
+      : {
+          ca: `Ajuntament de Barcelona i TMB, desembre del 2025. El programa del 2026-27 encara no s'ha publicat (${CHECKED_NYE.ca}).`,
+          es: `Ayuntamiento de Barcelona y TMB, diciembre de 2025. El programa de 2026-27 aún no se ha publicado (${CHECKED_NYE.es}).`,
+          en: `Barcelona City Council and TMB, December 2025. The 2026-27 programme is not out yet (${CHECKED_NYE.en}).`,
+        })[locale],
   );
 }
 

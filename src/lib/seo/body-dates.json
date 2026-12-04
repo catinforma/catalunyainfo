@@ -178,13 +178,13 @@
    "files": 6
   },
   "lottery-check": {
-   "date": "2026-12-02T09:09:46.731Z",
-   "fingerprint": "v1:2559f8224e9f1c84fdc73a6731e99571",
+   "date": "2026-12-04T12:18:43.000Z",
+   "fingerprint": "v1:4c70ddb7dc4401c6afd722e1e2b4348e",
    "files": 12
   },
   "lottery-tax": {
-   "date": "2026-12-03T14:39:56.000Z",
-   "fingerprint": "v1:664fc83d94c9d17a7f7b00bc068a05f9",
+   "date": "2026-12-04T12:28:02.000Z",
+   "fingerprint": "v1:6779418e7a727bf06f9b0f4ac6e83af5",
    "files": 9
   },
   "mercats-setmanals": {
@@ -283,19 +283,19 @@
    "files": 12
   },
   "spain-2027": {
-   "date": "2026-12-03T23:38:21.983Z",
-   "fingerprint": "v1:378fd2b93bf712f7f46d941720c26ed1",
-   "files": 43
+   "date": "2026-12-04T12:25:39.000Z",
+   "fingerprint": "v1:6f96f2c1ab05979026146f235b090462",
+   "files": 44
   },
   "spain-2027-days": {
-   "date": "2026-12-03T23:38:21.983Z",
-   "fingerprint": "v1:432c200ba7c7ce66575b82cf2310948e",
-   "files": 29
+   "date": "2026-12-04T12:25:39.000Z",
+   "fingerprint": "v1:77913a84cab5bd32ee0c3eb69331a814",
+   "files": 30
   },
   "spain-2027-editions": {
-   "date": "2026-12-03T23:38:21.983Z",
-   "fingerprint": "v1:8944733d89674499d5cdeda79a7a8b32",
-   "files": 50
+   "date": "2026-12-04T12:25:39.000Z",
+   "fingerprint": "v1:6b1f9d5ace81f1d461d248ae6d0abbd0",
+   "files": 51
   },
   "today": {
    "date": "2026-12-02T09:26:51.802Z",
