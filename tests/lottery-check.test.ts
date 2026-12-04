@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { B2_PATHS } from "../src/lib/content/batch02/shared.ts";
+import { B2_PATHS, b2href } from "../src/lib/content/batch02/shared.ts";
 import { EUROS_PER_SERIES as GUIDE_EUROS, NADAL_DRAW_DATE, NADAL_URLS, PRIZES_PER_SERIES as GUIDE_PRIZES, PROGRAMME as GUIDE_PROGRAMME, buildNadalBody } from "../src/lib/content/batch02/loteria-nadal.ts";
 import { bodyToPlainText } from "../src/lib/content/blocks.ts";
 import { calculatorNextStep } from "../src/lib/engagement/next-step-calculators.ts";
@@ -34,6 +34,7 @@ import {
   prizeTableText,
   relatedLinks,
   rulesText,
+  toolLinks,
   willDo,
 } from "../src/lib/programmatic/lottery-check/copy.ts";
 import { checkerData, drawFromSnapshot, pedreaByThousand } from "../src/lib/programmatic/lottery-check/data.ts";
@@ -519,8 +520,25 @@ test("linked both ways: gordo hub, prize tax calculator, lottery guide and the c
   }
   const taxPage = readFileSync(join(ROOT, "src/components/programmatic/lottery-tax/LotteryTaxPage.tsx"), "utf8");
   assert.match(taxPage, /checkPath\(locale\)/);
-  // 2 Dec 2026: a line under the Christmas prize table too, before the amounts section.
+  // 2 Dec 2026: a line under the Christmas prize table too, before the next section (4 Dec: the amounts moved above the table, so "how it is worked out" follows it now).
   const table = taxPage.indexOf('id="tabla"');
   const line = taxPage.indexOf("comprobador de la Lotería de Navidad", table);
-  assert.ok(table > 0 && line > table && line < taxPage.indexOf('id="por-importe"'), "the calculator's prize table is followed by the checker line");
+  assert.ok(table > 0 && line > table && line < taxPage.indexOf('id="como-se-calcula"'), "the calculator's prize table is followed by the checker line");
+});
+
+test("the checker links the calculator, the guide and the Gordo hub right under the tool, in each page's words (4 Dec 2026)", () => {
+  const words: Record<Locale, RegExp[]> = {
+    es: [/Hacienda/, /Cuándo es y cuánto cuesta/, /dónde ha tocado el Gordo/],
+    ca: [/Hisenda/, /Quan és i quant costa/, /on ha tocat la loteria de Nadal/],
+    en: [/tax/, /When it is and what it costs/, /where El Gordo was sold/],
+  };
+  for (const l of LOCALES) {
+    const t = toolLinks(l);
+    for (const href of [calcPath("lottery-tax", l), b2href("loteriaNadal", l), gordoHubTranslations()[l]]) assert.ok(t.includes(`](${href})`), `${l}: ${href}`);
+    for (const re of words[l]) assert.match(t, re, l);
+    assert.doesNotMatch(t, /undefined|NaN/, l);
+  }
+  const page = readFileSync(join(ROOT, "src/components/programmatic/lottery-check/LotteryCheckPage.tsx"), "utf8");
+  const at = (s: string) => page.indexOf(s);
+  assert.ok(at("<LotteryChecker ") > 0 && at("<LotteryChecker ") < at("toolLinks(locale)") && at("toolLinks(locale)") < at('<h2 id="comprobar-selae">'), "between the tool and «how to check»");
 });

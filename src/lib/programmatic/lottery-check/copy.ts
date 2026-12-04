@@ -545,3 +545,17 @@ export function disclaimer(locale: Locale): string {
     en: "An indicative check against the numbers SELAE publishes and its prize programme. Only SELAE's Lista Oficial de Premios is valid for payment; what counts is what the payer pays you and withholds.",
   });
 }
+
+/**
+ * 4 Dec 2026 (42A, top-3 pass): the three sister pages right under the tool, in the
+ * words of each one's intent (calculator = "cuánto se queda Hacienda", guide =
+ * "cuándo es / cuánto cuesta", Gordo hub = "dónde ha tocado"). Before, they were
+ * only in the "Más sobre" list near the end of the page. True before and after the draw.
+ */
+export function toolLinks(locale: Locale): string {
+  return L(locale, {
+    es: `**Cuánto te queda:** lo que se queda Hacienda de cada premio, por décimo o por participación, en la ${tax("es", "calculadora de premios de lotería")}. **Cuándo es y cuánto cuesta:** fecha, hora, precio del décimo y dónde comprarlo, en la ${guide("es", `guía de la Lotería de Navidad ${PROGRAMME_YEAR}`)}. **Dónde ha tocado:** los premios grandes por provincias y municipios, en ${hub("es", "dónde ha tocado el Gordo")}.`,
+    ca: `**Quant et queda:** el que se'n queda Hisenda de cada premi, per dècim o per participació, a la ${tax("ca", "calculadora de premis de loteria")}. **Quan és i quant costa:** data, hora, preu del dècim i on comprar-lo, a la ${guide("ca", `guia de la Loteria de Nadal ${PROGRAMME_YEAR}`)}. **On ha tocat:** els premis grossos per províncies i municipis, a ${hub("ca", "on ha tocat la loteria de Nadal")}.`,
+    en: `**What you keep:** the tax taken from each prize, per décimo or per share, in the ${tax("en", "Spanish lottery prize tax calculator")}. **When it is and what it costs:** date, time, décimo price and where to buy, in the ${guide("en", `Spanish Christmas Lottery ${PROGRAMME_YEAR} guide`)}. **Where it fell:** the big prizes by province and town, in ${hub("en", "where El Gordo was sold")}.`,
+  });
+}

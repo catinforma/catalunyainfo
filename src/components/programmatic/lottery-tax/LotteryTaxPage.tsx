@@ -25,7 +25,7 @@ import { ninoCheckPath } from "@/lib/programmatic/nino-check/paths";
 import { caDel, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { DRAW_SHORT, PRESET_LABEL, elDay, lotteryTaxEditions, lotteryTaxPath, money, type LtLocale } from "@/lib/programmatic/lottery-tax/copy";
 import { calculateOk, type Breakdown } from "@/lib/programmatic/lottery-tax/engine";
-import { DEFAULT_PRESET, SHARE_STAKE, amountsLead, amountsTable, christmasTable, examples, haciendaLine, headline, lotteryTaxFaq, lotteryTaxMeta, presetInput, prizeTable, stakesTable, type ExampleId } from "@/lib/programmatic/lottery-tax/page";
+import { AMOUNTS_PER_TICKET, DEFAULT_PRESET, SHARE_STAKE, amountsLead, amountsTable, christmasTable, examples, haciendaLine, headline, lotteryTaxFaq, lotteryTaxMeta, presetInput, prizeTable, stakesTable, type ExampleId } from "@/lib/programmatic/lottery-tax/page";
 import { DRAWS, EXEMPT_PER_TICKET, QUOTE, RULES_AS_OF, SELAE_READ, SOURCES, type PresetId } from "@/lib/programmatic/lottery-tax/rules";
 import { absoluteUrl } from "@/lib/site";
 import { ORGANIZATION_ID, breadcrumbSchema, graph } from "@/lib/seo/jsonld";
@@ -144,6 +144,35 @@ export function LotteryTaxRoute({ locale }: { locale: LtLocale }) {
   const guide = b2href("loteriaNadal", locale);
   const grossaGuide = b2href("grossa", locale);
   const gordoHub = gordoHubPath(locale);
+  const jump = L(locale, {
+    es: {
+      label: "Ir a",
+      items: [
+        { href: "#calculadora", text: "Calcular mi premio" },
+        { href: "#por-importe", text: `Por importe: de ${M(AMOUNTS_PER_TICKET[0])} a 100 millones` },
+        { href: checkPath(locale), text: "Comprobar tu décimo" },
+        { href: guide, text: "Guía del sorteo de Navidad" },
+      ],
+    },
+    ca: {
+      label: "Ves a",
+      items: [
+        { href: "#calculadora", text: "Calcular el meu premi" },
+        { href: "#por-importe", text: `Per import: de ${M(AMOUNTS_PER_TICKET[0])} a 100 milions` },
+        { href: checkPath(locale), text: "Comprovar el teu dècim" },
+        { href: guide, text: "Guia del sorteig de Nadal" },
+      ],
+    },
+    en: {
+      label: "Go to",
+      items: [
+        { href: "#calculadora", text: "Work out my prize" },
+        { href: "#por-importe", text: `By amount: ${M(AMOUNTS_PER_TICKET[0])} to €100 million` },
+        { href: checkPath(locale), text: "Check your décimo" },
+        { href: guide, text: "Christmas draw guide" },
+      ],
+    },
+  });
 
   const lead = L(locale, {
     es: `Hacienda se queda el 20 % de lo que pasa de ${ex} en cada décimo premiado. Un décimo del Gordo de Navidad (${M(g.gross)}) paga ${M(g.withholding)} y cobras ${M(g.net)}; una participación de 5 € en ese décimo deja ${M(s5.net)}. El segundo premio deja ${M(h.second.total.net)} por décimo y el tercero, ${M(h.third.total.net)}. Los cuartos, los quintos, la pedrea y el reintegro no pagan nada. Se retiene al cobrar y no se declara en la Renta.`,
@@ -369,6 +398,14 @@ export function LotteryTaxRoute({ locale }: { locale: LtLocale }) {
               <Breadcrumbs items={crumbs} locale={locale} />
               <h1 className="ci-measure">{meta.h1}</h1>
               <p className="ci-measure mt-4 text-lg text-[var(--color-ink-soft)]">{lead}</p>
+              {/* 4 Dec 2026 (42A): the calculator, the by-amount table and the checker one tap away on the first phone screen (the lead, title and H1 are frozen until 31 Dec). */}
+              <nav className="ci-jump ci-measure" aria-label={jump.label} data-ci-placement="lottery_tax_jump">
+                <ul>
+                  {jump.items.map((j) => (
+                    <li key={j.href}>{j.href.startsWith("#") ? <a href={j.href}>{j.text}</a> : <Link href={j.href}>{j.text}</Link>}</li>
+                  ))}
+                </ul>
+              </nav>
               <p className="ci-measure mt-2 text-sm text-[var(--color-muted)]">{fresh}</p>
               <PageByline locale={locale} path={crumbPath(crumbs)} name={meta.h1} reviewedOn={RULES_AS_OF} />
             </div>
@@ -435,6 +472,34 @@ export function LotteryTaxRoute({ locale }: { locale: LtLocale }) {
               </p>
               <CalculatorNextStep current="lottery-tax" locale={locale} />
 
+              {/* 4 Dec 2026 (42A): the amounts people type ("si me tocan 30.000 euros", "100 millones") right under the calculator, before the all-draws table. */}
+              <h2 id="por-importe">{hd.amounts}</h2>
+              <p>{amountsLead(locale)}</p>
+              <div className="ci-table-scroll mt-4">
+                <table className="ci-local-table ci-stack-table">
+                  <thead>
+                    <tr>
+                      {cols.map((c, i) => (
+                        <th key={c} scope="col">
+                          {i === 0 ? L(locale, { es: "Premio por décimo o apuesta", ca: "Premi per dècim o aposta", en: "Prize per décimo or bet" }) : c}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {amountsTable().map(({ prize, result }) => (
+                      <tr key={prize}>
+                        <th scope="row" className="font-normal">
+                          {M(prize)}
+                        </th>
+                        <BreakdownCells b={result.total} locale={locale} cols={cols} />
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+
               <h2 id="tabla">{hd.table}</h2>
               <div className="ci-table-scroll mt-4">
                 <table className="ci-local-table ci-stack-table">
@@ -468,32 +533,6 @@ export function LotteryTaxRoute({ locale }: { locale: LtLocale }) {
                 <Link href={checkPath(locale)}>{L(locale, { es: "comprobador de la Lotería de Navidad", ca: "comprovador de la Loteria de Nadal", en: "Spanish Christmas Lottery checker" })}</Link>
                 {L(locale, { es: ": te dice qué premio tiene, también la pedrea y el reintegro, y cuánto cobras tras Hacienda.", ca: ": et diu quin premi té, també la pedrea i el reintegrament, i quant en cobres després d'Hisenda.", en: ": it tells you what it wins, pedrea and reintegro included, and what you keep after tax." })}
               </p>
-
-              <h2 id="por-importe">{hd.amounts}</h2>
-              <p>{amountsLead(locale)}</p>
-              <div className="ci-table-scroll mt-4">
-                <table className="ci-local-table ci-stack-table">
-                  <thead>
-                    <tr>
-                      {cols.map((c, i) => (
-                        <th key={c} scope="col">
-                          {i === 0 ? L(locale, { es: "Premio por décimo", ca: "Premi per dècim", en: "Prize per décimo" }) : c}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {amountsTable().map(({ prize, result }) => (
-                      <tr key={prize}>
-                        <th scope="row" className="font-normal">
-                          {M(prize)}
-                        </th>
-                        <BreakdownCells b={result.total} locale={locale} cols={cols} />
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
 
               <h2 id="como-se-calcula">{hd.how}</h2>
               <ul>
