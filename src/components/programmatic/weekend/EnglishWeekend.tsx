@@ -26,6 +26,7 @@ import { breadcrumbSchema, graph } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 import { AgendaList, AgendaSources, ChristmasThisWeekend } from "./AgendaList";
+import { ComarcaIndex } from "./ComarcaIndex";
 import { WeekendFactsTable, WeekendFaq } from "./WeekendFacts";
 import { ElectionNote } from "./parts";
 
@@ -152,6 +153,7 @@ export async function EnglishHubRoute({ agendas }: { agendas?: WeekendAgendas } 
               <ChristmasThisWeekend locale="en" towns={christmas} id="christmas-markets" />
 
               <AgendaList locale="en" id="agenda" window={window} today={today} items={items} sources={sources} more="gencat" showTown />
+              <ComarcaIndex locale="en" id="comarques" window={window} today={today} items={items} dates={dateLine(window)} />
               <MarketsContextLine locale="en" />
               <WeekendFaq facts={facts} />
             </div>

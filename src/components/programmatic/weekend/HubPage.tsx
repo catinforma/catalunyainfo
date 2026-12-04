@@ -19,6 +19,7 @@ import { weekendHubPath, zonePath } from "@/lib/programmatic/weekend/paths";
 import { zoneById, type WeekendLocale } from "@/lib/programmatic/weekend/zones";
 
 import { AgendaList, AgendaSources, ChristmasThisWeekend } from "./AgendaList";
+import { ComarcaIndex } from "./ComarcaIndex";
 import { WeekendFactsTable, WeekendFaq } from "./WeekendFacts";
 import { ElectionNote, FairList, Guidance, LinkList, Sources } from "./parts";
 
@@ -101,6 +102,8 @@ export function HubPage({ locale, window, agendas }: { locale: WeekendLocale; wi
           </p>
 
           <AgendaList locale={locale} id="agenda" window={window} today={agendas.today} items={items} sources={sources} more="gencat" showTown />
+
+          <ComarcaIndex locale={locale} id="comarques" window={window} today={agendas.today} items={items} dates={rangeLong(window, locale)} />
         </div>
 
         <LinkList title={t.hubZones} id="ci-weekend-zones" links={zones} />

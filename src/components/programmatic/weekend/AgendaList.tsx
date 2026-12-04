@@ -28,7 +28,8 @@ function officialAgenda(source: AgendaSourceId, locale: Locale): string {
   return source === "bcn" ? BCN_SOURCE.guide[locale] : GENCAT_SOURCE.url;
 }
 
-function Item({ item, locale, showTown, multi }: { item: AgendaItem; locale: Locale; showTown: boolean; multi: boolean }) {
+/** One activity row (also used by the comarca index, `ComarcaIndex.tsx`). */
+export function Item({ item, locale, showTown, multi }: { item: AgendaItem; locale: Locale; showTown: boolean; multi: boolean }) {
   const t = LIST_COPY[locale];
   const venue = item.venue ? (item.moreVenues > 0 ? `${item.venue} ${t.moreVenues(item.moreVenues)}` : item.venue) : "";
   const where = showTown ? townLabel(item.town, locale) : item.district;
