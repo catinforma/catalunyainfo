@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { bodyToPlainText } from "../src/lib/content/blocks.ts";
-import { ANNOUNCED_2027, PARADE_DAY, REIS, REIS_AS_OF, TOWNS, allTowns, paradeProblems, townStopsLine } from "../src/lib/content/batch02/reis.ts";
+import { ANNOUNCED_2026 } from "../src/lib/content/batch02/festive.ts";
+import { ANNOUNCED_2027, BARCELONA_2026, BARCELONA_HOSTS, BARCELONA_PROGRAMME_DUE, PARADE_DAY, REIS, REIS_AS_OF, REIS_TOP3_BCN_CHECKED, TOWNS, allTowns, paradeProblems, reisSeoTitle, townStopsLine } from "../src/lib/content/batch02/reis.ts";
 import { REIS_REREAD_BY, REIS_TOWNS, REIS_TOWNS_AS_OF } from "../src/lib/content/batch02/reis-towns.ts";
 import { LOCALES, type Locale } from "../src/lib/i18n/config.ts";
 
@@ -74,4 +75,28 @@ test("Figueres 2027: the council's 2026-2027 programme, 19:00, linked", () => {
 
 test("date guard: the towns are re-read again from 15, 22 and 29 December 2026", () => {
   for (const day of ["2026-12-15", "2026-12-22", "2026-12-29"]) assert.ok((REIS_REREAD_BY as readonly string[]).includes(day), day);
+});
+
+test("Barcelona 2027 (council page, 4 Dec 2026 at 10:57): arrival 16:30, start 18:00, the 2026 stops and times, festive.ts agrees", () => {
+  const b = ANNOUNCED_2027.barcelona!;
+  assert.ok(b, "filled on 4 Dec 2026");
+  assert.deepEqual(paradeProblems(b, BARCELONA_HOSTS), []);
+  assert.equal(b.arrival?.time, "16:30");
+  assert.equal(b.time, "18:00");
+  assert.equal(b.endTime, "21:10");
+  // "enguany la Cavalcada repeteix el recorregut de l'any passat": same stops and times as 2026.
+  assert.deepEqual(b.stops!.map((x) => [x.time, x.place]), BARCELONA_2026.stops!.map((x) => [x.time, x.place]));
+  assert.ok(b.read >= BARCELONA_PROGRAMME_DUE.date && REIS_TOP3_BCN_CHECKED === b.read);
+  const fest = ANNOUNCED_2026.cavalcada!;
+  assert.equal(fest.date, b.date);
+  assert.equal(fest.time, b.time);
+  assert.equal(fest.url, b.url);
+  const boat = { ca: "pailebot Santa Eulàlia", es: "pailebote Santa Eulàlia", en: "schooner Santa Eulàlia" } as const;
+  const notYet = { ca: /Encara no s'han publicat|encara no ho ha publicat/, es: /Aún no se han publicado|aún no lo ha publicado/, en: /Not yet \(|has not published it yet/ } as const;
+  for (const locale of LOCALES) {
+    assert.equal(REIS.editions[locale].seoTitle, reisSeoTitle(locale, b));
+    assert.ok(body(locale).includes(boat[locale]), `${locale}: the boat`);
+    assert.ok(body(locale).includes("20:50"), `${locale}: the 2027 timetable`);
+    assert.doesNotMatch(faq(locale).map((i) => i.answer).join(" "), notYet[locale], `${locale}: no "not published yet" for Barcelona`);
+  }
 });

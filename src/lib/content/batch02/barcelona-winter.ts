@@ -224,7 +224,16 @@ function copy(L: Locale): Copy {
   const first = OPENING_2027.general[0];
   const second = OPENING_2027.municipalDefault[0];
   const carn = { from: CARNIVAL.dijousGras, to: CARNIVAL.ashWednesday, sitges: "2027-02-07", extermini: "2027-02-09" };
-  const barcelonaReisNull = ANNOUNCED_2027.barcelona === null;
+  const bcnReis = ANNOUNCED_2027.barcelona;
+  const barcelonaReisNull = bcnReis === null;
+  // 4 Dec 2026: the City Council published the 2027 parade (reis.ts ANNOUNCED_2027.barcelona): print its times here.
+  const bcnTimes = bcnReis
+    ? {
+        ca: `${bcnReis.arrival?.time ? `arribada dels Reis a les ${bcnReis.arrival.time} i ` : ""}sortida a les ${bcnReis.time}`,
+        es: `${bcnReis.arrival?.time ? `llegada de los Reyes a las ${bcnReis.arrival.time} y ` : ""}salida a las ${bcnReis.time}`,
+        en: `${bcnReis.arrival?.time ? `Kings arrive at ${bcnReis.arrival.time}, ` : ""}parade starts at ${bcnReis.time}`,
+      }[L]
+    : "";
   const link = (key: Parameters<typeof b2link>[0], label: string) => b2link(key, L, label);
   const h = {
     jan: { hi: num(JAN.high, L), lo: num(JAN.low, L) },
@@ -242,7 +251,7 @@ function copy(L: Locale): Copy {
         { label: "Temps al febrer", value: `Màxima ${h.feb.hi} °C, mínima ${h.feb.lo} °C, ${FEB.rain} mm de pluja` },
         { label: "Llum del dia 15", value: `Gener ${daylightText(0)}; febrer ${daylightText(1)} (IGN)` },
         { label: "Carnaval", value: `${cap(range(carn.from, carn.to, L))}` },
-        { label: "Reis", value: `Cavalcada la tarda ${caDel(dd(W.reisEve, L))}${barcelonaReisNull ? "; hora i recorregut de Barcelona encara no anunciats" : ""}` },
+        { label: "Reis", value: `Cavalcada la tarda ${caDel(dd(W.reisEve, L))}${barcelonaReisNull ? "; hora i recorregut de Barcelona encara no anunciats" : `; a Barcelona, ${bcnTimes}`}` },
         { label: "Santa Eulàlia", value: `Diada el ${dd(W.santaEulalia, L)}; programa del 2027 no publicat` },
         { label: "Tarifes de transport 2027", value: "No publicades a 25 de novembre del 2026" },
       ],
@@ -256,7 +265,7 @@ function copy(L: Locale): Copy {
       dayRows: [
         [ddc(W.newYear, L), `Festiu: ${holiday(W.newYear, L)}. Botigues tancades per llei`, "Ordre EMT/52/2026"],
         [ddc(first, L), "Les botigues poden obrir (calendari general d'obertura comercial)", "Ordre EMT/89/2026, art. 1"],
-        [ddc(W.reisEve, L), `Cavalcada de Reis${barcelonaReisNull ? ": hora i recorregut de Barcelona encara no anunciats" : ""}`, "Ajuntament; vegeu la guia de Reis"],
+        [ddc(W.reisEve, L), `Cavalcada de Reis${barcelonaReisNull ? ": hora i recorregut de Barcelona encara no anunciats" : `: a Barcelona, ${bcnTimes}`}`, "Ajuntament; vegeu la guia de Reis"],
         [ddc(W.reis, L), `Festiu: ${holiday(W.reis, L)}. Botigues tancades per llei`, "Ordre EMT/52/2026"],
         [ddc(second, L), "Dia d'obertura per defecte als municipis que no n'han triat d'altres; Barcelona encara no ha publicat els seus", "Ordre EMT/89/2026, art. 5"],
         [ddc(W.santAntoni, L), "Dia de Sant Antoni Abat (diumenge). Els Tres Tombs de Barcelona són el dissabte següent", "Ajuntament, Cultura Popular"],
@@ -268,7 +277,7 @@ function copy(L: Locale): Copy {
       dayNote: `Estat ${AS_OF.ca}. Quan l'Ajuntament publiqui un programa, l'afegim a la taula.`,
       januaryH: "Barcelona al gener del 2027",
       january: [
-        `**Cap d'Any i Reis.** L'1 de gener és festiu i la Cavalcada de Reis és la tarda del 5 de gener, abans del festiu del 6; l'hora i el recorregut de Barcelona, quan els publiqui l'Ajuntament, són a ${link("reis", "la Cavalcada de Reis 2027")}. El transport de l'1 i el 6 de gener és a ${link("christmasTransport", "el transport de Nadal i Cap d'Any")}.`,
+        `**Cap d'Any i Reis.** L'1 de gener és festiu i la Cavalcada de Reis és la tarda del 5 de gener, abans del festiu del 6; ${barcelonaReisNull ? "l'hora i el recorregut de Barcelona, quan els publiqui l'Ajuntament, són a" : `a Barcelona (${bcnTimes}), l'horari de pas i el recorregut són a`} ${link("reis", "la Cavalcada de Reis 2027")}. El transport de l'1 i el 6 de gener és a ${link("christmasTransport", "el transport de Nadal i Cap d'Any")}.`,
         `**Rebaixes.** La llei no fixa quan comencen: cada botiga ho decideix. El primer diumenge amb botigues obertes és el ${dd(first, L)}. El que diu la llei i els teus drets, a ${link("winterSales", "rebaixes d'hivern 2027 a Catalunya")}.`,
         `**Sant Antoni Abat.** El dia del sant és el 17 de gener, diumenge el 2027. Segons l'Ajuntament, els Tres Tombs de Barcelona se celebren el dissabte següent al dia del sant; amb aquesta regla, el ${dd(W.tresTombs, L)}. L'Ajuntament encara no n'ha publicat el programa del 2027.`,
         `**Calçots.** La Gran Festa de la Calçotada de Valls és el ${dd(FESTA_2027.date, L)}; les dates de la temporada i dels actes, a ${link("calcots", "la guia de calçots")}.`,
@@ -334,7 +343,7 @@ function copy(L: Locale): Copy {
         { label: "Tiempo en febrero", value: `Máxima ${h.feb.hi} °C, mínima ${h.feb.lo} °C, ${FEB.rain} mm de lluvia` },
         { label: "Luz del día 15", value: `Enero ${daylightText(0)}; febrero ${daylightText(1)} (IGN)` },
         { label: "Carnaval", value: `${cap(range(carn.from, carn.to, L))}` },
-        { label: "Reyes", value: `Cabalgata la tarde del ${dd(W.reisEve, L)}${barcelonaReisNull ? "; hora y recorrido de Barcelona aún sin anunciar" : ""}` },
+        { label: "Reyes", value: `Cabalgata la tarde del ${dd(W.reisEve, L)}${barcelonaReisNull ? "; hora y recorrido de Barcelona aún sin anunciar" : `; en Barcelona, ${bcnTimes}`}` },
         { label: "Santa Eulàlia", value: `Diada el ${dd(W.santaEulalia, L)}; programa de 2027 sin publicar` },
         { label: "Tarifas de transporte 2027", value: "No publicadas a 25 de noviembre de 2026" },
       ],
@@ -348,7 +357,7 @@ function copy(L: Locale): Copy {
       dayRows: [
         [ddc(W.newYear, L), `Festivo: ${holiday(W.newYear, L)}. Tiendas cerradas por ley`, "Orden EMT/52/2026"],
         [ddc(first, L), "Las tiendas pueden abrir (calendario general de apertura comercial)", "Orden EMT/89/2026, art. 1"],
-        [ddc(W.reisEve, L), `Cabalgata de Reyes${barcelonaReisNull ? ": hora y recorrido de Barcelona aún sin anunciar" : ""}`, "Ayuntamiento; ver la guía de Reyes"],
+        [ddc(W.reisEve, L), `Cabalgata de Reyes${barcelonaReisNull ? ": hora y recorrido de Barcelona aún sin anunciar" : `: en Barcelona, ${bcnTimes}`}`, "Ayuntamiento; ver la guía de Reyes"],
         [ddc(W.reis, L), `Festivo: ${holiday(W.reis, L)}. Tiendas cerradas por ley`, "Orden EMT/52/2026"],
         [ddc(second, L), "Día de apertura por defecto en los municipios que no han elegido otros; Barcelona aún no ha publicado los suyos", "Orden EMT/89/2026, art. 5"],
         [ddc(W.santAntoni, L), "Día de Sant Antoni Abat (domingo). Los Tres Tombs de Barcelona son el sábado siguiente", "Ayuntamiento, Cultura Popular"],
@@ -360,7 +369,7 @@ function copy(L: Locale): Copy {
       dayNote: `Estado ${AS_OF.es}. Cuando el Ayuntamiento publique un programa, lo añadimos a la tabla.`,
       januaryH: "Barcelona en enero de 2027",
       january: [
-        `**Año Nuevo y Reyes.** El 1 de enero es festivo y la Cabalgata de Reyes es la tarde del 5 de enero, antes del festivo del 6; la hora y el recorrido de Barcelona, cuando los publique el Ayuntamiento, están en ${link("reis", "la Cabalgata de Reyes 2027")}. El transporte del 1 y el 6 de enero está en ${link("christmasTransport", "el transporte de Navidad y Nochevieja")}.`,
+        `**Año Nuevo y Reyes.** El 1 de enero es festivo y la Cabalgata de Reyes es la tarde del 5 de enero, antes del festivo del 6; ${barcelonaReisNull ? "la hora y el recorrido de Barcelona, cuando los publique el Ayuntamiento, están en" : `en Barcelona (${bcnTimes}), el horario de paso y el recorrido están en`} ${link("reis", "la Cabalgata de Reyes 2027")}. El transporte del 1 y el 6 de enero está en ${link("christmasTransport", "el transporte de Navidad y Nochevieja")}.`,
         `**Rebajas.** La ley no fija cuándo empiezan: cada tienda lo decide. El primer domingo con tiendas abiertas es el ${dd(first, L)}. Lo que dice la ley y tus derechos, en ${link("winterSales", "rebajas de enero 2027 en Cataluña")}.`,
         `**Sant Antoni Abat.** El día del santo es el 17 de enero, domingo en 2027. Según el Ayuntamiento, los Tres Tombs de Barcelona se celebran el sábado siguiente al día del santo; con esa regla, el ${dd(W.tresTombs, L)}. El Ayuntamiento aún no ha publicado el programa de 2027.`,
         `**Calçots.** La Gran Festa de la Calçotada de Valls es el ${dd(FESTA_2027.date, L)}; las fechas de la temporada y de los actos, en ${link("calcots", "la guía de calçots")}.`,
@@ -425,7 +434,7 @@ function copy(L: Locale): Copy {
       { label: "February weather", value: `High ${h.feb.hi} °C, low ${h.feb.lo} °C, ${FEB.rain} mm of rain` },
       { label: "Daylight on the 15th", value: `January ${daylightText(0)}; February ${daylightText(1)} (IGN)` },
       { label: "Carnival", value: cap(range(carn.from, carn.to, L)) },
-      { label: "Three Kings", value: `Parade on the evening of ${dd(W.reisEve, L)}${barcelonaReisNull ? "; Barcelona's time and route not announced yet" : ""}` },
+      { label: "Three Kings", value: `Parade on the evening of ${dd(W.reisEve, L)}${barcelonaReisNull ? "; Barcelona's time and route not announced yet" : `; in Barcelona, ${bcnTimes}`}` },
       { label: "Santa Eulàlia", value: `Saint's day ${dd(W.santaEulalia, L)}; 2027 programme not published` },
       { label: "2027 transport fares", value: "Not published as of 25 November 2026" },
     ],
@@ -439,7 +448,7 @@ function copy(L: Locale): Copy {
     dayRows: [
       [ddc(W.newYear, L), `Public holiday: ${holiday(W.newYear, L)}. Shops closed by law`, "Ordre EMT/52/2026"],
       [ddc(first, L), "Shops may open (general shop-opening calendar)", "Ordre EMT/89/2026, art. 1"],
-      [ddc(W.reisEve, L), `Three Kings parade${barcelonaReisNull ? ": Barcelona's time and route not announced yet" : ""}`, "City Council; see the Three Kings guide"],
+      [ddc(W.reisEve, L), `Three Kings parade${barcelonaReisNull ? ": Barcelona's time and route not announced yet" : `: in Barcelona, ${bcnTimes}`}`, "City Council; see the Three Kings guide"],
       [ddc(W.reis, L), `Public holiday: ${holiday(W.reis, L)}. Shops closed by law`, "Ordre EMT/52/2026"],
       [ddc(second, L), "Default opening day in towns that chose no other; Barcelona has not published its own", "Ordre EMT/89/2026, art. 5"],
       [ddc(W.santAntoni, L), "Saint Anthony the Abbot's day (a Sunday). Barcelona's Tres Tombs parade is the following Saturday", "City Council, Cultura Popular"],
@@ -451,7 +460,7 @@ function copy(L: Locale): Copy {
     dayNote: `Status ${AS_OF.en}. When the City Council publishes a programme, we add it to the table.`,
     januaryH: "Barcelona in January 2027",
     january: [
-      `**New Year and Three Kings.** 1 January is a public holiday and the Three Kings parade is on the evening of 5 January, before the 6 January holiday; Barcelona's time and route, once the City Council publishes them, are in ${link("reis", "the 2027 Three Kings parade guide")}. Transport on 1 and 6 January is in ${link("christmasTransport", "Barcelona transport at Christmas and New Year")}.`,
+      `**New Year and Three Kings.** 1 January is a public holiday and the Three Kings parade is on the evening of 5 January, before the 6 January holiday; ${barcelonaReisNull ? "Barcelona's time and route, once the City Council publishes them, are in" : `in Barcelona (${bcnTimes}), passing times and the route are in`} ${link("reis", "the 2027 Three Kings parade guide")}. Transport on 1 and 6 January is in ${link("christmasTransport", "Barcelona transport at Christmas and New Year")}.`,
       `**The sales.** The law sets no start date: each shop decides. The first Sunday with shops open is ${dd(first, L)}. What the law says and your rights are in ${link("winterSales", "winter sales 2027 in Barcelona and Catalonia")}.`,
       `**Sant Antoni Abat.** The saint's day is 17 January, a Sunday in 2027. According to the City Council, Barcelona's Tres Tombs parade of horses and carriages is held on the Saturday after the saint's day; by that rule, ${dd(W.tresTombs, L)}. The council has not published the 2027 programme yet.`,
       `**Calçots.** The Gran Festa de la Calçotada in Valls is on ${dd(FESTA_2027.date, L)}; the season and event dates are in ${link("calcots", "the calçots guide")}.`,

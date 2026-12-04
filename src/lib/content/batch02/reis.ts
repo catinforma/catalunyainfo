@@ -150,6 +150,17 @@ import { caAl, caDel, caEl } from "@/lib/programmatic/holidays/format";
  * 19:30) and Calella (camp 2-4 Jan) get 2027 news; no new parade time or
  * route anywhere. Title, description, H1 and lead untouched; check dates move.
  *
+ * 4 Dec 2026 (worker 40B, early morning): every council re-read (reis-towns.ts
+ * header). Badalona (route map of 2 Dec with passing times, new route because
+ * of roadworks), Tarragona (the council's season magazine: 18:15 arrival at El
+ * Serrallo, 19:00 from carrer Reial) and Figueres (programme 2026-2027, 19:00)
+ * have published 2027: seven towns now print a 2027 time. A town's passing
+ * times print under its route (townStopsLine). The Tarragona/Lleida FAQ gives
+ * Tarragona's 2027 times. Per-town pages were considered (the Christmas fairs
+ * pattern) and not built: the ES page is the P6 treatment of the top-3
+ * portfolio until 30 Dec, and the reis-towns.ts reasons still hold. Title,
+ * description, H1 and lead wording untouched (window to 26 Dec).
+ *
  * No new photograph: the hero is the shops guide's lead picture (Christmas
  * lights on a Barcelona shopping street), also the Christmas in Barcelona
  * hero, with its exact alt text and caption, because media rows are keyed by
@@ -300,7 +311,45 @@ export interface Announced2027 {
  *   },
  */
 export const ANNOUNCED_2027: Announced2027 = {
-  barcelona: null,
+  // The City Council's parade page (REIS_WATCH.barcelonaPage), updated on the morning of 4 Dec 2026, the day it
+  // presented the Christmas programme (read 10:57 CET; the <title> still says "Cavalcada de Reis 2026", the content is
+  // 2027's): "Cavalcada de Reis 2027"; "Quan: 5 de gener de 2027"; "Arribada dels Reis d'Orient al Portal de la Pau A
+  // les 16.30 h"; "Cavalcada de Reis A partir de les 18.00 h"; "després de l'arribada per mar dels Reis d'Orient a bord
+  // del pailebot Santa Eulàlia"; "RECORREGUT 2027 El seguici reial es posarà en marxa a les 18.00 hores per fer un
+  // recorregut des de l'avinguda del Marquès de l'Argentera (amb passeig de la Circumval·lació) fins a la Font Màgica
+  // de Montjuïc"; "des de l'avinguda del Marquès de l'Argentera i el passeig de Colom, cap a l'avinguda del Paral·lel i
+  // la ronda de Sant Pau. Quan haurà passat pel Mercat de Sant Antoni, la Cavalcada s'adreçarà, pel carrer de
+  // Sepúlveda, cap a la plaça d'Espanya"; "L'horari previst és el següent: 18.00 h. Sortida des del parc de la
+  // Ciutadella / 18.35 h. Pg. Colom amb via Laietana / 18.55 h. Monument a Colom / 19.10 h. Portal de Santa Madrona /
+  // 19.30 h. Av. Paral·lel amb rda. Sant Pau / 19.45 h. Mercat de Sant Antoni / 20.10 h. C/ Sepúlveda amb Comte Borrell
+  // / 20.30 h. C/ Sepúlveda amb Entença / 20.,50 h. Av. Reina Maria Cristina [sic: 20.50] / 21.10 h. Av. Francesc
+  // Ferrer i Guàrdia"; "enguany la Cavalcada repeteix el recorregut de l'any passat"; reserved areas: "el pla de Palau
+  // (costat mar), la cantonada de la plaça de les Drassanes amb l'avinguda del Paral·lel, el Mercat de Sant Antoni (c.
+  // Manso amb c. Comte d'Urgell) i la plaça d'Espanya (L3 - costat Paral·lel). També hi haurà un espai reservat al
+  // Portal de la Pau" (the same four as 2026, BARCELONA_RESERVED_2026). Same times and stops as 2026.
+  barcelona: {
+    date: "2027-01-05",
+    time: "18:00",
+    arrival: { time: "16:30", place: "Portal de la Pau" },
+    start: "Parc de la Ciutadella",
+    route: ["avinguda del Marquès de l'Argentera", "passeig de Colom", "avinguda del Paral·lel", "ronda de Sant Pau", "carrer de Sepúlveda", "avinguda de la Reina Maria Cristina"],
+    end: "Font Màgica de Montjuïc",
+    endTime: "21:10",
+    stops: [
+      { time: "18:00", place: "Parc de la Ciutadella" },
+      { time: "18:35", place: "Passeig de Colom amb Via Laietana" },
+      { time: "18:55", place: "Monument a Colom" },
+      { time: "19:10", place: "Portal de Santa Madrona" },
+      { time: "19:30", place: "Avinguda del Paral·lel amb ronda de Sant Pau" },
+      { time: "19:45", place: "Mercat de Sant Antoni" },
+      { time: "20:10", place: "Carrer de Sepúlveda amb Comte Borrell" },
+      { time: "20:30", place: "Carrer de Sepúlveda amb Entença" },
+      { time: "20:50", place: "Avinguda de la Reina Maria Cristina" },
+      { time: "21:10", place: "Avinguda de Francesc Ferrer i Guàrdia" },
+    ],
+    url: "https://www.barcelona.cat/nadal/ca/els-reis-dorient/la-cavalcada-de-reis",
+    read: "2026-12-04",
+  },
   towns: {
     girona: null,
     lleida: null,
@@ -574,6 +623,22 @@ export const BARCELONA_RESERVED_2026: Record<Locale, readonly string[]> = {
   es: ["el pla de Palau (lado mar)", "la esquina de la plaza de les Drassanes con la avenida del Paral·lel", "el Mercat de Sant Antoni (calle de Manso con calle del Comte d'Urgell)", "la plaza d'Espanya (L3, lado Paral·lel)"],
   en: ["Pla de Palau (sea side)", "the corner of Plaça de les Drassanes and Avinguda del Paral·lel", "Mercat de Sant Antoni (Carrer de Manso at Carrer del Comte d'Urgell)", "Plaça d'Espanya (L3, Paral·lel side)"],
 };
+
+/**
+ * 4 Dec 2026, the City Council's 2027 parade page: "Les tres zones habilitades són el pla de Palau (costat mar), la
+ * cantonada de la plaça de les Drassanes amb l'avinguda del Paral·lel, el Mercat de Sant Antoni (c. Manso amb c. Comte
+ * d'Urgell) i la plaça d'Espanya (L3 - costat Paral·lel). També hi haurà un espai reservat al Portal de la Pau per a
+ * l'arribada de Ses Majestats." ("tres" but four places listed): the same four as 2026. "Per limitacions de l'espai,
+ * les persones amb cadira de rodes podran anar acompanyades d'una o dues persones com a màxim."
+ */
+export const BARCELONA_RESERVED_2027_SAME_AS_2026 = { read: "2026-12-04" } as const;
+
+/**
+ * 4 Dec 2026, the same page: "després de l'arribada per mar dels Reis d'Orient a bord del pailebot Santa Eulàlia";
+ * "l'alcalde Jaume Collboni els farà lliurament del pa i la sal, com a símbol d'hospitalitat, i de la clau màgica".
+ * (In 2026 they came on the Golondrinas.) Printed in the arrival FAQ once ANNOUNCED_2027.barcelona is filled.
+ */
+export const BARCELONA_ARRIVAL_2027 = { vessel: "pailebot Santa Eulàlia", read: "2026-12-04" } as const;
 
 /** TMB's note of 5 January 2026, the day itself. */
 export const TRANSPORT_2026 = {
@@ -1590,7 +1655,7 @@ function keyFactItems(locale: Locale, barcelona: Parade | null): { label: string
  */
 export const REIS_TOP3_LOCALES: readonly Locale[] = ["es", "en"];
 /** The day Barcelona's 2027 programme was last looked for, for this block. */
-export const REIS_TOP3_BCN_CHECKED = "2026-12-02";
+export const REIS_TOP3_BCN_CHECKED = "2026-12-04";
 /** While Barcelona's 2027 parade is not filled in, a test fails from this day: look again and move REIS_TOP3_BCN_CHECKED. */
 export const REIS_TOP3_BCN_RECHECK_BY = "2026-12-05";
 
@@ -1712,7 +1777,11 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
     ),
     stopsTable(locale, bcn),
     ...paras(
-      L({
+      bcn ? L({
+        ca: `**Espais reservats.** El 2027 hi ha espais reservats per a persones amb discapacitat en els mateixos quatre punts del recorregut que el 2026: ${reserved}. N'hi ha un altre al Portal de la Pau per a l'arribada. Cal portar la targeta acreditativa i arribar-hi amb temps; les persones amb cadira de rodes hi poden anar amb una o dues persones com a màxim. L'Ajuntament també publica una guia cognitivament accessible per a persones amb trastorn de l'espectre autista.`,
+        es: `**Espacios reservados.** En 2027 hay espacios reservados para personas con discapacidad en los mismos cuatro puntos del recorrido que en 2026: ${reserved}. Hay otro en el Portal de la Pau para la llegada. Hay que llevar la tarjeta acreditativa y llegar con tiempo; las personas en silla de ruedas pueden ir con una o dos personas como máximo. El Ayuntamiento también publica una guía cognitivamente accesible para personas con trastorno del espectro autista.`,
+        en: `**Reserved areas.** In 2027 there are reserved areas for disabled people at the same four points on the route as in 2026: ${reserved}. There is another at Portal de la Pau for the arrival. Bring your disability card and arrive in good time; wheelchair users can bring one or two companions at most. The City Council also publishes an easy-to-understand guide for autistic people.`,
+      }) : L({
         ca: `**Espais reservats.** El 2026 hi havia espais reservats per a persones amb discapacitat, amb rampa d'accés, en quatre punts del recorregut: ${reserved}. N'hi havia un altre al Portal de la Pau per a l'arribada. Calia portar la targeta acreditativa i arribar-hi amb temps; les persones amb cadira de rodes hi podien anar amb una o dues persones com a màxim. L'Ajuntament també publica una guia cognitivament accessible per a persones amb trastorn de l'espectre autista.`,
         es: `**Espacios reservados.** En 2026 había espacios reservados para personas con discapacidad, con rampa de acceso, en cuatro puntos del recorrido: ${reserved}. Había otro en el Portal de la Pau para la llegada. Había que llevar la tarjeta acreditativa y llegar con tiempo; las personas en silla de ruedas podían ir con una o dos personas como máximo. El Ayuntamiento también publica una guía cognitivamente accesible para personas con trastorno del espectro autista.`,
         en: `**Reserved areas.** In 2026 there were reserved areas with ramps for disabled people at four points on the route: ${reserved}. There was another at Portal de la Pau for the arrival. You needed your disability card and to arrive in good time; wheelchair users could bring one or two companions at most. The City Council also publishes an easy-to-understand guide for autistic people.`,
@@ -1817,7 +1886,7 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
       {
         question: LL({ ca: "On arriben els Reis a Barcelona?", es: "¿Dónde llegan los Reyes Magos a Barcelona?", en: "Where do the Three Kings arrive in Barcelona?" }),
         answer: b?.arrival
-          ? LL({ ca: `El 2027, a ${b.arrival.place}${b.arrival.time ? ` ${at(b.arrival.time, "ca")}` : ""}.`, es: `En 2027, en ${b.arrival.place}${b.arrival.time ? ` ${at(b.arrival.time, "es")}` : ""}.`, en: `In 2027, at ${b.arrival.place}${b.arrival.time ? ` ${at(b.arrival.time, "en")}` : ""}.` })
+          ? LL({ ca: `El 2027, a ${b.arrival.place}${b.arrival.time ? ` ${at(b.arrival.time, "ca")}` : ""}.${BARCELONA_ARRIVAL_2027.vessel ? ` Arriben per mar a bord del pailebot Santa Eulàlia, i l'alcalde els lliura el pa, la sal i la clau màgica de la ciutat.` : ""}`, es: `En 2027, en ${b.arrival.place}${b.arrival.time ? ` ${at(b.arrival.time, "es")}` : ""}.${BARCELONA_ARRIVAL_2027.vessel ? ` Llegan por mar a bordo del pailebote Santa Eulàlia, y el alcalde les entrega el pan, la sal y la llave mágica de la ciudad.` : ""}`, en: `In 2027, at ${b.arrival.place}${b.arrival.time ? ` ${at(b.arrival.time, "en")}` : ""}.${BARCELONA_ARRIVAL_2027.vessel ? ` They come by sea on the schooner Santa Eulàlia, and the mayor gives them bread, salt and the magic key to the city.` : ""}` })
           : LL({
               ca: `Per mar. El 2026 van arribar al Portal de la Pau a les ${B_ARRIVAL}, a bord de les Golondrines, i l'alcalde els va donar el pa, la sal i la clau màgica de la ciutat.`,
               es: `Por mar. En 2026 llegaron al Portal de la Pau a las ${B_ARRIVAL}, a bordo de las Golondrinas, y el alcalde les dio el pan, la sal y la llave mágica de la ciudad.`,
@@ -1836,7 +1905,11 @@ export function buildReisBody(locale: Locale, announced: Announced2027 = ANNOUNC
       },
       {
         question: LL({ ca: "Hi ha espais reservats per a persones amb discapacitat a la cavalcada de Barcelona?", es: "¿Hay espacios reservados para personas con discapacidad en la cabalgata de Barcelona?", en: "Are there reserved viewing areas for disabled people at the Barcelona parade?" }),
-        answer: LL({
+        answer: b ? LL({
+          ca: `Sí. El 2027 n'hi ha quatre al llarg del recorregut, els mateixos que el 2026, amb accés amb la targeta acreditativa: ${reserved}. N'hi ha un altre al Portal de la Pau per a l'arribada.`,
+          es: `Sí. En 2027 hay cuatro a lo largo del recorrido, los mismos que en 2026, con acceso con la tarjeta acreditativa: ${reserved}. Hay otro en el Portal de la Pau para la llegada.`,
+          en: `Yes. In 2027 there are four along the route, the same as in 2026, entered with a disability card: ${reserved}. There is another at Portal de la Pau for the arrival.`,
+        }) : LL({
           ca: `Sí. El 2026 n'hi havia quatre al llarg del recorregut, amb accés amb la targeta acreditativa: ${reserved}. N'hi havia un altre al Portal de la Pau per a l'arribada.`,
           es: `Sí. En 2026 había cuatro a lo largo del recorrido, con acceso con la tarjeta acreditativa: ${reserved}. Había otro en el Portal de la Pau para la llegada.`,
           en: `Yes. In 2026 there were four along the route, entered with a disability card: ${reserved}. There was another at Portal de la Pau for the arrival.`,

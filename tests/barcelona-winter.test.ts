@@ -68,7 +68,14 @@ test("winter hub: the lead answers first and the derived date says it is derived
 });
 
 test("winter hub: pending items are still pending in the modules the page relies on", () => {
-  assert.equal(ANNOUNCED_2027.barcelona, null, "Barcelona Reis 2027 got announced: print it, then move asOf");
+  // 4 Dec 2026: Barcelona published its 2027 parade; the hub prints its times instead of "not announced".
+  const bcn = ANNOUNCED_2027.barcelona;
+  if (bcn) {
+    for (const locale of LOCALES) {
+      assert.ok(text(locale).includes(bcn.time), `${locale}: Barcelona's 2027 parade time`);
+      assert.doesNotMatch(text(locale), /encara no anunciats|aún sin anunciar|not announced yet/, `${locale}: no "not announced"`);
+    }
+  }
 });
 
 test("winter hub: weather anchors exist in the weather guide, links stay in the language", () => {

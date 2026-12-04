@@ -305,8 +305,9 @@ test("Barcelona's publication dates are festive.ts's, and its 2026 parade is alw
   assert.equal(BARCELONA_2026.date, "2026-01-05");
   for (const locale of LOCALES) {
     const b = body(locale);
-    assert.ok(b.includes(dateYear(PAST.programme2025.published, locale)), `${locale}: 2025 programme date`);
-    assert.ok(b.includes(dateYear(PAST.cavalcada2026.route, locale)), `${locale}: 2026 route date`);
+    // Printed while Barcelona's 2027 slot is empty ("for the 2026 parade, the programme came out on ..."); 4 Dec 2026: filled.
+    if (!ANNOUNCED_2027.barcelona) assert.ok(b.includes(dateYear(PAST.programme2025.published, locale)), `${locale}: 2025 programme date`);
+    if (!ANNOUNCED_2027.barcelona) assert.ok(b.includes(dateYear(PAST.cavalcada2026.route, locale)), `${locale}: 2026 route date`);
     // The 2026 timetable is captioned with its year while 2027's is missing.
     const table = stopsTable(locale, null) as unknown as { caption: string; rows: string[][] };
     assert.match(table.caption, /2026/);
@@ -652,11 +653,12 @@ test("21 Nov 2026: Sabadell, Reus and Granollers print their 2027 start time and
       assert.ok(townsIntro(locale).includes(town.name), `${locale}: ${town.name} named as published`);
     }
   }
-  // Barcelona has not published: title and description stay the pre-registered "not yet" ones.
-  assert.equal(ANNOUNCED_2027.barcelona, null);
+  // Title and description follow Barcelona's slot: the pre-registered "not yet" ones while it is empty, the
+  // pre-registered "published" ones once filled (4 Dec 2026, a factual switch logged in docs/SEO_EXPERIMENTS.md).
+  const bcn = ANNOUNCED_2027.barcelona;
   for (const locale of LOCALES) {
-    assert.equal(REIS.editions[locale].seoTitle, reisSeoTitle(locale, null));
-    assert.equal(REIS.editions[locale].seoDescription, reisDescription(locale, null));
+    assert.equal(REIS.editions[locale].seoTitle, reisSeoTitle(locale, bcn));
+    assert.equal(REIS.editions[locale].seoDescription, reisDescription(locale, bcn));
   }
   // A notes field must be filled in every language.
   const reus = ANNOUNCED_2027.towns.reus!;
@@ -821,7 +823,9 @@ test("1 Dec 2026: the Barcelona FAQ says the Christmas programme is due on Frida
     } else assert.ok(!all.includes(words[locale]), `${locale}: no future tense once REIS_AS_OF is past 4 Dec`);
   }
   const today = new Date().toISOString().slice(0, 10);
+  // Satisfied once the page was re-read after the programme came out: REIS_AS_OF past 4 Dec, or Barcelona's slot filled
+  // from a read on or after that day (4 Dec 2026: the parade page had 2027's at 10:57).
   if (today > BARCELONA_PROGRAMME_DUE.date) {
-    assert.ok(asOf > BARCELONA_PROGRAMME_DUE.date, `On ${today} the FAQ still says Barcelona publishes its programme on 4 Dec: re-read barcelona.cat/nadal and the parade page, fill ANNOUNCED_2027.barcelona if it is out, move REIS_AS_OF / REIS_TOWNS_AS_OF, publish ?only=reis-2027`);
+    assert.ok(asOf > BARCELONA_PROGRAMME_DUE.date || (announced.barcelona !== null && announced.barcelona.read >= BARCELONA_PROGRAMME_DUE.date), `On ${today} the FAQ still says Barcelona publishes its programme on 4 Dec: re-read barcelona.cat/nadal and the parade page, fill ANNOUNCED_2027.barcelona if it is out, move REIS_AS_OF / REIS_TOWNS_AS_OF, publish ?only=reis-2027`);
   }
 });
