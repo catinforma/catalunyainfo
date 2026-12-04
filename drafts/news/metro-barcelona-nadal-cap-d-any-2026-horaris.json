@@ -1,0 +1,55 @@
+{
+  "id": "metro-barcelona-nadal-cap-d-any-2026-horaris",
+  "hub": {
+    "ca": "/ca/guies/transport-nadal-cap-d-any-barcelona/",
+    "es": "/es/guias/transporte-navidad-nochevieja-barcelona/"
+  },
+  "image": "/img/16x9/horaris-metro-catalunya-l1.jpg",
+  "imageAlt": {
+    "ca": "Andana de la línia 1 del metro de Barcelona a l'estació de Catalunya",
+    "es": "Andén de la línea 1 del metro de Barcelona en la estación de Catalunya"
+  },
+  "hubLabel": {
+    "ca": "Transport per Nadal i Cap d'Any 2026-27: metro, bus, Rodalies, FGC i tram",
+    "es": "Transporte en Navidad y Nochevieja 2026-27: metro, bus, Rodalies, FGC y tranvía"
+  },
+  "sources": [
+    {
+      "url": "https://noticies.tmb.cat/sala-de-premsa/transport-public-de-tmb-punt-nadal-2026",
+      "publisher": "TMB",
+      "title": "El transport públic de TMB, a punt per al Nadal 2026 (04.12.2026)",
+      "quote": "Com és habitual, la nit de Cap d’Any, la que va del dijous, 31 de desembre, al divendres, 1 de gener, Any Nou, el metro donarà servei de manera ininterrompuda fins a les 2 de la matinada de divendres a dissabte 2 de gener.",
+      "readAt": "2026-12-04T15:32:38+01:00"
+    },
+    {
+      "url": "https://www.atm.cat/w/ndp-nadal-2026",
+      "publisher": "Autoritat del Transport Metropolità (ATM)",
+      "title": "Horaris i reforços especials de la xarxa de transport durant els festius de desembre i els dies de Nadal (04.12.2026)",
+      "quote": "La nit del 31 de desembre a l’1 de gener, el metro de Barcelona i TRAM Barcelona oferiran servei ininterromput.",
+      "readAt": "2026-12-04T15:32:39+01:00"
+    },
+    {
+      "url": "https://www.tmb.cat/ca/transport-barcelona/horari-metro-bus",
+      "publisher": "TMB",
+      "title": "Horaris del metro de Barcelona (horari general)",
+      "quote": "La darrera hora indicada és l'hora en què surten els últims trens de cada extrem de les línies de metro.",
+      "readAt": "2026-12-04T15:34:00+01:00"
+    }
+  ],
+  "ca": {
+    "title": "Metro de Barcelona per Nadal i Cap d'Any 2026: tota la nit el 26 i el 31 de desembre",
+    "seoTitle": "Metro de Barcelona per Nadal i Cap d'Any 2026: horaris",
+    "description": "Metro: el 24/12 fins a les 23:00, el 25/12 de 5:00 a 2:00 i tota la nit el 26 i el 31, fins a les 2:00 del 2 de gener. Bus, NitBus i TRAM, dia a dia.",
+    "lead": "TMB i l'ATM han publicat avui els horaris de Nadal: el metro de Barcelona tanca a les 23:00 la Nit de Nadal (dijous 24), circula de 5:00 a 2:00 el dia de Nadal i funciona tota la nit el 26 de desembre i la de Cap d'Any, sense parar fins a les 2:00 de la matinada del dissabte 2 de gener. El 24, els autobusos de TMB fan l'última sortida a les 22:00.",
+    "body": "## Metro, dia a dia\n\n- **Dijous 24 de desembre, Nit de Nadal:** fins a les 23:00.\n- **Divendres 25, Nadal:** de 5:00 a 2:00 de la matinada.\n- **Dissabte 26, Sant Esteve:** tota la nit, com tots els dissabtes.\n- **Dijous 31, Cap d'Any:** sense interrupció tota la nit i tot l'1 de gener, fins a les 2:00 de la matinada del divendres 1 al dissabte 2.\n- **Dimarts 5 de gener, Nit de Reis:** fins a les 2:00.\n- **Dimecres 6 de gener, Reis:** la nota de TMB no en diu res; s'aplica l'horari general dels festius entre setmana, de 5:00 a 24:00.\n\nL'hora de tancament és la de sortida dels últims trens des de cada extrem de la línia. Els dissabtes de Nadal, l'L1 i l'L5 tenen dos trens més. Aquest pont: dissabte 5 tota la nit, dilluns 7 fins a les 2:00 i dimarts 8 fins a mitjanit.\n\n## Bus de TMB i NitBus\n\n- **Bus de TMB:** el 24 de desembre, l'última sortida des de les parades d'origen és a les 22:00.\n- **NitBus:** la Nit de Nadal i la de Cap d'Any, servei habitual a totes les línies tota la nit, cada 15-20 minuts (de 23:00 a 5:00).\n- **5 de gener:** les cavalcades poden alterar horaris i recorreguts dels autobusos i del tramvia a la tarda i al vespre.\n\n## TRAM\n\n- **24 de desembre:** darreres sortides a les 22:00.\n- **25 i 26 de desembre i 1 de gener:** fins a les 2:00, amb freqüències de diumenge al Trambaix i de dissabte al Trambesòs.\n- **31 de desembre:** tota la nit.\n- **5 de gener:** fins a les 2:00, amb freqüències de divendres.\n- **6 de gener:** fins a mitjanit, amb freqüències de diumenge.\n\n## FGC\n\nEl 24, fins a les 23:00; el 25, fins a les 2:00; la nit de Cap d'Any, tota la nit a les línies S1, S2, L6, L7, L12 i L8.\n\n## Què encara no s'ha publicat\n\n- **Rodalies:** avui encara no ha publicat el servei de Nadal ni de Cap d'Any.\n- **Metro el 6 de gener:** TMB no el detalla; hi posem l'horari general.\n\nTots els operadors, dia a dia, a [l'horari del metro de Barcelona](/ca/guies/horaris-metro-barcelona/) i a [Cap d'Any a Barcelona](/ca/guies/cap-d-any-barcelona/).",
+    "slug": "metro-barcelona-nadal-cap-d-any-2026-horaris"
+  },
+  "es": {
+    "title": "Metro de Barcelona en Navidad y Nochevieja 2026: toda la noche el 26 y el 31 de diciembre",
+    "seoTitle": "Metro de Barcelona en Navidad y Nochevieja 2026: horarios",
+    "description": "Metro: el 24/12 hasta las 23:00, el 25/12 de 5:00 a 2:00 y toda la noche el 26 y el 31, hasta las 2:00 del 2 de enero. Bus, NitBus y TRAM, día a día.",
+    "lead": "TMB y la ATM han publicado hoy los horarios de Navidad: el metro de Barcelona cierra a las 23:00 en Nochebuena (jueves 24), circula de 5:00 a 2:00 el día de Navidad y funciona toda la noche el 26 de diciembre y la de Fin de Año, sin parar hasta las 2:00 de la madrugada del sábado 2 de enero. El 24, los autobuses de TMB hacen la última salida a las 22:00.",
+    "body": "## Metro, día a día\n\n- **Jueves 24 de diciembre, Nochebuena:** hasta las 23:00.\n- **Viernes 25, Navidad:** de 5:00 a 2:00 de la madrugada.\n- **Sábado 26, San Esteban:** toda la noche, como todos los sábados.\n- **Jueves 31, Nochevieja:** sin interrupción toda la noche y todo el 1 de enero, hasta las 2:00 de la madrugada del viernes 1 al sábado 2.\n- **Martes 5 de enero, noche de Reyes:** hasta las 2:00.\n- **Miércoles 6 de enero, Reyes:** la nota de TMB no dice nada; se aplica el horario general de los festivos entre semana, de 5:00 a 24:00.\n\nLa hora de cierre es la de salida de los últimos trenes desde cada extremo de la línea. Los sábados de Navidad, la L1 y la L5 tienen dos trenes más. Este puente: sábado 5 toda la noche, lunes 7 hasta las 2:00 y martes 8 hasta medianoche.\n\n## Bus de TMB y NitBus\n\n- **Bus de TMB:** el 24 de diciembre, la última salida desde las paradas de origen es a las 22:00.\n- **NitBus:** en Nochebuena y en Nochevieja, servicio habitual en todas las líneas toda la noche, cada 15-20 minutos (de 23:00 a 5:00).\n- **5 de enero:** las cabalgatas pueden alterar horarios y recorridos de los autobuses y del tranvía por la tarde y por la noche.\n\n## TRAM\n\n- **24 de diciembre:** últimas salidas a las 22:00.\n- **25 y 26 de diciembre y 1 de enero:** hasta las 2:00, con frecuencias de domingo en el Trambaix y de sábado en el Trambesòs.\n- **31 de diciembre:** toda la noche.\n- **5 de enero:** hasta las 2:00, con frecuencias de viernes.\n- **6 de enero:** hasta medianoche, con frecuencias de domingo.\n\n## FGC\n\nEl 24, hasta las 23:00; el 25, hasta las 2:00; en Nochevieja, toda la noche en las líneas S1, S2, L6, L7, L12 y L8.\n\n## Qué aún no se ha publicado\n\n- **Rodalies:** hoy aún no ha publicado el servicio de Navidad ni de Nochevieja.\n- **Metro el 6 de enero:** TMB no lo detalla; ponemos el horario general.\n\nTodos los operadores, día a día, en [el horario del metro de Barcelona](/es/guias/horarios-metro-barcelona/) y en [Nochevieja en Barcelona](/es/guias/nochevieja-barcelona/).",
+    "slug": "metro-barcelona-navidad-nochevieja-2026-horarios"
+  }
+}
