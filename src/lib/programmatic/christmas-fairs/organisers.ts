@@ -321,9 +321,24 @@ const SANTA_LLUCIA_SITE = "https://firadesantallucia.cat";
  *     programa, dates i horaris durant la mateixa fira … al telèfon d'informació de la fira: 647 146 688";
  *   - calendar unchanged ("Laborables: de 10:00 a 21:00 Festius i vigílies: de 10:00 a 21:00");
  *   - Agenda Cultural entry unchanged ("Darrera actualització: 17/11/2026", "Activitat gratuïta"): `free`.
+ *
+ * Re-read on 4 Dec 2026, 18:24 CET (worker 45B, curl + grep; © Associació Fira de Santa Llúcia 2026): home ("211
+ * parades", "180 parades dedicades exclusivament als productes nadalencs", "31 parades d'artesania", "obrirà les
+ * portes el pròxim 27 de novembre", "romandrà oberta fins al 23 de desembre"), calendar ("Calendari - 2026",
+ * "Laborables: de 10:00 a 21:00", "Festius i vigílies: de 10:00 a 21:00", 27 Nov-23 Dec marked), the tió days
+ * and the Carassa unchanged; the Diada now also lists "11:50 h - Inici de l'esbart amb el Ball d'Homenatge" and,
+ * at 11:55, the Esbart "(secció infantil i juvenil) ... i lliurament del Firaire d'Honor especial a familiars i
+ * amics de Montserrat Garrich"; the carpet "desfeta i trepitjada el diumenge 13 al matí per malalts i familiars
+ * de malalties neurodegeneratives i neuromusculars". Agenda Cultural ("Darrera actualització: 17/11/2026", "Inici:
+ * 27/11/2026", "Fi: 23/12/2026", "de 10 a 21 h") and barcelona.cat/nadal ("Quan : del 27 de novembre al 23 de
+ * desembre") unchanged. 13 December is Santa Llúcia's day (the organiser's history page: "el dia de Sta. Llúcia").
  */
+/** Every day of the fair, 10:00-21:00 (calendar page: "Laborables: de 10:00 a 21:00 Festius i vigílies: de 10:00 a 21:00"). */
+const SL_HOURS = { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" } as const;
+const SL_TIO_FULL = { ca: "Tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h", es: "Tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h", en: "Giant tió, 11:00-13:30 and 16:30-19:30" } as const;
+const SL_STALLS_ONLY = { ca: "Parades; cap activitat al programa", es: "Puestos; ninguna actividad en el programa", en: "Stalls; nothing on the programme" } as const;
 const SANTA_LLUCIA_DETAILS: FairDetails = {
-  readOn: "2026-12-03",
+  readOn: "2026-12-04",
   times: { opens: "10:00", closes: "21:00" },
   organizer: { name: "Associació Fira de Santa Llúcia", url: `${SANTA_LLUCIA_SITE}/` },
   free: true,
@@ -332,35 +347,45 @@ const SANTA_LLUCIA_DETAILS: FairDetails = {
     es: "211: 180 de productos de Navidad (belenes, figuras, musgo, árboles) y 31 de artesanía y regalo",
     en: "211: 180 with Christmas goods (nativity scenes, figures, moss, trees) and 31 with crafts and gifts",
   },
+  // 4 Dec 2026 (worker 45B): every day left, so each day's hours are explicit ("cada dia" on the calendar page),
+  // with the organiser's activities where it lists any; SL_STALLS_ONLY where activitats.php lists none.
   days: [
-    { date: "2026-12-04", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, de 16.30 a 19.30 h", es: "Tió gigante, de 16.30 a 19.30 h", en: "Giant tió, 16:30-19:30" } },
-    { date: "2026-12-05", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h", es: "Tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h", en: "Giant tió, 11:00-13:30 and 16:30-19:30" } },
-    { date: "2026-12-06", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h", es: "Tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h", en: "Giant tió, 11:00-13:30 and 16:30-19:30" } },
-    { date: "2026-12-07", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h", es: "Tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h", en: "Giant tió, 11:00-13:30 and 16:30-19:30" } },
-    { date: "2026-12-08", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h", es: "Tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h", en: "Giant tió, 11:00-13:30 and 16:30-19:30" } },
-    { date: "2026-12-11", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, de 16.30 a 19.30 h", es: "Tió gigante, de 16.30 a 19.30 h", en: "Giant tió, 16:30-19:30" } },
+    { date: "2026-12-04", hours: SL_HOURS, what: { ca: "Tió gegant, de 16.30 a 19.30 h", es: "Tió gigante, de 16.30 a 19.30 h", en: "Giant tió, 16:30-19:30" } },
+    { date: "2026-12-05", hours: SL_HOURS, what: SL_TIO_FULL },
+    { date: "2026-12-06", hours: SL_HOURS, what: SL_TIO_FULL },
+    { date: "2026-12-07", hours: SL_HOURS, what: SL_TIO_FULL },
+    { date: "2026-12-08", hours: SL_HOURS, what: SL_TIO_FULL },
+    { date: "2026-12-09", hours: SL_HOURS, what: SL_STALLS_ONLY },
+    { date: "2026-12-10", hours: SL_HOURS, what: SL_STALLS_ONLY },
+    { date: "2026-12-11", hours: SL_HOURS, what: { ca: "Tió gegant, de 16.30 a 19.30 h", es: "Tió gigante, de 16.30 a 19.30 h", en: "Giant tió, 16:30-19:30" } },
     {
       date: "2026-12-12",
-      hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" },
+      hours: SL_HOURS,
       what: {
-        ca: "Diada de les Tradicions des de les 11 h: titelles a les 11.05 h, esbart, Firaire d'Honor a les 12.50 h; Carassa a les 12 h; catifes florals; tió gegant a la tarda",
-        es: "Diada de las Tradiciones desde las 11 h: títeres a las 11.05 h, esbart, Firaire d'Honor a las 12.50 h; Carassa a las 12 h; alfombras florales; tió gigante por la tarde",
-        en: "Traditions day from 11:00: puppets at 11:05, folk dance, Firaire d'Honor award at 12:50; the Carassa at 12:00; flower carpets; giant tió in the afternoon",
+        ca: "Diada de les Tradicions des de les 11 h: titelles a les 11.05 h, esbart a les 11.50 h, Firaire d'Honor a les 12.50 h; Carassa a les 12 h; catifes florals; tió gegant a la tarda",
+        es: "Diada de las Tradiciones desde las 11 h: títeres a las 11.05 h, esbart a las 11.50 h, Firaire d'Honor a las 12.50 h; Carassa a las 12 h; alfombras florales; tió gigante por la tarde",
+        en: "Traditions day from 11:00: puppets at 11:05, folk dance from 11:50, Firaire d'Honor award at 12:50; the Carassa at 12:00; flower carpets; giant tió in the afternoon",
       },
     },
     {
       date: "2026-12-13",
-      hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" },
+      hours: SL_HOURS,
       what: {
-        ca: "Carassa a les 12 h; tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h; al matí, es desfà la catifa de La Marató",
-        es: "Carassa a las 12 h; tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h; por la mañana se deshace la alfombra de La Marató",
-        en: "The Carassa at 12:00; giant tió, 11:00-13:30 and 16:30-19:30; in the morning, the Marató flower carpet is walked over",
+        ca: "Dia de Santa Llúcia: Carassa a les 12 h; tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h; al matí, malalts i familiars desfan la catifa floral de La Marató",
+        es: "Día de Santa Llúcia: Carassa a las 12 h; tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h; por la mañana, enfermos y familiares deshacen la alfombra floral de La Marató",
+        en: "Saint Lucy's day: the Carassa at 12:00; giant tió, 11:00-13:30 and 16:30-19:30; in the morning, patients and their families walk over the Marató flower carpet",
       },
     },
-    { date: "2026-12-18", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Tió gegant, de 16.30 a 19.30 h", es: "Tió gigante, de 16.30 a 19.30 h", en: "Giant tió, 16:30-19:30" } },
-    { date: "2026-12-19", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Carassa a les 12 h; tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h (últim dia)", es: "Carassa a las 12 h; tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h (último día)", en: "The Carassa at 12:00; giant tió, 11:00-13:30 and 16:30-19:30 (its last day)" } },
-    { date: "2026-12-20", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Carassa a les 12 h", es: "Carassa a las 12 h", en: "The Carassa at 12:00" } },
-    { date: "2026-12-23", hours: { ca: "10 a 21 h", es: "10 a 21 h", en: "10:00-21:00" }, what: { ca: "Últim dia de la fira", es: "Último día de la feria", en: "The fair's last day" } },
+    { date: "2026-12-14", hours: SL_HOURS, what: SL_STALLS_ONLY },
+    { date: "2026-12-15", hours: SL_HOURS, what: SL_STALLS_ONLY },
+    { date: "2026-12-16", hours: SL_HOURS, what: SL_STALLS_ONLY },
+    { date: "2026-12-17", hours: SL_HOURS, what: SL_STALLS_ONLY },
+    { date: "2026-12-18", hours: SL_HOURS, what: { ca: "Tió gegant, de 16.30 a 19.30 h", es: "Tió gigante, de 16.30 a 19.30 h", en: "Giant tió, 16:30-19:30" } },
+    { date: "2026-12-19", hours: SL_HOURS, what: { ca: "Carassa a les 12 h; tió gegant, d'11 a 13.30 h i de 16.30 a 19.30 h (últim dia)", es: "Carassa a las 12 h; tió gigante, de 11 a 13.30 h y de 16.30 a 19.30 h (último día)", en: "The Carassa at 12:00; giant tió, 11:00-13:30 and 16:30-19:30 (its last day)" } },
+    { date: "2026-12-20", hours: SL_HOURS, what: { ca: "Carassa a les 12 h", es: "Carassa a las 12 h", en: "The Carassa at 12:00" } },
+    { date: "2026-12-21", hours: SL_HOURS, what: SL_STALLS_ONLY },
+    { date: "2026-12-22", hours: SL_HOURS, what: SL_STALLS_ONLY },
+    { date: "2026-12-23", hours: SL_HOURS, what: { ca: "Últim dia de la fira", es: "Último día de la feria", en: "The fair's last day" } },
   ],
   programme: [
     {
@@ -374,9 +399,9 @@ const SANTA_LLUCIA_DETAILS: FairDetails = {
       en: "**Giant tió** (the Catalan Christmas log) for children under 12, this year in support of La Marató charity telethon: on 5, 6, 7, 8, 13 and 19 December, 11:00 to 13:30 and 16:30 to 19:30; on 4, 11, 12 and 18 December, 16:30 to 19:30 only. Each child gets a sweet.",
     },
     {
-      ca: "**Dissabte 12 de desembre, 33a Diada de les Tradicions i Costums Nadalencs:** a les 11 h, presentació; a les 11.05 h, titelles «Contes de Nadal» (Titelles Sebastià Vergés, amb llengua de signes); a les 11.55 h, l'Esbart Català de Dansaires; a les 12.50 h, el Firaire d'Honor 2026 a l'alcalde Jaume Collboni; a les 13 h, «Som patrimoni!», i a les 13.40 h, balls de Nadal amb Som-hi Dansa. El mateix dia, dues catifes florals de la Federació Catalana de Catifaires.",
-      es: "**Sábado 12 de diciembre, 33.ª Diada de las Tradiciones y Costumbres Navideñas:** a las 11 h, presentación; a las 11.05 h, títeres «Contes de Nadal» (Titelles Sebastià Vergés, con lengua de signos); a las 11.55 h, el Esbart Català de Dansaires; a las 12.50 h, el Firaire d'Honor 2026 al alcalde Jaume Collboni; a las 13 h, «Som patrimoni!», y a las 13.40 h, bailes de Navidad con Som-hi Dansa. El mismo día, dos alfombras florales de la Federació Catalana de Catifaires.",
-      en: "**Saturday 12 December, the 33rd Christmas Traditions Day:** 11:00, opening words; 11:05, the puppet show \"Contes de Nadal\" (Titelles Sebastià Vergés, with sign language); 11:55, the Esbart Català de Dansaires folk dancers; 12:50, the 2026 Firaire d'Honor award to Mayor Jaume Collboni; 13:00, \"Som patrimoni!\"; 13:40, Christmas dances with Som-hi Dansa. The same day, two flower carpets by the Catalan carpet-makers' federation.",
+      ca: "**Dissabte 12 de desembre, 33a Diada de les Tradicions i Costums Nadalencs:** a les 11 h, presentació; a les 11.05 h, titelles «Contes de Nadal» (Titelles Sebastià Vergés, amb llengua de signes); a les 11.50 h, el Ball d'Homenatge, i a les 11.55 h, l'Esbart Català de Dansaires (secció infantil i juvenil) i el Firaire d'Honor especial a familiars i amics de Montserrat Garrich; a les 12.50 h, el Firaire d'Honor 2026 a l'alcalde Jaume Collboni; a les 13 h, «Som patrimoni!», i a les 13.40 h, balls de Nadal amb Som-hi Dansa. El mateix dia, dues catifes florals de la Federació Catalana de Catifaires.",
+      es: "**Sábado 12 de diciembre, 33.ª Diada de las Tradiciones y Costumbres Navideñas:** a las 11 h, presentación; a las 11.05 h, títeres «Contes de Nadal» (Titelles Sebastià Vergés, con lengua de signos); a las 11.50 h, el Ball d'Homenatge, y a las 11.55 h, el Esbart Català de Dansaires (sección infantil y juvenil) y el Firaire d'Honor especial a familiares y amigos de Montserrat Garrich; a las 12.50 h, el Firaire d'Honor 2026 al alcalde Jaume Collboni; a las 13 h, «Som patrimoni!», y a las 13.40 h, bailes de Navidad con Som-hi Dansa. El mismo día, dos alfombras florales de la Federació Catalana de Catifaires.",
+      en: "**Saturday 12 December, the 33rd Christmas Traditions Day:** 11:00, opening words; 11:05, the puppet show \"Contes de Nadal\" (Titelles Sebastià Vergés, with sign language); 11:50, the Ball d'Homenatge (tribute dance); 11:55, the Esbart Català de Dansaires children's and youth folk dancers and a special Firaire d'Honor to Montserrat Garrich's family and friends; 12:50, the 2026 Firaire d'Honor award to Mayor Jaume Collboni; 13:00, \"Som patrimoni!\"; 13:40, Christmas dances with Som-hi Dansa. The same day, two flower carpets by the Catalan carpet-makers' federation.",
     },
     {
       ca: "**La Carassa de Nadal**, cercavila pel Barri Gòtic amb música i caramels: dissabtes i diumenges 12, 13, 19 i 20 de desembre, a les 12 h, des de l'avinguda de la Catedral.",
@@ -1336,8 +1361,8 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     place: "Avinguda de la Catedral",
     url: "https://agenda.cultura.gencat.cat/ca/activitat.html/2026110300020",
     publisher: "Agenda Cultural de Catalunya (Generalitat de Catalunya)",
-    // Re-read 28 Nov 2026: unchanged. "Cada dia": the organiser's calendar (SANTA_LLUCIA_DETAILS) gives 10:00-21:00 for weekdays, holidays and eves, every day marked.
-    readOn: "2026-12-03",
+    // Re-read 28 Nov, 3 Dec and 4 Dec 2026: unchanged. "Cada dia": the organiser's calendar (SANTA_LLUCIA_DETAILS) gives 10:00-21:00 for weekdays, holidays and eves, every day marked.
+    readOn: "2026-12-04",
     quote: "Inici: 27/11/2026 Fi: 23/12/2026 … Horari: de 10 a 21 h",
     replaces: "agenda:2026110300020",
     hours: { ca: "cada dia, de 10 a 21 h", es: "todos los días, de 10 a 21 h", en: "daily, 10:00 to 21:00" },

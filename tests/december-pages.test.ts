@@ -19,7 +19,7 @@ import {
   runWords,
 } from "../src/lib/content/batch02/december-bridge.ts";
 import { dayDate } from "../src/lib/content/batch02/festive.ts";
-import { FIGURES_CHECKED, MARATO, MARATO_GUIDE, MARATO_REREAD_BY, MARATO_VERIFIED, PROGRAMME, PROGRAMME_CHECKED } from "../src/lib/content/batch02/marato.ts";
+import { FIGURES_CHECKED, MARATO, MARATO_GUIDE, MARATO_PRE_EVENT_REREAD_BY, MARATO_REREAD_BY, MARATO_VERIFIED, PROGRAMME, PROGRAMME_CHECKED } from "../src/lib/content/batch02/marato.ts";
 import { B2_PATHS, withReadNext, type B2Article } from "../src/lib/content/batch02/shared.ts";
 import { SHOPS } from "../src/lib/content/batch02/shops.ts";
 import { ARTICLE_PATHS } from "../src/lib/content/features/shared.ts";
@@ -420,8 +420,8 @@ test("no other edition's figures are printed as 2026's", () => {
     }
     assert.ok(body.includes(locale === "ca" ? "9.30" : "9:30"), `${locale}: the start time`);
   }
-  // 2 Dec 2026 (worker 28C): programme, donation, disc, audience and volunteering pages re-read; times unchanged.
-  assert.equal(PROGRAMME_CHECKED, "2026-12-02");
+  // 2 Dec 2026 (worker 28C) and 4 Dec 2026 (worker 45B): programme, donation, disc, audience and volunteering pages re-read; times unchanged.
+  assert.equal(PROGRAMME_CHECKED, "2026-12-04");
 });
 
 test("La Marató: the day's essentials come first (24 Nov 2026): hours and phone in the key facts, donating before the cause, then events near you and last year's total", () => {
@@ -463,6 +463,20 @@ test("La Marató: the day's essentials come first (24 Nov 2026): hours and phone
 function hmLike(time: string): string {
   return time.replace(".", ":");
 }
+
+test("La Marató (4 Dec 2026, 45B): the first two key facts answer when it is and how to give", () => {
+  for (const locale of LOCALES) {
+    const facts = MARATO_GUIDE.editions[locale].blocks.find((b) => b.type === "keyFacts") as { items: { label: string; value: string }[] };
+    assert.ok(facts.items[0]!.value.includes(locale === "ca" ? "13 de desembre" : locale === "es" ? "13 de diciembre" : "13 December"), `${locale}: date first`);
+    const give = facts.items[1]!.value;
+    for (const part of [MARATO.bizum, PROGRAMME.phone]) assert.ok(give.includes(part), `${locale}: ${part} in the second key fact`);
+  }
+});
+
+test("date guard: La Marató's programme, donation channels and phone line are re-read by MARATO_PRE_EVENT_REREAD_BY (the day before)", () => {
+  const today = new Date().toISOString().slice(0, 10);
+  assert.ok(today < MARATO_PRE_EVENT_REREAD_BY, `From ${MARATO_PRE_EVENT_REREAD_BY}: re-read 3Cat's programme news (PROGRAMME.news), the donation page and marato.voluntariat.org before Sunday 13 December, update PROGRAMME_CHECKED and set MARATO_PRE_EVENT_REREAD_BY to "2026-12-14" (marato.ts).`);
+});
 
 test("date guard: La Marató's page is re-read and put in the past tense by MARATO_REREAD_BY (the day after the programme)", () => {
   const today = new Date().toISOString().slice(0, 10);

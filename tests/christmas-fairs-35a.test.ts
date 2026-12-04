@@ -125,3 +125,16 @@ test("39B (4 Dec): Caldes is placed where its organiser puts it on the long week
   assert.match(caldes.hours!.ca, /només a la plaça de la Font del Lleó/);
   for (const id of Object.values(IDS)) if (id !== IDS.santaLlucia) assert.equal(fair(id).details!.readOn, "2026-12-04", id);
 });
+
+test("45B (4 Dec 2026): Santa Llúcia's day table gives the hours of every day left, 4-23 Dec, and names 13 December as Santa Llúcia's day", () => {
+  const days = fair(IDS.santaLlucia).details!.days!;
+  const expected: string[] = [];
+  for (let d = 4; d <= 23; d++) expected.push(`2026-12-${String(d).padStart(2, "0")}`);
+  assert.deepEqual(days.map((d) => d.date), expected);
+  for (const d of days) assert.equal(d.hours.ca, "10 a 21 h", d.date);
+  const santaLlucia = days.find((d) => d.date === "2026-12-13")!;
+  assert.match(santaLlucia.what.ca, /^Dia de Santa Llúcia/);
+  assert.match(santaLlucia.what.es, /^Día de Santa Llúcia/);
+  assert.match(santaLlucia.what.en, /^Saint Lucy's day/);
+  assert.equal(fair(IDS.santaLlucia).details!.readOn, "2026-12-04");
+});
