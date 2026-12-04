@@ -1079,11 +1079,19 @@ export function mondaySection2027(iso: string, kind: DayKind2027, next: NextYear
     const atLeast = pending ? L("almenys ", "al menos ", "at least ") : "";
     const n = placesPhrase(on.places, locale);
     const source = pending ? pendingClause(on.places, locale) : "";
-    catalonia += L(
-      ` El ${m} sí que és festa local ${atLeast}a ${n}, com ${topTowns(on.places, 3, "ca")}${source}.`,
-      ` El ${m} sí es fiesta local ${atLeast}en ${n}, como ${topTowns(on.places, 3, "es")}${source}.`,
-      ` ${capitalize(m)} is a local holiday in ${atLeast}${n}, such as ${topTowns(on.places, 3, "en")}${source}.`,
-    );
+    // One place: name it, without "at least 1 town, such as".
+    const one = on.places.length === 1 && !on.places[0]!.parent;
+    catalonia += one
+      ? L(
+          ` El ${m} sí que és festa local a ${topTowns(on.places, 1, "ca")}${source}.`,
+          ` El ${m} sí es fiesta local en ${topTowns(on.places, 1, "es")}${source}.`,
+          ` ${capitalize(m)} is a local holiday in ${topTowns(on.places, 1, "en")}${source}.`,
+        )
+      : L(
+          ` El ${m} sí que és festa local ${atLeast}a ${n}, com ${topTowns(on.places, 3, "ca")}${source}.`,
+          ` El ${m} sí es fiesta local ${atLeast}en ${n}, como ${topTowns(on.places, 3, "es")}${source}.`,
+          ` ${capitalize(m)} is a local holiday in ${atLeast}${n}, such as ${topTowns(on.places, 3, "en")}${source}.`,
+        );
   }
 
   const scope = spainScope(monday);

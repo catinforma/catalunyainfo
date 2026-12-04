@@ -260,16 +260,16 @@ test("local days: the shared local dates are council-approved days of at least t
       assert.ok(p.parent ? c.nuclei?.some((n) => n.name === p.name && n.dates.includes(iso)) : c.local.includes(iso), `${iso} ${p.name}`);
     }
   }
-  assert.deepEqual(nextYearPlacesOn("2027-09-24").places.map((p) => p.name), ["Barcelona", "l'Hospitalet de Llobregat", "Montcada i Reixac", "Sant Joan Despí", "Santa Coloma de Farners", "Sils", "Artesa de Segre", "Alguaire", "Alforja"]);
+  assert.deepEqual(nextYearPlacesOn("2027-09-24").places.map((p) => p.name), ["Barcelona", "l'Hospitalet de Llobregat", "Santa Coloma de Gramenet", "Montcada i Reixac", "Sant Joan Despí", "Santa Coloma de Farners", "Almacelles", "Sils", "Artesa de Segre", "Alguaire", "Alforja", "Viver de Segarra", "Sant Mori"]);
   assert.deepEqual(nextYearPlacesOn("2027-06-29").places.map((p) => p.name), ["Reus", "Sant Cugat del Vallès", "Rubí", "Figueres", "Gavà", "Cambrils", "el Masnou", "Canet de Mar", "Abrera", "Premià de Dalt", "les Cases d’Alcanar", "l'Ametlla de Mar", "Montbrió del Camp", "Sant Pere de Torelló", "Sant Pere de Riudebitlles", "Malpàs", "Sant Pere Pescador", "Vilanova de Bellpuig", "Montagut i Oix", "Palau-sator", "Sant Pere Sallavinera", "Albanyà"]);
   // Labelled pending, with "at least", and each council's act among the sources.
   const may = dateContent("2027-05-17", "ca");
-  assert.match(may.answer, /almenys a 84 municipis i 13 nuclis, entre els quals Barcelona, l'Hospitalet de Llobregat i Badalona, segons els ajuntaments \(pendent de l'ordre del DOGC\)/);
+  assert.match(may.answer, /almenys a 92 municipis i 13 nuclis, entre els quals Barcelona, l'Hospitalet de Llobregat i Badalona, segons els ajuntaments \(pendent de l'ordre del DOGC\)/);
   assert.match(may.local.note ?? "", /encara no són oficials/);
   assert.ok(may.extraSources?.some((s) => s.url === COUNCIL_2027.barcelona!.source.url));
-  assert.match(dateContent("2027-03-19", "en").answer, /local holiday in at least 7 towns and 1 village: Castellar del Vallès, la Llagosta, Amer, Vallverd \(Ivars d'Urgell\), el Poal, Sant Ferriol, Alcanó and Beuda, as approved by their councils \(pending the DOGC order\)/);
+  assert.match(dateContent("2027-03-19", "en").answer, /local holiday in at least 8 towns and 1 village: Castellar del Vallès, la Llagosta, Besalú, Amer, Vallverd \(Ivars d'Urgell\), el Poal, Sant Ferriol, Alcanó and Beuda, as approved by their councils \(pending the DOGC order\)/);
   // 15 August is a Sunday: the Monday's council-approved local days are named.
-  assert.match(dateContent("2027-08-15", "ca").answerNote[0]!, /^El dilluns 16 d'agost és festa local a Martorell, Banyoles, Cubelles, Arenys de Mar, Deltebre, la Bisbal d'Empordà, Santa Coloma de Cervelló, Capellades, Alcover, Castellbell i el Vilar, Falset, Linyola, Amer, la Secuita, l’Argilaga \(la Secuita\), Santa Pau, Olost, Vilanova de la Barca, Aiguamúrcia, Alba, Masbarrat i les Destres \(Aiguamúrcia\), Agullana, Salomó, Vilaller, el Molar, la Coma i la Pedra, Rocafort de Queralt, Talamanca, Sant Guim de la Plana, Castellfollit de Riubregós i Vilanova de Prades, segons/);
+  assert.match(dateContent("2027-08-15", "ca").answerNote[0]!, /^El dilluns 16 d'agost és festa local a Martorell, Banyoles, Cubelles, Arenys de Mar, Deltebre, la Bisbal d'Empordà, Santa Coloma de Cervelló, Capellades, Alcover, la Bisbal del Penedès, Castellbell i el Vilar, Falset, Linyola, Amer, Cantonigròs \(l'Esquirol\), la Secuita, l’Argilaga \(la Secuita\), Santa Pau, Olost, Vilanova de la Barca, Albarca \(Cornudella de Montsant\), Siurana \(Cornudella de Montsant\), Aiguamúrcia, Alba, Masbarrat i les Destres \(Aiguamúrcia\), Agullana, Mas de Barberans, Salomó, Vilaller, Soriguera, el Molar, la Coma i la Pedra, Rocafort de Queralt, Talamanca, Sant Guim de la Plana, Castellfollit de Riubregós i Vilanova de Prades, segons/);
 });
 
 test("local days: once local-2027.json holds the DOGC order, it replaces the councils' days on every date page", () => {

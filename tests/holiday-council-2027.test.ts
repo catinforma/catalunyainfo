@@ -758,6 +758,116 @@ const COUNCIL_DOMAIN: Record<string, string> = {
   "la-granadella": "media.seu-e.cat/acteca/2510180001/",
   // The council's own actes folder on the AOC e-seu (entity 2507880001: INE 25078 plus check digit).
   corbins: "media.seu-e.cat/acteca/2507880001/",
+  // Added 4 Dec 2026.
+  // The council's own actes folder on the AOC e-seu (entity 803510007: INE 08035 plus check digit).
+  calella: "media.seu-e.cat/acteca/803510007/",
+  esparreguera: "esparreguera.cat",
+  // The council's own actes folder on the AOC e-seu (entity 824570005: INE 08245 plus check digit).
+  "santa-coloma-de-gramenet": "media.seu-e.cat/acteca/824570005/",
+  // The council's own actes folder on the AOC e-seu (entity 825080001: INE 08250 plus check digit).
+  "santa-margarida-de-montbui": "media.seu-e.cat/acteca/825080001/",
+  // The council's own actes folder on the AOC e-seu (entity 828240003: INE 08282 plus check digit).
+  tiana: "media.seu-e.cat/acteca/828240003/",
+  // The council's own actes folder on the AOC e-seu (entity 826710007: INE 08267 plus check digit).
+  sentmenat: "media.seu-e.cat/acteca/826710007/",
+  // The council's own actes folder on the AOC e-seu (entity 2501940003: INE 25019 plus check digit).
+  almacelles: "media.seu-e.cat/acteca/2501940003/",
+  // The council's own actes folder on the AOC e-seu (entity 4315670005: INE 43156 plus check digit).
+  ulldecona: "media.seu-e.cat/acteca/4315670005/",
+  // The council's own actes folder on the AOC e-seu (entity 4305090004: INE 43050 plus check digit).
+  creixell: "media.seu-e.cat/acteca/4305090004/",
+  // The council's own actes folder on the AOC e-seu (entity 1716370005: INE 17163 plus check digit).
+  "sant-gregori": "media.seu-e.cat/acteca/1716370005/",
+  // The council's own actes folder on the AOC e-seu (entity 4302870005: INE 43028 plus check digit).
+  "la-bisbal-del-penedes": "media.seu-e.cat/acteca/4302870005/",
+  // The council's own actes folder on the AOC e-seu (entity 4301920002: INE 43019 plus check digit).
+  asco: "media.seu-e.cat/acteca/4301920002/",
+  // The council's own actes folder on the AOC e-seu (entity 1701950006: INE 17019 plus check digit).
+  besalu: "media.seu-e.cat/acteca/1701950006/",
+  // The council's own actes folder on the AOC e-seu (entity 2504850006: INE 25048 plus check digit).
+  "bell-lloc-d-urgell": "media.seu-e.cat/acteca/2504850006/",
+  // The council's own actes folder on the AOC e-seu (entity 2514250006: INE 25142 plus check digit).
+  "montoliu-de-lleida": "media.seu-e.cat/acteca/2514250006/",
+  // The council's own actes folder on the AOC e-seu (entity 2519450006: INE 25194 plus check digit).
+  "sant-ramon": "media.seu-e.cat/acteca/2519450006/",
+  // The council's own actes folder on the AOC e-seu (entity 2515220002: INE 25152 plus check digit).
+  "les-oluges": "media.seu-e.cat/acteca/2515220002/",
+  // The council's own actes folder on the AOC e-seu (entity 4304960009: INE 43049 plus check digit).
+  "cornudella-de-montsant": "media.seu-e.cat/acteca/4304960009/",
+  // The council's own actes folder on the AOC e-seu (entity 825410007: INE 08254 plus check digit).
+  "l-esquirol": "media.seu-e.cat/acteca/825410007/",
+  // The council's own actes folder on the AOC e-seu (entity 814450006: INE 08144 plus check digit).
+  olvan: "media.seu-e.cat/acteca/814450006/",
+  // The council's own actes folder on the AOC e-seu (entity 822990004: INE 08229 plus check digit).
+  "sant-mateu-de-bages": "media.seu-e.cat/acteca/822990004/",
+  // The council's own actes folder on the AOC e-seu (entity 803860009: INE 08038 plus check digit).
+  callus: "media.seu-e.cat/acteca/803860009/",
+  // The council's own actes folder on the AOC e-seu (entity 801160009: INE 08011 plus check digit).
+  avia: "media.seu-e.cat/acteca/801160009/",
+  // The council's own actes folder on the AOC e-seu (entity 803990004: INE 08039 plus check digit).
+  campins: "media.seu-e.cat/acteca/803990004/",
+  // The council's own actes folder on the AOC e-seu (entity 4306720002: INE 43067 plus check digit).
+  ginestar: "media.seu-e.cat/acteca/4306720002/",
+  // The council's own actes folder on the AOC e-seu (entity 2500610007: INE 25006 plus check digit).
+  "l-albages": "media.seu-e.cat/acteca/2500610007/",
+  // The council's own actes folder on the AOC e-seu (entity 4301540003: INE 43015 plus check digit).
+  arboli: "media.seu-e.cat/acteca/4301540003/",
+  // The council's own actes folder on the AOC e-seu (entity 4303040003: INE 43030 plus check digit).
+  bonastre: "media.seu-e.cat/acteca/4303040003/",
+  // The council's own actes folder on the AOC e-seu (entity 1706560009: INE 17065 plus check digit).
+  esponella: "media.seu-e.cat/acteca/1706560009/",
+  // The council's own actes folder on the AOC e-seu (entity 2508700000: INE 25087 plus check digit).
+  "esterri-de-cardos": "media.seu-e.cat/acteca/2508700000/",
+  // The council's own actes folder on the AOC e-seu (entity 4300380001: INE 43003 plus check digit).
+  "l-albiol": "media.seu-e.cat/acteca/4300380001/",
+  // The council's own actes folder on the AOC e-seu (entity 4306350006: INE 43063 plus check digit).
+  "la-galera": "media.seu-e.cat/acteca/4306350006/",
+  // The council's own actes folder on the AOC e-seu (entity 4311070005: INE 43110 plus check digit).
+  "la-pobla-de-massaluca": "media.seu-e.cat/acteca/4311070005/",
+  // The council's own actes folder on the AOC e-seu (entity 4317320002: INE 43173 plus check digit).
+  "la-vilella-alta": "media.seu-e.cat/acteca/4317320002/",
+  // The council's own actes folder on the AOC e-seu (entity 811150006: INE 08111 plus check digit).
+  malla: "media.seu-e.cat/acteca/811150006/",
+  // The council's own actes folder on the AOC e-seu (entity 4307640003: INE 43076 plus check digit).
+  marca: "media.seu-e.cat/acteca/4307640003/",
+  // The council's own actes folder on the AOC e-seu (entity 4307700000: INE 43077 plus check digit).
+  "mas-de-barberans": "media.seu-e.cat/acteca/4307700000/",
+  // The council's own actes folder on the AOC e-seu (entity 4308970005: INE 43089 plus check digit).
+  montferri: "media.seu-e.cat/acteca/4308970005/",
+  // The council's own actes folder on the AOC e-seu (entity 1712920002: INE 17129 plus check digit).
+  "pedret-i-marza": "media.seu-e.cat/acteca/1712920002/",
+  // The council's own actes folder on the AOC e-seu (entity 1713870005: INE 17138 plus check digit).
+  portbou: "media.seu-e.cat/acteca/1713870005/",
+  // The council's own actes folder on the AOC e-seu (entity 817990004: INE 08179 plus check digit).
+  rellinars: "media.seu-e.cat/acteca/817990004/",
+  // The council's own actes folder on the AOC e-seu (entity 1718330008: INE 17183 plus check digit).
+  "sant-aniol-de-finestres": "media.seu-e.cat/acteca/1718330008/",
+  // The council's own actes folder on the AOC e-seu (entity 819950006: INE 08199 plus check digit).
+  "sant-bartomeu-del-grau": "media.seu-e.cat/acteca/819950006/",
+  // The council's own actes folder on the AOC e-seu (entity 2519240003: INE 25192 plus check digit).
+  "sant-guim-de-freixenet": "media.seu-e.cat/acteca/2519240003/",
+  // The council's own actes folder on the AOC e-seu (entity 1717290004: INE 17172 plus check digit).
+  "sant-marti-de-llemena": "media.seu-e.cat/acteca/1717290004/",
+  // The council's own actes folder on the AOC e-seu (entity 822860009: INE 08228 plus check digit).
+  "sant-marti-sesgueioles": "media.seu-e.cat/acteca/822860009/",
+  // The council's own actes folder on the AOC e-seu (entity 1717660009: INE 17176 plus check digit).
+  "sant-mori": "media.seu-e.cat/acteca/1717660009/",
+  // The council's own actes folder on the AOC e-seu (entity 824180001: INE 08241 plus check digit).
+  "sant-sadurni-d-osormort": "media.seu-e.cat/acteca/824180001/",
+  // The council's own actes folder on the AOC e-seu (entity 4313840003: INE 43138 plus check digit).
+  "santa-barbara": "media.seu-e.cat/acteca/4313840003/",
+  // The council's own actes folder on the AOC e-seu (entity 2520810007: INE 25208 plus check digit).
+  soriguera: "media.seu-e.cat/acteca/2520810007/",
+  // The council's own actes folder on the AOC e-seu (entity 1719620002: INE 17196 plus check digit).
+  terrades: "media.seu-e.cat/acteca/1719620002/",
+  // The council's own actes folder on the AOC e-seu (entity 2522340003: INE 25223 plus check digit).
+  tora: "media.seu-e.cat/acteca/2522340003/",
+  // The council's own actes folder on the AOC e-seu (entity 1720440003: INE 17204 plus check digit).
+  ulla: "media.seu-e.cat/acteca/1720440003/",
+  // The council's own actes folder on the AOC e-seu (entity 1721800000: INE 17218 plus check digit).
+  vilademuls: "media.seu-e.cat/acteca/1721800000/",
+  // The council's own actes folder on the AOC e-seu (entity 4317790004: INE 43177 plus check digit).
+  vinebre: "media.seu-e.cat/acteca/4317790004/",
 };
 const BULLETINS = ["bop.diba.cat", "ddgi.cat", "dipta.cat", "diputaciolleida.cat"];
 
@@ -804,7 +914,7 @@ test("council data: every entry is a town with a page, two distinct valid 2027 d
     assert.ok(onOfficialDomain(slug, c.source.url), `${slug}: ${c.source.url} is not on the council's own domain or a provincial bulletin`);
     assert.ok(c.source.name.length > 3 && c.source.ref.length > 3, slug);
     assert.ok(["ple", "decret", "junta", "web"].includes(c.act.kind), slug);
-    assert.ok(valid(c.readOn) && c.readOn >= "2026-10-30" && c.readOn <= "2026-11-17", `${slug}: read on ${c.readOn}`);
+    assert.ok(valid(c.readOn) && c.readOn >= "2026-10-30" && c.readOn <= "2026-12-04", `${slug}: read on ${c.readOn}`);
     if (c.act.date) assert.ok(valid(c.act.date) && c.act.date.startsWith(`${YEAR}-`) && c.act.date < c.readOn, `${slug}: act of ${c.act.date}`);
   }
 });
@@ -934,7 +1044,7 @@ test("towns added inside the retitle's measurement window keep their title, H1 a
     const m = town(slug);
     const c = COUNCIL_2027[slug];
     assert.ok(c, `${slug}: held but has no council data`);
-    assert.ok(["2026-11-04", "2026-11-17"].includes(c.readOn), `${slug}: only the 4 Nov and 17 Nov additions are held`);
+    assert.ok(["2026-11-04", "2026-11-17", "2026-12-04"].includes(c.readOn), `${slug}: only the 4 Nov, 17 Nov and 4 Dec additions are held`);
     assert.equal(councilForMetadata(slug), null, slug);
     assert.equal(councilApproved2027(slug), c, slug);
     for (const locale of ["ca", "es"] as const) {
