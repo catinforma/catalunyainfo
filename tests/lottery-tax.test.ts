@@ -9,7 +9,7 @@ import { calcPath } from "../src/lib/programmatic/calculators/paths.ts";
 import { hubBlocks, hubFaq } from "../src/lib/programmatic/gordo/copy.ts";
 import { CALC_COPY, LT_LOCALES, PRESET_LABEL, lotteryTaxEditions, money } from "../src/lib/programmatic/lottery-tax/copy.ts";
 import { MAX_TICKETS, breakdown, calculate, calculateOk, exemptForStake } from "../src/lib/programmatic/lottery-tax/engine.ts";
-import { SHARE_STAKE, amountsLead, amountsTable, christmasTable, examples, haciendaLine, headline, lotteryTaxFaq, lotteryTaxMeta, lotteryTaxSitemapEntries, presetInput, prizeTable, stakesTable } from "../src/lib/programmatic/lottery-tax/page.ts";
+import { AMOUNTS_PER_TICKET, SHARE_STAKE, amountsLead, amountsTable, christmasTable, examples, haciendaLine, headline, lotteryTaxFaq, lotteryTaxMeta, lotteryTaxSitemapEntries, presetInput, prizeTable, stakesTable } from "../src/lib/programmatic/lottery-tax/page.ts";
 import { DRAWS, EXEMPT_PER_TICKET, MIN_STAKE_FULL_EXEMPTION, PRESETS, QUOTE, RATE, RULES_AS_OF, RULES_UNTIL, SELAE_READ, SOURCES } from "../src/lib/programmatic/lottery-tax/rules.ts";
 
 /**
@@ -329,4 +329,33 @@ test(`collect: shops under 2,000 €, BBVA or CaixaBank above, three months (RD 
   for (const t of ["2.000 €", "BBVA o CaixaBank", "tres meses", "23 de marzo de 2026", "23 de març de 2026", "23 March 2026"]) assert.ok(page.includes(t), t);
   // After the 22 Dec draw SELAE gives the 2026 draw's last day: print it instead of 2025's (owner's PC: SELAE answers 403 to the server).
   assert.ok(today() < RULES_UNTIL, "Lottery prize tax page, «Dónde y hasta cuándo se cobra»: replace the 2025 draw's last day (23 Mar 2026) with SELAE's last day for the 22 Dec 2026 draw, and re-read the collect pages.");
+});
+
+/**
+ * 4 Dec 2026 (42A, top-3 pass before the 22 Dec draw): the by-amount table also answers
+ * "10.000", "1 millón" and "100 millones" (GSC 7 Nov-4 Dec). By hand, 20 % of what passes
+ * 40,000 €: 1,000,000 → 192,000 withheld, 808,000 kept; 100,000,000 → 19,992,000 withheld,
+ * 80,008,000 kept. The section sits right under the calculator, and a jump bar in the
+ * header puts the calculator, the amounts and the checker one tap away on a phone.
+ */
+test("by amount up to 100 million, right under the calculator, and the header jump bar (4 Dec 2026)", () => {
+  const by = Object.fromEntries(amountsTable().map((a) => [a.prize, a.result.total]));
+  assert.deepEqual([by[10_000]!.withholding, by[10_000]!.net], [0, 10_000]);
+  assert.deepEqual([by[1_000_000]!.withholding, by[1_000_000]!.net], [192_000, 808_000]);
+  assert.deepEqual([by[100_000_000]!.withholding, by[100_000_000]!.net], [19_992_000, 80_008_000]);
+  assert.equal(AMOUNTS_PER_TICKET[AMOUNTS_PER_TICKET.length - 1], 100_000_000, "the jump bar says «100 millones»: keep it the table's last row");
+  assert.deepEqual([...AMOUNTS_PER_TICKET], [...AMOUNTS_PER_TICKET].sort((a, b) => a - b), "ascending");
+  for (const l of LT_LOCALES) {
+    const lead = amountsLead(l);
+    for (const n of [19_992_000, 80_008_000]) assert.ok(lead.includes(money(n, l)), `${l}: ${n}`);
+    assert.match(lead, /0,50 €|€0\.50/, `${l}: the 0.50 € stake condition of DA 33ª.2`);
+  }
+  // DA 33ª.1 (BOE re-read 4 Dec 2026): each décimo or bet on its own.
+  assert.match(QUOTE.perTicket, /décimo, fracción o cupón de lotería o apuesta premiados/);
+  const page = read("src/components/programmatic/lottery-tax/LotteryTaxPage.tsx");
+  const at = (s: string) => page.indexOf(s);
+  assert.ok(at('<div id="calculadora">') < at('<h2 id="por-importe">'), "amounts after the calculator");
+  assert.ok(at('<h2 id="por-importe">') < at('<h2 id="tabla">'), "amounts before the all-draws table");
+  assert.ok(at('className="ci-jump ci-measure"') > 0 && at('className="ci-jump ci-measure"') < at("<PageByline"), "the jump bar is in the header");
+  for (const href of ['"#calculadora"', '"#por-importe"', "checkPath(locale)", "href: guide"]) assert.ok(page.includes(href), href);
 });

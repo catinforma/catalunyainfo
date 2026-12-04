@@ -29,6 +29,7 @@ import {
   relatedLinks,
   resultsHeadings,
   rulesText,
+  toolLinks,
   willDo,
 } from "@/lib/programmatic/lottery-check/copy";
 import { checkerData, pedreaByThousand, type CheckerData } from "@/lib/programmatic/lottery-check/data";
@@ -254,6 +255,9 @@ export function LotteryCheckRoute({ locale }: { locale: Locale }) {
               {/* Always rendered: it reads the live feed in the browser (lib/programmatic/lottery-live/) and says "pending" until the numbers are in. */}
               <LotteryChecker locale={locale} dataUrl={CHECK_DATA_PATH} officialHref={NADAL_URLS.lnac} initial={data} />
               <p className="text-sm text-[var(--color-muted)]">{disclaimer(locale)}</p>
+              <p>
+                <Rich text={toolLinks(locale)} />
+              </p>
 
               {data.available ? <Results locale={locale} data={data} /> : null}
 

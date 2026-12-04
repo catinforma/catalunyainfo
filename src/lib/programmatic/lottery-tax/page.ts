@@ -80,7 +80,8 @@ export function prizeTable() {
  * 30.000: GSC, 28 Oct-24 Nov 2026). Computed by the engine like every table.
  */
 // 3 Dec 2026 (37A): 3,000, 5,000, 25,000, 60,000 and 500,000 added, the amounts typed in GSC 6 Nov-3 Dec ("cuanto se lleva hacienda de un premio de 3000 / 5000 / 25000 euros", "si me tocan 60000 euros", "de 500000 euros").
-export const AMOUNTS_PER_TICKET = [3_000, 5_000, 6_000, 20_000, 25_000, 30_000, 40_000, 50_000, 60_000, 100_000, 200_000, 500_000] as const;
+// 4 Dec 2026 (42A): 10,000, 1 million and 100 million added ("si me tocan 100 millones de euros cuánto se queda hacienda", 26 impressions at 10.5, and "130 millones", GSC 7 Nov-4 Dec). DA 33ª.1 taxes each "décimo, fracción o cupón de lotería o apuesta" on its own, so a SELAE bet's prize follows the same row (BOE re-read 4 Dec 2026).
+export const AMOUNTS_PER_TICKET = [3_000, 5_000, 6_000, 10_000, 20_000, 25_000, 30_000, 40_000, 50_000, 60_000, 100_000, 200_000, 500_000, 1_000_000, 100_000_000] as const;
 
 export function amountsTable() {
   return AMOUNTS_PER_TICKET.map((prize) => ({ prize, result: calculateOk({ prize, price: 20, played: 20, tickets: 1 }) }));
@@ -93,11 +94,12 @@ export function amountsLead(locale: LtLocale): string {
   const p6 = by(6_000);
   const p30 = by(30_000);
   const p50 = by(50_000);
+  const p100m = by(100_000_000);
   const ex = M(EXEMPT_PER_TICKET);
   return {
-    es: `Si te toca un premio de ${M(p50.gross)} en un décimo, Hacienda se queda ${M(p50.withholding)} y cobras ${M(p50.net)}. Con ${M(p30.gross)} o ${M(p6.gross)} por décimo no se queda nada: están por debajo de los ${ex} exentos. Es lo que paga cada décimo de 20 €; si lo compartes, mira «Décimos compartidos».`,
-    ca: `Si et toca un premi de ${M(p50.gross)} en un dècim, Hisenda se'n queda ${M(p50.withholding)} i en cobres ${M(p50.net)}. Amb ${M(p30.gross)} o ${M(p6.gross)} per dècim no se'n queda res: són per sota dels ${ex} exempts. És el que paga cada dècim de 20 €; si el comparteixes, mira «Dècims compartits».`,
-    en: `If a décimo wins ${M(p50.gross)}, the tax office keeps ${M(p50.withholding)} and you collect ${M(p50.net)}. A prize of ${M(p30.gross)} or ${M(p6.gross)} per décimo pays nothing: it is under the ${ex} tax-free amount. These are the figures for each €20 décimo; if you share it, see "Shared décimos".`,
+    es: `Si te toca un premio de ${M(p50.gross)} en un décimo, Hacienda se queda ${M(p50.withholding)} y cobras ${M(p50.net)}. Con ${M(p30.gross)} o ${M(p6.gross)} por décimo no se queda nada: están por debajo de los ${ex} exentos. Con 100 millones en una sola apuesta o un solo décimo (de al menos 0,50 €), Hacienda se queda ${M(p100m.withholding)} y cobras ${M(p100m.net)}: la ley aplica la misma regla a cada décimo o apuesta premiados de SELAE, de las loterías de las comunidades autónomas, de la ONCE y de la Cruz Roja. Es lo que paga cada décimo de 20 €; si lo compartes, mira «Décimos compartidos».`,
+    ca: `Si et toca un premi de ${M(p50.gross)} en un dècim, Hisenda se'n queda ${M(p50.withholding)} i en cobres ${M(p50.net)}. Amb ${M(p30.gross)} o ${M(p6.gross)} per dècim no se'n queda res: són per sota dels ${ex} exempts. Amb 100 milions en una sola aposta o un sol dècim (d'almenys 0,50 €), Hisenda se'n queda ${M(p100m.withholding)} i en cobres ${M(p100m.net)}: la llei aplica la mateixa regla a cada dècim o aposta premiats de SELAE, de les loteries de les comunitats autònomes, de l'ONCE i de la Creu Roja. És el que paga cada dècim de 20 €; si el comparteixes, mira «Dècims compartits».`,
+    en: `If a décimo wins ${M(p50.gross)}, the tax office keeps ${M(p50.withholding)} and you collect ${M(p50.net)}. A prize of ${M(p30.gross)} or ${M(p6.gross)} per décimo pays nothing: it is under the ${ex} tax-free amount. A €100 million prize on one bet or one décimo (of at least €0.50) pays ${M(p100m.withholding)} and leaves ${M(p100m.net)}: the law applies the same rule to each winning décimo or bet of SELAE, the regions' lotteries, ONCE and the Red Cross. These are the figures for each €20 décimo; if you share it, see "Shared décimos".`,
   }[locale];
 }
 
