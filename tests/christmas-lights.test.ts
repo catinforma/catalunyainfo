@@ -465,11 +465,12 @@ test("no new photograph: the hero is the shops guide's CC BY-SA file with its ex
   for (const locale of LOCALES) assert.ok(!lightsEdition(locale, PRE).blocks.some((b) => b.type === "image" || b.type === "gallery"));
 });
 
-// 28 Nov 2026: Girona and Lleida (27 Nov) are before LIGHTS_TOWNS_AS_OF, so their questions are in the past tense whatever the clock; Tarragona (3 Dec) is not.
+// 28 Nov 2026: Girona and Lleida (27 Nov) are before LIGHTS_TOWNS_AS_OF, so their questions are in the past tense whatever the clock.
+// 4 Dec 2026: LIGHTS_TOWNS_AS_OF moved to 4 Dec after the re-read, so Tarragona (3 Dec) is in the past tense too.
 test("an FAQ in the searchers' words, answered in plain text, including the provincial capitals", () => {
   const questions: Record<Locale, string[]> = {
     ca: ["Quan és l'encesa de llums de Nadal de Barcelona 2026?", "A quina hora s'encenen els llums de Nadal a Barcelona?", "On es fa l'encesa de llums de Barcelona?", "Qui encén els llums de Nadal de Barcelona?", "Fins quan estan encesos els llums de Nadal a Barcelona?", "Quan va ser l'encesa de llums de Nadal de Girona 2026?"],
-    es: ["¿Cuándo es el encendido de luces de Navidad de Barcelona 2026?", "¿A qué hora se encienden las luces de Navidad en Barcelona?", "¿Dónde es el encendido de luces de Barcelona?", "¿Quién enciende las luces de Navidad de Barcelona?", "¿Hasta cuándo están encendidas las luces de Navidad en Barcelona?", "¿Cuándo es el encendido de luces de Navidad de Tarragona 2026?"],
+    es: ["¿Cuándo es el encendido de luces de Navidad de Barcelona 2026?", "¿A qué hora se encienden las luces de Navidad en Barcelona?", "¿Dónde es el encendido de luces de Barcelona?", "¿Quién enciende las luces de Navidad de Barcelona?", "¿Hasta cuándo están encendidas las luces de Navidad en Barcelona?", "¿Cuándo fue el encendido de luces de Navidad de Tarragona 2026?"],
     en: ["When are Barcelona's Christmas lights switched on in 2026?", "What time is the Barcelona Christmas lights switch-on?", "Where is the Barcelona Christmas lights switch-on?", "Who switches on Barcelona's Christmas lights?", "Until when are Barcelona's Christmas lights on?", "When was the Christmas lights switch-on in Lleida in 2026?"],
   };
   for (const locale of LOCALES) {
