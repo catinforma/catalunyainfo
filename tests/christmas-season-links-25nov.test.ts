@@ -70,16 +70,18 @@ test("anchors use the searched words, never the page title, and carry no date of
   }
 });
 
-test("TMB notices: the 2026 special service is said to be unpublished only while it is, with the read date and last year's two notices labelled with their year", () => {
-  assert.equal(ANNOUNCED_2026_27.metro, null, "TMB's 2026-27 metro notice is filled: rewrite tmbNoticeSentence from it");
-  assert.equal(metroDay(DAYS.christmasEve).close, "eleven", "the 24 December 23:00 claim comes from TMB's standing timetable");
+test("TMB notices: 4 Dec 2026, TMB's 2026-27 notice is in and the New Year's Eve guide quotes it, with the day and the link", () => {
+  const tmb = ANNOUNCED_2026_27.metro;
+  assert.ok(tmb, "TMB published its 2026-27 notice on 4 Dec 2026");
+  assert.equal(tmb.published, "2026-12-04");
+  assert.equal(metroDay(DAYS.christmasEve).close, "eleven", "the notice's 23:00 matches TMB's standing timetable");
   assert.equal(metroDay(DAYS.newYearsEve).close, "allNight");
   assert.equal(TMB_NYE_NOTICE_2025, "2025-12-30");
   assert.equal(PAST.tmbChristmas2025.published, "2025-12-23");
   for (const locale of LOCALES) {
     const sentence = tmbNoticeSentence(locale);
-    assert.ok(sentence.includes(dateYear(NEW_YEAR_CHECKED, locale)), `${locale}: read date`);
-    assert.ok(sentence.includes(dateYear(PAST.tmbChristmas2025.published, locale)) && sentence.includes(dateYear(TMB_NYE_NOTICE_2025, locale)), `${locale}: last year's notices`);
+    assert.ok(sentence.includes(dateYear(tmb.published!, locale)), `${locale}: the notice's day`);
+    assert.ok(sentence.includes(`](${tmb.url})`), `${locale}: the notice is linked`);
     assert.match(sentence, /23:00/);
     assert.ok(body(NEW_YEAR, locale).includes(JSON.stringify(sentence).slice(1, -1)), `${locale}: the sentence is in the body`);
   }

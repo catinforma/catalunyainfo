@@ -119,6 +119,18 @@ export const TMB_NYE_NOTICE_2025 = "2025-12-30";
 
 /** Last year's TMB notices and what the standing timetable says for 24 December, in the searched words ("metro 24 diciembre"). */
 export function tmbNoticeSentence(locale: Locale): string {
+  // 4 Dec 2026 (worker 43A): TMB's 2026-27 notice is out; the sentence quotes it, with its day and link.
+  const tmb = ANNOUNCED_2026_27.metro;
+  const eveLine = tmb?.days.christmasEve;
+  const nyeLine = tmb?.days.newYearsEve;
+  if (tmb && eveLine && nyeLine) {
+    const out = dateYear(tmb.published ?? tmb.read, locale);
+    return {
+      ca: `**Metro el 24 de desembre i la nit de Cap d'Any, el 2026:** TMB ho va anunciar el ${out}: el 24 de desembre ${eveLine.ca}, i ${nyeLine.ca} ([nota de TMB](${tmb.url})). Si TMB canvia una hora, mana la seva.`,
+      es: `**Metro el 24 de diciembre y en Nochevieja, en 2026:** TMB lo anunció el ${out}: el 24 de diciembre ${eveLine.es}, y ${nyeLine.es} ([nota de TMB](${tmb.url})). Si TMB cambia una hora, manda la suya.`,
+      en: `**Metro on 24 December and on New Year's Eve, 2026:** TMB announced it on ${out}: on 24 December ${eveLine.en}, and it ${nyeLine.en} ([TMB's note](${tmb.url})). If TMB changes a time, TMB's is the one that counts.`,
+    }[locale];
+  }
   const eve = dateYear(PAST.tmbChristmas2025.published, locale);
   const nye = dateYear(TMB_NYE_NOTICE_2025, locale);
   const checked = dateYear(NEW_YEAR_CHECKED, locale);

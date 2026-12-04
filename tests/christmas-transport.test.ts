@@ -228,7 +228,9 @@ test("every last-season line says its year and 'per confirmar'; a 2026-27 line o
     for (const [day, fact] of Object.entries(op.days)) {
       const items = dayItems(day as never, "ca").join(" ");
       if (ANNOUNCED_2026_27[op.key]?.days[day as never]) {
-        assert.ok(!items.includes(fact!.text.ca), `${op.key} ${day}: last season's line next to this season's`);
+        // The operator's own line only (FGC and TRAM shared one 2026 line for 5 January).
+        const own = dayItems(day as never, "ca").filter((i) => i.startsWith(`**${op.name.ca}**`)).join(" ");
+        assert.ok(!own.includes(fact!.text.ca), `${op.key} ${day}: last season's line next to this season's`);
         continue;
       }
       assert.ok(items.includes(fact!.text.ca) && items.includes(`(${fact!.year}`), `${op.key} ${day}`);
@@ -243,7 +245,15 @@ test("21 Nov 2026: FGC's 2026-27 notice is in (24 Dec 23:00, 25 Dec 2:00, all ni
   assert.equal(fgc.published, "2026-11-19");
   assert.match(new URL(fgc.url).host, /(^|\.)govern\.cat$/);
   assert.deepEqual(Object.keys(fgc.days).sort(), ["christmas", "christmasEve", "newYearsEve"]);
-  for (const key of ["metro", "tmbBus", "nitbus", "rodalies", "tram"] as const) assert.equal(ANNOUNCED_2026_27[key], null, `${key}: nothing out on ${TRANSPORT_NADAL_AS_OF}`);
+  // 4 Dec 2026: TMB (metro, buses) and the ATM's joint note (NitBus, TRAM) are in; Rodalies has published nothing yet.
+  assert.equal(ANNOUNCED_2026_27.rodalies, null, `rodalies: nothing out on ${TRANSPORT_NADAL_AS_OF}`);
+  for (const key of ["metro", "tmbBus", "nitbus", "tram"] as const) {
+    const slot = ANNOUNCED_2026_27[key]!;
+    assert.ok(slot, `${key}: published on 4 Dec 2026`);
+    assert.equal(slot.published, "2026-12-04", key);
+    assert.match(new URL(slot.url).host, key === "metro" || key === "tmbBus" ? /(^|\.)tmb\.cat$/ : /(^|\.)atm\.cat$/, key);
+  }
+  assert.equal(ANNOUNCED_2026_27.metro!.days.reis, undefined, "TMB's note says nothing on 6 January: the standing rule and last season stay");
   for (const locale of LOCALES) {
     assert.ok(json(locale).includes(`](${fgc.url})`), `${locale}: the FGC note is linked`);
     assert.ok(CHRISTMAS_TRANSPORT.sources.some((s) => s.url === fgc.url), "the FGC note is a source");

@@ -72,6 +72,16 @@ import {
 // 202 (cookie page) twice: its news list not re-read. Next look: 4 Jan 2027, the day after the last open Sunday,
 // to put the Christmas days in the past tense (and earlier only if the IMMB page changes).
 export const BOQUERIA_CHRISTMAS_REREAD_BY = "2027-01-04";
+
+/**
+ * 4 Dec 2026 (worker 43A): the same IMMB line as data, for the date pages' "what opens" block
+ * (lib/programmatic/holidays/christmas-opens.ts). Re-read that day at ~15:00 CET: "De dilluns a dissabte, 8 desembre,
+ * 20 desembre, 27 desembre i 3 gener de 08:00 h a 20:30 h". The Sundays and holidays the market opens this season;
+ * any other Sunday or holiday is not on the list.
+ */
+export const BOQUERIA_HOLIDAY_OPENINGS_2026_27 = ["2026-12-08", "2026-12-20", "2026-12-27", "2027-01-03"] as const;
+export const BOQUERIA_HOURS = { from: "8:00", to: "20:30" } as const;
+export const BOQUERIA_IMMB_URL = "https://ajuntament.barcelona.cat/mercats/ca/punts-alimentaris/mercat-de-sant-josep-la-boqueria-92086009447";
 const VERIFIED = "2026-10-28";
 // The Zoo page alone was re-checked on 26 Oct 2026 (winter hours); the
 // markets page keeps VERIFIED.

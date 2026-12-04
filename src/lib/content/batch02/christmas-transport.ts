@@ -108,7 +108,29 @@ import { caDel, caEl } from "@/lib/programmatic/holidays/format";
  * FAQ is a script-rendered app whose CMS refuses plain requests: not re-read; TRAM's 2026-27 note, if any, comes in the
  * ATM joint note (none yet). Every cited 2025 notice answers 200 (fgc.cat's two FAQ pages answer 403 to curl, as before).
  */
-export const TRANSPORT_NADAL_AS_OF = "2026-11-27";
+/*
+ * 4 Dec 2026 (worker 43A, curl + text extraction, ~15:00 CET): TMB and the ATM have published 2026-27.
+ *  - TMB press room, 04.12.2026 11:18, "El transport públic de TMB, a punt per al Nadal 2026": "dijous, 24 de
+ *    desembre, la vigília de Nadal, el servei de metro finalitzarà, com és habitual en aquesta data, a les 23 hores.
+ *    Divendres, dia de Nadal, el metro circularà de 5 del matí a 2 de la matinada i dissabte, Sant Esteve, de forma
+ *    ininterrompuda durant tota la nit"; "la nit de Cap d'Any, la que va del dijous, 31 de desembre, al divendres, 1 de
+ *    gener, Any Nou, el metro donarà servei de manera ininterrompuda fins a les 2 de la matinada de divendres a dissabte
+ *    2 de gener. Dimarts, 5 de gener, Nit de Reis i vigília de festiu, el metro donarà servei fins a les 2 de la
+ *    matinada"; "el dijous, 24 de desembre, vigília de Nadal, els autobusos de TMB faran l'última sortida des de les
+ *    parades d'origen a les 22 hores". Nothing on 6 January: that day keeps last season's line.
+ *  - ATM, "Horaris i reforços especials de la xarxa de transport durant els festius de desembre i els dies de Nadal"
+ *    (atm.cat/w/ndp-nadal-2026, "Contingut actualitzat el 04 de des. 2026"): NitBus "servei habitual en totes les
+ *    línies durant tota la nit amb una freqüència de pas d'entre 15 i 20 minuts, des de les 23h a les 5h" on Christmas
+ *    Eve and "entre 15 i 20 minuts en totes les línies durant tota la nit" on New Year's Eve; TRAM "darreres sortides a
+ *    les 22 hores" on the 24th, "freqüències ... d'un diumenge a Trambaix i ... d'un dissabte a Trambesòs, amb servei
+ *    fins a les 2 h" on the 25th and 26th, "servei ininterromput" on the night of the 31st, "fins a les 2 h" on 1 January,
+ *    on 5 January "freqüències ... d'un divendres i el servei acabarà a les 2 h", on Reis "acabarà a les 24 h, amb les
+ *    freqüències de pas d'un diumenge". The same note repeats FGC's 19 Nov hours (23:00 on the 24th, 2:00 on the 25th,
+ *    all night on S1, S2, L6, L7, L12 and L8). Nothing on Rodalies.
+ *  - Rodalies news list (rodalies.gencat.cat/ca/sobre-rodalies/actualitat/): newest item "R2 Nord i R11: Modificació de
+ *    servei entre Barcelona Sant Andreu i Mollet-St. Fost" (24 Nov); no Christmas item.
+ */
+export const TRANSPORT_NADAL_AS_OF = "2026-12-04";
 
 /**
  * The re-read checkpoints: from each of these days TRANSPORT_NADAL_AS_OF must
@@ -173,6 +195,12 @@ export interface Announced {
   short?: Partial<Record<DayKey, Record<Locale, string>>>;
 }
 
+/** TMB's 2026-27 notice (TMB press room, 4 Dec 2026 11:18). */
+export const TMB_2026_27_URL = "https://noticies.tmb.cat/sala-de-premsa/transport-public-de-tmb-punt-nadal-2026";
+
+/** The ATM's joint 2026-27 note (NitBus, TRAM, FGC and metro; atm.cat, updated 4 Dec 2026). */
+export const ATM_2026_27_URL = "https://www.atm.cat/w/ndp-nadal-2026";
+
 /** FGC's 2026-27 notice (Govern press room, 19 Nov 2026 10:00). */
 const FGC_2026_27_URL = "https://govern.cat/salapremsa/notes-premsa/894036/ferrocarrils-reforca-servei-caps-setmana-festius-previs-festes-nadal";
 
@@ -182,9 +210,69 @@ const FGC_2026_27_URL = "https://govern.cat/salapremsa/notes-premsa/894036/ferro
  * announcedProblems() refuses another host.
  */
 export const ANNOUNCED_2026_27: Record<OperatorKey, Announced | null> = {
-  metro: null,
-  tmbBus: null,
-  nitbus: null,
+  metro: {
+    url: TMB_2026_27_URL,
+    read: "2026-12-04",
+    published: "2026-12-04",
+    days: {
+      christmasEve: { ca: "el servei acaba a les 23:00", es: "el servicio termina a las 23:00", en: "service ends at 23:00" },
+      christmas: { ca: "circula de 5:00 a 2:00 de la matinada", es: "circula de 5:00 a 2:00 de la madrugada", en: "runs from 5:00 to 2:00 am" },
+      santEsteve: { ca: "circula sense interrupció tota la nit, com tots els dissabtes", es: "circula sin interrupción toda la noche, como todos los sábados", en: "runs all night without a break, as on every Saturday" },
+      newYearsEve: {
+        ca: "circula sense interrupció tota la nit de Cap d'Any i fins a les 2:00 de la matinada de l'1 al 2 de gener",
+        es: "circula sin interrupción toda la noche de Fin de Año y hasta las 2:00 de la madrugada del 1 al 2 de enero",
+        en: "runs without a break all through New Year's Eve and on until 2:00 am on the night of 1 to 2 January",
+      },
+      newYear: {
+        ca: "circula sense parar des de la nit de Cap d'Any fins a les 2:00 de la matinada del dissabte 2",
+        es: "circula sin parar desde la noche de Fin de Año hasta las 2:00 de la madrugada del sábado 2",
+        en: "runs non-stop from New Year's Eve until 2:00 am on Saturday 2nd",
+      },
+      reisEve: { ca: "circula fins a les 2:00 de la matinada, per ser vigília de festiu", es: "circula hasta las 2:00 de la madrugada, por ser víspera de festivo", en: "runs until 2:00 am, as the eve of a holiday" },
+    },
+    short: {
+      christmasEve: { ca: "fins a les 23:00", es: "hasta las 23:00", en: "until 23:00" },
+      christmas: { ca: "de 5:00 a 2:00", es: "de 5:00 a 2:00", en: "5:00 to 2:00" },
+      santEsteve: { ca: "tota la nit", es: "toda la noche", en: "all night" },
+      newYearsEve: { ca: "tota la nit, fins a les 2:00 del 2 de gener", es: "toda la noche, hasta las 2:00 del 2 de enero", en: "all night, until 2:00 on 2 January" },
+      newYear: { ca: "sense parar fins a les 2:00", es: "sin parar hasta las 2:00", en: "non-stop until 2:00" },
+      reisEve: { ca: "fins a les 2:00", es: "hasta las 2:00", en: "until 2:00" },
+    },
+  },
+  tmbBus: {
+    url: TMB_2026_27_URL,
+    read: "2026-12-04",
+    published: "2026-12-04",
+    days: {
+      christmasEve: {
+        ca: "els autobusos fan l'última sortida des de les parades d'origen a les 22:00",
+        es: "los autobuses hacen la última salida desde las paradas de origen a las 22:00",
+        en: "the last buses leave their starting stops at 22:00",
+      },
+    },
+    short: { christmasEve: { ca: "últimes sortides a les 22:00", es: "últimas salidas a las 22:00", en: "last departures at 22:00" } },
+  },
+  nitbus: {
+    url: ATM_2026_27_URL,
+    read: "2026-12-04",
+    published: "2026-12-04",
+    days: {
+      christmasEve: {
+        ca: "servei habitual a totes les línies tota la nit, cada 15-20 minuts, de 23:00 a 5:00",
+        es: "servicio habitual en todas las líneas toda la noche, cada 15-20 minutos, de 23:00 a 5:00",
+        en: "usual service on every line all night, every 15-20 minutes, 23:00 to 5:00",
+      },
+      newYearsEve: {
+        ca: "servei habitual a totes les línies tota la nit, cada 15-20 minuts",
+        es: "servicio habitual en todas las líneas toda la noche, cada 15-20 minutos",
+        en: "usual service on every line all night, every 15-20 minutes",
+      },
+    },
+    short: {
+      christmasEve: { ca: "servei habitual, cada 15-20 minuts", es: "servicio habitual, cada 15-20 minutos", en: "usual service, every 15-20 minutes" },
+      newYearsEve: { ca: "servei habitual, cada 15-20 minuts", es: "servicio habitual, cada 15-20 minutos", en: "usual service, every 15-20 minutes" },
+    },
+  },
   rodalies: null,
   // "el dia 24 de desembre, vigília de Nadal, el servei de trens finalitzarà a les 23.00 h i el dia de Nadal els trens
   // circularan fins a les 2.00 h. Per Cap d'Any els trens circularan durant tota la nit a les línies S1 (Terrassa),
@@ -209,7 +297,41 @@ export const ANNOUNCED_2026_27: Record<OperatorKey, Announced | null> = {
       newYearsEve: { ca: "tota la nit a S1, S2, L6, L7, L12 i L8", es: "toda la noche en S1, S2, L6, L7, L12 y L8", en: "all night on S1, S2, L6, L7, L12 and L8" },
     },
   },
-  tram: null,
+  tram: {
+    url: ATM_2026_27_URL,
+    read: "2026-12-04",
+    published: "2026-12-04",
+    days: {
+      christmasEve: { ca: "fa les darreres sortides a les 22:00", es: "hace las últimas salidas a las 22:00", en: "the last trams leave at 22:00" },
+      christmas: {
+        ca: "circula fins a les 2:00, amb freqüències de diumenge al Trambaix i de dissabte al Trambesòs",
+        es: "circula hasta las 2:00, con frecuencias de domingo en el Trambaix y de sábado en el Trambesòs",
+        en: "runs until 2:00, at Sunday frequencies on Trambaix and Saturday ones on Trambesòs",
+      },
+      santEsteve: {
+        ca: "circula fins a les 2:00, amb freqüències de diumenge al Trambaix i de dissabte al Trambesòs",
+        es: "circula hasta las 2:00, con frecuencias de domingo en el Trambaix y de sábado en el Trambesòs",
+        en: "runs until 2:00, at Sunday frequencies on Trambaix and Saturday ones on Trambesòs",
+      },
+      newYearsEve: { ca: "circula sense interrupció tota la nit", es: "circula sin interrupción toda la noche", en: "runs all night without a break" },
+      newYear: {
+        ca: "circula fins a les 2:00, amb freqüències de diumenge al Trambaix i de dissabte al Trambesòs",
+        es: "circula hasta las 2:00, con frecuencias de domingo en el Trambaix y de sábado en el Trambesòs",
+        en: "runs until 2:00, at Sunday frequencies on Trambaix and Saturday ones on Trambesòs",
+      },
+      reisEve: { ca: "circula fins a les 2:00, amb freqüències de divendres", es: "circula hasta las 2:00, con frecuencias de viernes", en: "runs until 2:00, at Friday frequencies" },
+      reis: { ca: "circula fins a mitjanit, amb freqüències de diumenge", es: "circula hasta medianoche, con frecuencias de domingo", en: "runs until midnight, at Sunday frequencies" },
+    },
+    short: {
+      christmasEve: { ca: "darreres sortides a les 22:00", es: "últimas salidas a las 22:00", en: "last departures at 22:00" },
+      christmas: { ca: "fins a les 2:00", es: "hasta las 2:00", en: "until 2:00" },
+      santEsteve: { ca: "fins a les 2:00", es: "hasta las 2:00", en: "until 2:00" },
+      newYearsEve: { ca: "tota la nit", es: "toda la noche", en: "all night" },
+      newYear: { ca: "fins a les 2:00", es: "hasta las 2:00", en: "until 2:00" },
+      reisEve: { ca: "fins a les 2:00", es: "hasta las 2:00", en: "until 2:00" },
+      reis: { ca: "fins a mitjanit", es: "hasta medianoche", en: "until midnight" },
+    },
+  },
 };
 
 /**

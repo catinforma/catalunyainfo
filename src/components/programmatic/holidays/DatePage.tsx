@@ -20,6 +20,7 @@ import { esName } from "@/lib/programmatic/holidays/names";
 import { datePageDataDate, datePath, hubPath, municipalityPath, sameDayIn2026, sameDayIn2027, type DatePage as DatePageIso } from "@/lib/programmatic/holidays/paths";
 import { dec7SpainBlock, type Dec7SpainBlock } from "@/lib/programmatic/holidays/dec7-spain";
 import { dec8Block, type Dec8Block } from "@/lib/programmatic/holidays/dec8-spain";
+import { christmasOpensBlock, type ChristmasOpensBlock, type OpensLink } from "@/lib/programmatic/holidays/christmas-opens";
 import { cataloniaNextAfterPast } from "@/lib/programmatic/holidays/past-day";
 import { top3DayBlock, type Top3DayBlock } from "@/lib/programmatic/holidays/top3-day";
 import { restOfSpainLabel } from "@/lib/programmatic/spain-2027/day-copy";
@@ -239,12 +240,67 @@ function Dec8Day({ b }: { b: Dec8Block }) {
   );
 }
 
+/** 4 Dec 2026 (43A): an internal page link or an official source, opened as such. */
+function OpensAnchor({ link }: { link: OpensLink }) {
+  return link.external ? (
+    <a href={link.href} rel="noopener">
+      {link.label}
+    </a>
+  ) : (
+    <Link href={link.href}>{link.label}</Link>
+  );
+}
+
+/** 4 Dec 2026 (43A, lib/programmatic/holidays/christmas-opens.ts): the shop question as searched, under the answer. */
+function ChristmasOpensAnswer({ b }: { b: ChristmasOpensBlock }) {
+  return (
+    <p>
+      <strong>{b.question}</strong> {b.answer.before}
+      <OpensAnchor link={b.answer.source} />
+      {b.answer.after}
+    </p>
+  );
+}
+
+/** 4 Dec 2026 (43A): what opens and closes that day in Catalonia: shops, La Boqueria, metro, buses, trains, schools. */
+function ChristmasOpensDay({ b }: { b: ChristmasOpensBlock }) {
+  return (
+    <section aria-labelledby="que-obre">
+      <h2 id="que-obre">{b.heading}</h2>
+      <ul>
+        {b.items.map((item) => (
+          <li key={item.what}>
+            <strong>{item.what}:</strong> {item.text}
+            {item.link ? (
+              <>
+                {" "}
+                <OpensAnchor link={item.link} />.
+              </>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      <p className="text-sm">
+        {b.moreLabel}
+        {b.more.map((m, i) => (
+          <span key={m.href}>
+            {i > 0 ? " · " : null}
+            <Link href={m.href}>{m.label}</Link>
+          </span>
+        ))}
+        .
+      </p>
+    </section>
+  );
+}
+
 export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLocale }) {
   const ui = DATE_UI[locale];
   const content = dateContent(iso, locale);
   const top3 = top3DayBlock(iso, locale);
   const dec7Spain = dec7SpainBlock(iso, locale);
   const dec8 = dec8Block(iso, locale);
+  const opens = christmasOpensBlock(iso, locale);
   const year = iso.slice(0, 4);
   // Tranche 4 (2027): the order, the BOE's national list, the 2027 shop calendar, the retail law and the
   // school order; then each council whose days are listed, or the DOGC order once it is out.
@@ -300,6 +356,8 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
           <p className="ci-lead">{content.answer}</p>
           {/* 4 Dec 2026 (41A): "¿El martes 8 de diciembre es festivo?" answered as searched, with the BOE, on the first screen. */}
           {dec8 ? <Dec8Answer b={dec8} /> : null}
+          {/* 4 Dec 2026 (43A): "¿Abren las tiendas el 26 de diciembre?" answered as searched, with the law or the DOGC, on the first screen. */}
+          {opens ? <ChristmasOpensAnswer b={opens} /> : null}
           {/* A 2027 page whose day also has a 2026 page: readers asking about the coming
               one land here too ("el 7 de diciembre es festivo en cataluña", 16 Nov 2026). */}
           {sameDay2026 ? (
@@ -341,6 +399,7 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
           {top3 ? <Top3Day b={top3} /> : null}
           {dec7Spain ? <Dec7Spain b={dec7Spain} /> : null}
           {dec8 ? <Dec8Day b={dec8} /> : null}
+          {opens ? <ChristmasOpensDay b={opens} /> : null}
           {/* 25 Nov 2026: 7 and 8 December 2026 link the same day of 2027 (the 2027 page links back to this one). */}
           {sameDay2027 ? (
             <p>
