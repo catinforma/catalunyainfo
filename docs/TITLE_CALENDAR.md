@@ -237,3 +237,203 @@ To add to `~/ops/worker-rules.md` ("Measurement windows") and to the head of `do
 | 27/12 | Barcelona weather en, es, ca | 10/1, 24/1 |
 | 29/12 | December bridge Catalonia ca, es, en; December bridge Spain es, ca, en; school calendar Catalonia ca, es, en | 12/1, 26/1 |
 | none | La Marató (body update on 14/12), Christmas markets, the five portfolio URLs (until the 2/1 read) | — |
+
+---
+
+# Part 2 — windows that open 5-20 Dec 2026 (lot 44C)
+
+Written 4 Dec 2026 by worker 44C (skills: `auditing-catalunyainfo-seo` CTR-by-position method, `seo-aeo-best-practices`, `content-strategy` information-gain gate). Same four rules as part 1 (promise what Google's box does not give; every figure already on the live page, read 4 Dec with curl; title ≤ 60, description ≤ 155, counted; no 2027 angle unless the body has the 2027 fact). **Nothing here is live.**
+
+## How the list was built
+
+- **Universe:** every URL with ≥ 80 impressions in GSC 7 Nov-4 Dec (`snapshot.py pages 28 3000`, 1,554 URLs) run through `seo_window.py --log docs/SEO_EXPERIMENTS.md`; kept the BLOCAT rows that open 5-20 Dec; `--git` re-run on the shortlist (4 Dec).
+- **Demand:** 28-day page totals plus the last full week (27 Nov-3 Dec) by page and by query (own script over `snapshot.q`, page filter = exact URL). Impressions of past events (11N/19N/20N/23N strikes, 29N election guides) were dropped: their 28-day numbers are the event, the week after is near zero.
+- **Expected extra clicks/day** = last-week impressions/day × (site curve CTR at the page's rounded position − page CTR), curve from `snapshot.py pages` (pos 5: 5.4 %, 6: 4.1 %, 7: 2.6 %, 8: 1.5 %, 9: 0.6 %, 10: 0.7 %, 11: 0.8 %). It is a **ceiling, not a forecast**. Seasonal peaks (Christmas week, January) are noted but not added.
+- **Excluded by rule:** `config/top3-portfolio.json` (incl. `/es/guias/horarios-metro-barcelona/`, `/ca|es/…/setmana-santa-2027…`, `/es/guias/tiendas-abiertas-festivos-cataluna/`), `TOP3_FROZEN_PATHS` (37C), and pages whose title/description already switch by date or data: `/ca/preu-llum/` and `/es/precio-luz/` (today's date in the title), lottery checkers `/es/comprobar-loteria-navidad/`, `/ca|es/comprovar-la-grossa-cap-d-any/` and `/es/donde-ha-tocado-el-gordo/` (description/title switch on the draw, `lottery-check/copy.ts`, `grossa-check/copy.ts`, `gordo/copy.ts`), Barcelona fair (`LIVE_SNIPPETS` 2-23 Dec).
+- **SERP:** WebSearch, 4 Dec, US-based, not geo-located, text only (no AI Overview visible). Our own domain blocked from results.
+
+## Calendar (sorted by open date; priority = expected extra clicks/day)
+
+| Change day | URL(s) | Proposed title (chars) | Extra clicks/day (ceiling) | Reads (+14 / +28) |
+|---|---|---|---:|---|
+| 11/12 | `/es/calculadoras/dias-habiles/` | Días hábiles: diciembre 2026 tiene 21 y enero de 2027, 19 (57) | 4.4 | 25/12, 8/1 |
+| 11/12 | `/es/guias/tiendas-abiertas-diciembre-espana/` + `/ca/guies/botigues-obertes-desembre-espanya/` | Tiendas abiertas domingo 20 y 27 de diciembre, por comunidad (60) / Botigues obertes diumenge 20 i 27 de desembre, per comunitat (60) | 3.7 | 25/12, 8/1 |
+| 11/12 | `/es/guias/tarjeta-sanitaria-tsi-cataluna/` + `/ca/guies/targeta-sanitaria-tsi-catalunya/` | Solicitar la TSI en Cataluña: online, gratis, CIP por email (59) / Demanar la TSI a Catalunya: en línia, gratis, CIP per correu (60) | 1.4 | 25/12, 8/1 |
+| 11/12 | `/en/guides/barcelona-metro-hours/` | Barcelona metro hours: Christmas Eve 23:00, NYE all night (57) | 0.7 (NYE spike) | 25/12, 8/1 |
+| 16/12 | `/es/calculadoras/multas-trafico/` | Multas de tráfico: 20 días para pagar con el 50 % menos (55) | 2.3 | 30/12, 13/1 |
+| 16/12 | `/en/calculators/spain-minimum-wage-2027/` | Spain minimum wage 2027: €1,286 a month, €18,004 a year (55) | 0.5 (January peak) | 30/12, 13/1 |
+| 17/12 → BOE day | `/es/calculadoras/pension-no-contributiva/` (+ en) | Pensión no contributiva 2027: [BOE amount] € al mes y en Cataluña (≤ 60) | 3.2 (January peak) | +14, +28 from the change |
+| 17/12 | `/es/calculadoras/impuesto-donaciones-comunidad-valenciana/` | Impuesto donaciones C. Valenciana 2026: 99 % y calculadora (58) | 2.1 | 31/12, 14/1 |
+| 17/12 | `/es/calculadoras/impuesto-donaciones-andalucia/` | Impuesto donaciones Andalucía 2026: 126,20 € por 100.000 € (58) | 0.9 | 31/12, 14/1 |
+| 17/12 | `/es/calculadoras/edad-jubilacion/` | ¿A qué edad me jubilo en 2027? 67, o 65 con 38 años y medio (59) | 0.3 (January peak) | 31/12, 14/1 |
+| 17/12 | `/es/calculadoras/iprem/` | IPREM 2027: 600 € al mes mientras no haya Presupuestos (54) | 0.3 (January peak) | 31/12, 14/1 |
+| 18/12 | `/ca/fires-de-nadal/vic/` + `/es/mercados-navidad/vic/` | Fira de Nadal de Vic 2026: fins al 4 de gener, de 10 a 21 h (59) / Feria de Navidad de Vic 2026: hasta el 4 de enero, 10 a 21 h (60) | 2.0 (to 24/12) | 1/1, 15/1 |
+| 18/12 | `/es/mercados-navidad/girona/` (ca stays as control) | Mercat de Nadal Girona 2026: hasta el 5 de enero, horarios (58) | 1.6 | 1/1, 15/1 |
+| | **Total (13 changes, 18 URLs)** | | **≈ 23** | |
+
+GSC lags 2-3 days: run each read 3 days after the date shown.
+
+## Rows
+
+### 11/12 · Working-days calculator (es)
+- **Unlock:** es and en 11/12 (13 Nov new-tool entry). ca shows 30/12 from the 2 Dec 31B municipal-tax entry: probably the same kind of false positive as part 1 (a `/ca/calculadores/` mention); the head should read that entry before moving ca with es.
+- **Live:** "Calculadora de días hábiles 2026 y 2027 con festivos" / "Calcula el último día de un plazo administrativo (Ley 39/2015) o judicial y los días hábiles entre dos fechas, con los festivos nacionales, autonómicos y locales." (162: over 155).
+- **GSC:** 28 d 17 / 2,798 / 0.6 % / 7.5; week 8 / 1,489 / 7.1. Queries: "dias habiles diciembre 2026" 0/23 at 8.1, "dias habiles noviembre 2026" 0/13 at 8.2, "dias habiles 2027" 0/11 at 7.3.
+- **Top 3 ("días hábiles diciembre 2026", 4 Dec):** indicadores.ar ("Días hábiles Diciembre 2026: 20"), colombiacalendario.org, calendarioargentino.com: all Latin American counts, none for Spain or its regions. → Our edge: the Spanish count per region, which the title now states.
+- **Proposed title:** Días hábiles: diciembre 2026 tiene 21 y enero de 2027, 19 (57)
+- **Proposed description:** Diciembre de 2026 tiene 21 días hábiles en Cataluña y España (20 en Madrid); enero de 2027, 19. Calcula el último día de tu plazo con festivos locales. (151)
+- **Source on the page (4 Dec):** table "Diciembre de 2026 21 en toda España · 21 en Cataluña · 20 en la Comunidad de Madrid | Enero de 2027 19 en toda España · 19 en Cataluña · 19 en la Comunidad de Madrid".
+- **Hypothesis:** month queries ("días hábiles diciembre 2026") want a number; a Latin-American number ranks above us. Stating Spain's count in the title lifts CTR from 0.5 % to ≥ 2 % at position 7. Next change from 8/1 (the month moves to January/February) only if the read confirms.
+
+### 11/12 · Shops open in December, Spain (es + ca)
+- **Unlock:** es 11/12 (13 Nov entry, type "?": conservative); ca 8/12 (git title 10 Nov). Change both on 11/12.
+- **Live:** es "Tiendas abiertas 6, 7 y 8 de diciembre 2026, por comunidad" / "Qué comunidades permiten abrir las tiendas el domingo 6, el lunes 7 y el martes 8 de diciembre de 2026, y qué pasa en Navidad. Con el calendario oficial." ca "Botigues obertes 6, 7 i 8 de desembre 2026, per comunitat". Source: `src/lib/content/batch02/shops-spain-december.ts` (`seoTitle`).
+- **GSC:** es 28 d 50 / 2,882 / 1.7 % / 6.8; week 41 / 2,567 / 7.0 ("abren las tiendas el 6/7/8 de diciembre" 5-9 impressions each at 4-9). ca week 4 / 197 / 8.7.
+- **Top 3 ("tiendas abiertas domingo 20 diciembre 2026 por comunidad", 4 Dec):** eldebate.com (Comunidad Valenciana only), canarias7.es (Canarias only, puente), radarsuper.com (Mercadona hours). ca ("botigues obertes diumenge 20 i 27 de desembre 2026"): metropoliabierta.cat (Barcelona), elperiodic.com (C. Valenciana), barcelonaurbana.com (Barcelona Sundays). → Nobody gives every community in one table; we do (Ministry calendar).
+- **Proposed title:** es "Tiendas abiertas domingo 20 y 27 de diciembre, por comunidad" (60); ca "Botigues obertes diumenge 20 i 27 de desembre, per comunitat" (60).
+- **Proposed description:** es "El domingo 20 y el 27 de diciembre las tiendas pueden abrir en la mayoría de comunidades; el 25, cerrado salvo en Madrid y zonas turísticas. Tabla oficial." (155); ca "El diumenge 20 i el 27 de desembre les botigues poden obrir a la majoria de comunitats; el 25, tancat llevat de Madrid i zones turístiques. Taula oficial." (154)
+- **Must ship together:** the H1 and lead move from "el 6, 7 y 8" to the Christmas Sundays (the table already lists 20 and 27 per community; the 6-8 columns stay below as past).
+- **Source on the page:** table rows (e.g. "Andalucía … domingo 13, domingo 20, domingo 27"; "Navarra … jueves 3, domingo 20"; "Cantabria … domingo 27"); "El viernes 25 no está en ningún calendario autonómico de apertura … salvo en Madrid y en zonas turísticas con régimen propio".
+- **Hypothesis:** after 8 Dec the 6-8 title is stale while Christmas shopping queries rise. CTR 1.6 % → ≥ 2.6 % at position 7 for "abren tiendas domingo / 20 / 27 diciembre". The title is stale after 27/12; the next change is allowed from 8/1 (then rebajas belong to `/es/guias/rebajas-invierno-cataluna/`, so leave a tense-free "Navidad" form).
+
+### 11/12 · TSI health card (es + ca)
+- **Unlock:** 11/12 both (13 Nov new-page entry).
+- **Live:** es "Tarjeta sanitaria (TSI) en Cataluña: cómo pedirla" / description 161 (over 155). ca "Targeta sanitària (TSI) a Catalunya: com demanar-la" / 165 (cut with "…").
+- **GSC:** es 28 d 8 / 1,564 / 0.5 % / 8.2; week 2 / 614 / 8.2 — "solicitar tsi" 0/24 at 9.2, "codigo tsi tarjeta sanitaria donde esta" 0/19 at 8.4, "solicitud tsi" 0/10 at 9.4. ca week 2 / 174 / 7.0.
+- **Top 3 (es "solicitar tarjeta sanitaria TSI Cataluña código CIP", 4 Dec):** tramits.gencat.cat (official procedure), empresalab.es (where the CIP is on the card), cacof.es PDF (card models). ca ("què cal per demanar la targeta sanitària TSI Catalunya"): catsalut.gencat.cat (official), exteriors.gencat.cat (residents abroad), barcelona.cat International Welcome. → Official pages split the cases across several URLs; we answer every case on one page. We do **not** say where the CIP is printed on the card, so the title does not promise it.
+- **Proposed title:** es "Solicitar la TSI en Cataluña: online, gratis, CIP por email" (59); ca "Demanar la TSI a Catalunya: en línia, gratis, CIP per correu" (60).
+- **Proposed description:** es "Basta con estar empadronado. Se pide gratis al CatSalut, por internet o en el CAP, y el CIP llega por email en un resguardo provisional. Qué llevar." (148); ca "N'hi ha prou d'estar empadronat. Es demana gratis al CatSalut per internet o al CAP, i el CIP arriba per correu en un resguard provisional. Què cal portar." (155)
+- **Source on the page:** "recibes por correo electrónico un resguardo provisional con tu código de identificación personal (CIP)"; "Precio Gratis"; "Requisito básico Estar empadronado"; ca "Preu Gratuït".
+- **Hypothesis:** the queries use the verb ("solicitar", "demanar"); a title with the verb and the three facts people check (online, free, CIP at once) lifts es CTR 0.3 % → ≥ 1.5 % at position 8-9.
+
+### 11/12 · Barcelona metro hours (en)
+- **Unlock:** seo_window says 11/12 (13 Nov "no change" note, type "?"). git: the en title has not changed since 6 Nov (`git log -S`), so it may already be free; 11/12 is the safe date. The es sibling is portfolio-frozen; ca changed 1 Dec (25B). en only.
+- **Live:** "Barcelona metro hours today: last train and night buses" / "Is the Barcelona metro 24 hours? Not every night: last metro midnight Sun-Thu, 2:00 Fridays; Saturdays it runs all night, as on 23 June, 23 Sept, 31 Dec." (`src/lib/content/batch02/hours.ts`).
+- **GSC:** 28 d 7 / 5,043 / 0.1 % / 7.9; week 0 / 861 / 8.7 — "barcelona metro hours" 0/107 at 8.2, "what time does the metro close in barcelona" 0/44 at 10.0, "is barcelona metro 24 hours" 0/27 at 6.2.
+- **Top 3 ("Barcelona metro hours New Year's Eve Christmas 2026", 4 Dec):** tmb.cat (official standing hours), irbarcelona.org (says operators had not published 2026-27 yet), barcelonawheels.com. → We carry TMB's 2026-27 Christmas note (lot 43A, 4 Dec) as a day table.
+- **Proposed title:** Barcelona metro hours: Christmas Eve 23:00, NYE all night (57)
+- **Proposed description:** Christmas Eve (Thu 24 Dec): last metro at 23:00. New Year's Eve: all night, until 2:00 on 2 January. Every night of Christmas and Reis, from TMB. (145)
+- **Source on the page:** "Christmas Eve: Thursday 24 December until 23:00 (2026-27)"; "New Year's Eve: Thursday 31 December all night, until 2:00 on 2 January (2026-27)".
+- **Hypothesis:** in late December "barcelona metro hours" means "tonight, at Christmas". A title with the two nights people ask about lifts CTR from 0 % to ≥ 1 % at position 8-9. **Back to the evergreen title from 8/1** (28 days later), with its own entry.
+
+### 16/12 · Traffic fines (es)
+- **Unlock:** 16/12 (18 Nov new page).
+- **Live:** "Multas de tráfico: plazos, descuento del 50 % y recursos" / "Calcula hasta qué día pagas una multa de la DGT con el 50 % (20 días naturales), alegas o recurres, qué multas no tienen descuento y qué pasa si no pagas." (154)
+- **GSC:** 28 d 6 / 874 / 0.7 % / 6.1; week 4 / 489 / 5.9 — "como pagar una multa de trafico" 0/4 at 2.8, "precio multas trafico" 0/3 at 7.7.
+- **Top 3 ("cómo pagar una multa de tráfico descuento 50% plazo", 4 Dec):** dgt.es (official; its page says 10 days, the Law 20), herramientasfiscales.com (pay or appeal), inforadar.es (payment channels). → We count the exact last day (holiday rollover) with the article quoted.
+- **Proposed title:** Multas de tráfico: 20 días para pagar con el 50 % menos (55)
+- **Proposed description:** Tienes 20 días naturales desde el día siguiente a la notificación para pagar con el 50 % (200 € → 100 €). Calcula tu último día y si te conviene alegar. (152)
+- **Source on the page:** "Tienes 20 días naturales, contados desde el día siguiente a la notificación, para pagar una multa de tráfico con el 50 % de descuento (200 € → 100 €)".
+- **Hypothesis:** at position 6 the page sits at 0.8 % against a 4.1 % curve; the number people want (20 days) in the title lifts CTR to ≥ 3 %.
+
+### 16/12 · Spain minimum wage 2027 (en)
+- **Unlock:** 16/12. es sibling `/es/calculadoras/salario-minimo-2027/` locked to 25/12: leave it.
+- **Live:** "Spain minimum wage 2027: €1,286 a month (BOE)" (45); description already has €18,004.
+- **GSC:** 28 d 1 / 448 / 0.2 % / 8.4; week 0 / 219 / 8.1 — "spain minimum wage 2027" 0/23 at 13.5, "smi spain" 0/18 at 9.2, "spain basic salary 2027" 0/16 at 8.0.
+- **Top 3 ("Spain minimum wage 2027 SMI per month", 4 Dec):** employsome.com ("EUR 1,286 a Month in 14 Payments From 1 January"), elconstitucional.es (14 and 12 payments), ayudatramites.es. → Same figure everywhere; ours adds the yearly figure and the 12-payment answer.
+- **Proposed title:** Spain minimum wage 2027: €1,286 a month, €18,004 a year (55); description unchanged.
+- **Hypothesis:** small; the yearly figure answers "basic salary" queries (salary is quoted per year in English). CTR 0 → ≥ 1 % at position 8 in January. Low priority: skip if the head has no slot.
+
+### 17/12 (on the BOE day) · Non-contributory pension (es + en)
+- **Unlock:** es and en 17/12; ca 30/12 from the 2 Dec 31B entry (check, as for working days).
+- **Live:** "Pensión no contributiva 2026: requisitos y cuánto se cobra" / "628,80 € al mes en 14 pagas (mínimo 157,20 €) desde los 65 o con un 65 % de discapacidad. Límites de ingresos del hogar y calculadora." (134)
+- **GSC:** 28 d 17 / 2,952 / 0.6 % / 7.4; week 10 / 2,148 / 7.7 — "pnc catalunya" 0/27 at 7.5, "cuanto es la paga no contributiva 2026" 0/21 at 10.3, "complemento pensión no contributiva cataluña 2026" 0/20 at 8.9, "cuanto se cobra pensión no contributiva 2026" 0/17 at 9.4.
+- **Top 3 ("pensión no contributiva 2026 cuánto es Cataluña complemento", 4 Dec):** tramits.gencat.cat (Catalan complement, max 119,67 €/month), elnacional.cat ("Hasta 853 euros al mes"), catalunyapress.es (4 Jul 2026: "El Govern sube 74 euros el complemento … y lo blinda"). → They lead with the Catalan total; we lead with the state amount.
+- **⚠ Fact to check before any change (verify-official-source):** our page says "hasta 119,67 € al mes de prestación complementaria de la Generalitat". Two press pieces say a 2026 law raised it by 74 €/month from 1 Jan 2026 (total 853 €). Re-read the DOGC and tramits.gencat.cat now; if the press is right, this is a **factual correction** (allowed at any time, logged).
+- **Proposal (conditional):** wait for the BOE PNC 2027 amount (37B guard 23/12). On that day (≥ 17/12), one change: title "Pensión no contributiva 2027: [amount] € al mes y en Cataluña" (≤ 60), description "[amount] € al mes en 14 pagas desde el 1 de enero (BOE). En Cataluña, además, [checked complement]. Requisitos, límites y calculadora." H1 and lead move to 2027 the same day. If the BOE has no 2027 amount by 31/12, do not change (the body says "Aún no está en el BOE"); write a 2026 version only after the complement is checked.
+- **Hypothesis:** January searches are "pnc 2027 cuánto" and "pnc catalunya". The new amount plus the Catalan word lifts CTR 0.5 % → ≥ 1.5 % at position 7-8.
+
+### 17/12 · Gift tax, Comunidad Valenciana (es)
+- **Unlock:** 17/12.
+- **Live:** "Impuesto de donaciones Comunidad Valenciana 2026" (48) / "Un hijo que recibe 300.000 € reduce 100.000 € y, con la bonificación del 99 %, paga 318,53 €. Calcula paso a paso el impuesto de donaciones valenciano." (151)
+- **GSC:** 28 d 6 / 1,208 / 0.5 % / 6.7; week 3 / 692 / 6.7 — "impuesto donaciones comunidad valenciana" 0/8 at 9.0, "… 2026" 0/5 at 8.2.
+- **Top 3 ("impuesto donaciones Comunidad Valenciana 2026 calculadora", 4 Dec):** guiafiscal.es ("Impuesto de Donaciones C. Valenciana 2026: calculadora"), calculadora360.com (simulator), acelerafiscal.es (simulator). → Three calculators with the word "calculadora"; ours has none in the title. We add the 99 % and the worked example with the law quoted.
+- **Proposed title:** Impuesto donaciones C. Valenciana 2026: 99 % y calculadora (58); description unchanged.
+- **Source on the page:** "se bonifican el 99 % del resto: un hijo que recibe 300.000 € en documento público paga 318,53 €".
+- **Hypothesis:** the missing word "calculadora" against three rivals that carry it explains 0.4 % at position 6.7; CTR → ≥ 2 %. Year-end donations keep demand up in December.
+
+### 17/12 · Gift tax, Andalucía (es)
+- **Unlock:** 17/12.
+- **Live:** "Impuesto de donaciones en Andalucía 2026: calculadora" / description with 126,20 €.
+- **GSC:** 28 d 3 / 749 / 0.4 % / 8.1; week 2 / 536 / 8.2 (named queries at 23-38; the page-level 8.2 comes from number queries).
+- **Top 3 ("impuesto donaciones Andalucía 2026 cuánto se paga", 4 Dec):** garonabogados.es, martagallegosabogados.com, taxdown.es; elmira.es titles "Donar 100.000 euros a un hijo en Andalucía cuesta 126 en impuestos". → The figure sells; ours is the exact one from the ATA guide.
+- **Proposed title:** Impuesto donaciones Andalucía 2026: 126,20 € por 100.000 € (58); description unchanged.
+- **Source on the page:** "un hijo que recibe 100.000 € paga 126,20 €, la cifra de la guía de la Agencia Tributaria de Andalucía".
+- **Hypothesis:** CTR 0.4 % → ≥ 1.5 % at position 8. Small.
+
+### 17/12 · Retirement age (es)
+- **Unlock:** 17/12.
+- **Live:** "Edad de jubilación: ¿a qué edad me puedo jubilar? 2027" / "En 2027, 67 años, o 65 si has cotizado 38 años y 6 meses. …" (139)
+- **GSC:** 28 d 4 / 1,166 / 0.3 % / 11.1; week 3 / 601 / 10.8.
+- **Top 3 ("edad de jubilación 2027 a qué edad me puedo jubilar", 4 Dec):** berenguerassessors.com (calculator), caixabank.com (by years contributed), jubilacionclara.es. guiafiscal.es (5th) titles "67 años, o 65 con 38 años y 6 meses": our wording below avoids copying it.
+- **Proposed title:** ¿A qué edad me jubilo en 2027? 67, o 65 con 38 años y medio (59); description unchanged.
+- **Hypothesis:** position 11 caps the gain; the answer in the title is what wins at page-2 edge. January peak (new rules from 1 Jan). Success = position ≤ 9 and CTR ≥ 1 % by 14/1.
+
+### 17/12 · IPREM (es)
+- **Unlock:** 17/12.
+- **Live:** "IPREM 2026: 600 € al mes, 7.200 o 8.400 € al año" / 163 (over 155).
+- **GSC:** 28 d 1 / 779 / 0.1 % / 8.7; week 1 / 506 / 9.3 — "iprem 2026 catalunya" 0/14 at 10.2.
+- **Top 3 ("IPREM 2027 cuantía", 4 Dec):** guiafiscal.es ("IPREM 2027: ¿va a subir? 600 € al mes salvo norma nueva"), cifralaboral.com, somostuweblocal.es. → All say 600 €; ours quotes the legal chain (no 2027 budget, Cortes dissolved, Ley 47/2003 art. 38.1).
+- **Proposed title:** IPREM 2027: 600 € al mes mientras no haya Presupuestos (54)
+- **Proposed description:** El IPREM de 2027 lo fija la Ley de Presupuestos, que no existe: desde el 1 de enero sigue en 20 € al día, 600 € al mes y 8.400 € en 14 pagas. Calculadora. (154)
+- **Source on the page:** "mientras el BOE no publique una nueva ley de presupuestos, el IPREM sigue siendo el de la Ley 31/2022: 600 € al mes, 7.200 € al año y 8.400 € en 14 pagas".
+- **Guard:** if a 2027 IPREM appears in the BOE (budget or RDL) before the change, the title takes that figure instead. Hypothesis: January "iprem 2027" demand; CTR → ≥ 1 % at position 9.
+
+### 18/12 · Vic Christmas fair (ca + es)
+- **Unlock:** 18/12 both (20 Nov fairs entry).
+- **Live:** ca "Fira d'Artesania de Nadal de Vic 2026: dates i lloc"; es "Feria de Navidad de Vic 2026: fechas y lugar · CatalunyaInfo". Title template in `src/lib/programmatic/christmas-fairs/copy.ts` (`TITLE_TAIL`); implement as a `LIVE_SNIPPETS` entry for town 08298 from 18/12 to 4/1 (the Barcelona pattern), so the title falls back by itself on 5/1. `LiveSnippet` carries an `en` title too and both towns have en pages (`EN_TOWNS`): run `seo_window.py` on the en paths and either add en strings in the same pattern or repeat today's en title unchanged.
+- **GSC:** ca 28 d 10 / 1,302 / 0.8 % / 6.5, week 4 / 524 / 6.9 — "fira nadal vic 2026" 3/379 at 6.7. es 28 d 11 / 1,321 / 0.8 % / 7.4, week 7 / 739 / 7.8 — "mercat nadal vic 2026" 2/64 at 5.8.
+- **Top 3 ("fira de nadal vic 2026", 4 Dec):** vicfires.cat (organiser), barcelona-metropolitan.com, vic.cat agenda (official). → We give the day-by-day table and which days it is closed (it opens on 15 days only).
+- **Proposed title:** ca "Fira de Nadal de Vic 2026: fins al 4 de gener, de 10 a 21 h" (59); es "Feria de Navidad de Vic 2026: hasta el 4 de enero, 10 a 21 h" (60).
+- **Proposed description:** ca "Fira d'Artesania de Nadal a la plaça Major: oberta del 19 al 24 de desembre i del 2 al 4 de gener, de 10 a 21 h. Activitats dia a dia i com arribar-hi." (151); es "Feria de artesanía de Navidad en la plaça Major: abre del 19 al 24 de diciembre y del 2 al 4 de enero, de 10 a 21 h. Actividades día a día y cómo llegar." (153)
+- **Source on the page:** "Horari De 10 a 21 h, només els dies 5, 6, 7, 8, 12, 13, 19, 20, 21, 22, 23 i 24 de desembre i 2, 3 i 4 de gener" (Ajuntament de Vic, read 4 Dec). Re-read vicfires.cat the day before.
+- **Hypothesis:** after the opening weekend, "is it still on, when" is the question; CTR 0.8 % → ≥ 2.6 % at position 7.
+
+### 18/12 · Girona Christmas market (es only; ca = control)
+- **Unlock:** 18/12 (20 Nov entry).
+- **Live:** es "Mercado de Navidad de Girona 2026: fechas y lugar" / "Mercado de Navidad de Girona: del 27 de noviembre de 2026 al 5 de enero de 2027. Fechas oficiales, cómo llegar y qué abre esos días." (132)
+- **GSC:** es 28 d 31 / 1,246 / 2.5 % / 6.0; week 22 / 812 / 5.9 — the queries are in Catalan: "mercat de nadal girona 2026" 3/55 at 5.1, "mercat nadal girona 2026" 1/54 at 4.6. ca 28 d 51 / 1,954 / 2.6 % / 6.9 (at the curve; its top queries are "encesa llums girona 2026", a past event): **no ca change**, it is the control.
+- **Top 3 ("mercat de nadal girona 2026 horari", 4 Dec):** girona.cat agenda (official; one card still shows the 2025-26 edition), girona.cat turisme, guiaderoses.net. → We have the 2026-27 hours with the 24/31 early close and the closed days.
+- **Proposed title:** Mercat de Nadal Girona 2026: hasta el 5 de enero, horarios (58) — the Catalan name as searched.
+- **Proposed description:** Plaça de la Independència, de 10.30 a 21 h hasta el 5 de enero; el 24 y el 31 cierra a las 19 h, y el 25, el 26 y el 1 está cerrado. Cómo llegar. (145)
+- **Source on the page:** "Horario De 10.30 a 21 h; el 24 y el 31 de diciembre y el 5 de enero cierra a las 19 h; cerrado el 25 y el 26 de diciembre y el 1 de enero". Same `LIVE_SNIPPETS` mechanism (town 17079, 18/12-5/1).
+- **Hypothesis:** es CTR 2.7 % → ≥ 4 % at position 6 while ca (unchanged) shows the seasonal baseline.
+
+## Opening 5-20 Dec but no change (reason)
+
+| URL(s) | Opens | Why not |
+|---|---|---|
+| `/ca/guies/encesa-llums-nadal-barcelona/`, `/es/guias/encendido-luces-navidad-barcelona/`, `/en/guides/barcelona-christmas-lights/` | 18/12 | Peak over: the switch-ons were 26 Nov-early Dec; week es 1 / 791 at 9.1, mostly other towns' switch-on queries. Write the 2027 title in November 2027. |
+| `/ca/fires-de-nadal/girona/` | 18/12 | At the curve (2.8 % at 6.7); kept as control for the es row. |
+| other `/ca/fires-de-nadal/<town>/`, `/es/mercados-navidad/<town>/` | 18/12 | < 300 impressions/week each and most fairs end before or at Christmas. |
+| `/es/guias/tramos-irpf-cataluna/`, `/ca/guies/trams-irpf-catalunya/` | 19/12 | CTR above the curve (2.2 % at 7.8); the body has no 2027 scale, so no "2027" title. |
+| `/es/guias/empadronarse-padron-barcelona-cataluna/`, `/es/embalses/`, `/ca/embassaments/` | 19/12, 11/12 | Position 9-14 on the main queries; title is not the limit. |
+| `/ca/tradicions/calcotada-valls-temporada-calcots/` | 11/12 | Title already answers (31 Jan 2027) and CTR 1.9 % at 9.7 is above the curve; the es sibling is free. |
+| `/es/precio-butano/` | 16/12 | Title is data-driven (price + month); position 13. |
+| `/es/calculadoras/bono-social-electrico/`, `actualizar-alquiler`, `salario-medio`, `baja-laboral`, `paro`, `gastos-compraventa-vivienda`, `impuesto-donaciones-madrid` | 11-17/12 | Main queries at positions 15-70: content/links, not title. |
+| `/en/calculators/christmas-extra-pay-spain/` | 15/12 | Peak (pay by 20 Dec) ends days after the window opens. |
+| 11N/19N/20N/23N strike pages, 29N election guides (`membre-mesa-electoral`…) | 9-18/12 | Past events: only merge/redirect to the hub, never a new title. |
+| `/es/festivos/2027/aprovechar-vacaciones/`, `/ca/festius/2027/aprofitar-vacances/` | 11/12 | Few impressions; "ponts 2027" belongs to the ponts pages. |
+
+## Exception candidates for the owner: biggest opportunities still BLOCAT after 20 Dec
+
+Ranked by clicks lost last week (27 Nov-3 Dec) against the 7-day curve. Portfolio URLs and past events left out. The lottery calculator (`/es/calculadoras/premios-loteria/`, 333 / 17,874 at 6.3, 31/12) already had an exception on 3 Dec and has its 23/25 Dec plan in part 1.
+
+| # | URL(s) | Opens | Last week (clicks / impr. / pos.) | Why an exception | Proposal |
+|---|---|---|---|---|---|
+| 1 | `/es/guias/cuando-empieza-el-invierno/` + `/ca/guies/quan-comenca-l-hivern/` + `/en/guides/when-does-winter-start-spain/` | 25/12 | es 12 / 8,244 / 8.6; ca 4 / 1,146 / 6.2; en 0 / 968 / 6.4 (~10 clicks/day lost) | The solstice is 21/12 (21:50, OAN): the whole peak is before the unlock. 39C already proposed this exception (before 15/12). | Title with the exact hour and what Google's box lacks ("21 de diciembre a las 21:50: el día más corto, y el tiempo AEMET"), written by the head from the live body. |
+| 2 | `/ca/guies/calendari-escolar-catalunya/` (+ es) | 29/12 | ca 6 / 1,382 / 6.1 | Holidays start 22/12; "quan tornen" peaks 22/12-7/1. | Bring part 1 §4 forward to ~19/12. |
+| 3 | `/es/guias/calendario-escolar-andalucia/` (+ ca, en) | 23/12 (part 1 plans 25/12) | 2 / 4,093 / 8.8 | Live title is 65 characters (over 60) and the national holiday queries peak 18-23/12. | Bring part 1 §7 forward to 18/12 (re-read Jaén first). |
+| 4 | `/ca/guies/botigues-obertes-festius-catalunya/` | 27/12 | 42 / 2,403 / 6.0 | Christmas Sundays 20 and 27: "diumenges botigues obertes 2026" 0/51 at 8.5, "botigues obertes avui a barcelona 2026" 0/43 at 6.3. The es sibling is portfolio-frozen; ca is not. | Title on the 20 and 27 Dec Sundays and the closed 25-26, from 15/12. |
+| 5 | `/es/calculadoras/letras-del-tesoro/` | 30/12 | 31 / 4,334 / 7.9 | Steady demand at 0.7 % against a 1.0 % curve; first auctions of 2027 in January. | Low urgency: change on 30/12 without exception unless the owner wants it earlier. |
+
+## Calendar at a glance (part 2)
+
+| Change day | URLs | Reads |
+|---|---|---|
+| 11/12 | working days es; shops December Spain es + ca; TSI es + ca; metro hours en | 25/12, 8/1 |
+| 16/12 | traffic fines es; minimum wage 2027 en | 30/12, 13/1 |
+| 17/12 | gift tax C. Valenciana es, Andalucía es; retirement age es; IPREM es | 31/12, 14/1 |
+| 17/12 or later (BOE day) | non-contributory pension es (+ en) | +14, +28 |
+| 18/12 | Vic fair ca + es; Girona market es (ca control) | 1/1, 15/1 |
+| exceptions (owner) | winter start ca/es/en; school calendar Catalonia; Andalusia school; shops Catalonia ca; Letras | — |
