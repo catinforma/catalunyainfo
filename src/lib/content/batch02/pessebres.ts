@@ -2,6 +2,20 @@ import type { Block } from "@/lib/content/blocks";
 import { NATIVITY_SOURCE } from "@/lib/content/pessebres/agenda";
 import { EVERGREEN as WEEKEND } from "@/lib/content/weekend/evergreen";
 import { fairsHubPath } from "@/lib/programmatic/christmas-fairs/paths";
+import {
+  SEASON,
+  dayCell,
+  dayLabel,
+  dayWindows,
+  formatDays,
+  formatPrice,
+  formatRange,
+  formatSchedule,
+  joinList,
+  onDay,
+  placeLabel,
+  type SeasonNativity,
+} from "@/lib/content/pessebres/season-2026";
 import type { Locale } from "@/lib/i18n/config";
 
 import { CHRISTMAS } from "./christmas";
@@ -10,6 +24,7 @@ import {
   b2link,
   callout,
   faq,
+  fold,
   h2,
   lead,
   paras,
@@ -94,23 +109,42 @@ import { caEl } from "@/lib/programmatic/holidays/format";
  * KNOWN_SEASON_STARTS; after KNOWN_SEASON_ENDS the page needs its
  * after-season pass (tests/living-nativities-guide.test.ts).
  *
+ * 4 Dec 2026 (worker 42C, day by day): every organiser page re-read. Rupit
+ * published (2 and 3 Jan 2027, 18 h, 6 € on the council's page; the agenda
+ * says 5 €), l'Espluga is sold out, the Pessebre dels Estels turned 12 Dec
+ * into a morning session for people with disabilities, les Torres de Fals
+ * shows its 18 h and 19.15 h sessions again, and Corbera's ticket calendar
+ * gives every day. Els Prats de Rei's organiser and the agenda still differ
+ * (recheck). New: a day-by-day table (`dayByDay`, in date windows so past
+ * days drop off) and a folded table of the agenda-only nativities
+ * (`moreTable`), both from pessebres/season-2026.ts (41 with days, read 4
+ * Dec; tests/living-nativities-season.test.ts), and two FAQ answers computed
+ * from it. No per-town pages: per-town demand is 1-13 impressions in 28 days
+ * and each town would carry a single agenda row, so the day list on this
+ * page is the answer (docs/SEO_EXPERIMENTS.md, 4 Dec, 42C). No Event markup
+ * either: Google asks for it on each event's own page, not on a list.
+ *
  * The lead image reuses the Christmas markets guide's photograph of nativity
  * figures, with the same alt text and caption: the publisher requires a lead
  * photo, the media row is keyed by file, and identical wording keeps the
  * other article's row unchanged.
  */
 
-const VERIFIED = "2026-11-13";
+const VERIFIED = "2026-12-04";
 
 /** The day the table's organiser pages were last read, as the note prints it. */
 const CHECKED_ON: Record<Locale, string> = {
-  ca: "13 de novembre de 2026",
-  es: "13 de noviembre de 2026",
-  en: "13 November 2026",
+  ca: "4 de desembre de 2026",
+  es: "4 de diciembre de 2026",
+  en: "4 December 2026",
 };
 
 const HOLIDAYS_2026 = "https://treball.gencat.cat/ca/ambits/relacions_laborals/ci/calendari_laboral/calendari-festes-2026/";
 const HOLIDAYS_2027 = "https://treball.gencat.cat/ca/ambits/relacions_laborals/ci/calendari_laboral/calendari-festes-2027/";
+
+/** The federation's 2026-27 season note (22 Nov 2026, read 4 Dec): "333 representacions … a 48 municipis", 5 Dec to 10 Jan. */
+const FEDERATION_2026 =
+  "https://www.pessebresvivents.cat/brunyola-acull-la-presentacio-duna-nova-temporada-que-oferira-330-representacions-i-espera-aplegar-mes-de-100-000-visitants/";
 
 const SOURCES: B2Source[] = [
   { name: "Agenda Cultural de Catalunya: Nadal", url: NATIVITY_SOURCE.url, publisher: "Departament de Cultura, Generalitat de Catalunya" },
@@ -118,6 +152,7 @@ const SOURCES: B2Source[] = [
   { name: "Calendari oficial de festes laborals a Catalunya 2026", url: HOLIDAYS_2026, publisher: "Departament d'Empresa i Treball, Generalitat de Catalunya" },
   { name: "Calendari oficial de festes laborals a Catalunya 2027", url: HOLIDAYS_2027, publisher: "Departament d'Empresa i Treball, Generalitat de Catalunya" },
   { name: "51 municipis d'arreu de Catalunya acolliran més de 300 representacions de pessebres vivents", url: "https://www.pessebresvivents.cat/51-municipis-darreu-de-catalunya-acolliran-mes-de-300-representacions-de-pessebres-vivents/", publisher: "Federació de Pessebres Vivents de Catalunya" },
+  { name: "Brunyola acull la presentació d'una nova temporada que oferirà 330 representacions", url: FEDERATION_2026, publisher: "Federació de Pessebres Vivents de Catalunya" },
 ];
 
 /**
@@ -154,15 +189,15 @@ export const KNOWN: Known[] = [
     name: "Pessebre Vivent de Corbera de Llobregat",
     place: "Corbera de Llobregat (Baix Llobregat)",
     dates: {
-      ca: "Del 28 de novembre de 2026 al 9 de gener de 2027, en dies concrets, amb passis a les 18, 19 o 20 h; entrades només per internet (adults, 17 €; menors de 14 anys, Carnet Jove i majors de 65, 12 €; fins a 6 anys, gratis)",
-      es: "Del 28 de noviembre de 2026 al 9 de enero de 2027, en días concretos, con pases a las 18, 19 o 20 h; entradas solo por internet (adultos, 17 €; menores de 14 años, Carnet Jove y mayores de 65, 12 €; hasta 6 años, gratis)",
-      en: "28 November 2026 to 9 January 2027, on set days, with sessions at 18:00, 19:00 or 20:00; tickets online only (adults €17; under-14s, Carnet Jove and over-65s €12; under-6s free)",
+      ca: "Del 28 de novembre de 2026 al 9 de gener de 2027: al desembre, els dies 5, 6, 7, 8, 12, 13, 19 i 20 i del 25 al 30, i al gener, 1, 2, 3, 5 i 9; passis a les 18, 19 o 20 h segons el dia; entrades només per internet (adults, 17 €; menors de 14 anys, Carnet Jove i majors de 65, 12 €; fins a 6 anys, gratis)",
+      es: "Del 28 de noviembre de 2026 al 9 de enero de 2027: en diciembre, los días 5, 6, 7, 8, 12, 13, 19 y 20 y del 25 al 30, y en enero, 1, 2, 3, 5 y 9; pases a las 18, 19 o 20 h según el día; entradas solo por internet (adultos, 17 €; menores de 14 años, Carnet Jove y mayores de 65, 12 €; hasta 6 años, gratis)",
+      en: "28 November 2026 to 9 January 2027: in December on the 5th, 6th, 7th, 8th, 12th, 13th, 19th and 20th and from the 25th to the 30th, and in January on the 1st, 2nd, 3rd, 5th and 9th; sessions at 18:00, 19:00 or 20:00 depending on the day; tickets online only (adults €17; under-14s, Carnet Jove and over-65s €12; under-6s free)",
     },
     url: "https://tickets.pessebrecorbera.cat/",
     label: "tickets.pessebrecorbera.cat",
     publisher: "Pessebre Vivent de Corbera de Llobregat",
-    readOn: "2026-11-13",
-    quote: "torna del 28 de novembre de 2026 al 9 de gener de 2027 … la venda de les entrades es fa exclusivament online … Adults 17 € … Menors de 14 anys 12 €",
+    readOn: "2026-12-04",
+    quote: "28 nov. ds --> 18:00 19:00 20:00 … 5 des. ds --> 18:00 19:00 20:00 … 30 des. dc --> 18:00 19:00 … 9 gen. ds --> 18:00 19:00 20:00 … la venda de les entrades es fa exclusivament online … Adults 17 € … Menors de 14 anys 12 € (calendari d'entrades, 2026-27)",
   },
   {
     name: "55è Pessebre Vivent d'Osona",
@@ -175,35 +210,35 @@ export const KNOWN: Known[] = [
     url: "https://pessebre-vivent-osona.cat/",
     label: "pessebre-vivent-osona.cat",
     publisher: "Agrupació Pessebre Vivent de Tona",
-    readOn: "2026-11-13",
+    readOn: "2026-12-04",
     quote: "55è Pessebre Vivent d'Osona (2026-2027) … 20 de Desembre de 18h a 19:30 · 25, 26 i 27 de Desembre, 1 i 3 de Gener de 18h a 20h · 6 i 10 de Gener de 18h a 19:30 … Adults, 10€",
   },
   {
     name: "Pessebre Vivent del Bages a les Torres de Fals",
     place: "Fonollosa (Bages)",
     dates: {
-      ca: "19, 20, 26 i 27 de desembre de 2026 i 1, 2, 3 i 6 de gener de 2027; entrada general, 15 € (majors de 65 anys, 12 €; de 6 a 12 anys, 6 €)",
-      es: "19, 20, 26 y 27 de diciembre de 2026 y 1, 2, 3 y 6 de enero de 2027; entrada general, 15 € (mayores de 65 años, 12 €; de 6 a 12 años, 6 €)",
-      en: "19, 20, 26 and 27 December 2026 and 1, 2, 3 and 6 January 2027; general admission €15 (over-65s €12; ages 6 to 12, €6)",
+      ca: "19, 20, 26 i 27 de desembre de 2026 i 1, 2, 3 i 6 de gener de 2027, a les 18 i a les 19.15 h; entrades per internet (general, 15 €; majors de 65 anys, 12 €; de 6 a 12 anys, 6 €)",
+      es: "19, 20, 26 y 27 de diciembre de 2026 y 1, 2, 3 y 6 de enero de 2027, a las 18 y a las 19.15 h; entradas por internet (general, 15 €; mayores de 65 años, 12 €; de 6 a 12 años, 6 €)",
+      en: "19, 20, 26 and 27 December 2026 and 1, 2, 3 and 6 January 2027, at 18:00 and 19:15; tickets online (general €15; over-65s €12; ages 6 to 12, €6)",
     },
     url: "https://pessebre.cat/",
     label: "pessebre.cat",
     publisher: "Pessebre vivent del Bages a les Torres de Fals",
-    readOn: "2026-11-13",
-    quote: "19, 20, 26 i 27 de desembre de 2026 · 1, 2, 3 i 6 de gener de 2027 … Entrada general: 15€",
+    readOn: "2026-12-04",
+    quote: "Visita'ns aquest Nadal … Dissabte 19 de desembre 18:00 i 19:15 … Dimecres 6 de gener 18:00 i 19:15 · Les entrades es compren en línia … Preu General 15 € · Del 19 de desembre al 6 de gener (© 2026)",
   },
   {
     name: "Pessebre Vivent dels Oficis Perduts (40è aniversari)",
     place: "Sant Guim de la Plana (Segarra)",
     dates: {
-      ca: "19, 20, 26 i 27 de desembre de 2026 i 2, 3, 9 i 10 de gener de 2027, a les 18.30 h; entrades només per internet (el 24 de novembre, venda encara no oberta: «properament»)",
-      es: "19, 20, 26 y 27 de diciembre de 2026 y 2, 3, 9 y 10 de enero de 2027, a las 18.30 h; entradas solo por internet (el 24 de noviembre, venta aún no abierta: «properament», próximamente)",
-      en: "19, 20, 26 and 27 December 2026 and 2, 3, 9 and 10 January 2027, at 18:30; tickets online only (on 24 November not on sale yet: \"properament\", coming soon)",
+      ca: "19, 20, 26 i 27 de desembre de 2026 i 2, 3, 9 i 10 de gener de 2027, a les 18.30 h; entrades només per internet (el 4 de desembre, el web encara deia «venda d'entrades properament»)",
+      es: "19, 20, 26 y 27 de diciembre de 2026 y 2, 3, 9 y 10 de enero de 2027, a las 18.30 h; entradas solo por internet (el 4 de diciembre, la web aún decía «venda d'entrades properament», próximamente)",
+      en: "19, 20, 26 and 27 December 2026 and 2, 3, 9 and 10 January 2027, at 18:30; tickets online only (on 4 December the website still said \"venda d'entrades properament\", coming soon)",
     },
     url: "https://pessebre.org/",
     label: "pessebre.org",
     publisher: "Associació Cultural La Marinada",
-    readOn: "2026-11-24",
+    readOn: "2026-12-04",
     quote: "Desembre 2026: 19, 20, 26 i 27 · Gener 2027: 2, 3, 9 i 10 … Hora: 18.30h … VENDA D'ENTRADES PROPERAMENT",
     recheck: true,
   },
@@ -218,22 +253,23 @@ export const KNOWN: Known[] = [
     url: "https://pessebrelesgunyoles.cat/",
     label: "pessebrelesgunyoles.cat",
     publisher: "Pessebre Vivent de les Gunyoles",
-    readOn: "2026-11-13",
+    readOn: "2026-12-04",
     quote: "Desembre 2026: 20, 25, 26 i 27 · Gener 2027: 1, 2 i 3 · a les 18:00h, a les 18:45h i a les 19:30h",
   },
   {
     name: "Pessebre Vivent de l'Espluga de Francolí",
     place: "l'Espluga de Francolí (Conca de Barberà)",
     dates: {
-      ca: "27, 28 i 29 de desembre de 2026 (es fa cada dos anys); entrades només anticipades, des del 22 de novembre a les 9 h, sense taquilla",
-      es: "27, 28 y 29 de diciembre de 2026 (se hace cada dos años); entradas solo anticipadas, desde el 22 de noviembre a las 9 h, sin taquilla",
-      en: "27, 28 and 29 December 2026 (held every two years); advance tickets only, on sale from 22 November at 9:00, no box office",
+      ca: "27, 28 i 29 de desembre de 2026, a les 18, 18.45, 19.30 i 20.15 h (es fa cada dos anys); entrades exhaurides i sense taquilla",
+      es: "27, 28 y 29 de diciembre de 2026, a las 18, 18.45, 19.30 y 20.15 h (se hace cada dos años); entradas agotadas y sin taquilla",
+      en: "27, 28 and 29 December 2026, at 18:00, 18:45, 19:30 and 20:15 (held every two years); sold out, no box office",
     },
     url: "https://pessebredelespluga.com/",
     label: "pessebredelespluga.com",
     publisher: "Associació del Pessebre Vivent de l'Espluga de Francolí",
-    readOn: "2026-11-13",
-    quote: "27, 28 i 29 de desembre de 2026 … Entrades NOMÉS anticipades a partir del 22 de novembre de 2026 a les 9 del matí FINS EXHAURIR AFORAMENT (no hi haurà taquilla)",
+    readOn: "2026-12-04",
+    // 4 Dec: read with a browser fetch (the site answered curl with HTTP 429).
+    quote: "27, 28 i 29 de desembre de 2026 … A les 18h, 18.45h, 19.30h i 20.15h … ENTRADES EXHAURIDES … Entrades NOMÉS anticipades … AFORAMENT COMPLET (no hi haurà taquilla)",
   },
   {
     name: "33è Pessebre Vivent de la Torre del Suro",
@@ -246,7 +282,7 @@ export const KNOWN: Known[] = [
     url: "https://www.pessebrevivent.cat/",
     label: "pessebrevivent.cat",
     publisher: "Pessebre Vivent de la Torre del Suro",
-    readOn: "2026-11-13",
+    readOn: "2026-12-04",
     quote: "Propera representació 21 de desembre de 2026 a les 18 h … NO CAL INSCRIPCIÓ PREVIA · L'ENTRADA ÉS LLIURE",
   },
   {
@@ -260,22 +296,22 @@ export const KNOWN: Known[] = [
     url: "https://www.pessebreviventsantfost.cat/",
     label: "pessebreviventsantfost.cat",
     publisher: "Pessebre Vivent de Sant Fost de Campsentelles",
-    readOn: "2026-11-13",
+    readOn: "2026-12-04",
     quote: "13, 19, 20, 25, 26 i 27 DE DESEMBRE '26 · 1, 3, 6 i 10 DE GENER '27 … El preu de l'entrada per adults és de 10€. Nens entre 6 i 12 anys paguen 4 €",
   },
   {
     name: "Pessebre dels Estels",
     place: "Masia de Castelló, Vandellòs i l'Hospitalet de l'Infant (Baix Camp)",
     dates: {
-      ca: "5, 6, 12 i 13 de desembre de 2026, des de les 16.30 h, amb entrada per franges de mitja hora; entrades per internet (15 €; de 4 a 9 anys, 10 €)",
-      es: "5, 6, 12 y 13 de diciembre de 2026, desde las 16.30 h, con entrada por franjas de media hora; entradas por internet (15 €; de 4 a 9 años, 10 €)",
-      en: "5, 6, 12 and 13 December 2026, from 16:30, entry in half-hour slots; tickets online (€15; ages 4 to 9, €10)",
+      ca: "5, 6 i 13 de desembre de 2026, amb entrada per franges de mitja hora de 16.30 a 18.30 h, i el 12 de desembre, de 10 a 13 h, passi especial per a persones amb discapacitat i alta sensibilitat; entrades per internet (15 €; de 4 a 9 anys, 10 €)",
+      es: "5, 6 y 13 de diciembre de 2026, con entrada por franjas de media hora de 16.30 a 18.30 h, y el 12 de diciembre, de 10 a 13 h, pase especial para personas con discapacidad y alta sensibilidad; entradas por internet (15 €; de 4 a 9 años, 10 €)",
+      en: "5, 6 and 13 December 2026, entry in half-hour slots from 16:30 to 18:30, and on 12 December, 10:00 to 13:00, a special session for people with disabilities or high sensitivity; tickets online (€15; ages 4 to 9, €10)",
     },
     url: "https://www.masiacastello.cat/entrades-del-pessebre/",
     label: "masiacastello.cat",
     publisher: "Masia de Castelló",
-    readOn: "2026-11-13",
-    quote: "Pessebre dels Estels 2026 … Entrades per al 5 de desembre · 6 · 12 · 13 de desembre … General: 10 anys i endavant (15€) · Infantil: de 4 a 9 anys (10€); l'accés és a partir de les 16.30 h",
+    readOn: "2026-12-04",
+    quote: "Entrades del Pessebre … Cada passi és una franja de mitja hora … Ds 5 desembre 16:30 … 18:30 · Dg 6 desembre 16:30 … 18:30 · Ds 12 desembre Passi especial per a persones amb discapacitat i alta sensibilitat a partir de les 10 h. 10:00 … 13:00 · Dg 13 desembre 16:30 … 18:30 … General A partir de 10 anys 15,00 € · Infantil De 4 a 9 anys 10,00 € (Pessebre dels Estels 2026)",
   },
   {
     name: "El Pessebre de Bàscara",
@@ -289,7 +325,7 @@ export const KNOWN: Known[] = [
     url: "https://www.elpessebre.cat/",
     label: "elpessebre.cat",
     publisher: "El Pessebre de Bàscara",
-    readOn: "2026-11-13",
+    readOn: "2026-12-04",
     quote: "Nadal 2026–2027 · Venda d'entrades · 20, 25, 26 i 27 de desembre de 2026 · 1, 2 i 3 de gener de 2027 · Totes les representacions a les 19 h (7 del vespre) … TAQUILLA: des de 30 minuts abans",
   },
   {
@@ -303,11 +339,14 @@ export const KNOWN: Known[] = [
     url: "https://www.acrsigarra.cat/pessebreprats/?page_id=69",
     label: "acrsigarra.cat",
     publisher: "Agrupació Cultural i Recreativa Sigarra",
-    readOn: "2026-11-13",
-    // The Generalitat's cultural agenda (2026111000027) gives 21 Dec as the
-    // first day; the organiser's page says 20 Dec. The organiser's is
-    // printed, and the table note says the agenda differs.
+    readOn: "2026-12-04",
+    // The Generalitat's cultural agenda (2026111000027, read 4 Dec) gives 21,
+    // 26 and 28 Dec and 1, 4 and 6 Jan; the organiser's page says 20, 26, 27
+    // Dec and 1, 3, 6 Jan. The organiser's is printed, the table note says
+    // the agenda differs, and the day-by-day table carries only the days both
+    // give. Re-read until they agree.
     quote: "REPRESENTACIONS 20, 26 i 27 de desembre de 2026 · 1,3 i 6 de gener de 2027 · A 2/4 de 7 de la tarda",
+    recheck: true,
   },
   {
     name: "43è Pessebre Vivent de Peralada",
@@ -320,19 +359,23 @@ export const KNOWN: Known[] = [
     url: "https://www.visitperalada.cat/ca/agenda/pessebre-vivent/",
     label: "visitperalada.cat",
     publisher: "Ajuntament de Peralada",
-    readOn: "2026-11-13",
+    readOn: "2026-12-04",
     quote: "El Pessebre Vivent de Peralada arriba a la seva 43a edició … Venda anticipada d'entrades · 25 de desembre de 2026 · A les 18:30 · Casc Històric de Peralada · 6€ / 3€ de 4 a 13 anys",
   },
   {
-    name: "Pessebre Vivent de la Vila de Rupit",
+    name: "38è Pessebre Vivent Vila de Rupit",
     place: "Rupit i Pruit (Osona)",
-    dates: null,
+    dates: {
+      ca: "2 i 3 de gener de 2027, a les 18 h; entrades només el mateix dia, de 10 a 18.30 h, a l'Oficina de Turisme (adults, 6 €; fins a 9 anys, gratis)",
+      es: "2 y 3 de enero de 2027, a las 18 h; entradas solo el mismo día, de 10 a 18.30 h, en la Oficina de Turismo (adultos, 6 €; hasta 9 años, gratis)",
+      en: "2 and 3 January 2027, at 18:00; tickets on the day only, 10:00 to 18:30, at the tourist office (adults €6; up to age 9 free)",
+    },
     url: "https://www.rupitpruit.cat/pessebre-vivent",
     label: "rupitpruit.cat",
     publisher: "Ajuntament de Rupit i Pruit",
-    readOn: "2026-11-24",
-    quote: "NOVES DATES: 3 i 4 DE GENER DE 2026 … Darrera actualització: 27.12.2025",
-    recheck: true,
+    readOn: "2026-12-04",
+    // The agenda row (2026112500015) says 5 €; the council's page, printed, says 6 €.
+    quote: "38è PESSEBRE VIVENT VILA DE RUPIT - 2 I 3 DE GENER DE 2027 - 18H … Venda d'entrades el mateix dia de les 10h fins les 18.30h a l'oficina de Turisme. NO ES VENEN ENTRADES ANTICIPADES. Preu entrades: 6€ adults / nens fins a 9 anys gratuït",
   },
 ];
 
@@ -359,9 +402,9 @@ function knownTable(locale: Locale): Block {
     en: ["Living nativity", "Where", "2026-27 season", "Official website"],
   };
   const note: Record<Locale, string> = {
-    ca: `Dates, horaris i preus del web oficial de cada organitzador o ajuntament, comprovats ${caEl(CHECKED_ON.ca)}. «2026 no confirmat» vol dir que encara no han publicat la temporada 2026-27: no hi posem les dates de l'any passat. Als Prats de Rei, l'Agenda Cultural de la Generalitat dona el 21 de desembre com a primer dia; posem el 20, que és el que diu el web de l'organització.`,
-    es: `Fechas, horarios y precios de la web oficial de cada organizador o ayuntamiento, comprobados el ${CHECKED_ON.es}. «2026 no confirmado» significa que aún no han publicado la temporada 2026-27: no ponemos las fechas del año pasado. En els Prats de Rei, la Agenda Cultural de la Generalitat da el 21 de diciembre como primer día; ponemos el 20, que es lo que dice la web de la organización.`,
-    en: `Dates, times and prices from each organiser's or town council's official website, checked on ${CHECKED_ON.en}. "2026 not confirmed" means the 2026-27 season is not out yet: we do not repeat last year's dates. For els Prats de Rei, the Generalitat's cultural agenda gives 21 December as the first day; we give 20 December, as the organiser's own website does.`,
+    ca: `Dates, horaris i preus del web oficial de cada organitzador o ajuntament, comprovats ${caEl(CHECKED_ON.ca)}. «2026 no confirmat» vol dir que encara no han publicat la temporada 2026-27: no hi posem les dates de l'any passat. Als Prats de Rei, l'Agenda Cultural de la Generalitat dona uns altres dies (21, 26 i 28 de desembre i 1, 4 i 6 de gener); posem els del web de l'organització.`,
+    es: `Fechas, horarios y precios de la web oficial de cada organizador o ayuntamiento, comprobados el ${CHECKED_ON.es}. «2026 no confirmado» significa que aún no han publicado la temporada 2026-27: no ponemos las fechas del año pasado. En els Prats de Rei, la Agenda Cultural de la Generalitat da otros días (21, 26 y 28 de diciembre y 1, 4 y 6 de enero); ponemos los de la web de la organización.`,
+    en: `Dates, times and prices from each organiser's or town council's official website, checked on ${CHECKED_ON.en}. "2026 not confirmed" means the 2026-27 season is not out yet: we do not repeat last year's dates. For els Prats de Rei, the Generalitat's cultural agenda gives other days (21, 26 and 28 December and 1, 4 and 6 January); we give the organiser's own.`,
   };
   const rows = KNOWN.map((item) => [item.name, item.place, item.dates?.[locale] ?? PENDING[locale], `[${item.label}](${item.url})`]);
   return table(caption[locale], headers[locale], rows, note[locale]);
@@ -369,6 +412,164 @@ function knownTable(locale: Locale): Block {
 
 for (const item of KNOWN) {
   SOURCES.push({ name: item.name, url: item.url, publisher: item.publisher });
+}
+
+/* -------------------------------------------------------------------------- */
+/* The season day by day (4 Dec 2026, worker 42C; data in pessebres/season-2026) */
+/* -------------------------------------------------------------------------- */
+
+const DATED = SEASON.filter((item) => item.days.length > 0);
+
+const DAY_COPY: Record<Locale, { heading: string; intro: string; caption: string; headers: string[]; note: string }> = {
+  ca: {
+    heading: "Quins pessebres vivents hi ha cada dia",
+    intro: `Dia a dia, els ${DATED.length} pessebres vivents que han publicat els seus dies a l'Agenda Cultural de la Generalitat o al seu web, amb el poble i l'hora. Els dies que ja han passat no hi surten. El preu i on comprar l'entrada de cadascun són a les taules de més avall.`,
+    caption: "Pessebres vivents a Catalunya per dia, temporada 2026-27",
+    headers: ["Dia", "Pessebres vivents (poble i hora)"],
+    note: `Hora d'inici o, si és un interval, franja d'entrada. Comprovat ${caEl(CHECKED_ON.ca)} a l'Agenda Cultural de la Generalitat i al web de cada organitzador. Dels Prats de Rei només hi ha els dies en què coincideixen l'agenda i l'organització.`,
+  },
+  es: {
+    heading: "Qué belenes vivientes hay cada día",
+    intro: `Día a día, los ${DATED.length} belenes vivientes que han publicado sus días en la Agenda Cultural de la Generalitat o en su web, con el pueblo y la hora. Los días que ya han pasado no aparecen. El precio y dónde comprar la entrada de cada uno están en las tablas de más abajo.`,
+    caption: "Belenes vivientes en Cataluña por día, temporada 2026-27",
+    headers: ["Día", "Belenes vivientes (pueblo y hora)"],
+    note: `Hora de inicio o, si es un intervalo, franja de entrada. Comprobado el ${CHECKED_ON.es} en la Agenda Cultural de la Generalitat y en la web de cada organizador. De els Prats de Rei solo están los días en que coinciden la agenda y la organización.`,
+  },
+  en: {
+    heading: "Which living nativities are on each day",
+    intro: `Day by day, the ${DATED.length} living nativities that have published their days in the Generalitat's cultural agenda or on their own website, with the town and the time. Days already past are left out. Each one's price and where to buy tickets are in the tables further down.`,
+    caption: "Living nativity scenes in Catalonia by day, 2026-27 season",
+    headers: ["Day", "Living nativities (town and time)"],
+    note: `Start time or, for a range, the entry window. Checked on ${CHECKED_ON.en} in the Generalitat's cultural agenda and on each organiser's website. For els Prats de Rei, only the days the agenda and the organiser agree on.`,
+  },
+};
+
+/**
+ * The day-by-day section, cut into date windows (one per performance day) so
+ * that past days drop off at the first midnight after them; the nightly cron
+ * re-renders pages carrying a `dateWindow`. Nothing after the last day.
+ */
+export function dayByDay(locale: Locale): Block[] {
+  const t = DAY_COPY[locale];
+  return dayWindows().map(
+    (window) =>
+      ({
+        type: "dateWindow",
+        from: window.from,
+        until: window.until,
+        on: [
+          ...h2(t.heading, t.intro),
+          table(
+            t.caption,
+            t.headers,
+            window.days.map((day) => [dayLabel(day, locale), dayCell(day, locale)]),
+            t.note,
+          ),
+        ],
+      }) as Block,
+  );
+}
+
+const MORE_COPY: Record<Locale, { summary: (n: number) => string; caption: string; headers: string[]; note: string; none: string; pendingDays: string; agenda: string; tickets: string }> = {
+  ca: {
+    summary: (n) => `Més pessebres vivents 2026-27: dies, hora i entrada de cadascun (${n})`,
+    caption: "Més pessebres vivents de la temporada 2026-27, segons l'Agenda Cultural",
+    headers: ["Poble", "Pessebre vivent", "Dies", "Hora", "Entrada (adult)", "Fitxa oficial"],
+    note: `Dies, hores i preu d'adult tal com els dona la fitxa de l'Agenda Cultural de la Generalitat, consultada ${caEl(CHECKED_ON.ca)}. «No indicat» vol dir que la fitxa no ho diu: mira-ho a l'enllaç abans d'anar-hi.`,
+    none: "no indicat",
+    pendingDays: "dies concrets encara no publicats",
+    agenda: "Agenda Cultural",
+    tickets: "entrades",
+  },
+  es: {
+    summary: (n) => `Más belenes vivientes 2026-27: días, hora y entrada de cada uno (${n})`,
+    caption: "Más belenes vivientes de la temporada 2026-27, según la Agenda Cultural",
+    headers: ["Pueblo", "Belén viviente", "Días", "Hora", "Entrada (adulto)", "Ficha oficial"],
+    note: `Días, horas y precio de adulto tal como los da la ficha de la Agenda Cultural de la Generalitat, consultada el ${CHECKED_ON.es}. «No indicado» significa que la ficha no lo dice: míralo en el enlace antes de ir.`,
+    none: "no indicado",
+    pendingDays: "días concretos aún no publicados",
+    agenda: "Agenda Cultural",
+    tickets: "entradas",
+  },
+  en: {
+    summary: (n) => `More living nativities 2026-27: days, time and ticket price for each (${n})`,
+    caption: "More living nativities of the 2026-27 season, from the cultural agenda",
+    headers: ["Town", "Living nativity", "Days", "Time", "Ticket (adult)", "Official listing"],
+    note: `Days, times and adult price as the Generalitat's cultural agenda listing gives them, checked on ${CHECKED_ON.en}. "Not given" means the listing does not say: check the link before you go.`,
+    none: "not given",
+    pendingDays: "exact days not published yet",
+    agenda: "Agenda Cultural",
+    tickets: "tickets",
+  },
+};
+
+function moreRow(item: SeasonNativity, locale: Locale): string[] {
+  const t = MORE_COPY[locale];
+  const days = item.days.length > 0 ? formatDays(item.days, locale) : `${formatRange(item.range!, locale)} (${t.pendingDays})`;
+  const links = [`[${t.agenda}](${item.url})`, ...(item.tickets ? [`[${t.tickets}](${item.tickets})`] : [])].join(" · ");
+  return [
+    placeLabel(item),
+    item.name,
+    item.remark ? `${days} (${item.remark[locale]})` : days,
+    formatSchedule(item, locale) ?? t.none,
+    formatPrice(item.price, locale) ?? t.none,
+    links,
+  ];
+}
+
+/** The agenda-only nativities (the best-known ones have their own table), folded. */
+export function moreTable(locale: Locale): Block[] {
+  const t = MORE_COPY[locale];
+  const rows = SEASON.filter((item) => !item.known).sort((a, b) => (a.days[0] ?? a.range?.[0] ?? "").localeCompare(b.days[0] ?? b.range?.[0] ?? ""));
+  return fold(t.summary(rows.length), [table(t.caption, t.headers, rows.map((item) => moreRow(item, locale)), t.note)], "mes-pessebres-vivents");
+}
+
+const PRICED = SEASON.flatMap((item) => (item.price && typeof item.price === "object" && "eur" in item.price ? [{ item, eur: item.price.eur }] : []));
+const CHEAPEST = PRICED.reduce((a, b) => (b.eur < a.eur ? b : a));
+const DEAREST = PRICED.reduce((a, b) => (b.eur > a.eur ? b : a));
+const townsWith = (price: "free" | "donation") => SEASON.filter((item) => item.price === price).map((item) => item.town).sort((a, b) => a.localeCompare(b, "ca"));
+const ST_STEPHEN = "2026-12-26";
+
+/** Two questions answered from the season table. */
+export function seasonFaq(locale: Locale): { question: string; answer: string }[] {
+  const free = joinList(townsWith("free"), locale);
+  const donation = joinList(townsWith("donation"), locale);
+  const stephen = onDay(ST_STEPHEN);
+  const towns = joinList(stephen.map((item) => item.town), locale);
+  if (locale === "ca") {
+    return [
+      {
+        question: "Quins pessebres vivents es fan per Sant Esteve?",
+        answer: `El dissabte 26 de desembre de 2026 n'hi ha ${stephen.length} amb el dia publicat a l'Agenda Cultural o al web de l'organitzador: ${towns}. L'hora de cadascun és a la taula «Quins pessebres vivents hi ha cada dia».`,
+      },
+      {
+        question: "Quins pessebres vivents són gratuïts aquest Nadal?",
+        answer: `Segons l'organitzador o l'Agenda Cultural, són d'entrada lliure els de ${free}, i els de ${donation} funcionen amb donatiu. La resta cobren entrada: per a un adult, des dels ${CHEAPEST.eur} € de ${CHEAPEST.item.town} fins als ${DEAREST.eur} € de ${DEAREST.item.town}.`,
+      },
+    ];
+  }
+  if (locale === "es") {
+    return [
+      {
+        question: "¿Qué belenes vivientes hay en San Esteban (26 de diciembre)?",
+        answer: `El sábado 26 de diciembre de 2026 hay ${stephen.length} con el día publicado en la Agenda Cultural o en la web del organizador: ${towns}. La hora de cada uno está en la tabla «Qué belenes vivientes hay cada día».`,
+      },
+      {
+        question: "¿Qué belenes vivientes son gratis esta Navidad?",
+        answer: `Según el organizador o la Agenda Cultural, son de entrada libre los de ${free}, y los de ${donation} funcionan con donativo. El resto cobran entrada: para un adulto, desde los ${CHEAPEST.eur} € de ${CHEAPEST.item.town} hasta los ${DEAREST.eur} € de ${DEAREST.item.town}.`,
+      },
+    ];
+  }
+  return [
+    {
+      question: "Which living nativities are on St Stephen's Day (26 December)?",
+      answer: `On Saturday 26 December 2026 there are ${stephen.length} with the day published in the cultural agenda or on the organiser's website: ${towns}. Each one's time is in the table "Which living nativities are on each day".`,
+    },
+    {
+      question: "Which living nativities are free this Christmas?",
+      answer: `According to the organiser or the cultural agenda, entry is free at ${free}, and ${donation} ask for a donation. The rest charge: for an adult, from €${CHEAPEST.eur} in ${CHEAPEST.item.town} to €${DEAREST.eur} in ${DEAREST.item.town}.`,
+    },
+  ];
 }
 
 const META: Record<Locale, { path: string; title: string; seoTitle: string; seoDescription: string; excerpt: string }> = {
@@ -418,6 +619,7 @@ function body(locale: Locale): Block[] {
         "Com es fa aquesta llista",
         "Hi surten les activitats que el seu organitzador ha publicat a l'Agenda Cultural amb «pessebre vivent» al nom, i mai les que ja han acabat. Les mostres i exposicions de pessebres hi surten a part. Si en busques un que no hi és, pot ser que encara no s'hagi publicat o que l'organitzador no l'hagi donat d'alta a l'agenda: mira el web de l'ajuntament del poble.",
       ),
+      ...dayByDay("ca"),
       ...h2(
         "Què és un pessebre vivent",
         "Un pessebre vivent és un pessebre fet amb persones en lloc de figures. La gent del poble fa de Maria i Josep, de pastors, de Reis i, sovint, dels oficis de sempre, i normalment el visitant no s'asseu a mirar una obra, sinó que recorre a peu carrers, places, masies o boscos on cada escena està parada.",
@@ -428,6 +630,7 @@ function body(locale: Locale): Block[] {
         "Cada organitzador tria els seus dies i els publica a l'agenda quan els té: la temporada passada, el primer hi va aparèixer el 19 de novembre, la meitat hi eren a finals de novembre i 41 dels 44 abans del 15 de desembre. Aquesta temporada, el 13 de novembre ja n'hi havia nou, i la llista anirà creixent fins a mitjan desembre.",
         "Com a referència, la temporada 2025-26 l'Agenda Cultural en va recollir **44, en 22 comarques**. El primer va obrir el 29 de novembre de 2025 i l'últim va tancar l'11 de gener de 2026; 36 van començar el 20 de desembre o més tard, i 40 havien acabat per Reis. Les dates de cada un són el primer i l'últim dia: dins d'aquest interval, molts només es representen alguns dies.",
         "L'agenda no els recull tots: per a la mateixa temporada, la Federació de Pessebres Vivents de Catalunya, que agrupa els organitzadors, va anunciar més de 300 representacions en 51 municipis, entre el 6 de desembre i l'11 de gener.",
+        `Per a la temporada 2026-27, la Federació n'anuncia [333 representacions en 48 municipis](${FEDERATION_2026}), del 5 de desembre al 10 de gener, i el 4 de desembre l'Agenda Cultural ja en recollia 38. Els que han publicat els dies són a la taula de dalt, dia per dia.`,
         "La temporada passada, 32 dels 44 van començar en dissabte o diumenge, i les representacions es concentraven en caps de setmana i festius. A tot Catalunya són festius el **dimarts 8**, el **divendres 25** i el **dissabte 26 de desembre de 2026** (a l'Aran, el 26 no ho és), i l'**1 de gener** (divendres) i el **6 de gener de 2027** (dimecres), segons el calendari oficial de la Generalitat.",
       ),
       ...h2(
@@ -438,10 +641,11 @@ function body(locale: Locale): Block[] {
       ...paras(
         "Alguns tenen molta història. Segons els seus organitzadors, el de **Corbera de Llobregat** va fer la primera representació la nit del 24 de desembre de 1962 i es presenta com «el primer Pessebre Vivent de Catalunya»; el de l'**Espluga de Francolí** es fa des del 1964, i el de **Tona** va néixer el 1972. El de **Bàscara**, segons l'Ajuntament, es representa des del Nadal de 1973 al nucli antic i a la riba del Fluvià. A **Barcelona**, el de la Torre del Suro, al Guinardó, arriba a la 33a edició.",
       ),
+      ...moreTable("ca"),
       ...h2(
         "Cal entrada per veure un pessebre vivent?",
         "Gairebé sempre. Dels 44 pessebres vivents de la temporada 2025-26 a l'agenda, només 3 eren gratuïts (Celrà, la Seu d'Urgell i Fornells de la Selva) i 3 més demanaven un donatiu; la resta cobraven entrada, i 22 tenien un enllaç de venda d'entrades a la fitxa.",
-        "Cada organitzador ho fa a la seva manera. Aquesta temporada, Corbera de Llobregat, Sant Guim de la Plana i Sant Fost de Campsentelles venen les entrades només per internet; l'Espluga de Francolí, només anticipades i a partir del 22 de novembre; Tona, només a taquilla; Bàscara, per internet i a taquilla, i el de la Torre del Suro, a Barcelona, és d'entrada lliure.",
+        "Cada organitzador ho fa a la seva manera. Aquesta temporada, Corbera de Llobregat, Sant Guim de la Plana i Sant Fost de Campsentelles venen les entrades només per internet; l'Espluga de Francolí ja les té exhaurides; Tona, només a taquilla; Bàscara, per internet i a taquilla, i el de la Torre del Suro, a Barcelona, és d'entrada lliure.",
         "Els preus d'aquesta temporada que ja han publicat, per a un adult: **17 € a Corbera**, 15 € a les Torres de Fals i al Pessebre dels Estels, 10 € a Tona i a Sant Fost, i 6 € a Peralada; la mainada i els majors de 65 paguen menys, i els més petits hi entren gratis (cada web en diu l'edat). Les condicions completes són al web de cada un: mira-ho abans d'anar-hi.",
         "La temporada passada, gairebé tots es feien a la tarda o al vespre, molts per passis amb hora fixa. Si vas amb canalla o amb cotxet, pregunta quant dura el recorregut i si és accessible: el de Sant Guim de la Plana, per exemple, avisa que no ho és ni amb cadira de rodes ni amb cotxet.",
       ),
@@ -464,7 +668,7 @@ function body(locale: Locale): Block[] {
         {
           question: "Cal pagar per veure un pessebre vivent?",
           answer:
-            "Normalment sí. Aquesta temporada, l'entrada d'adult va dels 6 € de Peralada als 17 € de Corbera de Llobregat, i el de la Torre del Suro, a Barcelona, és gratuït. La temporada 2025-26 només 3 dels 44 de l'agenda eren gratuïts i 3 més anaven amb donatiu. El preu i on comprar l'entrada són a la fitxa de cada un.",
+            "Normalment sí. Aquesta temporada, l'entrada d'adult va dels 3 € de Canyelles als 17 € de Corbera de Llobregat, i són gratuïts el de la Torre del Suro, a Barcelona, el de Celrà i el de Calonge. La temporada 2025-26 només 3 dels 44 de l'agenda eren gratuïts i 3 més anaven amb donatiu. El preu i on comprar l'entrada són a la fitxa de cada un.",
         },
         {
           question: "Hi ha pessebre vivent a Barcelona?",
@@ -486,6 +690,7 @@ function body(locale: Locale): Block[] {
           answer:
             "En un pessebre vivent les escenes les fan persones; en una mostra o exposició s'hi veuen pessebres i diorames fets amb figures. A la llista surten per separat.",
         },
+        ...seasonFaq("ca"),
       ]),
       ...paras(verifiedLine("ca", VERIFIED)),
       ...b2Related(["christmas", "shops", "workCalendar", "climate", "barcelonaHub"], "ca"),
@@ -503,6 +708,7 @@ function body(locale: Locale): Block[] {
         "Cómo se hace esta lista",
         "Aparecen las actividades que su organizador ha publicado en la Agenda Cultural con «pessebre vivent» en el nombre, y nunca las que ya han terminado. Las muestras y exposiciones de belenes salen aparte. Si buscas uno que no está, puede que aún no se haya publicado o que el organizador no lo haya dado de alta en la agenda: mira la web del ayuntamiento del pueblo.",
       ),
+      ...dayByDay("es"),
       ...h2(
         "Qué es un belén viviente",
         "Un belén viviente es un belén hecho con personas en lugar de figuras. La gente del pueblo hace de María y José, de pastores, de Reyes y, a menudo, de los oficios de siempre, y normalmente el visitante no se sienta a ver una función, sino que recorre a pie calles, plazas, masías o bosques donde cada escena está montada.",
@@ -513,6 +719,7 @@ function body(locale: Locale): Block[] {
         "Cada organizador elige sus días y los publica en la agenda cuando los tiene: la temporada pasada, el primero apareció el 19 de noviembre, la mitad estaban a finales de noviembre y 41 de los 44 antes del 15 de diciembre. Esta temporada, el 13 de noviembre ya había nueve, y la lista irá creciendo hasta mediados de diciembre.",
         "Como referencia, en la temporada 2025-26 la Agenda Cultural recogió **44, en 22 comarcas**. El primero abrió el 29 de noviembre de 2025 y el último cerró el 11 de enero de 2026; 36 empezaron el 20 de diciembre o más tarde, y 40 habían terminado por Reyes. Las fechas de cada uno son el primer y el último día: dentro de ese intervalo, muchos solo se representan algunos días.",
         "La agenda no los recoge todos: para la misma temporada, la Federació de Pessebres Vivents de Catalunya, que agrupa a los organizadores, anunció más de 300 representaciones en 51 municipios, entre el 6 de diciembre y el 11 de enero.",
+        `Para la temporada 2026-27, la Federació anuncia [333 representaciones en 48 municipios](${FEDERATION_2026}), del 5 de diciembre al 10 de enero, y el 4 de diciembre la Agenda Cultural ya recogía 38. Los que han publicado sus días están en la tabla de arriba, día a día.`,
         "La temporada pasada, 32 de los 44 empezaron en sábado o domingo, y las representaciones se concentraban en fines de semana y festivos. En toda Cataluña son festivos el **martes 8**, el **viernes 25** y el **sábado 26 de diciembre de 2026** (en Arán, el 26 no lo es), y el **1 de enero** (viernes) y el **6 de enero de 2027** (miércoles), según el calendario oficial de la Generalitat.",
       ),
       ...h2(
@@ -523,10 +730,11 @@ function body(locale: Locale): Block[] {
       ...paras(
         "Algunos tienen mucha historia. Según sus organizadores, el de **Corbera de Llobregat** hizo su primera representación la noche del 24 de diciembre de 1962 y se presenta como «el primer Pessebre Vivent de Catalunya»; el de **l'Espluga de Francolí** se hace desde 1964, y el de **Tona** nació en 1972. El de **Bàscara**, según su ayuntamiento, se representa desde la Navidad de 1973 en el casco antiguo y a orillas del Fluvià. En **Barcelona**, el de la Torre del Suro, en el Guinardó, llega a su 33.ª edición.",
       ),
+      ...moreTable("es"),
       ...h2(
         "¿Hace falta entrada para ver un belén viviente?",
         "Casi siempre. De los 44 belenes vivientes de la temporada 2025-26 en la agenda, solo 3 eran gratuitos (Celrà, la Seu d'Urgell y Fornells de la Selva) y otros 3 pedían un donativo; el resto cobraban entrada, y 22 tenían un enlace de venta de entradas en la ficha.",
-        "Cada organizador lo hace a su manera. Esta temporada, Corbera de Llobregat, Sant Guim de la Plana y Sant Fost de Campsentelles venden las entradas solo por internet; l'Espluga de Francolí, solo anticipadas y a partir del 22 de noviembre; Tona, solo en taquilla; Bàscara, por internet y en taquilla, y el de la Torre del Suro, en Barcelona, es de entrada libre.",
+        "Cada organizador lo hace a su manera. Esta temporada, Corbera de Llobregat, Sant Guim de la Plana y Sant Fost de Campsentelles venden las entradas solo por internet; l'Espluga de Francolí ya las tiene agotadas; Tona, solo en taquilla; Bàscara, por internet y en taquilla, y el de la Torre del Suro, en Barcelona, es de entrada libre.",
         "Los precios de esta temporada que ya han publicado, para un adulto: **17 € en Corbera**, 15 € en les Torres de Fals y en el Pessebre dels Estels, 10 € en Tona y en Sant Fost, y 6 € en Peralada; los niños y los mayores de 65 pagan menos, y los más pequeños entran gratis (cada web dice la edad). Las condiciones completas están en la web de cada uno: míralo antes de ir.",
         "La temporada pasada, casi todos se hacían por la tarde o al anochecer, muchos en pases con hora fija. Si vas con niños o con carrito, pregunta cuánto dura el recorrido y si es accesible: el de Sant Guim de la Plana, por ejemplo, avisa de que no lo es ni en silla de ruedas ni con carrito.",
       ),
@@ -549,7 +757,7 @@ function body(locale: Locale): Block[] {
         {
           question: "¿Hay que pagar para ver un belén viviente?",
           answer:
-            "Normalmente sí. Esta temporada, la entrada de adulto va de los 6 € de Peralada a los 17 € de Corbera de Llobregat, y el de la Torre del Suro, en Barcelona, es gratuito. En la temporada 2025-26 solo 3 de los 44 de la agenda eran gratuitos y otros 3 iban con donativo. El precio y dónde comprar la entrada están en la ficha de cada uno.",
+            "Normalmente sí. Esta temporada, la entrada de adulto va de los 3 € de Canyelles a los 17 € de Corbera de Llobregat, y son gratuitos el de la Torre del Suro, en Barcelona, el de Celrà y el de Calonge. En la temporada 2025-26 solo 3 de los 44 de la agenda eran gratuitos y otros 3 iban con donativo. El precio y dónde comprar la entrada están en la ficha de cada uno.",
         },
         {
           question: "¿Hay belén viviente en Barcelona?",
@@ -571,6 +779,7 @@ function body(locale: Locale): Block[] {
           answer:
             "En un belén viviente las escenas las hacen personas; en una muestra o exposición se ven belenes y dioramas hechos con figuras. En la lista salen por separado.",
         },
+        ...seasonFaq("es"),
       ]),
       ...paras(verifiedLine("es", VERIFIED)),
       ...b2Related(["christmas", "shops", "workCalendar", "climate", "barcelonaHub"], "es"),
@@ -587,6 +796,7 @@ function body(locale: Locale): Block[] {
       "How this list is made",
       "It shows events whose organiser has posted them in the cultural agenda with \"pessebre vivent\" in the name, and never one that has already ended. Nativity exhibitions are listed separately. If one you are looking for is missing, it may not be posted yet, or the organiser may not use the agenda: check the town council's website.",
     ),
+    ...dayByDay("en"),
     ...h2(
       "What is a living nativity scene?",
       "A living nativity is a nativity scene made with people instead of figures. Villagers play Mary and Joseph, the shepherds, the Three Kings and, very often, the traditional trades, and usually you do not sit and watch a show: you walk a route through streets, squares, farmhouses or woods where each scene is set up.",
@@ -597,6 +807,7 @@ function body(locale: Locale): Block[] {
       "Each organiser picks its own days and posts them in the agenda when they are set: last season the first appeared on 19 November, half were listed by the end of November and 41 of the 44 before 15 December. This season nine were already listed on 13 November, and the list will keep growing until mid-December.",
       "For reference, in the 2025-26 season the cultural agenda listed **44, in 22 comarques**. The first opened on 29 November 2025 and the last closed on 11 January 2026; 36 started on 20 December or later, and 40 had finished by Epiphany. Each one's dates are its first and last day: in between, many are performed only on some days.",
       "The agenda does not list them all: for the same season, the Federació de Pessebres Vivents de Catalunya, the organisers' association, announced more than 300 performances in 51 towns between 6 December and 11 January.",
+      `For the 2026-27 season the federation announces [333 performances in 48 towns](${FEDERATION_2026}), from 5 December to 10 January, and on 4 December the cultural agenda already listed 38. Those that have published their days are in the day-by-day table above.`,
       "Last season, 32 of the 44 started on a Saturday or Sunday, and performances were concentrated on weekends and public holidays. Catalonia-wide public holidays are **Tuesday 8**, **Friday 25** and **Saturday 26 December 2026** (26 December is not a holiday in Aran), and **1 January** (Friday) and **6 January 2027** (Wednesday), according to the Generalitat's official calendar.",
     ),
     ...h2(
@@ -607,10 +818,11 @@ function body(locale: Locale): Block[] {
     ...paras(
       "Some go back a long way. According to its organisers, **Corbera de Llobregat** first performed on the night of 24 December 1962 and calls itself \"the first living nativity in Catalonia\"; **l'Espluga de Francolí** has held one since 1964, and **Tona**'s began in 1972. **Bàscara**'s, according to its town council, has been performed since Christmas 1973 in the old town and along the river Fluvià. In **Barcelona**, the Torre del Suro nativity in the Guinardó district reaches its 33rd edition.",
     ),
+    ...moreTable("en"),
     ...h2(
       "Do you need a ticket for a living nativity?",
       "Almost always. Of the 44 living nativities in the agenda in 2025-26, only 3 were free (Celrà, la Seu d'Urgell and Fornells de la Selva) and 3 more asked for a donation; the rest charged for entry, and 22 had an online ticket link on their listing.",
-      "Each organiser does it differently. This season Corbera de Llobregat, Sant Guim de la Plana and Sant Fost de Campsentelles sell tickets online only; l'Espluga de Francolí sells advance tickets only, from 22 November; Tona sells them only at the box office; Bàscara both online and at the box office; and the Torre del Suro nativity in Barcelona is free.",
+      "Each organiser does it differently. This season Corbera de Llobregat, Sant Guim de la Plana and Sant Fost de Campsentelles sell tickets online only; l'Espluga de Francolí has sold out; Tona sells them only at the box office; Bàscara both online and at the box office; and the Torre del Suro nativity in Barcelona is free.",
       "This season's adult prices published so far: **€17 in Corbera**, €15 at les Torres de Fals and the Pessebre dels Estels, €10 in Tona and Sant Fost, and €6 in Peralada; children and over-65s pay less, and the youngest go free (each website gives the ages). Full conditions are on each website, so check before you go.",
       "Last season nearly all of them took place in the late afternoon or evening, many in timed sessions. If you are going with children or a pushchair, ask how long the route takes and whether it is accessible: Sant Guim de la Plana, for example, warns that its route is not suitable for wheelchairs or pushchairs.",
     ),
@@ -648,13 +860,14 @@ function body(locale: Locale): Block[] {
       {
         question: "Do living nativity scenes cost money?",
         answer:
-          "Usually, yes. This season adult tickets range from €6 in Peralada to €17 in Corbera de Llobregat, and the Torre del Suro nativity in Barcelona is free. In 2025-26 only 3 of the 44 in the agenda were free and 3 more asked for a donation. The price and where to buy a ticket are on each listing.",
+          "Usually, yes. This season adult tickets range from €3 in Canyelles to €17 in Corbera de Llobregat, and the Torre del Suro nativity in Barcelona, Celrà and Calonge are free. In 2025-26 only 3 of the 44 in the agenda were free and 3 more asked for a donation. The price and where to buy a ticket are on each listing.",
       },
       {
         question: "What is the difference between a living nativity and a nativity exhibition?",
         answer:
           "In a living nativity the scenes are played by people; an exhibition (\"mostra\") shows nativity scenes and dioramas made with figures. The list shows them separately.",
       },
+      ...seasonFaq("en"),
     ]),
     ...paras(verifiedLine("en", VERIFIED)),
     ...b2Related(["christmas", "shops", "workCalendar", "climate", "barcelonaHub"], "en"),

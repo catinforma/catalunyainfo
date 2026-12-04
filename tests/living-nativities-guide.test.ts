@@ -80,27 +80,28 @@ test("no 2025-26 date is written as a 2026-27 one", () => {
 
 /**
  * The 2026-27 dates exactly as each official site gave them, re-read on 13
- * Nov 2026 (quotes in KNOWN[].quote; fact pack
+ * Nov and again on 4 Dec 2026 (quotes in KNOWN[].quote; fact pack
  * research_notes/pessebres-vivents-2026-13nov.md). Changing one means
  * re-checking that site; a nativity whose site still shows last season stays
  * "2026 no confirmat".
  */
 const VERIFIED_2026: Record<string, string | null> = {
-  "Pessebre Vivent de Corbera de Llobregat": "Del 28 de novembre de 2026 al 9 de gener de 2027, en dies concrets, amb passis a les 18, 19 o 20 h; entrades només per internet (adults, 17 €; menors de 14 anys, Carnet Jove i majors de 65, 12 €; fins a 6 anys, gratis)",
+  "Pessebre Vivent de Corbera de Llobregat": "Del 28 de novembre de 2026 al 9 de gener de 2027: al desembre, els dies 5, 6, 7, 8, 12, 13, 19 i 20 i del 25 al 30, i al gener, 1, 2, 3, 5 i 9; passis a les 18, 19 o 20 h segons el dia; entrades només per internet (adults, 17 €; menors de 14 anys, Carnet Jove i majors de 65, 12 €; fins a 6 anys, gratis)",
   "55è Pessebre Vivent d'Osona": "20, 25, 26 i 27 de desembre de 2026 i 1, 3, 6 i 10 de gener de 2027, de 18 a 20 h (el 20 de desembre i el 6 i el 10 de gener, fins a les 19.30 h); entrades només a taquilla (adults, 10 €; de 6 a 13 anys, 3 €)",
-  // The 18 h / 19.15 h sessions read on 25 Oct are no longer on the page.
-  "Pessebre Vivent del Bages a les Torres de Fals": "19, 20, 26 i 27 de desembre de 2026 i 1, 2, 3 i 6 de gener de 2027; entrada general, 15 € (majors de 65 anys, 12 €; de 6 a 12 anys, 6 €)",
-  "Pessebre Vivent dels Oficis Perduts (40è aniversari)": "19, 20, 26 i 27 de desembre de 2026 i 2, 3, 9 i 10 de gener de 2027, a les 18.30 h; entrades només per internet (el 24 de novembre, venda encara no oberta: «properament»)",
+  // 4 Dec: the 18 h and 19.15 h sessions are back on the page.
+  "Pessebre Vivent del Bages a les Torres de Fals": "19, 20, 26 i 27 de desembre de 2026 i 1, 2, 3 i 6 de gener de 2027, a les 18 i a les 19.15 h; entrades per internet (general, 15 €; majors de 65 anys, 12 €; de 6 a 12 anys, 6 €)",
+  "Pessebre Vivent dels Oficis Perduts (40è aniversari)": "19, 20, 26 i 27 de desembre de 2026 i 2, 3, 9 i 10 de gener de 2027, a les 18.30 h; entrades només per internet (el 4 de desembre, el web encara deia «venda d'entrades properament»)",
   "49è Pessebre Vivent parlat de les Gunyoles": "20, 25, 26 i 27 de desembre de 2026 i 1, 2 i 3 de gener de 2027, a les 18, 18.45 i 19.30 h",
-  "Pessebre Vivent de l'Espluga de Francolí": "27, 28 i 29 de desembre de 2026 (es fa cada dos anys); entrades només anticipades, des del 22 de novembre a les 9 h, sense taquilla",
+  "Pessebre Vivent de l'Espluga de Francolí": "27, 28 i 29 de desembre de 2026, a les 18, 18.45, 19.30 i 20.15 h (es fa cada dos anys); entrades exhaurides i sense taquilla",
   "33è Pessebre Vivent de la Torre del Suro": "21 de desembre de 2026 a les 18 h; entrada lliure, sense inscripció",
   "Pessebre Vivent de Sant Fost de Campsentelles": "13, 19, 20, 25, 26 i 27 de desembre de 2026 i 1, 3, 6 i 10 de gener de 2027; uns 60 minuts; entrades només per internet (adults, 10 €; de 6 a 12 anys, 4 €; Carnet Jove, 6 €; menors de 6, gratis)",
-  "Pessebre dels Estels": "5, 6, 12 i 13 de desembre de 2026, des de les 16.30 h, amb entrada per franges de mitja hora; entrades per internet (15 €; de 4 a 9 anys, 10 €)",
+  "Pessebre dels Estels": "5, 6 i 13 de desembre de 2026, amb entrada per franges de mitja hora de 16.30 a 18.30 h, i el 12 de desembre, de 10 a 13 h, passi especial per a persones amb discapacitat i alta sensibilitat; entrades per internet (15 €; de 4 a 9 anys, 10 €)",
   // Published between 3 and 13 Nov 2026.
   "El Pessebre de Bàscara": "20, 25, 26 i 27 de desembre de 2026 i 1, 2 i 3 de gener de 2027, a les 19 h; entrades per internet i a taquilla (des de 30 minuts abans)",
   "55è Pessebre Vivent dels Prats de Rei": "20, 26 i 27 de desembre de 2026 i 1, 3 i 6 de gener de 2027, a les 18.30 h",
   "43è Pessebre Vivent de Peralada": "25, 26 i 27 de desembre de 2026 i 1, 2 i 3 de gener de 2027, a les 18.30 h, al casc històric; venda anticipada (6 €; de 4 a 13 anys, 3 €)",
-  "Pessebre Vivent de la Vila de Rupit": null,
+  // Published by the council between 24 Nov and 4 Dec 2026.
+  "38è Pessebre Vivent Vila de Rupit": "2 i 3 de gener de 2027, a les 18 h; entrades només el mateix dia, de 10 a 18.30 h, a l'Oficina de Turisme (adults, 6 €; fins a 9 anys, gratis)",
 };
 
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
@@ -111,7 +112,7 @@ test("every entry says when its page was read and what it says; dated ones quote
     assert.ok(item.readOn >= "2026-11-13", `${item.name}: read ${item.readOn}`);
     assert.ok(item.quote.length > 20, item.name);
     assert.ok(item.publisher.length > 5, item.name);
-    if (item.dates) assert.match(item.quote, /2026|'26/, `${item.name}: the quote does not carry this season`);
+    if (item.dates) assert.match(item.quote, /2026|2027|'26/, `${item.name}: the quote does not carry this season`);
     else assert.ok(item.recheck, `${item.name}: a pending entry must be re-read`);
   }
 });
@@ -153,14 +154,16 @@ test("the best-known table carries only dates their official sites published", (
     assert.match(item.url, /^https:\/\//, item.name);
     assert.ok(PESSEBRES.sources.some((source) => source.url === item.url), `${item.name}: not in sources`);
     if (item.dates) {
-      for (const locale of LOCALES) assert.match(item.dates[locale], /2026/, `${item.name}/${locale}`);
+      for (const locale of LOCALES) assert.match(item.dates[locale], /2026|2027/, `${item.name}/${locale}`);
     }
   }
   for (const locale of LOCALES) {
+    // The best-known table; the agenda-only ones are in their own folded table
+    // (tests/living-nativities-season.test.ts), the day-by-day one in date windows.
     const tables = PESSEBRES.editions[locale].blocks.filter((block) => block.type === "table") as {
       rows: string[][];
     }[];
-    assert.equal(tables.length, 1, locale);
+    assert.equal(tables.length, 2, locale);
     const rows = tables[0]!.rows;
     assert.equal(rows.length, KNOWN.length);
     for (const [index, item] of KNOWN.entries()) {
