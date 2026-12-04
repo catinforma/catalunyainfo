@@ -28,6 +28,13 @@ export interface CouncilCheck {
   holidays?: HolidayRule;
   /** Hours for named dates ("YYYY-MM-DD"). */
   onDates?: Readonly<Record<string, readonly Interval[]>>;
+  /**
+   * The council's own phone for the centre (9 digits), printed instead of the
+   * register's when they differ (owner, 4 Dec 2026: "use the council's local
+   * number"). `phoneQuote` is the page's words around it.
+   */
+  phone?: string;
+  phoneQuote?: string;
   /** Re-read the page by this day. */
   reReadBy: string;
 }
@@ -37,7 +44,7 @@ export const COUNCIL_CHECKS: readonly CouncilCheck[] = [
     // Register: "Festius intersetmanals tancat" (a Saturday holiday was left open). The council page
     // says every holiday, and gives Christmas Eve and New Year's Eve hours. Its week (Mon-Sat 9-20,
     // Sun 10-14) is the register's. Its phone (972 244 400) differs from the register's (972 244 737):
-    // not changed here, both are official; the head decides.
+    // the page prints the council's (owner, 4 Dec 2026); re-read by worker 44B on 4 Dec 2026.
     id: "14152",
     town: "girona",
     url: "https://web.girona.cat/netejairesidus/deixalleria/fixa",
@@ -45,6 +52,8 @@ export const COUNCIL_CHECKS: readonly CouncilCheck[] = [
     quote:
       "De dilluns a dissabte, de 9 a 20 h Diumenge, de 10 a 14 h Els dies festius la deixalleria estarà tancada. HORARI DE NADAL 24 i 31 de desembre De 9 a 18 h",
     holidays: { kind: "closed" },
+    phone: "972244400",
+    phoneQuote: "Zona de serveis de la carretera de Santa Coloma, al costat dels bombers. Telèfon: 972 244 400",
     onDates: {
       "2026-12-24": [["09:00", "18:00"]],
       "2026-12-31": [["09:00", "18:00"]],
@@ -60,6 +69,21 @@ export const COUNCIL_CHECKS: readonly CouncilCheck[] = [
     readOn: "2026-12-04",
     quote:
       "Horari: De dilluns a dissabte, de 10.00 a 14.00 i de 16.00 a 20.00 hores Diumenges i festius: de 10.00 a 14.00 hores Tancat: Per les dues festes locals (La Llum i Festa Major), 1 de gener, 25 i 26 desembre",
+    reReadBy: "2026-12-18",
+  },
+  {
+    // Phone only (worker 44B, 4 Dec 2026; owner: "use the council's local number"). The register gives
+    // 872 012 018 (the operator, NORA, noraselva.cat); the council page gives 972 338 092 at the same
+    // address. Its weekday hours are the register's; it adds a summer Saturday afternoon (15 Apr - 15 Oct,
+    // 16-19 h) the register lacks: not taken (no year on the page, and out of season until April).
+    id: "14242",
+    town: "blanes",
+    url: "https://www.blanes.cat/deixalleria",
+    readOn: "2026-12-04",
+    quote:
+      "De dilluns a divendres de 10:00 a 13:30 h i de 16:00 a 19:00 h Dissabtes de 10:00 a 13:30 h A partir del 15 d'abril fins al 15 d’octubre també dissabte de 16 a 19h. Telèfon 972338092 Adreça Carretera Malgrat, 14",
+    phone: "972338092",
+    phoneQuote: "Telèfon 972338092 Adreça Carretera Malgrat, 14",
     reReadBy: "2026-12-18",
   },
 ];

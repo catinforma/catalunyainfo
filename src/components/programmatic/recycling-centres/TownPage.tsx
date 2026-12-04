@@ -28,7 +28,7 @@ import {
   weekdayNames,
   words,
 } from "@/lib/programmatic/recycling-centres/copy";
-import { SNAPSHOT, mapUrl, mobileUnits, neighbours, readable, townDays } from "@/lib/programmatic/recycling-centres/data";
+import { SNAPSHOT, mapUrl, mobileUnits, neighbours, readable, townDays, withCouncil } from "@/lib/programmatic/recycling-centres/data";
 import { localThrough } from "@/lib/programmatic/holidays/data";
 import { rcHubPath, rcTownPath } from "@/lib/programmatic/recycling-centres/paths";
 import type { Centre, PilotTown, RcLocale } from "@/lib/programmatic/recycling-centres/types";
@@ -83,7 +83,7 @@ export function RcSources({ locale, centres = [] }: { locale: RcLocale; centres?
           </a>
           <span className="text-[var(--color-muted)]">
             {" "}
-            — {COUNCIL_SRC[locale]} {w.read} {day(c.council!.readOn)}
+            — {councilSrc(c.council!, locale)} {w.read} {day(c.council!.readOn)}
           </span>
         </li>
       ))}
@@ -91,11 +91,17 @@ export function RcSources({ locale, centres = [] }: { locale: RcLocale; centres?
   );
 }
 
-const COUNCIL_SRC: Record<RcLocale, string> = {
-  ca: "Web de l'ajuntament (horari de festius i dies especials),",
-  es: "Web del ayuntamiento (horario de festivos y días especiales),",
-  en: "Council website (holiday and special-day hours),",
-};
+/** "Web de l'ajuntament (telèfon i horari de festius i dies especials)," — what the council page gave. */
+function councilSrc(k: NonNullable<Centre["council"]>, locale: RcLocale): string {
+  const what = {
+    ca: [k.phone ? "telèfon" : "", k.hours ? "horari de festius i dies especials" : ""],
+    es: [k.phone ? "teléfono" : "", k.hours ? "horario de festivos y días especiales" : ""],
+    en: [k.phone ? "phone" : "", k.hours ? "holiday and special-day hours" : ""],
+  }[locale].filter(Boolean);
+  const and = { ca: " i ", es: " y ", en: " and " }[locale];
+  const web = { ca: "Web de l'ajuntament", es: "Web del ayuntamiento", en: "Council website" }[locale];
+  return `${web} (${what.join(and)}),`;
+}
 
 function anchor(c: Centre): string {
   return `centre-${c.id}`;
@@ -191,7 +197,7 @@ export function RcTownPage({ town, locale, today, time }: { town: PilotTown; loc
   const h1 = townH1(town, locale);
   const path = rcTownPath(locale, town.slug);
   const readableCentres = readable(town);
-  const others = town.centres.filter((c) => !c.hours);
+  const others = town.centres.filter((c) => !c.hours).map(withCouncil);
   const mobile = mobileUnits(town);
   const near = neighbours(town);
   const holidayHref = locale !== "en" || hasEnglishPage(town.slug) ? municipalityPath(locale, town.slug) : null;
@@ -460,7 +466,7 @@ export function RcTownPage({ town, locale, today, time }: { town: PilotTown; loc
             <h2 id="fonts" className="font-sans text-base font-semibold">
               {v.sources}
             </h2>
-            <RcSources locale={locale} centres={readableCentres} />
+            <RcSources locale={locale} centres={[...readableCentres, ...others]} />
             <p className="mt-3 text-sm text-[var(--color-muted)]">{readOnLine(locale, SNAPSHOT.readOn)}</p>
             <SourcesPolicyLink locale={locale} />
           </section>

@@ -64,7 +64,7 @@ const RD_920_2017 = "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841#a1-9"
 
 const ext = { rel: "noopener nofollow", target: "_blank" } as const;
 
-export function ItvSources({ locale, operator = null }: { locale: ItvLocale; operator?: OperatorExceptions | null }) {
+export function ItvSources({ locale, operator = null, phone = null }: { locale: ItvLocale; operator?: OperatorExceptions | null; phone?: Station["phoneFrom"] | null }) {
   const s = SNAPSHOT.source;
   const cat = REGIONS.find((r) => r.id === "cataluna")!;
   const w = L(locale, {
@@ -107,6 +107,17 @@ export function ItvSources({ locale, operator = null }: { locale: ItvLocale; ope
           <span className="text-[var(--color-muted)]">
             {" "}
             — {onDay(operator.read, locale)}: «{operator.quote}»
+          </span>
+        </li>
+      ) : null}
+      {phone ? (
+        <li>
+          <a href={phone.url} {...ext}>
+            {L(locale, { ca: "Telèfon de l'estació al web de l'operador", es: "Teléfono de la estación en la web del operador", en: "The station's phone on the operator's website" })}
+          </a>
+          <span className="text-[var(--color-muted)]">
+            {" "}
+            — {onDay(phone.readOn, locale)}: «{phone.quote}»
           </span>
         </li>
       ) : null}
@@ -435,7 +446,7 @@ export function ItvStationPage({ station: s, locale, today, time }: { station: S
             <h2 id="fonts" className="font-sans text-base font-semibold">
               {v.sources}
             </h2>
-            <ItvSources locale={locale} operator={sc.operator ?? null} />
+            <ItvSources locale={locale} operator={sc.operator ?? null} phone={s.phoneFrom ?? null} />
             <p className="mt-3 text-sm text-[var(--color-muted)]">{readOnLine(locale, SNAPSHOT.readOn)}</p>
             <SourcesPolicyLink locale={locale} />
           </section>

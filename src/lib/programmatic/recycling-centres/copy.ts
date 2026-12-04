@@ -607,19 +607,19 @@ export function words(t: PilotTown, locale: RcLocale) {
 export function methodLines(locale: RcLocale, readOn: string, updatedOn: string): string[] {
   return L(locale, {
     ca: [
-      `Les adreces, els telèfons, els horaris i les llistes de residus són els del registre d'equipaments de la Generalitat (dades obertes, categoria «Deixalleries»), llegit ${onDay(readOn, "ca")}; la Generalitat el va actualitzar ${onDay(updatedOn, "ca")} i l'actualitza cada setmana.`,
+      `Les adreces, els telèfons, els horaris i les llistes de residus són els del registre d'equipaments de la Generalitat (dades obertes, categoria «Deixalleries»), llegit ${onDay(readOn, "ca")}; la Generalitat el va actualitzar ${onDay(updatedOn, "ca")} i l'actualitza cada setmana. On el web de l'ajuntament dona un altre telèfon per a la deixalleria (Girona, Blanes), posem el de l'ajuntament.`,
       "L'horari de cada deixalleria es llegeix del text del registre. Si el text no deixa clar quins dies i hores obre (temporades sense mesos, errors de tecleig, «excepte»…), no en donem la resposta d'avui: el copiem tal com és.",
       "Si avui és festiu es mira al calendari oficial de festius (DOGC). Només diem que obre o tanca un festiu si el registre ho diu.",
       "Els dies que no surten a l'horari es consideren tancats. En cas de dubte, val el que digui l'ajuntament.",
     ],
     es: [
-      `Las direcciones, los teléfonos, los horarios y las listas de residuos son los del registro de equipamientos de la Generalitat (datos abiertos, categoría «Deixalleries»), leído ${onDay(readOn, "es")}; la Generalitat lo actualizó ${onDay(updatedOn, "es")} y lo actualiza cada semana.`,
+      `Las direcciones, los teléfonos, los horarios y las listas de residuos son los del registro de equipamientos de la Generalitat (datos abiertos, categoría «Deixalleries»), leído ${onDay(readOn, "es")}; la Generalitat lo actualizó ${onDay(updatedOn, "es")} y lo actualiza cada semana. Donde la web del ayuntamiento da otro teléfono para la deixalleria (Girona, Blanes), ponemos el del ayuntamiento.`,
       "El horario de cada deixalleria se lee del texto del registro. Si el texto no deja claro qué días y horas abre (temporadas sin meses, erratas, «excepte»…), no damos la respuesta de hoy: lo copiamos tal cual.",
       "Si hoy es festivo se mira en el calendario oficial de festivos (DOGC). Solo decimos que abre o cierra un festivo si el registro lo dice.",
       "Los días que no salen en el horario se consideran cerrados. En caso de duda, vale lo que diga el ayuntamiento.",
     ],
     en: [
-      `Addresses, phones, hours and waste lists are those of the Generalitat's register of facilities (open data, category "Deixalleries"), read on ${onDay(readOn, "en")}; the Generalitat updated it on ${onDay(updatedOn, "en")} and updates it every week.`,
+      `Addresses, phones, hours and waste lists are those of the Generalitat's register of facilities (open data, category "Deixalleries"), read on ${onDay(readOn, "en")}; the Generalitat updated it on ${onDay(updatedOn, "en")} and updates it every week. Where the council's website gives another phone for the centre (Girona, Blanes), we print the council's.`,
       "Each centre's hours are read from the register's text. When the text does not make clear which days and times it opens (seasons without months, typos, \"excepte\"…), we give no answer for today and copy the text as published.",
       "Whether today is a public holiday comes from the official holiday calendar (DOGC). We only say a centre opens or closes on a holiday when the register says so.",
       "Days the hours do not mention are taken as closed. If in doubt, the council's word prevails.",

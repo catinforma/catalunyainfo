@@ -68,14 +68,22 @@ export function rcDataDate(): string {
   return SNAPSHOT.readOn;
 }
 
-/** A centre with what its council's page adds (`council.ts`: holiday rule, dated hours), or as the register has it. */
+/**
+ * A centre with what its council's page adds (`council.ts`: holiday rule, dated hours, its own phone),
+ * or as the register has it. The phone is taken even when the register's hours cannot be read.
+ */
 export function withCouncil(c: Centre): Centre {
   const k = councilCheck(c.id);
-  if (!k || !c.hours) return c;
+  if (!k) return c;
+  // A council page read for a centre with readable hours is cited as the council's word on them (Manresa's confirms overrides.ts).
+  const hours = !!c.hours;
+  const phone = !!k.phone && k.phone !== c.phone;
+  if (!hours && !phone) return c;
   return {
     ...c,
-    hours: { ...c.hours, ...(k.holidays ? { holidays: k.holidays } : {}), ...(k.onDates ? { onDates: k.onDates } : {}) },
-    council: { url: k.url, readOn: k.readOn },
+    ...(hours ? { hours: { ...c.hours!, ...(k.holidays ? { holidays: k.holidays } : {}), ...(k.onDates ? { onDates: k.onDates } : {}) } } : {}),
+    ...(phone ? { phone: k.phone! } : {}),
+    council: { url: k.url, readOn: k.readOn, hours, phone },
   };
 }
 

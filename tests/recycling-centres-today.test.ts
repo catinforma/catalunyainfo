@@ -223,3 +223,33 @@ test("first screen without JavaScript: the week in one line, the holiday rule, t
     .find((c) => c.hours!.periods.length > 1)!;
   assert.equal(weekSummary(seasonal.hours!, "ca"), null);
 });
+
+test("council phones (owner, 4 Dec 2026): Girona 972 244 400 and Blanes 972 338 092 replace the register's, in the page data and the RecyclingCenter node, whatever the snapshot says", async () => {
+  const { recyclingCenterSchema } = await import("../src/lib/programmatic/recycling-centres/structured.ts");
+  const { methodLines } = await import("../src/lib/programmatic/recycling-centres/copy.ts");
+  const want: Record<string, { id: string; phone: string }> = {
+    girona: { id: "14152", phone: "972244400" },
+    blanes: { id: "14242", phone: "972338092" },
+  };
+  for (const [slug, w] of Object.entries(want)) {
+    const t = town(slug);
+    const raw = t.centres.find((c) => c.id === w.id)!;
+    assert.notEqual(raw.phone, w.phone, `${slug}: the snapshot keeps the register's number (the override must not be written into it)`);
+    const c = readable(t).find((x) => x.id === w.id)!;
+    assert.equal(c.phone, w.phone, slug);
+    assert.equal(c.council!.phone, true, slug);
+    assert.equal(recyclingCenterSchema(t, c, "ca").telephone, `+34 ${w.phone}`, slug);
+    const k = COUNCIL_CHECKS.find((x) => x.id === w.id)!;
+    // The quote holds the number as the page writes it (with or without spaces).
+    assert.ok(k.phoneQuote!.replace(/\s/g, "").includes(w.phone), `${slug}: quote`);
+  }
+  // A council phone that equals the register's changes nothing; only Girona and Blanes have one, and the method line names them.
+  const withPhone = COUNCIL_CHECKS.filter((k) => k.phone).map((k) => k.town).sort();
+  assert.deepEqual(withPhone, ["blanes", "girona"]);
+  for (const locale of ["ca", "es", "en"] as const)
+    assert.match(methodLines(locale, SNAPSHOT.readOn, SNAPSHOT.source.updatedOn)[0]!, /Girona, Blanes/, locale);
+  // Manresa's page (hours only) keeps the register's phone and is still cited.
+  const m = readable(town("manresa"))[0]!;
+  assert.equal(m.phone, town("manresa").centres[0]!.phone);
+  assert.deepEqual([m.council!.hours, m.council!.phone], [true, false]);
+});

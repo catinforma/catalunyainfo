@@ -5,6 +5,7 @@ import { madridNow } from "@/lib/programmatic/recycling-centres/data";
 import { liveOn, nextSaturday, opensOn, type Day, type ItvLiveStation, type StationDay } from "./live";
 import type { Hhmm, Schedule } from "./schedule";
 import { OPERATOR_EXCEPTIONS } from "./operator-exceptions";
+import { OPERATOR_PHONES, PHONES_READ } from "./phones";
 import { SCHEDULES } from "./schedules";
 import snapshotJson from "./snapshot.json" with { type: "json" };
 import type { ItvLocale, ItvSnapshot, Station } from "./types";
@@ -28,8 +29,10 @@ import type { ItvLocale, ItvSnapshot, Station } from "./types";
  *    informació de la manera següent: Generalitat de Catalunya. Departament
  *    de [nom departament].» and «S'ha d'informar de la darrera data
  *    d'actualització de la informació.» (re-read 2 Dec 2026).
- *  - Two stations have no phone in the register (B16 Còrsega, B22 Sant Cugat):
- *    the pages print none (the operator's site has one; not copied).
+ *  - Two stations have no phone in the register (B16 Còrsega, B22 Sant Cugat).
+ *    Since 4 Dec 2026 (owner) the pages print each station's own number from
+ *    its operator's page where it gives one (phones.ts): 31 stations, these two
+ *    among them.
  *  - Hours: free text, "General 2026" on the Controlauto ones; structured by
  *    hand in schedules.ts. 16 stations (TÜV Rheinland, TÜV SÜD, Itevelesa)
  *    list no special day at all: their pages say so.
@@ -47,7 +50,18 @@ import type { ItvLocale, ItvSnapshot, Station } from "./types";
  * and dated January 2027 exceptions in operator-exceptions.ts.
  */
 
-export const SNAPSHOT = snapshotJson as unknown as ItvSnapshot;
+/** The register as committed (scripts/itv-stations-snapshot.ts), phones as the Generalitat gives them. */
+export const REGISTER = snapshotJson as unknown as ItvSnapshot;
+
+/** A station with its operator's own phone (phones.ts) when the station's page gives one, or as the register has it. */
+export function withOperatorPhone(s: Station): Station {
+  const p = OPERATOR_PHONES[s.id];
+  if (!p || p.phone === s.phone) return s;
+  return { ...s, phone: p.phone, phoneFrom: { url: p.url, readOn: PHONES_READ, quote: p.quote } };
+}
+
+/** What the pages print: the register, each station's phone from its operator's page where it gives one. */
+export const SNAPSHOT: ItvSnapshot = { ...REGISTER, stations: REGISTER.stations.map(withOperatorPhone) };
 
 /** The day the snapshot was read; a test fails 28 days on (the register's frequency is "Variable"). */
 export const ITV_AS_OF = "2026-12-02";
