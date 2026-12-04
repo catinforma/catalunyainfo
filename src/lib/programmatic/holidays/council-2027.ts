@@ -6499,8 +6499,9 @@ export const COUNCIL_2027: Readonly<Record<string, CouncilApproved>> = {
     act: { kind: "ple", date: "2026-07-16" },
     readOn: "2026-11-17",
   },
-  // Added 4 Dec 2026 (53 towns): each read on the council's own Ple acta in its AOC e-seu actes folder
-  // (the AOC open-data index "Actes de Ple", dadesobertes.seu-e.cat), re-downloaded and quote-checked the same day.
+  // Added 4 Dec 2026 (55 towns): each read on the council's own Ple acta in its AOC e-seu actes folder
+  // (the AOC open-data index "Actes de Ple", dadesobertes.seu-e.cat), re-downloaded and quote-checked the same day;
+  // Esparreguera on the council's own news page.
   // Read 4 Dec 2026: "Primer – Fixar com a festes locals del municipi de Santa Coloma de Gramenet, per a
   // l’any 2027, els dies 17 de maig (dilluns, Segona Pasqua o Pasqua Granada) i 24 de setembre (Mare de Déu
   // de la Mercè)."
@@ -7222,6 +7223,33 @@ export const COUNCIL_2027: Readonly<Record<string, CouncilApproved>> = {
     act: { kind: "ple", date: "2026-06-23" },
     readOn: "2026-12-04",
   },
+  // Read 4 Dec 2026: "Expedient 4637/2026, "Dictamen per fixar les festes locals de l’any 2027" (unanimitat):
+  // "Primer.- Fixar les dues festes locals per l’any 2027, els dies: - 16 de juny (dimecres) - 23 de setembre
+  // (dijous)""
+  calella: {
+    local: ["2027-06-16", "2027-09-23"],
+    source: {
+      name: "Acta del Ple de l’Ajuntament de Calella de 2 de juliol de 2026",
+      ref: "Ajuntament de Calella, actes del Ple (seu electrònica)",
+      url: "https://media.seu-e.cat/acteca/803510007/2026/474d33d4-d87f-4c3b-9f0b-6ee5b48e9508/Acta%20n%fam.%206%20Ple%202-7-2026.pdf",
+    },
+    act: { kind: "ple", date: "2026-07-02" },
+    readOn: "2026-12-04",
+  },
+  // Read 4 Dec 2026 on the council's news page of 26 June 2026 (the Ple's June ordinary session): "el
+  // plenari va aprovar per unanimitat la proposta de festius locals per a l’any 2027, que seran el 12 de
+  // febrer (Santa Eulàlia) i el 12 de juliol (Festa Major d’Estiu)". The page gives no session date.
+  esparreguera: {
+    local: ["2027-02-12", "2027-07-12"],
+    names: ["Santa Eulàlia", "Festa Major d’Estiu"],
+    source: {
+      name: "El Ple d’Esparreguera aprova una modificació de crèdit de 326.000 euros per a inversions en seguretat, habitatge i via pública",
+      ref: "Ajuntament d’Esparreguera, notícies (26 de juny de 2026)",
+      url: "https://esparreguera.cat/actualitat/el-ple-d-esparreguera-aprova-una-modificacio-de-credit-de-326-000-euros-per-a-inversions-en-seguretat-habitatge-i-via-publica/",
+    },
+    act: { kind: "ple", date: null },
+    readOn: "2026-12-04",
+  },
 };
 
 /**
@@ -7304,7 +7332,7 @@ export const COUNCIL_2027_METADATA_HELD: ReadonlySet<string> = new Set<string>([
   "portbou", "rellinars", "sant-aniol-de-finestres", "sant-bartomeu-del-grau",
   "sant-guim-de-freixenet", "sant-marti-de-llemena", "sant-marti-sesgueioles", "sant-mori",
   "sant-sadurni-d-osormort", "santa-barbara", "soriguera", "terrades", "tora", "ulla",
-  "vilademuls", "vinebre",
+  "vilademuls", "vinebre", "calella", "esparreguera",
 ]);
 
 /** The slugs with council data, in no particular order. */

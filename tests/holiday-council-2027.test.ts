@@ -759,6 +759,9 @@ const COUNCIL_DOMAIN: Record<string, string> = {
   // The council's own actes folder on the AOC e-seu (entity 2507880001: INE 25078 plus check digit).
   corbins: "media.seu-e.cat/acteca/2507880001/",
   // Added 4 Dec 2026.
+  // The council's own actes folder on the AOC e-seu (entity 803510007: INE 08035 plus check digit).
+  calella: "media.seu-e.cat/acteca/803510007/",
+  esparreguera: "esparreguera.cat",
   // The council's own actes folder on the AOC e-seu (entity 824570005: INE 08245 plus check digit).
   "santa-coloma-de-gramenet": "media.seu-e.cat/acteca/824570005/",
   // The council's own actes folder on the AOC e-seu (entity 825080001: INE 08250 plus check digit).
