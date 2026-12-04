@@ -10,30 +10,31 @@ import { getMessages } from "@/lib/i18n";
 import { hasEnglishPage } from "@/lib/programmatic/holidays/english";
 import { municipalityPath } from "@/lib/programmatic/holidays/paths";
 import {
-  centreDayText,
+  acceptsLine,
   centreName,
   dayCell,
   displayTown,
   holidayRuleText,
+  holidaysUnknownShort,
   kindLabel,
   methodLines,
-  nowNote,
-  nowText,
   onDay,
   periodLabel,
   phoneText,
   readOnLine,
   streetText,
   townH1,
-  townLead,
-  localUnknownNote,
+  weekSummary,
   weekdayNames,
   words,
 } from "@/lib/programmatic/recycling-centres/copy";
-import { SNAPSHOT, dayIn, mapUrl, mobileUnits, neighbours, townToday, type CentreToday } from "@/lib/programmatic/recycling-centres/data";
+import { SNAPSHOT, mapUrl, mobileUnits, neighbours, readable, townDays } from "@/lib/programmatic/recycling-centres/data";
+import { localThrough } from "@/lib/programmatic/holidays/data";
 import { rcHubPath, rcTownPath } from "@/lib/programmatic/recycling-centres/paths";
 import type { Centre, PilotTown, RcLocale } from "@/lib/programmatic/recycling-centres/types";
 import { wasteLabel } from "@/lib/programmatic/recycling-centres/waste";
+
+import { RcComing, RcLead, RcLocalNote, RcNowNote, RcTodayRows, type RcLiveData } from "./RcLive";
 
 export const HUB_CRUMB: Record<RcLocale, string> = { ca: "Deixalleries", es: "Deixalleries (puntos limpios)", en: "Recycling centres" };
 
@@ -54,8 +55,9 @@ const SRC: Record<RcLocale, { updated: string; read: string; licence: string; de
   en: { updated: "updated", read: "read", licence: "Licence", dept: "Departament de la" },
 };
 
-export function RcSources({ locale }: { locale: RcLocale }) {
+export function RcSources({ locale, centres = [] }: { locale: RcLocale; centres?: Centre[] }) {
   const s = SNAPSHOT.source;
+  const council = centres.filter((c) => c.council);
   const w = SRC[locale];
   const day = (iso: string) => onDay(iso, locale);
   return (
@@ -74,9 +76,26 @@ export function RcSources({ locale }: { locale: RcLocale }) {
           {w.licence}: {SNAPSHOT.licence.name}
         </a>
       </li>
+      {council.map((c) => (
+        <li key={c.id}>
+          <a href={c.council!.url} rel="noopener nofollow" target="_blank">
+            {c.council!.url.replace(/^https?:\/\//, "")}
+          </a>
+          <span className="text-[var(--color-muted)]">
+            {" "}
+            — {COUNCIL_SRC[locale]} {w.read} {day(c.council!.readOn)}
+          </span>
+        </li>
+      ))}
     </ol>
   );
 }
+
+const COUNCIL_SRC: Record<RcLocale, string> = {
+  ca: "Web de l'ajuntament (horari de festius i dies especials),",
+  es: "Web del ayuntamiento (horario de festivos y días especiales),",
+  en: "Council website (holiday and special-day hours),",
+};
 
 function anchor(c: Centre): string {
   return `centre-${c.id}`;
@@ -169,20 +188,31 @@ function RegisterText({ c, locale, t }: { c: Centre; locale: RcLocale; t: PilotT
 /** One town: today's answer, each centre's week, what it takes, mobile units, holidays, neighbours, method and sources. */
 export function RcTownPage({ town, locale, today, time }: { town: PilotTown; locale: RcLocale; today: string; time: string }) {
   const v = words(town, locale);
-  const day = dayIn(town.slug, today, locale);
-  const now: CentreToday[] = townToday(town, today, time, day);
-  const lead = townLead(town, now, day, today, locale);
-  const localNote = localUnknownNote(day, today, locale);
   const h1 = townH1(town, locale);
   const path = rcTownPath(locale, town.slug);
-  const readableCentres = town.centres.filter((c) => c.hours);
+  const readableCentres = readable(town);
   const others = town.centres.filter((c) => !c.hours);
   const mobile = mobileUnits(town);
   const near = neighbours(town);
   const holidayHref = locale !== "en" || hasEnglishPage(town.slug) ? municipalityPath(locale, town.slug) : null;
   const special = readableCentres[0]?.special ?? [];
   const general = readableCentres[0]?.general ?? [];
-  const single = now.length === 1 ? now[0]! : null;
+  const single = readableCentres.length === 1 ? readableCentres[0]! : null;
+  // What the browser needs to redo "today" (RcLive): the readable centres without their long lists, the town's holidays.
+  const live: RcLiveData = {
+    locale,
+    town: { name: town.name },
+    centres: readableCentres.map((c) => ({ ...c, special: [], general: [], hoursText: null })),
+    days: townDays(town.slug, locale),
+    localThrough: localThrough(),
+    initial: { date: today, time },
+  };
+  const accepts = acceptsLine([...special, ...general], locale);
+  const official = (c: Centre) => c.council?.url ?? c.web;
+  const officialAny = readableCentres.map(official).find(Boolean) ?? null;
+  const singleMap = single ? mapUrl(single) : null;
+  const singleWeek = single ? weekSummary(single.hours!, locale) : null;
+  const singleOfficial = single ? official(single) : null;
 
   return (
     <article>
@@ -191,40 +221,93 @@ export function RcTownPage({ town, locale, today, time }: { town: PilotTown; loc
           <Breadcrumbs items={townCrumbs(town, locale)} locale={locale} />
           <h1 className="ci-measure">{h1}</h1>
           <p className="ci-measure ci-lead mt-3 text-lg">
-            <strong>{lead}</strong>
-            {single?.now && single.now.state !== "closed-all-day" ? ` ${nowText(single.now, time, locale)}` : ""}
+            <RcLead data={live} />
           </p>
-          {localNote ? <p className="ci-measure mt-2 text-sm">{localNote}</p> : null}
+          <RcLocalNote data={live} className="ci-measure mt-2 text-sm" />
           {single ? (
             <dl className="ci-facts ci-measure mt-5" data-ci-placement={PLACE_CONTACT_PLACEMENT}>
               <div className="contents">
                 <dt>{v.address}</dt>
                 <dd>
-                  {streetText(single.centre)}
-                  {single.centre.postcode ? `, ${single.centre.postcode}` : ""}
+                  {streetText(single)}
+                  {single.postcode ? `, ${single.postcode}` : ""}
+                  {singleMap ? (
+                    <>
+                      {" "}
+                      (
+                      <a href={singleMap} rel="noopener nofollow" target="_blank">
+                        {v.map}
+                      </a>
+                      )
+                    </>
+                  ) : null}
                 </dd>
               </div>
-              {single.centre.phone ? (
+              {single.phone ? (
                 <div className="contents">
                   <dt>{v.phone}</dt>
                   <dd>
-                    <a href={`tel:+34${single.centre.phone}`}>{phoneText(single.centre.phone)}</a>
+                    <a href={`tel:+34${single.phone}`}>{phoneText(single.phone)}</a>
+                  </dd>
+                </div>
+              ) : null}
+              <div className="contents">
+                <dt>{v.weekShort}</dt>
+                <dd>{singleWeek ?? v.seasonal}</dd>
+              </div>
+              <div className="contents">
+                <dt>{v.holidaysShort}</dt>
+                <dd>
+                  {single.hours!.holidays ? (
+                    holidayRuleText(single.hours!, locale)
+                  ) : (
+                    singleOfficial ? (
+                      <>
+                        {v.notStated}{" "}
+                        <a href={singleOfficial} rel="noopener nofollow" target="_blank">
+                          {v.officialHours}
+                        </a>
+                        .
+                      </>
+                    ) : (
+                      `${holidaysUnknownShort(locale)}.`
+                    )
+                  )}
+                </dd>
+              </div>
+              {accepts ? (
+                <div className="contents">
+                  <dt>{v.acceptsShort}</dt>
+                  <dd>
+                    {accepts} <a href="#residus">{v.acceptsAll}</a>
                   </dd>
                 </div>
               ) : null}
             </dl>
+          ) : accepts ? (
+            <dl className="ci-facts ci-measure mt-5">
+              <div className="contents">
+                <dt>{v.acceptsShort}</dt>
+                <dd>
+                  {accepts} <a href="#residus">{v.acceptsAll}</a>
+                </dd>
+              </div>
+            </dl>
           ) : null}
-          <p className="ci-measure mt-3 text-xs text-[var(--color-muted)]">{nowNote(locale)}</p>
+          <div className="ci-measure">
+            <RcComing data={live} title={v.coming} officialHref={officialAny} officialLabel={`${holidaysUnknownShort(locale)} →`} />
+          </div>
+          <RcNowNote data={live} className="ci-measure mt-3 text-xs text-[var(--color-muted)]" />
           <ShareBar locale={locale} path={path} title={h1} contentType="recycling_centres_town" />
         </div>
       </header>
 
       <div className="ci-shell py-10">
         <div className="ci-prose">
-          {now.length > 1 ? (
+          {readableCentres.length > 1 ? (
             <>
               <h2 id="avui">{v.today}</h2>
-              <div className="ci-table-scroll mt-4">
+              <div className="ci-table-scroll mt-4" data-ci-placement={PLACE_CONTACT_PLACEMENT}>
                 <table className="ci-local-table">
                   <thead>
                     <tr>
@@ -233,17 +316,7 @@ export function RcTownPage({ town, locale, today, time }: { town: PilotTown; loc
                     </tr>
                   </thead>
                   <tbody>
-                    {now.map((ct) => (
-                      <tr key={ct.centre.id}>
-                        <th scope="row">
-                          <a href={`#${anchor(ct.centre)}`}>{centreName(ct.centre, town)}</a>
-                        </th>
-                        <td>
-                          {caFirst(centreDayText(ct, day, town, locale), locale)}
-                          {ct.now && ct.now.state !== "closed-all-day" ? ` ${nowText(ct.now, time, locale)}` : ""}
-                        </td>
-                      </tr>
-                    ))}
+                    <RcTodayRows data={live} mapLabel={v.map} />
                   </tbody>
                 </table>
               </div>
@@ -274,6 +347,16 @@ export function RcTownPage({ town, locale, today, time }: { town: PilotTown; loc
               ))}
             </ul>
           ) : null}
+          {readableCentres
+            .filter((c) => c.council)
+            .map((c) => (
+              <p key={c.id} className="text-sm">
+                {v.council} ({centreName(c, town)}, {SRC[locale].read} {onDay(c.council!.readOn, locale)}):{" "}
+                <a href={c.council!.url} rel="noopener nofollow" target="_blank">
+                  {c.council!.url.replace(/^https?:\/\//, "")}
+                </a>
+              </p>
+            ))}
           {holidayHref ? (
             <p>
               <Link href={holidayHref}>{v.holidayLink}</Link>
@@ -377,7 +460,7 @@ export function RcTownPage({ town, locale, today, time }: { town: PilotTown; loc
             <h2 id="fonts" className="font-sans text-base font-semibold">
               {v.sources}
             </h2>
-            <RcSources locale={locale} />
+            <RcSources locale={locale} centres={readableCentres} />
             <p className="mt-3 text-sm text-[var(--color-muted)]">{readOnLine(locale, SNAPSHOT.readOn)}</p>
             <SourcesPolicyLink locale={locale} />
           </section>
@@ -387,10 +470,4 @@ export function RcTownPage({ town, locale, today, time }: { town: PilotTown; loc
       </div>
     </article>
   );
-}
-
-/** Table cells start with a capital: "Obre de 9 a 20 h.", "It opens …" -> "Opens …". */
-function caFirst(text: string, locale: RcLocale): string {
-  const s = locale === "en" ? text.replace(/^it /, "") : text;
-  return s.charAt(0).toUpperCase() + s.slice(1);
 }

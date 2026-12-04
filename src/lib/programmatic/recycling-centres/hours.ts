@@ -48,6 +48,8 @@ export interface ParsedHours {
   closedOn?: readonly string[];
   /** The text says it is closed on the town's own local holidays (only from an override). */
   closedOnLocalHolidays?: true;
+  /** Hours for named dates ("YYYY-MM-DD"), from the council's own page (`council.ts`): "24 i 31 de desembre de 9 a 18 h". */
+  onDates?: Readonly<Record<string, readonly Interval[]>>;
 }
 
 const DAY_WORDS: Record<string, number | "holiday"> = {
@@ -315,6 +317,8 @@ export type DayAnswer =
   | { kind: "holiday-rule"; intervals: readonly Interval[] }
   /** A day the text names as closed (Christmas, the town's local holidays). */
   | { kind: "exception"; intervals: readonly Interval[] }
+  /** A date the council's page gives its own hours for (Christmas Eve, New Year's Eve). */
+  | { kind: "dated"; intervals: readonly Interval[] }
   /** A holiday and the text says nothing about holidays: no answer. */
   | { kind: "holiday-unknown"; weekdayIntervals: readonly Interval[] };
 
@@ -324,6 +328,8 @@ export type DayKind = "ordinary" | "regional" | "local";
 /** The hours of one day, given whether it is a holiday in the town. */
 export function dayHours(h: ParsedHours, iso: string, day: DayKind): DayAnswer {
   const weekday = periodFor(h, iso).week[weekdayIndex(iso)] ?? [];
+  const dated = h.onDates?.[iso];
+  if (dated) return { kind: "dated", intervals: dated };
   if (h.closedOn?.includes(iso.slice(5))) return { kind: "exception", intervals: [] };
   if (day === "local" && h.closedOnLocalHolidays) return { kind: "exception", intervals: [] };
   if (day === "ordinary") return { kind: "weekday", intervals: weekday };

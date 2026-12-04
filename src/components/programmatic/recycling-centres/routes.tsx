@@ -21,7 +21,10 @@ import { RcTownPage, hubCrumbs, townCrumbs } from "./TownPage";
  * (revalidate 1800): the data comes from the committed snapshot (a deploy
  * plus the `deixalleries` publish group changes it); the half-hourly
  * revalidation only moves "today" and "now", which the page names (date and
- * time) so a cached copy says when it was true. No client script.
+ * time) so a cached copy says when it was true. On the town page the
+ * date-dependent parts are client islands (`RcLive.tsx`, 4 Dec 2026): the
+ * first HTML is the server's answer and the browser redoes it with
+ * Catalonia's clock, because a quiet ISR page is served stale first.
  */
 
 export const NOT_FOUND_METADATA: Metadata = { robots: { index: false, follow: false } };
