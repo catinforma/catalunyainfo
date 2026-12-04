@@ -187,7 +187,24 @@ export const ANNOUNCED_2026: Announcements = {
   pessebre: null,
   santJaume: null,
   newYearShow: null,
-  cavalcada: null,
+  /**
+   * The City Council's parade page, read 4 Dec 2026 at 10:57 CET (quotes in
+   * reis.ts ANNOUNCED_2027.barcelona, which must agree): "Quan: 5 de gener de
+   * 2027"; "Cavalcada de Reis A partir de les 18.00 h"; "recorregut des de
+   * l'avinguda del Marquès de l'Argentera (amb passeig de la Circumval·lació)
+   * fins a la Font Màgica de Montjuïc"; "18.00 h. Sortida des del parc de la
+   * Ciutadella".
+   */
+  cavalcada: {
+    date: "2027-01-05",
+    time: "18:00",
+    place: {
+      ca: "del parc de la Ciutadella a la Font Màgica de Montjuïc",
+      es: "del parque de la Ciutadella a la Font Màgica de Montjuïc",
+      en: "from Parc de la Ciutadella to the Magic Fountain of Montjuïc",
+    },
+    url: "https://www.barcelona.cat/nadal/ca/els-reis-dorient/la-cavalcada-de-reis",
+  },
 };
 
 /** The window a 2026-27 announcement must fall in. */

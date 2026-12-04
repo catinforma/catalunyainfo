@@ -79,8 +79,28 @@ import type { B2Key } from "./shared";
  * (yearless), Vilanova (undated), Castelldefels ("PROGRAMA DE REIS 2027" link),
  * Badalona, Rubí, L'Hospitalet, Cornellà, El Prat, Manresa, Montcada, Ripollet,
  * Sitges and Sant Cugat (no Reis item).
+ * 4 Dec 2026 (worker 40B; curl, browser UA, early morning): every `watch` page
+ * re-read, HTTP 200 except Santa Coloma, Viladecans and Sant Boi (403) and
+ * the council searches below. Three more councils have published their 2027
+ * parade: Badalona (its "Reis 2026-2027" page and the 2027 route map of 2 Dec,
+ * with a new route because of roadworks and passing times, reis.ts
+ * ANNOUNCED_2027), Tarragona (the council's autumn-winter season magazine:
+ * arrival 18:15 at El Serrallo, parade 19:00 from carrer Reial, reis.ts) and
+ * Figueres (programme "Nadal a Figueres 2026-2027" of 27 Nov: 19 h, same route,
+ * below). Seven towns now print a 2027 time: Badalona, Figueres, Granollers,
+ * Reus, Sabadell, Tarragona and Vic (Barcelona: see reis.ts).
+ * Not printed as 2027: Lleida's yearless Regidoria de Festes page
+ * (festeslleida.paeria.cat, "Dimarts, 5 de gener", 18 h from Plaça de l'Estació):
+ * its archived 2025 copy prints the same "Dimarts", so the weekday proves
+ * nothing; L'Hospitalet's /nadal/2026/ microsite (same yearless text, and its
+ * "PROGRAMA_nadal_2026.pdf" is the file of 18 Nov 2025 with "5 de gener de
+ * 2026"); Cornellà's "Agenda Nadal 2026-Reis 2027" PDF (27 Nov; December only,
+ * no parade); Castelldefels' "PROGRAMA DE REIS 2027" link (still answers an HTML
+ * page, not the programme); Terrassa (yearless page unchanged); Girona (still
+ * "Dimarts 5 de gener de 2026"). Media and listings that print "2027" times
+ * (Cugat Mèdia, escapadaambnens, beteve district parades) were not used.
  */
-export const REIS_TOWNS_AS_OF = "2026-12-01";
+export const REIS_TOWNS_AS_OF = "2026-12-04";
 
 /**
  * The re-read checkpoints: from each of these days on, REIS_TOWNS_AS_OF (and
@@ -89,9 +109,11 @@ export const REIS_TOWNS_AS_OF = "2026-12-01";
  *    on 12 Nov in 2025 and is not out on 21 Nov 2026; Mataró's on 20 Nov 2025.
  *  - 15 Dec: Igualada published on 11 Dec 2025, Reus presented on 15 Dec.
  *  - 22 Dec: Mataró's route on 22 Dec 2025, Badalona's tickets from 22 Dec.
+ *  - 29 Dec (added 4 Dec 2026): the last working days before the peak (2-5
+ *    January); Figueres created its 2026 parade page on 29 Dec 2025.
  *  - 2 Jan: Barcelona's full route and passing times (2 Jan 2026).
  */
-export const REIS_REREAD_BY = ["2026-12-01", "2026-12-15", "2026-12-22", "2027-01-02"] as const;
+export const REIS_REREAD_BY = ["2026-12-01", "2026-12-15", "2026-12-22", "2026-12-29", "2027-01-02"] as const;
 
 /** The 2026 parade as the council gave it. Place names stay as the council writes them (Catalan). */
 export interface TownParade2026 {
@@ -631,7 +653,30 @@ export const REIS_TOWNS: readonly ReisTown[] = [
       published: "2025-12-29",
       read: READ,
     },
-    y2027: null,
+    // 2027: the programme "Nadal a Figueres 2026-2027" (PDF linked from the council's news "Figueres presenta la
+    // campanya de Nadal amb dues pistes de gel, un parc infantil i concurs de balcons entre les novetats", file of
+    // 27 Nov 2026; read 4 Dec 2026), "DIMARTS 5 DE GENER": "Gran Cavalcada de Reis 19 h Recorregut: Plaça Creu de la
+    // Mà, C/ Nou, plaça Ernest Vila (Font Lluminosa), C/ Castelló, plaça del Gra, C/ Rutlla, C/ d'en Blanch, C/ Caamaño
+    // i la Rambla. Els Tres Reis baixaran de les carrosses a la part alta de la Rambla i faran l'últim tram de
+    // recorregut a peu, passant pel mig de la Rambla i enfilant el carrer Girona fins a la plaça de l'Ajuntament."
+    // "La cavalcada comptarà amb una desena de carrosses i més de 300 figurants i mantindrà el recorregut dels darrers
+    // anys, amb sortida a les set del vespre al carrer Torras i Bages (Creu de la Mà) i arribada dels Reis Mags a la
+    // plaça de l'Ajuntament, a quarts de nou." Same day: "Parada Reial De 12 h a 17 h / Jardins de l'Antiga Presó Les
+    // carrosses reials estaran visibles". The yearly parade page (`watch`) still shows 2026's.
+    y2027: {
+      date: "2027-01-05",
+      time: "19:00",
+      start: "carrer de Torras i Bages, Creu de la Mà",
+      route: ["carrer Nou", "plaça d'Ernest Vila (Font Lluminosa)", "carrer de Castelló", "plaça del Gra", "carrer de la Rutlla", "carrer d'en Blanch", "carrer de Caamaño", "Rambla", "carrer de Girona"],
+      end: "plaça de l'Ajuntament",
+      url: "https://www.figueres.cat/actualitat/noticies/figueres-presenta-la-campanya-de-nadal-amb-dues-pistes-de-gel-un-parc-infantil-i-concurs-de-balcons-entre-les-novetats/programa-nadal-figueres-2026-2027-online.pdf",
+      read: "2026-12-04",
+      notes: {
+        ca: "Ho diu el programa «Nadal a Figueres 2026-2027» de l'Ajuntament: una desena de carrosses i més de 300 figurants, pel mateix recorregut dels darrers anys. Els Reis baixen de les carrosses a la part alta de la Rambla, fan l'últim tram a peu pel carrer de Girona i arriben a la plaça de l'Ajuntament cap a dos quarts de nou del vespre. Al matí, de 12:00 a 17:00, les carrosses es poden veure de prop als Jardins de l'Antiga Presó.",
+        es: "Lo dice el programa «Nadal a Figueres 2026-2027» del Ayuntamiento: una decena de carrozas y más de 300 figurantes, por el mismo recorrido de los últimos años. Los Reyes bajan de las carrozas en la parte alta de la Rambla, hacen el último tramo a pie por la calle de Girona y llegan a la plaza del Ajuntament hacia las ocho y media de la tarde. De 12:00 a 17:00, las carrozas se pueden ver de cerca en los Jardins de l'Antiga Presó.",
+        en: "The council's programme 'Nadal a Figueres 2026-2027' gives it: about ten floats and more than 300 people, on the same route as in recent years. The Kings get off the floats at the top of the Rambla, walk the last stretch along Carrer de Girona and reach Plaça de l'Ajuntament at about half past eight. From 12:00 to 17:00 the floats can be seen up close in the Jardins de l'Antiga Presó.",
+      },
+    },
     notes: {
       ca: "La cavalcada baixava per la Rambla, i els Reis feien a peu la Rambla de dalt i el carrer de Girona fins a la plaça de l'Ajuntament, on arribaven a quarts de nou del vespre, rebien la clau i parlaven des del balcó. Hi havia una grada adaptada a la Rambla, amb inscripció prèvia, i una zona de baixos estímuls a la plaça del Gra.",
       es: "La cabalgata bajaba por la Rambla, y los Reyes hacían a pie la parte alta de la Rambla y la calle de Girona hasta la plaza del Ajuntament, adonde llegaban sobre las ocho y media de la tarde, recibían la llave y hablaban desde el balcón. Había una grada adaptada en la Rambla, con inscripción previa, y una zona de bajos estímulos en la plaza del Gra.",
@@ -816,7 +861,8 @@ export const REIS_TOWNS_LEFT_OUT: readonly { name: string; watch: string; read: 
     // Read 25 and 27 Nov and 1 Dec 2026: www.gramenet.cat and ajuntamentinforma.gramenet.cat answer 403 (BunkerWeb) to a plain request:
     // nothing about the 2027 parade could be read. Not published yet as far as we can read; re-checked from the
     // REIS_REREAD_BY days.
-    read: "2026-12-01",
+    // 4 Dec 2026: 403 again.
+    read: "2026-12-04",
     status: "could not be read (403): no 2027 parade details",
     reason: {
       ca: "Santa Coloma de Gramenet no hi és perquè la web de l'Ajuntament ja no conserva l'horari ni el recorregut del 2026.",
@@ -829,7 +875,8 @@ export const REIS_TOWNS_LEFT_OUT: readonly { name: string; watch: string; read: 
     // with a bot challenge, and has no archived copy. Search snippets are not a source. 1 Dec 2026: 403 again.
     name: "Viladecans",
     watch: "https://www.viladecans.cat/es/navidad-y-reyes",
-    read: "2026-12-01",
+    // 4 Dec 2026: 403 again.
+    read: "2026-12-04",
     status: "bot challenge (403): could not be read",
     reason: {
       ca: "Viladecans tampoc, perquè la seva web no s'ha pogut consultar.",
@@ -843,8 +890,9 @@ export const REIS_TOWNS_LEFT_OUT: readonly { name: string; watch: string; read: 
     name: "Vilanova i la Geltrú",
     watch: "https://www.vilanova.cat/cavalcada_de_reis",
     // 1 Dec 2026: the same undated page ("El dia 5 de gener, a les 18.30h surten del Castell").
-    read: "2026-12-01",
-    status: "undated page, no 2027 details: not published yet (read 1 Dec 2026)",
+    // 4 Dec 2026: unchanged.
+    read: "2026-12-04",
+    status: "undated page, no 2027 details: not published yet (read 4 Dec 2026)",
     reason: {
       ca: "I Vilanova i la Geltrú només publica una pàgina de la cavalcada sense data, de manera que no podem dir que sigui la del 2026.",
       es: "Y Vilanova i la Geltrú solo publica una página de la cabalgata sin fecha, así que no podemos decir que sea la de 2026.",
