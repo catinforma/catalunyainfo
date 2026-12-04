@@ -1,0 +1,97 @@
+{
+  "id": "que-obre-8-desembre-2026-barcelona",
+  "hub": {
+    "ca": "/ca/festius/dia/8-desembre-2026/",
+    "es": "/es/festivos/dia/8-diciembre-2026/"
+  },
+  "image": "/img/16x9/mercats-boqueria-rotol.jpg",
+  "imageAlt": {
+    "ca": "Entrada del mercat de la Boqueria, a la Rambla de Barcelona",
+    "es": "Entrada del mercado de la Boqueria, en la Rambla de Barcelona"
+  },
+  "hubLabel": {
+    "ca": "Dimarts 8 de desembre de 2026: on és festiu i què cal saber",
+    "es": "Martes 8 de diciembre de 2026: dónde es festivo y qué hay que saber"
+  },
+  "sources": [
+    {
+      "url": "https://www.tmb.cat/ca/transport-barcelona/horari-metro-bus",
+      "publisher": "TMB",
+      "title": "Horaris del metro de Barcelona (TMB)",
+      "quote": "Divendres i vigílies de festius intersetmanals De 5.00 a 2.00 hores",
+      "readAt": "2026-12-04T09:47:10+01:00"
+    },
+    {
+      "url": "https://www.tmb.cat/ca/detall-avis/-/asset_publisher/T008gFXWe2mx/",
+      "publisher": "TMB",
+      "title": "Transport per Nadal (avisos de servei de TMB)",
+      "quote": "ha previst un reforç del servei de metro els dissabtes, diumenges i dies festius intersetmanals del desembre amb comerços oberts",
+      "readAt": "2026-12-04T09:47:10+01:00"
+    },
+    {
+      "url": "https://ajuntament.barcelona.cat/mercats/ca/punts-alimentaris/mercat-de-sant-josep-la-boqueria-92086009447",
+      "publisher": "Institut Municipal de Mercats de Barcelona",
+      "title": "Mercat de Sant Josep - la Boqueria: horari",
+      "quote": "De dilluns a dissabte, 8 desembre, 20 desembre, 27 desembre i 3 gener de 08:00 h a 20:30 h",
+      "readAt": "2026-12-04T09:47:10+01:00"
+    },
+    {
+      "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?documentId=1030324&type=01&language=ca_ES",
+      "publisher": "DOGC",
+      "title": "Resolució EMT/4342/2025, dies festius d'obertura comercial dels municipis per al 2026 (DOGC núm. 9551, 27.11.2025)",
+      "quote": "Barcelona 4 i 11 de gener. 15 d'agost. 12 d'octubre. 29 de novembre. 6, 8, 13, 20 i 27 de desembre.",
+      "readAt": "2026-12-04T09:47:10+01:00"
+    },
+    {
+      "url": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026110300020",
+      "publisher": "Agenda Cultural de Catalunya (Generalitat de Catalunya)",
+      "title": "Fira de Santa Llúcia a l'Avinguda de la Catedral de Barcelona",
+      "quote": "Horari: de 10 a 21 h",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://guia.barcelona.cat/detall/fira-de-nadal-a-la-sagrada-familia_99400017122.html",
+      "publisher": "Ajuntament de Barcelona (Guia BCN)",
+      "title": "Fira de Nadal a la Sagrada Família",
+      "quote": "Cada dia de 10:00 h a 21:00 h",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://guia.barcelona.cat/detall/fira-nadal-al-port_99400639592.html",
+      "publisher": "Ajuntament de Barcelona (Guia BCN)",
+      "title": "Fira Nadal al Port",
+      "quote": "Cada dia d'11.00 h a 23.00 h",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://govern.cat/salapremsa/notes-premsa/900464/dispositiu-especial-transit-del-pont-desembre",
+      "publisher": "Servei Català de Trànsit (Generalitat de Catalunya)",
+      "title": "Dispositiu especial de trànsit del pont de desembre (nota de premsa, 3 de desembre de 2026)",
+      "quote": "es concentrarà un retorn de 250.000 vehicles",
+      "readAt": "2026-12-04T09:46:00+01:00"
+    },
+    {
+      "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?documentId=1032232&type=01&language=ca_ES",
+      "publisher": "DOGC",
+      "title": "Ordre EMT/208/2025, calendari de festes locals a Catalunya per al 2026 (DOGC núm. 9565, 17.12.2025)",
+      "quote": "Barcelona, 25 de maig i 24 de setembre.",
+      "readAt": "2026-12-04T09:49:00+01:00"
+    }
+  ],
+  "ca": {
+    "title": "Què obre dimarts 8 de desembre a Barcelona: botigues, la Boqueria, fires de Nadal i metro",
+    "seoTitle": "Què obre el 8 de desembre a Barcelona: botigues i metro",
+    "description": "Dimarts 8, festiu, les botigues poden obrir a Barcelona i la Boqueria obre de 8 a 20.30 h. El metro va de 5 a 24 h; dilluns 7, fins a les 2 h.",
+    "lead": "Dimarts 8 de desembre, la Immaculada, és festiu, però a Barcelona les botigues poden obrir, la Boqueria obre de 8 a 20.30 h i les fires de Nadal també. El metro funciona de 5 a 24 h, i la nit abans, dilluns 7, fins a les 2 h.",
+    "body": "## Botigues\n\nEl 8 de desembre és un dels dies d'obertura comercial que Barcelona té fixats per al 2026 (6, 8, 13, 20 i 27 de desembre): les botigues amb horari general **poden obrir**, i cadascuna decideix si ho fa. Fora de la ciutat no passa a tot arreu: a Badalona i a Manresa, per exemple, el 8 no és dia d'obertura. Els dies de cada municipi són al [calendari de botigues obertes en festius](/ca/guies/botigues-obertes-festius-catalunya/).\n\n## La Boqueria\n\nObre dimarts 8, de 8 a 20.30 h. És un dels quatre festius que obre aquest Nadal, amb el 20 i el 27 de desembre i el 3 de gener.\n\n## Fires de Nadal obertes el dia 8\n\n- **Fira de Santa Llúcia**, a l'avinguda de la Catedral: de 10 a 21 h.\n- **Fira de Nadal de la Sagrada Família**: de 10 a 21 h.\n- **Nadal al Port**, al Moll de la Fusta: d'11 a 23 h.\n\nLa resta, a les [fires de Nadal de Barcelona](/ca/fires-de-nadal/barcelona/).\n\n## Metro, dia a dia\n\n- **Dissabte 5:** des de les 5 h, servei continu tota la nit fins diumenge.\n- **Diumenge 6:** fins a les 24 h.\n- **Dilluns 7:** de 5 a 2 h, com cada vigília de festiu entre setmana. A Barcelona és un dia feiner: les seves festes locals van ser el 25 de maig i el 24 de setembre.\n- **Dimarts 8:** de 5 a 24 h.\n\nL'hora de tancament és la de sortida dels últims trens. TMB reforça el metro els dissabtes, diumenges i festius del desembre amb botigues obertes, i també les línies de bus del centre.\n\n## Retorn i futbol\n\nDimarts, entre les 12 i les 24 h, Trànsit preveu que tornin 250.000 vehicles a l'àrea de Barcelona, i creu que el retorn es pot avançar pel partit Barça - Manchester City de les 21 h.",
+    "slug": "que-obre-8-desembre-2026-barcelona"
+  },
+  "es": {
+    "title": "Qué abre el martes 8 de diciembre en Barcelona: tiendas, la Boqueria, ferias de Navidad y metro",
+    "seoTitle": "Qué abre el 8 de diciembre en Barcelona: tiendas y metro",
+    "description": "El martes 8, festivo, las tiendas pueden abrir en Barcelona y la Boqueria abre de 8 a 20.30 h. El metro va de 5 a 24 h; el lunes 7, hasta las 2 h.",
+    "lead": "El martes 8 de diciembre, la Inmaculada, es festivo, pero en Barcelona las tiendas pueden abrir, la Boqueria abre de 8 a 20.30 h y las ferias de Navidad también. El metro funciona de 5 a 24 h, y la noche anterior, el lunes 7, hasta las 2 h.",
+    "body": "## Tiendas\n\nEl 8 de diciembre es uno de los días de apertura comercial que Barcelona tiene fijados para 2026 (6, 8, 13, 20 y 27 de diciembre): las tiendas con horario general **pueden abrir**, y cada una decide si lo hace. Fuera de la ciudad no ocurre en todas partes: en Badalona y en Manresa, por ejemplo, el 8 no es día de apertura. Los días de cada municipio están en el [calendario de tiendas abiertas en festivos](/es/guias/tiendas-abiertas-festivos-cataluna/).\n\n## La Boqueria\n\nAbre el martes 8, de 8 a 20.30 h. Es uno de los cuatro festivos que abre estas Navidades, con el 20 y el 27 de diciembre y el 3 de enero.\n\n## Ferias de Navidad abiertas el día 8\n\n- **Fira de Santa Llúcia**, en la avenida de la Catedral: de 10 a 21 h.\n- **Feria de Navidad de la Sagrada Família**: de 10 a 21 h.\n- **Nadal al Port**, en el Moll de la Fusta: de 11 a 23 h.\n\nEl resto, en las [ferias de Navidad de Barcelona](/es/mercados-navidad/barcelona/).\n\n## Metro, día a día\n\n- **Sábado 5:** desde las 5 h, servicio continuo toda la noche hasta el domingo.\n- **Domingo 6:** hasta las 24 h.\n- **Lunes 7:** de 5 a 2 h, como cada víspera de festivo entre semana. En Barcelona es laborable: sus fiestas locales fueron el 25 de mayo y el 24 de septiembre.\n- **Martes 8:** de 5 a 24 h.\n\nLa hora de cierre es la de salida de los últimos trenes. TMB refuerza el metro los sábados, domingos y festivos de diciembre con tiendas abiertas, y también las líneas de bus del centro.\n\n## Vuelta y fútbol\n\nEl martes, entre las 12 y las 24 h, Trànsit prevé que vuelvan 250.000 vehículos al área de Barcelona, y cree que la vuelta puede adelantarse por el partido Barça - Manchester City de las 21 h.",
+    "slug": "que-abre-8-diciembre-2026-barcelona"
+  }
+}

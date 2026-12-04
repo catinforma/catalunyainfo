@@ -1,0 +1,146 @@
+{
+  "id": "fires-nadal-pont-desembre-2026",
+  "hub": {
+    "ca": "/ca/fires-de-nadal/",
+    "es": "/es/mercados-navidad/"
+  },
+  "image": "/img/16x9/mercats-nadal-santa-llucia-figures.jpg",
+  "imageAlt": {
+    "ca": "Parada de figures de pessebre a la Fira de Santa Llúcia de Barcelona",
+    "es": "Puesto de figuras de belén en la Fira de Santa Llúcia de Barcelona"
+  },
+  "hubLabel": {
+    "ca": "Fires de Nadal de Catalunya 2026, per data i per poble",
+    "es": "Ferias de Navidad de Cataluña 2026, por fecha y por pueblo"
+  },
+  "sources": [
+    {
+      "url": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026110300020",
+      "publisher": "Agenda Cultural de Catalunya (Generalitat de Catalunya)",
+      "title": "Fira de Santa Llúcia a l'Avinguda de la Catedral de Barcelona",
+      "quote": "Inici: 27/11/2026 Fi: 23/12/2026 Horari: de 10 a 21 h",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://www.descobreixolot.cat/fira-del-pessebre-olot/",
+      "publisher": "Descobreix Olot (Ajuntament d'Olot)",
+      "title": "Fira del Pessebre Olot 2026",
+      "quote": "Fira del Pessebre Olot 2026 Dates Del 5 al 7 de desembre Horaris Dissabte i diumenge de 10 a 20 h Dilluns de 10 a 19 h On De Sant Esteve a la plaça del Carme",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://www.visiteucaldes.cat/04-fires/fires/",
+      "publisher": "Ajuntament de Caldes de Montbui (Visiteu Caldes)",
+      "title": "Fires 2026: Mercat de Nadal",
+      "quote": "MERCAT DE NADAL 4 de desembre de 18 a 20h. Obertura. Només Plaça Font del Lleó. 5, 6, 7 i 8 de desembre de 10 a 20h. Centre Històric.",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://www.vicfires.cat/mercat-medieval-vic-2026",
+      "publisher": "Ajuntament de Vic (Vic Fires)",
+      "title": "Mercat Medieval de Vic 2026",
+      "quote": "MERCAT MEDIEVAL VIC 2026 del 5 al 8 de desembre 2026",
+      "readAt": "2026-12-04T09:46:30+01:00"
+    },
+    {
+      "url": "https://www.vicfires.cat/fira-d-artesania-de-nadal-2026",
+      "publisher": "Ajuntament de Vic (Vic Fires)",
+      "title": "Fira d'Artesania de Nadal 2026",
+      "quote": "Horaris: Dies 5, 6, 7, 8, 12, 13, 19, 20, 21, 22, 23 i 24 de desembre i 2, 3 i 4 de gener: de 10 a 21 h",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://www.firadelavet.cat/",
+      "publisher": "Ajuntament d'Espinelves (Fira de l'Avet)",
+      "title": "45a Fira de l'Avet d'Espinelves",
+      "quote": "Dissabtes, festius i dilluns 7 de desembre: de 10h a 20h Feiners: de 10h a 18h",
+      "readAt": "2026-12-04T09:46:30+01:00"
+    },
+    {
+      "url": "https://guixols.cat/nadal",
+      "publisher": "Ajuntament de Sant Feliu de Guíxols",
+      "title": "Nadal a Sant Feliu de Guíxols",
+      "quote": "L’horari dels 3 dies serà: de 10,30 a 14 h i de 16 a 20 h",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://solsonaturisme.com/la-fira-del-tio-de-solsona-amplia-el-recinte-firal-i-creix-fins-als-30-artesans/",
+      "publisher": "Solsona Turisme",
+      "title": "La Fira del Tió de Solsona amplia el recinte firal i creix fins als 30 artesans",
+      "quote": "amb 30 parades, cinc més que en l’edició anterior",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://ripoll.cat/activitat/fira-de-nadal-de-ripoll-2026/",
+      "publisher": "Ajuntament de Ripoll",
+      "title": "Fira de Nadal de Ripoll 2026",
+      "quote": "la Fira de Nadal de Ripoll omple els carrers del centre amb prop de 60 parades d’arreu de Catalunya",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://arbucies.cat/ca/agenda/festes.html",
+      "publisher": "Ajuntament d'Arbúcies",
+      "title": "Agenda de festes d'Arbúcies",
+      "quote": "Fira del Tió Dissabte 5 i diumenge 6 de desembre de 2026",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://www.tivissa.cat/fira-de-nadal-a-tivissa/",
+      "publisher": "Ajuntament de Tivissa",
+      "title": "Fira de Nadal a Tivissa",
+      "quote": "Els dies 5 i 6 de desembre de 2026 torna la XIV Fira de Nadal de Tivissa",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://garriguella.cat/obertes-les-inscripcions-per-participar-en-el-6e-mercat-de-nadal-de-garriguella/",
+      "publisher": "Ajuntament de Garriguella",
+      "title": "6è Mercat de Nadal de Garriguella",
+      "quote": "El Mercat reunirà parades d’artesania amb productes nadalencs i de proximitat",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://guia.barcelona.cat/detall/fira-de-nadal-a-la-sagrada-familia_99400017122.html",
+      "publisher": "Ajuntament de Barcelona (Guia BCN)",
+      "title": "Fira de Nadal a la Sagrada Família",
+      "quote": "Cada dia de 10:00 h a 21:00 h",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://guia.barcelona.cat/detall/fira-nadal-al-port_99400639592.html",
+      "publisher": "Ajuntament de Barcelona (Guia BCN)",
+      "title": "Fira Nadal al Port",
+      "quote": "Cada dia d'11.00 h a 23.00 h",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://www.girona.cat/agenda/cat/agenda_fitxa.php?id=44370&ta=age",
+      "publisher": "Ajuntament de Girona (Agenda de Girona)",
+      "title": "Mercat de Nadal de Girona",
+      "quote": "Horari: de 10.30 a 21 h",
+      "readAt": "2026-12-04T09:44:30+01:00"
+    },
+    {
+      "url": "https://govern.cat/salapremsa/notes-premsa/900464/dispositiu-especial-transit-del-pont-desembre",
+      "publisher": "Servei Català de Trànsit (Generalitat de Catalunya)",
+      "title": "Dispositiu especial de trànsit del pont de desembre (nota de premsa, 3 de desembre de 2026)",
+      "quote": "arran de la fira de l’Avet a Espinelves i del Mercat Medieval de Vic es poden registrar problemes als accessos a aquests municipis, principalment a la C-17 i també a la C-25/Eix Transversal",
+      "readAt": "2026-12-04T09:52:00+01:00"
+    }
+  ],
+  "ca": {
+    "title": "Fires de Nadal del pont, del 5 al 8 de desembre: quines obren i en quin horari",
+    "seoTitle": "Fires de Nadal del pont del 5 al 8 de desembre de 2026",
+    "description": "Olot, Caldes de Montbui, Ripoll, Sant Feliu de Guíxols i el Mercat Medieval de Vic només són aquest pont. Dates i horaris oficials, poble per poble.",
+    "lead": "Aquest pont, del dissabte 5 al dimarts 8 de desembre, hi ha fires de Nadal que només duren aquests dies: la Fira del Pessebre d'Olot (5-7), el Mercat de Nadal de Caldes de Montbui (5-8), la Fira de Nadal de Ripoll (5-8) i el Mercat Medieval de Vic (5-8). La Fira de l'Avet d'Espinelves s'acaba el dimarts 8.",
+    "body": "## Només aquest pont\n\n- **Solsona**, dissabte 5: Fira del Tió, amb 30 parades.\n- **Arbúcies**, dissabte 5 i diumenge 6: Fira del Tió.\n- **Tivissa**, dissabte 5 i diumenge 6: Fira de Nadal.\n- **Olot**, del 5 al 7: Fira del Pessebre, del carrer de Sant Esteve a la plaça del Carme. Dissabte i diumenge, de 10 a 20 h; dilluns, de 10 a 19 h.\n- **Sant Feliu de Guíxols**, del 5 al 7: Fira de Nadal a la Rambla, de 10.30 a 14 h i de 16 a 20 h.\n- **Caldes de Montbui**, del 5 al 8: Mercat de Nadal al centre històric, de 10 a 20 h. Divendres 4, obertura de 18 a 20 h, només a la plaça de la Font del Lleó.\n- **Ripoll**, del 5 al 8: Fira de Nadal, amb prop de 60 parades al centre.\n- **Garriguella**, dimarts 8: Mercat de Nadal a la plaça de l'Església, de 9 a 14 h.\n\n## Vic i Espinelves\n\nA **Vic**, el Mercat Medieval és del 5 al 8, cada dia de 10 a 20 h, i la Fira d'Artesania de Nadal obre a la plaça Major, de 10 a 21 h, del 5 al 8; després torna els dies 12, 13 i del 19 al 24 de desembre, i del 2 al 4 de gener.\n\nA **Espinelves**, la Fira de l'Avet s'acaba dimarts 8. Obre de 10 a 20 h els dissabtes, els festius i el dilluns 7, i de 10 a 18 h els altres dies feiners.\n\nTrànsit avisa que totes dues poden complicar els accessos, sobretot per la C-17 i la C-25 (Eix Transversal).\n\n## Obertes tot el pont\n\n- **Barcelona:** Fira de Santa Llúcia, a l'avinguda de la Catedral, i Fira de Nadal de la Sagrada Família, de 10 a 21 h; Nadal al Port, al Moll de la Fusta, d'11 a 23 h.\n- **Girona:** Mercat de Nadal, de 10.30 a 21 h.\n\n## Abans de sortir\n\nMoltes són a l'aire lliure: mireu la [previsió del Meteocat per municipis](https://www.meteo.cat/prediccio/municipal). La resta de fires, amb el dia a dia i la fitxa de cada poble, són a les [fires de Nadal de Catalunya](/ca/fires-de-nadal/).",
+    "slug": "fires-nadal-pont-desembre-2026"
+  },
+  "es": {
+    "title": "Ferias de Navidad del puente, del 5 al 8 de diciembre: cuáles abren y en qué horario",
+    "seoTitle": "Ferias de Navidad del puente del 5 al 8 de diciembre de 2026",
+    "description": "Olot, Caldes de Montbui, Ripoll, Sant Feliu de Guíxols y el Mercado Medieval de Vic solo son este puente. Fechas y horarios oficiales, pueblo a pueblo.",
+    "lead": "Este puente, del sábado 5 al martes 8 de diciembre, hay ferias de Navidad que solo duran estos días: la Fira del Pessebre de Olot (5-7), el Mercat de Nadal de Caldes de Montbui (5-8), la Fira de Nadal de Ripoll (5-8) y el Mercado Medieval de Vic (5-8). La Fira de l'Avet de Espinelves termina el martes 8.",
+    "body": "## Solo este puente\n\n- **Solsona**, sábado 5: Fira del Tió, con 30 puestos.\n- **Arbúcies**, sábado 5 y domingo 6: Fira del Tió.\n- **Tivissa**, sábado 5 y domingo 6: Fira de Nadal.\n- **Olot**, del 5 al 7: Fira del Pessebre (feria del belén), de la calle Sant Esteve a la plaza del Carme. Sábado y domingo, de 10 a 20 h; lunes, de 10 a 19 h.\n- **Sant Feliu de Guíxols**, del 5 al 7: Fira de Nadal en la Rambla, de 10.30 a 14 h y de 16 a 20 h.\n- **Caldes de Montbui**, del 5 al 8: Mercat de Nadal en el centro histórico, de 10 a 20 h. El viernes 4, apertura de 18 a 20 h, solo en la plaza de la Font del Lleó.\n- **Ripoll**, del 5 al 8: Fira de Nadal, con cerca de 60 puestos en el centro.\n- **Garriguella**, martes 8: Mercat de Nadal en la plaza de l'Església, de 9 a 14 h.\n\n## Vic y Espinelves\n\nEn **Vic**, el Mercado Medieval es del 5 al 8, cada día de 10 a 20 h, y la Fira d'Artesania de Nadal abre en la plaza Major, de 10 a 21 h, del 5 al 8; después vuelve los días 12, 13 y del 19 al 24 de diciembre, y del 2 al 4 de enero.\n\nEn **Espinelves**, la Fira de l'Avet termina el martes 8. Abre de 10 a 20 h los sábados, los festivos y el lunes 7, y de 10 a 18 h los demás días laborables.\n\nTrànsit avisa de que ambas pueden complicar los accesos, sobre todo por la C-17 y la C-25 (Eix Transversal).\n\n## Abiertas todo el puente\n\n- **Barcelona:** Fira de Santa Llúcia, en la avenida de la Catedral, y Feria de Navidad de la Sagrada Família, de 10 a 21 h; Nadal al Port, en el Moll de la Fusta, de 11 a 23 h.\n- **Girona:** Mercat de Nadal, de 10.30 a 21 h.\n\n## Antes de salir\n\nMuchas son al aire libre: mirad la [previsión del Meteocat por municipios](https://www.meteo.cat/prediccio/municipal). El resto de ferias, con el día a día y la ficha de cada pueblo, están en las [ferias de Navidad de Cataluña](/es/mercados-navidad/).",
+    "slug": "ferias-navidad-puente-diciembre-2026"
+  }
+}
