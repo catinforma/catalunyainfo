@@ -127,7 +127,7 @@ export function ItvHubRows({
 }: {
   w: DayWindow;
   initial: ItvLiveData["initial"];
-  rows: { id: string; href: string; label: string; brand: string; phone: string; today: string; saturday: string }[];
+  rows: { id: string; href: string; label: string; brand: string; phone: string; tel: string | null; today: string; saturday: string }[];
 }) {
   const { now } = useMadridClock(initial);
   const sat = nextSaturday(now.date);
@@ -141,7 +141,7 @@ export function ItvHubRows({
           <td>{r.brand}</td>
           <td>{windowAt(w, r.id, now.date)?.text ?? r.today}</td>
           <td>{windowAt(w, r.id, sat)?.text ?? r.saturday}</td>
-          <td>{r.phone}</td>
+          <td>{r.tel ? <a href={`tel:+34${r.tel}`}>{r.phone}</a> : r.phone}</td>
         </tr>
       ))}
     </>

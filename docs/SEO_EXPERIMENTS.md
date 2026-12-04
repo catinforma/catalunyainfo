@@ -18257,3 +18257,23 @@ Titles, meta descriptions, H1s and leads untouched everywhere (`seo_window.py`, 
 **Publish.** Deploy (date pages are static), then `publish.sh transport-nadal hours nye`. IndexNow: the 21 date-page URLs above plus `/ca/guies/transport-nadal-cap-d-any-barcelona/ /es/guias/transporte-navidad-nochevieja-barcelona/ /en/guides/barcelona-public-transport-christmas-new-year/ /ca/guies/horaris-metro-barcelona/ /es/guias/horarios-metro-barcelona/ /en/guides/barcelona-metro-hours/ /ca/guies/cap-d-any-barcelona/ /es/guias/nochevieja-barcelona/ /en/guides/new-years-eve-barcelona/`.
 
 **Review 2026-12-18** (`snapshot.py page 26-diciembre-2026 14` etc., by query vs the baselines) **and 2027-01-02** (28 d, the 24-31 Dec peak).
+## 2026-12-04 — Local phones: council numbers for the Girona and Blanes recycling centres, the operator's station number for 31 ITV stations (worker 44B; factual correction, owner-approved 4 Dec; body + JSON-LD only) (review 2026-12-18)
+
+Titles, meta descriptions, H1s and leads untouched. Pure factual correction of a contact datum (owner, 4 Dec: "use the council's / operator's own local number where it differs from the register"), so no top-3 rewrite.
+
+### 1. Recycling centres (group `deixalleries`)
+`/ca/deixalleries/girona/ /es/deixalleries/girona/ /en/recycling-centres/girona/` and the same for `blanes`.
+- Girona (14152): council page https://web.girona.cat/netejairesidus/deixalleria/fixa, re-read 4 Dec (HTTP 200): «Zona de serveis de la carretera de Santa Coloma, al costat dels bombers. Telèfon: 972 244 400» → 972 244 400 replaces the register's 972 244 737.
+- Blanes (14242): council page https://www.blanes.cat/deixalleria, read 4 Dec (HTTP 200): «Telèfon 972338092 Adreça Carretera Malgrat, 14» → 972 338 092 replaces the register's 872 012 018 (NORA, the operator).
+- How: `phone`/`phoneQuote` in `council.ts` (override layer with URL, read day, reReadBy 18 Dec), merged by `withCouncil` (now also for centres without readable hours); the snapshot keeps the register's numbers, so the 16 Dec rebuild does not undo it. The register number is dropped (the page has no "other numbers" pattern). Printed as `tel:` links (contact list, facts box, "open today" table) and as `telephone` in the RecyclingCenter node. Method line names the two towns; the sources list labels the council link "phone and holiday hours" / "phone".
+- Not taken: Blanes's page also says «A partir del 15 d'abril fins al 15 d'octubre també dissabte de 16 a 19h», which the register lacks (summer only; re-read before April).
+- Baseline (GSC 7 Nov-4 Dec): /ca/deixalleries/blanes/ 0 clicks / 33 impr., pos. 3.5 ("deixalleria blanes" 31 impr.); /ca/deixalleries/girona/ 0 / ~15, pos. 5.5-8.
+
+### 2. ITV stations (group `itv-estacions`)
+Hub `/ca/itv/ /es/itv/ /en/itv-stations-catalonia/` and 31 station pages (`/ca/itv/<slug>/`, `/es/itv/<slug>/`, `/en/itv-stations-catalonia/<slug>/`).
+- Read 4 Dec 2026, every operator station page (curl, ≥1.5 s apart, robots.txt allows): Applus 26 (25 give a station number, «TELÈFON 93 383 57 11» on Badalona; B14 Diputació gives none, keeps 902 93 02 00); Itevelesa 3 («Tel. 938762555» Sant Fruitós, 973690356 Pont de Suert, 977184105 Bellvei, vs the register's central 977 07 90 20); TÜV Rheinland 10 (7 equal to the register; B16 Còrsega 93 457 66 61 and B22 Sant Cugat 93 675 69 01, none in the register; L04 Montferrer 973 35 16 54 vs register 937 351 654); Controlauto 8 (only the operator's contact lines and 972 49 29 12, the register's: kept); TÜV SÜD 3 (tuvsud.com 403: not read, kept).
+- How: `lib/programmatic/itv-stations/phones.ts` (station id → phone, URL, quote; PHONES_READ 4 Dec, PHONES_REREAD_BY 4 Mar 2027), applied in `data.ts` (`SNAPSHOT` = `REGISTER` with `withOperatorPhone`); the register file is untouched. Station page: phone `tel:` link (as before), a source line with the quote; hub table phone cells are now `tel:` links; `telephone` in the AutomotiveBusiness node follows. Method line updated in ca/es/en.
+- Baseline (GSC 7 Nov-4 Dec): ITV station family tiny (see the 43 entry above: ca 2 clicks / 27 impr., es 1 / 168).
+- Hypothesis: a local number instead of a paid 902 line raises `place_contact_click` (method phone) per session on Applus station pages.
+
+**Review 2026-12-18** (council re-read day): `place_contact_click` phone share on deixalleries and ITV pages vs 1-4 Dec.

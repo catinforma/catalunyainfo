@@ -250,7 +250,8 @@ test("markup: a Dataset by the Generalitat, a RecyclingCenter per readable centr
   assert.match(JSON.stringify(nodes[0]!.creator), /Generalitat de Catalunya/);
   const rc = nodes[1]!;
   assert.equal(rc["@type"], "RecyclingCenter");
-  assert.equal(rc.telephone, "+34 972244737");
+  // The council's number, not the register's 972 244 737 (council.ts, owner 4 Dec 2026).
+  assert.equal(rc.telephone, "+34 972244400");
   assert.equal((rc.openingHoursSpecification as unknown[]).length, 7);
   // Granollers (I) has an August week: no openingHoursSpecification.
   const gr = town("granollers");

@@ -324,7 +324,8 @@ test("links: the calculator lists the hub and the most searched stations; town h
 test("markup: AutomotiveBusiness with the upcoming special days; Dataset credits the Generalitat", () => {
   const node = stationSchema(st("badalona"), "es", "2026-12-02");
   assert.equal(node["@type"], "AutomotiveBusiness");
-  assert.equal(node.telephone, "+34 902930200");
+  // Applus's Badalona page number, not the register's 902 93 02 00 (phones.ts, owner 4 Dec 2026).
+  assert.equal(node.telephone, "+34 933835711");
   const special = node.specialOpeningHoursSpecification as { validFrom: string }[];
   // Closed days and the days the sources disagree on are left out.
   assert.deepEqual(special.map((x) => x.validFrom), ["2026-12-07", "2026-12-28", "2026-12-29", "2026-12-30"]);
@@ -341,4 +342,56 @@ test("analytics: the contact block's phone, map and booking links send place_con
   assert.deepEqual(click("https://www.openstreetmap.org/?mlat=41.4&mlon=2.1#map=17/41.4/2.1")?.params, { method: "map", locale: "ca" });
   assert.deepEqual(click(OPERATORS.applus.booking!)?.params, { method: "web", locale: "ca" });
   assert.match(read("src/components/programmatic/itv-stations/StationPage.tsx"), /data-ci-placement=\{PLACE_CONTACT_PLACEMENT\}/);
+});
+
+/* ---------------------------------------------------------------- phones */
+
+test(`date guard: the stations' own phones (phones.ts, read ${"2026-12-04"}) are re-read by their day`, async () => {
+  const { PHONES_REREAD_BY } = await import("../src/lib/programmatic/itv-stations/phones.ts");
+  assert.ok(
+    today() <= PHONES_REREAD_BY,
+    "Re-read each station page of phones.ts (curl + grep the quote, ≥1 s apart), try TÜV SÜD again, update phone/quote/PHONES_READ/PHONES_REREAD_BY, log it in docs/SEO_EXPERIMENTS.md and publish `itv-estacions`.",
+  );
+});
+
+test("phones (owner, 4 Dec 2026): each station's own number from its operator's page replaces the register's, on the page data and the AutomotiveBusiness node; the register is untouched", async () => {
+  const { OPERATOR_PHONES, PHONE_REGISTER_KEPT, PHONE_UNREAD, PHONES_READ } = await import("../src/lib/programmatic/itv-stations/phones.ts");
+  const { REGISTER } = await import("../src/lib/programmatic/itv-stations/data.ts");
+  const ids = Object.keys(OPERATOR_PHONES);
+  assert.equal(ids.length, 31);
+  // Every station is accounted for: taken, read and kept, or unread.
+  assert.deepEqual([...ids, ...PHONE_REGISTER_KEPT, ...PHONE_UNREAD].sort(), SNAPSHOT.stations.map((s) => s.id).sort());
+  for (const id of ids) {
+    const p = OPERATOR_PHONES[id]!;
+    const raw = REGISTER.stations.find((s) => s.id === id)!;
+    const s = SNAPSHOT.stations.find((x) => x.id === id)!;
+    assert.match(p.phone, /^[89]\d{8}$/, id);
+    assert.notEqual(p.phone, raw.phone, `${id}: an entry equal to the register's number is noise`);
+    // The quote carries the number as the page prints it.
+    assert.ok(p.quote.replace(/\D/g, "").endsWith(p.phone), `${id}: ${p.quote}`);
+    assert.ok(p.url.startsWith(OPERATORS[s.operator].home.replace(/\/(ca-es\/|ca|cat\/)?$/, "")), `${id}: the operator's own site`);
+    assert.equal(s.phone, p.phone, id);
+    assert.deepEqual(s.phoneFrom, { url: p.url, readOn: PHONES_READ, quote: p.quote }, id);
+    assert.equal(stationSchema(s, "ca", "2026-12-04").telephone, `+34 ${p.phone}`, id);
+  }
+  // No Applus station prints the paid 902 line except Diputació, whose page gives no station number.
+  const applus902 = SNAPSHOT.stations.filter((s) => s.phone === "902930200").map((s) => s.id);
+  assert.deepEqual(applus902, ["B14"]);
+  assert.equal(st("badalona").phone, "933835711");
+  assert.equal(REGISTER.stations.find((s) => s.id === "B02")!.phone, "902930200");
+  // Every station now has a phone (Còrsega and Sant Cugat had none in the register).
+  assert.equal(SNAPSHOT.stations.filter((s) => !s.phone).length, 0);
+  // Kept ones: no phoneFrom, the register's number.
+  for (const id of [...PHONE_REGISTER_KEPT, ...PHONE_UNREAD]) {
+    const s = SNAPSHOT.stations.find((x) => x.id === id)!;
+    assert.equal(s.phoneFrom, undefined, id);
+    assert.equal(s.phone, REGISTER.stations.find((x) => x.id === id)!.phone, id);
+  }
+});
+
+test("phones are tel: links on the station page and in the hub table, and the station page cites the operator page", () => {
+  const page = read("src/components/programmatic/itv-stations/StationPage.tsx");
+  assert.match(page, /href=\{`tel:\+34\$\{s\.phone\}`\}/);
+  assert.match(page, /phone=\{s\.phoneFrom \?\? null\}/);
+  assert.match(read("src/components/programmatic/itv-stations/ItvLive.tsx"), /href=\{`tel:\+34\$\{r\.tel\}`\}/);
 });

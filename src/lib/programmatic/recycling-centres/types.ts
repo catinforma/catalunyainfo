@@ -35,8 +35,11 @@ export interface Centre {
   hours: ParsedHours | null;
   /** Set when `hours` comes from `overrides.ts`: the reason, in English, for the code reader. */
   override?: string;
-  /** Set when the council's own page was read for this centre (`council.ts`): its holiday or dated hours are in `hours`. */
-  council?: { url: string; readOn: string };
+  /**
+   * Set when the council's own page was read for this centre (`council.ts`): its holiday or dated hours
+   * are in `hours` (`hours: true`), its phone in `phone` (`phone: true`; the register's is dropped).
+   */
+  council?: { url: string; readOn: string; hours: boolean; phone: boolean };
   /** The register's lists, as published ("Residus Especials admesos", "Residus no Especials i inerts admesos"). */
   special: string[];
   general: string[];

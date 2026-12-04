@@ -32,8 +32,10 @@ export interface Station {
   comarca: string | null;
   /** `serveis_territorials`: Barcelona, Girona, Lleida, Tarragona. */
   province: string;
-  /** `tel_atenc_public`, 9 digits, or null when the register gives none. */
+  /** `tel_atenc_public`, 9 digits, or null when the register gives none; replaced by the operator's station number (phones.ts) in `SNAPSHOT`. */
   phone: string | null;
+  /** Set when `phone` is the operator's station number (phones.ts): its page, read day and words. */
+  phoneFrom?: { url: string; readOn: string; quote: string };
   /** From `lat` / `long` (published without the decimal point), converted by the snapshot script. */
   lat: number;
   lon: number;

@@ -82,6 +82,7 @@ export function ItvHubPage({ locale, today, time }: { locale: ItvLocale; today: 
                         label: stationLabel(s, locale),
                         brand: operatorBrand(s),
                         phone: s.phone ? phoneText(s.phone) : "—",
+                        tel: s.phone,
                         today: cell(byId.get(s.id)!.today.answer, locale),
                         saturday: cell(byId.get(s.id)!.sat.answer, locale),
                       }))}
