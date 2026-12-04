@@ -18,11 +18,9 @@ import {
   dayCell,
   generalOnlyNote,
   kmText,
-  localUnknownNote,
   methodLines,
   monthsLabel,
-  nowNote,
-  nowText,
+  officialHoursLabel,
   onDay,
   operatorBrand,
   operatorSourceLine,
@@ -30,21 +28,21 @@ import {
   phoneText,
   rangeText,
   readOnLine,
-  saturdayLine,
   specialDayText,
   stationH1,
   stationLabel,
-  stationLead,
   weekdayNames,
   words,
   intervalsText,
 } from "@/lib/programmatic/itv-stations/copy";
-import { SNAPSHOT, mapUrl, nearest, nextSaturday, scheduleOf, stationOn } from "@/lib/programmatic/itv-stations/data";
+import { SNAPSHOT, itvLive, itvWindow, mapUrl, nearest, nextSaturday, scheduleOf, stationOn } from "@/lib/programmatic/itv-stations/data";
 import { OPERATOR_PAGE_UNREAD } from "@/lib/programmatic/itv-stations/operator-exceptions";
 import { GENCAT_ITV_PAGE, OPERATORS, OPERATORS_READ, bookingLabel } from "@/lib/programmatic/itv-stations/operators";
 import { itvHubPath, itvStationPath } from "@/lib/programmatic/itv-stations/paths";
 import { specialDaysFrom, specialRangesFrom, type OperatorExceptions } from "@/lib/programmatic/itv-stations/schedule";
 import type { ItvLocale, Station } from "@/lib/programmatic/itv-stations/types";
+
+import { ItvCell, ItvComing, ItvLead, ItvLocalNote, ItvNext, ItvNowNote, ItvSaturday, type ItvLiveData } from "./ItvLive";
 
 export const HUB_CRUMB: Record<ItvLocale, string> = { ca: "ITV de Catalunya", es: "ITV de Cataluña", en: "ITV stations in Catalonia" };
 
@@ -161,10 +159,9 @@ export function ItvStationPage({ station: s, locale, today, time }: { station: S
   const v = words(locale);
   const sc = scheduleOf(s);
   const op = OPERATORS[s.operator];
-  const now = stationOn(s, today, locale, time);
   const sat = stationOn(s, nextSaturday(today), locale);
-  const lead = stationLead(now, locale);
-  const localNote = localUnknownNote(now.day, today, locale);
+  // What the browser needs to redo "today" (ItvLive): the station, its schedule and its town's holidays.
+  const live: ItvLiveData = { locale, st: itvLive(s, locale), initial: { date: today, time } };
   const h1 = stationH1(s, locale);
   const path = itvStationPath(locale, s.slug);
   const map = mapUrl(s);
@@ -174,6 +171,12 @@ export function ItvStationPage({ station: s, locale, today, time }: { station: S
   const days = specialDaysFrom(sc, today);
   const ranges = specialRangesFrom(sc, today);
   const near = nearest(s);
+  const nearWindow = itvWindow(
+    near.map((x) => x.station),
+    today,
+    locale,
+    (sd) => cell(sd.answer, locale),
+  );
   const satDate = nextSaturday(today);
   const opensSaturday = sat.answer.kind === "hours" && sat.answer.intervals.length > 0;
   const weekSat = sc.weeks.find((w) => w.months === null)!.week[5]!;
@@ -186,11 +189,13 @@ export function ItvStationPage({ station: s, locale, today, time }: { station: S
           <Breadcrumbs items={stationCrumbs(s, locale)} locale={locale} />
           <h1 className="ci-measure">{h1}</h1>
           <p className="ci-measure ci-lead mt-3 text-lg">
-            <strong>{lead}</strong>
-            {now.now && now.now.state !== "closed-all-day" ? ` ${nowText(now.now, time, locale)}` : ""}
+            <ItvLead data={live} />
           </p>
-          <p className="ci-measure mt-2">{saturdayLine(sat, today, locale)}</p>
-          {localNote ? <p className="ci-measure mt-2 text-sm">{localNote}</p> : null}
+          <ItvNext data={live} className="ci-measure mt-2" />
+          <p className="ci-measure mt-2">
+            <ItvSaturday data={live} />
+          </p>
+          <ItvLocalNote data={live} className="ci-measure mt-2 text-sm" />
           {!sc.specialDaysListed && !sc.operator ? <p className="ci-measure mt-2 text-sm">{generalOnlyNote(s, locale)}</p> : null}
           {OPERATOR_PAGE_UNREAD.includes(s.id) ? <p className="ci-measure mt-2 text-sm">{confirmLine(s, locale)}</p> : null}
           <dl className="ci-facts ci-measure mt-5" data-ci-placement={PLACE_CONTACT_PLACEMENT}>
@@ -235,7 +240,8 @@ export function ItvStationPage({ station: s, locale, today, time }: { station: S
               </dd>
             </div>
           </dl>
-          <p className="ci-measure mt-3 text-xs text-[var(--color-muted)]">{nowNote(locale)}</p>
+          <ItvComing data={live} officialHref={sc.operator?.url ?? op.home} officialLabel={`${officialHoursLabel(s, locale)} →`} className="ci-measure mt-4" />
+          <ItvNowNote initial={live.initial} locale={locale} className="ci-measure mt-3 text-xs text-[var(--color-muted)]" />
           <ShareBar locale={locale} path={path} title={h1} contentType="itv_station" />
         </div>
       </header>
@@ -364,8 +370,12 @@ export function ItvStationPage({ station: s, locale, today, time }: { station: S
                     </th>
                     <td>{operatorBrand(o)}</td>
                     <td>{kmText(km, locale)}</td>
-                    <td>{cell(stationOn(o, today, locale).answer, locale)}</td>
-                    <td>{cell(stationOn(o, satDate, locale).answer, locale)}</td>
+                    <td>
+                      <ItvCell w={nearWindow} id={o.id} which="today" initial={live.initial} fallback={cell(stationOn(o, today, locale).answer, locale)} />
+                    </td>
+                    <td>
+                      <ItvCell w={nearWindow} id={o.id} which="saturday" initial={live.initial} fallback={cell(stationOn(o, satDate, locale).answer, locale)} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -392,7 +402,7 @@ export function ItvStationPage({ station: s, locale, today, time }: { station: S
                   es: "Según el horario publicado, los sábados no abre (salvo los días especiales de la lista de arriba).",
                   en: "According to the published hours, it does not open on Saturdays (except any special day listed above).",
                 })}{" "}
-            {saturdayLine(sat, today, locale)}
+            <ItvSaturday data={live} />
             {!opensSaturday && near.some(({ station: o }) => cell(stationOn(o, satDate, locale).answer, locale) !== dayCell([], locale))
               ? L(locale, { ca: " A la taula d'ITV properes hi ha les que obren.", es: " En la tabla de ITV cercanas están las que abren.", en: " The nearest-stations table shows which ones open." })
               : ""}

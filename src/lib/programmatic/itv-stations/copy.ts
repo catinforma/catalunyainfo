@@ -6,14 +6,15 @@
 
 import { caAl, caDel, dayMonth, weekdayDayMonth } from "@/lib/programmatic/holidays/format";
 import { caDe, caStart, esName } from "@/lib/programmatic/holidays/names";
-import { dayCell, intervalsText, nowText, onDay, phoneText, todayLabel, weekdayNames } from "@/lib/programmatic/recycling-centres/copy";
+import { atTime, dayCell, intervalsText, nowNoteLive, nowText, onDay, phoneText, todayLabel, weekdayNames } from "@/lib/programmatic/recycling-centres/copy";
 
 import type { Day, StationDay } from "./data";
+import type { NextOpening } from "./live";
 import { OPERATORS } from "./operators";
-import type { DayAnswer } from "./schedule";
+import { EVES, type DayAnswer } from "./schedule";
 import type { ItvLocale, Station } from "./types";
 
-export { dayCell, intervalsText, nowText, onDay, phoneText, todayLabel, weekdayNames };
+export { dayCell, intervalsText, nowNoteLive, nowText, onDay, phoneText, todayLabel, weekdayNames };
 
 export const TITLE_MAX = 60;
 
@@ -285,6 +286,97 @@ export function rangeText(from: string, to: string, locale: ItvLocale): string {
     es: `Del ${dayMonth(from, "es")} al ${dayMonth(to, "es")}, de lunes a viernes`,
     en: `${dayMonth(from, "en")} to ${dayMonth(to, "en")}, Monday to Friday`,
   });
+}
+
+/* ------------------------------------------------------- next opening */
+
+/** "el dimarts 8 de desembre (la Immaculada)" / "el martes 8 de diciembre (…)" / "on Tuesday 8 December (…)". */
+function onNamedDay(sd: StationDay, locale: ItvLocale): string {
+  const d = weekdayDayMonth(sd.date, locale);
+  const why = sd.answer.kind === "holiday-unknown" && sd.day.name ? sd.day.name : sd.answer.kind === "eve-unknown" ? eveName(sd.date, locale) : null;
+  const tail = why ? ` (${why})` : "";
+  return L(locale, { ca: `el ${d}${tail}`, es: `el ${d}${tail}`, en: `on ${d}${tail}` });
+}
+
+function list(items: string[], locale: ItvLocale): string {
+  return items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")}${and(locale)}${items[items.length - 1]}`;
+}
+
+/**
+ * Under the lead when the station is closed for the rest of today (or today has no firm answer): when it opens
+ * next. "Pròxima obertura: dilluns 7 de desembre, a les 7 h." Days in between with no answer are named, never
+ * skipped silently; a day of next year is said to be on this year's general hours.
+ */
+export function nextOpeningText(n: NextOpening | null, today: string, locale: ItvLocale): string {
+  if (!n)
+    return L(locale, {
+      ca: "Les dades publicades no diuen quan torna a obrir en els pròxims 14 dies: confirma-ho amb l'operador.",
+      es: "Los datos publicados no dicen cuándo vuelve a abrir en los próximos 14 días: confírmalo con el operador.",
+      en: "The published data do not say when it opens again in the next 14 days: check with the operator.",
+    });
+  const tomorrow = Date.parse(`${n.date}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`) === 86_400_000;
+  const day =
+    n.date === today
+      ? L(locale, { ca: "avui", es: "hoy", en: "today" })
+      : tomorrow
+        ? L(locale, { ca: `demà, ${weekdayDayMonth(n.date, "ca")},`, es: `mañana, ${weekdayDayMonth(n.date, "es")},`, en: `tomorrow, ${weekdayDayMonth(n.date, "en")},` })
+        : weekdayDayMonth(n.date, locale);
+  const head = n.doubtful.length && n.firm
+    ? L(locale, { ca: "Pròxima obertura segura", es: "Próxima apertura segura", en: "Next certain opening" })
+    : L(locale, { ca: "Pròxima obertura", es: "Próxima apertura", en: "Next opening" });
+  const when = `${head}: ${day} ${atTime(n.at, locale)}`;
+  const main = n.firm
+    ? `${when}.`
+    : L(locale, {
+        ca: `${when}, segons l'horari general del ${Number(n.date.slice(0, 4)) - 1} (el del ${n.date.slice(0, 4)} encara no és al registre de la Generalitat): confirma-ho amb l'operador.`,
+        es: `${when}, según el horario general de ${Number(n.date.slice(0, 4)) - 1} (el de ${n.date.slice(0, 4)} aún no está en el registro de la Generalitat): confírmalo con el operador.`,
+        en: `${when}, on the ${Number(n.date.slice(0, 4)) - 1} general hours (the ${n.date.slice(0, 4)} hours are not yet in the Generalitat's register): check with the operator.`,
+      });
+  if (!n.doubtful.length) return main;
+  const days = list(n.doubtful.map((d) => onNamedDay(d, locale)), locale);
+  return `${main} ${L(locale, {
+    ca: `Abans, no consta si obre ${days}: consulta l'horari oficial de l'operador.`,
+    es: `Antes, no consta si abre ${days}: consulta el horario oficial del operador.`,
+    en: `Before that, it is not stated whether it opens ${days}: check the operator's official hours.`,
+  })}`;
+}
+
+/* ------------------------------------------------------- coming days */
+
+export function comingTitle(locale: ItvLocale): string {
+  return L(locale, { ca: "Pròxims festius i dies especials", es: "Próximos festivos y días especiales", en: "Coming holidays and special days" });
+}
+
+/** "Dimarts 8 de desembre (la Immaculada)". */
+export function comingDayLabel(sd: StationDay, locale: ItvLocale): string {
+  const d = caStart(weekdayDayMonth(sd.date, locale));
+  const md = sd.date.slice(5);
+  const name = sd.day.name ?? ((EVES as readonly string[]).includes(md) ? eveName(sd.date, locale) : null);
+  return name ? `${d} (${name})` : d;
+}
+
+/** The station's answer on a coming day, short: "tancada (operador)", "oberta de 7 a 14 h", "no consta si obre: consulta l'horari oficial". */
+export function comingAnswer(sd: StationDay, locale: ItvLocale): string {
+  const a = sd.answer;
+  const op = L(locale, { ca: " (ho diu l'operador)", es: " (lo dice el operador)", en: " (per the operator)" });
+  switch (a.kind) {
+    case "hours":
+      return `${a.intervals.length ? L(locale, { ca: `oberta ${intervalsText(a.intervals, locale)}`, es: `abierta ${intervalsText(a.intervals, locale)}`, en: `open ${intervalsText(a.intervals, locale)}` }) : L(locale, { ca: "tancada", es: "cerrada", en: "closed" })}${a.byOperator ? op : ""}`;
+    case "other-year":
+      return L(locale, {
+        ca: `horari del ${sd.date.slice(0, 4)} encara no publicat: consulta l'horari oficial`,
+        es: `horario de ${sd.date.slice(0, 4)} aún no publicado: consulta el horario oficial`,
+        en: `${sd.date.slice(0, 4)} hours not yet published: check the official hours`,
+      });
+    default:
+      return L(locale, { ca: "no consta si obre: consulta l'horari oficial", es: "no consta si abre: consulta el horario oficial", en: "not stated: check the official hours" });
+  }
+}
+
+/** The link under the coming days when one has no answer. */
+export function officialHoursLabel(s: Station, locale: ItvLocale): string {
+  const op = operatorBrand(s);
+  return L(locale, { ca: `Horari oficial de festius a la web de ${op}`, es: `Horario oficial de festivos en la web de ${op}`, en: `Official holiday hours on the ${op} website` });
 }
 
 /* ------------------------------------------------------------ headings */

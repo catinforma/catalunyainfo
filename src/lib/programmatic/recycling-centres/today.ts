@@ -15,39 +15,15 @@ import {
   dayHours,
   nowState,
   type DayAnswer,
-  type DayKind,
+  type ParsedHours,
   type Hhmm,
   type NowState,
 } from "./hours";
 import type { Centre } from "./types";
+import { addDays, dayFrom, type Day, type TownDay } from "@/lib/live/town-day";
 
-/** One holiday of the town (this year and next): date, Catalonia-wide or local, name in the page's language. */
-export interface TownDay {
-  d: string;
-  k: "regional" | "local";
-  n: string;
-}
-
-export interface Day {
-  kind: DayKind;
-  /** The holiday's name (Catalan, Spanish or English label of the holiday data). */
-  name: string | null;
-  /** False when `iso` lies beyond the published local holidays: a local holiday cannot be ruled out. */
-  localKnown: boolean;
-}
-
-/** What `iso` is in the town, from its holiday list (`localThrough`: last day the DOGC local holidays cover). */
-export function dayFrom(
-  days: readonly TownDay[] | null,
-  iso: string,
-  localThrough: string,
-): Day {
-  const localKnown = iso <= localThrough;
-  if (!days) return { kind: "ordinary", name: null, localKnown: false };
-  const row = days.find((r) => r.d === iso);
-  if (!row) return { kind: "ordinary", name: null, localKnown };
-  return { kind: row.k, name: row.n, localKnown };
-}
+export type { Day, TownDay } from "@/lib/live/town-day";
+export { dayFrom, madridNow } from "@/lib/live/town-day";
 
 export interface CentreToday {
   centre: Centre;
@@ -78,32 +54,19 @@ export function centresOn(
     });
 }
 
-/** Madrid's date and time ("2026-12-01", "09:05") of a moment. */
-export function madridNow(now: Date = new Date()): {
-  date: string;
-  time: Hhmm;
-} {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Madrid",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(now);
-  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
-  const hour = get("hour") === "24" ? "00" : get("hour");
-  return {
-    date: `${get("year")}-${get("month")}-${get("day")}`,
-    time: `${hour}:${get("minute")}`,
-  };
-}
-
-function addDays(iso: string, n: number): string {
-  const d = new Date(`${iso}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
+/**
+ * The hub's "today" answer for a town: its first readable centre's hours on `iso` (null: no centre with
+ * readable hours). The hub (`HubPage.tsx`, `RcHubLive.tsx`) runs it on the server for the first HTML and in
+ * the browser with Catalonia's clock; a test holds it equal to `townToday(…)[0]` for every pilot town.
+ */
+export function firstCentreOn(
+  hours: ParsedHours | null,
+  days: readonly TownDay[] | null,
+  iso: string,
+  localThrough: string,
+): DayAnswer | null {
+  if (!hours) return null;
+  return dayHours(hours, iso, dayFrom(days, iso, localThrough).kind);
 }
 
 /** A coming day worth naming: a holiday, or a date the council gives its own hours for. */

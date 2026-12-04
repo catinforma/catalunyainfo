@@ -1,7 +1,9 @@
-import { localThrough, municipalityBySlug, regionalDays, yearRows } from "@/lib/programmatic/holidays/data";
+import { buildWindow, type DayWindow, type TownDay } from "@/lib/live/town-day";
+import { NEXT, YEAR, localThrough, municipalityBySlug, regionalDays, yearRows } from "@/lib/programmatic/holidays/data";
 import { madridNow } from "@/lib/programmatic/recycling-centres/data";
 
-import { dayAnswer, stationNow, weekdayIndex, type DayAnswer, type DayKind, type Hhmm, type NowState, type Schedule } from "./schedule";
+import { liveOn, nextSaturday, opensOn, type Day, type ItvLiveStation, type StationDay } from "./live";
+import type { Hhmm, Schedule } from "./schedule";
 import { OPERATOR_EXCEPTIONS } from "./operator-exceptions";
 import { SCHEDULES } from "./schedules";
 import snapshotJson from "./snapshot.json" with { type: "json" };
@@ -77,19 +79,48 @@ export { madridNow };
 /* Today                                                                      */
 /* -------------------------------------------------------------------------- */
 
-export interface Day {
-  kind: DayKind;
-  /** The holiday's name in the reader's language, or null. */
-  name: string | null;
-  /** False when the date lies beyond the published local holidays (or the town has none published): a local holiday cannot be ruled out. */
-  localKnown: boolean;
+export type { Day, StationDay };
+export { nextSaturday };
+
+/**
+ * The station town's holidays of the holiday data's year and the next, as the page embeds them: the
+ * municipality's rows (DOGC; nucleus-only days left out) or, for a town with no holiday page, Catalonia's
+ * days (also those the order leaves out: Argentona in 2026) with no local day known.
+ */
+export function stationDays(s: Pick<Station, "townSlug" | "comarca">, lang: ItvLocale): { days: TownDay[]; localThrough: string } {
+  const m = municipalityBySlug(s.townSlug);
+  if (m)
+    return {
+      days: [YEAR, NEXT].flatMap((y) => yearRows(m, y, lang).filter((r) => !r.where).map((r) => ({ d: r.date, k: r.kind === "local" ? ("local" as const) : ("regional" as const), n: r.name }))),
+      localThrough: localThrough(),
+    };
+  return {
+    days: [YEAR, NEXT].flatMap((y) => regionalDays(y, s.comarca === "Aran").map((d) => ({ d: d.date, k: "regional" as const, n: d.name[lang] }))),
+    localThrough: "",
+  };
+}
+
+/** What the station page's browser needs to redo "today": the station, its schedule (texts left out) and its town's holidays. */
+export function itvLive(s: Station, lang: ItvLocale): ItvLiveStation {
+  const sc = scheduleOf(s);
+  const schedule: Schedule = { ...sc, quote: "", ...(sc.operator ? { operator: { ...sc.operator, quote: "" } } : {}) };
+  delete (schedule as { note?: string }).note;
+  return { station: s, schedule, ...stationDays(s, lang) };
+}
+
+const LIVE = new Map<string, ItvLiveStation>();
+function liveOf(s: Station, lang: ItvLocale): ItvLiveStation {
+  const k = `${s.id}|${lang}`;
+  let v = LIVE.get(k);
+  if (!v) LIVE.set(k, (v = itvLive(s, lang)));
+  return v;
 }
 
 /**
- * Is `iso` a Catalonia-wide or local holiday in the station's town? Local days
- * from the holiday family's DOGC data (nucleus-only days do not count);
- * Catalonia-wide days for every town, also those the order leaves out
- * (Argentona in 2026).
+ * Is `iso` a Catalonia-wide or local holiday in the station's town, read straight from the holiday family's
+ * DOGC data (nucleus-only days do not count; Catalonia-wide days for every town, also those the order
+ * leaves out: Argentona in 2026). The pages answer with `stationOn` (the browser's code over the embedded
+ * list); a test holds the two equal for every station.
  */
 export function dayIn(s: Pick<Station, "townSlug" | "comarca">, iso: string, lang: ItvLocale): Day {
   const year = Number(iso.slice(0, 4));
@@ -104,31 +135,23 @@ export function dayIn(s: Pick<Station, "townSlug" | "comarca">, iso: string, lan
   return regional ? { kind: "regional", name: regional.name[lang], localKnown: false } : { kind: "ordinary", name: null, localKnown: false };
 }
 
-export interface StationDay {
-  station: Station;
-  date: string;
-  day: Day;
-  answer: DayAnswer;
-  /** Only for an answer with hours, at the page's time on its own date. */
-  now: NowState | null;
-}
-
 export function stationOn(s: Station, iso: string, lang: ItvLocale, time: Hhmm | null = null): StationDay {
-  const day = dayIn(s, iso, lang);
-  const answer = dayAnswer(scheduleOf(s), iso, day.kind);
-  return { station: s, date: iso, day, answer, now: time ? stationNow(answer, time) : null };
+  return liveOn(liveOf(s, lang), iso, time);
 }
 
 /** The ISO date `n` days after `iso`. */
-export function addDays(iso: string, n: number): string {
-  const d = new Date(`${iso}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
-}
+export { addDays } from "@/lib/live/town-day";
 
-/** The next Saturday on or after `iso` (today when it is one). */
-export function nextSaturday(iso: string): string {
-  return addDays(iso, (5 - weekdayIndex(iso) + 7) % 7);
+/** Days of "today" and "Saturday" answers the hub and the nearest-stations table carry for the browser. */
+export const ITV_WINDOW_DAYS = 35;
+
+/** Each station's short cell (`cell`) and "opens" flag for `ITV_WINDOW_DAYS` days from `from`, keyed by station code. */
+export function itvWindow(stations: readonly Station[], from: string, lang: ItvLocale, cell: (sd: StationDay) => string): DayWindow {
+  const byId = new Map(stations.map((s) => [s.id, s]));
+  return buildWindow(from, ITV_WINDOW_DAYS, [...byId.keys()], (id, iso) => {
+    const sd = stationOn(byId.get(id)!, iso, lang);
+    return { text: cell(sd), opens: opensOn(sd.answer) };
+  });
 }
 
 /* -------------------------------------------------------------------------- */

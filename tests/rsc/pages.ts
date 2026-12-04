@@ -2,8 +2,10 @@ import { createElement } from "react";
 
 import { BlockRenderer } from "@/components/blocks/BlockRenderer";
 import { ElectionResultsPage } from "@/components/programmatic/ElectionResultsPage";
+import { ItvStationPage } from "@/components/programmatic/itv-stations/StationPage";
 import type { Locale } from "@/lib/i18n/config";
 import { resolveElectionPage } from "@/lib/programmatic/elections/pages";
+import { stationBySlug } from "@/lib/programmatic/itv-stations/data";
 
 /**
  * Pages whose route resolves a record before rendering: the payload test
@@ -21,4 +23,11 @@ export function BodyBlocks({ locale, body }: { locale: Locale; body: unknown[] }
     body: body as never,
     context: { locale, media: new Map(), related: new Map(), sources: new Map() },
   });
+}
+
+/** One ITV station page at a fixed day and time (the route reads the clock; the page takes them as props). */
+export function ItvStation({ locale, slug, today, time }: { locale: "ca" | "es" | "en"; slug: string; today: string; time: string }) {
+  const station = stationBySlug(slug);
+  if (!station) throw new Error(`no ITV station ${slug}`);
+  return createElement(ItvStationPage, { locale, station, today, time });
 }

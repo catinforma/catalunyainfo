@@ -650,8 +650,12 @@ export const hubCols = (locale: RcLocale) =>
 
 /** The hub's "today" cell for a town's first readable centre. */
 export function hubTodayCell(ct: CentreToday | undefined, locale: RcLocale): string {
-  if (!ct) return "—";
-  const a = ct.answer;
+  return hubAnswerCell(ct?.answer ?? null, locale);
+}
+
+/** The same cell from the day's answer alone (what the hub's browser island has: `firstCentreOn`). */
+export function hubAnswerCell(a: CentreToday["answer"] | null, locale: RcLocale): string {
+  if (!a) return "—";
   if (a.kind === "holiday-unknown") return L(locale, { ca: "Festiu: truca-hi", es: "Festivo: llama", en: "Holiday: call first" });
   return dayCell(a.intervals, locale);
 }

@@ -1,13 +1,13 @@
-import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SourcesPolicyLink } from "@/components/SourcesPolicyLink";
 import { ShareBar } from "@/components/share/ShareBar";
-import { displayTown, hubCols, hubH1, hubLead, hubTodayCell, methodLines, nowNote, readOnLine, words } from "@/lib/programmatic/recycling-centres/copy";
-import { SNAPSHOT, dayIn, townToday } from "@/lib/programmatic/recycling-centres/data";
+import { displayTown, hubCols, hubH1, methodLines, readOnLine, words } from "@/lib/programmatic/recycling-centres/copy";
+import { SNAPSHOT, hubLive } from "@/lib/programmatic/recycling-centres/data";
 import { rcHubPath, rcTownPath } from "@/lib/programmatic/recycling-centres/paths";
 import type { RcLocale } from "@/lib/programmatic/recycling-centres/types";
 
+import { RcHubLead, RcHubNowNote, RcHubRows, type RcHubLiveData } from "./RcHubLive";
 import { RcSources, hubCrumbs } from "./TownPage";
 
 /** The hub: today's state of each pilot town's first readable centre, the 50 towns, method and sources. */
@@ -15,14 +15,25 @@ export function RcHubPage({ locale, today, time }: { locale: RcLocale; today: st
   const cols = hubCols(locale);
   const v = words(SNAPSHOT.pilot[0]!, locale);
   const h1 = hubH1(locale);
+  // What the browser needs to redo the "today" column (RcHubLive): each town's first readable centre's hours and the holidays.
+  const hub = hubLive(locale);
+  const live: RcHubLiveData = {
+    locale,
+    rows: SNAPSHOT.pilot.map((t, i) => ({ slug: t.slug, href: rcTownPath(locale, t.slug), name: displayTown(t, locale), comarca: t.comarca, count: t.centres.length, hours: hub.towns[i]!.hours })),
+    days: hub.days,
+    localThrough: hub.localThrough,
+    initial: { date: today, time },
+  };
   return (
     <article>
       <header className="border-b border-[var(--color-rule)] bg-[var(--color-surface)]">
         <div className="ci-shell py-5 md:py-8 lg:py-12">
           <Breadcrumbs items={hubCrumbs(locale)} locale={locale} />
           <h1 className="ci-measure">{h1}</h1>
-          <p className="ci-measure ci-lead mt-3 text-lg">{hubLead(locale, today)}</p>
-          <p className="ci-measure mt-3 text-xs text-[var(--color-muted)]">{nowNote(locale)}</p>
+          <p className="ci-measure ci-lead mt-3 text-lg">
+            <RcHubLead data={live} />
+          </p>
+          <RcHubNowNote data={live} className="ci-measure mt-3 text-xs text-[var(--color-muted)]" />
           <ShareBar locale={locale} path={rcHubPath(locale)} title={h1} contentType="recycling_centres_hub" />
         </div>
       </header>
@@ -39,19 +50,7 @@ export function RcHubPage({ locale, today, time }: { locale: RcLocale; today: st
                 </tr>
               </thead>
               <tbody>
-                {SNAPSHOT.pilot.map((t) => {
-                  const first = townToday(t, today, time, dayIn(t.slug, today, locale))[0];
-                  return (
-                    <tr key={t.slug}>
-                      <th scope="row">
-                        <Link href={rcTownPath(locale, t.slug)}>{displayTown(t, locale)}</Link>
-                      </th>
-                      <td>{t.comarca}</td>
-                      <td>{t.centres.length}</td>
-                      <td>{hubTodayCell(first, locale)}</td>
-                    </tr>
-                  );
-                })}
+                <RcHubRows data={live} />
               </tbody>
             </table>
           </div>

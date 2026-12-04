@@ -1,3 +1,4 @@
+import { packDays, type PackedDays } from "@/lib/live/town-day";
 import { NEXT, YEAR, localThrough, municipalityBySlug, yearRows } from "@/lib/programmatic/holidays/data";
 
 import { councilCheck } from "./council";
@@ -109,6 +110,21 @@ export function dayIn(slug: string, iso: string, lang: "ca" | "es" | "en"): Day 
 /** Each readable centre's hours on `iso` and where `time` falls in them. */
 export function townToday(t: PilotTown, iso: string, time: Hhmm, day: Day): CentreToday[] {
   return centresOn(readable(t), iso, time, day);
+}
+
+/** What the hub's browser island needs per town, in the pilot's order: the first readable centre's hours. */
+export interface RcHubTown {
+  slug: string;
+  hours: NonNullable<Centre["hours"]> | null;
+}
+
+/** The hub's "today" data: each pilot town's first readable centre's hours and the towns' holidays, packed (names left out: the hub shows none). */
+export function hubLive(lang: "ca" | "es" | "en"): { towns: RcHubTown[]; days: PackedDays; localThrough: string } {
+  return {
+    towns: SNAPSHOT.pilot.map((t) => ({ slug: t.slug, hours: readable(t)[0]?.hours ?? null })),
+    days: packDays(SNAPSHOT.pilot.map((t) => townDays(t.slug, lang)?.map((r) => ({ ...r, n: "" })) ?? null)),
+    localThrough: localThrough(),
+  };
 }
 
 /* -------------------------------------------------------------------------- */
