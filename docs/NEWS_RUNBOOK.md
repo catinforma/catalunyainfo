@@ -40,8 +40,11 @@ Code: `src/lib/news/` (draft format, validator, engine, ledger), endpoint
    Cloudflare and sends the piece URLs to IndexNow. Running it twice is
    harmless (same entry, same publication time).
 6. **Live check**: open the printed URLs; date and time under the title,
-   byline, photograph, sources box; `curl -s https://www.catalunyainfo.com/news-sitemap.xml | grep <slug>`;
-   the hub shows "Notícies recents: …" under its byline.
+   byline, "Guia completa: …" line, photograph, sources box;
+   `curl -s https://www.catalunyainfo.com/news-sitemap.xml | grep <slug>`;
+   the hub shows "Notícies recents: …" under its byline. A hub whose
+   template has no byline (a code-built family seen for the first time) may
+   not print the line: tell the head (the fairs hub lacked it until lot 46C).
 7. Log one line per piece in `docs/SEO_EXPERIMENTS.md` (date, URLs, query,
    top 3) and in ESTAT.md's diary.
 
@@ -72,10 +75,16 @@ Code: `src/lib/news/` (draft format, validator, engine, ledger), endpoint
 - `body`: paragraphs, `## ` / `### ` headings, `- ` or `1. ` lists, `**bold**`,
   `_italic_`, `[label](url)` (only `/<same-language>/…` pages or official
   sources). No HTML, no images, no tables.
-- Optional: `imageAlt`, `hubLabel` (per language), `category` (default
-  `public-services`), `corrections` (below).
+- `hubLabel` (per language): the hub's own name (its H1 or title). Expected
+  on every piece (the check warns without it): it is the anchor text of the
+  hub link under the byline and at the end.
+- `imageAlt` (per language): what the photograph shows, literally. The
+  summary prints it next to the file so the owner sees what readers will see.
+- Optional: `category` (default `public-services`), `corrections` (below).
 - The page is built as: corrections (if any), lead, body, the first official
-  source's quote, "Més informació: <hub>".
+  source's quote, "Més informació: <hub>". Under the byline the template also
+  prints "Guia completa: <hubLabel>" (read back from that last line, lot 46C),
+  so the hub is linked on the first screen.
 
 ## Rules
 
@@ -93,6 +102,62 @@ Code: `src/lib/news/` (draft format, validator, engine, ledger), endpoint
   moves, corrections included.
 - One URL per piece; the hub keeps the evergreen information. A week after the
   event, the piece stays (it is dated news) but leaves the hub line on its own.
+
+## Photograph (Discover; lot 46C, 4 Dec 2026)
+
+Discover picks the card image from the page (og:image and the NewsArticle
+`image`: our 16:9, 4:3 and 1:1 crops of the same photograph, 1,920 px wide,
+`max-image-preview:large` on). Google asks for a large, high-quality image
+that is relevant to the piece, not a logo or a generic one. So:
+
+1. **It shows the subject** of the piece: the place, the service or the event
+   the headline names (the Boqueria for "what opens in Barcelona on the 8th",
+   a Rodalies train for a Rodalies cut). A photo of something else that
+   "feels" close is not enough: Christmas lights for the Marató, a ZBE street
+   for the motorway exodus, Barcelona for a piece about other regions.
+2. **One photograph, one piece, per week.** `news:check` warns when another
+   piece of the last 7 days (or a pending draft) uses the same file: two
+   cards with the same photo side by side read as the same story. Pick
+   another or tell the owner.
+3. **Licensed, no text on it, no logo**: only manifest photographs
+   (`src/lib/content/images.ts`) with an open licence; the check refuses the
+   rest. Never a screenshot, a poster, a chart or a text card.
+4. **When nothing fits**: say so to the owner with the draft. Options: an own
+   photograph (owner's, with the right to publish it), or a new Commons
+   photograph imported with `npm run images:import` (needs a deploy, so ask a
+   day ahead). Not a mismatched photo.
+
+Approved photographs by topic (16:9 crop ≥1,200 px; keys of `/img/16x9/<key>.jpg`):
+
+| Topic | Keys |
+|---|---|
+| Metro, TMB | `horaris-metro-catalunya-l1`, `b2-transport-metro-barcelona` |
+| Night bus | `horaris-nitbus-n5` |
+| Tram | `b2-transport-tram-barcelona` |
+| Rodalies, trains | `trains-hero` |
+| Ring roads, traffic in Barcelona, ZBE | `b2-zbe-ronda-de-dalt`, `b2-zbe-gran-via-barcelona` |
+| Parking | `b2-parking-carrer-barcelona`, `b2-parking-diagonal-barcelona` |
+| Shops, Christmas shopping | `botigues-carrer-llums-nadal`, `botigues-llums-nadal-barcelona` |
+| Markets | `mercats-boqueria-rotol`, `mercats-santa-caterina-coberta` |
+| Christmas fairs | `mercats-nadal-santa-llucia-figures`, `mercats-nadal-santa-llucia-nit`, `fira-avet-espinelves-avets` |
+| Snow, ski | `esqui-la-molina-pista`, `esqui-baqueira-beret-mar-de-nuvols`, `b2-neu-la-molina`, `b2-neu-vall-de-nuria`, `b2-setcases-vallter` |
+| Weather | `clima-pluja-barcelona`, `clima-rambla-sol-hivern` |
+| Reservoirs, drought | `embassaments-presa-sau-tavertet`, `embassaments-sau-cingles-tavertet` |
+| Holidays, local festivals | `festius-locals-gegants-festa-major`, `calendari-laboral-catalunya-diada`, `calendari-laboral-catalunya-sant-joan` |
+| School calendar | `calendari-escolar-escola-vic-pati`, `calendari-escolar-grup-ramon-llull`, `calendario-escolar-espana-ceip-ayora` |
+| Strikes (Spain) | `huelga-general-madrid-14n-emt` |
+| Elections | `eleccions-urnes-congres-senat`, `mesa-electoral-begur-urna`, `nit-electoral-recompte-2021` |
+| Parliament, Congress | `parlament-sala-de-plens`, `parlament-palau-ciutadella`, `congres-hemicicle-sostre` |
+| Taxes, Hisenda | `irpf-agencia-tributaria-aduana-barcelona` |
+| Unemployment, SEPE | `pagos-oficina-sepe-malaga` |
+| Clock change | `canvi-hora-rellotge-hora-oficial`, `canvi-hora-torre-rellotge-gracia` |
+| Airport | `aeroport-aerobus-placa-catalunya`, `aeroport-metro-l9-aeroport-t1` |
+| Cruise ships, port | `creuers-moll-port-barcelona` |
+| A town | its `municipi-<town>-…` photograph |
+
+Not covered yet (ask the owner before drafting): La Marató / TV3, motorways
+and the AP-7 or C-32 exodus, Spain outside Catalonia (regional holidays),
+hospitals and health, lottery.
 
 ## Corrections
 

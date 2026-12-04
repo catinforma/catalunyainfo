@@ -1,5 +1,7 @@
 import { listRecentlyModified } from "@/lib/content/repository";
 import { NEWS_WINDOW_MS, buildNewsSitemap } from "@/lib/seo/feeds";
+import { isNoindexPath } from "@/lib/seo/low-demand";
+import { inNewsSitemap } from "@/lib/seo/news-cycle";
 import { SITE, absoluteUrl, indexingAllowed } from "@/lib/site";
 
 /**
@@ -13,6 +15,10 @@ import { SITE, absoluteUrl, indexingAllowed } from "@/lib/site";
  * Revalidated every 15 minutes, so an item leaves the file soon after its two
  * days are up, and at once by every publish (FEED_PATHS). Nothing is listed on
  * a deployment that may not be indexed, as with the main sitemap.
+ *
+ * Only NewsArticle pages (the `news` pieces and the dated-event guides of
+ * news-cycle.ts) and only indexable ones: an evergreen guide published in the
+ * last two days is in the main sitemap, not here (lot 46C, 4 Dec 2026).
  */
 export const revalidate = 900;
 
@@ -26,7 +32,7 @@ export async function GET() {
 
   const xml = buildNewsSitemap(
     SITE.name,
-    rows.map((row) => ({
+    rows.filter((row) => inNewsSitemap(row, (path) => isNoindexPath(path))).map((row) => ({
       url: absoluteUrl(`/${row.locale}/${row.path}/`),
       locale: row.locale,
       title: row.title,

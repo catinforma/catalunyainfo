@@ -1,3 +1,5 @@
+import type { Block } from "@/lib/content/blocks";
+import { tokenize } from "@/lib/content/inline-text";
 import type { Locale } from "@/lib/i18n/config";
 
 import type { HubNewsLink } from "./ledger";
@@ -24,4 +26,54 @@ export function newsLinkMarkdown(locale: Locale, title: string, href: string, la
 export function recentNewsLine(locale: Locale, links: readonly HubNewsLink[]): string | null {
   if (links.length === 0) return null;
   return `**${RECENT_NEWS_LABEL[locale]}:** ${links.map((link) => `[${link.title.replace(/[[\]]/g, "")}](${link.href})`).join(" · ")}`;
+}
+
+/** "Més informació:", the intro of the line that closes every piece (lib/news/article.ts hubLine). */
+export const HUB_INTRO: Record<Locale, string> = {
+  ca: "Més informació",
+  es: "Más información",
+  en: "More information",
+};
+
+/** The hub link's text when the draft gives no `hubLabel`. */
+export const HUB_LABEL: Record<Locale, string> = {
+  ca: "la guia completa, actualitzada",
+  es: "la guía completa, actualizada",
+  en: "the full guide, kept up to date",
+};
+
+/** The label of the hub link under a piece's byline (NewsHubLine). */
+export const HUB_TOP_LABEL: Record<Locale, string> = {
+  ca: "Guia completa",
+  es: "Guía completa",
+  en: "Full guide",
+};
+
+/**
+ * The hub a published piece links at its end ("**Més informació:** [label](/ca/…/)."),
+ * read back from the piece's stored body, so the line under the byline works
+ * for every piece already live without a re-publish (which would move its
+ * dateModified). Null when the body has no such line.
+ */
+export function newsHubLink(body: readonly Block[], locale: Locale): { label: string; href: string } | null {
+  const intro = `**${HUB_INTRO[locale]}:**`;
+  for (let i = body.length - 1; i >= 0; i -= 1) {
+    const block = body[i] as { type?: string; text?: unknown };
+    if (block?.type !== "paragraph" || typeof block.text !== "string" || !block.text.startsWith(intro)) continue;
+    const link = tokenize(block.text).find((token) => token.kind === "link");
+    if (link && link.kind === "link" && link.href.startsWith(`/${locale}/`)) return { label: link.label, href: link.href };
+  }
+  return null;
+}
+
+/**
+ * The hub line under a piece's byline (4 Dec 2026, lot 46C): the reader who
+ * wants the evergreen guide (every town, every date) finds it on the first
+ * screen, not only after the sources. "**Guia completa:** [label](href)", or
+ * the bare generic label when the draft named none.
+ */
+export function newsHubTopLine(locale: Locale, link: { label: string; href: string }): string {
+  const label = link.label.replace(/[[\]]/g, "");
+  if (label === HUB_LABEL[locale]) return `[${label.charAt(0).toUpperCase()}${label.slice(1)}](${link.href})`;
+  return `**${HUB_TOP_LABEL[locale]}:** [${label}](${link.href})`;
 }

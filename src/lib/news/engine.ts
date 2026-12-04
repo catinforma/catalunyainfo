@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { SECTION_SEGMENTS } from "@/lib/i18n/routes";
 
 import { draftFingerprint, draftToArticle, newsHref, type StampedCorrection } from "./article";
-import { NEWS_ID_PATTERN, draftEdition, draftLocales, newsEntryKey, normalisePath } from "./draft";
+import { NEWS_ID_PATTERN, draftEdition, draftImageKey, draftLocales, newsEntryKey, normalisePath } from "./draft";
 import { hubsToRefresh, ledgerItem, withItem, type Ledger, type LedgerItem } from "./ledger";
 import type { CheckResult, PublishKind } from "./validate";
 
@@ -121,6 +121,7 @@ export async function publishNews(id: string, deps: EngineDeps): Promise<EngineO
     hrefs,
     titles,
     hubs,
+    ...(draftImageKey(draft.image) ? { image: draftImageKey(draft.image) ?? undefined } : {}),
     corrections,
   };
   const next = withItem(ledger, item);

@@ -51,7 +51,7 @@ try {
   if ((error as NodeJS.ErrnoException)?.code !== "ENOENT") console.error(`warning: ${LEDGER_FILE} unreadable (${(error as Error).message}); checked as if nothing were published`);
 }
 
-const otherDrafts: { id: string; hrefs: Partial<Record<"ca" | "es" | "en", string>> }[] = [];
+const otherDrafts: { id: string; hrefs: Partial<Record<"ca" | "es" | "en", string>>; image?: string | null }[] = [];
 for (const name of await readdir(dir).catch(() => [] as string[])) {
   if (!name.endsWith(".json") || name.startsWith("_") || name.startsWith(".") || join(dir, name) === join(dir, basename(file))) continue;
   try {
@@ -62,7 +62,7 @@ for (const name of await readdir(dir).catch(() => [] as string[])) {
       const edition = draftEdition(other.data, locale);
       if (edition) hrefs[locale] = newsHref(locale, edition.slug);
     }
-    otherDrafts.push({ id: other.data.id, hrefs });
+    otherDrafts.push({ id: other.data.id, hrefs, image: other.data.image });
   } catch {
     // Not a draft: skipped.
   }

@@ -40,3 +40,18 @@ export const NEWS_CYCLE_ENTRY_KEYS: ReadonlySet<string> = new Set([
 export function isNewsArticle(entry: Pick<EntryDetail, "type" | "key">): boolean {
   return entry.type === "news" || Boolean(entry.key && NEWS_CYCLE_ENTRY_KEYS.has(entry.key));
 }
+
+/**
+ * Whether a recently published page may stand in the Google News sitemap
+ * (app/news-sitemap.xml): only the pages marked up as NewsArticle, never an
+ * evergreen guide that happened to be published in the last 48 hours (4 Dec
+ * 2026, lot 46C: "Què canvia l'1 de gener" was listed next to the news), and
+ * never a page kept out of the index (lib/seo/low-demand.ts, passed in so this
+ * module stays small).
+ */
+export function inNewsSitemap(
+  row: Pick<EntryDetail, "type" | "key" | "locale" | "path">,
+  isNoindex: (path: string) => boolean,
+): boolean {
+  return isNewsArticle(row) && !isNoindex(`/${row.locale}/${row.path}/`);
+}

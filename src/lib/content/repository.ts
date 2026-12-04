@@ -1081,6 +1081,9 @@ export interface RecentEntryRow {
   title: string;
   publishedAt: Date;
   updatedAt: Date;
+  /** The entry's type and key: the news sitemap lists only NewsArticle pages (lib/seo/news-cycle.ts). */
+  type: EntryType;
+  key: string | null;
 }
 
 /**
@@ -1105,6 +1108,8 @@ export async function listRecentlyModified(
         title: entryTranslations.title,
         publishedAt: entryTranslations.publishedAt,
         updatedAt: entryTranslations.updatedAt,
+        type: entries.type,
+        key: entries.key,
       })
       .from(entryTranslations)
       .innerJoin(entries, eq(entries.id, entryTranslations.entryId))

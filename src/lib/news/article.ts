@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { SECTION_SEGMENTS } from "@/lib/i18n/routes";
 import { madridDay, stableJson } from "@/lib/seo/article-dates";
 
+import { HUB_INTRO, HUB_LABEL } from "./hub-line";
 import { draftEdition, draftImageKey, draftLocales, newsEntryKey, normalisePath, type NewsDraft } from "./draft";
 import { isOfficialSourceUrl } from "./official-hosts";
 
@@ -104,18 +105,6 @@ export function allowedBodyLink(href: string, locale: Locale): boolean {
 /* -------------------------------------------------------------------------- */
 /* Fixed copy                                                                  */
 /* -------------------------------------------------------------------------- */
-
-const HUB_INTRO: Record<Locale, string> = {
-  ca: "Més informació",
-  es: "Más información",
-  en: "More information",
-};
-
-const HUB_LABEL: Record<Locale, string> = {
-  ca: "la guia completa, actualitzada",
-  es: "la guía completa, actualizada",
-  en: "the full guide, kept up to date",
-};
 
 const CORRECTION_TITLE: Record<Locale, string> = {
   ca: "Correcció",

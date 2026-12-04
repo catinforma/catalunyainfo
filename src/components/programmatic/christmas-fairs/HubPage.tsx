@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { NextStep } from "@/components/NextStep";
 import { PlacePhoto } from "@/components/PlacePhoto";
+import { RecentNews } from "@/components/RecentNews";
 import { ShareBar, crumbPath } from "@/components/share/ShareBar";
 import { LinkList } from "@/components/programmatic/weekend/parts";
 import { B2_TITLES, b2href } from "@/lib/content/batch02/shared";
@@ -64,6 +65,9 @@ export function HubPage({ locale }: { locale: FairsLocale }) {
           <Breadcrumbs items={hubCrumbs(locale)} locale={locale} />
           <h1 className="ci-measure">{meta.h1}</h1>
           <p className="ci-measure mt-3 text-lg text-[var(--color-ink-soft)]">{hubLead(locale, counts, checked)}</p>
+          {/* The service-news pieces of the last 7 days whose hub is this page (lot 38A). This hub has no
+              PageByline, so the line was missing here (4 Dec 2026, lot 46C: the fairs piece was not linked). */}
+          <RecentNews locale={locale} path={fairsHubPath(locale)} className="ci-measure mt-3" />
           <ShareBar locale={locale} path={crumbPath(hubCrumbs(locale))} title={meta.h1} contentType="christmas_fairs_hub" />
         </div>
       </header>

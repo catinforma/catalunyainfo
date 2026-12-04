@@ -53,6 +53,8 @@ export interface LedgerItem {
   titles: Partial<Record<Locale, string>>;
   /** The hub of each language, normalised ("/ca/guies/vagues-catalunya"). */
   hubs: Partial<Record<Locale, string>>;
+  /** The photograph's key (lib/content/images.ts), for the reuse check (validate.ts); absent before 4 Dec 2026, lot 46C. */
+  image?: string;
   corrections: LedgerCorrection[];
   withdrawnAt?: string;
   withdrawnNote?: string;

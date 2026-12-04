@@ -295,7 +295,9 @@ export function buildMetadata(input: PageMetadataInput): Metadata {
       type,
       siteName: SITE.name,
       locale: OG_LOCALE[locale],
-      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      // Only the languages the page exists in (4 Dec 2026, lot 46C): every news piece, published in ca and
+      // es only, announced an en_GB edition.
+      alternateLocale: LOCALES.filter((l) => l !== locale && Boolean(effectiveTranslations[l])).map((l) => OG_LOCALE[l]),
       title,
       description: desc,
       url: absoluteUrl(path),

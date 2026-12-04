@@ -59,7 +59,7 @@ import {
 import { articleDates } from "@/lib/seo/article-dates";
 import { cropsForUrl } from "@/lib/seo/discover-images";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { NEWS_INDEX_SCAN, newsIndexIndexable } from "@/lib/seo/news-section";
+import { NEWS_INDEX_SCAN, newsIndexIndexable, newsIndexTranslations } from "@/lib/seo/news-section";
 import { isProduction } from "@/lib/site";
 import { isRedirectSource, redirectTarget } from "@/lib/seo/redirected";
 
@@ -175,20 +175,32 @@ export async function generateMetadata({
     case "hub": {
       const key = resolution.section;
       const hub = t.hubMeta[key as keyof typeof t.hubMeta];
+      // The news index is decided per language (4 Dec 2026, lot 46C): /ca/actualitat/ and /es/actualidad/
+      // named the noindex /en/news/ as their English alternate and x-default. Only the indexable editions
+      // stand in the cluster (newsIndexTranslations).
+      const newsIndexable =
+        key === "news"
+          ? (Object.fromEntries(
+              await Promise.all(
+                LOCALES.map(async (l) => [l, newsIndexIndexable(await listBySection(l, key, { limit: NEWS_INDEX_SCAN }))] as const),
+              ),
+            ) as Record<Locale, boolean>)
+          : null;
+      const allTranslations = Object.fromEntries(
+        LOCALES.map((l) => [l, sectionPath(key, l)]),
+      ) as Partial<Record<Locale, string>>;
       return buildMetadata({
         locale,
         path: sectionPath(key, locale),
         title: hub?.title ?? t.nav[key],
         description: hub?.description,
-        translations: Object.fromEntries(
-          LOCALES.map((l) => [l, sectionPath(key, l)]),
-        ) as Partial<Record<Locale, string>>,
+        translations: newsIndexable ? newsIndexTranslations(allTranslations, newsIndexable) : allTranslations,
         // An empty section index is a thin page (routes). The news index (plan 15.2, 1 Dec 2026) is open to
         // Google only from NEWS_INDEX_MIN_PIECES dated, signed pieces with literal headlines, and keeps its
         // links followed below that (lib/seo/news-section.ts).
-        ...(key === "news"
+        ...(newsIndexable
           ? {
-              noindex: !newsIndexIndexable(await listBySection(locale, key, { limit: NEWS_INDEX_SCAN })),
+              noindex: !newsIndexable[locale],
               noindexFollow: true,
             }
           : { noindex: (await listBySection(locale, key, { limit: 1 })).length === 0 }),

@@ -1,4 +1,5 @@
 import { hasByline } from "@/lib/content/author";
+import type { Locale } from "@/lib/i18n/config";
 import type { EntrySummary } from "@/lib/content/types";
 import { checkHeadline } from "@/lib/seo/headline-rule";
 
@@ -47,4 +48,21 @@ export function servicePieceCount(entries: readonly NewsSummary[]): number {
 /** Whether the news section index may be indexed. */
 export function newsIndexIndexable(entries: readonly NewsSummary[]): boolean {
   return servicePieceCount(entries) >= NEWS_INDEX_MIN_PIECES;
+}
+
+/**
+ * The hreflang cluster of the news index: only the languages whose index may
+ * be indexed. The English index has no pieces yet (the service pieces are ca
+ * and es), so it is noindex, and naming it as the alternate (and the
+ * x-default) of the indexable Catalan and Spanish indexes pointed Google at a
+ * page it may not index (4 Dec 2026, lot 46C). The main sitemap's entry for
+ * the index uses the same rule (app/sitemap.ts).
+ */
+export function newsIndexTranslations(
+  translations: Partial<Record<Locale, string>>,
+  indexable: Partial<Record<Locale, boolean>>,
+): Partial<Record<Locale, string>> {
+  return Object.fromEntries(
+    Object.entries(translations).filter(([locale, path]) => Boolean(path) && indexable[locale as Locale] === true),
+  ) as Partial<Record<Locale, string>>;
 }
