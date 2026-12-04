@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
-import { caDel, caEl, dayMonthYear } from "@/lib/programmatic/holidays/format";
+import { madridToday } from "@/lib/programmatic/calculators/rules-year";
+import { caDel, caEl, capitalize, dayMonth, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { absoluteUrl } from "@/lib/site";
 
 import { LT_LOCALES, lotteryTaxEditions, money, type LtLocale } from "./copy";
@@ -250,3 +251,36 @@ export function lotteryTaxFaq(locale: LtLocale): { q: string; a: string }[] {
     ],
   }[locale];
 }
+
+/** A piece of the checker line: text, or a link the page resolves (checker or the "where El Gordo fell" hub). */
+export type CheckerLinePart = string | { link: "check" | "gordo"; label: string };
+
+/**
+ * 4 Dec 2026 (42D, reported by 42A): the line under the Christmas prize table that sends
+ * décimo holders to the checker said "El 22 de diciembre, compruébalo…" for good. Now it
+ * follows the Madrid day of the render: before the draw, as it was; on the draw day,
+ * "today is the draw"; from the day after, past tense with the checker and the
+ * where-El-Gordo-fell hub. The page is static: it is rebuilt by the 22 Dec after-15:00
+ * deploy (LOTTERY_22DEC_RUNBOOK) and by the 00:05 seasonal refresh of 23 Dec
+ * (seasonal-refresh.ts), so no time of day is printed. Body only.
+ */
+export function checkerLine(locale: LtLocale, today: string = madridToday()): CheckerLinePart[] {
+  const draw = DRAWS["navidad-2026"].date;
+  const day = dayMonth(draw, locale);
+  const check = { link: "check" as const, label: { es: "comprobador de la Lotería de Navidad", ca: "comprovador de la Loteria de Nadal", en: "Spanish Christmas Lottery checker" }[locale] };
+  const gordo = { link: "gordo" as const, label: { es: "dónde ha tocado el Gordo", ca: "on ha tocat la loteria de Nadal", en: "where El Gordo was sold" }[locale] };
+  const what = { es: ": te dice qué premio tiene, también la pedrea y el reintegro, y cuánto cobras tras Hacienda.", ca: ": et diu quin premi té, també la pedrea i el reintegrament, i quant en cobres després d'Hisenda.", en: ": it tells you what it wins, pedrea and reintegro included, and what you keep after tax." }[locale];
+  const tail = { es: ". Y mira ", ca: ". I mira ", en: ". And see " }[locale];
+  if (today < draw) {
+    const lead = { es: `¿Ya tienes el número? El ${day}, compruébalo en el `, ca: `Ja tens el número? ${capitalize(caEl(day))}, comprova'l al `, en: `Got your number? On ${day}, check it with the ` }[locale];
+    return [lead, check, what];
+  }
+  if (today === draw) {
+    const lead = { es: `¿Ya tienes el número? Hoy, ${day}, es el sorteo: compruébalo en el `, ca: `Ja tens el número? Avui, ${day}, és el sorteig: comprova'l al `, en: `Got your number? The draw is today, ${day}: check it with the ` }[locale];
+    return [lead, check, what.slice(0, -1), tail, gordo, "."];
+  }
+  const lead = { es: `El sorteo fue el ${day}. Comprueba tu número en el `, ca: `El sorteig va ser ${caEl(day)}. Comprova el teu número al `, en: `The draw was on ${day}. Check your number with the ` }[locale];
+  return [lead, check, what.slice(0, -1), tail, gordo, "."];
+}
+
+

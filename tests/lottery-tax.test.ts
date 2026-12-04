@@ -359,3 +359,27 @@ test("by amount up to 100 million, right under the calculator, and the header ju
   assert.ok(at('className="ci-jump ci-measure"') > 0 && at('className="ci-jump ci-measure"') < at("<PageByline"), "the jump bar is in the header");
   for (const href of ['"#calculadora"', '"#por-importe"', "checkPath(locale)", "href: guide"]) assert.ok(page.includes(href), href);
 });
+
+/* 4 Dec 2026 (42D): the checker line under the Christmas prize table follows the Madrid day of the render. */
+test("42D: checker line before, on and after the 22 Dec 2026 draw (ca/es/en, fixed dates)", async () => {
+  const { checkerLine } = await import("../src/lib/programmatic/lottery-tax/page.ts");
+  const text = (parts: ReturnType<typeof checkerLine>) => parts.map((p) => (typeof p === "string" ? p : `[${p.label}](${p.link})`)).join("");
+  assert.equal(DRAWS["navidad-2026"].date, "2026-12-22");
+  // Before: exactly the sentence the page printed until now.
+  assert.equal(text(checkerLine("es", "2026-12-21")), "¿Ya tienes el número? El 22 de diciembre, compruébalo en el [comprobador de la Lotería de Navidad](check): te dice qué premio tiene, también la pedrea y el reintegro, y cuánto cobras tras Hacienda.");
+  assert.equal(text(checkerLine("ca", "2026-12-04")), "Ja tens el número? El 22 de desembre, comprova'l al [comprovador de la Loteria de Nadal](check): et diu quin premi té, també la pedrea i el reintegrament, i quant en cobres després d'Hisenda.");
+  assert.equal(text(checkerLine("en", "2026-12-04")), "Got your number? On 22 December, check it with the [Spanish Christmas Lottery checker](check): it tells you what it wins, pedrea and reintegro included, and what you keep after tax.");
+  // Draw day: "today", plus the results hub.
+  assert.equal(text(checkerLine("es", "2026-12-22")), "¿Ya tienes el número? Hoy, 22 de diciembre, es el sorteo: compruébalo en el [comprobador de la Lotería de Navidad](check): te dice qué premio tiene, también la pedrea y el reintegro, y cuánto cobras tras Hacienda. Y mira [dónde ha tocado el Gordo](gordo).");
+  assert.match(text(checkerLine("ca", "2026-12-22")), /^Ja tens el número\? Avui, 22 de desembre, és el sorteig: comprova'l al \[comprovador de la Loteria de Nadal\]\(check\).* I mira \[on ha tocat la loteria de Nadal\]\(gordo\)\.$/);
+  assert.match(text(checkerLine("en", "2026-12-22")), /^Got your number\? The draw is today, 22 December: .* And see \[where El Gordo was sold\]\(gordo\)\.$/);
+  // After: past tense, no future "El 22 de diciembre, compruébalo".
+  for (const day of ["2026-12-23", "2027-01-05"]) {
+    assert.equal(text(checkerLine("es", day)), "El sorteo fue el 22 de diciembre. Comprueba tu número en el [comprobador de la Lotería de Navidad](check): te dice qué premio tiene, también la pedrea y el reintegro, y cuánto cobras tras Hacienda. Y mira [dónde ha tocado el Gordo](gordo).");
+    assert.match(text(checkerLine("ca", day)), /^El sorteig va ser el 22 de desembre\. Comprova el teu número al \[comprovador de la Loteria de Nadal\]\(check\).* I mira \[on ha tocat la loteria de Nadal\]\(gordo\)\.$/);
+    assert.match(text(checkerLine("en", day)), /^The draw was on 22 December\. Check your number with the \[Spanish Christmas Lottery checker\]\(check\).* And see \[where El Gordo was sold\]\(gordo\)\.$/);
+  }
+  const page = readFileSync(join(import.meta.dirname, "../src/components/programmatic/lottery-tax/LotteryTaxPage.tsx"), "utf8");
+  assert.match(page, /checkerLine\(locale\)\.map/);
+  assert.ok(!page.includes("El 22 de diciembre, compruébalo"), "no hard-coded draw-date sentence left");
+});

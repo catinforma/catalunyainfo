@@ -25,7 +25,7 @@ import { ninoCheckPath } from "@/lib/programmatic/nino-check/paths";
 import { caDel, dayMonthYear } from "@/lib/programmatic/holidays/format";
 import { DRAW_SHORT, PRESET_LABEL, elDay, lotteryTaxEditions, lotteryTaxPath, money, type LtLocale } from "@/lib/programmatic/lottery-tax/copy";
 import { calculateOk, type Breakdown } from "@/lib/programmatic/lottery-tax/engine";
-import { AMOUNTS_PER_TICKET, DEFAULT_PRESET, SHARE_STAKE, amountsLead, amountsTable, christmasTable, examples, haciendaLine, headline, lotteryTaxFaq, lotteryTaxMeta, presetInput, prizeTable, stakesTable, type ExampleId } from "@/lib/programmatic/lottery-tax/page";
+import { AMOUNTS_PER_TICKET, DEFAULT_PRESET, SHARE_STAKE, amountsLead, amountsTable, checkerLine, christmasTable, examples, haciendaLine, headline, lotteryTaxFaq, lotteryTaxMeta, presetInput, prizeTable, stakesTable, type ExampleId } from "@/lib/programmatic/lottery-tax/page";
 import { DRAWS, EXEMPT_PER_TICKET, QUOTE, RULES_AS_OF, SELAE_READ, SOURCES, type PresetId } from "@/lib/programmatic/lottery-tax/rules";
 import { absoluteUrl } from "@/lib/site";
 import { ORGANIZATION_ID, breadcrumbSchema, graph } from "@/lib/seo/jsonld";
@@ -527,11 +527,18 @@ export function LotteryTaxRoute({ locale }: { locale: LtLocale }) {
               </div>
               <AdSlot kind="top" locale={locale} path={crumbPath(crumbs)} />
               <p className="text-sm">{ninoNote}</p>
-              {/* 2 Dec 2026: the readers of this table hold a décimo; send them to the checker (one main page per intent: "comprobar"). */}
+              {/* 2 Dec 2026: the readers of this table hold a décimo; send them to the checker (one main page per intent: "comprobar").
+                  4 Dec 2026 (42D): worded by the Madrid day of the render, before / on / after the 22 Dec draw (page.ts checkerLine). */}
               <p>
-                {L(locale, { es: "¿Ya tienes el número? El 22 de diciembre, compruébalo en el ", ca: "Ja tens el número? El 22 de desembre, comprova'l al ", en: "Got your number? On 22 December, check it with the " })}
-                <Link href={checkPath(locale)}>{L(locale, { es: "comprobador de la Lotería de Navidad", ca: "comprovador de la Loteria de Nadal", en: "Spanish Christmas Lottery checker" })}</Link>
-                {L(locale, { es: ": te dice qué premio tiene, también la pedrea y el reintegro, y cuánto cobras tras Hacienda.", ca: ": et diu quin premi té, també la pedrea i el reintegrament, i quant en cobres després d'Hisenda.", en: ": it tells you what it wins, pedrea and reintegro included, and what you keep after tax." })}
+                {checkerLine(locale).map((part, i) =>
+                  typeof part === "string" ? (
+                    part
+                  ) : (
+                    <Link key={i} href={part.link === "check" ? checkPath(locale) : gordoHub}>
+                      {part.label}
+                    </Link>
+                  ),
+                )}
               </p>
 
               <h2 id="como-se-calcula">{hd.how}</h2>
