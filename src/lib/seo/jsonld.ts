@@ -268,12 +268,16 @@ export function articleSchema(entry: EntryDetail): Json {
   const author = bylineAuthor(entry);
   const image = articleImage(entry);
   const dates = articleDates(entry);
+  const news = isNewsArticle(entry);
   return {
-    "@type": isNewsArticle(entry) ? "NewsArticle" : "Article",
+    "@type": news ? "NewsArticle" : "Article",
     "@id": `${absoluteUrl(entry.href)}#article`,
     headline: entry.title,
     ...(entry.excerpt ? { description: entry.excerpt } : {}),
     inLanguage: HTML_LANG[entry.locale],
+    // 4 Dec 2026 (lot 46C, Discover audit): a news piece names its section, the category the page prints
+    // above the H1 ("Serveis públics"), as Google News' article-page practices list it.
+    ...(news && entry.category?.name ? { articleSection: entry.category.name } : {}),
     mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(entry.href) },
     // The instants the page shows (article-dates.ts): a full time only when
     // it is real, else the day the facts were verified.

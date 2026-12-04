@@ -44,6 +44,8 @@ function fixture(overrides: Partial<NewsDraft> = {}): NewsDraft {
   return {
     id: "l2-metro-15-desembre",
     hub: { ca: "/ca/guies/vaga-avui-catalunya/", es: "/es/guias/huelga-hoy-cataluna/" },
+    // The hub's name for its links (validate.ts warns without it since lot 46C).
+    hubLabel: { ca: "Vaga avui a Catalunya", es: "Huelga hoy en Cataluña" },
     image: `/img/16x9/${IMAGE_KEY}.jpg`,
     sources: [{ url: "https://www.tmb.cat/ca/noticies", publisher: "TMB", quote: "Servei de metro alterat a la L2", readAt: "2026-12-03" }],
     ca: {

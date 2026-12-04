@@ -43,6 +43,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { SECTION_KEYS, sectionPath, type SectionKey } from "@/lib/i18n/routes";
 import { articleDates } from "@/lib/seo/article-dates";
 import { isNewsArticle } from "@/lib/seo/news-cycle";
+import { newsHubLink, newsHubTopLine } from "@/lib/news/hub-line";
 import { electionGuideSourceMethod } from "@/lib/programmatic/elections/source-method";
 
 /** Source lists longer than this fold after the first SOURCES_SHOWN (3 Dec 2026, lot 33B). */
@@ -80,6 +81,7 @@ export function EntryArticle({
   const published = entry.publishedAt;
   const dates = articleDates(entry);
   const news = isNewsArticle(entry);
+  const newsHub = entry.type === "news" ? newsHubLink(entry.body, locale) : null;
   // Answer-first pages (lib/layout/answer-first.ts): summary under the byline,
   // then the photo and the body; supporting boxes after the body.
   const answerFirst = answerFirstEnabled(entry.key);
@@ -333,8 +335,16 @@ export function EntryArticle({
             ) : null}
           </div>
 
-          {/* Service-news pieces of the last 7 days whose hub is this guide (lot 38A); nothing on the others. */}
-          {entry.type === "news" ? null : <RecentNews locale={locale} path={entry.href} className="ci-measure mt-3" />}
+          {/* Service-news pieces of the last 7 days whose hub is this guide (lot 38A); nothing on the others.
+              A piece shows the other way round: its hub, the evergreen guide, on the first screen (lot 46C,
+              4 Dec 2026; read from the hub line that closes its body, lib/news/hub-line.ts). */}
+          {entry.type === "news" ? (
+            newsHub ? (
+              <p className="ci-measure mt-3 text-sm text-[var(--color-ink-soft)]">{renderInline(newsHubTopLine(locale, newsHub))}</p>
+            ) : null
+          ) : (
+            <RecentNews locale={locale} path={entry.href} className="ci-measure mt-3" />
+          )}
 
           <ShareBar locale={locale} path={entry.href} title={entry.title} contentType={entry.type} />
         </div>

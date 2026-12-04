@@ -15,6 +15,7 @@ import {
   normalisePath,
   type NewsDraft,
 } from "./draft";
+import { HUB_LABEL } from "./hub-line";
 import { ledgerItem, type Ledger } from "./ledger";
 import { isOfficialSourceUrl } from "./official-hosts";
 
@@ -39,8 +40,8 @@ export interface CheckDeps {
   ledger: Ledger;
   /** The id the draft must have (the file's name without .json). */
   expectedId?: string;
-  /** The other drafts in the directory, for slug collisions. */
-  otherDrafts?: { id: string; hrefs: Partial<Record<Locale, string>> }[];
+  /** The other drafts in the directory, for slug collisions and the photograph reuse check. */
+  otherDrafts?: { id: string; hrefs: Partial<Record<Locale, string>>; image?: string | null }[];
   /** Whether a hub page answers 200; null when it cannot be told (offline). */
   hubExists?: (path: string) => Promise<boolean | null>;
   /** Whether a piece URL is already used by another page; "unknown" offline. */
@@ -71,6 +72,35 @@ function lengthCheck(errors: string[], label: string, value: string, min: number
 
 function readAtInstant(readAt: string): number {
   return /^\d{4}-\d{2}-\d{2}$/.test(readAt) ? Date.parse(`${readAt}T00:00:00+01:00`) : Date.parse(readAt);
+}
+
+/** How long a photograph stays "taken" by a piece: the hub line's window (a week). */
+export const PHOTO_REUSE_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+
+/**
+ * The other pieces that use the same photograph: published in the last 7 days
+ * (ledger), or drafts not published yet. Pieces published earlier, withdrawn
+ * ones and this piece itself do not count. (4 Dec 2026, lot 46C: one Barcelona
+ * Christmas-lights photograph illustrated three pieces of the same two days,
+ * the Marató among them.)
+ */
+export function photoReuse(id: string, key: string, deps: Pick<CheckDeps, "now" | "ledger" | "otherDrafts">): string[] {
+  const since = deps.now.getTime() - PHOTO_REUSE_WINDOW_MS;
+  const recent = (itemId: string) => {
+    const item = ledgerItem(deps.ledger, itemId);
+    if (!item) return null;
+    return !item.withdrawnAt && Date.parse(item.publishedAt) >= since;
+  };
+  const out = new Set<string>();
+  for (const item of deps.ledger.items) {
+    if (item.id !== id && item.image === key && recent(item.id)) out.add(item.id);
+  }
+  for (const other of deps.otherDrafts ?? []) {
+    if (other.id === id || !other.image || draftImageKey(other.image) !== key) continue;
+    const state = recent(other.id);
+    if (state === null || state) out.add(other.id);
+  }
+  return [...out].sort();
 }
 
 export async function checkDraft(raw: unknown, deps: CheckDeps): Promise<CheckResult> {
@@ -186,6 +216,14 @@ export async function checkDraft(raw: unknown, deps: CheckDeps): Promise<CheckRe
   } else {
     const crop = servableCrop("16x9", `${key}.jpg`);
     if (!crop) errors.push(`image "${draft.image}": not a licensed manifest photograph with a 16:9 crop at least 1,200 px wide`);
+    for (const other of photoReuse(draft.id, key, deps)) {
+      warnings.push(
+        `image "${draft.image}": also the photograph of "${other}"; Discover shows them side by side. Pick a photograph of this piece's own subject (NEWS_RUNBOOK.md, "Photograph")`,
+      );
+    }
+  }
+  for (const locale of locales) {
+    if (!draft.hubLabel?.[locale]) warnings.push(`hubLabel.${locale}: missing; the hub links read "${HUB_LABEL[locale]}" instead of the hub's name`);
   }
 
   /* ---- sources ----------------------------------------------------------- */
@@ -258,7 +296,8 @@ export function draftSummary(result: CheckResult): string {
       lines.push(`  - ${source.publisher} (llegida ${source.readAt}): ${source.url}`);
       lines.push(`    «${source.quote}»`);
     }
-    lines.push(`Imatge: ${draft.image}`);
+    // The owner judges whether the photograph shows the piece's subject: what it depicts, not only its file.
+    lines.push(`Imatge: ${draft.image}${draft.imageAlt?.ca ? ` (${draft.imageAlt.ca})` : ""}`);
     const corrections = draft.corrections ?? [];
     if (corrections.length > 0) lines.push(`Correcció: ${corrections.at(-1)?.ca}`);
   }

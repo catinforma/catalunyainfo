@@ -194,7 +194,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: path === `/${locale}/` ? "daily" : "weekly",
         priority: path === `/${locale}/` ? 1 : 0.5,
         alternates: {
-          languages: languageMap(translateSystemPath(path, locale)),
+          // A section hub names only the editions that are listed too (4 Dec 2026, lot 46C): the indexable
+          // news indexes named the noindex /en/news/ as their English alternate and x-default.
+          languages: languageMap(
+            isSectionHub(locale, path)
+              ? listedHubEditions(translateSystemPath(path, locale), populatedHubs)
+              : translateSystemPath(path, locale),
+          ),
         },
       });
     }
@@ -373,6 +379,11 @@ function languageMap(group: Partial<Record<Locale, string>>): Record<string, str
   const fallback = isHomeCluster(group) ? "/" : (group[X_DEFAULT_LOCALE] ?? group.ca ?? group.es);
   if (fallback) languages["x-default"] = absoluteUrl(fallback);
   return languages;
+}
+
+/** The editions of a section hub that the sitemap lists (populated, and for the news index indexable). */
+function listedHubEditions(group: Partial<Record<Locale, string>>, listed: ReadonlySet<string>): Partial<Record<Locale, string>> {
+  return Object.fromEntries(Object.entries(group).filter(([, path]) => path && listed.has(path))) as Partial<Record<Locale, string>>;
 }
 
 function isSectionHub(locale: Locale, path: string): boolean {
