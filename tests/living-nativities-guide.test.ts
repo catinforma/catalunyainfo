@@ -22,6 +22,8 @@ const PUBLISHED = new Set([
   ...Object.values(B2_PATHS).flatMap((paths) => LOCALES.map((locale) => `/${locale}/${paths[locale]}/`)),
   ...LOCALES.map((locale) => `/${locale}/${EVERGREEN[locale].path}/`),
   ...LOCALES.map((locale) => fairsHubPath(locale)),
+  // 4 Dec 2026 (44A): the evergreen weekend guide merged into the weekend hubs (308); links point at the hubs.
+  "/ca/cap-de-setmana/", "/es/fin-de-semana/", "/en/weekend/",
 ]);
 
 test("three editions that validate, are substantial and sit on the registry paths", () => {
