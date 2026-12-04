@@ -124,6 +124,15 @@ import { caEl } from "@/lib/programmatic/holidays/format";
  * rows are keyed by file and other wording would overwrite them.
  */
 
+/*
+ * 4 Dec 2026 (worker 40C, striking distance: "la grossa de cap d'any 2026"
+ * 352 impressions at 8.6, 0.6 % CTR, 6 Nov-3 Dec; body only, title window to
+ * 23 Dec): one key fact the ranking news pages lack, the odds of the first
+ * prize per ticket (1 in 100,000: the DOGC agreement's 100,000 numbers and
+ * single first prize; 200,000 / 10 = 20,000 € gross per euro), and the
+ * draw-time check moved to 4 Dec (DRAW_TIME_CHECKED).
+ */
+
 /** The draw (Thursday). */
 export const GROSSA_DRAW_DATE = "2026-12-31";
 
@@ -145,7 +154,12 @@ export const GROSSA_VERIFIED = GROSSA_AS_OF;
  * lists no 2026 Cap d'Any note; the newest is "La Grossa de La Diada 2026:
  * Números premiats". The game page answered 403 to the server that day.
  */
-export const DRAW_TIME_CHECKED = "2026-11-17";
+export const DRAW_TIME_CHECKED = "2026-12-04";
+// 4 Dec 2026 (worker 40C): the press list re-read with curl (HTTP 200) still
+// has no 2026 Cap d'Any note: its Grossa items are "Grossa de La Diada 2026:
+// Números premiats", "Grossa de Sant Jordi 2026: Números premiats" and "Grossa
+// de Cap d'Any 2025: Números premiats". The game page and the sales API
+// answered 403 (Cloudflare) to the server that day, so nothing else moves.
 
 /** From this day a test fails while DRAW_TIME_2026 is null and DRAW_TIME_CHECKED is older: re-read the press notes. */
 export const DRAW_TIME_RECHECK_BY = "2026-12-20";
@@ -586,6 +600,7 @@ const COPY: Record<Locale, Copy> = {
           ]),
       { label: "Preu", value: "10 € per bitllet" },
       { label: "Números", value: "100.000 (del 00000 al 99999), amb 35 sèries de cada número" },
+      { label: "Probabilitat de La Grossa", value: "1 entre 100.000 per bitllet: hi ha 100.000 números i un sol primer premi (20.000 € bruts per euro jugat)" },
       { label: "Venda", value: "Des del 12 de setembre fins a les 11:00 del 31 de desembre de 2026" },
       { label: "Termini per cobrar", value: "90 dies des del sorteig" },
       ...(c.results || c.time ? [] : [{ label: "On veure'l", value: "El 2025, en directe per 3Cat; la retransmissió del 2026 encara no s'ha anunciat" }]),
@@ -788,6 +803,7 @@ const COPY: Record<Locale, Copy> = {
           ]),
       { label: "Precio", value: "10 € por billete" },
       { label: "Números", value: "100.000 (del 00000 al 99999), con 35 series de cada número" },
+      { label: "Probabilidad de La Grossa", value: "1 entre 100.000 por billete: hay 100.000 números y un solo primer premio (20.000 € brutos por euro jugado)" },
       { label: "Venta", value: "Desde el 12 de septiembre hasta las 11:00 del 31 de diciembre de 2026" },
       { label: "Plazo para cobrar", value: "90 días desde el sorteo" },
       ...(c.results || c.time ? [] : [{ label: "Dónde verlo", value: "En 2025, en directo por 3Cat; la retransmisión de 2026 aún no se ha anunciado" }]),
@@ -990,6 +1006,7 @@ const COPY: Record<Locale, Copy> = {
           ]),
       { label: "Price", value: "€10 a ticket" },
       { label: "Numbers", value: "100,000 (00000 to 99999), with 35 series of each number" },
+      { label: "Odds of La Grossa", value: "1 in 100,000 per ticket: there are 100,000 numbers and one first prize (€20,000 gross per euro played)" },
       { label: "On sale", value: "From 12 September until 11:00 on 31 December 2026" },
       { label: "Deadline to claim", value: "90 days from the draw" },
       ...(c.results || c.time ? [] : [{ label: "Where to watch", value: "In 2025, live on 3Cat; the 2026 broadcast has not been announced yet" }]),

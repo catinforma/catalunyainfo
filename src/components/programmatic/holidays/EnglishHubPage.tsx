@@ -11,7 +11,7 @@ import { getMessages } from "@/lib/i18n";
 import { hubPath as electionsHubPath } from "@/lib/programmatic/elections/paths";
 import { NEXT, YEAR, regionalDays, type HolidayRow } from "@/lib/programmatic/holidays/data";
 import { englishTowns, isLargestTown } from "@/lib/programmatic/holidays/english";
-import { enName, englishHubCopy } from "@/lib/programmatic/holidays/english-copy";
+import { enName, englishHubCopy, town2027Cell } from "@/lib/programmatic/holidays/english-copy";
 import { workCalendarLine } from "@/lib/programmatic/holidays/copy";
 import { weekdayDayMonth } from "@/lib/programmatic/holidays/format";
 import { joinList } from "@/lib/programmatic/holidays/names";
@@ -40,7 +40,7 @@ function regionalRows(year: number): HolidayRow[] {
   return regionalDays(year).map((d) => ({ date: d.date, kind: "catalonia" as const, name: d.name.en }));
 }
 
-function TownTable({ towns, cols }: { towns: SnapshotMunicipality[]; cols: { town: string; comarca: string; days: string } }) {
+function TownTable({ towns, cols }: { towns: SnapshotMunicipality[]; cols: { town: string; comarca: string; days: string; days2027: string; pending: string } }) {
   return (
     <div className="ci-table-scroll mt-4">
       <table className="ci-local-table">
@@ -48,6 +48,7 @@ function TownTable({ towns, cols }: { towns: SnapshotMunicipality[]; cols: { tow
           <tr>
             <th scope="col">{cols.town}</th>
             <th scope="col">{cols.days}</th>
+            <th scope="col">{cols.days2027}</th>
             <th scope="col">{cols.comarca}</th>
           </tr>
         </thead>
@@ -60,6 +61,19 @@ function TownTable({ towns, cols }: { towns: SnapshotMunicipality[]; cols: { tow
               <td>
                 {joinList(m.local.map((d) => weekdayDayMonth(d, "en")), "en")}
                 {m.nuclei.length > 0 ? <small className="block text-[var(--color-muted)]">Own days in {joinList(m.nuclei.map((n) => n.name), "en")}</small> : null}
+              </td>
+              {/* 4 Dec 2026: the 2027 days in the same states as the town page (english-copy.ts town2027Cell). */}
+              <td>
+                {(() => {
+                  const c = town2027Cell(m);
+                  if (!c.days) return <span className="text-[var(--color-muted)]">{c.state === "pending" ? cols.pending : "—"}</span>;
+                  return (
+                    <>
+                      {c.days}
+                      {c.nuclei.length > 0 ? <small className="block text-[var(--color-muted)]">Own days in {joinList(c.nuclei, "en")}</small> : null}
+                    </>
+                  );
+                })()}
               </td>
               <td>{m.comarca}</td>
             </tr>
@@ -94,6 +108,7 @@ export function EnglishHubPage() {
           <HolidayTable rows={regionalRows(YEAR)} locale="en" caption={t.regionalCaption(YEAR)} />
           <h2 id="catalonia-2027">{t.regionalTitle(NEXT)}</h2>
           <HolidayTable rows={regionalRows(NEXT)} locale="en" caption={t.regionalCaption(NEXT)} />
+          {t.barcelona2027 ? <p>{renderInline(t.barcelona2027)}</p> : null}
           {t.aran ? <p>{t.aran}</p> : null}
           <p>
             {t.bridges.before}

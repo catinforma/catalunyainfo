@@ -7,10 +7,10 @@ import { NEXT, SNAPSHOT, YEAR, aranSwap, councilApproved2027, councilForMetadata
 import { dateContent } from "./dates";
 import { CLOSING_2027 } from "./dates-2027";
 import { englishTowns, englishWithoutDays } from "./english";
-import { dayMonth, dayPair, weekdayDayMonth, weekdayName } from "./format";
+import { dayMonth, dayMonthYear, dayPair, weekdayDayMonth, weekdayName } from "./format";
 import { GUIDES } from "./links";
 import { joinList } from "./names";
-import { DATE_PAGES, type DatePage } from "./paths";
+import { DATE_PAGES, municipalityPath, type DatePage } from "./paths";
 import { town2027BridgeFaq, town2027Days, town2027Heading } from "./town-2027";
 import type { SnapshotMunicipality } from "./types";
 
@@ -426,6 +426,49 @@ function councilLine(towns: SnapshotMunicipality[]): string {
     : ` The councils of ${joinList(approved, "en")} have already approved theirs, pending the order.`;
 }
 
+/**
+ * 4 Dec 2026 (worker 40C, striking distance): "bank holidays barcelona 2027"
+ * and its variants (≈300 impressions at 7.8-10.1, 0 clicks, 6 Nov-3 Dec) land
+ * on this hub, which printed Barcelona's 2027 local days only in its FAQ at
+ * the end. One line under the 2027 Catalonia table gives the city's 14 days
+ * from the same three states as its town page (`town2027Days`): the DOGC
+ * order once loaded, else the council's act (named), else nothing. Re-read
+ * 4 Dec 2026 on https://ajuntament.barcelona.cat/calendarifestius/en (HTTP
+ * 200): "in 2027 there are 14 public holidays, including 17 May and 24
+ * September, which are local holidays."
+ */
+export function barcelona2027Line(): string | null {
+  const bcn = SNAPSHOT.municipalities.find((m) => m.slug === "barcelona");
+  if (!bcn) return null;
+  const t = town2027Days(bcn);
+  if (t.state === "pending" || t.local.length === 0) return null;
+  const NAMES: Record<string, string> = { "Dilluns de Pasqua Granada": "Whit Monday", "Mare de Déu de la Mercè": "La Mercè" };
+  const names = t.council?.names ?? [null, null];
+  const days = t.local.map((iso, i) => {
+    const name = names[i] ? NAMES[names[i]!] : undefined;
+    return name ? `${weekdayDayMonth(iso, "en")} (${name})` : weekdayDayMonth(iso, "en");
+  });
+  const total = regionalDays(NEXT).length + t.local.length;
+  const basis =
+    t.state === "dogc"
+      ? "as set by the DOGC order of local holidays"
+      : `${councilAct(t.council!)}, pending the DOGC order of local holidays`;
+  return `**Barcelona in ${NEXT}: ${total} public holidays**, the ${regionalDays(NEXT).length} above plus its two local days, ${joinList(days, "en")}, ${basis}. Every date, with whether today is a holiday: [Barcelona public holidays](${municipalityPath("en", "barcelona")}).`;
+}
+
+/** "approved by a mayor's decree of 4 June 2026": the act behind a council's 2027 days, in English. */
+function councilAct(c: CouncilApproved): string {
+  const kind = { decret: "a mayor's decree", ple: "the council plenary", junta: "the local government board", web: "the council" }[c.act.kind];
+  if (c.act.kind === "web") return "as the council gives them on its website";
+  return c.act.date ? `approved by ${kind} of ${dayMonthYear(c.act.date, "en")}` : `approved by ${kind}`;
+}
+
+/** The 2027 cell of the hub's town table: the DOGC days once loaded, else the council's, else null (not published). */
+export function town2027Cell(m: SnapshotMunicipality): { days: string; nuclei: string[]; state: "dogc" | "council" | "pending" } {
+  const t = town2027Days(m);
+  return { days: t.local.length ? wdDates(t.local) : "", nuclei: t.nuclei.map((n) => n.name), state: t.state };
+}
+
 export function englishHubCopy() {
   const towns = englishTowns();
   const without = englishWithoutDays();
@@ -457,11 +500,16 @@ export function englishHubCopy() {
     regionalTitle: (year: number) => `Catalonia-wide public holidays in ${year}`,
     regionalCaption: (year: number) => `The ${regionalCount(year)} public holidays across Catalonia, ${year} (${year === YEAR ? "Order EMT/66/2025" : "Order EMT/52/2026"})`,
     aran: aranLine.length ? `In Aran one of these days is swapped for the Festa d'Aran on 17 June: ${aranLine.join("; ")}.` : null,
-    townsTitle: `Local holidays in ${YEAR}, town by town`,
-    townsLead: `Each town's local holidays come on top of the Catalonia-wide days above. Dates from ${ORDER}, as amended by ${AMENDMENT}.`,
+    townsTitle: `Local holidays in ${YEAR} and ${NEXT}, town by town`,
+    townsLead: `Each town's local holidays come on top of the Catalonia-wide days above. ${YEAR} dates from ${ORDER}, as amended by ${AMENDMENT}. ${
+      towns.every((m) => town2027Days(m).state === "dogc")
+        ? `${NEXT} dates from the DOGC order of local holidays for ${NEXT}.`
+        : `${NEXT} dates: the days each council has approved or gives on its website, pending the DOGC order of local holidays (the ${YEAR} order appeared on 17 December 2025); "not published yet" where we found no council act.`
+    }`,
     largestTitle: "Largest towns",
     resortsTitle: "Resorts",
-    cols: { town: "Town", comarca: "Comarca", days: `Local holidays ${YEAR}` },
+    cols: { town: "Town", comarca: "Comarca", days: `Local holidays ${YEAR}`, days2027: `Local holidays ${NEXT}`, pending: "Not published yet" },
+    barcelona2027: barcelona2027Line(),
     withoutDays: without.length
       ? without.length === 1
         ? `${withoutNames}, one of the selected towns, has no local holidays in the ${YEAR} order: the order lists it as "proposta no formulada" (the council made no proposal in time), and the January 2026 amendment did not change that, so it has no page.`
