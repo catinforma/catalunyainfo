@@ -546,7 +546,8 @@ export function buildDecemberBridgeBody(locale: Locale): Block[] {
         `**El pont de la Puríssima del 2026 té, a Catalunya, un únic festiu: el dimarts 8 de desembre (la Puríssima o Immaculada).** El 6 de desembre, Dia de la Constitució, cau en diumenge i no és al calendari de festes laborals de Catalunya, i el dilluns 7 és un dia feiner: per tenir ${bridge.days} dies seguits, ${runWords(bridge, "ca")}, cal demanar el dilluns 7.`,
       ),
       keyFacts("El pont de desembre del 2026, d'un cop d'ull", [
-        { label: "Festiu a tot Catalunya", value: "Dimarts 8 de desembre (la Puríssima o Immaculada)" },
+        // 4 Dec 2026 (41A): "festivos diciembre 2026 cataluña" (pos. 6.6 here, no click): the month's other two holidays in the first fact (Ordre EMT/66/2025).
+        { label: "Festiu a tot Catalunya", value: "Dimarts 8 de desembre (la Puríssima o Immaculada). La resta de festius del desembre: divendres 25 (Nadal) i dissabte 26 (Sant Esteve; a l'Aran, no)" },
         { label: "Diumenge 6 de desembre", value: "No és festiu a Catalunya: el Dia de la Constitució cau en diumenge i no es passa al dilluns" },
         { label: "Dilluns 7 de desembre", value: `Feiner${bcnWorking ? ", també a Barcelona," : ""} excepte als ${n} municipis que hi tenen festa local` },
         { label: "Per fer pont", value: `Demanar el dilluns 7: ${bridge.days} dies, ${runWords(bridge, "ca")}` },
@@ -640,7 +641,8 @@ export function buildDecemberBridgeBody(locale: Locale): Block[] {
         `**El puente de la Purísima de 2026 tiene, en Cataluña, un único festivo: el martes 8 de diciembre (la Purísima o Inmaculada).** El 6 de diciembre, Día de la Constitución, cae en domingo y no está en el calendario de fiestas laborales de Cataluña, y el lunes 7 es laborable: para tener ${bridge.days} días seguidos, ${runWords(bridge, "es")}, hay que pedir el lunes 7.`,
       ),
       keyFacts("El puente de diciembre de 2026, de un vistazo", [
-        { label: "Festivo en toda Cataluña", value: "Martes 8 de diciembre (la Purísima o Inmaculada)" },
+        // 4 Dec 2026 (41A): "festivos diciembre 2026 cataluña" (pos. 6.6 here, no click): the month's other two holidays in the first fact (Orden EMT/66/2025).
+        { label: "Festivo en toda Cataluña", value: "Martes 8 de diciembre (la Purísima o Inmaculada). El resto de festivos de diciembre: viernes 25 (Navidad) y sábado 26 (San Esteban; en Arán, no)" },
         { label: "Domingo 6 de diciembre", value: "No es festivo en Cataluña: el Día de la Constitución cae en domingo y no se pasa al lunes" },
         { label: "Lunes 7 de diciembre", value: `Laborable${bcnWorking ? ", también en Barcelona," : ""} salvo en los ${n} municipios que tienen fiesta local` },
         { label: "Para hacer puente", value: `Pedir el lunes 7: ${bridge.days} días, ${runWords(bridge, "es")}` },
@@ -733,7 +735,8 @@ export function buildDecemberBridgeBody(locale: Locale): Block[] {
       `**The only public holiday of the December 2026 bridge (la Puríssima) in Catalonia is Tuesday 8 December, the Immaculate Conception.** 6 December, Constitution Day, falls on a Sunday and is not in Catalonia's holiday calendar, and Monday the 7th is a working day: to get ${bridge.days} days in a row, ${runWords(bridge, "en")}, you have to take Monday the 7th off.`,
     ),
     keyFacts("The December 2026 bridge at a glance", [
-      { label: "Public holiday across Catalonia", value: "Tuesday 8 December (Immaculate Conception, la Puríssima)" },
+      // 4 Dec 2026 (41A): the month's other two holidays in the first fact (Order EMT/66/2025).
+      { label: "Public holiday across Catalonia", value: "Tuesday 8 December (Immaculate Conception, la Puríssima). December's other holidays: Friday 25 (Christmas Day) and Saturday 26 (Sant Esteve; not in Aran)" },
       { label: "Sunday 6 December", value: "Not a holiday in Catalonia: Constitution Day falls on a Sunday and is not moved to the Monday" },
       { label: "Monday 7 December", value: `A working day${bcnWorking ? ", Barcelona included," : ""} except in the ${n} towns that have a local holiday` },
       { label: "For a long weekend", value: `Take Monday the 7th off: ${bridge.days} days, ${runWords(bridge, "en")}` },

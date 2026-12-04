@@ -19,6 +19,7 @@ import { longDate, type DateLocale } from "@/lib/programmatic/holidays/format";
 import { esName } from "@/lib/programmatic/holidays/names";
 import { datePageDataDate, datePath, hubPath, municipalityPath, sameDayIn2026, sameDayIn2027, type DatePage as DatePageIso } from "@/lib/programmatic/holidays/paths";
 import { dec7SpainBlock, type Dec7SpainBlock } from "@/lib/programmatic/holidays/dec7-spain";
+import { dec8Block, type Dec8Block } from "@/lib/programmatic/holidays/dec8-spain";
 import { cataloniaNextAfterPast } from "@/lib/programmatic/holidays/past-day";
 import { top3DayBlock, type Top3DayBlock } from "@/lib/programmatic/holidays/top3-day";
 import { restOfSpainLabel } from "@/lib/programmatic/spain-2027/day-copy";
@@ -168,11 +169,82 @@ function Dec7Spain({ b }: { b: Dec7SpainBlock }) {
   );
 }
 
+/** 4 Dec 2026 (41A, lib/programmatic/holidays/dec8-spain.ts): 8 December 2026 only, the Spain-wide question as searched, with the BOE. */
+function Dec8Answer({ b }: { b: Dec8Block }) {
+  return (
+    <p>
+      <strong>{b.question}</strong> {b.answer.before}
+      <a href={b.answer.boe.href} rel="noopener">
+        {b.answer.boe.label}
+      </a>
+      {b.answer.after}
+    </p>
+  );
+}
+
+/** 4 Dec 2026 (41A): what opens and closes on 8 December in Catalonia, then the 5-8 December bridge here and in the rest of Spain. */
+function Dec8Day({ b }: { b: Dec8Block }) {
+  return (
+    <>
+      <section aria-labelledby="que-abre-8-diciembre">
+        <h2 id="que-abre-8-diciembre">{b.opensHeading}</h2>
+        <ul>
+          {b.opens.map((item) => (
+            <li key={item.what}>
+              <strong>{item.what}:</strong> {item.text}
+              {item.link ? (
+                <>
+                  {" "}
+                  <Link href={item.link.href}>{item.link.label}</Link>.
+                </>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="puente-5-8-diciembre">
+        <h2 id="puente-5-8-diciembre">{b.bridgeHeading}</h2>
+        <div className="ci-table-scroll mt-4">
+          <table className="ci-local-table">
+            <caption className="pb-2 text-left text-sm text-[var(--color-muted)]">{b.bridgeCaption}</caption>
+            <thead>
+              <tr>
+                {b.bridgeHead.map((h) => (
+                  <th key={h} scope="col">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {b.bridgeRows.map((r) => (
+                <tr key={r.day}>
+                  <th scope="row" className="font-normal">
+                    {r.day}
+                  </th>
+                  <td>{r.catalonia}</td>
+                  <td>{r.spain}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          {b.bridgeAfter.before}
+          <Link href={b.bridgeAfter.link.href}>{b.bridgeAfter.link.label}</Link>
+          {b.bridgeAfter.after}
+        </p>
+      </section>
+    </>
+  );
+}
+
 export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLocale }) {
   const ui = DATE_UI[locale];
   const content = dateContent(iso, locale);
   const top3 = top3DayBlock(iso, locale);
   const dec7Spain = dec7SpainBlock(iso, locale);
+  const dec8 = dec8Block(iso, locale);
   const year = iso.slice(0, 4);
   // Tranche 4 (2027): the order, the BOE's national list, the 2027 shop calendar, the retail law and the
   // school order; then each council whose days are listed, or the DOGC order once it is out.
@@ -226,6 +298,8 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
           </div>
           <PastDayNotice next={pastNext} />
           <p className="ci-lead">{content.answer}</p>
+          {/* 4 Dec 2026 (41A): "¿El martes 8 de diciembre es festivo?" answered as searched, with the BOE, on the first screen. */}
+          {dec8 ? <Dec8Answer b={dec8} /> : null}
           {/* A 2027 page whose day also has a 2026 page: readers asking about the coming
               one land here too ("el 7 de diciembre es festivo en cataluña", 16 Nov 2026). */}
           {sameDay2026 ? (
@@ -266,6 +340,7 @@ export function DatePageView({ iso, locale }: { iso: DatePageIso; locale: DateLo
               en only; the Catalan page is the experiment's control and renders nothing here. */}
           {top3 ? <Top3Day b={top3} /> : null}
           {dec7Spain ? <Dec7Spain b={dec7Spain} /> : null}
+          {dec8 ? <Dec8Day b={dec8} /> : null}
           {/* 25 Nov 2026: 7 and 8 December 2026 link the same day of 2027 (the 2027 page links back to this one). */}
           {sameDay2027 ? (
             <p>

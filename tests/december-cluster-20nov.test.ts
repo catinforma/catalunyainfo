@@ -9,6 +9,7 @@ import { SHOPS } from "../src/lib/content/batch02/shops.ts";
 import { buildBody as buildSchoolGuide } from "../src/lib/content/school/publish.ts";
 import { LOCALES, type Locale } from "../src/lib/i18n/config.ts";
 import { REGIONS } from "../src/lib/programmatic/holidays/boe-2027.ts";
+import { dec8Block } from "../src/lib/programmatic/holidays/dec8-spain.ts";
 import { dateContent } from "../src/lib/programmatic/holidays/dates.ts";
 import { GUIDES } from "../src/lib/programmatic/holidays/links.ts";
 import { datePath } from "../src/lib/programmatic/holidays/paths.ts";
@@ -37,10 +38,14 @@ test("date pages: 7 and 8 December send the Spain-wide question to the Spain pag
 });
 
 test("8 December: the answer note says it is a holiday across Spain (BOE: '*' in all nineteen columns) and where the 7th is", () => {
-  const note = (locale: Locale) => dateContent(DEC8, locale).answerNote.join(" ");
-  assert.match(note("es"), /Es fiesta nacional en toda España/);
-  assert.match(note("ca"), /És festa nacional a tot Espanya/);
-  assert.match(note("en"), /national holiday across Spain/);
+  // 4 Dec 2026 (41A): the two notes became the block printed under the answer (dec8-spain.ts).
+  const note = (locale: Locale) => {
+    const b = dec8Block(DEC8, locale)!;
+    return [b.answer.before, b.answer.boe.label, b.answer.after, ...b.bridgeRows.map((r) => r.spain)].join(" ");
+  };
+  assert.match(note("es"), /^Sí, en toda España, .*es fiesta nacional/);
+  assert.match(note("ca"), /^Sí, a tot Espanya, .*és festa nacional/);
+  assert.match(note("en"), /^Yes, across Spain, .*national holiday/);
   for (const locale of LOCALES) assert.match(note(locale), /Melilla/, locale);
   // The lead (the answer) is unchanged: the national sentence is a note under it.
   assert.match(dateContent(DEC8, "es").answer, /^Sí\. El martes 8 de diciembre de 2026/);

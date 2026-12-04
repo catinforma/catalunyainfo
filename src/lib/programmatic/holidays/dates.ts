@@ -1,4 +1,5 @@
 import { barcelonaDec7Sentence } from "./barcelona-dec7";
+import { dec8Block, dec8ClosedTowns } from "./dec8-spain";
 import { SNAPSHOT, regionalDays, aranSwap, municipalities } from "./data";
 import { WHIT_MONDAY_2027, dateContent2027, isTranche4, whitMondayNotice } from "./dates-2027";
 import { caDayArticle, caDel, capitalize, type DateLocale, dayMonth, weekdayDayMonth, weekdayName } from "./format";
@@ -741,31 +742,28 @@ function baseDateContent(iso: DatePage, locale: DateLocale): DateContent {
   }
 
   if (iso === "2026-12-08") {
-    const eve = SNAPSHOT.localByDate[DEC7] ?? [];
-    const closed = shopsClosedAmongListed(iso);
-    return {
-      holiday: true,
-      answer: L(
+    // 4 Dec 2026 (41A, dec8-spain.ts): the two notes below the answer (national
+    // holiday; Monday 7 elsewhere) are now the block "¿El martes 8 de diciembre es
+    // festivo?" with the BOE reference, and the 5-8 December table; the shops
+    // section names the 21 towns of Resolució EMT/4342/2025, not only the listed ones.
+    const dec8 = dec8Block(iso, locale)!;
+    const closed = dec8ClosedTowns();
+    const dec8Answer = `${dec8.answer.before}${dec8.answer.boe.label}${dec8.answer.after}`;
+    const answer = L(
         `Sí. El ${long}, ${name}, és festiu a tot Catalunya (Ordre EMT/66/2025) i a la resta d'Espanya.`,
         `Sí. El ${long}, ${name}, es festivo en toda Cataluña (Orden EMT/66/2025) y en el resto de España.`,
         `Yes. ${long}, the ${name}, is a public holiday across Catalonia (Order EMT/66/2025) and the rest of Spain.`,
-      ),
-      answerNote: [
-        // 20 Nov 2026: "8 de diciembre es festivo" (265 impressions in 14 days at 8.0, no
-        // click) and "8 diciembre festivo" are Spain-wide questions. BOE-A-2025-21667,
-        // re-read 20 Nov 2026: "8 Inmaculada Concepción" carries "*" ("Fiesta Nacional
-        // no sustituible") in all nineteen columns.
-        L(
-          "És festa nacional a tot Espanya, que cap comunitat no pot canviar: la llista de festes laborals del 2026 (BOE del 28 d'octubre de 2025) la marca a les disset comunitats autònomes i a Ceuta i Melilla.",
-          "Es fiesta nacional en toda España, que ninguna comunidad puede cambiar: la relación de fiestas laborales de 2026 (BOE del 28 de octubre de 2025) la marca en las diecisiete comunidades autónomas y en Ceuta y Melilla.",
-          "It is a national holiday across Spain that no region can swap: the 2026 list of public holidays (BOE, 28 October 2025) marks it in all seventeen regions and in Ceuta and Melilla.",
-        ),
-        L(
-          `El dia abans, el dilluns 7, és feiner a Catalunya, tret dels ${placesPhrase(eve, "ca")} que hi tenen festa local. En canvi, és festiu a ${joinList(MONDAY_7_REGIONS.ca, "ca")}, que hi passen el diumenge 6: allà el pont va del dissabte 5 al dimarts 8.`,
-          `El día antes, el lunes 7, es laborable en Cataluña, salvo en los ${placesPhrase(eve, "es")} que tienen fiesta local. En cambio, es festivo en ${joinList(MONDAY_7_REGIONS.es, "es")}, que pasan a él el domingo 6: allí el puente va del sábado 5 al martes 8.`,
-          `The day before, Monday 7 December, is a working day in Catalonia except in the ${placesPhrase(eve, "en")} with a local holiday. It is a holiday, though, in ${joinList(MONDAY_7_REGIONS.en, "en")}, which move Sunday the 6th to it: there the long weekend runs from Saturday 5 to Tuesday 8.`,
-        ),
-      ],
+      );
+    return {
+      holiday: true,
+      answer,
+      // 20 Nov 2026: "8 de diciembre es festivo" (265 impressions in 14 days at 8.0, no
+      // click) and "8 diciembre festivo" are Spain-wide questions; since 4 Dec 2026 the
+      // block from dec8-spain.ts answers them (BOE-A-2025-21667, re-read 4 Dec 2026).
+      answerNote: [],
+      // FAQPage keeps its one question, the H1, answered with the lead and the
+      // block's question and answer printed right under it.
+      faq: [{ question: dateQuestion(iso, locale), answer: [answer, dec8.question, dec8Answer].join(" ") }],
       notice: noticeFor(iso, locale),
       restOfSpain: {
         label: L(
@@ -793,9 +791,9 @@ function baseDateContent(iso: DatePage, locale: DateLocale): DateContent {
           title: L("Botigues", "Tiendas", "Shops"),
           paragraphs: [
             L(
-              `Les botigues poden obrir a la majoria de municipis: el 8 de desembre és un dels dos dies municipals per defecte (Ordre EMT/77/2025, article 6), i Barcelona també l'ha triat (Resolució EMT/4342/2025). Entre els ${municipalities().length} municipis d'aquest recull, no és dia d'obertura a ${names(closed)}.`,
-              `Las tiendas pueden abrir en la mayoría de municipios: el 8 de diciembre es uno de los dos días municipales por defecto (Orden EMT/77/2025, artículo 6), y Barcelona también lo ha elegido (Resolución EMT/4342/2025). Entre los ${municipalities().length} municipios de esta guía, no es día de apertura en ${names(closed)}.`,
-              `Shops may open in most towns: 8 December is one of the two default municipal opening days (Order EMT/77/2025, article 6), and Barcelona has chosen it too (Resolution EMT/4342/2025). Among the ${municipalities().length} towns covered here, it is not an opening day in ${names(closed)}.`,
+              `Les botigues poden obrir a la majoria de municipis: el 8 de desembre és un dels dos dies municipals per defecte (Ordre EMT/77/2025, article 6), i Barcelona també l'ha triat (Resolució EMT/4342/2025). No és dia d'obertura als ${closed.length} municipis que han triat altres dies (la mateixa resolució): ${names(closed)}.`,
+              `Las tiendas pueden abrir en la mayoría de municipios: el 8 de diciembre es uno de los dos días municipales por defecto (Orden EMT/77/2025, artículo 6), y Barcelona también lo ha elegido (Resolución EMT/4342/2025). No es día de apertura en los ${closed.length} municipios que han elegido otros días (la misma resolución): ${names(closed)}.`,
+              `Shops may open in most towns: 8 December is one of the two default municipal opening days (Order EMT/77/2025, article 6), and Barcelona has chosen it too (Resolution EMT/4342/2025). It is not an opening day in the ${closed.length} towns that chose other days (the same resolution): ${names(closed)}.`,
             ),
             L(
               "Poder obrir no vol dir que obrin: cada botiga decideix.",

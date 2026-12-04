@@ -454,7 +454,11 @@ test("structured data: FAQPage and Dataset on the 2027 pages, from what the page
         }
       } else assert.equal(faq.mainEntity.length, 1, `${iso} ${locale}`);
       assert.equal(faq.mainEntity[0]!.name, dateQuestion(iso, locale));
-      assert.equal(faq.mainEntity[0]!.acceptedAnswer.text, [c.answer, ...c.answerNote].join(" "));
+      // 4 Dec 2026 (41A): 8 December's answer is followed by the printed "¿El martes 8 de diciembre es festivo?" block (dec8-spain.ts).
+      if (iso === "2026-12-08") {
+        assert.ok(faq.mainEntity[0]!.acceptedAnswer.text.startsWith(`${c.answer} `), `${iso} ${locale}`);
+        assert.match(faq.mainEntity[0]!.acceptedAnswer.text, /BOE-A-2025-21667/);
+      } else assert.equal(faq.mainEntity[0]!.acceptedAnswer.text, [c.answer, ...c.answerNote].join(" "));
     }
     assert.equal(dateDataset(iso, "ca"), null, iso);
   }

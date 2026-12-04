@@ -23,8 +23,8 @@
    "files": 3
   },
   "block:shopsChristmas": {
-   "date": "2026-12-03T10:36:46.471Z",
-   "fingerprint": "v1:85b6d5c621bcc0d2bb4f502d67dc68be",
+   "date": "2026-12-04T02:06:23.000Z",
+   "fingerprint": "v1:eaef7576404698a8f101d4fb4d8aad24",
    "files": 25
   },
   "block:touristTax": {
@@ -113,9 +113,9 @@
    "files": 13
   },
   "holidays": {
-   "date": "2026-12-04T01:53:06.725Z",
-   "fingerprint": "v1:fe9436ed0076fa9f64f1978a95acd2a0",
-   "files": 61
+   "date": "2026-12-04T08:59:19.569Z",
+   "fingerprint": "v1:ac45ddebed19902552a67c6815c84f6c",
+   "files": 62
   },
   "holidays-report": {
    "date": "2026-12-02T09:26:51.802Z",
