@@ -571,24 +571,8 @@ function baseDateContent(iso: DatePage, locale: DateLocale): DateContent {
       { title: L("Botigues", "Tiendas", "Shops"), paragraphs: [shopsWorkingDay(iso, shopsOpenOn(iso))] },
       { title: L("Escoles", "Escuelas", "Schools"), paragraphs: [christmas ? schoolChristmas : schoolWorkingDay(wd)] },
     ];
-    if (christmas) {
-      sections.push({
-        title: L("Transport", "Transporte", "Getting around"),
-        paragraphs: [
-          iso === DEC24
-            ? L(
-                "Per saber a quina hora tanca el metro de Barcelona la Nit de Nadal, mira la guia d'horaris del metro.",
-                "Para saber a qué hora cierra el metro de Barcelona en Nochebuena, mira la guía de horarios del metro.",
-                "For when the Barcelona metro closes on Christmas Eve, see the metro hours guide.",
-              )
-            : L(
-                "Per saber com funciona el metro de Barcelona la nit de Cap d'Any, mira la guia d'horaris del metro; per a la nit a Barcelona, la guia de Cap d'Any.",
-                "Para saber cómo funciona el metro de Barcelona en Nochevieja, mira la guía de horarios del metro; para la noche en Barcelona, la guía de Nochevieja.",
-                "For how the Barcelona metro runs on New Year's Eve, see the metro hours guide; for the night itself, the New Year's Eve guide.",
-              ),
-        ],
-      });
-    }
+    // 4 Dec 2026 (43A): the metro pointer section is gone; the "what opens" block
+    // (christmas-opens.ts, DatePage.tsx) gives the day's metro, bus and train hours.
     const guides: GuideKey[] =
       iso === DEC24
         ? ["christmasTraditions", "christmasBarcelona", "shops", "metroHours", "school", "workCalendar"]
@@ -888,7 +872,7 @@ function baseDateContent(iso: DatePage, locale: DateLocale): DateContent {
       sections: [
         { title: L("Botigues", "Tiendas", "Shops"), paragraphs: [shopsLaw, next27] },
         { title: L("Escoles", "Escuelas", "Schools"), paragraphs: [schoolChristmas] },
-        { title: L("Transport", "Transporte", "Getting around"), paragraphs: [metroPointer] },
+        // 4 Dec 2026 (43A): no "Transport" pointer; the "what opens" block gives the day's hours.
       ],
       guides: ["christmasTraditions", "christmasBarcelona", "shops", "decemberBridgeSpain", "metroHours", "workCalendar", "holidayToday"],
     };
@@ -955,22 +939,7 @@ function baseDateContent(iso: DatePage, locale: DateLocale): DateContent {
               ),
         ],
       },
-      {
-        title: L("Transport", "Transporte", "Getting around"),
-        paragraphs: [
-          isNewYear
-            ? L(
-                `La nit del 31 de desembre és vigília de festiu. ${metroPointer} Per a la nit de Cap d'Any a Barcelona, mira també la guia de Cap d'Any.`,
-                `La noche del 31 de diciembre es víspera de festivo. ${metroPointer} Para la Nochevieja en Barcelona, mira también la guía de Nochevieja.`,
-                `The night of 31 December is the eve of a public holiday. ${metroPointer} For New Year's Eve in Barcelona, see also the New Year's Eve guide.`,
-              )
-            : L(
-                `La nit del 5 al 6 és vigília de festiu. ${metroPointer}`,
-                `La noche del 5 al 6 es víspera de festivo. ${metroPointer}`,
-                `The night of 5 January is the eve of a public holiday. ${metroPointer}`,
-              ),
-        ],
-      },
+      // 4 Dec 2026 (43A): no "Transport" pointer; the "what opens" block gives the day's hours.
     ],
     guides: isNewYear
       ? ["newYear", "shops", "metroHours", "workCalendar", "school", "holidayToday"]

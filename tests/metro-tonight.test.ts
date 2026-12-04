@@ -128,12 +128,13 @@ test("Christmas 2026-27 table: standing rules on this season's days, last season
   const { christmasMetroRows, bridgeLine } = await import("../src/lib/content/batch02/hours.ts");
   const en = christmasMetroRows("en");
   assert.deepEqual(en.map((r) => r[1]), [
-    "until 23:00 (standing timetable)", // Thu 24 Dec
-    "until 2:00 (standing timetable)", // Fri 25 Dec
-    "all night (standing timetable)", // Sat 26 Dec
-    "all night (standing timetable)", // Thu 31 Dec
-    "until 2:00 (standing timetable)", // Fri 1 Jan
-    "until 2:00 (standing timetable)", // Tue 5 Jan, eve of Epiphany
+    // 4 Dec 2026: TMB's 2026-27 notice (press room, 04.12.2026) covers 24 Dec-5 Jan; 6 Jan keeps the standing rule.
+    "until 23:00 (2026-27)", // Thu 24 Dec
+    "5:00 to 2:00 (2026-27)", // Fri 25 Dec
+    "all night (2026-27)", // Sat 26 Dec
+    "all night, until 2:00 on 2 January (2026-27)", // Thu 31 Dec
+    "non-stop until 2:00 (2026-27)", // Fri 1 Jan
+    "until 2:00 (2026-27)", // Tue 5 Jan, eve of Epiphany
     "until midnight (standing timetable)", // Wed 6 Jan
   ]);
   assert.match(en[1]?.[2] ?? "", /\(2025\)$/);

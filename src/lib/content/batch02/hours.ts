@@ -443,7 +443,9 @@ const COPY: Record<Locale, T> = {
  * dateWindow until 7 Jan 2027 (the nightly cron re-renders pages carrying one), and
  * the December-bridge line in its own window until 9 Dec.
  */
-export const METRO_XMAS_AS_OF = "2026-12-03";
+// 4 Dec 2026 (worker 43A): TMB's 2026-27 notice is out (press room, 04.12.2026 11:18, "El transport públic de TMB, a
+// punt per al Nadal 2026") and filled as ANNOUNCED_2026_27.metro; every day it gives matches the standing rules.
+export const METRO_XMAS_AS_OF = "2026-12-04";
 
 /**
  * Re-read TMB's press room by each date (a test fails otherwise): ATM's joint
