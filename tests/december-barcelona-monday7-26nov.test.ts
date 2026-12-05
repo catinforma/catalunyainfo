@@ -77,7 +77,8 @@ test("bridge guide: key facts say Barcelona and the shops' Monday; FAQ has the B
     assert.match(facts[2]!.value, monday[locale], `${locale}: Monday fact`);
     assert.match(facts[5]!.value, shops[locale], `${locale}: shops fact`);
     const faq = faqOf(blocks);
-    assert.equal(faq.length, 8, `${locale}: FAQ length`);
+    // 5 Dec 2026 (47C): + "which is the next long weekend?" (nextBridgeFaq).
+    assert.equal(faq.length, 9, `${locale}: FAQ length`);
     assert.ok(faq.some((f) => f.question === barcelonaDec7Question(locale) && f.answer === barcelonaDec7Answer(locale)), `${locale}: Barcelona FAQ`);
     assert.ok(faq.some((f) => sixth[locale].test(f.question)), `${locale}: 6 Dec FAQ`);
     assert.ok(faq.some((f) => /Purísima|Puríssima/.test(f.question)), `${locale}: Purísima FAQ`);

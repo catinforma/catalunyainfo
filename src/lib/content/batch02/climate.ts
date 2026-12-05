@@ -5,6 +5,7 @@ import { reservoirsSentence } from "@/lib/content/audit-links";
 import { PATHS as TOOL_PATHS } from "@/lib/content/home-tools";
 
 import { CLIMATE_MONTHS, monthAnchor, monthHeading } from "./climate-anchors";
+import { BARCELONA_DAYS, IGN, WINTER_2026 } from "./winter-start";
 import { SUN_COPY, SUN_SOURCES, SUN_VERIFIED, daylightLine, daylightText, eventsLine, packLine, sunMonth, sunRows } from "./climate-months";
 import {
   b2Related,
@@ -403,10 +404,19 @@ const JANUARY_LINK: Record<Locale, string> = {
   es: `Qué abre, qué pasa y los festivos de enero, día a día: ${b2link("barcelonaWinter", "es", "Barcelona en enero y febrero de 2027")}.`,
   en: `What's open, what's on and the January holidays, day by day: ${b2link("barcelonaWinter", "en", "Barcelona in January and February 2027")}.`,
 };
+/**
+ * 5 Dec 2026 (worker 47C): "cuando empieza el invierno en barcelona" (45 impressions at 6.0 in 14 days, no
+ * click) got only a link here; the December section now gives the answer itself, from winter-start.ts (IGN,
+ * re-read 5 Dec 2026: «comenzará el día 21 de diciembre de 2026 a las 21 horas 50 minutos hora oficial
+ * peninsular»; the IGN's Barcelona 2026 table, line 21, December «814 1725»), and the AEMET's climatological
+ * winter (1 December to 28 February, its seasonal report). Body only.
+ */
+const BCN_WINTER_DAY = BARCELONA_DAYS.find((d) => d.date === WINTER_2026.start);
+const hm = (t: readonly [number, number]) => `${t[0]}:${String(t[1]).padStart(2, "0")}`;
 const WINTER_START_LINK: Record<Locale, string> = {
-  ca: `El dia més curt de l'any i l'hora exacta en què comença l'hivern: ${b2link("winterStart", "ca", "quan comença l'hivern")}.`,
-  es: `El día más corto del año y la hora exacta en que empieza el invierno: ${b2link("winterStart", "es", "cuándo empieza el invierno")}.`,
-  en: `The shortest day of the year and the exact time winter begins: ${b2link("winterStart", "en", "when winter starts in Spain")}.`,
+  ca: `A Barcelona, l'hivern astronòmic comença el 21 de desembre de 2026 a les ${WINTER_2026.time} (hora peninsular, [IGN](${IGN.winter}))${BCN_WINTER_DAY ? `: aquell dia, el més curt de l'any, el sol surt a les ${hm(BCN_WINTER_DAY.rise)} i es pon a les ${hm(BCN_WINTER_DAY.set)}` : ""}. Per a l'AEMET, l'hivern climatològic va de l'1 de desembre al 28 de febrer. Amb la previsió de l'hivern: ${b2link("winterStart", "ca", "quan comença l'hivern")}.`,
+  es: `En Barcelona, el invierno astronómico empieza el 21 de diciembre de 2026 a las ${WINTER_2026.time} (hora peninsular, [IGN](${IGN.winter}))${BCN_WINTER_DAY ? `: ese día, el más corto del año, el sol sale a las ${hm(BCN_WINTER_DAY.rise)} y se pone a las ${hm(BCN_WINTER_DAY.set)}` : ""}. Para la AEMET, el invierno climatológico va del 1 de diciembre al 28 de febrero. Con la previsión del invierno: ${b2link("winterStart", "es", "cuándo empieza el invierno")}.`,
+  en: `In Barcelona, astronomical winter begins on 21 December 2026 at ${WINTER_2026.time} (peninsular time, [IGN](${IGN.winterEn}))${BCN_WINTER_DAY ? `: that day, the shortest of the year, the sun rises at ${hm(BCN_WINTER_DAY.rise)} and sets at ${hm(BCN_WINTER_DAY.set)}` : ""}. For AEMET, climatological winter runs from 1 December to 28 February. With the winter outlook: ${b2link("winterStart", "en", "when winter starts in Spain")}.`,
 };
 
 const RAINY_LINK: Record<Locale, string> = {

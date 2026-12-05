@@ -424,7 +424,8 @@ function glance2026(locale: Locale, facts: Announcements, past: { times: { label
   }[locale];
   const show = facts.newYearShow?.endTime ? christmasAnswerRows(locale, ["newYearShow"], facts) : [past.times, past.price];
   const metro = ANNOUNCED_2026_27.metro ? [...christmasAnswerRows(locale, ["metroNewYear"], facts), station] : [past.metro];
-  return [...show, ...metro, ...christmasAnswerRows(locale, ["openNewYear"], facts)];
+  // 5 Dec 2026 (worker 47C): the Fira de Reis on the Gran Via, open daily over New Year (council, re-read 5 Dec).
+  return [...show, ...metro, ...christmasAnswerRows(locale, ["openNewYear", "firaReis"], facts)];
 }
 
 const RELATED = ["newYearChanges", "christmasBarcelona", "hours", "shops", "winterSales", "barcelonaWinter", "montjuic", "workCalendar", "christmas", "barcelonaHub"] as const;

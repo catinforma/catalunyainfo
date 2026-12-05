@@ -301,6 +301,31 @@ export const PROGRAMME_2026_27 = {
   },
 } as const;
 
+/**
+ * 5 Dec 2026 (worker 47C): the Fira de Reis in one answer for the tourist guides' "at a glance" boxes
+ * (Christmas, December, New Year's Eve, January-February, La Boqueria): place, dates, the council's daily
+ * hours, stall count and free entry, all from PROGRAMME_2026_27.firaReis (nothing retyped). The council's
+ * activity page was re-read with curl on 5 Dec 2026 at 13:13 CET: "Des de 16/12/2026 al 06/01/2027", "Cada
+ * dia d'11.00 h a 21.00 h Entrada Gratuïta", "més de 170 parades de joguines tradicionals, regals, artesania
+ * i llaminadures", "s'instal·la del 16 de desembre a la matinada del 6 de gener" (unchanged since 4 Dec). It
+ * still lists no metro or bus line, so none is printed. Lives here, beside the data, so christmas-answers.ts
+ * and family-markets.ts can both use it without an import cycle.
+ */
+export const FIRA_REIS_REREAD = "2026-12-05";
+
+export function firaReisAnswer(locale: Locale): { label: string; value: string } {
+  const f = PROGRAMME_2026_27.firaReis;
+  const when = span(f.from, f.to, locale);
+  return {
+    label: "Fira de Reis",
+    value: {
+      ca: `${f.place.ca.charAt(0).toUpperCase()}${f.place.ca.slice(1)}, ${when}, ${f.hours.ca}: més de ${f.stallsOver} parades de joguines, regals, artesania i llaminadures, entrada gratuïta ([Ajuntament](${f.activityUrl})). L'Ajuntament diu que hi és fins a la matinada del 6 de gener.`,
+      es: `${f.place.es.charAt(0).toUpperCase()}${f.place.es.slice(1)}, ${when}, ${f.hours.es}: más de ${f.stallsOver} puestos de juguetes, regalos, artesanía y golosinas, entrada gratuita ([Ayuntamiento](${f.activityUrl})). El Ayuntamiento dice que está hasta la madrugada del 6 de enero.`,
+      en: `${f.place.en}, ${when}, ${f.hours.en}: over ${f.stallsOver} stalls of toys, gifts, crafts and sweets, free entry ([City Council](${f.activityUrl})). The City Council says it stays until the early hours of 6 January.`,
+    }[locale],
+  };
+}
+
 /** The window a 2026-27 announcement must fall in. */
 export const SEASON = { from: "2026-11-01", to: "2027-01-31" } as const;
 

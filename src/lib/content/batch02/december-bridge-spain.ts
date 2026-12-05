@@ -1,17 +1,20 @@
 import type { Block } from "@/lib/content/blocks";
-import { WEEKDAY_NAMES, addDays, daysBetween, shortDate, weekdayIndex } from "@/lib/content/holidays/calendar";
+import { planFor, type Plan } from "@/lib/content/holidays/bridges";
+import { WEEKDAY_NAMES, addDays, daysBetween, holidayOn, shortDate, weekdayIndex } from "@/lib/content/holidays/calendar";
 import type { Locale } from "@/lib/i18n/config";
 import { BOE_2026, REGION_WIDE_LOCAL, boeRegionsOn2026 } from "@/lib/programmatic/holidays/boe-2026";
-import { BOE_2027, REGIONS, REGION_NAME, boeRegionsOn, type Region } from "@/lib/programmatic/holidays/boe-2027";
+import { BOE_2027, BOE_2027_ROWS, REGIONS, REGION_NAME, boeDatesFor, boeRegionsOn, type Region } from "@/lib/programmatic/holidays/boe-2027";
 import { joinList } from "@/lib/programmatic/holidays/names";
 import { datePath } from "@/lib/programmatic/holidays/paths";
 import { COMMUNITIES_AZ, names } from "@/lib/programmatic/spain-2027/communities";
-import { communityPath, spainBridgesPath, spainHubPath } from "@/lib/programmatic/spain-2027/paths";
+import { SPAIN_BRIDGES } from "@/lib/programmatic/spain-2027/main-urls";
+import { communityPath, indexableDayPages, spainBridgesPath, spainDayPath, spainHubPath } from "@/lib/programmatic/spain-2027/paths";
 import { calcPath } from "@/lib/programmatic/calculators/paths";
 import { leavePath } from "@/lib/programmatic/leave-2027/copy";
 import { HUB_PATHS as SCHOOL_HUB_PATHS } from "@/lib/content/school-spain/regions";
 
 import { LOCAL_MONDAY_7, runWords, type Run } from "./december-bridge";
+import { span } from "./festive";
 import { SHOPS } from "./shops";
 import { bridgeShopsParagraph } from "./shops-spain-december";
 import { trafficBlocks, trafficSources } from "./traffic-dec-2026";
@@ -584,6 +587,146 @@ export const SPAIN_BRIDGE_META: Record<Locale, { path: string; title: string; se
 /* Body                                                                       */
 /* -------------------------------------------------------------------------- */
 
+/* -------------------------------------------------------------------------- */
+/* The next long weekends of 2027 (5 Dec 2026, worker 47C)                    */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * 5 Dec 2026 (worker 47C): after 8 December this page's queries die ("en qué
+ * comunidades es festivo el 7 de diciembre", 3,873 impressions at 8.4 in
+ * 14 days), so the body also answers "¿cuál es el próximo puente?" for every
+ * community, January-June 2027. Every cell comes from the BOE's 2027 list
+ * (BOE_2027_ROWS, BOE-A-2026-21254, re-read on boe.es 5 Dec 2026 13:14 CET:
+ * "6 Epifanía del Señor" marked in all 19 columns, "25 Jueves Santo" in 17,
+ * "26 Viernes Santo" in 19, "29 Lunes de Pascua" in 6, "1 Fiesta del Trabajo"
+ * in 19) through `holidays/bridges.ts` (`planFor`, one rule for every page):
+ * each community's own BOE days count as off. National days get a row each;
+ * Easter is grouped by the run it gives (Thursday-Sunday, Friday-Monday or
+ * Thursday-Monday). Days that only some communities have, on a Monday or a
+ * Friday (or a Tuesday or Thursday, one day of leave), go in one line under
+ * the table. No weekday is printed before a day number (the page's weekday
+ * test reads those as December 2026 or January 2027): it goes in brackets.
+ * The full year, community by community, is the Spain-wide bridges page,
+ * linked at the end.
+ */
+export const NEXT_SPAIN_FROM = "2027-01-01";
+export const NEXT_SPAIN_UNTIL = "2027-06-30";
+
+export interface NextSpainGroup {
+  regions: Region[];
+  plan: Plan | null;
+}
+
+/** The national days (marked in all nineteen columns) of the window, in date order. */
+export function nextSpainNationalDays(): string[] {
+  return [...new Set(BOE_2027_ROWS.filter((r) => r.date >= NEXT_SPAIN_FROM && r.date <= NEXT_SPAIN_UNTIL && REGIONS.every((g) => r.marks[g])).map((r) => r.date))];
+}
+
+/** One group per distinct plan around `iso`, each community counting its own BOE days as off. */
+export function nextSpainGroups(iso: string): NextSpainGroup[] {
+  const groups = new Map<string, NextSpainGroup>();
+  for (const region of REGIONS) {
+    const plan = planFor(iso, new Set(boeDatesFor(region)));
+    const key = plan ? `${plan.take.join(",")}|${plan.from}|${plan.to}` : "none";
+    const group = groups.get(key);
+    if (group) group.regions.push(region);
+    else groups.set(key, { regions: [region], plan });
+  }
+  return [...groups.values()];
+}
+
+const NEXT_LABEL: Record<string, Record<Locale, string>> = {
+  "2027-03-26": { es: "Semana Santa", ca: "Setmana Santa", en: "Easter" },
+};
+
+/** "[26 de marzo](/es/festivos/2027/dia/26-marzo/) (viernes)": linked where the day page is indexable. */
+function nextDayCell(iso: string, locale: Locale): string {
+  const label = shortDate(iso, locale);
+  const day = indexableDayPages(locale).includes(iso) ? `[${label}](${spainDayPath(iso, locale)})` : label;
+  return `${day} (${wd(iso, locale)})`;
+}
+
+/** "4 y 5 de enero": the leave, with no weekday before the numbers. */
+function plainDays(dates: readonly string[], locale: Locale): string {
+  const sameMonth = dates.every((d) => d.slice(0, 7) === dates[0]?.slice(0, 7));
+  return joinList(dates.map((d, i) => (sameMonth && i < dates.length - 1 ? dayNumber(d) : shortDate(d, locale))), locale);
+}
+
+export function nextSpainRows(locale: Locale): string[][] {
+  const daysWord = { es: "días", ca: "dies", en: "days" }[locale];
+  const national = nextSpainNationalDays();
+  return national.flatMap((iso) =>
+    nextSpainGroups(iso).map((g) => {
+      const name = NEXT_LABEL[iso]?.[locale] ?? cap(holidayOn(iso)?.name[locale] ?? "");
+      const where = g.regions.length === REGIONS.length ? { es: "Toda España", ca: "Tot Espanya", en: "All of Spain" }[locale] : cap(shortList(g.regions, locale));
+      if (!g.plan) return [name, nextDayCell(iso, locale), where, "—", { es: `Sin puente: cae en ${wd(iso, locale)}`, ca: `Sense pont: cau en ${wd(iso, locale)}`, en: `None: it falls on a ${wd(iso, locale)}` }[locale]];
+      const plan = g.plan;
+      // The run's weekday holidays that are not another row's (Easter: Thursday and Friday, Friday and Monday, or all three).
+      const own = boeDatesFor(g.regions[0]!).filter((d) => d >= plan.from && d <= plan.to && (d === iso || !national.includes(d)) && weekdayIndex(d) !== 0 && weekdayIndex(d) !== 6);
+      const days = joinList((own.length ? own : [iso]).map((d) => nextDayCell(d, locale)), locale);
+      const leave = plan.take.length === 0 ? { es: "Ninguno", ca: "Cap", en: "None" }[locale] : `${plan.take.length} (${plainDays(plan.take, locale)})`;
+      return [name, days, where, leave, `${plan.days} ${daysWord}: ${span(plan.from, plan.to, locale)}`];
+    }),
+  );
+}
+
+/** Days only some communities have, January-June 2027, that make a long weekend with no leave or with one day. */
+export function nextRegionalDays(): { date: string; regions: Region[]; leave: number }[] {
+  const national = new Set(nextSpainNationalDays());
+  const dates = [...new Set(BOE_2027_ROWS.filter((r) => r.date > "2027-01-06" && r.date <= NEXT_SPAIN_UNTIL && !national.has(r.date)).map((r) => r.date))].sort();
+  return dates.flatMap((date) => {
+    const regions = boeRegionsOn(date);
+    const k = weekdayIndex(date);
+    const leave = k === 1 || k === 5 ? 0 : k === 2 || k === 4 ? 1 : -1;
+    // Holy Thursday and Easter Monday are in the Easter rows; a day only Ceuta and Melilla have is left out.
+    if (leave < 0 || communities(regions).length === 0 || ["2027-03-25", "2027-03-29"].includes(date)) return [];
+    return [{ date, regions, leave }];
+  });
+}
+
+export function nextSpainBridgesBlocks(locale: Locale): Block[] {
+  const rows = nextSpainRows(locale);
+  const regional = nextRegionalDays();
+  const item = (d: { date: string; regions: Region[] }) => `${nextDayCell(d.date, locale)}, ${shortList(d.regions, locale)}`;
+  const free = regional.filter((d) => d.leave === 0).map(item);
+  const one = regional.filter((d) => d.leave === 1).map(item);
+  const link = `[${{ es: "puentes 2027 en España", ca: "ponts 2027 a Espanya", en: "2027 long weekends in Spain" }[locale]}](${SPAIN_BRIDGES[locale]})`;
+  const heading = {
+    es: "¿Cuál es el próximo puente? Reyes, Semana Santa y mayo de 2027",
+    ca: "Quin és el proper pont? Reis, Setmana Santa i maig del 2027",
+    en: "When is the next long weekend? Epiphany, Easter and May 2027",
+  }[locale];
+  const intro = {
+    es: "Pasado el puente de diciembre, estos son los festivos nacionales hasta junio de 2027 y el puente que hace cada uno, comunidad por comunidad, según la relación de fiestas laborales de 2027 (BOE del 13 de octubre de 2026):",
+    ca: "Passat el pont de desembre, aquests són els festius nacionals fins al juny del 2027 i el pont que fa cadascun, comunitat per comunitat, segons la relació de festes laborals del 2027 (BOE del 13 d'octubre de 2026):",
+    en: "After the December bridge, these are Spain's national holidays up to June 2027 and the long weekend each one makes, region by region, from the 2027 list of public holidays (BOE, 13 October 2026):",
+  }[locale];
+  const caption = { es: "Próximos puentes en España (enero-junio de 2027)", ca: "Propers ponts a Espanya (gener-juny del 2027)", en: "Next long weekends in Spain (January-June 2027)" }[locale];
+  const headers = {
+    es: ["Festivo", "Día", "Dónde", "Días que pides", "Puente"],
+    ca: ["Festiu", "Dia", "On", "Dies que demanes", "Pont"],
+    en: ["Holiday", "Day", "Where", "Leave you book", "Long weekend"],
+  }[locale];
+  const note = {
+    es: "Cálculo de CatalunyaInfo para quien trabaja de lunes a viernes, con los festivos de cada comunidad en el BOE y sin fiestas locales.",
+    ca: "Càlcul de CatalunyaInfo per a qui treballa de dilluns a divendres, amb els festius de cada comunitat al BOE i sense festes locals.",
+    en: "CatalunyaInfo's calculation for a Monday-to-Friday week, with each region's BOE holidays and no local ones.",
+  }[locale];
+  const regionalLine = free.length || one.length
+    ? {
+        es: `Además, hay puentes que solo tienen algunas comunidades.${free.length ? ` Sin pedir días: ${free.join("; ")}.` : ""}${one.length ? ` Pidiendo un día: ${one.join("; ")}.` : ""}`,
+        ca: `A més, hi ha ponts que només tenen algunes comunitats.${free.length ? ` Sense demanar dies: ${free.join("; ")}.` : ""}${one.length ? ` Demanant un dia: ${one.join("; ")}.` : ""}`,
+        en: `Some regions also have long weekends of their own.${free.length ? ` With no leave: ${free.join("; ")}.` : ""}${one.length ? ` With one day of leave: ${one.join("; ")}.` : ""}`,
+      }[locale]
+    : "";
+  const closing = {
+    es: `Todos los puentes de 2027, comunidad por comunidad y hasta diciembre, están en ${link}.`,
+    ca: `Tots els ponts del 2027, comunitat per comunitat i fins al desembre, són a ${link}.`,
+    en: `Every 2027 long weekend, region by region and through December, is in ${link}.`,
+  }[locale];
+  return [...h2(heading, intro), table(caption, headers, rows, note), ...paras(...[regionalLine, closing].filter(Boolean))];
+}
+
 const RELATED = ["loteriaNadal", "decemberBridge", "workCalendar", "bridges2027", "holidayToday"] as const;
 
 /**
@@ -1071,6 +1214,7 @@ function bodyEs(): Block[] {
       `El miércoles 6 de enero, Epifanía del Señor, también es festivo en las 17 comunidades y en Ceuta y Melilla: ninguna lo ha cambiado por otra fiesta, según la relación de 2027 que publicó el BOE el 13 de octubre de 2026.`,
       `**Puente de Reyes 2027.** Al caer en miércoles, no hay puente sin pedir días. Pidiendo el lunes 4 y el martes 5 salen ${reyes.run.days} días seguidos, ${runWords(reyes.run, L)}; pidiendo el jueves 7 y el viernes 8 salen ${reyesWeekend.run.days} días, ${runWords(reyesWeekend.run, L)}. Y quien junte las dos semanas de Navidad con esos dos días tiene ${all.run.days} días seguidos, ${runWords(all.run, L)}, por ${all.leave.length} días de vacaciones.`,
     ),
+    ...nextSpainBridgesBlocks(L),
     ...h2(
       "Si vives en Cataluña: el 7 se trabaja",
       `En Cataluña el lunes 7 es laborable, salvo en los ${local} municipios que lo tienen como fiesta local, y el único festivo del puente es el martes 8. A cambio, el sábado 26, Sant Esteve, sí es festivo. Lo explicamos con detalle, con colegios y tiendas, en ${b2link("decemberBridge", L, "el puente de diciembre en Cataluña")}.`,
@@ -1173,6 +1317,7 @@ function bodyCa(): Block[] {
       `Per Reis, el 6 de gener de 2027 cau en dimecres i és festiu a tot Espanya: demanant el dilluns 4 i el dimarts 5 surten ${reyes.run.days} dies seguits, ${runWords(reyes.run, L)}.`,
       schoolChristmasLine(L),
     ),
+    ...nextSpainBridgesBlocks(L),
     ...trafficBlocks("spain", "ca"),
     ...h2("Obren les botigues pel pont de desembre?", bridgeShopsParagraph(L)),
     ...h2(
@@ -1255,6 +1400,7 @@ function bodyEn(): Block[] {
       `New Year's Day 2027 is a Friday and a holiday everywhere: ${newYear.run.days} days, ${runWords(newYear.run, L)}. **Epiphany (6 January 2027)** is a Wednesday and a holiday in every region: no region swapped it, according to the 2027 list. Taking Monday 4 and Tuesday 5 off gives ${reyes.run.days} days in a row, ${runWords(reyes.run, L)}; taking Thursday 7 and Friday 8 off gives ${reyesWeekend.run.days} days, ${runWords(reyesWeekend.run, L)}.`,
       schoolChristmasLine(L),
     ),
+    ...nextSpainBridgesBlocks(L),
     ...trafficBlocks("spain", "en"),
     ...h2("Are shops open over the December long weekend?", bridgeShopsParagraph(L)),
     ...h2(
