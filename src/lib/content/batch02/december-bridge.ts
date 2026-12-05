@@ -5,6 +5,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { FAIRS_BRIDGE_WEATHER } from "@/lib/programmatic/christmas-fairs/bridge";
 import { fairsHubPath } from "@/lib/programmatic/christmas-fairs/paths";
 import { barcelonaDec7, barcelonaDec7Answer, barcelonaDec7Question } from "@/lib/programmatic/holidays/barcelona-dec7";
+import { caAl } from "@/lib/programmatic/holidays/format";
 import { datePath, isDatePage } from "@/lib/programmatic/holidays/paths";
 
 import { calendarLine } from "./christmas-season-links";
@@ -417,7 +418,7 @@ export function nextBridgesBlocks(locale: Locale): Block[] {
     en: "CatalunyaInfo's calculation for a Monday-to-Friday week; it leaves out local holidays and does not replace your employer's calendar.",
   }[locale];
   const after = {
-    ca: `El pont que més rendeix de l'hivern és el de Reis: demanant el ${plainDates(reyes.take, "ca", true)} tens ${reyes.days} dies seguits, ${span(reyes.from, reyes.to, "ca")} (les vacances escolars de Nadal duren fins al ${shortDate(school, "ca")}). Sense demanar cap dia, la Setmana Santa en dona ${easter.days}, ${span(easter.from, easter.to, "ca")}, i l'1 de maig cau en ${mayDay}. Els dotze festius del 2027, amb tots els ponts i les festes locals de les grans ciutats, són a ${guide}.`,
+    ca: `El pont que més rendeix de l'hivern és el de Reis: demanant el ${plainDates(reyes.take, "ca", true)} tens ${reyes.days} dies seguits, ${span(reyes.from, reyes.to, "ca")} (les vacances escolars de Nadal duren fins ${caAl(shortDate(school, "ca"))}). Sense demanar cap dia, la Setmana Santa en dona ${easter.days}, ${span(easter.from, easter.to, "ca")}, i l'1 de maig cau en ${mayDay}. Els dotze festius del 2027, amb tots els ponts i les festes locals de les grans ciutats, són a ${guide}.`,
     es: `El puente que más rinde del invierno es el de Reyes: pidiendo el ${plainDates(reyes.take, "es", true)} tienes ${reyes.days} días seguidos, ${span(reyes.from, reyes.to, "es")} (las vacaciones escolares de Navidad duran hasta el ${shortDate(school, "es")}). Sin pedir ningún día, la Semana Santa da ${easter.days}, ${span(easter.from, easter.to, "es")}, y el 1 de mayo cae en ${mayDay}. Los doce festivos de 2027, con todos los puentes y las fiestas locales de las grandes ciudades, están en ${guide}.`,
     en: `The winter's best bridge is Epiphany: taking ${plainDates(reyes.take, "en")} off gives ${reyes.days} days in a row, ${span(reyes.from, reyes.to, "en")} (school Christmas holidays run to ${shortDate(school, "en")}). With no leave at all, Easter gives ${easter.days}, ${span(easter.from, easter.to, "en")}, and 1 May falls on a ${mayDay}. All twelve 2027 holidays, with every long weekend and the largest towns' local holidays, are in ${guide}.`,
   }[locale];

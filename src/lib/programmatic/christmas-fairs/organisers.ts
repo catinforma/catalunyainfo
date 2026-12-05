@@ -1984,7 +1984,8 @@ export const ORGANISER_FAIRS: readonly OrganiserFair[] = [
     place: "Plaça Major i Baixada de la Seu",
     url: MANRESA_AGENDA,
     publisher: "Ajuntament de Manresa (agenda L'Apuntador, Manresa Turisme)",
-    readOn: "2026-11-24",
+    // Re-read 5 Dec 2026 13:15 CET (head): same dates, hours and places; no postponement.
+    readOn: "2026-12-05",
     quote:
       "Del 12/12/2026 10:00 al 13/12/2026 20:00 … Horaris de la fira. Dissabte 12 de desembre de 10h a 20h a la Plaça Major. Diumenge 13 de desembre 10h a 20h a la Plaça Major i a la Baixada de la Seu.",
     replaces: "vm32:24032442",
