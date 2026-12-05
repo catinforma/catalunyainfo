@@ -2,7 +2,8 @@ import type { Locale } from "@/lib/i18n/config";
 
 import { joinList } from "@/lib/programmatic/holidays/names";
 
-import { dayDate, dayList } from "./festive";
+import { townPath } from "@/lib/programmatic/christmas-fairs/paths";
+import { dayDate, dayList, firaReisAnswer } from "./festive";
 import { LAW_CLOSING } from "./shops-christmas";
 import { granRecapteMention } from "./gran-recapte";
 import {
@@ -626,12 +627,24 @@ const MARKETS_COPY: Record<Locale, MKT> = {
  * on Sundays?" FAQ gets the same line. Until BOQUERIA_CHRISTMAS_REREAD_BY.
  */
 const BOQUERIA_XMAS_TITLE: Record<Locale, string> = {
-  ca: "La Boqueria per Nadal (2026-27)",
-  es: "La Boqueria en Navidad (2026-27)",
-  en: "La Boqueria over Christmas 2026-27",
+  ca: "La Boqueria i les fires per Nadal (2026-27)",
+  es: "La Boqueria y los mercados en Navidad (2026-27)",
+  en: "La Boqueria and the markets over Christmas 2026-27",
 };
 
 const SUNDAYS_FAQ_THIS_SEASON: Record<Locale, string> = { ca: "Aquest Nadal:", es: "Esta Navidad:", en: "This Christmas:" };
+
+/**
+ * 5 Dec 2026 (worker 47C): the Christmas street market a visitor of La Boqueria asks about next, the Fira de
+ * Reis on the Gran Via (16 Dec-6 Jan, daily 11:00-21:00, free; festive.ts firaReisAnswer, council page re-read
+ * 5 Dec 2026), with the link to every Barcelona Christmas market. Body only (box under the lead).
+ */
+function firaReisMarketRow(locale: Locale): AnswerRow {
+  const row = firaReisAnswer(locale);
+  const page = townPath(locale, "barcelona");
+  const more = { ca: `Totes les fires: [fires de Nadal a Barcelona](${page}).`, es: `Todos los mercados: [mercados de Navidad en Barcelona](${page}).`, en: `Every market: [Christmas markets in Barcelona](${page}).` }[locale];
+  return { label: row.label, value: `${row.value} ${more}` };
+}
 
 function marketsBody(locale: Locale) {
   const t = MARKETS_COPY[locale];
@@ -642,7 +655,7 @@ function marketsBody(locale: Locale) {
   const faqItems = t.faq.map((item) => (/Sundays|domingos|diumenges/.test(item.question) ? { ...item, answer: `${item.answer} ${SUNDAYS_FAQ_THIS_SEASON[locale]} ${sundays}` } : item));
   return [
     lead(t.lead),
-    keyFacts(BOQUERIA_XMAS_TITLE[locale], [xmas]),
+    keyFacts(BOQUERIA_XMAS_TITLE[locale], [xmas, firaReisMarketRow(locale)]),
     callout("official", verifiedLine(locale, VERIFIED), t.note),
     ...h2(t.hTitle),
     table(t.hCaption, t.hHeaders, t.hRows, t.hNote),

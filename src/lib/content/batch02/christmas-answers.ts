@@ -8,7 +8,7 @@ import { caAl, caDel, caEl } from "@/lib/programmatic/holidays/format";
 import { SANTA_LLUCIA_2026 } from "./christmas";
 import { ANNOUNCED_2026_27, shortCell, type DayKey } from "./christmas-transport";
 import { BOQUERIA_HOLIDAY_OPENINGS_2026_27, BOQUERIA_HOURS, boqueriaHolidaysRow, type AnswerRow } from "./family-markets";
-import { ANNOUNCED_2026, DAYS, PROGRAMME_2026_27, dateYear, dayDate, dayList, span, type Announcements } from "./festive";
+import { ANNOUNCED_2026, DAYS, PROGRAMME_2026_27, dateYear, dayDate, dayList, firaReisAnswer, span, type Announcements } from "./festive";
 import { ANNOUNCED_2027 } from "./reis";
 import { CHRISTMAS_SOURCES, LAW_CLOSING } from "./shops-christmas";
 
@@ -163,9 +163,9 @@ function placaNadalRow(locale: Locale): AnswerRow {
 function firaReisPhrase(locale: Locale): string {
   const f = PROGRAMME_2026_27.firaReis;
   return {
-    ca: `la Fira de Reis, a la ${f.place.ca}, ${span(f.from, f.to, "ca")}`,
-    es: `la Fira de Reis, en la ${f.place.es}, ${span(f.from, f.to, "es")}`,
-    en: `the Fira de Reis on the ${f.place.en}, ${span(f.from, f.to, "en")}`,
+    ca: `la Fira de Reis, a la ${f.place.ca}, ${span(f.from, f.to, "ca")}, ${f.hours.ca}`,
+    es: `la Fira de Reis, en la ${f.place.es}, ${span(f.from, f.to, "es")}, ${f.hours.es}`,
+    en: `the Fira de Reis on the ${f.place.en}, ${span(f.from, f.to, "en")}, ${f.hours.en}`,
   }[locale];
 }
 
@@ -183,16 +183,15 @@ function fairsRow(locale: Locale): AnswerRow {
   };
 }
 
+/**
+ * 5 Dec 2026 (worker 47C): the row now carries the council's daily hours, stall count and free entry
+ * (festive.ts firaReisAnswer, activity page re-read 5 Dec 2026) and links every market with its hours.
+ */
 function firaReisRow(locale: Locale): AnswerRow {
-  const f = PROGRAMME_2026_27.firaReis;
-  return {
-    label: "Fira de Reis",
-    value: {
-      ca: `${capFirst(f.place.ca)}, ${span(f.from, f.to, "ca")} ([web de Nadal de l'Ajuntament](${f.url})).`,
-      es: `${capFirst(f.place.es)}, ${span(f.from, f.to, "es")} ([web de Navidad del Ayuntamiento](${f.url})).`,
-      en: `${f.place.en}, ${span(f.from, f.to, "en")} ([City Council Christmas site](${f.url})).`,
-    }[locale],
-  };
+  const row = firaReisAnswer(locale);
+  const page = townPath(locale, "barcelona");
+  const more = { ca: `Totes les fires: [fires de Nadal a Barcelona](${page}).`, es: `Todos los mercados: [mercados de Navidad en Barcelona](${page}).`, en: `Every market: [Christmas markets in Barcelona](${page}).` }[locale];
+  return { label: row.label, value: `${row.value} ${more}` };
 }
 
 const capFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

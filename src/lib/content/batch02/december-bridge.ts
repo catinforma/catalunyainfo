@@ -1,11 +1,11 @@
 import type { Block } from "@/lib/content/blocks";
-import { plansFor } from "@/lib/content/holidays/bridges";
+import { plansFor, type Plan } from "@/lib/content/holidays/bridges";
 import { HOLIDAYS_BY_YEAR, addDays, daysBetween, holidayOn, shortDate, weekdayIndex } from "@/lib/content/holidays/calendar";
 import type { Locale } from "@/lib/i18n/config";
 import { FAIRS_BRIDGE_WEATHER } from "@/lib/programmatic/christmas-fairs/bridge";
 import { fairsHubPath } from "@/lib/programmatic/christmas-fairs/paths";
 import { barcelonaDec7, barcelonaDec7Answer, barcelonaDec7Question } from "@/lib/programmatic/holidays/barcelona-dec7";
-import { datePath } from "@/lib/programmatic/holidays/paths";
+import { datePath, isDatePage } from "@/lib/programmatic/holidays/paths";
 
 import { calendarLine } from "./christmas-season-links";
 import { dayDate, range, span } from "./festive";
@@ -293,6 +293,158 @@ export function nextDecemberLine(locale: Locale): string {
   if (locale === "ca") return `El 2027 el pont torna: ${joinList(falls, "ca")}, de manera que demanant ${take} tindràs ${best.days} dies seguits; tots els ponts de l'any són a ${link}.`;
   if (locale === "es") return `En 2027 el puente vuelve: ${joinList(falls, "es")}, así que pidiendo ${take} tendrás ${best.days} días seguidos; todos los puentes del año están en ${link}.`;
   return `In 2027 the bridge is back: ${joinList(falls, "en")}, so taking ${take} off gives ${best.days} days in a row; every long weekend of the year is in ${link}.`;
+}
+
+/* -------------------------------------------------------------------------- */
+/* The next long weekends (5 Dec 2026, worker 47C)                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * 5 Dec 2026 (worker 47C): once 8 December has passed, the page's demand dies
+ * (GSC 29 Nov-5 Dec: the ES page's # links had ~11,000 impressions at position
+ * 4.3 with 2 clicks), so the body now also answers "¿cuál es el próximo
+ * puente?": the Catalonia-wide holidays of January-June 2027, the bridge each
+ * makes and the leave it takes. Computed from Ordre EMT/52/2026
+ * (`HOLIDAYS_BY_YEAR[2027]`, re-read on treball.gencat.cat 5 Dec 2026 13:14
+ * CET: "1 de gener, divendres 6 de gener, dimecres 26 de març, divendres 29 de
+ * març, dilluns 1 de maig, dissabte 24 de juny, dijous ...", i.e. each weekday
+ * after its date) by `holidays/bridges.ts`, the same rule as the 2027 bridges
+ * guide, which the section links for the rest of the year. No weekday is
+ * printed before a day number (the page's weekday test reads those as
+ * December 2026): the weekday goes in brackets after the date.
+ *
+ * The Catalan Easter Monday date page (/ca/festius/dia/29-marc-2027/) is the
+ * control of pair P3 in config/top3-portfolio.json (frozen to 30 Dec): it is
+ * not linked from here, so the pair's inbound links stay as they were.
+ */
+export const NEXT_BRIDGES_UNTIL = "2027-06-30";
+const NEXT_BRIDGES_HELD_LINKS: readonly string[] = ["/ca/festius/dia/29-marc-2027/"];
+
+export interface NextBridge {
+  /** The Catalonia-wide holidays of the row (Good Friday and Easter Monday share one). */
+  dates: string[];
+  /** Null when the holiday falls on a weekend. */
+  plan: Plan | null;
+}
+
+export function nextBridges(): NextBridge[] {
+  const year = HOLIDAYS_BY_YEAR[2027] ?? [];
+  const out: NextBridge[] = [];
+  for (const p of plansFor(year.map((h) => h.date))) {
+    if (p.date > NEXT_BRIDGES_UNTIL) continue;
+    const last = out[out.length - 1];
+    if (p.plan && last?.plan && last.plan.from === p.plan.from && last.plan.to === p.plan.to && last.plan.take.join() === p.plan.take.join()) {
+      last.dates.push(p.date);
+      continue;
+    }
+    out.push({ dates: [p.date], plan: p.plan });
+  }
+  return out;
+}
+
+/** "4 i 5 de gener" / "4 y 5 de enero" / "4 and 5 January": no weekday before the numbers. */
+function plainDates(dates: readonly string[], locale: Locale, article = false): string {
+  const sameMonth = dates.every((d) => d.slice(0, 7) === dates[0]?.slice(0, 7));
+  // With `article`, every day after the first gets its own: "4 i el 5 de gener" (the sentence says the first "el").
+  const the = (d: string, i: number) => (article && i > 0 && locale !== "en" ? (locale === "ca" && ["01", "11"].includes(d.slice(8, 10)) ? "l'" : "el ") : "");
+  return joinList(
+    dates.map((d, i) => `${the(d, i)}${sameMonth && i < dates.length - 1 ? String(Number(d.slice(8, 10))) : shortDate(d, locale)}`),
+    locale,
+  );
+}
+
+/** "[6 de gener](/ca/festius/dia/6-gener-2027/) (dimecres)". */
+function nextDateCell(iso: string, locale: Locale): string {
+  const label = shortDate(iso, locale);
+  const path = isDatePage(iso) ? datePath(locale, iso) : null;
+  const day = path && !NEXT_BRIDGES_HELD_LINKS.includes(path) ? `[${label}](${path})` : label;
+  return `${day} (${WEEKDAYS[locale][weekdayIndex(iso)]})`;
+}
+
+export function nextBridgeRows(locale: Locale): string[][] {
+  const daysWord = { ca: "dies", es: "días", en: "days" }[locale];
+  return nextBridges().map((row) => {
+    const names = joinList(row.dates.map((d) => holidayOn(d)?.name[locale] ?? ""), locale);
+    // English: "Good Friday and Easter Monday" would read "Easter Monday 26 March" to the weekday test once the cells are joined.
+    const name = row.dates.length > 1 && locale === "en" ? `Easter (${names})` : cap(names);
+    const when = row.dates.map((d) => nextDateCell(d, locale)).join(locale === "en" ? " and " : { ca: " i ", es: " y " }[locale]);
+    if (!row.plan) {
+      const sat = WEEKDAYS[locale][weekdayIndex(row.dates[0]!)];
+      return [name, when, { ca: `Sense pont: cau en ${sat}`, es: `Sin puente: cae en ${sat}`, en: `None: it falls on a ${sat}` }[locale], "—"];
+    }
+    const run = `${row.plan.days} ${daysWord}: ${span(row.plan.from, row.plan.to, locale)}`;
+    const leave =
+      row.plan.take.length === 0
+        ? { ca: "Cap", es: "Ninguno", en: "None" }[locale]
+        : `${row.plan.take.length} (${plainDates(row.plan.take, locale)})`;
+    return [name, when, cap(run), leave];
+  });
+}
+
+/** The section: a table of January-June 2027 and one paragraph on Reyes and Easter, linking the 2027 guide. */
+export function nextBridgesBlocks(locale: Locale): Block[] {
+  const rows = nextBridges();
+  const reyes = rows.find((r) => r.dates.includes("2027-01-06"))?.plan;
+  const easter = rows.find((r) => r.dates.includes("2027-03-26"))?.plan;
+  const may = rows.find((r) => r.dates.includes("2027-05-01"));
+  if (!reyes || !easter || !may) return [];
+  const mayDay = WEEKDAYS[locale][weekdayIndex("2027-05-01")];
+  const school = BRIDGE_DAYS.schoolChristmasTo;
+  const guide = b2link("bridges2027", locale, { ca: "ponts 2027 a Catalunya", es: "puentes 2027 en Cataluña", en: "long weekends 2027 in Catalonia" }[locale]);
+  const heading = {
+    ca: "Quin és el proper pont? Els de gener a juny del 2027",
+    es: "¿Cuál es el próximo puente? Los de enero a junio de 2027",
+    en: "When is the next long weekend? January to June 2027",
+  }[locale];
+  const intro = {
+    ca: "Passada la Puríssima, aquests són els festius de tot Catalunya fins al juny del 2027, segons el calendari laboral oficial (Ordre EMT/52/2026, DOGC de l'1 d'abril de 2026), i el pont que fa cadascun:",
+    es: "Pasada la Purísima, estos son los festivos de toda Cataluña hasta junio de 2027, según el calendario laboral oficial (Orden EMT/52/2026, DOGC del 1 de abril de 2026), y el puente que hace cada uno:",
+    en: "After la Puríssima, these are Catalonia's public holidays up to June 2027, from the official work calendar (Order EMT/52/2026, DOGC, 1 April 2026), and the long weekend each one makes:",
+  }[locale];
+  const caption = {
+    ca: "Propers ponts a Catalunya (gener-juny del 2027)",
+    es: "Próximos puentes en Cataluña (enero-junio de 2027)",
+    en: "Next long weekends in Catalonia (January-June 2027)",
+  }[locale];
+  const headers = {
+    ca: ["Festiu", "Dia", "Pont", "Vacances per demanar"],
+    es: ["Festivo", "Día", "Puente", "Vacaciones que pedir"],
+    en: ["Holiday", "Day", "Long weekend", "Leave to book"],
+  }[locale];
+  const note = {
+    ca: "Càlcul de CatalunyaInfo per a una setmana de dilluns a divendres; no inclou les festes locals ni substitueix el calendari de la teva empresa.",
+    es: "Cálculo de CatalunyaInfo para una semana de lunes a viernes; no incluye las fiestas locales ni sustituye el calendario de tu empresa.",
+    en: "CatalunyaInfo's calculation for a Monday-to-Friday week; it leaves out local holidays and does not replace your employer's calendar.",
+  }[locale];
+  const after = {
+    ca: `El pont que més rendeix de l'hivern és el de Reis: demanant el ${plainDates(reyes.take, "ca", true)} tens ${reyes.days} dies seguits, ${span(reyes.from, reyes.to, "ca")} (les vacances escolars de Nadal duren fins al ${shortDate(school, "ca")}). Sense demanar cap dia, la Setmana Santa en dona ${easter.days}, ${span(easter.from, easter.to, "ca")}, i l'1 de maig cau en ${mayDay}. Els dotze festius del 2027, amb tots els ponts i les festes locals de les grans ciutats, són a ${guide}.`,
+    es: `El puente que más rinde del invierno es el de Reyes: pidiendo el ${plainDates(reyes.take, "es", true)} tienes ${reyes.days} días seguidos, ${span(reyes.from, reyes.to, "es")} (las vacaciones escolares de Navidad duran hasta el ${shortDate(school, "es")}). Sin pedir ningún día, la Semana Santa da ${easter.days}, ${span(easter.from, easter.to, "es")}, y el 1 de mayo cae en ${mayDay}. Los doce festivos de 2027, con todos los puentes y las fiestas locales de las grandes ciudades, están en ${guide}.`,
+    en: `The winter's best bridge is Epiphany: taking ${plainDates(reyes.take, "en")} off gives ${reyes.days} days in a row, ${span(reyes.from, reyes.to, "en")} (school Christmas holidays run to ${shortDate(school, "en")}). With no leave at all, Easter gives ${easter.days}, ${span(easter.from, easter.to, "en")}, and 1 May falls on a ${mayDay}. All twelve 2027 holidays, with every long weekend and the largest towns' local holidays, are in ${guide}.`,
+  }[locale];
+  return [...h2(heading, intro), table(caption, headers, nextBridgeRows(locale), note), ...paras(after)];
+}
+
+/** The FAQ answer to "which is the next bridge?", from the same rows. */
+export function nextBridgeFaq(locale: Locale): { question: string; answer: string } {
+  const rows = nextBridges();
+  const first = rows[0]?.plan;
+  const reyes = rows.find((r) => r.dates.includes("2027-01-06"))?.plan;
+  const easter = rows.find((r) => r.dates.includes("2027-03-26"))?.plan;
+  const question = {
+    ca: "Quin és el proper pont després del de desembre?",
+    es: "¿Cuál es el próximo puente después del de diciembre?",
+    en: "When is the next long weekend after the December one?",
+  }[locale];
+  if (!first || !reyes || !easter) return { question, answer: "" };
+  const firstDay = WEEKDAYS[locale][weekdayIndex(first.from)];
+  return {
+    question,
+    answer: {
+      ca: `Cap d'Any: l'1 de gener de 2027 cau en ${firstDay} i dona ${first.days} dies, ${span(first.from, first.to, "ca")}, sense vacances. Per Reis, demanant el ${plainDates(reyes.take, "ca", true)}, en surten ${reyes.days}, ${span(reyes.from, reyes.to, "ca")}. El següent sense demanar res és la Setmana Santa, ${span(easter.from, easter.to, "ca")}.`,
+      es: `Año Nuevo: el 1 de enero de 2027 cae en ${firstDay} y da ${first.days} días, ${span(first.from, first.to, "es")}, sin vacaciones. En Reyes, pidiendo el ${plainDates(reyes.take, "es", true)}, salen ${reyes.days}, ${span(reyes.from, reyes.to, "es")}. El siguiente sin pedir nada es la Semana Santa, ${span(easter.from, easter.to, "es")}.`,
+      en: `New Year: 1 January 2027 falls on a ${firstDay} and gives ${first.days} days, ${span(first.from, first.to, "en")}, with no leave. For Epiphany, taking ${plainDates(reyes.take, "en")} off gives ${reyes.days}, ${span(reyes.from, reyes.to, "en")}. The next one with no leave is Easter, ${span(easter.from, easter.to, "en")}.`,
+    }[locale],
+  };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -585,6 +737,7 @@ export function buildDecemberBridgeBody(locale: Locale): Block[] {
         "Sense demanar cap dia, el dimarts 8 queda sol entre dos dies feiners. Per Nadal no cal demanar res per tenir tres dies: el 25 és divendres i el 26, dissabte.",
         nextDecemberLine("ca"),
       ),
+      ...nextBridgesBlocks("ca"),
       ...h2(
         "I a la resta d'Espanya? On el dilluns 7 sí que és festiu",
         `Segons la relació de festes laborals del 2026 que va publicar el BOE el 28 d'octubre de 2025, el dilluns 7 de desembre és festiu a ${regions}. A Catalunya no, i tampoc a les Illes Balears, les Canàries, Castella-la Manxa, Galícia, Navarra, el País Basc, la Comunitat Valenciana ni Ceuta. El dimarts 8 és festiu a tot Espanya.`,
@@ -629,6 +782,7 @@ export function buildDecemberBridgeBody(locale: Locale): Block[] {
         { question: "Quins dies són festius al desembre del 2026 a Catalunya?", answer: "El dimarts 8 (la Immaculada), el divendres 25 (Nadal) i el dissabte 26 (Sant Esteve). A l'Aran, el 26 no és festiu." },
         { question: "Hi ha classe el 7 de desembre?", answer: "Depèn de l'escola: no és festiu escolar a tot Catalunya, però els centres poden fer-hi un dels seus quatre dies festius de lliure disposició. A Barcelona, el Consell d'Educació Municipal proposa que les escoles no facin classe aquell dia." },
         { question: "Obren les botigues el 8 de desembre a Barcelona?", answer: "Poden obrir: el dimarts 8 és un dels dos dies que Barcelona afegeix al calendari comercial del 2026. El diumenge 6 també és dia d'obertura." },
+        nextBridgeFaq("ca"),
       ]),
       ...paras(verifiedLine("ca", BRIDGE_VERIFIED)),
       ...b2Related([...RELATED], "ca"),
@@ -680,6 +834,7 @@ export function buildDecemberBridgeBody(locale: Locale): Block[] {
         "Sin pedir ningún día, el martes 8 queda suelto entre dos laborables. En Navidad no hace falta pedir nada para tener tres días: el 25 es viernes y el 26, sábado.",
         nextDecemberLine("es"),
       ),
+      ...nextBridgesBlocks("es"),
       ...h2(
         "¿Y en el resto de España? Dónde el lunes 7 sí es festivo",
         `Según la relación de fiestas laborales de 2026 que publicó el BOE el 28 de octubre de 2025, el lunes 7 de diciembre es festivo en ${regions}. En Cataluña no, y tampoco en Baleares, Canarias, Castilla-La Mancha, Galicia, Navarra, el País Vasco, la Comunidad Valenciana ni Ceuta. El martes 8 es festivo en toda España.`,
@@ -724,6 +879,7 @@ export function buildDecemberBridgeBody(locale: Locale): Block[] {
         { question: "¿Qué días son festivos en diciembre de 2026 en Cataluña?", answer: "El martes 8 (la Inmaculada), el viernes 25 (Navidad) y el sábado 26 (San Esteban). En Arán, el 26 no es festivo." },
         { question: "¿Hay clase el 7 de diciembre?", answer: "Depende del centro: no es festivo escolar en toda Cataluña, pero los centros pueden hacer ese día uno de sus cuatro días festivos de libre disposición. En Barcelona, el Consell d'Educació Municipal propone que los colegios no tengan clase ese día." },
         { question: "¿Abren las tiendas el 8 de diciembre en Barcelona?", answer: "Pueden abrir: el martes 8 es uno de los dos días que Barcelona añade al calendario comercial de 2026. El domingo 6 también es día de apertura." },
+        nextBridgeFaq("es"),
       ]),
       ...paras(verifiedLine("es", BRIDGE_VERIFIED)),
       ...b2Related([...RELATED], "es"),
@@ -774,6 +930,7 @@ export function buildDecemberBridgeBody(locale: Locale): Block[] {
       "Without booking anything, Tuesday the 8th is a single day off between two working days. At Christmas you get three days without booking any: the 25th is a Friday and the 26th a Saturday.",
       nextDecemberLine("en"),
     ),
+    ...nextBridgesBlocks("en"),
     ...h2(
       "What about the rest of Spain? Where Monday the 7th is a holiday",
       `According to the national list of 2026 public holidays published in the BOE (Spain's official state gazette) on 28 October 2025, Monday 7 December is a holiday in ${regions}. Not in Catalonia, nor in the Balearic Islands, the Canary Islands, Castilla-La Mancha, Galicia, Navarre, the Basque Country, the Valencian Community or Ceuta. Tuesday the 8th is a holiday everywhere in Spain.`,
@@ -818,6 +975,7 @@ export function buildDecemberBridgeBody(locale: Locale): Block[] {
       { question: "Which days are public holidays in Catalonia in December 2026?", answer: "Tuesday 8 (Immaculate Conception), Friday 25 (Christmas Day) and Saturday 26 (Sant Esteve). In Aran, the 26th is not a holiday." },
       { question: "Is there school on 7 December?", answer: "It depends on the school: it is not a school holiday across Catalonia, but schools may use one of their four free-choice days on it. In Barcelona, the municipal education council recommends that schools take that day off." },
       { question: "Are shops open on 8 December in Barcelona?", answer: "They may open: Tuesday the 8th is one of the two days Barcelona adds to its 2026 shopping calendar. Sunday the 6th is an opening day too." },
+      nextBridgeFaq("en"),
     ]),
     ...paras(verifiedLine("en", BRIDGE_VERIFIED)),
     ...b2Related([...RELATED], "en"),

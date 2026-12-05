@@ -355,7 +355,8 @@ test("the three existing surfaces link here once: the work calendar, the Decembe
   for (const locale of LOCALES) {
     const href = `](${b2href("bridges2027", locale)})`;
     assert.equal(JSON.stringify(buildHolidayBody(locale)).split(href).length - 1, 1, `work calendar -> bridges ${locale}`);
-    assert.equal(JSON.stringify(DECEMBER_BRIDGE.editions[locale].blocks).split(href).length - 1, 1, `December bridge -> bridges ${locale}`);
+    // 5 Dec 2026 (47C): plus the "next long weekend" section (January-June 2027), which hands on to this page.
+    assert.equal(JSON.stringify(DECEMBER_BRIDGE.editions[locale].blocks).split(href).length - 1, 2, `December bridge -> bridges ${locale}`);
     assert.equal(GUIDES.bridges2027[locale], b2href("bridges2027", locale));
     const line = bridgesLine(locale);
     assert.ok(line.before.includes(String(BRIDGE_COUNT)), locale);

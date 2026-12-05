@@ -41,7 +41,8 @@ import { LOCALES, type Locale } from "../src/lib/i18n/config.ts";
 import { BOE_2026, BOE_2026_ROWS, REGION_WIDE_LOCAL, boeRegionsOn2026 } from "../src/lib/programmatic/holidays/boe-2026.ts";
 import { BOE_2027_ROWS, REGIONS, REGION_NAME, boeRegionsOn, type BoeCode, type Region } from "../src/lib/programmatic/holidays/boe-2027.ts";
 import { DATE_PAGES, datePath } from "../src/lib/programmatic/holidays/paths.ts";
-import { spainPaths } from "../src/lib/programmatic/spain-2027/paths.ts";
+import { SPAIN_BRIDGES } from "../src/lib/programmatic/spain-2027/main-urls.ts";
+import { spainDayPaths, spainPaths } from "../src/lib/programmatic/spain-2027/paths.ts";
 import { calcPath } from "../src/lib/programmatic/calculators/paths.ts";
 import { leavePath } from "../src/lib/programmatic/leave-2027/copy.ts";
 
@@ -206,6 +207,9 @@ const PUBLISHED = new Set([
   ...LOCALES.map((locale) => calcPath("working-days", locale)),
   // 20 Nov 2026: Catalonia's readers go on to the 7 and 8 December date pages (code routes).
   ...DATE_PAGES.flatMap((iso) => LOCALES.map((locale) => datePath(locale, iso))),
+  // 5 Dec 2026 (47C): the "next long weekend" section links the 2027 day pages and the Spain-wide bridges page.
+  ...spainDayPaths(),
+  ...LOCALES.map((locale) => SPAIN_BRIDGES[locale]),
 ]);
 
 test("three valid editions on the registry paths, the Spanish one the fullest", () => {
