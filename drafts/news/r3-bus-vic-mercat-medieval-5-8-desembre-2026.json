@@ -1,0 +1,69 @@
+{
+  "id": "r3-bus-vic-mercat-medieval-5-8-desembre-2026",
+  "hub": {
+    "ca": "/ca/rodalies/r3/",
+    "es": "/es/rodalies/r3/"
+  },
+  "image": "/img/16x9/municipi-vic-placa-major.jpg",
+  "imageAlt": {
+    "ca": "La plaça Major de Vic",
+    "es": "La plaza Major de Vic"
+  },
+  "hubLabel": {
+    "ca": "Rodalies R3 avui: incidències i avisos",
+    "es": "Rodalies R3 hoy: incidencias y avisos"
+  },
+  "sources": [
+    {
+      "url": "https://rodalies.gencat.cat/ca/detalls/article/11_18_Mercat_Medieval",
+      "publisher": "Rodalies de Catalunya",
+      "title": "Reforç del servei durant el Mercat Medieval de Vic",
+      "quote": "Barcelona-Vic: bus cada 10 minuts entre les 8:00 h i les 17:00 h. • Vic-Barcelona: bus cada 10 minuts entre les 12:00 h i les 22:20 h. La resta del dia, es manté la freqüència habitual.",
+      "readAt": "2026-12-05T08:51:03+01:00"
+    },
+    {
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/11_18_Mercat_Medieval/Mercat-medieval-Vic_2026.pdf",
+      "publisher": "Rodalies de Catalunya",
+      "title": "Reforç del servei alternatiu de R3 de Barcelona a Vic, 5-6-7-8 desembre 2026 (cartell)",
+      "quote": "Barcelona Fabra i Puig Centelles de 6.50 a 15.20h Centelles Barcelona Fabra i Puig de 11.55 a 21.55h",
+      "readAt": "2026-12-05T08:52:00+01:00"
+    },
+    {
+      "url": "https://rodalies.gencat.cat/ca/detalls/article/02_02_PAT_R3",
+      "publisher": "Rodalies de Catalunya",
+      "title": "R3: Modificació del servei entre L'Hospitalet de Llobregat i Puigcerdà - La Tor de Querol",
+      "quote": "Els títols de transport dels serveis de Rodalies de Catalunya a la rodalia de Barcelona seran vàlids per accedir al servei alternatiu per carretera, sempre que hagin estat prèviament validats a l'estació d'origen.",
+      "readAt": "2026-12-05T08:51:30+01:00"
+    },
+    {
+      "url": "https://rodalies.gencat.cat/ca/detalls/article/11_11_R3_La-Garriga-Figaro",
+      "publisher": "Rodalies de Catalunya",
+      "title": "R3: Modificació del servei entre La Garriga i Figaró",
+      "quote": "Renfe estableix un pla alternatiu per carretera del 16 de novembre al 14 de desembre",
+      "readAt": "2026-12-05T08:51:04+01:00"
+    },
+    {
+      "url": "https://www.vicfires.cat/mercat-medieval-vic-2026",
+      "publisher": "Ajuntament de Vic (Vic Fires)",
+      "title": "Mercat Medieval Vic 2026",
+      "quote": "del 5 al 8 de desembre 2026 HORARI : Cada dia de 10h a 20h",
+      "readAt": "2026-12-05T08:51:47+01:00"
+    }
+  ],
+  "ca": {
+    "title": "R3: bus de Barcelona a Vic cada 10 minuts del 5 al 8 de desembre pel Mercat Medieval",
+    "seoTitle": "Bus de l'R3 a Vic cada 10 minuts del 5 al 8 de desembre",
+    "description": "Renfe reforça el bus alternatiu de l'R3 del 5 al 8 de desembre: de Fabra i Puig a Vic cada 10 minuts de 8 a 17 h, i de tornada de 12 a 22.20 h.",
+    "lead": "Del dissabte 5 al dimarts 8 de desembre, mentre duri el Mercat Medieval de Vic, Renfe reforça l'autobús que substitueix l'R3: de Barcelona Fabra i Puig a Vic en surt un cada 10 minuts de 8 a 17 h, i de Vic a Fabra i Puig, de 12 a 22.20 h.",
+    "body": "## Horaris del reforç\n\n- **Fabra i Puig – Vic:** un bus cada 10 minuts, de 8 a 17 h, a les hores en punt i als minuts 10, 20, 30, 40 i 50.\n- **Vic – Fabra i Puig:** un bus cada 10 minuts, de 12 a 22.20 h.\n- **Fabra i Puig – Centelles:** busos de reforç de 6.50 a 15.20 h, i de **Centelles a Fabra i Puig**, d'11.55 a 21.55 h.\n\nFora d'aquestes hores, el servei alternatiu manté la freqüència habitual.\n\n## Per què no hi ha tren de Barcelona a Vic\n\nAra mateix, els trens de l'R3 circulen entre Sant Martí de Centelles i Puigcerdà; entre Barcelona i Sant Martí de Centelles, Renfe fa el servei per carretera. A més, entre la Garriga i Figaró, Adif renova la via i el tram és tallat fins al **14 de desembre**. Els bitllets i abonaments de Rodalies de la rodalia de Barcelona valen per a l'autobús si s'han validat abans a l'estació d'origen.\n\n## El mercat\n\nEl Mercat Medieval de Vic és del 5 al 8 de desembre, cada dia de 10 a 20 h, al centre de la ciutat. L'Ajuntament recomana arribar-hi en transport públic i, abans de viatjar, consultar l'estat de l'R3. Les altres fires del pont són a les [fires de Nadal de Catalunya](/ca/fires-de-nadal/).\n\nEls avisos de l'R3 al moment, les estacions i l'horari oficial són a [Rodalies R3 avui](/ca/rodalies/r3/).",
+    "slug": "r3-bus-barcelona-vic-mercat-medieval-5-8-desembre-2026"
+  },
+  "es": {
+    "title": "R3: bus de Barcelona a Vic cada 10 minutos del 5 al 8 de diciembre por el Mercado Medieval",
+    "seoTitle": "Bus de la R3 a Vic cada 10 minutos del 5 al 8 de diciembre",
+    "description": "Renfe refuerza el bus alternativo de la R3 del 5 al 8 de diciembre: de Fabra i Puig a Vic cada 10 minutos de 8 a 17 h, y de vuelta de 12 a 22.20 h.",
+    "lead": "Del sábado 5 al martes 8 de diciembre, mientras dure el Mercado Medieval de Vic, Renfe refuerza el autobús que sustituye a la R3: de Barcelona Fabra i Puig a Vic sale uno cada 10 minutos de 8 a 17 h, y de Vic a Fabra i Puig, de 12 a 22.20 h.",
+    "body": "## Horarios del refuerzo\n\n- **Fabra i Puig – Vic:** un bus cada 10 minutos, de 8 a 17 h, a las horas en punto y a los minutos 10, 20, 30, 40 y 50.\n- **Vic – Fabra i Puig:** un bus cada 10 minutos, de 12 a 22.20 h.\n- **Fabra i Puig – Centelles:** buses de refuerzo de 6.50 a 15.20 h, y de **Centelles a Fabra i Puig**, de 11.55 a 21.55 h.\n\nFuera de esas horas, el servicio alternativo mantiene la frecuencia habitual.\n\n## Por qué no hay tren de Barcelona a Vic\n\nAhora mismo, los trenes de la R3 circulan entre Sant Martí de Centelles y Puigcerdà; entre Barcelona y Sant Martí de Centelles, Renfe presta el servicio por carretera. Además, entre la Garriga y Figaró, Adif renueva la vía y el tramo está cortado hasta el **14 de diciembre**. Los billetes y abonos de Rodalies del área de Barcelona valen para el autobús si se han validado antes en la estación de origen.\n\n## El mercado\n\nEl Mercado Medieval de Vic es del 5 al 8 de diciembre, cada día de 10 a 20 h, en el centro de la ciudad. El Ayuntamiento recomienda llegar en transporte público y, antes de viajar, consultar el estado de la R3. Las demás ferias del puente están en las [ferias de Navidad de Cataluña](/es/mercados-navidad/).\n\nLos avisos de la R3 al momento, las estaciones y el horario oficial están en [Rodalies R3 hoy](/es/rodalies/r3/).",
+    "slug": "r3-bus-barcelona-vic-mercado-medieval-5-8-diciembre-2026"
+  }
+}
