@@ -393,6 +393,23 @@ export const SEASON: SeasonNativity[] = [
     quote: "Dissabte 5 i diumenge 6: 19 h · Donatiu voluntari",
   },
   {
+    // Entered the agenda on 4 Dec 2026 at 17:06 (data_creacio), after the 42C read; added on 5 Dec (lot 47B).
+    // A three-day range with one daily timetable: every day of it (reading rules above).
+    id: "prullans",
+    town: "Prullans",
+    comarca: "Cerdanya",
+    name: "XX Pessebre Vivent de Prullans",
+    days: ["2026-12-05", "2026-12-06", "2026-12-07"],
+    times: "18:00-20:00",
+    price: { eur: 5 },
+    source: "agenda",
+    url: AGENDA("2026120400056"),
+    tickets: "https://entrades.pessebresvivents.cat/Show/Detail?Show=MjguMTIzMTIzMTMxMjM%3D",
+    readOn: "2026-12-05",
+    quote:
+      "2026-12-05 → 2026-12-07 · De 18 a 20 h · Preus: 5 € (entrada ordinària) i 3 € (nens i nenes de 5 a 12 anys) · Voltants de l'Església Parroquial de Sant Esteve",
+  },
+  {
     id: "corro-davall",
     town: "Corró d'Avall",
     municipality: "les Franqueses del Vallès",

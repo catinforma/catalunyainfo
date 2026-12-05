@@ -773,6 +773,26 @@ export const IMAGES: readonly ImportedImage[] = [
     "license": "CC BY-SA 2.0"
   },
   {
+    "key": "loteria-nadal-cua-madrid",
+    "url": "/images/loteria-nadal-cua-madrid.webp",
+    "width": 1920,
+    "height": 1080,
+    "blurDataUrl": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkAA4BaJZQCdADiUaBoqMgA/rNf5kGoxdlq1l9nJmU6AGtmQ5NlQTn+rwo6T6Z8AjvFHHziBzwoYxSsq80YKFYIoAAA",
+    "credit": "Barcex",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Madrid_-_Loter%C3%ADa_Navidad_-_141203_110431.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "key": "marato-tv3-seu-sant-joan-despi",
+    "url": "/images/marato-tv3-seu-sant-joan-despi.webp",
+    "width": 1920,
+    "height": 1080,
+    "blurDataUrl": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoQAAkAA4BaJZACdAD2CT6DQWeAAP6/b9uh9K/6XpL08LC8iRSu2KWlyQ5AgPFwBkD8Rc4LnRrKIN2AAAA=",
+    "credit": "Jorge Franganillo",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Televisi%C3%B3_de_Catalunya_(27114858596).jpg",
+    "license": "CC BY 2.0"
+  },
+  {
     "key": "medieval-hero",
     "url": "/images/medieval-hero.webp",
     "width": 1920,
@@ -1223,6 +1243,16 @@ export const IMAGES: readonly ImportedImage[] = [
     "license": "CC0"
   },
   {
+    "key": "pessebre-vivent-corbera-maria-josep",
+    "url": "/images/pessebre-vivent-corbera-maria-josep.webp",
+    "width": 1920,
+    "height": 1328,
+    "blurDataUrl": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwAgCdASoQAAsAA4BaJZACdAYrdVJTTCEpAAD+0HLSsEO8n7sVTQtVaH98h9AaB8j8jtOQ7v7ybTBMu9qrijpRs+wfvU/OToEwAPt7FUyeH/wJrjvj0CPvf+uA8Tt2XP5RRb800xXKAAAA",
+    "credit": "Alberto-g-rovi",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Pessebre_Vivent_de_Corbera-2017_(27).jpg",
+    "license": "CC BY 3.0"
+  },
+  {
     "key": "platges-barceloneta-passeig",
     "url": "/images/platges-barceloneta-passeig.webp",
     "width": 1920,
@@ -1295,6 +1325,16 @@ export const IMAGES: readonly ImportedImage[] = [
     "credit": "Enric",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:31_Vapor_Aymerich,_Amat_i_Jover,_rambla_d%27%C3%88gara_270_(Terrassa),_seu_del_mNACTEC.jpg",
     "license": "CC BY-SA 4.0"
+  },
+  {
+    "key": "salut-cuap-granollers",
+    "url": "/images/salut-cuap-granollers.webp",
+    "width": 1920,
+    "height": 1440,
+    "blurDataUrl": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwAgCdASoQAAwAA4BaJbACdAEfcYZD7LdwKAD9l9lyBYvMzFxrBmODmLYBao9/I2sBLAt9wtPf5kb58iEHrV1MVRIgUcycnVetvIpLW5g2DnTc7AaCmeKs3dXNjstv6JqJm3zQAAA=",
+    "credit": "Enric",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:057_Centre_d%27Urg%C3%A8ncies_d%27Atenci%C3%B3_Prim%C3%A0ria,_c._Mari%C3%A0_Sans_26_(Granollers).jpg",
+    "license": "CC BY 4.0"
   },
   {
     "key": "santa-tecla-tarragona-castells",
@@ -1455,6 +1495,16 @@ export const IMAGES: readonly ImportedImage[] = [
     "blurDataUrl": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoQAAsAA4BaJYgCdAEf3OMyhT5oAAD+8YY/fKaAZkDTDYwwPZxo2Chrp720NgVW6iJ0PqVV9RBUecQy8GqwajSb6N2gvNARE23qjUBmAAA=",
     "credit": "Noah Toro i Calzado",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Trens_de_Rodalies_Renfe_a_l%27Estaci%C3%B3_de_Fran%C3%A7a.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "key": "transit-ap7-vilafranca-penedes-cua",
+    "url": "/images/transit-ap7-vilafranca-penedes-cua.webp",
+    "width": 1920,
+    "height": 1440,
+    "blurDataUrl": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAwAA4BaJYgCdAEUot0MGdsAAM48hOWhEJohYyzVDZGK77rLRm8aXKiKj7fB45vLJV9DrQjljJZ/WWPC2QcMiAj4J4/BD/H+ckKAtlqOrm76K6pEusAA",
+    "credit": "Pere López Brosa",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:AP-7_-_Vilafranca_del_Pened%C3%A8s_-_P1140993.jpg",
     "license": "CC BY-SA 4.0"
   },
   {

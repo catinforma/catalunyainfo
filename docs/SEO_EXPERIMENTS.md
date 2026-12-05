@@ -18495,3 +18495,20 @@ Top 3 (tiendas abiertas 8 diciembre 2026 cataluña, es, 2026-12-04): barcelonaur
 **Publish.** Code routes: deploy only (no publish group). IndexNow: `/ca/eleccions/ /es/elecciones/ /en/elections/`.
 
 **Outcome:** _pending_
+
+## 2026-12-05 — Lot 47B: news photographs, the approval line under the byline, Prullans
+
+**URLs.** Every news piece (`/ca/actualitat/…`, `/es/actualidad/…`, `/en/news/…`, `type: "news"` only); `/ca/tradicions/pessebres-vivents-catalunya/` and its es/en editions (day-by-day table). No title, meta description, H1 or lead changed.
+
+**What changed.**
+- Five Commons photographs imported with the manifest pipeline (`images:import`; author, licence and file page in `images.ts`, printed under the hero): `pessebre-vivent-corbera-maria-josep` (Alberto-g-rovi, CC BY 3.0), `marato-tv3-seu-sant-joan-despi` (Jorge Franganillo, CC BY 2.0), `transit-ap7-vilafranca-penedes-cua` (Pere López Brosa, CC BY-SA 4.0), `loteria-nadal-cua-madrid` (Barcex, CC BY-SA 3.0, cropped to 16:9 to leave out an advertising sign), `salut-cuap-granollers` (Enric, CC BY 4.0). The drafts of the pessebres, Marató and pont traffic pieces point to the first three (live pieces: republishing needs a correction note, see the runbook).
+- Under the byline of every news piece: «Cada notícia l'aprova el fundador abans de publicar-se.» (es/en too). True of every piece of the news engine (owner's «ok», NEWS_RUNBOOK step 4); not on the strike/election guides marked up as NewsArticle, which predate that rule.
+- Living nativities: Prullans (Cerdanya) added from the Agenda Cultural (2026120400056, created 4 Dec 17:06, read 5 Dec): 5, 6 and 7 Dec, 18-20 h, 5 € (3 € from 5 to 12).
+
+**Top 3.** Not applicable: a factual data row, photographs and a trust line; no page's answer or title was reworked.
+
+**Hypothesis.** Discover picks a card image that shows the piece's subject; a photo of something else lowers the chance of a large card. The approval line is a trust signal for readers (and quality raters) on the pieces Google may treat as news.
+
+**Reviews.** 2026-12-19 (GSC Discover and News, `snapshot.py page /actualitat/ 14`), 2027-01-02 (28 d).
+
+**Outcome:** _pending_

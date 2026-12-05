@@ -208,3 +208,40 @@ test("every photograph in the runbook's approved table is a licensed 16:9 crop o
   assert.ok(keys.length >= 30, `${keys.length} keys`);
   for (const key of keys) assert.ok(servableCrop("16x9", `${key}.jpg`), `${key} is not servable`);
 });
+
+test("lot 47B: every news piece says, under its byline, that the founder approves it (and nothing more)", () => {
+  assert.equal(hubLine.NEWS_APPROVAL_NOTE.ca, "Cada notícia l'aprova el fundador abans de publicar-se.");
+  assert.equal(hubLine.NEWS_APPROVAL_NOTE.es, "Cada noticia la aprueba el fundador antes de publicarse.");
+  assert.equal(hubLine.NEWS_APPROVAL_NOTE.en, "Every news story is approved by the founder before it is published.");
+  for (const line of Object.values(hubLine.NEWS_APPROVAL_NOTE)) assert.doesNotMatch(line, /hum[àa]|human|revis|review/i);
+  const tpl = read("src/components/pages/EntryArticle.tsx");
+  // Only on the news engine's pieces (type "news"), right after the byline and before the hub line.
+  const branch = tpl.slice(tpl.indexOf('{entry.type === "news" ? ('), tpl.indexOf("<RecentNews locale={locale} path={entry.href}"));
+  assert.match(branch, /NEWS_APPROVAL_NOTE\[locale\]/);
+  assert.ok(branch.indexOf("NEWS_APPROVAL_NOTE[locale]") < branch.indexOf("newsHubTopLine(locale, newsHub)"));
+  assert.equal(tpl.match(/NEWS_APPROVAL_NOTE\[locale\]/g)?.length, 1);
+});
+
+test("lot 47B: the new news photographs are licensed, credited 16:9 crops of 1,200 px or more", async () => {
+  const { servableCrop } = await import("../src/lib/seo/discover-images.ts");
+  const { IMAGE_BY_KEY } = await import("../src/lib/content/images.ts");
+  for (const key of [
+    "pessebre-vivent-corbera-maria-josep",
+    "marato-tv3-seu-sant-joan-despi",
+    "transit-ap7-vilafranca-penedes-cua",
+    "loteria-nadal-cua-madrid",
+    "salut-cuap-granollers",
+  ]) {
+    const image = IMAGE_BY_KEY.get(key);
+    assert.ok(image?.credit && image.creditUrl?.startsWith("https://commons.wikimedia.org/wiki/File:") && image.license, `${key} credit`);
+    const found = servableCrop("16x9", `${key}.jpg`);
+    assert.ok(found && found.crop.width >= 1200, `${key} not servable at 16:9`);
+  }
+  for (const [file, key] of [
+    ["pessebres-vivents-pont-5-8-desembre-2026", "pessebre-vivent-corbera-maria-josep"],
+    ["marato-3cat-2026-13-desembre-com-donar", "marato-tv3-seu-sant-joan-despi"],
+    ["transit-pont-desembre-2026-operacio-sortida", "transit-ap7-vilafranca-penedes-cua"],
+  ]) {
+    assert.equal(JSON.parse(read(`drafts/news/${file}.json`)).image, `/img/16x9/${key}.jpg`);
+  }
+});
