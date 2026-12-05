@@ -9,6 +9,7 @@ import { phased } from "./election-after";
 import { INTERIOR_RESULTS_NOTE } from "./interior-results-note";
 import { handinPastCallout } from "./postal-handin";
 import { VOTING_AFTER } from "./voting-after";
+import { enLead2027, voters2027 } from "./voting-2027";
 import {
   b2link,
   b2Related,
@@ -370,12 +371,22 @@ const META: Record<Locale, { path: string; title: string; seoTitle: string; seoD
   },
   en: {
     path: "guides/how-to-vote-catalonia",
-    title: "How to vote in Spain's 2026 general election on 29 November: registration, polling stations and dates",
-    seoTitle: "2026 Spain general election dates, how to vote and register",
+    // 5 Dec 2026, owner's exception to the 28-day rule (docs/SEO_EXPERIMENTS.md, "2026-12-05 — Owner exception:
+    // how-to-vote EN"): 7,958 impressions in 7 days at 8.5 and 0.4 % CTR, all on the 29N election that is over.
+    // Title, H1, description, excerpt and the after-phase lead now answer for the next vote, the local elections of
+    // 23 May 2027, and for who can register (voting-2027.ts; INE cid=383 read 5 Dec 2026). The 29N rules and
+    // calendar stay below as the past election. Previous: "How to vote in Spain's 2026 general election on 29
+    // November: registration, polling stations and dates" / "2026 Spain general election dates, how to vote and
+    // register" / "Sunday 29 Nov, 9:00-20:00. Only Spanish citizens can vote; residents in Spain need not register.
+    // Every key date, from voter cards to the 19 Nov postal vote." / "Everything you need to vote in Spain's 29
+    // November general election in Catalonia: registration, where you vote, hours, ID, the postal vote and the full
+    // official calendar." The description's deadlines stay true as dates; VOTING_2027_REREAD_BY (31 Mar 2027).
+    title: "How to vote in Spain's next election, the local elections of 23 May 2027: who can vote and how to register",
+    seoTitle: "Spain's next election, 23 May 2027: how to vote and register",
     seoDescription:
-      "Sunday 29 Nov, 9:00-20:00. Only Spanish citizens can vote; residents in Spain need not register. Every key date, from voter cards to the 19 Nov postal vote.",
+      "Local elections Sun 23 May 2027. Spaniards need not register. EU citizens: declare by 30 Dec 2026; UK, Norway and 11 more: apply 1 Dec-15 Jan.",
     excerpt:
-      "Everything you need to vote in Spain's 29 November general election in Catalonia: registration, where you vote, hours, ID, the postal vote and the full official calendar.",
+      "Spain's next vote is the local elections of 23 May 2027: who can vote (Spaniards, EU citizens, the UK and 12 more nationalities), how to get onto the roll and by when, and the 29 November 2026 general election.",
   },
 };
 
@@ -979,14 +990,21 @@ function body(locale: Locale) {
   // each edition's queries ask. English: "how to register to vote" (1,602 impressions at 5.8 in 14 days), "how to vote",
   // "dates", "polling stations", so registration, where, hours and ID, then the calendar; "next elections in Catalonia"
   // (what the Catalan and Spanish queries ask first) moves down. ca/es keep it first and get registration after "where".
+  // 5 Dec 2026 (lot 47A, docs/SEO_EXPERIMENTS.md "2026-12-05 — Owner exception: how-to-vote EN"): after the vote,
+  // "who can vote on 23 May 2027" (voting-2027.ts, one variant per registration deadline) right under the callout in
+  // English, right after "next elections" in Catalan and Spanish (body only there).
+  const voters = [phased([], voters2027(locale))];
   const order =
     locale === "en"
-      ? [...register, ...where, ...day, ...calendar, withHandin(phased(h2(t.postTitle, ...t.post), []), [...h2(t.postTitle), handinPastCallout(locale, null)]), ...next]
-      : [...next, ...where, ...register, ...calendar, ...day, withHandin(phased(h2(t.postTitle, ...t.post), []), [...h2(t.postTitle), handinPastCallout(locale, null)])];
+      ? [...voters, ...register, ...where, ...day, ...calendar, withHandin(phased(h2(t.postTitle, ...t.post), []), [...h2(t.postTitle), handinPastCallout(locale, null)]), ...next]
+      : [...next, ...voters, ...where, ...register, ...calendar, ...day, withHandin(phased(h2(t.postTitle, ...t.post), []), [...h2(t.postTitle), handinPastCallout(locale, null)])];
+  // From 30 Nov the English lead is the 2027 one (voting-2027.ts, owner's exception of 5 Dec 2026); ca/es keep the
+  // 29N lead with its one clause corrected (voting-after.ts).
+  const afterLead = locale === "en" ? enLead2027() : [lead(handinLead(locale, leadAfter))];
   return [
     // The lead's one false clause from 30 Nov (voting-after.ts): "the next election is on 29 November".
     // From 26 Nov 14:00 the lead's postal deadlines read in the past (HANDIN_LEAD); from 30 Nov the after lead.
-    withHandin(phased([lead(t.lead)], [lead(handinLead(locale, leadAfter))]), [lead(handinLead(locale, t.lead))]),
+    withHandin(phased([lead(t.lead)], afterLead), [lead(handinLead(locale, t.lead))]),
     // 28 Nov 2026 (election weekend, body only): the short answers under the lead, until polling day (WEEKEND_FACTS).
     phased([keyFacts(WEEKEND_FACTS[locale].title, WEEKEND_FACTS[locale].items)], []),
     // 13 Nov 2026: "En català · En castellano · In English" under the answer (GSC: Spanish queries land on the English edition at position 3-6; docs/SEO_EXPERIMENTS.md, "13 Nov 2026 — 29N results night").
@@ -1001,7 +1019,8 @@ function body(locale: Locale) {
       CANDIDATES_LINK[locale] + b2link("candidates", locale, CANDIDATES_LABEL[locale]) + ".",
       `${POLLS_LINK[locale]}[${POLLS_LABEL[locale]}](${pollsPath(locale)}).`,
     ),
-    ...h2(t.muniTitle, ...t.muni),
+    // After the vote the "who can vote on 23 May 2027" section above says this with the deadlines of the day.
+    phased(h2(t.muniTitle, ...t.muni), []),
     withHandin(phased([faq([...t.faq, weekendFaq])], [faq(t.faq.flatMap((item, index) => (x.faqReplace[index] ? [{ ...item, answer: x.faqReplace[index] }] : x.faqKeep.includes(index) ? [item] : [])))]), [faq([...handinFaq(locale, t.faq), weekendFaq])]),
     ...b2Related(["postalVote", "mesa", "electionNight", "congressResults", "parliamentResults", "municipalResults"], locale),
   ];

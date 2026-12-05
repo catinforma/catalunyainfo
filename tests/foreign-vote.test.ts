@@ -4,7 +4,9 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { bodySchema, bodyToPlainText, wordCount, type Block } from "../src/lib/content/blocks.ts";
+import { bodySchema, bodyToPlainText, parseBody, wordCount, type Block } from "../src/lib/content/blocks.ts";
+import { resolveDateWindows } from "../src/lib/content/date-window.ts";
+import { resolveElectionPhased } from "../src/lib/content/election-phased.ts";
 import {
   FOREIGN_VOTE,
   FOREIGN_VOTE_AS_OF,
@@ -399,7 +401,15 @@ test("the how-to-vote guide and the municipal results page each link here once, 
     const target = `](${b2href("foreignVote", locale)})`;
     for (const [name, article] of [["voting", VOTING], ["municipalResults", MUNICIPAL_RESULTS]] as const) {
       const raw = JSON.stringify(article.editions[locale].blocks);
-      assert.equal(raw.split(target).length - 1, 1, `${name}/${locale}: one link to the guide`);
+      // 5 Dec 2026 (lot 47A): the how-to-vote guide's 2027 section links here too, once per deadline window
+      // (voting-2027.ts): one link on any given day, so the rendered page is counted at three dates.
+      if (name === "voting") {
+        for (const at of ["2026-12-10T12:00:00Z", "2027-01-05T12:00:00Z", "2027-02-01T12:00:00Z"]) {
+          const shown: string = JSON.stringify(resolveDateWindows(resolveElectionPhased(parseBody(VOTING.editions[locale].blocks), new Date(at))));
+          // After the vote the older "next: municipal elections" paragraph gives way to that section.
+          assert.equal(shown.split(target).length - 1, 1, `${name}/${locale} ${at}: one link, in the "who can vote" section`);
+        }
+      } else assert.equal(raw.split(target).length - 1, 1, `${name}/${locale}: one link to the guide`);
       for (const other of LOCALES.filter((l) => l !== locale)) {
         assert.ok(!raw.includes(`](${b2href("foreignVote", other)})`), `${name}/${locale} links to the ${other} edition`);
       }

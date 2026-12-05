@@ -281,6 +281,12 @@ test("the how-to-vote lead: only the 'next election is 29 Nov' clause changes fr
     assert.ok(first && first.type === "electionPhased", `${locale}: lead is phased`);
     if (!first || first.type !== "electionPhased") continue;
     const pre = parseBody(first.pre)[0];
+    // 5 Dec 2026 (owner's exception, lot 47A): the English after lead is the 23 May 2027 one, one variant per
+    // registration deadline (voting-2027.ts); it is checked in tests/voting-2027-47a.test.ts.
+    if (locale === "en") {
+      assert.ok(parseBody(first.after).every((b) => b.type === "dateWindow"), "en: after lead in date windows");
+      continue;
+    }
     const after = parseBody(first.after)[0];
     assert.ok(pre?.type === "paragraph" && after?.type === "paragraph" && pre.lead && after.lead);
     if (pre?.type !== "paragraph" || after?.type !== "paragraph") continue;
@@ -302,8 +308,9 @@ test("the how-to-vote lead: only the 'next election is 29 Nov' clause changes fr
   // Title and description are the stored ones (owner decision), in every language.
   assert.match(VOTING.editions.ca.seoTitle, /Quan són les properes eleccions a Catalunya\? 29N i on votar/);
   assert.match(VOTING.editions.es.seoTitle, /¿Cuándo son las elecciones en Cataluña\? Generales 29N y próximas/);
-  assert.match(VOTING.editions.en.seoTitle, /2026 Spain general election dates, how to vote and register/);
-  assert.match(VOTING.editions.en.seoDescription, /^Sunday 29 Nov, 9:00-20:00/);
+  // en: owner's exception of 5 Dec 2026 (lot 47A).
+  assert.equal(VOTING.editions.en.seoTitle, "Spain's next election, 23 May 2027: how to vote and register");
+  assert.match(VOTING.editions.en.seoDescription, /^Local elections Sun 23 May 2027/);
 });
 
 test("the register section no longer says 'just check where you vote' after the vote", () => {

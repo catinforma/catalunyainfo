@@ -341,11 +341,32 @@ function esRegionTitle(region: RegionCalendar, today: string): string {
   const firstOff = provinces.map((p) => p.christmas.from).sort()[0] ?? c.from;
   const lastBack = provinces.map((p) => nextSchoolDay(p, p.christmas.to)).sort().at(-1) ?? cBack;
   if (c.label && today < lastBack) {
-    // Andalucía: each province has its own Christmas; the title says so.
+    // Andalucía: each province has its own Christmas. 5 Dec 2026 (owner's exception to the 28-day rule,
+    // docs/SEO_EXPERIMENTS.md "2026-12-05 — Owner exception: Andalucía school calendar ES"): the title gives
+    // the answer the national queries ask ("cuándo dan las vacaciones de Navidad 2026", 336 + 261 impressions
+    // at 8.7 in 14 days, 1 click) instead of "fechas de cada provincia": the last day of class before the
+    // break, then, once the first province is off, the days school is back. Computed from the provincial
+    // resolutions; at most 60 characters so Google shows it whole.
     const year = c.from.slice(0, 4);
-    return today >= firstOff
-      ? `Vacaciones de Navidad en ${name}: vuelta al cole según la provincia`
-      : fit([`Vacaciones de Navidad ${year} en ${name}: fechas de cada provincia`, `Navidad ${year} en ${name}: fechas por provincia`], SPAIN_TITLE_MAX);
+    const { lasts, backs } = provinceChristmasDays(region);
+    if (today >= firstOff) {
+      return fit(
+        [
+          `Navidad ${year} en ${name}: vuelta al cole el ${alternatives(backs)}`,
+          `Navidad en ${name}: vuelta al cole el ${alternatives(backs)}`,
+          `Vacaciones de Navidad en ${name}: vuelta al cole según la provincia`,
+        ],
+        ANDALUCIA_TITLE_MAX,
+      );
+    }
+    return fit(
+      [
+        `Navidad ${year} en ${name}: último día de clase el ${alternatives(lasts)}`,
+        `Navidad ${year} en ${name}: último día de clase el ${alternativesDm(lasts)}`,
+        `Navidad ${year} en ${name}: fechas por provincia`,
+      ],
+      ANDALUCIA_TITLE_MAX,
+    );
   }
   if (today < cBack) {
     if (today >= c.from) {
@@ -420,6 +441,26 @@ function esRegionTitle(region: RegionCalendar, today: string): string {
     ],
     SPAIN_TITLE_MAX,
   );
+}
+
+/** The titles where the provinces set their own Christmas: Google's ~60-character display width. */
+const ANDALUCIA_TITLE_MAX = 60;
+
+/** Every province's last day of class before Christmas and first day back (unique, sorted). */
+function provinceChristmasDays(region: RegionCalendar): { lasts: string[]; backs: string[] } {
+  const all = breakDaysAll(region, "christmas").map((x) => x.days);
+  return { lasts: [...new Set(all.map((d) => d.last))].sort(), backs: [...new Set(all.map((d) => d.back))].sort() };
+}
+
+/** "22 o 23/12": the short form of `alternatives`, for a title that must fit. */
+function alternativesDm(dates: string[]): string {
+  const days = [...new Set(dates)].sort();
+  if (days.length === 1) return dm(days[0]!);
+  const sameMonth = new Set(days.map((d) => d.slice(0, 7))).size === 1;
+  const words = sameMonth ? days.map((d) => String(Number(d.slice(8, 10)))) : days.map((d) => dm(d));
+  const last = words.at(-1)!;
+  const list = `${words.slice(0, -1).join(", ")} ${/^(8|11)(\D|$)/.test(last) ? "u" : "o"} ${last}`;
+  return sameMonth ? `${list}/${Number(days[0]!.slice(5, 7))}` : list;
 }
 
 /** Sentences in the order a parent asks them, added while they fit. */

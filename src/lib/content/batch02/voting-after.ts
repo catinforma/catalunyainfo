@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n/config";
 
 import { b2link } from "./shared";
+import { EN_FOREIGNERS_GENERAL } from "./voting-2027";
 
 /**
  * The how-to-vote guide from Monday 30 November 2026 (24 Nov 2026,
@@ -109,6 +110,8 @@ export const VOTING_AFTER: Record<Locale, VotingAfter> = {
     ran: `Voting ran from 9:00 to 20:00 at each voter's own polling table, with an original DNI, passport or driving licence with a photo ([electoral law, article 85](${LOREG_85})); the MiDNI app was accepted too. A postal vote could be requested at Correos until 19 November and handed in until 26 November at 14:00 (Central Electoral Board, Agreement 418/2026); the details are in ${b2link("postalVote", "en", "the postal vote guide")}. Employees were entitled to up to four paid hours to vote (Royal Decree 605/1999, article 13; in Catalonia, Ordre EMT/232/2026). Spaniards on the overseas roll (CERA) could post their vote to the consulate by 24 November or vote there in person from 21 to 26 November.`,
     faqKeep: [2, 3, 14, 15],
     faqReplace: {
+      // 5 Dec 2026 (lot 47A): the 30 December deadline moves to the 2027 section, which reads it by date.
+      2: EN_FOREIGNERS_GENERAL,
       0: "On Sunday 29 November 2026, with polling stations open from 9:00 to 20:00. It was called by Royal Decree 806/2026, published in the BOE on 6 October; the campaign ran from 13 to 27 November and Saturday 28 November was the day of reflection. The decree sets the first sitting of the new Congress and Senate for 23 December.",
       1: "The vote has taken place. It ran from 9:00 to 20:00 at each voter's own polling table, with an original DNI, passport or driving licence with a photo (electoral law, article 85.1). Postal votes could be requested until 19 November and handed in at Correos until 26 November, 14:00.",
       5: "The municipal elections, expected on 23 May 2027, the fourth Sunday of May as the electoral law sets; their decree is due on 30 March 2027. The general election of 29 November 2026 (Congress and Senate) has already been held.",

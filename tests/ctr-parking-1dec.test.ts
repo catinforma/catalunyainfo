@@ -15,12 +15,13 @@ const euros = (v: number, locale: "es" | "en") => {
   return locale === "en" ? `€${s}` : `${s.replace(".", ",")} €`;
 };
 
-test("ES title: query words first, 50-60 characters, no brackets, promises today's answer", () => {
+test("ES title: query words first, 50-60 characters, no brackets, promises the days it is charged", () => {
   const { seoTitle, title } = PARKING.editions.es;
   assert.ok(seoTitle.length >= 50 && seoTitle.length <= 60, `title ${seoTitle.length}`);
   assert.doesNotMatch(seoTitle, /[[\]()]/);
   assert.match(seoTitle, /^Horario zona azul y verde Barcelona/);
-  assert.match(seoTitle, /hoy/);
+  // 5 Dec 2026 (owner's exception): "¿se paga hoy?" became the year and "qué días se paga".
+  assert.match(seoTitle, /2026: qué días se paga$/);
   // H1 kept (it carries "cómo funciona" and "precio 2026").
   assert.equal(title, "Cómo funciona la zona verde y la zona azul en Barcelona: horario y precio 2026");
   // The promise holds: the date-driven block is on the page, right after the lead.
@@ -28,6 +29,7 @@ test("ES title: query words first, 50-60 characters, no brackets, promises today
 });
 
 test("ES description sells the detail (days, label price, zone 36) within 155 characters", () => {
+  // 5 Dec 2026: unchanged while the title test runs (one variable, skill ci-ctr).
   const d = PARKING.editions.es.seoDescription;
   assert.ok(d.length > 100 && d.length <= 155, `description ${d.length}`);
   assert.match(d, /sábado, domingo y festivos/);

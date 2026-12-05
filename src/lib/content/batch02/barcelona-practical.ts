@@ -2026,7 +2026,15 @@ export const PARKING: B2Article = {
       // "No residentes: de lunes a viernes o de lunes a sábado, de 8:00 a
       // 20:00 h o de 8:00 a 22:00 h, según la zona"; prices from the rate
       // tables below (tested against parkingPriceRanges()).
-      seoTitle: "Horario zona azul y verde Barcelona por días: ¿se paga hoy?",
+      // 5 Dec 2026, owner's exception to the 28-day rule (docs/SEO_EXPERIMENTS.md, "2026-12-05 — Owner
+      // exception: parking Barcelona ES"): 7 d to 4 Dec 3,737 impressions at 7.3, 0.4 % CTR (site curve
+      // ~1.6 %); "horario zona azul barcelona" 119 at 10.2, "horario zona verde barcelona" 73 at 11.8, all
+      // 0 clicks. Title only (one variable, skill ci-ctr; description, H1 and excerpt unchanged): the year
+      // and the question every query variant asks, "qué días se paga", which the day table and the 14-day
+      // table with December's holidays answer (parking-today.ts). AREA's hours re-read 5 Dec 2026 13:11 CET
+      // on areaverda.cat (ES "tipos de plazas" azul and verde), unchanged. Previous title: "Horario zona azul
+      // y verde Barcelona por días: ¿se paga hoy?".
+      seoTitle: "Horario zona azul y verde Barcelona 2026: qué días se paga",
       seoDescription:
         "Horario de cada día (sábado, domingo y festivos), precio por distintivo y tarifa A o B, tiempo máximo y zona 36 de Trinitat Vella. Datos de AREA.",
       excerpt:
