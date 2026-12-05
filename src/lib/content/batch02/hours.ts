@@ -560,14 +560,64 @@ export function bridgeLine(locale: Locale): string {
   return XMAS_COPY[locale].bridge(items);
 }
 
+/**
+ * 5 Dec 2026 (lot 47A, body only; docs/SEO_EXPERIMENTS.md "2026-12-05 — Metro hours ES: Christmas on the first
+ * screen"): the days of TMB's 2026-27 notice that people ask one by one, as questions inside the Christmas window
+ * (they go into the FAQ structured data while it is open and leave with it on 7 Jan). Every answer is the notice's
+ * own line in ANNOUNCED_2026_27.metro (TMB press room, 04.12.2026 11:18; re-read 5 Dec 2026 13:12 CET: "Divendres,
+ * dia de Nadal, el metro circularà de 5 del matí a 2 de la matinada i dissabte, Sant Esteve, de forma
+ * ininterrompuda durant tota la nit", "Dimarts, 5 de gener, Nit de Reis i vigília de festiu, el metro donarà servei
+ * fins a les 2 de la matinada"). Nothing is printed for a day the notice does not cover.
+ */
+const XMAS_FAQ: Record<Locale, Partial<Record<DayKey, string>>> = {
+  ca: {
+    christmas: "A quina hora tanca el metro de Barcelona el dia de Nadal?",
+    santEsteve: "Hi ha metro tota la nit per Sant Esteve?",
+    newYear: "Fins a quina hora hi ha metro l'1 de gener?",
+    reisEve: "A quina hora tanca el metro la nit de Reis?",
+  },
+  es: {
+    christmas: "¿A qué hora cierra el metro de Barcelona el día de Navidad?",
+    santEsteve: "¿Hay metro toda la noche en San Esteban?",
+    newYear: "¿Hasta qué hora hay metro el 1 de enero?",
+    reisEve: "¿A qué hora cierra el metro la noche de Reyes?",
+  },
+  en: {
+    christmas: "What time does the Barcelona metro close on Christmas Day?",
+    santEsteve: "Does the metro run all night on Sant Esteve (26 December)?",
+    newYear: "Until what time does the metro run on 1 January?",
+    reisEve: "What time does the metro close on 5 January, the night of the Three Kings?",
+  },
+};
+
+const capitalise = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
+
+/** The Christmas questions, from TMB's notice; empty until the notice is filled. */
+export function christmasMetroFaq(locale: Locale): { question: string; answer: string }[] {
+  const announced = ANNOUNCED_2026_27.metro;
+  if (!announced) return [];
+  const published = dayMonthYear(announced.published ?? announced.read, locale);
+  const by = { ca: `segons l'avís de TMB del ${published}`, es: `según el aviso de TMB del ${published}`, en: `according to TMB's notice of ${published}` }[locale];
+  return (Object.keys(XMAS_FAQ[locale]) as DayKey[]).flatMap((day) => {
+    const line = announced.days[day]?.[locale];
+    const question = XMAS_FAQ[locale][day];
+    if (!line || !question) return [];
+    const when = dayLabel(DAYS[day], locale);
+    const answer = `${capitalise(when)}: ${locale === "en" ? "the metro" : "el metro"} ${line}, ${by}.`;
+    return [{ question, answer }];
+  });
+}
+
 function christmasBlocks(locale: Locale): Block[] {
   const t = XMAS_COPY[locale];
   const read = dayMonthYear(METRO_XMAS_AS_OF, locale);
   const announced = ANNOUNCED_2026_27.metro;
+  const questions = christmasMetroFaq(locale);
   const on: Block[] = [
     ...h2(t.title, t.intro),
     table(t.caption, t.headers, christmasMetroRows(locale), t.note),
     ...paras(announced ? t.announced(announced.url) : t.pending(read), t.plans),
+    ...(questions.length ? [faq(questions)] : []),
   ];
   return [
     { type: "dateWindow", ...XMAS_WINDOW, on } as Block,
@@ -580,6 +630,10 @@ function body(locale: Locale) {
   return [
     lead(t.lead),
     { type: "metroTonight" as const },
+    // 5 Dec 2026 (lot 47A, body only): from 1 Dec to 6 Jan the Christmas section (TMB's 2026-27 notice, table and
+    // questions) and the December-bridge line come right after today's answer, where the top 3 for "horario metro
+    // barcelona" put the timetable; out of the window they render nothing and the page reads as before.
+    ...christmasBlocks(locale),
     ...h2(t.tableTitle),
     table(t.tableCaption, t.headers, t.rows, t.tableNote),
     callout("official", verifiedLine(locale, VERIFIED), t.note),
@@ -591,7 +645,6 @@ function body(locale: Locale) {
     ...h2(t.sundayTitle, t.sunday),
     ...h2(t.specialTitle),
     list(...t.special),
-    ...christmasBlocks(locale),
     ...h2(t.closeTitle, t.close),
     ...h2(t.nightTitle, ...t.night),
     ...h2(t.tramTitle),

@@ -194,7 +194,9 @@ test("voting: English answers the registration question in the first lines", () 
   assert.match(firstSentence, /9:00 to 20:00/);
   assert.match(firstSentence, /only Spanish citizens can vote/);
   assert.match(firstSentence, /EU citizens and other foreign residents cannot/);
-  assert.match(VOTING.editions.en.seoDescription, /Only Spanish citizens can vote/);
+  // 5 Dec 2026 (owner's exception, lot 47A): the EN description answers for 23 May 2027 (voting-2027.ts); the
+  // "only Spanish citizens" rule stays in the 29N lead above and in the FAQ.
+  assert.match(VOTING.editions.en.seoDescription, /^Local elections Sun 23 May 2027\. Spaniards need not register\./);
   for (const q of [
     "When is the 2026 Spain general election?",
     "Can foreigners or EU citizens vote in Spain's general election?",
@@ -332,7 +334,8 @@ test("titles and descriptions are exactly what main serves (measurement windows)
       // the "cuándo son las elecciones en Cataluña" queries; revert rule in
       // docs/SEO_EXPERIMENTS.md).
       es: ["Elecciones generales del 29 de noviembre: dónde votar, horario y qué documento llevar (y próximas elecciones en Cataluña)", "¿Cuándo son las elecciones en Cataluña? Generales 29N y próximas", "Las próximas son las generales del domingo 29 de noviembre, de 9 a 20 h. Municipales previstas el 23 de mayo de 2027; al Parlament no hay convocadas. Dónde votar."],
-      en: ["How to vote in Spain's 2026 general election on 29 November: registration, polling stations and dates", "2026 Spain general election dates, how to vote and register", "Sunday 29 Nov, 9:00-20:00. Only Spanish citizens can vote; residents in Spain need not register. Every key date, from voter cards to the 19 Nov postal vote."],
+      // en changed on 5 Dec 2026 (owner's exception to the 28-day rule, lot 47A): the next election, 23 May 2027.
+      en: ["How to vote in Spain's next election, the local elections of 23 May 2027: who can vote and how to register", "Spain's next election, 23 May 2027: how to vote and register", "Local elections Sun 23 May 2027. Spaniards need not register. EU citizens: declare by 30 Dec 2026; UK, Norway and 11 more: apply 1 Dec-15 Jan."],
     },
   };
   for (const locale of LOCALES) {

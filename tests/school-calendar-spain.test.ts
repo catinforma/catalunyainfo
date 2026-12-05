@@ -163,7 +163,12 @@ test("titles answer first, name the break people search for, and fit", () => {
   assert.match(liveRegionTitle(regionBySlug("madrid")!, "2027-05-10"), /^Fin de curso 2027 en Madrid: .*18 de junio$/);
   // Cantabria's Easter ends on Friday 26; over the weekend the title still says when school is back.
   assert.match(liveRegionTitle(regionBySlug("cantabria")!, "2027-03-27"), /^Semana Santa en Cantabria: .*29 de marzo$/);
-  assert.match(liveRegionTitle(regionBySlug("andalucia")!, "2026-11-06"), /provincia/);
+  // 5 Dec 2026 (owner's exception, docs/SEO_EXPERIMENTS.md): Andalucía's ES title gives the last day of class, then the days back.
+  assert.equal(liveRegionTitle(regionBySlug("andalucia")!, "2026-11-06"), "Navidad 2026 en Andalucía: último día de clase el 22 o 23/12");
+  assert.equal(liveRegionTitle(regionBySlug("andalucia")!, "2026-12-28"), "Navidad en Andalucía: vuelta al cole el 7, 8 u 11 de enero");
+  // One variable per test (ci-ctr): the description stays as it was.
+  assert.match(liveRegionDescription(regionBySlug("andalucia")!, "2026-12-05"), /^Calendario escolar 2026-2027 en Andalucía\. Navidad: del 23 de diciembre \(24 en Sevilla\)/);
+  assert.ok(liveRegionTitle(regionBySlug("andalucia")!, "2026-12-05").length <= 60);
   assert.match(liveRegionTitle(regionBySlug("pais-vasco")!, "2026-11-06"), /mínimo/);
   assert.match(liveHubTitle(hubRegions(), "2026-11-06"), /^Vacaciones de Navidad 2026/);
   assert.match(liveHubTitle(hubRegions(), "2027-02-01"), /^Semana Santa 2027/);
