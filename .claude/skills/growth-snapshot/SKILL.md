@@ -1,25 +1,21 @@
 ---
 name: growth-snapshot
-description: Compact Search Console + GA4 numbers for catalunyainfo.com (goal pace, daily trend, top pages, CTR-below-curve pages, rising queries, striking-distance queries, one page's queries, URL families, audience). Use instead of the GSC/GA4 MCP tools whenever you need site numbers — same data, a small table instead of raw JSON.
+description: "Consulta ràpida del trànsit de CatalunyaInfo, avui o en un període. Dona xifres GA4 i GSC, URL i consultes. Per a una auditoria o cartera completa usa auditing-catalunyainfo-seo."
 ---
 
-# growth-snapshot
+# Foto de trànsit
 
-Run from the repo root with the Python that has the Google libraries:
+Reutilitza el lot datat a `informes/dades/` i el JSON de creixement si cobreixen la pregunta. Si no, des de l’arrel del projecte comprova els modes de `scripts/snapshot.py` amb el Python de Google ja configurat, habitualment `~/.local/share/pipx/venvs/mcp-search-console/bin/python`. Tria només l’ordre necessària.
 
-```bash
-PY=~/.local/share/pipx/venvs/mcp-search-console/bin/python
-$PY scripts/snapshot.py pace                 # 1M-impressions goal 30 Oct-15 Nov: so far, need/day
-$PY scripts/snapshot.py daily 14             # GSC per day + GA4 sessions
-$PY scripts/snapshot.py families 7           # impressions/CTR by URL family
-$PY scripts/snapshot.py ctr 14 300           # pages with CTR < 60% of the site's curve at their position
-$PY scripts/snapshot.py rising 3 30          # queries and pages: last 3 days vs the 3 before
-$PY scripts/snapshot.py gaps 14 40           # query->page at position 8-30, by impressions
-$PY scripts/snapshot.py page <substr> 14     # one page or family: per day + top 30 queries
-$PY scripts/snapshot.py pages 7 30           # top pages with expected CTR
-$PY scripts/snapshot.py audience 28          # GA4: device, country, city, language, channel, hour
-```
+| Mode després de `scripts/snapshot.py` | Resposta |
+|---|---|
+| `daily 14` | Dies de cerca i Analytics, últim dia útil de cada font |
+| `families 7` o `pages 7 30` | Famílies o pàgines i CTR |
+| `page <fragment> 14` | Evolució d’una ruta i consultes |
+| `rising 3 30` | Senyal curt de 3 dies, diferent del 7 contra 7 del radar |
+| `gaps 14 40` o `ctr 14 300` | Consultes pròximes o primer filtre de CTR |
+| `audience 28` o `channel 28` | Perfil i canal |
 
-- GSC lags ~2 days and the last day is partial; use `pace`'s "last full day".
-- Tokens: `~/.config/mcp-gsc/token.json` (GSC) and gcloud ADC (GA4); on Windows the AppData paths are tried too.
-- Use the MCP tools only for what the script lacks (URL inspection, sitemaps, realtime).
+Confirma les dimensions abans d’etiquetar la mètrica. Distingir sessions totals GA4, Organic Search, google / organic i clics GSC web. El mode històric `pace` tenia un objectiu d’impressions caducat. Per als 10.000, usa sessions de tots els canals, mediana de 28 dies i dies ≥10.000. Si només hi ha clics, indica «sessions ND». Mantén separats el Pacífic de GSC i Madrid de GA4. Calcula CTR amb suma de clics dividida per suma d’impressions de la mateixa agregació.
+
+Retorna dada, període complet, comparació i una acció justificada. Si falta el client local fes una consulta agregada de lectura als connectors existents o demana l’export mínim. No imprimeixis credencials ni JSON massiu.

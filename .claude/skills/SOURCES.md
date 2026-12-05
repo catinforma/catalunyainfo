@@ -1,3 +1,29 @@
+# CatalunyaInfo · Què s’ha incorporat el 5/12/2026
+
+A partir de l’arxiu del 4/12 s’han refet les instruccions actives de les 20 carpetes i s’hi han afegit dues ordres. Les catorze guies externes originals queden a `original.md` dins de les carpetes corresponents, amb referències i llicències conservades. Els seus exemples continuen essent material de consulta. La configuració vigent, la verificació de fets i les instruccions del projecte governen qualsevol aplicació. Els canvis nous són adaptacions pròpies. No cal instal·lar cap repositori de la taula.
+
+## Criteris contrastats al web
+
+| Font | Aplicació a CatalunyaInfo |
+|---|---|
+| [Claude Code](https://code.claude.com/docs/en/skills) i [Anthropic](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) | Instruccions curtes, referències per necessitat, directoris relatius, accions manuals i casos d’acceptació. |
+| [Claude SEO](https://github.com/AgriciDaniel/claude-seo/blob/main/skills/seo/SKILL.md) i [SEO d’Ian Nuttall](https://github.com/iannuttall/seo/blob/main/skills/seo/SKILL.md) | Encàrrec a l’especialista adient, dades pròpies i revisió abans i després per intenció. |
+| [Google Search Console Skill](https://github.com/judicael-s/google-search-console-skill/blob/main/SKILL.md) i [API de Search Analytics](https://developers.google.com/webmaster-tools/v1/searchanalytics/query) | Detecció d’impressions sense prou clics i consultes a prop de les primeres posicions. Segment propi Espanya/mòbil i separació de propietat i URL. |
+| [Títols de Google](https://developers.google.com/search/docs/appearance/title-link) i [fragments](https://developers.google.com/search/docs/appearance/snippet) | Titular fidel a la pàgina, sense longitud fixa ni promesa que es mostri literalment. Contrastar el resultat a la cerca. |
+| [Diagnosticar caigudes](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops) i [GA4 i Search Console](https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console) | Separar volum, CTR, posició i sessions. Vigilar canvi de mercat, de canal i de període. |
+| [Eines gratuïtes](https://github.com/coreyhaines31/marketingskills/blob/main/skills/free-tools/SKILL.md), [auditoria](https://github.com/coreyhaines31/marketingskills/blob/main/skills/seo-audit/SKILL.md) i [enllaços](https://github.com/coreyhaines31/marketingskills/blob/main/skills/link-building/SKILL.md) | Diferencial de servei, cost de manteniment, enllaços interns útils i actius que una entitat pugui citar. |
+| [Periodisme de dades](https://github.com/jamditis/claude-skills-journalism/blob/master/journalism-core/skills/data-journalism/SKILL.md) i [verificació](https://github.com/jamditis/claude-skills-journalism/blob/master/journalism-core/skills/fact-check-workflow/SKILL.md) | Procedència de cada fet, originals, vigència, autoritat competent, rectificacions i contraexemples. |
+| [Web Quality](https://github.com/addyosmani/web-quality-skills/blob/main/skills/core-web-vitals/SKILL.md) i [Chrome DevTools](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/debug-optimize-lcp/SKILL.md) | Separació de camp i laboratori, element concret i fases de càrrega. |
+| [React](https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/AGENTS.md) i [disseny](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) | Preservar la identitat visual amb canvis petits, mesurables i verificats en mòbil. |
+| [Discover](https://developers.google.com/search/docs/appearance/google-discover), [funcions d’IA](https://developers.google.com/search/docs/appearance/ai-features), [dades estructurades](https://developers.google.com/search/docs/appearance/structured-data/sd-policies) i [polítiques de correu brossa](https://developers.google.com/search/docs/essentials/spam-policies) | Imatges representatives, informació indexable i dades visibles. Evitar pàgines repetides, marcatge inventat i falses garanties de visibilitat. |
+| [AdSense Management API](https://developers.google.com/adsense/management/reference/rest/v2/ReportResult) | Lectura de capçaleres i cel·les, control de moneda i informes truncats. |
+
+Els llindars de volum i persistència, la cartera de 24, la cerca de controls, les prioritats i les fites són criteris de treball del paquet o del pla de CatalunyaInfo. No són regles de classificació de Google ni llindars de significació estadística.
+
+## Registre històric rebut amb el paquet original
+
+El registre següent documenta la procedència del material de consulta anterior i es conserva per traçabilitat. Les dates i observacions de compatibilitat que hi figuren corresponen a la revisió històrica.
+
 # Installed skills (markdown/json only — reviewed, no scripts, no hooks, no MCP, no allowed-tools)
 
 | Skill | Source | Commit | Copied / checked |

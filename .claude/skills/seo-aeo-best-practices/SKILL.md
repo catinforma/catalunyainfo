@@ -1,37 +1,14 @@
 ---
 name: seo-aeo-best-practices
-description: SEO and AEO best practices for metadata, Open Graph, sitemaps, robots.txt, hreflang, JSON-LD structured data, EEAT, and content optimized for search engines and AI answer surfaces. Use this skill when implementing page SEO, technical SEO, schema markup, international SEO, AI-overview readiness, or improving content for Google, ChatGPT, Perplexity, and similar assistants.
+description: "Implementa i comprova metadades, hreflang, sitemap i previsualitzacions socials d’una URL de CatalunyaInfo a Next.js."
 ---
 
-# SEO & AEO Best Practices
+# Contracte d’una URL
 
-Principles for optimizing content for both traditional search engines (SEO) and AI-powered answer engines (AEO). Includes Google's EEAT guidelines and structured data implementation.
+Construeix una matriu CA/ES/EN amb estat HTTP final, canònica, indexabilitat, alternates recíprocs, x-default real, title, H1, descripció, imatge i última actualització substancial. Compara el que genera el codi amb el GET públic tant d’un cas indexable com d’una exclusió intencionada. Mantén el host www i la convenció de barres del projecte.
 
-## When to Apply
+Comprova que la decisió principal aparegui a l’HTML de servidor, amb subjecte, territori, data i excepció. Titulars a `ci-ctr` i fets variables a `verify-official-source`. Les URL alternatives han de tenir resposta equivalent i indexable. Mantén els fragments útils, evita afegir variants de filtres al sitemap i reserva lastmod per als canvis rellevants.
 
-Reference these guidelines when:
-- Implementing metadata and Open Graph tags
-- Creating sitemaps and robots.txt
-- Adding JSON-LD structured data
-- Optimizing content for featured snippets
-- Preparing content for AI assistants (ChatGPT, Perplexity, etc.)
-- Evaluating content quality using EEAT principles
+Per Discover, comprova una foto representativa amb drets i crèdit, amplada mínima de 1.200 px, retall 16:9 llegible, og:image i previsualització ampla permesa quan correspongui. Verifica que el text promet el que es veu. Retorna les discrepàncies concretes i HTML de comprovació. Consulta [SEO tècnic](references/technical-seo.md) per ampliar.
 
-## Core Concepts
-
-### SEO (Search Engine Optimization)
-Optimizing content to rank well in traditional search results (Google, Bing).
-
-### AEO (Answer Engine Optimization)
-Optimizing content to be selected as authoritative answers by AI systems.
-
-### EEAT (Experience, Expertise, Authoritativeness, Trustworthiness)
-Google's framework for evaluating content quality.
-
-## References
-
-Start with the one reference that matches the task, such as technical SEO, structured data, EEAT, or AI-answer readiness. See `references/` for detailed guidance:
-- `references/eeat-principles.md` — EEAT implementation and author schema
-- `references/structured-data.md` — JSON-LD patterns (Article, FAQ, Breadcrumb, Product)
-- `references/technical-seo.md` — Technical SEO checklist (metadata, sitemaps, hreflang, robots.txt)
-- `references/aeo-considerations.md` — AI/AEO considerations (AI Overviews, crawler management)
+Per aprofundir, obre només l’apartat pertinent de la [guia original](original.md). Les regles de CatalunyaInfo governen els exemples i les eines externes.
