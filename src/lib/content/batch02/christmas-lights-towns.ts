@@ -114,7 +114,12 @@ import type { B2Key } from "./shared";
  * council's note dated 03/12/2026 («Tarragona dona la benvinguda al Nadal amb l'encesa de llums a la plaça de la Font») reads «Tarragona ha encès
  * aquest dijous els llums de Nadal amb un espectacle familiar a la plaça de la Font». Tortosa's (Fri 4 Dec, 18.00 h) is re-read on 5 Dec.
  */
-export const LIGHTS_TOWNS_AS_OF = "2026-12-04";
+/**
+ * Re-read on 5 Dec 2026, 09:00 CET (head, curl with a browser user agent): Tortosa's switch-on of Friday 4 Dec. The council's note
+ * (noticia.php?id=14463, dated 24/11/2026) still reads «l'encesa dels llums de Nadal tindrà lloc a la plaça de l'Ajuntament a partir de les 18.00
+ * hores»; its news list (newest item 04/12/2026) has no note of postponement or cancellation and no note of the evening yet. Row unchanged.
+ */
+export const LIGHTS_TOWNS_AS_OF = "2026-12-05";
 
 /** Towns whose council site could not be read at LIGHTS_TOWNS_AS_OF, with the day they last were. */
 export const LIGHTS_TOWNS_NOT_REREAD: readonly { key: string; read: string }[] = [{ key: "santa-coloma", read: "2026-11-04" }];
@@ -331,7 +336,7 @@ export const LIGHTS_TOWNS: readonly LightsTown[] = [
     // Press note of 24 Nov 2026 (read 25 Nov): "Tortosa farà l'encesa dels llums de Nadal la tarda del proper divendres 4 de desembre [...] l'encesa dels llums de Nadal tindrà lloc a la plaça de l'Ajuntament a partir de les 17.30 hores".
     // 29 Nov 2026, 01:40 CET: the same note now gives a later start: «l'encesa dels llums de Nadal tindrà lloc a la plaça de l'Ajuntament a partir de les
     // 18.00 hores» (no "17.30" left on the page); day and place unchanged («la tarda del proper divendres 4 de desembre»). Time moved to 18:00.
-    y2026: { date: "2026-12-04", time: "18:00", place: "plaça de l'Ajuntament", url: "https://www2.tortosa.cat/noticies/noticia.php?lang=ca&id=14463", read: READ_29NOV },
+    y2026: { date: "2026-12-04", time: "18:00", place: "plaça de l'Ajuntament", url: "https://www2.tortosa.cat/noticies/noticia.php?lang=ca&id=14463", read: "2026-12-05" },
     // Published Monday 24 Nov 2025: "L'encesa dels llums de Nadal aquest divendres [...] començarà a partir de les 18.15 a la plaça de l'Ajuntament [...] aproximadament a les 18.45 serà el moment d'il·luminar Tortosa." "Aquest divendres" = 28 Nov 2025.
     y2025: { date: "2025-11-28", time: "18:15", place: "plaça de l'Ajuntament", url: "https://www2.tortosa.cat/noticies/noticia.php?lang=ca&id=14202", read: READ },
   },
