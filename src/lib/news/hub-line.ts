@@ -50,6 +50,19 @@ export const HUB_TOP_LABEL: Record<Locale, string> = {
 };
 
 /**
+ * The line under a news piece's byline (lot 47B, 5 Dec 2026). True of every
+ * piece of the news engine: none goes out without the founder's «ok»
+ * (docs/NEWS_RUNBOOK.md, step 4). Only on `type: "news"` entries, not on the
+ * strike and election guides marked up as NewsArticle (lib/seo/news-cycle.ts),
+ * which predate that rule. It claims that approval and nothing more.
+ */
+export const NEWS_APPROVAL_NOTE: Record<Locale, string> = {
+  ca: "Cada notícia l'aprova el fundador abans de publicar-se.",
+  es: "Cada noticia la aprueba el fundador antes de publicarse.",
+  en: "Every news story is approved by the founder before it is published.",
+};
+
+/**
  * The hub a published piece links at its end ("**Més informació:** [label](/ca/…/)."),
  * read back from the piece's stored body, so the line under the byline works
  * for every piece already live without a re-publish (which would move its

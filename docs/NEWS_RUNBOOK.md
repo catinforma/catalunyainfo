@@ -136,10 +136,14 @@ Approved photographs by topic (16:9 crop ≥1,200 px; keys of `/img/16x9/<key>.j
 | Tram | `b2-transport-tram-barcelona` |
 | Rodalies, trains | `trains-hero` |
 | Ring roads, traffic in Barcelona, ZBE | `b2-zbe-ronda-de-dalt`, `b2-zbe-gran-via-barcelona` |
+| Motorways, AP-7, holiday exodus (operació sortida) | `transit-ap7-vilafranca-penedes-cua` |
 | Parking | `b2-parking-carrer-barcelona`, `b2-parking-diagonal-barcelona` |
 | Shops, Christmas shopping | `botigues-carrer-llums-nadal`, `botigues-llums-nadal-barcelona` |
 | Markets | `mercats-boqueria-rotol`, `mercats-santa-caterina-coberta` |
 | Christmas fairs | `mercats-nadal-santa-llucia-figures`, `mercats-nadal-santa-llucia-nit`, `fira-avet-espinelves-avets` |
+| Living nativity scenes (pessebres vivents) | `pessebre-vivent-corbera-maria-josep` |
+| La Marató, TV3, 3Cat | `marato-tv3-seu-sant-joan-despi` |
+| Lottery (Christmas draw, El Niño, La Grossa) | `loteria-nadal-cua-madrid` |
 | Snow, ski | `esqui-la-molina-pista`, `esqui-baqueira-beret-mar-de-nuvols`, `b2-neu-la-molina`, `b2-neu-vall-de-nuria`, `b2-setcases-vallter` |
 | Weather | `clima-pluja-barcelona`, `clima-rambla-sol-hivern` |
 | Reservoirs, drought | `embassaments-presa-sau-tavertet`, `embassaments-sau-cingles-tavertet` |
@@ -151,13 +155,21 @@ Approved photographs by topic (16:9 crop ≥1,200 px; keys of `/img/16x9/<key>.j
 | Taxes, Hisenda | `irpf-agencia-tributaria-aduana-barcelona` |
 | Unemployment, SEPE | `pagos-oficina-sepe-malaga` |
 | Clock change | `canvi-hora-rellotge-hora-oficial`, `canvi-hora-torre-rellotge-gracia` |
+| Health, CAP, primary care | `salut-cuap-granollers` |
 | Airport | `aeroport-aerobus-placa-catalunya`, `aeroport-metro-l9-aeroport-t1` |
 | Cruise ships, port | `creuers-moll-port-barcelona` |
 | A town | its `municipi-<town>-…` photograph |
 
-Not covered yet (ask the owner before drafting): La Marató / TV3, motorways
-and the AP-7 or C-32 exodus, Spain outside Catalonia (regional holidays),
-hospitals and health, lottery.
+Not covered yet (ask the owner before drafting): Spain outside Catalonia
+(regional holidays), hospitals (a CAP photo is not a hospital).
+
+Added 5 Dec 2026 (lot 47B, Commons, credit printed under the photo from the
+manifest): living nativity (Corbera de Llobregat 2017, CC BY 3.0), TV3
+(Sant Joan Despí, CC BY 2.0), AP-7 queue (Vilafranca del Penedès, CC BY-SA
+4.0), lottery queue (Puerta del Sol, Madrid, 2014, CC BY-SA 3.0, cropped to
+16:9 to leave out an advertising sign; identifiable people in a public place,
+tagged «personality rights» on Commons: editorial use only), CUAP Granollers
+(CC BY 4.0).
 
 ## Corrections
 

@@ -43,7 +43,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { SECTION_KEYS, sectionPath, type SectionKey } from "@/lib/i18n/routes";
 import { articleDates } from "@/lib/seo/article-dates";
 import { isNewsArticle } from "@/lib/seo/news-cycle";
-import { newsHubLink, newsHubTopLine } from "@/lib/news/hub-line";
+import { NEWS_APPROVAL_NOTE, newsHubLink, newsHubTopLine } from "@/lib/news/hub-line";
 import { electionGuideSourceMethod } from "@/lib/programmatic/elections/source-method";
 
 /** Source lists longer than this fold after the first SOURCES_SHOWN (3 Dec 2026, lot 33B). */
@@ -339,9 +339,13 @@ export function EntryArticle({
               A piece shows the other way round: its hub, the evergreen guide, on the first screen (lot 46C,
               4 Dec 2026; read from the hub line that closes its body, lib/news/hub-line.ts). */}
           {entry.type === "news" ? (
-            newsHub ? (
-              <p className="ci-measure mt-3 text-sm text-[var(--color-ink-soft)]">{renderInline(newsHubTopLine(locale, newsHub))}</p>
-            ) : null
+            <>
+              {/* Who approves a piece, under the byline (lot 47B): small and muted, lib/news/hub-line.ts. */}
+              <p className="ci-measure mt-2 text-xs text-[var(--color-muted)]">{NEWS_APPROVAL_NOTE[locale]}</p>
+              {newsHub ? (
+                <p className="ci-measure mt-3 text-sm text-[var(--color-ink-soft)]">{renderInline(newsHubTopLine(locale, newsHub))}</p>
+              ) : null}
+            </>
           ) : (
             <RecentNews locale={locale} path={entry.href} className="ci-measure mt-3" />
           )}
